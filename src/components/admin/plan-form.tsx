@@ -11,7 +11,7 @@ import { FormError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { savePlanAction } from "@/server/admin-actions";
 
-const FEATURE_KEYS = ["nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations"] as const;
+const FEATURE_KEYS = ["nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations", "lab_values", "cycle_tracking"] as const;
 
 export interface PlanValues {
   id: string; key: string; name: string; description: string; max_active_clients: number | null; max_staff: number | null; storage_mb: number | null;

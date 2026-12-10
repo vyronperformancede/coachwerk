@@ -101,7 +101,7 @@ export const en: Messages = {
     checkins: "Check-ins", habits: "Habits", activities: "Cardio", progress: "Progress", messages: "Messages", calendar: "Calendar", tasks: "Tasks",
     documents: "Documents",
     library: "Library", exercises: "Exercises", workout: "Workout", payments: "Payments", automations: "Automations", reports: "Reports", privacyRequests: "Privacy", support: "Support", mainNav: "Main navigation", team: "Team",
-    live: "Live training", website: "Website", courses: "Courses & programs", studio: "Studio & check-in",
+    live: "Live training", website: "Website", courses: "Courses & programs", studio: "Studio & check-in", labValues: "Lab values", cycle: "Cycle",
     integrations: "API & webhooks",
     settings: "Settings", more: "More", home: "Home", admin: "Super admin", adminPlans: "Plans", backToApp: "Back to app",
   },
@@ -1433,6 +1433,8 @@ export const en: Messages = {
       payments: "Payment integration",
       custom_automations: "Custom automations",
       integrations: "Advanced integrations",
+      lab_values: "Lab value documentation (optional, after review)",
+      cycle_tracking: "Voluntary cycle tracker (optional, after review)",
     },
     banner: {
       trial: "Your trial ends on {date}.",

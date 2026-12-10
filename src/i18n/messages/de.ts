@@ -188,6 +188,8 @@ export const de = {
     website: "Website",
     courses: "Kurse & Programme",
     studio: "Studio & Check-in",
+    labValues: "Laborwerte",
+    cycle: "Zyklus",
     live: "Live-Training",
     integrations: "API & Webhooks",
     reports: "Statistiken",
@@ -1858,6 +1860,8 @@ export const de = {
       payments: "Zahlungsintegration",
       custom_automations: "Individuelle Automatisierungen",
       integrations: "Erweiterte Integrationen",
+      lab_values: "Laborwerte-Dokumentation (optional, nach Prüfung)",
+      cycle_tracking: "Freiwilliger Zyklus-Tracker (optional, nach Prüfung)",
     },
     banner: {
       trial: "Deine Testphase endet am {date}.",

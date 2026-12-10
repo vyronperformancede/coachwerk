@@ -70,6 +70,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
     .map((a) => (a.organization_members as unknown as { profiles: { full_name: string } | null } | null)?.profiles?.full_name)
     .filter(Boolean);
 
+  const { count: healthShares } = await supabase.from("health_shares").select("id", { count: "exact", head: true }).eq("client_id", client.id);
   return (
     <div className="space-y-6">
       {created && <Alert tone="success">{t("clients.created")}</Alert>}
@@ -102,6 +103,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         {(permissions.has("training.manage") || permissions.has("progress.view")) && <ButtonLink href={`/app/kunden/${client.id}/assessments`} variant="secondary">{t("nav.assessments")}</ButtonLink>}
         {permissions.has("training.manage") && <ButtonLink href={`/app/videoanalyse/neu?kunde=${client.id}`} variant="secondary">{t("videoAnalysis.new")}</ButtonLink>}
         {client.user_id && <ButtonLink href={`/app/videos/aufnahme?kunde=${client.id}`} variant="secondary">{t("recorder.new")}</ButtonLink>}
+        {!!healthShares && <ButtonLink href={`/app/kunden/${client.id}/gesundheit`} variant="secondary">{t("health.staffLink")}</ButtonLink>}
         {canManage && (
           <form action={setClientStatusAction} className="flex gap-2">
             <input type="hidden" name="id" value={client.id} />

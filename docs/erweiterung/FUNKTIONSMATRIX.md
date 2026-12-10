@@ -225,7 +225,14 @@ keine personenbezogenen Daten), Scanner per Kamera (BarcodeDetector, nach ausdr�
 Kurs-, Termin- und freier Check-in, Standortzuordnung, Besuchshistorie, Berechtigungsprüfung (Buchung, aktiver Kunde,
 Standortrecht), Missbrauchsschutz (Einmalnutzung, Ablauf, Ratenbegrenzung) (TI). Kamera-Scan in Safari/Firefox ohne
 BarcodeDetector: Fallback Handscanner (I).
-31/32: OFFEN. 33: Tarife, Testphase, Monat/Jahr, Kunden-/Mitarbeiter-/Speicherlimits, Zusatzfunktionen je
+31 (`/kunde/laborwerte`): manuelle Erfassung (Messwert, Wert/Text, Einheit, Datum, Referenzbereich, Labor/Quelle, Notizen),
+Befund-Upload (privat, eigener Dateizweck `lab_report`, auch für das Team nur mit Freigabe), Verlauf je Messwert, neutraler
+Hinweis relativ zum selbst eingetragenen Referenzbereich, CSV-Export, individuelle Lesefreigaben je Coach (TI). Keine
+Auswertung/Diagnose/Empfehlung. **Standardmäßig AUS**: globaler Schalter `module.lab_values` (Super-Admin) + Funktion
+`lab_values` je Organisation. Aktivierung erst nach Datenschutz- und MDR-Zweckbestimmungsprüfung (RECHT).
+32 (`/kunde/zyklus`): freiwillige Aktivierung mit Einwilligung, Tageseinträge (Blutung, Symptome, Wohlbefinden, Notizen),
+Monatskalender, Historie, Freigaben nur durch die Kundin, vollständige Löschung inkl. Freigaben (TI). Keine
+Verhütungsberatung/Diagnose/Therapie. **Standardmäßig AUS** (`module.cycle_tracking` + Funktion `cycle_tracking`) (RECHT). 33: Tarife, Testphase, Monat/Jahr, Kunden-/Mitarbeiter-/Speicherlimits, Zusatzfunktionen je
 Organisation, Rabattcodes-Schalter vorhanden (V); Video-/KI-/API-Limits, Add-ons, Einführungs-/Bestandspreise: OFFEN.
 
 ### 34 Sicherheit
