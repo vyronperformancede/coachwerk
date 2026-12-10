@@ -6,6 +6,8 @@ export interface NavItem {
   icon: string;
   /** Benötigte Berechtigung (Owner hat alle). */
   permission?: string;
+  /** Zähler-Badge (z. B. ungelesene Nachrichten), wird im Layout gesetzt. */
+  badge?: number;
 }
 
 /**
@@ -17,6 +19,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/kunden", label: "nav.clients", icon: "Users" },
   { href: "/app/training", label: "nav.training", icon: "Dumbbell" },
   { href: "/app/ernaehrung", label: "nav.nutrition", icon: "Salad" },
+  { href: "/app/nachrichten", label: "nav.messages", icon: "MessageCircle", permission: "messages.use" },
   { href: "/app/check-ins", label: "nav.checkins", icon: "ClipboardCheck", permission: "checkins.manage" },
   { href: "/app/aufgaben", label: "nav.tasks", icon: "ListChecks" },
   { href: "/app/team", label: "nav.team", icon: "UsersRound", permission: "team.view" },
@@ -25,6 +28,7 @@ export const coachNav: NavItem[] = [
 
 export const clientNav: NavItem[] = [
   { href: "/kunde", label: "nav.home", icon: "Home" },
+  { href: "/kunde/nachrichten", label: "nav.messages", icon: "MessageCircle" },
   { href: "/kunde/training", label: "nav.workout", icon: "Dumbbell" },
   { href: "/kunde/ernaehrung", label: "nav.nutrition", icon: "Salad" },
   { href: "/kunde/fortschritt", label: "nav.progress", icon: "TrendingUp" },

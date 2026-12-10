@@ -105,7 +105,7 @@ export async function addProgressPhotoAction(input: { fileId: string; view: stri
   if (!parsed.success) return { ok: false, error: "errors.validation" };
   const supabase = await createClient();
   const { data: file } = await supabase.from("files").select("client_id, organization_id").eq("id", parsed.data.fileId).maybeSingle();
-  if (!file) return { ok: false, error: "errors.forbidden" };
+  if (!file?.client_id) return { ok: false, error: "errors.forbidden" };
   const { error } = await supabase.from("progress_photos").insert({
     organization_id: file.organization_id, client_id: file.client_id, file_id: parsed.data.fileId, view: parsed.data.view,
     custom_label: parsed.data.view === "custom" ? parsed.data.label || null : null, taken_on: parsed.data.takenOn, created_by: user.id,

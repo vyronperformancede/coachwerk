@@ -24,6 +24,7 @@
 | Secrets | Nur über Umgebungsvariablen; `.env*` in `.gitignore`. `.env.test` enthält ausschließlich die öffentlich dokumentierten Supabase-Entwicklungsschlüssel |
 | Super-Admin | Kein pauschaler Datenzugriff (getestet) |
 | Datei-Uploads | Route `/api/files/upload`: Same-Origin-Prüfung (CSRF), Rate Limit 30/min, Rollen-/Zweck-Whitelist, Typ per Magic Bytes (Content-Type/Endung werden ignoriert), Größenlimits je Typ, Bilder via sharp neu kodiert (entfernt EXIF und eingebettete Inhalte, Pixel-Limit gegen Dekompressionsbomben), privater Bucket mit MIME-Whitelist, Storage-Policies über Metadaten (getestet) |
+| Nachrichten | Senden nur über Server-Action mit Zod-Validierung und Rate Limit (60/min je Nutzer) **und** RLS (`can_post_message`); Trigger prüft Antwort-Ziel (gleiche Unterhaltung), Anhang (eigener, fertiger Upload dieser Unterhaltung, Typ passend, einmalig) und Verknüpfung (Lesezugriff des Absenders); keine UPDATE/DELETE-Rechte für API-Rollen, Bearbeiten/Löschen per RPC; Moderationslöschung im Audit-Log (ohne Inhalt); Realtime-Abos unterliegen RLS (getestet) |
 | Datei-Abruf | `/api/files/[id]`: RLS-Prüfung, 120-s-Signed-URL, `no-store` |
 
 ## Offen / geplant

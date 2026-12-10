@@ -497,3 +497,71 @@ test("Gewohnheiten und Cardio: Coach plant, Kunde erfasst", async ({ page }, inf
   await expect(history.getByText("30 min · 5 km · 10 km/h")).toBeVisible();
   await expect(page.getByTestId("activity-week")).toContainText("1 Aktivitäten · 30 min");
 });
+
+test("Nachrichten: Coach schreibt, Kunde antwortet mit Bild, Suche und Bearbeiten", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==", "base64");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto("/app/nachrichten/einstellungen");
+  await page.getByLabel("Titel").fill("Gruß");
+  await page.getByLabel("Text", { exact: true }).fill("Danke für dein Update!");
+  await page.getByRole("button", { name: "Baustein anlegen" }).click();
+  await expect(page.getByText("Baustein gespeichert.")).toBeVisible();
+
+  await page.goto("/app/kunden?q=Erika");
+  await page.getByRole("link", { name: /Erika Beispiel/ }).click();
+  await page.getByRole("button", { name: "Nachricht schreiben" }).click();
+  await expect(page).toHaveURL(/\/app\/nachrichten\/[0-9a-f-]{36}$/);
+  const composer = page.getByLabel("Nachricht", { exact: true });
+  await composer.fill("Hallo Erika, wie lief die Woche?");
+  await composer.press("Enter");
+  const log = page.getByRole("log");
+  await expect(log.getByText("Hallo Erika, wie lief die Woche?")).toBeVisible();
+  // Textbaustein einfügen und senden
+  await page.getByRole("button", { name: "Textbaustein einfügen" }).click();
+  await page.getByRole("button", { name: /Gruß/ }).click();
+  await expect(composer).toHaveValue("Danke für dein Update!");
+  await page.getByRole("button", { name: "Senden" }).click();
+  await expect(log.getByText("Danke für dein Update!")).toBeVisible();
+  // Bearbeiten
+  const own = log.locator("[id^=msg-]", { hasText: "Danke für dein Update!" });
+  await own.getByRole("button", { name: "Aktionen für diese Nachricht" }).click();
+  await page.getByRole("menuitem", { name: "Bearbeiten" }).click();
+  await composer.fill("Danke für dein ausführliches Update!");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(log.getByText("Danke für dein ausführliches Update!")).toBeVisible();
+  await expect(log.locator("[id^=msg-]", { hasText: "Danke für dein ausführliches Update!" }).getByText("bearbeitet")).toBeVisible();
+
+  // Kunde (Smartphone): Ungelesen-Badge, Antwort, Bild
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/nachrichten");
+  await expect(page.getByLabel("Hauptnavigation").getByText("2 ungelesen")).toBeAttached();
+  await page.getByRole("link", { name: /Hallo Erika|Danke/ }).first().click();
+  const clientLog = page.getByRole("log");
+  await expect(clientLog.getByText("Hallo Erika, wie lief die Woche?")).toBeVisible();
+  const first = clientLog.locator("[id^=msg-]", { hasText: "Hallo Erika, wie lief die Woche?" });
+  await first.getByRole("button", { name: "Aktionen für diese Nachricht" }).click();
+  await page.getByRole("menuitem", { name: "Antworten" }).click();
+  await expect(page.getByText(/Antwort an/)).toBeVisible();
+  await page.getByLabel("Nachricht", { exact: true }).fill("Super, alle Einheiten geschafft!");
+  await page.getByRole("button", { name: "Senden" }).click();
+  const reply = clientLog.locator("[id^=msg-]", { hasText: "Super, alle Einheiten geschafft!" });
+  await expect(reply).toBeVisible();
+  await expect(reply.getByText("Hallo Erika, wie lief die Woche?")).toBeVisible();
+  await page.locator("input[type=file]").setInputFiles({ name: "bild.png", mimeType: "image/png", buffer: png });
+  await expect(clientLog.getByRole("img", { name: "Bild aus dem Chat" })).toBeVisible();
+
+  // Coach: Suche und Lesestatus
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto("/app/nachrichten?q=Einheiten");
+  await expect(page.getByText("Super, alle Einheiten geschafft!")).toBeVisible();
+  await page.getByRole("link", { name: /Super, alle Einheiten geschafft!/ }).click();
+  await expect(page.getByRole("log").getByText("Gelesen")).toBeVisible();
+});

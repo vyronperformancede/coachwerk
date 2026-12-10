@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, Settings, ShieldCheck, TrendingUp, Users, UsersRound, X } from "lucide-react";
+import { Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, Settings, ShieldCheck, TrendingUp, Users, UsersRound, X } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/feedback";
@@ -10,7 +10,7 @@ import { cn } from "@/components/ui/cn";
 import type { NavItem } from "./nav-config";
 import { brand } from "@/config/brand";
 
-const icons = { Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, Users, UsersRound } as const;
+const icons = { MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, Users, UsersRound } as const;
 
 function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -29,7 +29,13 @@ function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => 
                 active ? "bg-surface-2 text-fg" : "text-fg-2 hover:bg-surface hover:text-fg",
               )}>
               <Icon className={cn("size-[18px]", active ? "text-gold" : "")} aria-hidden />
-              {t(item.label)}
+              <span className="flex-1">{t(item.label)}</span>
+              {item.badge ? (
+                <span className="min-w-5 rounded-full bg-gold px-1.5 text-center text-xs font-semibold leading-5 text-on-gold">
+                  <span aria-hidden>{item.badge > 99 ? "99+" : item.badge}</span>
+                  <span className="sr-only"> {t("messages.unread", { count: item.badge })}</span>
+                </span>
+              ) : null}
             </Link>
           </li>
         );

@@ -13,6 +13,7 @@ import { ClientForm } from "@/components/clients/client-form";
 import { ClientStatusBadge } from "@/components/clients/status-badge";
 import { TaskList } from "@/components/tasks/task-list";
 import { NewTaskForm } from "@/components/tasks/new-task-form";
+import { openStaffChatAction } from "@/server/messaging-actions";
 import { deleteNoteAction, setClientStatusAction, updateClientAction } from "../actions";
 import { NoteForm } from "./note-form";
 import { InvitePanel } from "./invite-panel";
@@ -62,6 +63,12 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
+        {permissions.has("messages.use") && client.user_id && (
+          <form action={openStaffChatAction}>
+            <input type="hidden" name="clientId" value={client.id} />
+            <Button type="submit" variant="secondary">{t("messages.openChat")}</Button>
+          </form>
+        )}
         {permissions.has("progress.view") && <ButtonLink href={`/app/kunden/${client.id}/fortschritt`} variant="secondary">{t("progress.open")}</ButtonLink>}
         {canManage && (
           <form action={setClientStatusAction} className="flex gap-2">

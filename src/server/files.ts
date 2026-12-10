@@ -13,7 +13,10 @@ export interface StoreInput {
   supabase: SupabaseClient<Database>;
   userId: string;
   organizationId: string;
-  clientId: string;
+  /** Kundenbezogene Datei … */
+  clientId?: string | null;
+  /** … oder Chat-Anhang (dann purpose = "message") */
+  conversationId?: string | null;
   purpose: FilePurpose;
   file: File;
   /** erlaubte Dateiarten; bei "audio" werden WebM/MP4-Container als Audio behandelt */
@@ -30,6 +33,7 @@ export type StoreResult = { ok: true; id: string; mime: string } | { ok: false; 
  */
 export async function storeClientFile(input: StoreInput): Promise<StoreResult> {
   const { supabase, file } = input;
+  if (Boolean(input.clientId) === Boolean(input.conversationId)) return { ok: false, error: "errors.validation" };
   if (!(file instanceof File) || file.size === 0) return { ok: false, error: "files.errorEmpty" };
   if (file.size > Math.max(...input.allow.map((k) => MAX_BYTES[k]))) return { ok: false, error: "files.errorTooLarge" };
   let bytes = new Uint8Array(await file.arrayBuffer());
@@ -58,9 +62,11 @@ export async function storeClientFile(input: StoreInput): Promise<StoreResult> {
   }
 
   const id = randomUUID();
-  const path = `${input.organizationId}/${input.clientId}/${input.purpose}/${id}.${sniffed.ext}`;
+  const path = input.conversationId
+    ? `${input.organizationId}/conversations/${input.conversationId}/${id}.${sniffed.ext}`
+    : `${input.organizationId}/${input.clientId}/${input.purpose}/${id}.${sniffed.ext}`;
   const meta = await supabase.from("files").insert({
-    id, organization_id: input.organizationId, client_id: input.clientId, uploaded_by: input.userId,
+    id, organization_id: input.organizationId, client_id: input.clientId ?? null, conversation_id: input.conversationId ?? null, uploaded_by: input.userId,
     purpose: input.purpose, path, mime_type: sniffed.mime, size_bytes: bytes.length, width, height,
   });
   if (meta.error) return { ok: false, error: "errors.forbidden" };

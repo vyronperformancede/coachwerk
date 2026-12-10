@@ -16,6 +16,7 @@ PostgreSQL (Supabase). Alle Änderungen ausschließlich über `supabase/migratio
 | `20261210000710_checkins.sql` | Check-in-Vorlagen + Fragen, Zeitpläne, Check-ins (Fragen-Snapshot, Status), Antworten, Anhänge, Feedback; RPCs `save_checkin_template`, `request_checkin`, `sync_due_checkins`, `submit_checkin`, `generate_due_checkins` (nur service_role) |
 | `20261210000800_progress.sql` | Eigene Messwert-Definitionen, Messwerte (Quelle manuell/Check-in/Import, Methode), Ziele, Fortschrittsbilder (Veröffentlichungs-Einwilligung), Trigger Check-in → Messwerte |
 | `20261210000900_habits_activities.sql` | Gewohnheiten, Protokoll, Coach-Kommentare, Aktivitäten (Planung durch Team, Durchführung durch Kunde – per Trigger getrennt) |
+| `20261210001000_messaging.sql` | Unterhaltungen (direkt/Gruppe/Ankündigung), Mitglieder (Anzeigename-Snapshot), Lesestand, Nachrichten (Antwort, Anhang, Verknüpfung, System), Textbausteine, Einstellungen (Geschäftszeiten, Abwesenheit, Willkommen); `files` um Unterhaltungen erweitert; RPCs `ensure_direct_conversation`, `create_group_conversation`, `update_conversation`, `add_conversation_members`, `remove_conversation_member`, `edit_message`, `delete_message`, `mark_conversation_read`, `set_conversation_muted`, `my_unread_counts`; Realtime-Publikation für `messages` |
 | `20261210000600_nutrition.sql` | Lebensmittel (Org/kundeneigen, Quelle), Rezepte + Zutaten, Ernährungspläne + Versionen, Tagestypen, Mahlzeiten, Einträge (mit Alternativen), Zuweisungen, Protokoll (Nährwert-Snapshots), Wasser, Coach-Feedback, Einstellungen (Allergien nur mit Einwilligung), Favoriten, gespeicherte Mahlzeiten, RPCs für Versionierung |
 
 ```bash
@@ -37,7 +38,7 @@ supabase db push --linked   # Produktion (nach Review, siehe DEPLOYMENT.md)
 - **Indizes** auf allen Filter-/Join-Spalten (`organization_id, status`, Zuweisungen, Aufgaben nach Fälligkeit, GIN auf Tags).
 - **Audit-Log** append-only, nur über `private.write_audit` bzw. `log_event()` beschreibbar, keine Inhaltsdaten.
 
-## Entitäten (Stand Phase 6)
+## Entitäten (Stand Phase 7)
 
 Umgesetzt: Users (auth.users), Profiles, Organizations, OrganizationMembers, Roles (Enum `org_role`), Permissions,
 RolePermissions, MemberPermissionOverrides, Clients, CoachClientAssignments, ClientNotes, ClientGroups,
@@ -47,7 +48,7 @@ Exercises, ExerciseMedia, ExerciseAlternatives, WorkoutPrograms (inkl. Vorlagen 
 WorkoutWeeks, WorkoutDays, WorkoutExercises, ProgramAssignments, WorkoutSessions, WorkoutSets, PersonalRecords,
 Foods, Recipes, RecipeIngredients, NutritionPlans, NutritionPlanVersions, NutritionDays, Meals, MealItems,
 NutritionAssignments, NutritionLogs, WaterLogs, NutritionFeedback, ClientNutritionSettings, FoodFavorites, SavedMeals,
-Files (= Attachments), CheckInTemplates, CheckInQuestions, CheckInSchedules, CheckIns, CheckInAnswers, CheckInAttachments, CheckInFeedback, ProgressMetricDefinitions, BodyMeasurements, Goals, ProgressPhotos, Habits, HabitLogs, HabitComments, Activities.
+Files (= Attachments), CheckInTemplates, CheckInQuestions, CheckInSchedules, CheckIns, CheckInAnswers, CheckInAttachments, CheckInFeedback, ProgressMetricDefinitions, BodyMeasurements, Goals, ProgressPhotos, Habits, HabitLogs, HabitComments, Activities, Conversations, ConversationMembers, ConversationReads, Messages, MessageSnippets, MessagingSettings.
 
 Besonderheiten:
 - **Versionierung (Training/Ernährung):** Struktur wird nur in Entwürfen über `save_*_structure` ersetzt; veröffentlichte Versionen sind unveränderlich (`version_not_draft`). Kunden sehen nur veröffentlichte Versionen zugewiesener Pläne. Gültige Version für ein Datum: `program_version_on` / `nutrition_version_on`.
@@ -55,9 +56,10 @@ Besonderheiten:
 - **Offline-Idempotenz:** `workout_sessions`, `workout_sets`, `nutrition_logs` nutzen clientseitig erzeugte UUIDs (Upsert).
 - **Check-ins:** Fragen werden beim Erstellen als Snapshot gespeichert (Vorlagenänderungen wirken nur auf künftige Check-ins). Antworten schreibt nur der Kunde über `submit_checkin` (Validierung gegen den Snapshot: Pflicht, Typ, Wertebereich, Auswahl, eigene Dateien); das Team ändert nur Status/Rücksprache. Antworten mit `metric_key` (z. B. `weight`, `waist`) sind für das Fortschrittsmodul indiziert.
 - **Dateien:** Metadatenzeile zuerst (RLS prüft Kundenzugriff), danach Upload; Storage-Policies erlauben Lesen/Schreiben nur über passende `files`-Zeilen. Pfad `<org>/<kunde>/<zweck>/<id>.<ext>` per Check-Constraint erzwungen.
+- **Nachrichten:** Zugriff nur über aktive Mitgliedschaft (`private.is_conversation_member`): Kunden über ihre Kundenakte, Team zusätzlich mit `messages.use` und – im Direktchat – aktuellem Kundenzugriff. Nachrichten sind für API-Rollen nicht änderbar; Bearbeiten/Löschen nur per RPC. Systemnachrichten (Willkommen/Abwesenheit) erzeugen nur Trigger/RPCs. Lesebestätigungen liegen in `conversation_reads` (für andere nur sichtbar, wenn aktiviert). Chat-Anhänge: `files.conversation_id`, Pfad `<org>/conversations/<id>/<file>.<ext>`.
 - **Nährwerte:** pro 100 g/ml, `NULL` = unbekannt; Summen werden als unvollständig gekennzeichnet.
 
-Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md): Conversations/Messages,
+Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md):
 Appointments/Availability, Leads, CoachingPackages/Contracts, Documents, Notifications, SubscriptionPlans/Subscriptions/
 Entitlements, Stripe*, CoachingPayments, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
 

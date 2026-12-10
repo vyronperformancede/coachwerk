@@ -18,7 +18,7 @@ Wahrscheinlich erforderlich: systematische Verarbeitung von Gesundheitsdaten (Ar
 Betroffener auf einer Plattform. Empfehlung: DSFA vor Livegang durchführen (VYRON für die Plattform; Coaches ggf. für
 ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 
-## Umgesetzt (Phasen 1–5)
+## Umgesetzt (Phasen 1–7)
 
 - Mandantentrennung auf Datenbankebene, rollenbasierte Rechte, Trennung interner/kundensichtbarer Notizen
 - Versionierte Einwilligungsdokumente (`consent_documents`) und Einwilligungsnachweise (`consent_records`, mit Widerrufszeitpunkt)
@@ -34,13 +34,16 @@ ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 - Check-ins: alle Angaben freiwillig, sofern der Coach sie nicht als Pflicht markiert; keine automatischen Bewertungen oder Diagnosen (Hinweis im Coach-Bereich). Nur der Kunde und zugeordnete Coaches mit Check-in-Recht sehen Check-ins
 - Dateien (Fortschrittsbilder, Anhänge, Audio-/Video-Feedback): privater Bucket, Abruf nur über kurzlebige Signed URLs (120 s) nach Rechteprüfung, keine öffentlichen Links; Bilder werden neu kodiert, EXIF/GPS-Metadaten entfernt; Dateinamen enthalten nur IDs
 - Fortschrittsbilder: Veröffentlichung nur mit separater, freiwilliger, jederzeit widerrufbarer Einwilligung des Kunden (DB-seitig nur vom Kunden setzbar); keine automatische Verwendung für Marketing. Körperfettanteil wird nie berechnet, nur mit Angabe der Messmethode gespeichert
+- Nachrichten: nur Mitglieder einer Unterhaltung lesen sie; Super-Admins haben keinen Zugriff; bei Coach-Wechsel verliert der bisherige Coach den Zugriff auf den Direktchat. In Gruppen sehen Mitglieder nur Vorname und Anfangsbuchstaben des Nachnamens der anderen Kunden (Hinweis beim Anlegen). Gelöschte Nachrichten werden inhaltlich entfernt (Text, Anhang inkl. Datei, Verknüpfung); nur ein Platzhalter bleibt. Lesebestätigungen pro Unterhaltung abschaltbar. Suchbegriffe werden nur als URL-Parameter der eigenen Sitzung verwendet und nicht protokolliert
 - Datenexport enthält Check-ins, Antworten und Feedback
 - Open Food Facts: übertragen wird nur der Barcode bzw. Suchbegriff (serverseitig, ohne Personenbezug). Datenquelle wird angezeigt (ODbL-Hinweis)
 
 ## Offen
 
 - Messwerte, Ziele und Fortschrittsbilder in den JSON-Datenexport aufnehmen (CSV-Export der Messwerte ist vorhanden)
-- Löschung verwaister Dateien (hochgeladen, aber nie eingereicht) per Job
+- Löschung verwaister Dateien (hochgeladen, aber nie eingereicht) per Job – gilt auch für Chat-Anhänge und für Speicherobjekte gelöschter Kunden/Unterhaltungen
+- Nachrichten in den JSON-Datenexport aufnehmen; Aufbewahrungsfristen für Chats festlegen ⚖️
+- Push-/E-Mail-Benachrichtigungen ohne Nachrichteninhalt (nur „Neue Nachricht“) mit Phase 22/27
 
 - Einwilligungsabfrage für Gesundheitsdaten im Kunden-Onboarding (Anamnese-Modul)
 - ⚖️ Open-Food-Facts-Lizenz (ODbL, Share-Alike für abgeleitete Datenbanken) vor Produktivbetrieb prüfen: übernommene Produkte werden organisationsintern gespeichert

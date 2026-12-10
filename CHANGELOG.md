@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] – Phase 7: Nachrichten (2026-12-10)
+
+### Hinzugefügt
+- Direktchats Kunde ↔ zugewiesene Coaches, Gruppenchats und Ankündigungskanäle
+- Text, Sprachnachrichten, Bilder, Videos, PDFs; Verknüpfung mit Trainingsplan, Ernährungsplan oder Check-in
+- Antworten, Bearbeiten/Löschen nach festen Regeln (24 h, Moderation durch Inhaber), Ungelesen-Zähler, Stummschalten, Suche, Lesebestätigungen, Archiv
+- Textbausteine, Willkommensnachricht, Abwesenheitsnotiz, Geschäftszeiten
+- Echtzeit über Supabase Realtime mit Polling-Rückfallebene
+- 13 RLS-Tests, E2E-Ablauf Nachrichten
+
+### Geändert
+- Dateiablage: Dateien gehören entweder zu einem Kunden oder zu einer Unterhaltung (`files.conversation_id`, Pfad `<org>/conversations/<id>/…`)
+
 ## [Unreleased] – Phase 6: Gewohnheiten und Aktivitäten (2026-12-10)
 
 ### Hinzugefügt

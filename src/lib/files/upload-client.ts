@@ -1,11 +1,13 @@
 /** Browser-Helfer: lädt eine Datei über /api/files/upload hoch (Prüfung serverseitig). */
-export type UploadScope = "progress_photo" | "checkin_image" | "checkin_file" | "checkin_feedback_audio" | "checkin_feedback_video";
+export type UploadScope = "progress_photo" | "checkin_image" | "checkin_file" | "checkin_feedback_audio" | "checkin_feedback_video"
+  | "message_image" | "message_file" | "message_audio" | "message_video";
 
-export async function uploadFile(file: Blob, scope: UploadScope, clientId?: string, filename = "upload"): Promise<{ id: string; mime: string } | { error: string }> {
+/** `target`: Kunden-ID (Kundendateien) bzw. Unterhaltungs-ID (Scopes message_*). */
+export async function uploadFile(file: Blob, scope: UploadScope, target?: string, filename = "upload"): Promise<{ id: string; mime: string } | { error: string }> {
   const form = new FormData();
   form.append("file", file, filename);
   form.append("scope", scope);
-  if (clientId) form.append("clientId", clientId);
+  if (target) form.append(scope.startsWith("message_") ? "conversationId" : "clientId", target);
   try {
     const res = await fetch("/api/files/upload", { method: "POST", body: form, credentials: "same-origin" });
     const body = (await res.json().catch(() => ({}))) as { id?: string; mime?: string; error?: string };

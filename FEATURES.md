@@ -56,6 +56,13 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Kunde hakt heute ab oder trägt Werte ein, sieht Wochenansicht und Kommentare; ermutigende Texte, keine Bestrafung
 - Coach plant Cardio-Einheiten mit Ziel-Dauer/-Distanz und Hinweis; Kunde trägt sie als erledigt ein, lässt sie aus oder erfasst eigene Aktivitäten (Dauer, Distanz, Geschwindigkeit, Herzfrequenz manuell, Belastungsempfinden, Schritte, Notizen)
 
+## Nachrichten
+- Direktchat je Kunde mit den zugewiesenen Coaches (aus der Kundenakte oder vom Kunden gestartet), Gruppenchats und Ankündigungskanäle
+- Text, Sprachnachrichten, Bilder, Videos, PDFs, Verknüpfung mit Trainingsplan, Ernährungsplan oder Check-in
+- Antworten mit Zitat, Bearbeiten (24 h), Löschen, Ungelesen-Zähler, Stummschalten, Suche, Lesebestätigungen, Archiv, Mitglieder verwalten
+- Textbausteine (privat oder Team), Willkommensnachricht, Abwesenheitsnotiz, Geschäftszeiten
+- Neue Nachrichten erscheinen live (Realtime) bzw. spätestens nach 20 s
+
 ## Kunden-App
 - Check-ins: offene Check-ins auf der Startseite, mobil ausfüllen mit Fotos und Dateien, Entwurf speichern, bis zur Prüfung änderbar, Gesprächswunsch, Historie mit Coach-Feedback (Text, Audio, Video)
 - Ernährung: Tagesprotokoll nach Mahlzeiten mit Zielvergleich, Mahlzeit aus dem Plan übernehmen, Suche, Favoriten, zuletzt verwendet, Barcode-Scanner, eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten, Wasser, Wochenübersicht, Coach-Feedback, Einkaufsliste
