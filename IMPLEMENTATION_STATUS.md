@@ -2,7 +2,7 @@
 
 Legende: ✅ fertig und getestet · 🟡 teilweise · ⏳ nicht begonnen · 🔑 externe Zugangsdaten nötig · ⚖️ rechtliche Prüfung nötig
 
-Stand: 2026-12-11 (Ende Phase 2: Training)
+Stand: 2026-12-10 (Ende Phase 2: Training)
 
 | # | Phase (Spezifikation §45) | Status | Anmerkungen |
 |---|---|---|---|

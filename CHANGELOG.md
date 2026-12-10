@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] – Phase 2: Training (2026-12-11)
+## [Unreleased] – Phase 2: Training (2026-12-10)
 
 ### Hinzugefügt
 - Übungsbibliothek (260 eigene Übungen), eigene Übungen mit Video-Link
