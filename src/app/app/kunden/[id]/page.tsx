@@ -78,6 +78,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         )}
         {permissions.has("calendar.manage") && <ButtonLink href={`/app/kalender/neu?kunde=${client.id}`} variant="secondary">{t("calendar.newAppointment")}</ButtonLink>}
         {permissions.has("progress.view") && <ButtonLink href={`/app/kunden/${client.id}/fortschritt`} variant="secondary">{t("progress.open")}</ButtonLink>}
+        {permissions.has("progress.view") && features.has("reports") && <ButtonLink href={`/app/kunden/${client.id}/bericht`} variant="secondary">{t("reports.client.link")}</ButtonLink>}
         {canManage && (
           <form action={setClientStatusAction} className="flex gap-2">
             <input type="hidden" name="id" value={client.id} />

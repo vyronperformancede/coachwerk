@@ -90,6 +90,11 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Rechnungen mit fortlaufender Nummer und Druckansicht (Vorlage, steuerlich zu prüfen)
 - Online-Zahlung über das eigene Stripe-Konto des Coaches (vorbereitet, noch nicht freigeschaltet)
 
+## Statistiken und Berichte
+- Kundenentwicklung, Kündigungsquote, Kundenbindung, Coaching-Dauer, Einnahmen, Check-in-Quote, Trainings- und Aufgabenbeteiligung, Termine, Teamübersicht
+- Zeitraum frei wählbar, Monatsverlauf, CSV-Export und Druck/PDF
+- Kundenberichte als Wochen-, Monats- oder Abschlussbericht – auch für Kunden selbst
+
 ## Bibliothek
 - Leitfäden, PDFs, Rezeptbücher, FAQ, Artikel, Videos und externe Links an einem Ort, mit Kategorien, Tags und Suche
 - Gezielt freigeben: alle Kunden, einzelne Kunden, Kundengruppen oder nur intern für das Team – auch zeitgesteuert

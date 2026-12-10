@@ -639,6 +639,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_status_events": {
+                  Row: {
+                    "changed_at": string,"client_id": string,"from_status": Database["public"]['Enums']["client_status"] | null,"id": number,"organization_id": string,"to_status": Database["public"]['Enums']["client_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "changed_at"?: string,"client_id": string,"from_status"?: Database["public"]['Enums']["client_status"] | null,"id"?: never,"organization_id": string,"to_status": Database["public"]['Enums']["client_status"]
+                  }
+                  Update: {
+                    "changed_at"?: string,"client_id"?: string,"from_status"?: Database["public"]['Enums']["client_status"] | null,"id"?: never,"organization_id"?: string,"to_status"?: Database["public"]['Enums']["client_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_status_events_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_status_events_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"clients": {
                   Row: {
                     "archived_at": string | null,"avatar_path": string | null,"client_number": number,"coaching_end": string | null,"coaching_start": string | null,"created_at": string,"created_by": string | null,"custom_fields": NonNullable<Json>,"email": string | null,"first_name": string,"follow_up_at": string | null,"goals": string | null,"id": string,"is_demo": boolean,"last_activity_at": string | null,"last_name": string,"organization_id": string,"package_id": string | null,"phone": string | null,"status": Database["public"]['Enums']["client_status"],"tags": (string)[],"training_experience": string | null,"updated_at": string,"user_id": string | null
@@ -2788,6 +2814,9 @@ isOneToOne: false
 "client_cancel_appointment":
 { Args: { "p_id": string,"p_reason"?: string }; Returns: undefined
                            },
+"client_report":
+{ Args: { "p_client": string,"p_from": string,"p_to": string }; Returns: Json
+                           },
 "client_reschedule_appointment":
 { Args: { "p_id": string,"p_start": string }; Returns: undefined
                            },
@@ -2896,6 +2925,9 @@ isOneToOne: false
                            },
 "nutrition_version_on":
 { Args: { "p_date": string,"p_plan": string }; Returns: string
+                           },
+"org_report":
+{ Args: { "p_from": string,"p_org": string,"p_to": string }; Returns: Json
                            },
 "payment_stats":
 { Args: { "p_from": string,"p_org": string,"p_to": string }; Returns: Json

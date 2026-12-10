@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
 import { PageHeader } from "@/components/ui/feedback";
+import { ButtonLink } from "@/components/ui/button";
+import { loadOrgFeatures } from "@/server/billing";
 import { ProgressView } from "@/components/progress/progress-view";
 
 export const metadata: Metadata = { title: "Fortschritt" };
@@ -10,9 +12,11 @@ export default async function MyProgressPage({ searchParams }: PageProps<"/kunde
   const { clientId, membership } = await requireClient();
   const sp = await searchParams;
   const { t } = await getT();
+  const features = await loadOrgFeatures(membership.organizationId);
   return (
     <>
-      <PageHeader title={t("progress.title")} description={t("progress.subtitle")} />
+      <PageHeader title={t("progress.title")} description={t("progress.subtitle")}
+        actions={features.has("reports") && <ButtonLink href="/kunde/bericht" variant="secondary">{t("reports.client.ownTitle")}</ButtonLink>} />
       <ProgressView clientId={clientId} orgId={membership.organizationId} mode="client" basePath="/kunde/fortschritt" reportPath="/kunde/fortschritt/bericht"
         params={{ metric: sp.metric as string | undefined, range: sp.range as string | undefined, gran: sp.gran as string | undefined }} canEdit canDefine={false} />
     </>

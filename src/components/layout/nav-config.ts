@@ -29,6 +29,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/check-ins", label: "nav.checkins", icon: "ClipboardCheck", permission: "checkins.manage" },
   { href: "/app/aufgaben", label: "nav.tasks", icon: "ListChecks" },
   { href: "/app/bibliothek", label: "nav.library", icon: "BookOpen" },
+  { href: "/app/statistiken", label: "nav.reports", icon: "BarChart3", permission: "reports.view", feature: "analytics" },
   { href: "/app/automatisierungen", label: "nav.automations", icon: "Workflow", permission: "automations.manage", feature: "automations" },
   { href: "/app/team", label: "nav.team", icon: "UsersRound", permission: "team.view" },
   { href: "/app/einstellungen", label: "nav.settings", icon: "Settings" },

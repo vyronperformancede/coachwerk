@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Phase 24: Statistiken und Berichte (2026-12-10)
+
+### Hinzugefügt
+- Statistikseite mit Kunden-, Umsatz-, Beteiligungs-, Termin- und Teamkennzahlen, Monatsentwicklung, Zeitraumwahl, CSV-Export und Druckansicht
+- Statusverlauf der Kunden als Grundlage für Kündigungsquote und Kundenbindung
+- Kundenbericht (Wochen-, Monats-, Abschlussbericht) für Coach und Kunde
+- 6 RLS-/Integrationstests, 2 Unit-Tests, E2E-Ablauf Statistiken
+
 ## [Unreleased] – Phase 23: Dokumentenbibliothek (2026-12-10)
 
 ### Hinzugefügt

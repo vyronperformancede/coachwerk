@@ -978,3 +978,37 @@ test("Bibliothek: PDF mit Lesebestätigung, interner Artikel, Kunde bestätigt",
   await page.goto(itemUrl);
   await expect(page.getByTestId("library-reads").getByRole("listitem").filter({ hasText: "Erika Beispiel" }).getByText("Bestätigt", { exact: true })).toBeVisible();
 });
+
+test("Statistiken: Kennzahlen, Zeitraum, CSV und Kundenbericht", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.getByRole("link", { name: "Statistiken" }).first().click();
+  await expect(page.getByRole("heading", { name: "Statistiken" })).toBeVisible();
+  await expect(page.getByText("Kunden gesamt")).toBeVisible();
+  await expect(page.getByText("Einnahmen (bezahlt)")).toBeVisible();
+  await expect(page.getByTestId("report-monthly")).toBeVisible();
+  await page.getByRole("link", { name: "Dieses Jahr" }).click();
+  await expect(page).toHaveURL(/zeitraum=jahr/);
+  const csv = await page.request.get("/app/statistiken/export?zeitraum=30");
+  expect(csv.status()).toBe(200);
+  expect(await csv.text()).toContain("clients.total");
+
+  // Kundenbericht (Abschlussbericht) mit Trainingsdaten aus dem Workout-Test
+  await page.goto("/app/kunden?q=Erika");
+  await page.getByRole("link", { name: /Erika Beispiel/ }).click();
+  await page.getByRole("link", { name: "Bericht", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Kundenbericht" })).toBeVisible();
+  await page.getByRole("link", { name: "Abschlussbericht (gesamtes Coaching)" }).click();
+  await expect(page.getByTestId("report-muscles").getByText("Brust")).toBeVisible();
+
+  await page.context().clearCookies();
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/fortschritt");
+  await page.getByRole("link", { name: "Mein Bericht" }).click();
+  await expect(page.getByRole("heading", { name: "Mein Bericht" })).toBeVisible();
+  // Kunden kommen nicht an die Organisationsstatistik
+  const denied = await page.request.get("/app/statistiken/export?zeitraum=30");
+  expect(denied.status()).toBe(401);
+});
