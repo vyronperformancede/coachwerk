@@ -15,6 +15,9 @@ export function stripeConfig() {
     liveKeyBlocked: isLive && !allowLive,
     webhookConfigured: /^whsec_/.test(process.env.STRIPE_WEBHOOK_SECRET ?? ""),
     allowLive,
+    // Eigene Kundenportal-Konfiguration (bpc_…). Ohne Angabe nutzt Stripe die Standardkonfiguration des Kontos –
+    // in einem mit anderen Produkten geteilten Konto zeigt das Portal sonst deren Titel und Links.
+    portalConfiguration: /^bpc_[A-Za-z0-9]+$/.test(process.env.STRIPE_PORTAL_CONFIGURATION_ID ?? "") ? process.env.STRIPE_PORTAL_CONFIGURATION_ID! : undefined,
   };
 }
 
