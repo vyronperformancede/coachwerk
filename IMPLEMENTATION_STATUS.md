@@ -101,3 +101,4 @@ Details und Status je Punkt: [docs/erweiterung/FUNKTIONSMATRIX.md](docs/erweiter
 | 7a | Personal-Training-Live-Modus: mehrere Athleten, Plan-Tage, Satzpausen-Timer, offline mit Auto-Sync, Tablet-Ansicht | ✅ (Unit, RLS, E2E inkl. axe/Tablet) |
 | 7b | Coach-Website `/coach/<slug>`: Profil, Bilder (WebP, ohne Metadaten), Pakete, Bewerbung, Kontaktformular → CRM, SEO/noindex, eigenes Impressum/Datenschutz; eigene Domain offen (EXT) | ✅ (RLS, E2E inkl. axe/Mobil) |
 | 7c | Kurse & On-Demand-Programme: Kapitel/Lektionen/Quiz, Drip, Voraussetzungen, Fortschritt, Abschlussbestätigung, Kauf über Zahlungen mit automatischer Freischaltung | ✅ (Unit, RLS, E2E inkl. axe/Mobil) |
+| 7d | Studio: Standorte, Räume, Mitarbeiterzuordnung, Gruppenstunden mit Serie/Limit/Warteliste, Anwesenheit, Statistik; QR-Check-in mit Einmal-Token und Scanner | ✅ (Unit, RLS, E2E inkl. axe/Mobil) |

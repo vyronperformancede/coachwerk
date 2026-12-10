@@ -737,6 +737,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"checkin_tokens": {
+                  Row: {
+                    "client_id": string,"created_at": string,"expires_at": string,"organization_id": string,"token_hash": string,"used_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"expires_at": string,"organization_id": string,"token_hash": string,"used_at"?: string | null
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"expires_at"?: string,"organization_id"?: string,"token_hash"?: string,"used_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checkin_tokens_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_tokens_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"checkins": {
                   Row: {
                     "call_requested": boolean,"client_id": string,"client_note": string | null,"completed_at": string | null,"created_at": string,"created_by": string | null,"due_date": string,"id": string,"needs_followup": boolean,"organization_id": string,"questions": NonNullable<Json>,"reviewed_at": string | null,"reviewed_by": string | null,"schedule_id": string | null,"status": Database["public"]['Enums']["checkin_status"],"submitted_at": string | null,"template_id": string | null,"title": string,"updated_at": string
@@ -772,6 +798,38 @@ isOneToOne: false
       columns: ["template_id"]
 isOneToOne: false
       referencedRelation: "checkin_templates"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"class_bookings": {
+                  Row: {
+                    "checked_in_at": string | null,"class_id": string,"client_id": string,"created_at": string,"id": string,"organization_id": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "checked_in_at"?: string | null,"class_id": string,"client_id": string,"created_at"?: string,"id"?: string,"organization_id": string,"status": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "checked_in_at"?: string | null,"class_id"?: string,"client_id"?: string,"created_at"?: string,"id"?: string,"organization_id"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "class_bookings_class_id_fkey"
+      columns: ["class_id"]
+isOneToOne: false
+      referencedRelation: "studio_classes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "class_bookings_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "class_bookings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
       referencedColumns: ["id"]
     }
                   ]
@@ -939,17 +997,23 @@ isOneToOne: false
                   ]
                 },"clients": {
                   Row: {
-                    "archived_at": string | null,"avatar_path": string | null,"client_number": number,"coaching_end": string | null,"coaching_start": string | null,"created_at": string,"created_by": string | null,"custom_fields": NonNullable<Json>,"email": string | null,"first_name": string,"follow_up_at": string | null,"goals": string | null,"id": string,"is_demo": boolean,"last_activity_at": string | null,"last_name": string,"organization_id": string,"package_id": string | null,"phone": string | null,"status": Database["public"]['Enums']["client_status"],"tags": (string)[],"training_experience": string | null,"updated_at": string,"user_id": string | null
+                    "archived_at": string | null,"avatar_path": string | null,"client_number": number,"coaching_end": string | null,"coaching_start": string | null,"created_at": string,"created_by": string | null,"custom_fields": NonNullable<Json>,"email": string | null,"first_name": string,"follow_up_at": string | null,"goals": string | null,"home_location_id": string | null,"id": string,"is_demo": boolean,"last_activity_at": string | null,"last_name": string,"organization_id": string,"package_id": string | null,"phone": string | null,"status": Database["public"]['Enums']["client_status"],"tags": (string)[],"training_experience": string | null,"updated_at": string,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"avatar_path"?: string | null,"client_number"?: number,"coaching_end"?: string | null,"coaching_start"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_fields"?: NonNullable<Json>,"email"?: string | null,"first_name": string,"follow_up_at"?: string | null,"goals"?: string | null,"id"?: string,"is_demo"?: boolean,"last_activity_at"?: string | null,"last_name"?: string,"organization_id": string,"package_id"?: string | null,"phone"?: string | null,"status"?: Database["public"]['Enums']["client_status"],"tags"?: (string)[],"training_experience"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                    "archived_at"?: string | null,"avatar_path"?: string | null,"client_number"?: number,"coaching_end"?: string | null,"coaching_start"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_fields"?: NonNullable<Json>,"email"?: string | null,"first_name": string,"follow_up_at"?: string | null,"goals"?: string | null,"home_location_id"?: string | null,"id"?: string,"is_demo"?: boolean,"last_activity_at"?: string | null,"last_name"?: string,"organization_id": string,"package_id"?: string | null,"phone"?: string | null,"status"?: Database["public"]['Enums']["client_status"],"tags"?: (string)[],"training_experience"?: string | null,"updated_at"?: string,"user_id"?: string | null
                   }
                   Update: {
-                    "archived_at"?: string | null,"avatar_path"?: string | null,"client_number"?: number,"coaching_end"?: string | null,"coaching_start"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_fields"?: NonNullable<Json>,"email"?: string | null,"first_name"?: string,"follow_up_at"?: string | null,"goals"?: string | null,"id"?: string,"is_demo"?: boolean,"last_activity_at"?: string | null,"last_name"?: string,"organization_id"?: string,"package_id"?: string | null,"phone"?: string | null,"status"?: Database["public"]['Enums']["client_status"],"tags"?: (string)[],"training_experience"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                    "archived_at"?: string | null,"avatar_path"?: string | null,"client_number"?: number,"coaching_end"?: string | null,"coaching_start"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_fields"?: NonNullable<Json>,"email"?: string | null,"first_name"?: string,"follow_up_at"?: string | null,"goals"?: string | null,"home_location_id"?: string | null,"id"?: string,"is_demo"?: boolean,"last_activity_at"?: string | null,"last_name"?: string,"organization_id"?: string,"package_id"?: string | null,"phone"?: string | null,"status"?: Database["public"]['Enums']["client_status"],"tags"?: (string)[],"training_experience"?: string | null,"updated_at"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "clients_home_location_id_fkey"
+      columns: ["home_location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "clients_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
@@ -2479,6 +2543,84 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"location_rooms": {
+                  Row: {
+                    "capacity": number | null,"created_at": string,"id": string,"location_id": string,"name": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "capacity"?: number | null,"created_at"?: string,"id"?: string,"location_id": string,"name": string,"organization_id": string
+                  }
+                  Update: {
+                    "capacity"?: number | null,"created_at"?: string,"id"?: string,"location_id"?: string,"name"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "location_rooms_location_id_fkey"
+      columns: ["location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "location_rooms_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"location_staff": {
+                  Row: {
+                    "location_id": string,"member_id": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "location_id": string,"member_id": string,"organization_id": string
+                  }
+                  Update: {
+                    "location_id"?: string,"member_id"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "location_staff_location_id_fkey"
+      columns: ["location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "location_staff_member_id_fkey"
+      columns: ["member_id"]
+isOneToOne: false
+      referencedRelation: "organization_members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "location_staff_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"locations": {
+                  Row: {
+                    "address": string | null,"created_at": string,"id": string,"is_active": boolean,"name": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string | null,"created_at"?: string,"id"?: string,"is_active"?: boolean,"name": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "address"?: string | null,"created_at"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "locations_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"meal_items": {
                   Row: {
                     "alternative_group": number | null,"amount": number,"food_id": string | null,"id": string,"meal_id": string,"notes": string | null,"organization_id": string,"recipe_id": string | null,"sort_order": number
@@ -3551,6 +3693,82 @@ isOneToOne: true
                   Relationships: [
                     
                   ]
+                },"studio_classes": {
+                  Row: {
+                    "cancel_hours": number,"cancelled_at": string | null,"capacity": number,"created_at": string,"created_by": string | null,"description": string | null,"ends_at": string,"id": string,"location_id": string,"organization_id": string,"room_id": string | null,"series_id": string | null,"starts_at": string,"title": string,"trainer_user_id": string | null,"updated_at": string,"waitlist": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cancel_hours"?: number,"cancelled_at"?: string | null,"capacity": number,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at": string,"id"?: string,"location_id": string,"organization_id": string,"room_id"?: string | null,"series_id"?: string | null,"starts_at": string,"title": string,"trainer_user_id"?: string | null,"updated_at"?: string,"waitlist"?: boolean
+                  }
+                  Update: {
+                    "cancel_hours"?: number,"cancelled_at"?: string | null,"capacity"?: number,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at"?: string,"id"?: string,"location_id"?: string,"organization_id"?: string,"room_id"?: string | null,"series_id"?: string | null,"starts_at"?: string,"title"?: string,"trainer_user_id"?: string | null,"updated_at"?: string,"waitlist"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "studio_classes_location_id_fkey"
+      columns: ["location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "studio_classes_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "studio_classes_room_id_fkey"
+      columns: ["room_id"]
+isOneToOne: false
+      referencedRelation: "location_rooms"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"studio_visits": {
+                  Row: {
+                    "appointment_id": string | null,"checked_in_at": string,"checked_in_by": string | null,"class_id": string | null,"client_id": string,"id": string,"location_id": string | null,"method": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "appointment_id"?: string | null,"checked_in_at"?: string,"checked_in_by"?: string | null,"class_id"?: string | null,"client_id": string,"id"?: string,"location_id"?: string | null,"method": string,"organization_id": string
+                  }
+                  Update: {
+                    "appointment_id"?: string | null,"checked_in_at"?: string,"checked_in_by"?: string | null,"class_id"?: string | null,"client_id"?: string,"id"?: string,"location_id"?: string | null,"method"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "studio_visits_appointment_id_fkey"
+      columns: ["appointment_id"]
+isOneToOne: false
+      referencedRelation: "appointments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "studio_visits_class_id_fkey"
+      columns: ["class_id"]
+isOneToOne: false
+      referencedRelation: "studio_classes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "studio_visits_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "studio_visits_location_id_fkey"
+      columns: ["location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "studio_visits_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"subscription_plans": {
                   Row: {
                     "archived_at": string | null,"contact_sales": boolean,"created_at": string,"description": string | null,"features": (string)[],"id": string,"is_public": boolean,"key": string,"max_active_clients": number | null,"max_staff": number | null,"name": string,"sort": number,"storage_mb": number | null,"updated_at": string
@@ -4203,10 +4421,16 @@ isOneToOne: false
 "book_appointment":
 { Args: { "p_host": string,"p_note"?: string,"p_start": string,"p_type": string }; Returns: string
                            },
+"book_class":
+{ Args: { "p_class": string }; Returns: string
+                           },
 "bookable_hosts":
 { Args: Record<PropertyKey, never>; Returns: {
               "display_name": string,"user_id": string
             }[]
+                           },
+"cancel_class_booking":
+{ Args: { "p_class": string }; Returns: undefined
                            },
 "cancel_contract":
 { Args: { "p_contract": string,"p_reason"?: string }; Returns: string
@@ -4234,6 +4458,11 @@ isOneToOne: false
 "claim_webhook_deliveries":
 { Args: { "p_limit"?: number }; Returns: {
               "attempts": number,"event_type": string,"id": string,"payload": Json,"secret": string,"url": string
+            }[]
+                           },
+"class_spots":
+{ Args: { "p_classes": (string)[] }; Returns: {
+              "class_id": string,"taken": number
             }[]
                            },
 "client_cancel_appointment":
@@ -4275,6 +4504,9 @@ isOneToOne: false
 { Args: { "p_course": string }; Returns: {
               "completed": boolean,"is_quiz": boolean,"lesson_id": string,"lesson_position": number,"lesson_title": string,"module_id": string,"module_position": number,"module_title": string,"unlock_at": string,"unlocked": boolean
             }[]
+                           },
+"create_checkin_token":
+{ Args: { "p_hash": string,"p_org": string }; Returns: string
                            },
 "create_group_conversation":
 { Args: { "p_client_ids": (string)[],"p_kind": Database["public"]['Enums']["conversation_kind"],"p_org": string,"p_staff_ids": (string)[],"p_title": string }; Returns: string
@@ -4503,6 +4735,17 @@ isOneToOne: false
                            },
 "set_conversation_muted":
 { Args: { "p_conv": string,"p_muted": boolean }; Returns: undefined
+                           },
+"staff_set_booking":
+{ Args: { "p_class": string,"p_client": string,"p_status": string }; Returns: undefined
+                           },
+"studio_check_in":
+{ Args: { "p_class"?: string,"p_hash": string,"p_location": string }; Returns: Json
+                           },
+"studio_stats":
+{ Args: { "p_days"?: number,"p_org": string }; Returns: {
+              "attended": number,"booked": number,"classes": number,"location_id": string,"location_name": string,"no_show": number,"unique_clients": number,"visits": number
+            }[]
                            },
 "submit_checkin":
 { Args: { "p_answers": Json,"p_call_requested": boolean,"p_checkin": string,"p_final": boolean,"p_note": string }; Returns: undefined

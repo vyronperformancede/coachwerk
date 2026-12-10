@@ -215,7 +215,17 @@ Coach: EXT (DNS/Zertifikate, Vercel-Domains-API). Rechtstexte verantwortet der C
 25: Logo/Akzentfarbe je Organisation (V), Rest OFFEN/EXT. 26: OFFEN. 27/28: OFFEN, RECHT.
 
 ### 29–33 Standorte, QR-Check-in, Laborwerte, Zyklus, Tarife
-29/30/31/32: OFFEN. 33: Tarife, Testphase, Monat/Jahr, Kunden-/Mitarbeiter-/Speicherlimits, Zusatzfunktionen je
+29 (`/app/studio`): mehrere Standorte, Räume mit Kapazität, standortbezogene Mitarbeiter (Rechteeinschränkung per
+`private.can_work_at`), Heimstandort je Kunde (DB), Gruppenstunden/Kurspläne mit wöchentlicher Serie, Trainerzuordnung mit
+Konfliktprüfung (Trainer/Raum), Teilnehmerlimit, Warteliste mit automatischem Nachrücken und Benachrichtigung, Buchung/Storno
+mit Frist, Anwesenheit/Nicht erschienen, Standort- und Gesamtstatistik, neue Rechte `studio.manage`/`studio.checkin` (TI).
+Trainerverfügbarkeiten: bestehende Verfügbarkeitsregeln des Kalenders (V); standortbezogene Angebote/Preise: OFFEN.
+30 (`/kunde/studio`, `/app/studio/scanner`): persönlicher QR-Code als zufälliges Einmal-Token (120 s, nur Hash in der DB,
+keine personenbezogenen Daten), Scanner per Kamera (BarcodeDetector, nach ausdrücklicher Freigabe) oder Handscanner,
+Kurs-, Termin- und freier Check-in, Standortzuordnung, Besuchshistorie, Berechtigungsprüfung (Buchung, aktiver Kunde,
+Standortrecht), Missbrauchsschutz (Einmalnutzung, Ablauf, Ratenbegrenzung) (TI). Kamera-Scan in Safari/Firefox ohne
+BarcodeDetector: Fallback Handscanner (I).
+31/32: OFFEN. 33: Tarife, Testphase, Monat/Jahr, Kunden-/Mitarbeiter-/Speicherlimits, Zusatzfunktionen je
 Organisation, Rabattcodes-Schalter vorhanden (V); Video-/KI-/API-Limits, Add-ons, Einführungs-/Bestandspreise: OFFEN.
 
 ### 34 Sicherheit
