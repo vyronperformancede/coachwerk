@@ -101,9 +101,14 @@ nur mit freigegebenen Einträgen. Getestet: Unit, RLS, E2E.
 | Punkt | Ist vorher | Status |
 |---|---|---|
 | CSV-Import Kunden mit Validierung | vorhanden | V |
-| Excel, JSON, Spaltenzuordnung, Vorschau, Dubletten, Fehlerbericht, Rückgängig | – | OFFEN |
-| Trainingspläne, Übungen, Körpermaße, Fortschritt, Check-ins, Ernährungspläne | – | OFFEN |
-| Importprofile Trainerize/Everfit/TrueCoach/Kahunas | – | OFFEN (nur dokumentierte Formate) |
+| CSV, Excel (.xlsx, eigener Leser ohne Fremdbibliothek außer fflate), JSON | – | I/T |
+| Spaltenzuordnung mit automatischem Vorschlag (de/en), Vorschau, Validierung je Zeile | – | I/T |
+| Dublettenprüfung (Datei + Bestand), Fehlerbericht als CSV, Rückgängig 7 Tage | – | I/T |
+| Kundenprofile, Übungsdatenbank, Körpermaße/Fortschrittsdaten | – | I/T |
+| Trainingspläne, Check-in-Verläufe, Ernährungspläne | – | OFFEN (Strukturen je Anbieter unterschiedlich, kein dokumentiertes Austauschformat) |
+| Importprofile Trainerize/Everfit/TrueCoach/Kahunas | – | EXT (nur mit dokumentiertem Exportformat; generische Zuordnung deckt deren CSV-Exporte ab) |
+
+Rohdaten der Importdatei werden nach 30 Tagen automatisch gelöscht (Systemjob). Keine Abfrage fremder Konten.
 
 ### 8 Personal-Training-Live-Modus
 Workout-Tracker für Kunden mit Offline-Sync vorhanden (V). Trainer-geführte Einheit, mehrere Athleten, Gruppen: **OFFEN**

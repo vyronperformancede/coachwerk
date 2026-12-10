@@ -1867,6 +1867,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"import_job_items": {
+                  Row: {
+                    "job_id": string,"organization_id": string,"record_id": string,"record_table": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "job_id": string,"organization_id": string,"record_id": string,"record_table": string
+                  }
+                  Update: {
+                    "job_id"?: string,"organization_id"?: string,"record_id"?: string,"record_table"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "import_job_items_job_id_fkey"
+      columns: ["job_id"]
+isOneToOne: false
+      referencedRelation: "import_jobs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "import_job_items_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"import_jobs": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"entity": string,"error_report": NonNullable<Json>,"file_name": string,"format": string,"headers": (string)[],"id": string,"imported_at": string | null,"mapping": NonNullable<Json>,"organization_id": string,"purged_at": string | null,"row_count": number,"rows": NonNullable<Json>,"skip_duplicates": boolean,"stats": NonNullable<Json>,"status": string,"undone_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"entity": string,"error_report"?: NonNullable<Json>,"file_name": string,"format": string,"headers": (string)[],"id"?: string,"imported_at"?: string | null,"mapping"?: NonNullable<Json>,"organization_id": string,"purged_at"?: string | null,"row_count": number,"rows"?: NonNullable<Json>,"skip_duplicates"?: boolean,"stats"?: NonNullable<Json>,"status"?: string,"undone_at"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"entity"?: string,"error_report"?: NonNullable<Json>,"file_name"?: string,"format"?: string,"headers"?: (string)[],"id"?: string,"imported_at"?: string | null,"mapping"?: NonNullable<Json>,"organization_id"?: string,"purged_at"?: string | null,"row_count"?: number,"rows"?: NonNullable<Json>,"skip_duplicates"?: boolean,"stats"?: NonNullable<Json>,"status"?: string,"undone_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "import_jobs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"invitations": {
                   Row: {
                     "accepted_at": string | null,"accepted_by": string | null,"client_id": string | null,"created_at": string,"email": string,"expires_at": string,"id": string,"invited_by": string | null,"organization_id": string,"reminder_sent_at": string | null,"revoked_at": string | null,"role": Database["public"]['Enums']["org_role"],"token_hash": string
@@ -3993,6 +4039,9 @@ isOneToOne: false
                            },
 "publish_program_version":
 { Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
+                           },
+"purge_import_jobs":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "reassign_client":
 { Args: { "p_client": string,"p_member": string,"p_mode": string }; Returns: undefined

@@ -159,6 +159,7 @@ export const de = {
     groups: "Gruppen",
     community: "Community",
     challenges: "Challenges",
+    dataImport: "Datenimport",
     weeklyReports: "Wochenberichte",
     retention: "Kundenbindung",
     assessments: "Leistungstests",
