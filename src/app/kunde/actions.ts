@@ -12,4 +12,5 @@ export async function toggleOwnTaskAction(form: FormData) {
   const supabase = await createClient();
   await supabase.from("tasks").update({ status: done ? "done" : "open", completed_at: done ? new Date().toISOString() : null }).eq("id", id);
   revalidatePath("/kunde");
+  revalidatePath("/kunde/aufgaben");
 }

@@ -8,6 +8,8 @@ export interface NavItem {
   permission?: string;
   /** Benötigte Tarif-Funktion (siehe FEATURES in src/server/billing.ts). */
   feature?: string;
+  /** Auf Smartphones zusätzlich in der unteren Navigationsleiste (max. 5). */
+  bottom?: boolean;
   /** Zähler-Badge (z. B. ungelesene Nachrichten), wird im Layout gesetzt. */
   badge?: number;
 }
@@ -36,16 +38,17 @@ export const coachNav: NavItem[] = [
 ];
 
 export const clientNav: NavItem[] = [
-  { href: "/kunde", label: "nav.home", icon: "Home" },
-  { href: "/kunde/nachrichten", label: "nav.messages", icon: "MessageCircle" },
-  { href: "/kunde/training", label: "nav.workout", icon: "Dumbbell" },
-  { href: "/kunde/ernaehrung", label: "nav.nutrition", icon: "Salad", feature: "nutrition" },
-  { href: "/kunde/fortschritt", label: "nav.progress", icon: "TrendingUp" },
+  { href: "/kunde", label: "nav.home", icon: "Home", bottom: true },
+  { href: "/kunde/training", label: "nav.workout", icon: "Dumbbell", bottom: true },
+  { href: "/kunde/ernaehrung", label: "nav.nutrition", icon: "Salad", feature: "nutrition", bottom: true },
+  { href: "/kunde/fortschritt", label: "nav.progress", icon: "TrendingUp", bottom: true },
+  { href: "/kunde/nachrichten", label: "nav.messages", icon: "MessageCircle", bottom: true },
   { href: "/kunde/check-ins", label: "nav.checkins", icon: "ClipboardCheck" },
-  { href: "/kunde/kalender", label: "nav.calendar", icon: "CalendarDays", feature: "calendar" },
-  { href: "/kunde/dokumente", label: "nav.documents", icon: "BookOpen" },
+  { href: "/kunde/aufgaben", label: "nav.tasks", icon: "ListChecks" },
   { href: "/kunde/gewohnheiten", label: "nav.habits", icon: "ListTodo" },
   { href: "/kunde/aktivitaeten", label: "nav.activities", icon: "Footprints" },
+  { href: "/kunde/kalender", label: "nav.calendar", icon: "CalendarDays", feature: "calendar" },
+  { href: "/kunde/dokumente", label: "nav.documents", icon: "BookOpen" },
   { href: "/kunde/vertrag", label: "nav.contract", icon: "FileSignature", feature: "crm" },
   { href: "/kunde/zahlungen", label: "nav.payments", icon: "Wallet", feature: "payments" },
   { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings" },

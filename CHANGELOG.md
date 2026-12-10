@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Phase 25: Kunden-App (2026-12-10)
+
+### Hinzugefügt
+- Untere Navigationsleiste auf Smartphones, übersichtliches Menü für weitere Module
+- Neue Startseite: Schnellzugriff, heutiges Training, heutige Ernährung, nächster Check-in, Fortschritt, Gewohnheiten, Hinweise
+- Aufgabenseite für Kunden (offen/erledigt)
+
 ## [Unreleased] – Phase 24: Statistiken und Berichte (2026-12-10)
 
 ### Hinzugefügt

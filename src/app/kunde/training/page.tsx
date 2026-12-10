@@ -7,7 +7,7 @@ import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { prescription } from "@/lib/workout/prescription";
 import { requireClient } from "@/server/auth";
-import { isoDateInTz, loadVersionStructure, programWeekFor, weekdayIndex } from "@/server/training";
+import { isoDateInTz, loadTodayPlan } from "@/server/training";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Alert, Badge, EmptyState } from "@/components/ui/feedback";
@@ -22,27 +22,15 @@ export default async function ClientTrainingPage() {
   const supabase = await createClient();
   const today = isoDateInTz(new Date());
 
-  const [{ data: assignments }, { data: open }, { data: recent }] = await Promise.all([
-    supabase.from("program_assignments").select("id, program_id, start_date, end_date, repeat, status, workout_programs(name)")
-      .eq("client_id", clientId).in("status", ["active", "scheduled"]).lte("start_date", today).order("start_date", { ascending: false }),
+  const [today_, { data: open }, { data: recent }] = await Promise.all([
+    loadTodayPlan(clientId, today),
     supabase.from("workout_sessions").select("id, title, started_at").eq("client_id", clientId).in("status", ["in_progress", "paused"])
       .order("started_at", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("workout_sessions").select("id, title, finished_at").eq("client_id", clientId).eq("status", "completed")
       .order("finished_at", { ascending: false }).limit(3),
   ]);
-
-  const assignment = (assignments ?? []).find((a) => !a.end_date || a.end_date >= today);
-  let plan: { weekIndex: number; weekLabel: string; days: Awaited<ReturnType<typeof loadVersionStructure>>[number]["days"] } | null = null;
-  if (assignment) {
-    const { data: versionId } = await supabase.rpc("program_version_on", { p_program: assignment.program_id, p_date: today });
-    if (versionId) {
-      const weeks = await loadVersionStructure(versionId);
-      const wi = programWeekFor(assignment.start_date, today, weeks.length, assignment.repeat);
-      if (wi !== null) plan = { weekIndex: wi, weekLabel: weeks[wi].label || t("training.editor.week", { n: wi + 1 }), days: weeks[wi].days };
-    }
-  }
-  const todayIdx = weekdayIndex(today);
-  const todayDay = plan?.days.find((d) => d.day_index === todayIdx);
+  const { assignment, todayIdx, todayDay } = today_;
+  const plan = today_.plan ? { ...today_.plan, weekLabel: today_.plan.weekLabel ?? t("training.editor.week", { n: today_.plan.weekIndex + 1 }) } : null;
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">

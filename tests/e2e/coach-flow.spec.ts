@@ -112,11 +112,35 @@ test("Kunde nimmt Einladung an und sieht nur Freigegebenes", async ({ page }, in
 
   // Aufgabe abhaken
   await page.getByRole("button", { name: "Erledigt" }).click();
+  await expect(page.getByText("Ersten Check-in ausfüllen")).toHaveCount(0);
+  await page.getByRole("link", { name: "Alle Aufgaben" }).click();
   await expect(page.getByRole("button", { name: "Wieder öffnen" })).toBeVisible();
 
   // Kein Zugriff auf den Coach-Bereich
   await page.goto("/app/kunden");
   await expect(page).toHaveURL(/\/kunde$/);
+});
+
+test("Kunden-App: Startseite mit Schnellzugriff und untere Navigation (Smartphone)", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  const bottom = page.getByTestId("bottom-nav");
+  await expect(bottom).toBeVisible();
+  for (const name of ["Start", "Training", "Ernährung", "Fortschritt", "Nachrichten"]) await expect(bottom.getByRole("link", { name })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Schnellzugriff" }).getByRole("link", { name: "Mahlzeit erfassen" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Heutiges Training" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Heutige Ernährung" })).toBeVisible();
+  await bottom.getByRole("link", { name: "Fortschritt" }).click();
+  await expect(page).toHaveURL(/\/kunde\/fortschritt/);
+  await expect(bottom.getByRole("link", { name: "Fortschritt" })).toHaveAttribute("aria-current", "page");
+  // Weitere Module über das Menü
+  await page.getByRole("button", { name: "Menü öffnen" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "Dokumente" }).click();
+  await expect(page).toHaveURL(/\/kunde\/dokumente$/);
+  // Kein horizontales Scrollen
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
 test("Geschützte Bereiche erfordern Anmeldung", async ({ page }) => {

@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { programWeekFor as weekFor, weekdayIndex as dayIdx } from "@/lib/training-schedule";
 import type { EditorWeek } from "@/app/app/training/[programId]/editor-types";
 
 const num = (v: number | string | null) => (v === null ? null : Number(v));
@@ -54,3 +55,26 @@ export async function loadVersionStructure(versionId: string): Promise<EditorWee
 }
 
 export { isoDateInTz, weekdayIndex, programWeekFor } from "@/lib/training-schedule";
+
+/**
+ * Aktuelle Planwoche und heutiger Trainingstag eines Kunden (zugewiesenes Programm, gültige Version am Datum).
+ * Wird von der Trainingsseite und der Kunden-Startseite verwendet.
+ */
+export async function loadTodayPlan(clientId: string, today: string) {
+  const supabase = await createClient();
+  const { data: assignments } = await supabase.from("program_assignments").select("id, program_id, start_date, end_date, repeat, status, workout_programs(name)")
+    .eq("client_id", clientId).in("status", ["active", "scheduled"]).lte("start_date", today).order("start_date", { ascending: false });
+  const assignment = (assignments ?? []).find((a) => !a.end_date || a.end_date >= today) ?? null;
+  let plan: { weekIndex: number; weekLabel: string | null; days: EditorWeek["days"] } | null = null;
+  if (assignment) {
+    const { data: versionId } = await supabase.rpc("program_version_on", { p_program: assignment.program_id, p_date: today });
+    if (versionId) {
+      const weeks = await loadVersionStructure(versionId);
+      const wi = weekFor(assignment.start_date, today, weeks.length, assignment.repeat);
+      if (wi !== null) plan = { weekIndex: wi, weekLabel: weeks[wi].label || null, days: weeks[wi].days };
+    }
+  }
+  const todayIdx = dayIdx(today);
+  const todayDay = plan?.days.find((d) => d.day_index === todayIdx) ?? null;
+  return { assignment, plan, todayIdx, todayDay };
+}

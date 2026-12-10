@@ -44,6 +44,43 @@ function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => 
   );
 }
 
+/** Fokus-Abläufe mit eigener unterer Leiste (Workout-Tracker, Check-in-Formular) ohne Navigationsleiste. */
+const immersive = (path: string) => path.startsWith("/kunde/training/session") || /^\/kunde\/check-ins\/[^/]+/.test(path);
+
+/** Untere Navigationsleiste für Smartphones (nur Einträge mit `bottom`). */
+function BottomBar({ items }: { items: NavItem[] }) {
+  const pathname = usePathname();
+  const { t } = useT();
+  const shown = items.filter((i) => i.bottom).slice(0, 5);
+  if (shown.length === 0 || immersive(pathname)) return null;
+  return (
+    <nav aria-label={t("client.quick")} className="print:!hidden fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" data-testid="bottom-nav">
+      <ul className="mx-auto flex max-w-2xl">
+        {shown.map((item) => {
+          const Icon = icons[item.icon as keyof typeof icons] ?? LayoutDashboard;
+          const root = item.href === "/app" || item.href === "/kunde";
+          const active = root ? pathname === item.href : pathname.startsWith(item.href);
+          return (
+            <li key={item.href} className="flex-1">
+              <Link href={item.href} aria-current={active ? "page" : undefined}
+                className={cn("relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]", active ? "text-gold" : "text-fg-2 hover:text-fg")}>
+                <Icon className="size-5" aria-hidden />
+                <span className="max-w-full truncate px-1">{t(item.label)}</span>
+                {item.badge ? (
+                  <span className="absolute right-[calc(50%-1.25rem)] top-1.5 min-w-4 rounded-full bg-gold px-1 text-center text-[10px] font-semibold leading-4 text-on-gold">
+                    <span aria-hidden>{item.badge > 99 ? "99+" : item.badge}</span>
+                    <span className="sr-only"> {t("messages.unread", { count: item.badge })}</span>
+                  </span>
+                ) : null}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
 function NotificationBell({ href, count }: { href: string; count: number }) {
   const { t } = useT();
   return (
@@ -60,6 +97,8 @@ export function AppShell({
 }: { items: NavItem[]; userName: string; orgName: string; children: ReactNode; poweredBy?: boolean; notifications?: { href: string; count: number } }) {
   const [open, setOpen] = useState(false);
   const { t } = useT();
+  const pathname = usePathname();
+  const hasBottom = items.some((i) => i.bottom) && !immersive(pathname);
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="px-4 pb-4 pt-5">
@@ -119,7 +158,8 @@ export function AppShell({
         </div>
       )}
 
-      <main id="main" className="min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">{children}</main>
+      <main id="main" className={cn("min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-8", hasBottom && "pb-24 lg:pb-8")}>{children}</main>
+      <BottomBar items={items} />
     </div>
   );
 }

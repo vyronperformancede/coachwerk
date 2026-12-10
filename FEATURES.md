@@ -113,7 +113,8 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Workout-Tracker: Sätze erfassen, Vorwerte übernehmen, Pausen-Timer, Rekord-Hinweis, Übungen ersetzen/überspringen/hinzufügen, pausieren, abschließen mit Belastungsempfinden
 - Funktioniert bei Verbindungsabbruch weiter (lokale Speicherung, automatische Synchronisierung)
 - Trainingshistorie mit Zusammenfassung, persönliche Rekorde
-- Startseite mit eigenen Aufgaben (abhakbar) und Coach-Hinweisen
+- Startseite mit Schnellzugriff, heutigem Training und heutiger Ernährung, nächstem Check-in und Termin, Fortschritt, Gewohnheiten, Aufgaben und Coach-Hinweisen
+- Untere Navigationsleiste auf dem Smartphone (Start, Training, Ernährung, Fortschritt, Nachrichten), weitere Module im Menü
 - Einstellungen: Profil, Sprache, Darstellung, Einheiten, 2FA, Datenexport, Löschantrag
 
 - Dokumente: freigegebene Unterlagen des Coaches mit Suche, Hinweis auf neue/aktualisierte Inhalte und Lesebestätigung
