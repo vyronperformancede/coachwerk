@@ -12,7 +12,7 @@ import {
   saveFeatureFlagAction, saveOverridesAction, saveSystemNoticeAction, setOrganizationStatusAction, setUserLockAction, updateContactRequestAction, updatePrivacyRequestAction,
 } from "@/server/admin-actions";
 
-const FEATURE_KEYS = ["nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations"] as const;
+const FEATURE_KEYS = ["nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations", "lab_values", "cycle_tracking"] as const;
 
 function Result({ state }: { state: ActionState }) {
   const { t } = useT();

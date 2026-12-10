@@ -74,6 +74,8 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/dokumente", label: "nav.documents", icon: "BookOpen" },
   { href: "/kunde/kurse", label: "nav.courses", icon: "GraduationCap" },
   { href: "/kunde/studio", label: "nav.studio", icon: "QrCode" },
+  { href: "/kunde/laborwerte", label: "nav.labValues", icon: "FlaskConical", feature: "lab_values" },
+  { href: "/kunde/zyklus", label: "nav.cycle", icon: "CalendarHeart", feature: "cycle_tracking" },
   { href: "/kunde/vertrag", label: "nav.contract", icon: "FileSignature", feature: "crm" },
   { href: "/kunde/zahlungen", label: "nav.payments", icon: "Wallet", feature: "payments" },
   { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings" },
