@@ -6,6 +6,8 @@ export interface NavItem {
   icon: string;
   /** Benötigte Berechtigung (Owner hat alle). */
   permission?: string;
+  /** Benötigte Tarif-Funktion (siehe FEATURES in src/server/billing.ts). */
+  feature?: string;
   /** Zähler-Badge (z. B. ungelesene Nachrichten), wird im Layout gesetzt. */
   badge?: number;
 }
@@ -17,12 +19,12 @@ export interface NavItem {
 export const coachNav: NavItem[] = [
   { href: "/app", label: "nav.dashboard", icon: "LayoutDashboard" },
   { href: "/app/kunden", label: "nav.clients", icon: "Users" },
-  { href: "/app/interessenten", label: "nav.leads", icon: "UserPlus", permission: "leads.manage" },
-  { href: "/app/vertraege", label: "nav.contracts", icon: "FileSignature", permission: "contracts.manage" },
+  { href: "/app/interessenten", label: "nav.leads", icon: "UserPlus", permission: "leads.manage", feature: "crm" },
+  { href: "/app/vertraege", label: "nav.contracts", icon: "FileSignature", permission: "contracts.manage", feature: "crm" },
   { href: "/app/training", label: "nav.training", icon: "Dumbbell" },
-  { href: "/app/ernaehrung", label: "nav.nutrition", icon: "Salad" },
+  { href: "/app/ernaehrung", label: "nav.nutrition", icon: "Salad", feature: "nutrition" },
   { href: "/app/nachrichten", label: "nav.messages", icon: "MessageCircle", permission: "messages.use" },
-  { href: "/app/kalender", label: "nav.calendar", icon: "CalendarDays", permission: "calendar.manage" },
+  { href: "/app/kalender", label: "nav.calendar", icon: "CalendarDays", permission: "calendar.manage", feature: "calendar" },
   { href: "/app/check-ins", label: "nav.checkins", icon: "ClipboardCheck", permission: "checkins.manage" },
   { href: "/app/aufgaben", label: "nav.tasks", icon: "ListChecks" },
   { href: "/app/team", label: "nav.team", icon: "UsersRound", permission: "team.view" },

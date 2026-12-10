@@ -41,7 +41,7 @@ supabase db push --linked   # Produktion (nach Review, siehe DEPLOYMENT.md)
 - **Indizes** auf allen Filter-/Join-Spalten (`organization_id, status`, Zuweisungen, Aufgaben nach Fälligkeit, GIN auf Tags).
 - **Audit-Log** append-only, nur über `private.write_audit` bzw. `log_event()` beschreibbar, keine Inhaltsdaten.
 
-## Entitäten (Stand Phase 10)
+## Entitäten (Stand Phase 20)
 
 Umgesetzt: Users (auth.users), Profiles, Organizations, OrganizationMembers, Roles (Enum `org_role`), Permissions,
 RolePermissions, MemberPermissionOverrides, Clients, CoachClientAssignments, ClientNotes, ClientGroups,
@@ -62,11 +62,11 @@ Besonderheiten:
 - **Nachrichten:** Zugriff nur über aktive Mitgliedschaft (`private.is_conversation_member`): Kunden über ihre Kundenakte, Team zusätzlich mit `messages.use` und – im Direktchat – aktuellem Kundenzugriff. Nachrichten sind für API-Rollen nicht änderbar; Bearbeiten/Löschen nur per RPC. Systemnachrichten (Willkommen/Abwesenheit) erzeugen nur Trigger/RPCs. Lesebestätigungen liegen in `conversation_reads` (für andere nur sichtbar, wenn aktiviert). Chat-Anhänge: `files.conversation_id`, Pfad `<org>/conversations/<id>/<file>.<ext>`.
 - **Interessenten:** Anonyme Einreichung ausschließlich über SECURITY-DEFINER-RPCs (keine Tabellenrechte für `anon`); Antworten werden gegen die Formularfragen geprüft und auf bekannte Schlüssel reduziert. Statuswechsel erzeugt per Trigger einen Verlaufseintrag; `converted_client_id` setzt nur `convert_lead`.
 - **Verträge:** Nur Entwürfe sind änderbar (Invoker-Trigger `contract_lock`); Status, Text, Prüfsumme, Bestätigung und Kündigung setzen ausschließlich RPCs. Der Kunde bestätigt mit der Prüfsumme des angezeigten Texts. Bestätigung/Kündigung/Verlängerung schreiben Paket und Laufzeit in die Kundenakte (`coaching_start`/`coaching_end`).
+- **Abo/Tarife:** `subscription_plans` + `plan_prices` (Betrag/Stripe-Preis-ID `NULL` = nicht freigegeben) nur durch Super-Admin änderbar (Audit-Trigger). `subscriptions`, `stripe_customers`, `billing_invoices`, `stripe_events` schreibt nur der Webhook (Service-Role). Berechtigungen berechnet `private.org_entitlements` (Tarif + `organization_entitlement_overrides`, Testphase, Kulanzzeit); Limits erzwingen Trigger auf `clients`, `organization_members`, `files` (Fehlercode 54000, gilt auch innerhalb von RPCs über `auth.role()`).
 - **Nährwerte:** pro 100 g/ml, `NULL` = unbekannt; Summen werden als unvollständig gekennzeichnet.
 
 Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md):
-Documents, Notifications, SubscriptionPlans/Subscriptions/
-Entitlements, Stripe*, CoachingPayments, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
+Documents, Notifications, CoachingPayments, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
 
 ## Löschregeln
 

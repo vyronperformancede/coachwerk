@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { ActionState } from "@/lib/action-state";
+import { planLimitError } from "@/lib/plan-limits";
 
 const errorMap: Record<string, string> = {
   invitation_invalid: "errors.invitationInvalid",
@@ -16,7 +17,7 @@ export async function acceptInvitationAction(_prev: ActionState, form: FormData)
   const token = String(form.get("token") ?? "");
   const supabase = await createClient();
   const { data: orgId, error } = await supabase.rpc("accept_invitation", { p_token: token, p_confirm_adult: form.get("adult") === "on" });
-  if (error) return { error: errorMap[error.message] ?? "errors.generic" };
+  if (error) return { error: planLimitError(error.message) ?? errorMap[error.message] ?? "errors.generic" };
   (await cookies()).set("cw_org", orgId, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/" });
   redirect(form.get("isClient") === "1" ? "/kunde" : "/app");
 }

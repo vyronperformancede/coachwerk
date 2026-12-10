@@ -4,6 +4,7 @@ import sharp from "sharp";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import { asAudio, MAX_BYTES, sniffFile, type FileKind, type Sniffed } from "@/lib/files/sniff";
+import { planLimitError } from "@/lib/plan-limits";
 
 export type FilePurpose = Database["public"]["Enums"]["file_purpose"];
 export const BUCKET = "client-files";
@@ -69,7 +70,7 @@ export async function storeClientFile(input: StoreInput): Promise<StoreResult> {
     id, organization_id: input.organizationId, client_id: input.clientId ?? null, conversation_id: input.conversationId ?? null, uploaded_by: input.userId,
     purpose: input.purpose, path, mime_type: sniffed.mime, size_bytes: bytes.length, width, height,
   });
-  if (meta.error) return { ok: false, error: "errors.forbidden" };
+  if (meta.error) return { ok: false, error: planLimitError(meta.error.message) ?? "errors.forbidden" };
   const up = await supabase.storage.from(BUCKET).upload(path, bytes, { contentType: sniffed.mime, upsert: false });
   if (up.error) {
     await supabase.from("files").delete().eq("id", id);

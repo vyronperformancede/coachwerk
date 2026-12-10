@@ -778,3 +778,21 @@ test("Verträge: Vorlage, Paket, Vertrag senden, Kunde bestätigt digital, Künd
   await expect(page.getByText("Gekündigt", { exact: true }).first()).toBeVisible();
   await expect(page.getByText(/Gekündigt am .* zum/)).toBeVisible();
 });
+
+test("Abo & Tarif: Testphase, Nutzung, Tarife ohne freigegebene Preise, Admin gesperrt", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto("/app/einstellungen");
+  await page.getByRole("link", { name: "Abo & Tarif verwalten" }).click();
+  await expect(page).toHaveURL(/\/app\/einstellungen\/abo$/);
+  await expect(page.getByText("Testphase", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Testphase endet am/)).toBeVisible();
+  await expect(page.getByRole("meter", { name: "Aktive Kundenplätze" })).toBeVisible();
+  await expect(page.getByText("Preis noch nicht festgelegt").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Tarif wählen" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Zahlung & Abo verwalten" })).toBeDisabled();
+  // Kein Super-Admin → kein Zugriff auf Tarifverwaltung
+  await page.goto("/admin/tarife");
+  await expect(page).toHaveURL(/\/app\?denied=1$/);
+});

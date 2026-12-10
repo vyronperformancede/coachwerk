@@ -1,0 +1,77 @@
+"use server";
+
+import { z } from "zod";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { requirePermission } from "@/server/auth";
+import { getStripe } from "@/lib/stripe";
+import { publicEnv } from "@/lib/env";
+import { rateLimit } from "@/lib/rate-limit";
+
+type UrlResult = { ok: true; url: string } | { ok: false; error: string };
+const base = () => publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+
+/** Stripe-Kunde der Organisation holen oder anlegen. Metadaten enthalten nur die Organisations-ID. */
+async function ensureCustomer(orgId: string, email: string | undefined): Promise<string> {
+  const stripe = getStripe()!;
+  const service = createServiceClient();
+  const { data: existing } = await service.from("stripe_customers").select("stripe_customer_id").eq("organization_id", orgId).maybeSingle();
+  if (existing) return existing.stripe_customer_id;
+  const { data: org } = await service.from("organizations").select("name, legal_name").eq("id", orgId).single();
+  const customer = await stripe.customers.create(
+    { name: org?.legal_name || org?.name, email, metadata: { organization_id: orgId } },
+    { idempotencyKey: `customer-${orgId}` },
+  );
+  await service.from("stripe_customers").upsert({ organization_id: orgId, stripe_customer_id: customer.id }, { onConflict: "organization_id", ignoreDuplicates: true });
+  const { data: stored } = await service.from("stripe_customers").select("stripe_customer_id").eq("organization_id", orgId).single();
+  return stored!.stripe_customer_id;
+}
+
+export async function startCheckoutAction(planKey: string, interval: string): Promise<UrlResult> {
+  const { user, membership } = await requirePermission("billing.manage");
+  const parsed = z.object({ plan: z.string().regex(/^[a-z0-9_]{2,40}$/), interval: z.enum(["month", "year"]) }).safeParse({ plan: planKey, interval });
+  if (!parsed.success) return { ok: false, error: "errors.validation" };
+  if (!rateLimit(`checkout:${membership.organizationId}`, 5, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const stripe = getStripe();
+  if (!stripe) return { ok: false, error: "billing.errors.notConfigured" };
+  const supabase = await createClient();
+  const [{ data: plan }, { data: sub }] = await Promise.all([
+    supabase.from("subscription_plans").select("id, contact_sales, plan_prices(interval, amount_cents, stripe_price_id, is_active)").eq("key", parsed.data.plan).maybeSingle(),
+    supabase.from("subscriptions").select("status, stripe_subscription_id").eq("organization_id", membership.organizationId).maybeSingle(),
+  ]);
+  const price = plan?.plan_prices.find((p) => p.interval === parsed.data.interval && p.is_active);
+  if (!plan || plan.contact_sales || !price?.stripe_price_id || price.amount_cents == null) return { ok: false, error: "billing.errors.priceMissing" };
+  // Schutz vor doppelten Abos: bestehendes Abo nur über das Kundenportal ändern
+  if (sub?.stripe_subscription_id && !["canceled", "incomplete_expired"].includes(sub.status)) return { ok: false, error: "billing.errors.alreadySubscribed" };
+  try {
+    const customer = await ensureCustomer(membership.organizationId, user.email);
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      customer,
+      client_reference_id: membership.organizationId,
+      line_items: [{ price: price.stripe_price_id, quantity: 1 }],
+      allow_promotion_codes: true,
+      subscription_data: { metadata: { organization_id: membership.organizationId } },
+      success_url: `${base()}/app/einstellungen/abo?checkout=erfolg`,
+      cancel_url: `${base()}/app/einstellungen/abo?checkout=abgebrochen`,
+    }, { idempotencyKey: `checkout-${membership.organizationId}-${price.stripe_price_id}-${Math.floor(Date.now() / 60_000)}` });
+    return session.url ? { ok: true, url: session.url } : { ok: false, error: "errors.generic" };
+  } catch {
+    return { ok: false, error: "billing.errors.stripe" };
+  }
+}
+
+export async function openPortalAction(): Promise<UrlResult> {
+  const { membership } = await requirePermission("billing.manage");
+  if (!rateLimit(`portal:${membership.organizationId}`, 10, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const stripe = getStripe();
+  if (!stripe) return { ok: false, error: "billing.errors.notConfigured" };
+  const supabase = await createClient();
+  const { data } = await supabase.from("stripe_customers").select("stripe_customer_id").eq("organization_id", membership.organizationId).maybeSingle();
+  if (!data) return { ok: false, error: "billing.errors.noCustomer" };
+  try {
+    const session = await stripe.billingPortal.sessions.create({ customer: data.stripe_customer_id, return_url: `${base()}/app/einstellungen/abo` });
+    return { ok: true, url: session.url };
+  } catch {
+    return { ok: false, error: "billing.errors.stripe" };
+  }
+}

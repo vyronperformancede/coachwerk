@@ -3,12 +3,14 @@ import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile, requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { PageHeader } from "@/components/ui/feedback";
+import { Alert, PageHeader } from "@/components/ui/feedback";
+import { ButtonLink } from "@/components/ui/button";
 import { MfaPanel, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
 
 export const metadata: Metadata = { title: "Einstellungen" };
 
-export default async function SettingsPage() {
+export default async function SettingsPage({ searchParams }: PageProps<"/app/einstellungen">) {
+  const sp = await searchParams;
   const { membership, permissions } = await requireStaff();
   const profile = await getProfile();
   const { t } = await getT();
@@ -19,6 +21,7 @@ export default async function SettingsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <PageHeader title={t("settings.title")} />
+      {sp.mfa === "admin" && <Alert tone="warning">{t("admin.mfaRequired")}</Alert>}
       <Card>
         <CardHeader title={t("settings.profile")} />
         <CardBody>
@@ -29,6 +32,11 @@ export default async function SettingsPage() {
         <Card id="organisation">
           <CardHeader title={t("settings.organization")} />
           <CardBody><OrganizationForm initial={org} /></CardBody>
+        </Card>
+      )}
+      {permissions.has("billing.manage") && (
+        <Card>
+          <CardHeader title={t("billing.title")} description={t("billing.subtitle")} action={<ButtonLink href="/app/einstellungen/abo" variant="secondary" size="sm">{t("billing.link")}</ButtonLink>} />
         </Card>
       )}
       <Card>

@@ -113,3 +113,16 @@ export const requireClient = cache(async () => {
   if (!me) redirect("/kunde");
   return { user, membership, clientId: me.id, firstName: me.first_name };
 });
+
+/**
+ * Super-Admin-Bereich: nur Plattform-Admins mit abgeschlossener Zwei-Faktor-Anmeldung (aal2).
+ * Ohne eingerichtete MFA Weiterleitung zu den Einstellungen.
+ */
+export const requireSuperAdmin = cache(async () => {
+  const user = await requireUser();
+  if (!(await isSuperAdmin())) redirect("/app?denied=1");
+  const supabase = await createClient();
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.currentLevel !== "aal2") redirect("/app/einstellungen?mfa=admin");
+  return user;
+});

@@ -42,7 +42,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
     supabase.from("coach_client_assignments").select("is_primary, organization_members(user_id, profiles(full_name))").eq("client_id", id),
     supabase.from("invitations").select("expires_at").eq("client_id", id).is("accepted_at", null).is("revoked_at", null).gt("expires_at", new Date().toISOString()).maybeSingle(),
   ]);
-  const created = (await searchParams).created === "1";
+  const sp = await searchParams;
+  const created = sp.created === "1";
+  const limitHit = sp.limit === "1";
   const coachNames = (assignments ?? [])
     .map((a) => (a.organization_members as unknown as { profiles: { full_name: string } | null } | null)?.profiles?.full_name)
     .filter(Boolean);
@@ -50,6 +52,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
   return (
     <div className="space-y-6">
       {created && <Alert tone="success">{t("clients.created")}</Alert>}
+      {limitHit && <Alert tone="warning">{t("billing.errors.limitClients")}</Alert>}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <Avatar name={`${client.first_name} ${client.last_name}`} size={56} />

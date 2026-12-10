@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Phase 20: Abo und Tarife (2026-12-10)
+
+### Hinzugefügt
+- Tarife mit Limits und Funktionsumfang, im Super-Admin-Bereich pflegbar (Preise bewusst nicht festgelegt)
+- 14-tägige Testphase, Kulanzzeit bei Zahlungsausfall, Limits in der Datenbank erzwungen
+- Abo-Seite mit Nutzung, Tarifen, Stripe Checkout und Kundenportal (nur Testmodus), Rechnungen, Hinweisbanner
+- Zusatzmodule je Tarif freigeschaltet
+- Stripe-Webhook mit Signaturprüfung, Idempotenz und Reihenfolge-Schutz
+- 13 RLS-/Integrationstests, E2E-Ablauf Abo-Seite
+
 ## [Unreleased] – Phase 10: Verträge und Pakete (2026-12-10)
 
 ### Hinzugefügt

@@ -10,6 +10,7 @@ import { loadPublicForm, LEAD_STATUSES, QUESTION_KINDS, type LeadQuestion } from
 import { clientIp } from "@/lib/request";
 import { rateLimit } from "@/lib/rate-limit";
 import type { ActionState } from "@/lib/action-state";
+import { planLimitError } from "@/lib/plan-limits";
 
 const uuid = z.string().uuid();
 const slugRe = /^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/;
@@ -229,7 +230,7 @@ export async function convertLeadAction(id: string): Promise<Result> {
   if (!uuid.safeParse(id).success) return { ok: false, error: "errors.validation" };
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("convert_lead", { p_lead: id });
-  if (error) return { ok: false, error: "errors.forbidden" };
+  if (error) return { ok: false, error: planLimitError(error.message) ?? "errors.forbidden" };
   revalidateLeads(id);
   revalidatePath("/app/kunden");
   redirect(`/app/kunden/${data as string}`);

@@ -10,6 +10,7 @@ import { parseCsv } from "@/lib/csv";
 import { CLIENT_STATUSES, clientSchema } from "@/lib/validation/clients";
 import { requirePermission, requireStaff } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
+import { planLimitError } from "@/lib/plan-limits";
 
 const CLIENT_FIELDS = ["first_name", "last_name", "email", "phone", "coaching_start", "coaching_end", "follow_up_at", "goals", "training_experience", "tags"] as const;
 
@@ -41,6 +42,7 @@ export async function createClientAction(_prev: ActionState, form: FormData): Pr
     .insert({ ...parsed.data, id, organization_id: membership.organizationId, created_by: user.id, status: "invited" });
   if (error) {
     if (error.code === "23505") return { error: "errors.validation", fieldErrors: { email: "errors.validation" }, data: raw as Record<string, string> };
+    if (planLimitError(error.message)) return { error: planLimitError(error.message)!, data: raw as Record<string, string> };
     return { error: "errors.generic", data: raw as Record<string, string> };
   }
   // Anlegender Coach wird primär zugewiesen
@@ -59,7 +61,7 @@ export async function updateClientAction(_prev: ActionState, form: FormData): Pr
   if (!parsed.success) return { error: "errors.validation", fieldErrors: zodToFieldErrors(parsed.error) };
   const supabase = await createClient();
   const { data, error } = await supabase.from("clients").update(parsed.data).eq("id", id).select("id");
-  if (error || !data?.length) return { error: error?.code === "23505" ? "errors.validation" : "errors.forbidden" };
+  if (error || !data?.length) return { error: planLimitError(error?.message) ?? (error?.code === "23505" ? "errors.validation" : "errors.forbidden") };
   revalidatePath(`/app/kunden/${id}`);
   return { ok: true, message: "common.savedSuccess" };
 }
@@ -69,12 +71,14 @@ export async function setClientStatusAction(form: FormData) {
   const id = z.string().uuid().parse(form.get("id"));
   const status = z.enum(CLIENT_STATUSES).parse(form.get("status"));
   const supabase = await createClient();
-  await supabase
+  const { error } = await supabase
     .from("clients")
     .update({ status, archived_at: status === "archived" ? new Date().toISOString() : null })
     .eq("id", id);
   revalidatePath(`/app/kunden/${id}`);
   revalidatePath("/app/kunden");
+  // Tariflimit (z. B. Reaktivierung über dem Kundenlimit) sichtbar machen
+  if (error && planLimitError(error.message)) redirect(`/app/kunden/${id}?limit=1`);
 }
 
 export async function addNoteAction(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -180,6 +184,7 @@ export async function importClientsAction(_prev: ActionState, form: FormData): P
       coaching_end: r.coaching_end ?? null,
       tags: (r.tags ?? "").split(/[,|]/).map((s) => s.trim()).filter(Boolean).slice(0, 20),
     });
+    if (error && planLimitError(error.message)) break;
     if (!error) {
       imported++;
       await supabase.from("coach_client_assignments").insert({ organization_id: membership.organizationId, client_id: id, member_id: membership.memberId, is_primary: true });

@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import { AppShell } from "@/components/layout/app-shell";
+import type { NavItem } from "@/components/layout/nav-config";
+import { getT } from "@/i18n/server";
+import { getProfile, requireSuperAdmin } from "@/server/auth";
+
+export const metadata: Metadata = { title: "Super-Admin", robots: { index: false, follow: false } };
+
+const adminNav: NavItem[] = [
+  { href: "/admin", label: "nav.admin", icon: "ShieldCheck" },
+  { href: "/admin/tarife", label: "nav.adminPlans", icon: "CreditCard" },
+  { href: "/app", label: "nav.backToApp", icon: "ArrowLeft" },
+];
+
+export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
+  const user = await requireSuperAdmin();
+  const profile = await getProfile();
+  const { t } = await getT();
+  return (
+    <AppShell items={adminNav} userName={profile?.full_name || user.email || ""} orgName={t("admin.title")}>
+      {children}
+    </AppShell>
+  );
+}

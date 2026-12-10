@@ -28,13 +28,15 @@
 | Terminbuchung | Kunden buchen nur über RPC: Gastgeber muss zugewiesener Coach mit Kalenderrecht sein, Startzeit muss einem freien Rasterplatz entsprechen, Fristen werden in der DB geprüft; Exclusion-Constraint verhindert Doppelbuchungen auch bei gleichzeitigen Anfragen; Rate Limit für Slot-Abfragen und Buchungen |
 | Öffentliche Bewerbung | Kein direkter Tabellenzugriff für `anon`; Einreichung nur per RPC mit Validierung (Pflichtfragen, Typen, Auswahl, Länge), Einwilligung und Volljährigkeit; Honeypot, Rate Limit je IP (App) und Drosselung je E-Mail/Organisation in der DB (RPC ist mit dem anon-Schlüssel direkt erreichbar); Buchungs-Token 192 Bit, nur Hash gespeichert, 7 Tage gültig, nach Buchung entwertet, nur im Seitenzustand (nicht in der URL); Bewerbungsseiten `noindex` (getestet) |
 | Verträge | Inhalte nach Versand unveränderlich (Trigger), Statuswechsel nur über RPCs mit Rechteprüfung; Bestätigung nur durch den Kunden selbst und nur für den Text mit passender SHA-256-Prüfsumme; Ereignisse im Vertragsprotokoll und Audit-Log (ohne Inhalte) (getestet) |
+| Abo/Stripe | Nur Testschlüssel akzeptiert (Live gesperrt ohne `BILLING_ALLOW_LIVE`), Live-Events abgelehnt; Webhook mit Signaturprüfung (5 min Toleranz), Größenlimit, Idempotenz (`stripe_events`), Reihenfolge-Schutz; Checkout/Portal nur mit `billing.manage`, Rate Limit, Idempotency-Keys; Stripe-Metadaten nur Organisations-ID; Tariflimits in der DB erzwungen (getestet) |
+| Super-Admin-Bereich | Nur Plattform-Admins mit abgeschlossener 2FA (aal2), Tarifänderungen im Audit-Log; weiterhin kein Zugriff auf Kundendaten |
 | Datei-Abruf | `/api/files/[id]`: RLS-Prüfung, 120-s-Signed-URL, `no-store` |
 
 ## Offen / geplant
 
 - Verteiltes Rate Limiting (Redis/Upstash o. ä.) für Mehrinstanzbetrieb
 - Malware-Scan für Uploads (z. B. ClamAV als eigener Dienst; Anbieter/Betrieb offen). PDFs, Audio und Video werden bis dahin nur per Typ/Größe geprüft
-- Stripe-Webhooks: Signaturprüfung, Idempotenz, Replay-Schutz (Phase 20)
+- 2FA-Pflicht für Super-Admins zusätzlich in der Datenbank (`is_super_admin` mit aal2) erzwingen
 - Passkeys (Supabase-WebAuthn-Unterstützung prüfen)
 - Abhängigkeitsscans in CI (`pnpm audit`, Dependabot), Sicherheits-Audit vor Livegang
 - Backup-/Wiederherstellungstests (siehe DEPLOYMENT.md)
