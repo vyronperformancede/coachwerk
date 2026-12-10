@@ -1879,6 +1879,7 @@ export const de = {
       limitClients: "Das Kundenlimit deines Tarifs ist erreicht. Archiviere Kunden oder wechsle den Tarif.",
       limitStaff: "Das Teamlimit deines Tarifs ist erreicht.",
       limitStorage: "Der Speicherplatz deines Tarifs ist ausgeschöpft.",
+      limitVideo: "Der Videospeicher deines Tarifs ist ausgeschöpft. Lösche ältere Videos oder erweitere deinen Tarif.",
     },
   },
   admin: {

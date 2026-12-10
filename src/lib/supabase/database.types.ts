@@ -69,6 +69,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"ai_usage_events": {
+                  Row: {
+                    "created_at": string,"feature": string,"id": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"feature": string,"id"?: string,"organization_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"feature"?: string,"id"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_usage_events_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"api_keys": {
                   Row: {
                     "created_at": string,"created_by": string | null,"expires_at": string | null,"id": string,"key_hash": string,"last_used_at": string | null,"mode": string,"name": string,"organization_id": string,"prefix": string,"rate_limit_per_min": number,"revoked_at": string | null,"scopes": (string)[]
@@ -3171,16 +3191,42 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"organization_entitlement_overrides": {
+                },"organization_addons": {
                   Row: {
-                    "extra_features": (string)[],"max_active_clients": number | null,"max_staff": number | null,"note": string | null,"organization_id": string,"storage_mb": number | null,"updated_at": string
+                    "addon_id": string,"created_at": string,"created_by": string | null,"ends_at": string | null,"id": string,"note": string | null,"organization_id": string,"quantity": number,"starts_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "extra_features"?: (string)[],"max_active_clients"?: number | null,"max_staff"?: number | null,"note"?: string | null,"organization_id": string,"storage_mb"?: number | null,"updated_at"?: string
+                    "addon_id": string,"created_at"?: string,"created_by"?: string | null,"ends_at"?: string | null,"id"?: string,"note"?: string | null,"organization_id": string,"quantity"?: number,"starts_at"?: string
                   }
                   Update: {
-                    "extra_features"?: (string)[],"max_active_clients"?: number | null,"max_staff"?: number | null,"note"?: string | null,"organization_id"?: string,"storage_mb"?: number | null,"updated_at"?: string
+                    "addon_id"?: string,"created_at"?: string,"created_by"?: string | null,"ends_at"?: string | null,"id"?: string,"note"?: string | null,"organization_id"?: string,"quantity"?: number,"starts_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "organization_addons_addon_id_fkey"
+      columns: ["addon_id"]
+isOneToOne: false
+      referencedRelation: "plan_addons"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "organization_addons_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"organization_entitlement_overrides": {
+                  Row: {
+                    "ai_requests_month": number | null,"api_requests_day": number | null,"extra_features": (string)[],"max_active_clients": number | null,"max_staff": number | null,"note": string | null,"organization_id": string,"storage_mb": number | null,"updated_at": string,"video_storage_mb": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ai_requests_month"?: number | null,"api_requests_day"?: number | null,"extra_features"?: (string)[],"max_active_clients"?: number | null,"max_staff"?: number | null,"note"?: string | null,"organization_id": string,"storage_mb"?: number | null,"updated_at"?: string,"video_storage_mb"?: number | null
+                  }
+                  Update: {
+                    "ai_requests_month"?: number | null,"api_requests_day"?: number | null,"extra_features"?: (string)[],"max_active_clients"?: number | null,"max_staff"?: number | null,"note"?: string | null,"organization_id"?: string,"storage_mb"?: number | null,"updated_at"?: string,"video_storage_mb"?: number | null
                   }
                   Relationships: [
                     {
@@ -3214,6 +3260,32 @@ isOneToOne: false
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"organization_price_assignments": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"note": string | null,"organization_id": string,"variant_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"note"?: string | null,"organization_id": string,"variant_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"note"?: string | null,"organization_id"?: string,"variant_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "organization_price_assignments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "organization_price_assignments_variant_id_fkey"
+      columns: ["variant_id"]
+isOneToOne: false
+      referencedRelation: "plan_price_variants"
       referencedColumns: ["id"]
     }
                   ]
@@ -3320,6 +3392,40 @@ isOneToOne: false
       columns: ["set_id"]
 isOneToOne: false
       referencedRelation: "workout_sets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"plan_addons": {
+                  Row: {
+                    "amount_cents": number | null,"archived_at": string | null,"created_at": string,"description": string | null,"extra_active_clients": number,"extra_ai_requests_month": number,"extra_api_requests_day": number,"extra_staff": number,"extra_storage_mb": number,"extra_video_storage_mb": number,"features": (string)[],"id": string,"interval": string,"key": string,"name": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_cents"?: number | null,"archived_at"?: string | null,"created_at"?: string,"description"?: string | null,"extra_active_clients"?: number,"extra_ai_requests_month"?: number,"extra_api_requests_day"?: number,"extra_staff"?: number,"extra_storage_mb"?: number,"extra_video_storage_mb"?: number,"features"?: (string)[],"id"?: string,"interval"?: string,"key": string,"name": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount_cents"?: number | null,"archived_at"?: string | null,"created_at"?: string,"description"?: string | null,"extra_active_clients"?: number,"extra_ai_requests_month"?: number,"extra_api_requests_day"?: number,"extra_staff"?: number,"extra_storage_mb"?: number,"extra_video_storage_mb"?: number,"features"?: (string)[],"id"?: string,"interval"?: string,"key"?: string,"name"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"plan_price_variants": {
+                  Row: {
+                    "amount_cents": number | null,"created_at": string,"currency": string,"ends_at": string | null,"id": string,"interval": Database["public"]['Enums']["plan_interval"],"is_active": boolean,"kind": string,"label": string,"note": string | null,"plan_id": string,"starts_at": string | null,"stripe_price_id": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_cents"?: number | null,"created_at"?: string,"currency"?: string,"ends_at"?: string | null,"id"?: string,"interval": Database["public"]['Enums']["plan_interval"],"is_active"?: boolean,"kind": string,"label": string,"note"?: string | null,"plan_id": string,"starts_at"?: string | null,"stripe_price_id"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount_cents"?: number | null,"created_at"?: string,"currency"?: string,"ends_at"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"],"is_active"?: boolean,"kind"?: string,"label"?: string,"note"?: string | null,"plan_id"?: string,"starts_at"?: string | null,"stripe_price_id"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plan_price_variants_plan_id_fkey"
+      columns: ["plan_id"]
+isOneToOne: false
+      referencedRelation: "subscription_plans"
       referencedColumns: ["id"]
     }
                   ]
@@ -3887,14 +3993,14 @@ isOneToOne: false
                   ]
                 },"subscription_plans": {
                   Row: {
-                    "archived_at": string | null,"contact_sales": boolean,"created_at": string,"description": string | null,"features": (string)[],"id": string,"is_public": boolean,"key": string,"max_active_clients": number | null,"max_staff": number | null,"name": string,"sort": number,"storage_mb": number | null,"updated_at": string
+                    "ai_requests_month": number | null,"api_requests_day": number | null,"archived_at": string | null,"contact_sales": boolean,"created_at": string,"description": string | null,"features": (string)[],"id": string,"is_public": boolean,"key": string,"max_active_clients": number | null,"max_staff": number | null,"name": string,"sort": number,"storage_mb": number | null,"updated_at": string,"video_storage_mb": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"contact_sales"?: boolean,"created_at"?: string,"description"?: string | null,"features"?: (string)[],"id"?: string,"is_public"?: boolean,"key": string,"max_active_clients"?: number | null,"max_staff"?: number | null,"name": string,"sort"?: number,"storage_mb"?: number | null,"updated_at"?: string
+                    "ai_requests_month"?: number | null,"api_requests_day"?: number | null,"archived_at"?: string | null,"contact_sales"?: boolean,"created_at"?: string,"description"?: string | null,"features"?: (string)[],"id"?: string,"is_public"?: boolean,"key": string,"max_active_clients"?: number | null,"max_staff"?: number | null,"name": string,"sort"?: number,"storage_mb"?: number | null,"updated_at"?: string,"video_storage_mb"?: number | null
                   }
                   Update: {
-                    "archived_at"?: string | null,"contact_sales"?: boolean,"created_at"?: string,"description"?: string | null,"features"?: (string)[],"id"?: string,"is_public"?: boolean,"key"?: string,"max_active_clients"?: number | null,"max_staff"?: number | null,"name"?: string,"sort"?: number,"storage_mb"?: number | null,"updated_at"?: string
+                    "ai_requests_month"?: number | null,"api_requests_day"?: number | null,"archived_at"?: string | null,"contact_sales"?: boolean,"created_at"?: string,"description"?: string | null,"features"?: (string)[],"id"?: string,"is_public"?: boolean,"key"?: string,"max_active_clients"?: number | null,"max_staff"?: number | null,"name"?: string,"sort"?: number,"storage_mb"?: number | null,"updated_at"?: string,"video_storage_mb"?: number | null
                   }
                   Relationships: [
                     
@@ -4515,6 +4621,9 @@ isOneToOne: false
 "admin_system_status":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"ai_consume_quota":
+{ Args: { "p_feature": string,"p_org": string }; Returns: boolean
+                           },
 "api_authenticate":
 { Args: { "p_hash": string }; Returns: {
               "allowed": boolean,"hits": number,"key_id": string,"mode": string,"organization_id": string,"rate_limit": number,"reason": string,"scopes": (string)[]
@@ -4554,6 +4663,11 @@ isOneToOne: false
 "challenge_leaderboard":
 { Args: { "p_challenge": string }; Returns: {
               "client_id": string,"is_me": boolean,"label": string,"rank": number,"value": number
+            }[]
+                           },
+"checkout_price":
+{ Args: { "p_interval": Database["public"]['Enums']["plan_interval"],"p_org": string,"p_plan": string }; Returns: {
+              "amount_cents": number,"currency": string,"ends_at": string,"label": string,"stripe_price_id": string,"variant": string
             }[]
                            },
 "claim_email_outbox":

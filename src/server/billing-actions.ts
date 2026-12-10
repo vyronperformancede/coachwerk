@@ -35,12 +35,13 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
   const stripe = getStripe();
   if (!stripe) return { ok: false, error: "billing.errors.notConfigured" };
   const supabase = await createClient();
-  const [{ data: plan }, { data: sub }] = await Promise.all([
-    supabase.from("subscription_plans").select("id, contact_sales, plan_prices(interval, amount_cents, stripe_price_id, is_active)").eq("key", parsed.data.plan).maybeSingle(),
+  const [{ data: prices }, { data: sub }] = await Promise.all([
+    // Wirksamer Preis: Bestandskundenpreis > Einführungspreis (nur Erstabschluss) > Standardpreis
+    supabase.rpc("checkout_price", { p_org: membership.organizationId, p_plan: parsed.data.plan, p_interval: parsed.data.interval }),
     supabase.from("subscriptions").select("status, stripe_subscription_id").eq("organization_id", membership.organizationId).maybeSingle(),
   ]);
-  const price = plan?.plan_prices.find((p) => p.interval === parsed.data.interval && p.is_active);
-  if (!plan || plan.contact_sales || !price?.stripe_price_id || price.amount_cents == null) return { ok: false, error: "billing.errors.priceMissing" };
+  const price = prices?.[0];
+  if (!price?.stripe_price_id || price.amount_cents == null) return { ok: false, error: "billing.errors.priceMissing" };
   // Schutz vor doppelten Abos: bestehendes Abo nur über das Kundenportal ändern
   if (sub?.stripe_subscription_id && !["canceled", "incomplete_expired"].includes(sub.status)) return { ok: false, error: "billing.errors.alreadySubscribed" };
   try {

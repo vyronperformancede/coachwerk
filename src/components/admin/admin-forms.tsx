@@ -63,7 +63,9 @@ export function UserLockForm({ userId, locked }: { userId: string; locked: boole
   );
 }
 
-export interface OverrideValues { max_active_clients: number | null; max_staff: number | null; storage_mb: number | null; extra_features: string[]; note: string | null }
+export interface OverrideValues {
+  max_active_clients: number | null; max_staff: number | null; storage_mb: number | null;
+  video_storage_mb?: number | null; ai_requests_month?: number | null; api_requests_day?: number | null; extra_features: string[]; note: string | null }
 
 export function OverridesForm({ orgId, values }: { orgId: string; values: OverrideValues | null }) {
   const { t } = useT();
@@ -78,6 +80,9 @@ export function OverridesForm({ orgId, values }: { orgId: string; values: Overri
         <Field label={t("admin.fields.maxClients")}>{(p) => <Input {...p} name="max_active_clients" type="number" min={0} defaultValue={num(values?.max_active_clients)} />}</Field>
         <Field label={t("admin.fields.maxStaff")}>{(p) => <Input {...p} name="max_staff" type="number" min={1} defaultValue={num(values?.max_staff)} />}</Field>
         <Field label={t("admin.fields.storage")}>{(p) => <Input {...p} name="storage_mb" type="number" min={0} defaultValue={num(values?.storage_mb)} />}</Field>
+        <Field label={t("planExtras.fields.videoStorage")}>{(p) => <Input {...p} name="video_storage_mb" type="number" min={0} defaultValue={num(values?.video_storage_mb)} />}</Field>
+        <Field label={t("planExtras.fields.aiRequests")}>{(p) => <Input {...p} name="ai_requests_month" type="number" min={0} defaultValue={num(values?.ai_requests_month)} />}</Field>
+        <Field label={t("planExtras.fields.apiRequests")}>{(p) => <Input {...p} name="api_requests_day" type="number" min={0} defaultValue={num(values?.api_requests_day)} />}</Field>
       </div>
       <fieldset>
         <legend className="text-sm font-medium text-fg">{t("admin.orgs.extraFeatures")}</legend>

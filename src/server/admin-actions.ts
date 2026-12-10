@@ -23,6 +23,7 @@ const planSchema = z.object({
   max_active_clients: optInt(0),
   max_staff: optInt(1),
   storage_mb: optInt(0),
+  video_storage_mb: optInt(0), ai_requests_month: optInt(0), api_requests_day: optInt(0),
   sort: z.coerce.number().int().min(0).max(1000),
   is_public: z.boolean(),
   contact_sales: z.boolean(),
@@ -47,6 +48,7 @@ export async function savePlanAction(_prev: ActionState, form: FormData): Promis
   const supabase = await createClient();
   const { error } = await supabase.from("subscription_plans").update({
     name: d.name, description: d.description, max_active_clients: d.max_active_clients, max_staff: d.max_staff, storage_mb: d.storage_mb,
+    video_storage_mb: d.video_storage_mb, ai_requests_month: d.ai_requests_month, api_requests_day: d.api_requests_day,
     sort: d.sort, is_public: d.is_public, contact_sales: d.contact_sales, features: Array.from(new Set(["core", ...d.features])),
   }).eq("id", d.id);
   if (error) return { error: "errors.generic" };
@@ -93,12 +95,14 @@ export async function saveOverridesAction(_prev: ActionState, form: FormData): P
   await requireSuperAdmin();
   const parsed = z.object({
     org: z.uuid(), max_active_clients: optInt(0), max_staff: optInt(1), storage_mb: optInt(0),
+    video_storage_mb: optInt(0), ai_requests_month: optInt(0), api_requests_day: optInt(0),
     extra_features: z.array(z.enum(FEATURES)).max(FEATURES.length), note: z.string().trim().max(500).optional().transform((v) => v || null),
   }).safeParse({ ...Object.fromEntries(form), extra_features: form.getAll("extra_features") });
   if (!parsed.success) return { error: "errors.validation" };
   const { org, ...values } = parsed.data;
   const supabase = await createClient();
-  const empty = values.max_active_clients == null && values.max_staff == null && values.storage_mb == null && values.extra_features.length === 0 && !values.note;
+  const empty = values.max_active_clients == null && values.max_staff == null && values.storage_mb == null && values.video_storage_mb == null
+    && values.ai_requests_month == null && values.api_requests_day == null && values.extra_features.length === 0 && !values.note;
   const { error } = empty
     ? await supabase.from("organization_entitlement_overrides").delete().eq("organization_id", org)
     : await supabase.from("organization_entitlement_overrides").upsert({ organization_id: org, ...values });
