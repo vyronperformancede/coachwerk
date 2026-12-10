@@ -42,5 +42,8 @@ export const brand = {
     apple: "/branding/icons/icon-180.png",
     png192: "/branding/icons/icon-192.png",
     png512: "/branding/icons/icon-512.png",
+    /** Android-„maskable“: Original-V auf #080808, innerhalb der Safe-Zone (max. 37 % Radius, Grenze 40 %) */
+    maskable192: "/branding/icons/maskable-192.png",
+    maskable512: "/branding/icons/maskable-512.png",
   },
 } as const;
