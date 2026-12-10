@@ -29,7 +29,8 @@ export async function ClientTrainingPanel({ clientId, canManage }: { clientId: s
 
   return (
     <Card>
-      <CardHeader title={t("training.assign.title")} />
+      <CardHeader title={t("training.assign.title")}
+        action={<Link href={`/app/kunden/${clientId}/training-analyse`} className="text-sm text-gold hover:underline">{t("trainingStats.open")}</Link>} />
       <CardBody className="space-y-5">
         {!assignments?.length ? (
           <p className="text-sm text-fg-3">{t("training.assign.none")}</p>

@@ -83,3 +83,12 @@ Hinweis: „Offen“-Vermerke in frühen Zeilen wurden teils in späteren Phasen
 | Zeitgesteuerter Job (Cron) | `generate_due_checkins()` täglich, Erinnerungen | mit Phase 22; bis dahin werden fällige Check-ins beim Öffnen erzeugt |
 | Finales Logo/Name | Branding | ✅ umgesetzt (10.12.2026); Originale im Projektordner `brand/` |
 | Juristische Prüfung | Impressum, Datenschutz, AGB, AVV, Vertragsvorlagen | ⚖️ offen |
+
+## Erweiterung nach Wettbewerbsanalyse (ab 2026-12-11)
+
+Details und Status je Punkt: [docs/erweiterung/FUNKTIONSMATRIX.md](docs/erweiterung/FUNKTIONSMATRIX.md)
+
+| Paket | Inhalt | Status |
+|---|---|---|
+| 1 | Check-in-Cockpit, Trainingsstatistiken, Autoregulation | ✅ (Unit, RLS, E2E) |
+| 2 | Coaching-Roadmap, Wochenberichte mit Freigabe, Kundenbindung/Befragungen, Leistungstests | ✅ (Unit, RLS, E2E inkl. axe und Responsivität) |

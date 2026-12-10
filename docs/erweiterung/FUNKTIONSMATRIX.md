@@ -1,0 +1,141 @@
+# Funktionsmatrix – Erweiterungsauftrag nach Wettbewerbsanalyse (VYRON A-I-1)
+
+Stand: wird mit jedem Modul aktualisiert. Quelle für den Ist-Stand vor der Erweiterung: `IMPLEMENTATION_STATUS.md`
+(36 Phasen des Master-Prompts, 47 Anforderungsbereiche).
+
+## Legende
+
+| Kürzel | Bedeutung |
+|---|---|
+| **V** | Bereits vorhanden (vor der Erweiterung umgesetzt und getestet) |
+| **I** | Vollständig implementiert (in dieser Erweiterung) |
+| **T** | Erfolgreich getestet (automatisierte Tests: Unit, RLS und/oder E2E) |
+| **TI** | Teilweise implementiert |
+| **EXT** | Externe Voraussetzungen fehlen (Zugangsdaten, Entwicklerkonten, kostenpflichtige Dienste) |
+| **RECHT** | Rechtliche Prüfung erforderlich vor Aktivierung |
+| **OFFEN** | Noch nicht implementiert |
+
+Mehrere Kürzel sind kombinierbar (z. B. `I/T`, `I/T/RECHT`).
+
+## Teil A – Master-Prompt (47 Bereiche)
+
+Alle 47 Bereiche des ursprünglichen Master-Prompts sind laut `IMPLEMENTATION_STATUS.md` und `ABSCHLUSSBERICHT.md`
+umgesetzt (**V**), mit den dort dokumentierten Ausnahmen:
+
+| Bereich | Offener Punkt aus dem Master-Prompt | Status |
+|---|---|---|
+| 6 Registrierung | Passkeys | OFFEN |
+| 7 Dashboard | Globale Suche über alle Module | OFFEN (Kundensuche V) |
+| 8 CRM | Profilbild-Upload für Kunden | OFFEN |
+| 10 Übungsdatenbank | Datei-Upload Bild/Video für eigene Übungen | OFFEN (Video-Link V) |
+| 12 Ernährung | Meal-Prep-Planer, Portionsumrechnung in Haushaltsmaße | wird mit Erweiterung §17 bearbeitet |
+| 14 Ernährungstracker | Mahlzeitenfotos | OFFEN |
+| 19 Kommunikation | Malware-Scan von Anhängen | EXT (Scanner-Dienst) |
+| 20 Kalender | Google/Outlook/Zoom/Meet | EXT (OAuth-Apps) |
+| 23 Zahlungen | Stripe Connect live | EXT/RECHT |
+| 28 KI-Assistent | Anbieter + AVV | EXT/RECHT (deaktiviert) |
+| 29 Reporting | Wochenberichte automatisch | wird mit Erweiterung §18 bearbeitet |
+| 33 Benachrichtigungen | Produktiver SMTP, VAPID | EXT |
+| 35 Support | Dateianhänge an Tickets, Produkttouren | OFFEN |
+| 39 Integrationen | Apple Health, Health Connect, Garmin, Fitbit, Strava, Shopify, Vialwerk | EXT (siehe Erweiterung §24) |
+
+## Teil B – Erweiterungsauftrag (Abschnitte 2–34)
+
+Die Statusspalte zeigt den aktuellen Stand. „Ist vorher" beschreibt, was vor dieser Erweiterung schon existierte.
+
+### 2 Corporate Design
+| Punkt | Ist vorher | Status |
+|---|---|---|
+| Schwarz-Gold-Design, #CFAE5A, #080808, Silber/Weiß/Anthrazit | Design-Tokens zentral | V |
+| Produktname VYRON A-I-1 | PR 3 (zentral in `src/config/brand.ts`) | V |
+| Original-Logos unverändert | Originale in `public/brand`, nur skaliert | V |
+| Neue Module im selben Design | – | laufend |
+
+### 3 Intelligentes Check-in-Cockpit
+| Punkt | Ist vorher | Status |
+|---|---|---|
+| Sämtliche Kundendaten auf einer Seite | Check-in-Prüfseite nur mit Antworten | I/T (Cockpit unter jedem Check-in) |
+| Aktueller und vorheriger Check-in im Vergleich | vorhanden | V |
+| Gewichtsverlauf | in Fortschritt | I/T |
+| Körpermaße | in Fortschritt | I/T (letzte Werte im Cockpit) |
+| Fortschrittsbilder / Vorher-Nachher | Fotos nebeneinander; Slider in Fortschritt | V (Link aus dem Cockpit) |
+| Trainingsleistung | – | I/T |
+| Ernährungsumsetzung | – | I/T |
+| Schlaf, Aktivitäten, Gewohnheiten | einzelne Module | I/T |
+| Offene Aufgaben | nur aus diesem Check-in | I/T |
+| Nachrichtenverlauf | separates Modul | I/T (letzte Nachrichten + Link) |
+| Coach-Notizen | in der Kundenakte | I/T |
+| Schriftliches / Audio- / Video-Feedback | vorhanden | V |
+| Trainings-/Ernährungsplan direkt bearbeiten | Builder separat | I/T (Direktlinks in den Plan-Builder) |
+| Aufgaben aus dem Check-in | vorhanden | V |
+| Zum nächsten offenen Check-in | – | I/T |
+| Sortierung nach Dringlichkeit und Fälligkeit | Filter vorhanden | I/T (Dringlichkeit mit sichtbaren Gründen) |
+| Manuelle Freigabe aller Anpassungen | Coach-Aktionen sind manuell | V |
+
+### 4 Videoanalyse
+Video-Upload, Zeitlupe, Einzelbild, Geschwindigkeit, Zoom, Linien, Winkel, Pfeile, Markierungen, Zeitstempel-Kommentare,
+Vergleich zweier Videos, Audio-/Textkommentare, Speichern, Versand an Kunden – vorher: nur Video-Feedback-Upload. **OFFEN**
+
+### 5 Bildschirmrekorder
+Bildschirm/Fenster, Mikrofon, Webcam-Einblendung, Pause/Fortsetzen, Vorschau, Prüfung vor Versand, private Speicherung,
+Versand, Zuordnung Check-in/Plan, Upload-Fortschritt, Limits, Speicherverwaltung – vorher: nicht vorhanden. **OFFEN**
+
+### 6 Coaching-Roadmap
+**I/T** – Zeitachse je Kunde mit Spuren (Phasen/Trainingsblöcke/Ernährungsphasen, Meilensteine/Ziele, Termine/Check-ins,
+Aufgaben/Inhalte), Start/Ende, Status (geplant/erledigt/übersprungen), Fortschritt (Zeit, Meilensteine), automatisch
+übernommene Check-ins, Termine, Aufgaben, Plan-Zuweisungen und Fortschrittsziele, Vorlagen (relativ zum Startdatum),
+Anpassung je Kunde, ICS-Export, zeitgesteuerte Freischaltung von Bibliotheksinhalten (`available_from`), Kundenansicht
+nur mit freigegebenen Einträgen. Getestet: Unit, RLS, E2E.
+
+### 7 Wechselassistent / Datenmigration
+| Punkt | Ist vorher | Status |
+|---|---|---|
+| CSV-Import Kunden mit Validierung | vorhanden | V |
+| Excel, JSON, Spaltenzuordnung, Vorschau, Dubletten, Fehlerbericht, Rückgängig | – | OFFEN |
+| Trainingspläne, Übungen, Körpermaße, Fortschritt, Check-ins, Ernährungspläne | – | OFFEN |
+| Importprofile Trainerize/Everfit/TrueCoach/Kahunas | – | OFFEN (nur dokumentierte Formate) |
+
+### 8 Personal-Training-Live-Modus
+Workout-Tracker für Kunden mit Offline-Sync vorhanden (V). Trainer-geführte Einheit, mehrere Athleten, Gruppen: **OFFEN**
+
+### 9 Gruppencoaching
+Kundengruppen und Gruppenchats vorhanden (V). Gruppendashboard, -programme, -aufgaben, -Check-ins, -termine, -statistiken: **OFFEN**
+
+### 10 Community · 11 Challenges · 12 On-Demand-Programme · 13 Kurse
+Nicht vorhanden. **OFFEN**
+
+### 14 Autoregulation · 15 Trainingsstatistiken
+**I/T** – Progressionsregeln (doppelte Progression, Wdh., Gewicht, RIR, RPE) je Organisation oder Kunde,
+Vorschläge mit Begründung, Plateau-Erkennung, Deload-Vorschlag, Erhöhung max. 10 % (auch in der DB), jede Änderung nur
+nach Freigabe durch den Coach in den Entwurf des Kundenplans, Protokoll. Statistiken: Volumen, Sätze, Wiederholungen,
+Intensität, e1RM (Epley, 1–12 Wdh.), Rekorde, Muskelgruppen, Trainingshäufigkeit/-dauer, Plan vs. Ist,
+Blockvergleich, Übungshistorie, CSV-Export, Druck/PDF über Browser.
+
+### 16 Assessment-Builder · 17 Ernährung erweitert · 18 Wochenberichte · 19 Kundenbindung
+16: **I/T** – Testvorlagen (13 vorbereitete Tests in Kraft, Ausdauer, Beweglichkeit, Mobilität, Koordination + eigene
+Tests mit Einheit und Zielrichtung), Durchführung je Kunde, Ergebnisse mit Notizen, Vergleich über Termine (Veränderung
+nur als Richtung zur Zielvorgabe, keine Bewertung), Coach-Kommentar, Freigabe an Kunden, Druckansicht. Hinweis „keine
+Diagnose“ auf allen Seiten.
+17: Ballaststoffe, Trainings-/Ruhetage, Einkaufsliste, Präferenzen, Allergien vorhanden (V); Rest folgt in Paket 5: OFFEN.
+18: **I/T** – Berichtsvorlagen (Inhalte, Zeitraum, Wochentag), automatische Entwürfe (nur Entwurf + Hinweis an Coach),
+Datenstand-Snapshot, Coach-Kommentar, Freigabe → Versand (Kunde wird benachrichtigt), Sperre nach Freigabe,
+Lesestatus, Druck/PDF über Browser, Kundenansicht.
+19: **I/T** – Hinweise mit sichtbarem Grund (Inaktivität 7/14/30 Tage, überfällige Check-ins, Vertrags-/Coachingende,
+niedrige eigene Bewertung, fällige Wiedervorlage), bewusst ohne Punktzahl; Nachfassen als Aufgabe + Wiedervorlage;
+freiwillige Befragungen (Zufriedenheit, Feedback, Abschluss/Kündigungsgrund) mit Ablehnen-Option, keine Doppelanfragen,
+Auswertung (Antwortquote, Ø Bewertung, NPS). Fix: `last_activity_at` wird jetzt automatisch gepflegt.
+
+### 20 Automatisierungen · 21 API
+20: Regeln mit Auslösern, Aktionen, Queue, Duplikatschutz, Protokoll vorhanden (V); visueller Editor, Bedingungen,
+Wartezeiten, Verzweigungen, mehrstufig, Testmodus: OFFEN. 21: OFFEN.
+
+### 22–28 Coach-Websites, native Apps, Wearables, White-Label, Videotelefonie, Marktplätze
+22: Bewerbungsformulare öffentlich (V), Profilseite OFFEN. 23/24: PWA vorhanden (V), native Apps/Wearables EXT.
+25: Logo/Akzentfarbe je Organisation (V), Rest OFFEN/EXT. 26: OFFEN. 27/28: OFFEN, RECHT.
+
+### 29–33 Standorte, QR-Check-in, Laborwerte, Zyklus, Tarife
+29/30/31/32: OFFEN. 33: Tarife, Testphase, Monat/Jahr, Kunden-/Mitarbeiter-/Speicherlimits, Zusatzfunktionen je
+Organisation, Rabattcodes-Schalter vorhanden (V); Video-/KI-/API-Limits, Add-ons, Einführungs-/Bestandspreise: OFFEN.
+
+### 34 Sicherheit
+RLS, Rollen, private Dateien, Audit-Logs, Export, Löschung, Einwilligungen vorhanden (V); gilt für alle neuen Module.

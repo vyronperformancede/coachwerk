@@ -127,6 +127,90 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"assessment_results": {
+                  Row: {
+                    "assessment_id": string,"client_id": string,"note": string | null,"organization_id": string,"test_key": string,"value": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assessment_id": string,"client_id": string,"note"?: string | null,"organization_id": string,"test_key": string,"value"?: number | null
+                  }
+                  Update: {
+                    "assessment_id"?: string,"client_id"?: string,"note"?: string | null,"organization_id"?: string,"test_key"?: string,"value"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "assessment_results_assessment_id_fkey"
+      columns: ["assessment_id"]
+isOneToOne: false
+      referencedRelation: "assessments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "assessment_results_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "assessment_results_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"assessment_templates": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"name": string,"organization_id": string,"tests": NonNullable<Json>,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"name": string,"organization_id": string,"tests": NonNullable<Json>,"updated_at"?: string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"name"?: string,"organization_id"?: string,"tests"?: NonNullable<Json>,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "assessment_templates_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"assessments": {
+                  Row: {
+                    "client_id": string,"coach_comment": string | null,"created_at": string,"created_by": string | null,"id": string,"organization_id": string,"performed_on": string,"template_id": string | null,"tests": NonNullable<Json>,"title": string,"updated_at": string,"visible_to_client": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"coach_comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"organization_id": string,"performed_on": string,"template_id"?: string | null,"tests": NonNullable<Json>,"title": string,"updated_at"?: string,"visible_to_client"?: boolean
+                  }
+                  Update: {
+                    "client_id"?: string,"coach_comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"organization_id"?: string,"performed_on"?: string,"template_id"?: string | null,"tests"?: NonNullable<Json>,"title"?: string,"updated_at"?: string,"visible_to_client"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "assessments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "assessments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "assessments_template_id_fkey"
+      columns: ["template_id"]
+isOneToOne: false
+      referencedRelation: "assessment_templates"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"audit_logs": {
                   Row: {
                     "action": string,"actor_id": string | null,"created_at": string,"entity_id": string | null,"entity_type": string,"id": number,"metadata": NonNullable<Json>,"organization_id": string | null
@@ -636,6 +720,38 @@ isOneToOne: true
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"client_reports": {
+                  Row: {
+                    "approved_at": string | null,"approved_by": string | null,"client_id": string,"coach_comment": string | null,"created_at": string,"created_by": string | null,"data": Json | null,"data_generated_at": string | null,"id": string,"intro": string | null,"organization_id": string,"period_from": string,"period_to": string,"read_at": string | null,"sections": (string)[],"sent_at": string | null,"status": string,"template_id": string | null,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "approved_at"?: string | null,"approved_by"?: string | null,"client_id": string,"coach_comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"data"?: Json | null,"data_generated_at"?: string | null,"id"?: string,"intro"?: string | null,"organization_id": string,"period_from": string,"period_to": string,"read_at"?: string | null,"sections": (string)[],"sent_at"?: string | null,"status"?: string,"template_id"?: string | null,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "approved_at"?: string | null,"approved_by"?: string | null,"client_id"?: string,"coach_comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"data"?: Json | null,"data_generated_at"?: string | null,"id"?: string,"intro"?: string | null,"organization_id"?: string,"period_from"?: string,"period_to"?: string,"read_at"?: string | null,"sections"?: (string)[],"sent_at"?: string | null,"status"?: string,"template_id"?: string | null,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_reports_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_reports_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_reports_template_id_fkey"
+      columns: ["template_id"]
+isOneToOne: false
+      referencedRelation: "report_templates"
       referencedColumns: ["id"]
     }
                   ]
@@ -1511,14 +1627,14 @@ isOneToOne: false
                   ]
                 },"library_item_targets": {
                   Row: {
-                    "client_id": string | null,"group_id": string | null,"id": string,"item_id": string,"organization_id": string
+                    "available_from": string | null,"client_id": string | null,"group_id": string | null,"id": string,"item_id": string,"organization_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "client_id"?: string | null,"group_id"?: string | null,"id"?: string,"item_id": string,"organization_id": string
+                    "available_from"?: string | null,"client_id"?: string | null,"group_id"?: string | null,"id"?: string,"item_id": string,"organization_id": string
                   }
                   Update: {
-                    "client_id"?: string | null,"group_id"?: string | null,"id"?: string,"item_id"?: string,"organization_id"?: string
+                    "available_from"?: string | null,"client_id"?: string | null,"group_id"?: string | null,"id"?: string,"item_id"?: string,"organization_id"?: string
                   }
                   Relationships: [
                     {
@@ -2375,6 +2491,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"progression_rules": {
+                  Row: {
+                    "client_id": string | null,"created_at": string,"deload_percent": number,"id": string,"increment_kg": number,"method": string,"organization_id": string,"plateau_sessions": number,"rep_step": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id"?: string | null,"created_at"?: string,"deload_percent"?: number,"id"?: string,"increment_kg"?: number,"method"?: string,"organization_id": string,"plateau_sessions"?: number,"rep_step"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "client_id"?: string | null,"created_at"?: string,"deload_percent"?: number,"id"?: string,"increment_kg"?: number,"method"?: string,"organization_id"?: string,"plateau_sessions"?: number,"rep_step"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "progression_rules_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "progression_rules_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"push_outbox": {
                   Row: {
                     "attempts": number,"created_at": string,"id": string,"next_attempt_at": string,"notification_id": string,"sent_at": string | null,"status": string,"user_id": string
@@ -2481,6 +2623,90 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "referral_codes_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"report_templates": {
+                  Row: {
+                    "archived_at": string | null,"auto_generate": boolean,"created_at": string,"created_by": string | null,"id": string,"intro": string | null,"name": string,"organization_id": string,"period_days": number,"sections": (string)[],"updated_at": string,"weekday": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"auto_generate"?: boolean,"created_at"?: string,"created_by"?: string | null,"id"?: string,"intro"?: string | null,"name": string,"organization_id": string,"period_days"?: number,"sections"?: (string)[],"updated_at"?: string,"weekday"?: number
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"auto_generate"?: boolean,"created_at"?: string,"created_by"?: string | null,"id"?: string,"intro"?: string | null,"name"?: string,"organization_id"?: string,"period_days"?: number,"sections"?: (string)[],"updated_at"?: string,"weekday"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "report_templates_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"roadmap_items": {
+                  Row: {
+                    "client_id": string,"completed_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"end_date": string | null,"id": string,"kind": string,"library_item_id": string | null,"nutrition_plan_id": string | null,"organization_id": string,"program_id": string | null,"start_date": string,"status": string,"title": string,"updated_at": string,"visible_to_client": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"end_date"?: string | null,"id"?: string,"kind": string,"library_item_id"?: string | null,"nutrition_plan_id"?: string | null,"organization_id": string,"program_id"?: string | null,"start_date": string,"status"?: string,"title": string,"updated_at"?: string,"visible_to_client"?: boolean
+                  }
+                  Update: {
+                    "client_id"?: string,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"end_date"?: string | null,"id"?: string,"kind"?: string,"library_item_id"?: string | null,"nutrition_plan_id"?: string | null,"organization_id"?: string,"program_id"?: string | null,"start_date"?: string,"status"?: string,"title"?: string,"updated_at"?: string,"visible_to_client"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "roadmap_items_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "roadmap_items_library_item_id_fkey"
+      columns: ["library_item_id"]
+isOneToOne: false
+      referencedRelation: "library_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "roadmap_items_nutrition_plan_id_fkey"
+      columns: ["nutrition_plan_id"]
+isOneToOne: false
+      referencedRelation: "nutrition_plans"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "roadmap_items_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "roadmap_items_program_id_fkey"
+      columns: ["program_id"]
+isOneToOne: false
+      referencedRelation: "workout_programs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"roadmap_templates": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"description": string | null,"id": string,"items": NonNullable<Json>,"name": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"items"?: NonNullable<Json>,"name": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"items"?: NonNullable<Json>,"name"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "roadmap_templates_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
@@ -2647,6 +2873,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"survey_requests": {
+                  Row: {
+                    "answers": Json | null,"client_id": string,"declined_at": string | null,"id": string,"intro": string | null,"organization_id": string,"questions": NonNullable<Json>,"responded_at": string | null,"sent_at": string,"sent_by": string | null,"survey_id": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answers"?: Json | null,"client_id": string,"declined_at"?: string | null,"id"?: string,"intro"?: string | null,"organization_id": string,"questions": NonNullable<Json>,"responded_at"?: string | null,"sent_at"?: string,"sent_by"?: string | null,"survey_id": string,"title": string
+                  }
+                  Update: {
+                    "answers"?: Json | null,"client_id"?: string,"declined_at"?: string | null,"id"?: string,"intro"?: string | null,"organization_id"?: string,"questions"?: NonNullable<Json>,"responded_at"?: string | null,"sent_at"?: string,"sent_by"?: string | null,"survey_id"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "survey_requests_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "survey_requests_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "survey_requests_survey_id_fkey"
+      columns: ["survey_id"]
+isOneToOne: false
+      referencedRelation: "surveys"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"surveys": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"intro": string | null,"kind": string,"organization_id": string,"questions": NonNullable<Json>,"status": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"intro"?: string | null,"kind"?: string,"organization_id": string,"questions": NonNullable<Json>,"status"?: string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"intro"?: string | null,"kind"?: string,"organization_id"?: string,"questions"?: NonNullable<Json>,"status"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "surveys_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"system_settings": {
                   Row: {
                     "key": string,"updated_at": string,"value": NonNullable<Json>
@@ -2684,6 +2962,50 @@ isOneToOne: false
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"training_adjustments": {
+                  Row: {
+                    "after": NonNullable<Json>,"before": NonNullable<Json>,"client_id": string,"created_at": string,"decided_by": string | null,"decision": string,"draft_version_id": string | null,"exercise_id": string | null,"exercise_name": string,"id": string,"kind": string,"method": string | null,"note": string | null,"organization_id": string,"program_id": string | null,"reason": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "after"?: NonNullable<Json>,"before"?: NonNullable<Json>,"client_id": string,"created_at"?: string,"decided_by"?: string | null,"decision": string,"draft_version_id"?: string | null,"exercise_id"?: string | null,"exercise_name": string,"id"?: string,"kind": string,"method"?: string | null,"note"?: string | null,"organization_id": string,"program_id"?: string | null,"reason"?: string | null
+                  }
+                  Update: {
+                    "after"?: NonNullable<Json>,"before"?: NonNullable<Json>,"client_id"?: string,"created_at"?: string,"decided_by"?: string | null,"decision"?: string,"draft_version_id"?: string | null,"exercise_id"?: string | null,"exercise_name"?: string,"id"?: string,"kind"?: string,"method"?: string | null,"note"?: string | null,"organization_id"?: string,"program_id"?: string | null,"reason"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "training_adjustments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "training_adjustments_draft_version_id_fkey"
+      columns: ["draft_version_id"]
+isOneToOne: false
+      referencedRelation: "workout_program_versions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "training_adjustments_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "training_adjustments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "training_adjustments_program_id_fkey"
+      columns: ["program_id"]
+isOneToOne: false
+      referencedRelation: "workout_programs"
       referencedColumns: ["id"]
     }
                   ]
@@ -3010,6 +3332,11 @@ isOneToOne: false
 "client_cancel_appointment":
 { Args: { "p_id": string,"p_reason"?: string }; Returns: undefined
                            },
+"client_engagement":
+{ Args: { "p_org": string }; Returns: {
+              "client_id": string,"coaching_end": string,"contract_end": string,"first_name": string,"follow_up_at": string,"last_activity_at": string,"last_name": string,"last_rating": number,"open_checkins": number,"overdue_checkins": number,"status": string,"surveys_open": number
+            }[]
+                           },
 "client_report":
 { Args: { "p_client": string,"p_from": string,"p_to": string }; Returns: Json
                            },
@@ -3055,6 +3382,9 @@ isOneToOne: false
 "create_workout_program":
 { Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
                            },
+"decide_training_adjustment":
+{ Args: { "p_decision": string,"p_kind": string,"p_method": string,"p_note"?: string,"p_reason": string,"p_reps_max"?: number,"p_reps_min"?: number,"p_weight"?: number,"p_workout_exercise": string }; Returns: string
+                           },
 "delete_client":
 { Args: { "p_client": string }; Returns: {
               "bucket": string,"path": string
@@ -3085,6 +3415,9 @@ isOneToOne: false
 { Args: { "p_reps": number,"p_weight": number }; Returns: number
                            },
 "generate_due_checkins":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"generate_report_drafts":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
 "is_slug_available":

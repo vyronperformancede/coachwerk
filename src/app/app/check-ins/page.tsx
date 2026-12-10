@@ -12,6 +12,7 @@ import { cn } from "@/components/ui/cn";
 import { CheckinStatusBadge } from "@/components/checkins/status-badge";
 import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
+import { sortByUrgency } from "@/lib/checkins/urgency";
 import { archiveCheckinTemplateAction, createStandardTemplateAction } from "./actions";
 
 export const metadata: Metadata = { title: "Check-ins" };
@@ -88,7 +89,9 @@ export default async function CheckinsPage({ searchParams }: PageProps<"/app/che
   else if (filter === "followup") q = q.eq("needs_followup", true).order("due_date", { ascending: false });
   else if (filter === "done") q = q.in("status", ["reviewed", "completed"]).order("due_date", { ascending: false });
   else q = q.order("due_date", { ascending: false });
-  const { data: rows } = await q.limit(100);
+  const { data: fetched } = await q.limit(200);
+  const sort = sp.sort === "faelligkeit" || filter === "done" ? "faelligkeit" : "dringlichkeit";
+  const rows = sort === "dringlichkeit" ? sortByUrgency(fetched ?? [], requestTime(), today) : (fetched ?? []);
   const label: Record<Filter, string> = {
     submitted: t("checkins.filterSubmitted"), overdue: t("checkins.filterOverdue"), followup: t("checkins.filterFollowup"),
     done: t("checkins.filterDone"), all: t("checkins.filterAll"),
@@ -106,6 +109,17 @@ export default async function CheckinsPage({ searchParams }: PageProps<"/app/che
           </Link>
         ))}
       </div>
+      {filter !== "done" && (
+        <div className="mb-4 flex flex-wrap items-center gap-2 text-sm" role="group" aria-label={t("cockpit.sortLabel")}>
+          <span className="text-fg-3">{t("cockpit.sortLabel")}:</span>
+          {(["dringlichkeit", "faelligkeit"] as const).map((k) => (
+            <Link key={k} href={`/app/check-ins?f=${filter}&sort=${k}`} aria-current={sort === k ? "true" : undefined}
+              className={cn("inline-flex min-h-9 items-center rounded-full border px-3", sort === k ? "border-gold text-gold" : "border-line text-fg-2 hover:text-fg")}>
+              {t(`cockpit.sort.${k}`)}
+            </Link>
+          ))}
+        </div>
+      )}
       {!rows?.length ? (
         <EmptyState icon={<ClipboardCheck className="size-6" aria-hidden />} title={t("checkins.emptyInbox")} text={t("checkins.emptyInboxText")} />
       ) : (
@@ -115,7 +129,7 @@ export default async function CheckinsPage({ searchParams }: PageProps<"/app/che
               const client = c.clients as { id: string; first_name: string; last_name: string } | null;
               return (
                 <li key={c.id}>
-                  <Link href={`/app/check-ins/${c.id}`} className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 hover:bg-surface-2">
+                  <Link href={`/app/check-ins/${c.id}?f=${filter}&sort=${sort}`} className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 hover:bg-surface-2">
                     <span className="min-w-40 flex-1 truncate font-medium">{client ? `${client.first_name} ${client.last_name}`.trim() : "–"}</span>
                     <span className="text-sm text-fg-2">{c.title}</span>
                     <span className="text-sm tabular-nums text-fg-3">{t("checkins.due", { date: formatDate(c.due_date, locale) })}</span>

@@ -17,30 +17,45 @@ import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
 import { deleteFeedbackAction, deleteOpenCheckinAction, setCheckinStatusAction, setFollowupAction } from "../actions";
 import { FeedbackComposer, TaskFromCheckinForm } from "./review-forms";
+import { CheckinCockpit } from "@/components/checkins/cockpit";
+import { sortByUrgency } from "@/lib/checkins/urgency";
+import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Check-in" };
 
-export default async function CheckinReviewPage({ params }: PageProps<"/app/check-ins/[id]">) {
-  await requirePermission("checkins.manage");
+export default async function CheckinReviewPage({ params, searchParams }: PageProps<"/app/check-ins/[id]">) {
+  const { permissions } = await requirePermission("checkins.manage");
   const { id } = await params;
+  const sp = await searchParams;
   const { t, locale } = await getT();
   const supabase = await createClient();
   const checkin = await loadCheckin(supabase, id);
   if (!checkin) notFound();
   const today = isoDateInTz(new Date(requestTime()));
-  const [{ answers, attachments }, previous, feedback, { data: tasks }] = await Promise.all([
+  const [{ answers, attachments }, previous, feedback, { data: tasks }, { data: queue }] = await Promise.all([
     loadAnswers(supabase, id),
     loadPreviousCheckin(supabase, checkin.client_id, checkin.due_date, id),
     loadFeedback(supabase, id),
     supabase.from("tasks").select("id, title, status, audience").eq("source_type", "checkin").eq("source_id", id).order("created_at"),
+    supabase.from("checkins").select("id, status, due_date, submitted_at, call_requested, needs_followup").eq("status", "submitted").limit(200),
   ]);
+  // Nächster zu bearbeitender Check-in nach gewählter Sortierung (Standard: Dringlichkeit)
+  const ordered = sp.sort === "faelligkeit"
+    ? [...(queue ?? [])].sort((a, b) => a.due_date.localeCompare(b.due_date))
+    : sortByUrgency(queue ?? [], requestTime(), today);
+  const next = ordered.find((c) => c.id !== id) ?? null;
+  const qs = `?f=${typeof sp.f === "string" ? encodeURIComponent(sp.f) : "submitted"}&sort=${sp.sort === "faelligkeit" ? "faelligkeit" : "dringlichkeit"}`;
   const client = checkin.clients as { first_name: string; last_name: string } | null;
   const clientName = client ? `${client.first_name} ${client.last_name}`.trim() : "";
   const hasSubmission = checkin.status !== "open" || Object.keys(answers).length > 0;
 
   return (
     <>
-      <Link href="/app/check-ins" className="mb-2 inline-block text-sm text-fg-2 hover:text-fg">← {t("checkins.review.back")}</Link>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <Link href={`/app/check-ins${qs}`} className="inline-block text-sm text-fg-2 hover:text-fg">← {t("checkins.review.back")}</Link>
+        {next ? <ButtonLink href={`/app/check-ins/${next.id}${qs}`} variant="secondary" size="sm">{t("cockpit.next", { count: ordered.filter((c) => c.id !== id).length })} →</ButtonLink>
+          : <span className="text-sm text-fg-3">{t("cockpit.noNext")}</span>}
+      </div>
       <PageHeader
         title={<>{checkin.title} · <Link href={`/app/kunden/${checkin.client_id}`} className="hover:text-gold">{clientName}</Link></>}
         description={<span className="flex flex-wrap items-center gap-2">
@@ -158,6 +173,10 @@ export default async function CheckinReviewPage({ params }: PageProps<"/app/chec
           </Card>
         </div>
       </div>
+
+      <h2 className="mb-3 mt-8 text-lg font-semibold">{t("cockpit.title")}</h2>
+      <CheckinCockpit clientId={checkin.client_id} dueDate={checkin.due_date} previousDue={previous?.due_date ?? null} today={today}
+        canNotesInternal={permissions.has("clients.notes_internal")} permissions={permissions} />
     </>
   );
 }
