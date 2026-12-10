@@ -233,7 +233,13 @@ Auswertung/Diagnose/Empfehlung. **Standardmäßig AUS**: globaler Schalter `modu
 32 (`/kunde/zyklus`): freiwillige Aktivierung mit Einwilligung, Tageseinträge (Blutung, Symptome, Wohlbefinden, Notizen),
 Monatskalender, Historie, Freigaben nur durch die Kundin, vollständige Löschung inkl. Freigaben (TI). Keine
 Verhütungsberatung/Diagnose/Therapie. **Standardmäßig AUS** (`module.cycle_tracking` + Funktion `cycle_tracking`) (RECHT). 33: Tarife, Testphase, Monat/Jahr, Kunden-/Mitarbeiter-/Speicherlimits, Zusatzfunktionen je
-Organisation, Rabattcodes-Schalter vorhanden (V); Video-/KI-/API-Limits, Add-ons, Einführungs-/Bestandspreise: OFFEN.
+Organisation, Rabattcodes-Schalter vorhanden (V). Neu (I/T): Videospeicherlimit (Videoanalyse/Bildschirmaufnahme, eigene
+Fehlermeldung), API-Tageslimit je Organisation (HTTP 429 `daily_limit`), KI-Monatskontingent (`ai_consume_quota`, zählt ohne
+Inhalte; greift erst mit freigegebenem KI-Anbieter – EXT/RECHT), Zusatzpakete (Limits + Funktionen, Menge, Laufzeit,
+Zuweisung durch Super-Admin, Anzeige im Abo-Bereich), Preisvarianten: Einführungspreis (Zeitraum, nur Erstabschluss) und
+Bestandskundenpreis (Zuweisung je Organisation), beide im Checkout und Webhook berücksichtigt, aktiv nur mit Betrag und
+Stripe-Preis-ID, alle Änderungen im Audit-Log. Es wurden **keine Preise** angelegt (Freigabe ausstehend). Self-Service-Kauf von
+Zusatzpaketen über Stripe: OFFEN bis zur Preisfreigabe.
 
 ### 34 Sicherheit
 RLS, Rollen, private Dateien, Audit-Logs, Export, Löschung, Einwilligungen vorhanden (V); gilt für alle neuen Module.

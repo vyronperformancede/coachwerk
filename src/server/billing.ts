@@ -11,7 +11,9 @@ export interface Entitlements {
   active: boolean; status: string; plan?: string; planName?: string; trialEnd?: string | null; currentPeriodEnd?: string | null;
   cancelAtPeriodEnd?: boolean; interval?: "month" | "year" | null; hasStripe?: boolean; features: string[];
   maxActiveClients: number | null; unlimitedClients?: boolean; maxStaff: number | null; unlimitedStaff?: boolean; storageMb: number | null; unlimitedStorage?: boolean;
-  usage: { activeClients: number; staff: number; storageBytes: number };
+  videoStorageMb: number | null; unlimitedVideoStorage?: boolean; aiRequestsMonth: number | null; unlimitedAiRequests?: boolean;
+  apiRequestsDay: number | null; unlimitedApiRequests?: boolean;
+  usage: { activeClients: number; staff: number; storageBytes: number; videoStorageBytes: number; aiRequestsMonth: number; apiRequestsToday: number };
 }
 
 export const loadEntitlements = cache(async (orgId: string): Promise<Entitlements | null> => {
@@ -30,7 +32,7 @@ export async function requireFeature(feature: Feature) {
 
 export async function loadPlans() {
   const supabase = await createClient();
-  const { data } = await supabase.from("subscription_plans").select("id, key, name, description, max_active_clients, max_staff, storage_mb, features, contact_sales, sort, plan_prices(id, interval, amount_cents, currency, stripe_price_id, is_active)")
+  const { data } = await supabase.from("subscription_plans").select("id, key, name, description, max_active_clients, max_staff, storage_mb, video_storage_mb, api_requests_day, features, contact_sales, sort, plan_prices(id, interval, amount_cents, currency, stripe_price_id, is_active)")
     .is("archived_at", null).order("sort");
   return data ?? [];
 }

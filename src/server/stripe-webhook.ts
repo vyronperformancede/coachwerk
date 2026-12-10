@@ -33,7 +33,10 @@ async function applySubscription(db: Db, sub: Stripe.Subscription, eventCreated:
   if (!orgId) return "ignored";
   const item = sub.items?.data?.[0];
   const priceId = item?.price?.id ?? null;
-  const { data: price } = priceId ? await db.from("plan_prices").select("plan_id, interval").eq("stripe_price_id", priceId).maybeSingle() : { data: null };
+  const { data: stdPrice } = priceId ? await db.from("plan_prices").select("plan_id, interval").eq("stripe_price_id", priceId).maybeSingle() : { data: null };
+  // Einführungs- oder Bestandskundenpreis (Preisvariante) gehört ebenfalls zu einem Tarif
+  const { data: variantPrice } = priceId && !stdPrice ? await db.from("plan_price_variants").select("plan_id, interval").eq("stripe_price_id", priceId).maybeSingle() : { data: null };
+  const price = stdPrice ?? variantPrice;
   const { data: existing } = await db.from("subscriptions").select("id, plan_id, stripe_event_created, stripe_subscription_id").eq("organization_id", orgId).maybeSingle();
   // Veraltetes Event (Stripe garantiert keine Reihenfolge)
   if (existing?.stripe_event_created && new Date(existing.stripe_event_created).getTime() > eventCreated * 1000 && existing.stripe_subscription_id === sub.id) return "ignored";

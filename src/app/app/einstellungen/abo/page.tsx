@@ -9,6 +9,7 @@ import { stripeConfig } from "@/lib/stripe";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, PageHeader, type BadgeTone } from "@/components/ui/feedback";
 import { CheckoutButton, PortalButton } from "@/components/billing/billing-buttons";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Abo & Tarif" };
 
@@ -41,6 +42,18 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
   const status = ent?.status ?? "none";
   const feature = typeof sp.funktion === "string" && (FEATURES as readonly string[]).includes(sp.funktion) ? sp.funktion : null;
   const mb = (n: number) => `${formatNumber(n, locale)} MB`;
+  const supabase = await createClient();
+  const org = membership.organizationId;
+  // Wirksame Preise (Bestandskunden-/Einführungspreis oder Standard) je Tarif und Intervall
+  const effective = new Map<string, { amount: number; currency: string; variant: string; label: string | null; endsAt: string | null }>();
+  const [{ data: myAddons }] = await Promise.all([
+    supabase.from("organization_addons").select("id, quantity, ends_at, addon:plan_addons(name, description)").eq("organization_id", org).order("created_at"),
+    ...plans.filter((p) => !p.contact_sales).flatMap((p) => (["month", "year"] as const).map(async (iv) => {
+      const { data } = await supabase.rpc("checkout_price", { p_org: org, p_plan: p.key, p_interval: iv });
+      const r = data?.[0];
+      if (r?.amount_cents != null && r.stripe_price_id) effective.set(`${p.key}:${iv}`, { amount: r.amount_cents, currency: r.currency, variant: r.variant, label: r.label, endsAt: r.ends_at });
+    })),
+  ]);
   const hasLiveSubscription = !!ent?.hasStripe && !["canceled", "incomplete_expired", "expired"].includes(status);
 
   return (
@@ -76,11 +89,32 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                 <Meter label={t("billing.clients")} used={ent.usage.activeClients} max={ent.maxActiveClients} unlimited={ent.unlimitedClients} format={(n) => formatNumber(n, locale)} hint={t("billing.clientsHint")} />
                 <Meter label={t("billing.staff")} used={ent.usage.staff} max={ent.maxStaff} unlimited={ent.unlimitedStaff} format={(n) => formatNumber(n, locale)} />
                 <Meter label={t("billing.storage")} used={Math.round(ent.usage.storageBytes / 1048576)} max={ent.storageMb} unlimited={ent.unlimitedStorage} format={mb} />
+                <Meter label={t("planExtras.fields.videoStorage")} used={Math.round((ent.usage.videoStorageBytes ?? 0) / 1048576)} max={ent.videoStorageMb} unlimited={ent.unlimitedVideoStorage} format={mb} hint={t("planExtras.videoHint")} />
+                {ent.features.includes("integrations") && (
+                  <Meter label={t("planExtras.apiToday")} used={ent.usage.apiRequestsToday ?? 0} max={ent.apiRequestsDay} unlimited={ent.unlimitedApiRequests} format={(n) => formatNumber(n, locale)} />
+                )}
               </>
             ) : <p className="text-sm text-fg-2">–</p>}
           </CardBody>
         </Card>
       </div>
+
+      {(myAddons ?? []).length > 0 && (
+        <Card>
+          <CardHeader title={t("planExtras.myAddons")} />
+          <CardBody>
+            <ul className="space-y-2 text-sm">
+              {(myAddons ?? []).map((a) => (
+                <li key={a.id}>
+                  <span className="font-medium text-fg">{a.quantity} × {a.addon?.name}</span>
+                  {a.ends_at && <span className="text-fg-2"> · {t("planExtras.until", { date: formatDate(a.ends_at, locale) })}</span>}
+                  {a.addon?.description && <p className="text-fg-2">{a.addon.description}</p>}
+                </li>
+              ))}
+            </ul>
+          </CardBody>
+        </Card>
+      )}
 
       <section aria-labelledby="plans-h" className="space-y-3">
         <h2 id="plans-h" className="text-lg font-semibold text-fg">{t("billing.plans")}</h2>
@@ -100,6 +134,10 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                     <li>{t("billing.clients")}: {p.max_active_clients == null ? t("billing.unlimited") : formatNumber(p.max_active_clients, locale)}</li>
                     <li>{t("billing.staff")}: {p.max_staff == null ? t("billing.unlimited") : formatNumber(p.max_staff, locale)}</li>
                     <li>{t("billing.storage")}: {p.storage_mb == null ? t("billing.unlimited") : mb(p.storage_mb)}</li>
+                    <li>{t("planExtras.fields.videoStorage")}: {p.video_storage_mb == null ? t("billing.unlimited") : mb(p.video_storage_mb)}</li>
+                    {p.features.includes("integrations") && (
+                      <li>{t("planExtras.fields.apiRequests")}: {p.api_requests_day == null ? t("billing.unlimited") : formatNumber(p.api_requests_day, locale)}</li>
+                    )}
                   </ul>
                   <ul className="space-y-1 text-sm">
                     {p.features.map((f) => (
@@ -107,17 +145,26 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                     ))}
                   </ul>
                   <div className="mt-auto space-y-3 border-t border-line pt-3">
-                    {p.contact_sales ? <p className="text-sm text-fg-2">{t("billing.contactSales")}</p> : prices.map(({ iv, price }) => (
+                    {p.contact_sales ? <p className="text-sm text-fg-2">{t("billing.contactSales")}</p> : prices.map(({ iv, price }) => {
+                      const eff = effective.get(`${p.key}:${iv}`);
+                      const shown = eff ? { amount: eff.amount, currency: eff.currency } : price?.amount_cents != null ? { amount: price.amount_cents, currency: price.currency } : null;
+                      return (
                       <div key={iv} className="space-y-1">
                         <p className="text-xs uppercase tracking-wide text-fg-2">{t(iv === "month" ? "billing.monthly" : "billing.yearly")}</p>
                         <p className="text-sm text-fg">
-                          {price?.amount_cents != null ? t(iv === "month" ? "billing.perMonth" : "billing.perYear", { price: formatMoney(price.amount_cents, locale, price.currency) }) : t("billing.priceOpen")}
+                          {shown ? t(iv === "month" ? "billing.perMonth" : "billing.perYear", { price: formatMoney(shown.amount, locale, shown.currency) }) : t("billing.priceOpen")}
                         </p>
-                        {price?.amount_cents != null && price.stripe_price_id && !hasLiveSubscription && (
+                        {eff && eff.variant !== "standard" && (
+                          <p className="text-xs text-gold">
+                            {eff.label}{eff.endsAt ? ` · ${t("planExtras.until", { date: formatDate(eff.endsAt, locale) })}` : ""}
+                          </p>
+                        )}
+                        {eff && !hasLiveSubscription && (
                           <CheckoutButton plan={p.key} interval={iv} disabled={!cfg.configured} label={t("billing.choose")} />
                         )}
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </CardBody>
               </Card>

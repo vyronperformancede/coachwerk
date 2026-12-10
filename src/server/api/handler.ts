@@ -45,7 +45,11 @@ export async function withApi(req: Request, scope: ApiScope | null, handler: (ct
   };
   let res: Response;
   if (!k.allowed && k.reason === "plan") res = apiError(403, "plan", "API access is not included in the current plan.", rateHeaders);
-  else if (!k.allowed) res = apiError(429, "rate_limited", "Too many requests.", { ...rateHeaders, "Retry-After": String(60 - new Date().getUTCSeconds()) });
+  else if (!k.allowed && k.reason === "daily_limit") {
+    const now = new Date();
+    const retry = Math.ceil((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime()) / 1000);
+    res = apiError(429, "daily_limit", "The daily API request quota of this plan is used up.", { ...rateHeaders, "Retry-After": String(retry) });
+  } else if (!k.allowed) res = apiError(429, "rate_limited", "Too many requests.", { ...rateHeaders, "Retry-After": String(60 - new Date().getUTCSeconds()) });
   else if (scope && !k.scopes.includes(scope)) res = apiError(403, "insufficient_scope", `This key lacks the scope ${scope}.`, rateHeaders);
   else {
     try {

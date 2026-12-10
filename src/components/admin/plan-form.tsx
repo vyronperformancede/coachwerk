@@ -15,6 +15,7 @@ const FEATURE_KEYS = ["nutrition", "templates", "automations", "reports", "calen
 
 export interface PlanValues {
   id: string; key: string; name: string; description: string; max_active_clients: number | null; max_staff: number | null; storage_mb: number | null;
+  video_storage_mb: number | null; ai_requests_month: number | null; api_requests_day: number | null;
   features: string[]; sort: number; is_public: boolean; contact_sales: boolean;
   month_amount: string; month_stripe: string; year_amount: string; year_stripe: string;
 }
@@ -40,6 +41,9 @@ export function PlanForm({ plan }: { plan: PlanValues }) {
             <Field label={t("admin.fields.maxClients")} hint={t("admin.fields.emptyUnlimited")}>{(p) => <Input {...p} name="max_active_clients" type="number" min={0} defaultValue={num(plan.max_active_clients)} />}</Field>
             <Field label={t("admin.fields.maxStaff")} hint={t("admin.fields.emptyUnlimited")}>{(p) => <Input {...p} name="max_staff" type="number" min={1} defaultValue={num(plan.max_staff)} />}</Field>
             <Field label={t("admin.fields.storage")} hint={t("admin.fields.emptyUnlimited")}>{(p) => <Input {...p} name="storage_mb" type="number" min={0} defaultValue={num(plan.storage_mb)} />}</Field>
+            <Field label={t("planExtras.fields.videoStorage")} hint={t("admin.fields.emptyUnlimited")}>{(p) => <Input {...p} name="video_storage_mb" type="number" min={0} defaultValue={num(plan.video_storage_mb)} />}</Field>
+            <Field label={t("planExtras.fields.aiRequests")} hint={t("admin.fields.emptyUnlimited")}>{(p) => <Input {...p} name="ai_requests_month" type="number" min={0} defaultValue={num(plan.ai_requests_month)} />}</Field>
+            <Field label={t("planExtras.fields.apiRequests")} hint={t("admin.fields.emptyUnlimited")}>{(p) => <Input {...p} name="api_requests_day" type="number" min={0} defaultValue={num(plan.api_requests_day)} />}</Field>
           </div>
           <fieldset>
             <legend className="mb-1 text-sm font-medium text-fg">{t("admin.fields.features")}</legend>

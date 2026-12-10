@@ -1452,6 +1452,7 @@ export const en: Messages = {
       limitClients: "Your plan's client limit has been reached. Archive clients or change your plan.",
       limitStaff: "Your plan's team limit has been reached.",
       limitStorage: "Your plan's storage is used up.",
+      limitVideo: "Your plan's video storage is used up. Delete older videos or upgrade your plan.",
     },
   },
   admin: {
