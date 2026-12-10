@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import { getT } from "@/i18n/server";
+import { formatDate } from "@/i18n/format";
+import { createClient } from "@/lib/supabase/server";
+import { getActiveMembership, getProfile } from "@/server/auth";
+import { Card, CardBody, CardHeader } from "@/components/ui/card";
+import { Alert, EmptyState } from "@/components/ui/feedback";
+import { ClientTaskList } from "./task-list";
+
+export const metadata: Metadata = { title: "Start" };
+
+export default async function ClientHome() {
+  const { t, locale } = await getT();
+  const membership = await getActiveMembership("client");
+  const profile = await getProfile();
+  if (!membership) return <Alert tone="info">{t("client.noOrg")}</Alert>;
+  const supabase = await createClient();
+  const { data: me } = await supabase.from("clients").select("id").eq("organization_id", membership.organizationId).eq("user_id", profile!.id).maybeSingle();
+  const [{ data: tasks }, { data: notes }] = me
+    ? await Promise.all([
+        supabase.from("tasks").select("id, title, status, due_at").eq("client_id", me.id).eq("audience", "client").order("status").order("due_at", { nullsFirst: false }).limit(20),
+        supabase.from("client_notes").select("id, body, created_at").eq("client_id", me.id).eq("visibility", "shared").order("created_at", { ascending: false }).limit(5),
+      ])
+    : [{ data: [] }, { data: [] }];
+  const firstName = (profile?.full_name || "").split(" ")[0];
+  return (
+    <div className="mx-auto max-w-2xl space-y-6">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("client.welcome", { name: firstName })}</h1>
+        <p className="mt-1 text-sm text-fg-2">{t("client.yourCoach", { org: membership.organizationName })}</p>
+      </div>
+      <Card>
+        <CardHeader title={t("client.openTasks")} />
+        <CardBody>{tasks?.length ? <ClientTaskList tasks={tasks} /> : <EmptyState title={t("client.noTasks")} />}</CardBody>
+      </Card>
+      {notes && notes.length > 0 && (
+        <Card>
+          <CardHeader title={t("client.coachNotes")} />
+          <ul className="divide-y divide-line">
+            {notes.map((n) => (
+              <li key={n.id} className="px-5 py-3">
+                <p className="text-xs text-fg-3">{formatDate(n.created_at, locale)}</p>
+                <p className="mt-1 whitespace-pre-wrap text-sm">{n.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+    </div>
+  );
+}

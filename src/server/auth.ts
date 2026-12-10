@@ -1,0 +1,99 @@
+import "server-only";
+import { cache } from "react";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import type { Database } from "@/lib/supabase/database.types";
+
+export type OrgRole = Database["public"]["Enums"]["org_role"];
+export const ACTIVE_ORG_COOKIE = "cw_org";
+export const STAFF_ROLES: OrgRole[] = ["owner", "coach", "assistant_coach", "staff", "nutrition_coach"];
+
+export const getSessionUser = cache(async () => {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  return data.user ?? null;
+});
+
+export async function requireUser() {
+  const user = await getSessionUser();
+  if (!user) redirect("/login");
+  return user;
+}
+
+export const getProfile = cache(async () => {
+  const user = await getSessionUser();
+  if (!user) return null;
+  const supabase = await createClient();
+  const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+  return data;
+});
+
+export interface Membership {
+  memberId: string;
+  organizationId: string;
+  organizationName: string;
+  organizationSlug: string;
+  accentColor: string | null;
+  role: OrgRole;
+}
+
+export const getMemberships = cache(async (): Promise<Membership[]> => {
+  const user = await getSessionUser();
+  if (!user) return [];
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("organization_members")
+    .select("id, role, organization_id, organizations!inner(name, slug, accent_color, status)")
+    .eq("user_id", user.id)
+    .eq("status", "active");
+  return (data ?? [])
+    .filter((m) => m.organizations.status === "active")
+    .map((m) => ({
+      memberId: m.id,
+      organizationId: m.organization_id,
+      organizationName: m.organizations.name,
+      organizationSlug: m.organizations.slug,
+      accentColor: m.organizations.accent_color,
+      role: m.role,
+    }));
+});
+
+/** Aktive Organisation (Cookie-Auswahl, sonst erste passende Mitgliedschaft). */
+export async function getActiveMembership(kind: "staff" | "client"): Promise<Membership | null> {
+  const all = (await getMemberships()).filter((m) => (kind === "staff" ? STAFF_ROLES.includes(m.role) : m.role === "client"));
+  const preferred = (await cookies()).get(ACTIVE_ORG_COOKIE)?.value;
+  return all.find((m) => m.organizationId === preferred) ?? all[0] ?? null;
+}
+
+export const getPermissions = cache(async (orgId: string): Promise<Set<string>> => {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("my_permissions", { p_org: orgId });
+  return new Set(data ?? []);
+});
+
+/** Staff-Bereich: angemeldet + Teammitglied, sonst Weiterleitung. */
+export async function requireStaff() {
+  const user = await requireUser();
+  const membership = await getActiveMembership("staff");
+  if (!membership) {
+    const client = await getActiveMembership("client");
+    redirect(client ? "/kunde" : "/onboarding");
+  }
+  const permissions = await getPermissions(membership.organizationId);
+  return { user, membership, permissions };
+}
+
+export async function requirePermission(permission: string) {
+  const ctx = await requireStaff();
+  if (!ctx.permissions.has(permission)) redirect("/app?denied=1");
+  return ctx;
+}
+
+export const isSuperAdmin = cache(async () => {
+  const user = await getSessionUser();
+  if (!user) return false;
+  const supabase = await createClient();
+  const { data } = await supabase.from("platform_admins").select("user_id").eq("user_id", user.id).maybeSingle();
+  return Boolean(data);
+});

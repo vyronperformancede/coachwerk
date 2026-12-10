@@ -1,0 +1,18 @@
+# Hinweise für KI-Agenten und Entwickler
+
+- Sprache: UI und Doku auf Deutsch; Englisch als zweite Sprache. **Keine UI-Texte hart codieren** – immer über
+  `src/i18n/messages/de.ts` (Quelle) und `en.ts`. Produktname nur über `{product}` bzw. `src/config/brand.ts`.
+- Next.js 16: Middleware heißt `proxy` (`src/proxy.ts`); `params`/`searchParams` sind Promises; Doku liegt in
+  `node_modules/next/dist/docs/`. Nach neuen Routen `pnpm typecheck` (führt `next typegen` aus).
+- Datenbank: Nur über Migrationen in `supabase/migrations/` ändern. Jede mandantenbezogene Tabelle hat
+  `organization_id`, RLS aktiv und Policies über die `private.*`-Hilfsfunktionen. Danach `pnpm db:reset && pnpm db:types`
+  und RLS-Tests (`pnpm test:rls`) ergänzen.
+- Geschützte Spalten nicht per `revoke update(col)` absichern (wirkungslos bei Tabellen-Grant), sondern per
+  Trigger `private.protect_columns(...)`.
+- Kein `INSERT … RETURNING`, wenn der Einfügende die Zeile laut SELECT-Policy evtl. noch nicht sehen darf – ID vorab erzeugen.
+- Server Actions immer mit `requireStaff`/`requirePermission` + Zod-Validierung; Autorisierung zusätzlich per RLS.
+- Service-Role-Client (`createServiceClient`) nur für Systemprozesse (Webhooks, Jobs) nach eigener Prüfung.
+- Keine sensiblen Daten in Logs, URLs, Stripe-Metadaten, Push-Texten oder E-Mail-Betreffs.
+- Stripe nur Testmodus; keine kostenpflichtigen Dienste ohne Freigabe; Vialwerk niemals verändern.
+- Navigation zeigt nur fertige Module (`src/components/layout/nav-config.ts`) – keine funktionslosen Buttons.
+- `IMPLEMENTATION_STATUS.md` nach jedem Modul ehrlich aktualisieren.

@@ -1,0 +1,144 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getT } from "@/i18n/server";
+import { formatDateTime } from "@/i18n/format";
+import { createClient } from "@/lib/supabase/server";
+import { CLIENT_STATUSES } from "@/lib/validation/clients";
+import { requireStaff } from "@/server/auth";
+import { Card, CardBody, CardHeader } from "@/components/ui/card";
+import { Alert, Avatar, Badge, EmptyState } from "@/components/ui/feedback";
+import { Select } from "@/components/ui/form";
+import { Button } from "@/components/ui/button";
+import { ClientForm } from "@/components/clients/client-form";
+import { ClientStatusBadge } from "@/components/clients/status-badge";
+import { TaskList } from "@/components/tasks/task-list";
+import { NewTaskForm } from "@/components/tasks/new-task-form";
+import { deleteNoteAction, setClientStatusAction, updateClientAction } from "../actions";
+import { NoteForm } from "./note-form";
+import { InvitePanel } from "./invite-panel";
+
+export const metadata: Metadata = { title: "Kunde" };
+
+export default async function ClientDetailPage({ params, searchParams }: PageProps<"/app/kunden/[id]">) {
+  const { id } = await params;
+  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  const { permissions, user } = await requireStaff();
+  const { t, locale } = await getT();
+  const supabase = await createClient();
+
+  const { data: client } = await supabase.from("clients").select("*").eq("id", id).maybeSingle();
+  if (!client) notFound();
+
+  const canManage = permissions.has("clients.manage");
+  const [{ data: notes }, { data: tasks }, { data: assignments }, { data: openInvite }] = await Promise.all([
+    supabase.from("client_notes").select("id, body, visibility, created_at, author_id").eq("client_id", id).order("created_at", { ascending: false }).limit(50),
+    supabase.from("tasks").select("id, title, status, due_at, priority, audience, client_id").eq("client_id", id).order("status").order("due_at", { nullsFirst: false }).limit(50),
+    supabase.from("coach_client_assignments").select("is_primary, organization_members(user_id, profiles(full_name))").eq("client_id", id),
+    supabase.from("invitations").select("expires_at").eq("client_id", id).is("accepted_at", null).is("revoked_at", null).gt("expires_at", new Date().toISOString()).maybeSingle(),
+  ]);
+  const created = (await searchParams).created === "1";
+  const coachNames = (assignments ?? [])
+    .map((a) => (a.organization_members as unknown as { profiles: { full_name: string } | null } | null)?.profiles?.full_name)
+    .filter(Boolean);
+
+  return (
+    <div className="space-y-6">
+      {created && <Alert tone="success">{t("clients.created")}</Alert>}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
+          <Avatar name={`${client.first_name} ${client.last_name}`} size={56} />
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">{client.first_name} {client.last_name}</h1>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-fg-2">
+              <span className="tabular-nums">#{client.client_number}</span>
+              <ClientStatusBadge status={client.status} t={t} />
+              <Badge tone={client.user_id ? "success" : "neutral"}>{client.user_id ? t("clients.linked") : t("clients.notLinked")}</Badge>
+              {coachNames.length > 0 && <span>{t("clients.coach")}: {coachNames.join(", ")}</span>}
+            </div>
+          </div>
+        </div>
+        {canManage && (
+          <form action={setClientStatusAction} className="flex gap-2">
+            <input type="hidden" name="id" value={client.id} />
+            <label htmlFor="status" className="sr-only">{t("clients.status")}</label>
+            <Select id="status" name="status" defaultValue={client.status} className="w-44">
+              {CLIENT_STATUSES.map((s) => <option key={s} value={s}>{t(`clients.statuses.${s}`)}</option>)}
+            </Select>
+            <Button type="submit" variant="secondary">{t("common.save")}</Button>
+          </form>
+        )}
+      </div>
+
+      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+        <div className="space-y-6">
+          <Card>
+            <CardHeader title={t("clients.profile")} />
+            <CardBody>
+              {canManage ? (
+                <ClientForm action={updateClientAction} submitLabel={t("common.save")} initial={client} />
+              ) : (
+                <dl className="grid gap-3 text-sm sm:grid-cols-2">
+                  <div><dt className="text-fg-3">{t("clients.email")}</dt><dd>{client.email ?? "–"}</dd></div>
+                  <div><dt className="text-fg-3">{t("clients.phone")}</dt><dd>{client.phone ?? "–"}</dd></div>
+                  <div className="sm:col-span-2"><dt className="text-fg-3">{t("clients.goals")}</dt><dd className="whitespace-pre-wrap">{client.goals ?? "–"}</dd></div>
+                </dl>
+              )}
+            </CardBody>
+          </Card>
+
+          <Card>
+            <CardHeader title={t("clients.notes")} />
+            <CardBody className="space-y-4">
+              <NoteForm clientId={client.id} canInternal={permissions.has("clients.notes_internal")} />
+              {!notes?.length ? (
+                <p className="text-sm text-fg-3">{t("clients.noNotes")}</p>
+              ) : (
+                <ul className="space-y-3">
+                  {notes.map((n) => (
+                    <li key={n.id} className="rounded-lg border border-line bg-bg-2 p-3">
+                      <div className="mb-1 flex items-center justify-between gap-2 text-xs text-fg-3">
+                        <span className="flex items-center gap-2">
+                          <Badge tone={n.visibility === "internal" ? "warning" : "info"}>
+                            {n.visibility === "internal" ? t("clients.internalNote") : t("clients.sharedNote")}
+                          </Badge>
+                          {formatDateTime(n.created_at, locale)}
+                        </span>
+                        {n.author_id === user.id && (
+                          <form action={deleteNoteAction}>
+                            <input type="hidden" name="id" value={n.id} />
+                            <input type="hidden" name="clientId" value={client.id} />
+                            <button type="submit" className="min-h-9 px-2 text-fg-3 hover:text-danger">{t("common.delete")}</button>
+                          </form>
+                        )}
+                      </div>
+                      <p className="whitespace-pre-wrap text-sm">{n.body}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardBody>
+          </Card>
+        </div>
+
+        <div className="space-y-6">
+          {canManage && (
+            <Card>
+              <CardHeader title={t("clients.invite")} />
+              <CardBody>
+                <InvitePanel clientId={client.id} hasEmail={Boolean(client.email)} linked={Boolean(client.user_id)}
+                  openUntil={openInvite ? formatDateTime(openInvite.expires_at, locale) : null} />
+              </CardBody>
+            </Card>
+          )}
+          <Card>
+            <CardHeader title={t("clients.tasks")} />
+            <CardBody className="space-y-4">
+              <NewTaskForm clientId={client.id} />
+              {tasks?.length ? <TaskList tasks={tasks} /> : <EmptyState title={t("tasks.empty")} />}
+            </CardBody>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

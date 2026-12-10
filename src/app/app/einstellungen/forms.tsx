@@ -1,0 +1,159 @@
+"use client";
+import { useActionState, useEffect, useState } from "react";
+import QRCode from "qrcode";
+import { useT } from "@/i18n/client";
+import type { MessageKey } from "@/i18n/translate";
+import { createClient } from "@/lib/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Alert } from "@/components/ui/feedback";
+import { Field, Input, Select } from "@/components/ui/form";
+import { FormError } from "@/components/ui/form-message";
+import { initialState } from "@/lib/action-state";
+import { brand } from "@/config/brand";
+import { requestDeletionAction, updateOrganizationAction, updateProfileAction } from "./actions";
+
+function Saved({ message }: { message?: string }) {
+  const { t } = useT();
+  return message ? <Alert tone="success">{t(message as MessageKey)}</Alert> : null;
+}
+
+export function ProfileForm({ initial }: { initial: { full_name: string; locale: string; theme: string; unit_system: string } }) {
+  const { t } = useT();
+  const [state, action, pending] = useActionState(updateProfileAction, initialState);
+  return (
+    <form action={action} className="space-y-4">
+      <FormError error={state.error} />
+      <Saved message={state.ok ? state.message : undefined} />
+      <Field label={t("settings.fullName")}>{(p) => <Input {...p} name="full_name" defaultValue={initial.full_name} required maxLength={120} />}</Field>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label={t("common.language")}>{(p) => (
+          <Select {...p} name="locale" defaultValue={initial.locale}><option value="de">{t("common.german")}</option><option value="en">{t("common.english")}</option></Select>
+        )}</Field>
+        <Field label={t("settings.theme")}>{(p) => (
+          <Select {...p} name="theme" defaultValue={initial.theme === "light" ? "light" : "dark"}><option value="dark">{t("settings.themeDark")}</option><option value="light">{t("settings.themeLight")}</option></Select>
+        )}</Field>
+        <Field label={t("settings.units")}>{(p) => (
+          <Select {...p} name="unit_system" defaultValue={initial.unit_system}><option value="metric">{t("settings.metric")}</option><option value="imperial">{t("settings.imperial")}</option></Select>
+        )}</Field>
+      </div>
+      <Button type="submit" loading={pending}>{t("common.save")}</Button>
+    </form>
+  );
+}
+
+export interface OrgValues { name: string; legal_name: string | null; address_line1: string | null; postal_code: string | null; city: string | null; vat_id: string | null; accent_color: string | null }
+
+export function OrganizationForm({ initial }: { initial: OrgValues }) {
+  const { t } = useT();
+  const [state, action, pending] = useActionState(updateOrganizationAction, initialState);
+  return (
+    <form action={action} className="space-y-4">
+      <FormError error={state.error} />
+      <Saved message={state.ok ? state.message : undefined} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label={t("settings.orgName")}>{(p) => <Input {...p} name="name" defaultValue={initial.name} required maxLength={120} />}</Field>
+        <Field label={t("settings.legalName")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="legal_name" defaultValue={initial.legal_name ?? ""} />}</Field>
+        <Field label={t("settings.address")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="address_line1" defaultValue={initial.address_line1 ?? ""} />}</Field>
+        <div className="grid grid-cols-[120px_1fr] gap-3">
+          <Field label={t("settings.postalCode")}>{(p) => <Input {...p} name="postal_code" defaultValue={initial.postal_code ?? ""} />}</Field>
+          <Field label={t("settings.city")}>{(p) => <Input {...p} name="city" defaultValue={initial.city ?? ""} />}</Field>
+        </div>
+        <Field label={t("settings.vatId")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="vat_id" defaultValue={initial.vat_id ?? ""} />}</Field>
+        <Field label={t("settings.accentColor")} hint={t("settings.accentHint")}>{(p) => <Input {...p} name="accent_color" defaultValue={initial.accent_color ?? ""} pattern="#[0-9A-Fa-f]{6}" placeholder="#CFAE5A" />}</Field>
+      </div>
+      <Button type="submit" loading={pending}>{t("common.save")}</Button>
+    </form>
+  );
+}
+
+/** TOTP-2FA einrichten/deaktivieren (Supabase Auth MFA). */
+export function MfaPanel() {
+  const { t } = useT();
+  const [factorId, setFactorId] = useState<string | null>(null);
+  const [verified, setVerified] = useState<string | null>(null);
+  const [qr, setQr] = useState<string | null>(null);
+  const [secret, setSecret] = useState<string | null>(null);
+  const [code, setCode] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const supabase = createClient();
+
+  useEffect(() => {
+    supabase.auth.mfa.listFactors().then(({ data }) => setVerified(data?.totp.find((f) => f.status === "verified")?.id ?? null));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function enroll() {
+    setBusy(true); setError(null);
+    // Unbestätigte alte Faktoren entfernen
+    const { data: list } = await supabase.auth.mfa.listFactors();
+    for (const f of list?.all ?? []) if (f.status === "unverified") await supabase.auth.mfa.unenroll({ factorId: f.id });
+    const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: `${brand.shortName} ${Date.now()}` });
+    setBusy(false);
+    if (error || !data) return setError(t("errors.generic"));
+    setFactorId(data.id);
+    setSecret(data.totp.secret);
+    setQr(await QRCode.toDataURL(data.totp.uri, { margin: 1, width: 200 }));
+  }
+  async function verify() {
+    if (!factorId) return;
+    setBusy(true); setError(null);
+    const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId, code: code.trim() });
+    setBusy(false);
+    if (error) return setError(t("auth.mfa.invalidCode"));
+    setVerified(factorId); setFactorId(null); setQr(null); setSecret(null);
+  }
+  async function disable() {
+    if (!verified) return;
+    setBusy(true);
+    const { error } = await supabase.auth.mfa.unenroll({ factorId: verified });
+    setBusy(false);
+    if (error) return setError(t("errors.generic"));
+    setVerified(null);
+  }
+
+  if (verified)
+    return (
+      <div className="space-y-3">
+        <Alert tone="success">{t("auth.mfa.enabled")}</Alert>
+        {error && <Alert tone="danger">{error}</Alert>}
+        <Button variant="secondary" onClick={disable} loading={busy}>{t("auth.mfa.disable")}</Button>
+      </div>
+    );
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-fg-2">{t("auth.mfa.intro")}</p>
+      {error && <Alert tone="danger">{error}</Alert>}
+      {!qr ? (
+        <Button onClick={enroll} loading={busy}>{t("auth.mfa.enable")}</Button>
+      ) : (
+        <div className="space-y-3">
+          <p className="text-sm">{t("auth.mfa.scan")}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={qr} alt="QR" width={200} height={200} className="rounded-lg bg-white p-2" />
+          <p className="text-xs text-fg-3">{t("auth.mfa.secret")} <code className="break-all text-fg-2">{secret}</code></p>
+          <div className="flex gap-2">
+            <label htmlFor="mfa-code" className="sr-only">{t("auth.mfa.code")}</label>
+            <Input id="mfa-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value)} className="w-36" />
+            <Button onClick={verify} loading={busy}>{t("auth.mfa.verify")}</Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function PrivacyPanel() {
+  const { t } = useT();
+  const [state, action, pending] = useActionState(requestDeletionAction, initialState);
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-fg-2">{t("settings.exportHint")}</p>
+      <a href="/api/me/export" className="inline-flex h-11 items-center rounded-lg border border-line bg-surface px-4 text-sm hover:border-gold/60">{t("settings.exportData")}</a>
+      <form action={action} className="space-y-2">
+        <FormError error={state.error} />
+        <Saved message={state.ok ? state.message : undefined} />
+        <Button type="submit" variant="ghost" loading={pending} className="text-danger hover:text-danger">{t("settings.deleteRequest")}</Button>
+      </form>
+    </div>
+  );
+}

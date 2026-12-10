@@ -1,0 +1,59 @@
+"use server";
+import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { createClient } from "@/lib/supabase/server";
+import { requirePermission, requireUser } from "@/server/auth";
+import { LOCALE_COOKIE } from "@/i18n/config";
+import type { ActionState } from "@/lib/action-state";
+
+const cookieOpts = { httpOnly: false, sameSite: "lax" as const, path: "/", maxAge: 60 * 60 * 24 * 365 };
+
+export async function updateProfileAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const user = await requireUser();
+  const parsed = z.object({
+    full_name: z.string().trim().min(1).max(120),
+    locale: z.enum(["de", "en"]),
+    theme: z.enum(["dark", "light"]),
+    unit_system: z.enum(["metric", "imperial"]),
+  }).safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("profiles").update(parsed.data).eq("id", user.id);
+  if (error) return { error: "errors.generic" };
+  const jar = await cookies();
+  jar.set(LOCALE_COOKIE, parsed.data.locale, cookieOpts);
+  jar.set("cw_theme", parsed.data.theme, cookieOpts);
+  revalidatePath("/", "layout");
+  return { ok: true, message: "common.savedSuccess" };
+}
+
+const hex = z.string().trim().regex(/^#[0-9A-Fa-f]{6}$/).or(z.literal("")).transform((v) => (v ? v : null));
+const opt = (max: number) => z.string().trim().max(max).transform((v) => (v ? v : null));
+
+export async function updateOrganizationAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { membership } = await requirePermission("organization.manage");
+  const parsed = z.object({
+    name: z.string().trim().min(2).max(120),
+    legal_name: opt(200), address_line1: opt(200), postal_code: opt(20), city: opt(100), vat_id: opt(40),
+    accent_color: hex,
+  }).safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("organizations").update(parsed.data).eq("id", membership.organizationId);
+  if (error) return { error: "errors.generic" };
+  await supabase.rpc("log_event", { p_org: membership.organizationId, p_action: "organization.updated", p_entity_type: "organization", p_entity_id: membership.organizationId });
+  revalidatePath("/app", "layout");
+  return { ok: true, message: "common.savedSuccess" };
+}
+
+export async function requestDeletionAction(): Promise<ActionState> {
+  const user = await requireUser();
+  const supabase = await createClient();
+  const { data: existing } = await supabase.from("privacy_requests").select("id").eq("user_id", user.id).eq("kind", "erasure").in("status", ["open", "in_progress"]).maybeSingle();
+  if (!existing) {
+    const { error } = await supabase.from("privacy_requests").insert({ user_id: user.id, kind: "erasure" });
+    if (error) return { error: "errors.generic" };
+  }
+  return { ok: true, message: "settings.deleteRequested" };
+}

@@ -1,0 +1,26 @@
+import type { MessageKey } from "@/i18n/translate";
+
+export interface NavItem {
+  href: string;
+  label: MessageKey;
+  icon: string;
+  /** Benötigte Berechtigung (Owner hat alle). */
+  permission?: string;
+}
+
+/**
+ * Nur tatsächlich implementierte Module erscheinen in der Navigation
+ * (keine funktionslosen Menüpunkte). Neue Module hier ergänzen.
+ */
+export const coachNav: NavItem[] = [
+  { href: "/app", label: "nav.dashboard", icon: "LayoutDashboard" },
+  { href: "/app/kunden", label: "nav.clients", icon: "Users" },
+  { href: "/app/aufgaben", label: "nav.tasks", icon: "ListChecks" },
+  { href: "/app/team", label: "nav.team", icon: "UsersRound", permission: "team.view" },
+  { href: "/app/einstellungen", label: "nav.settings", icon: "Settings" },
+];
+
+export const clientNav: NavItem[] = [
+  { href: "/kunde", label: "nav.home", icon: "Home" },
+  { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings" },
+];

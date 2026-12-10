@@ -1,26 +1,115 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 
+/*
+ * Coachwerk Design-Tokens (VYRON Schwarz-Gold).
+ * Einzige Quelle für Farben. Komponenten verwenden ausschließlich diese Tokens.
+ * White-Label: --cw-accent wird pro Organisation überschrieben (siehe BrandStyle).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cw-bg: #080808;
+  --cw-bg-2: #111111;
+  --cw-surface: #161616;
+  --cw-surface-2: #1d1d1d;
+  --cw-border: #292929;
+  --cw-text: #f5f5f5;
+  --cw-text-2: #a0a0a0;
+  --cw-text-3: #8a8a8a;
+  --cw-accent: #cfae5a;
+  --cw-accent-light: #e5c77a;
+  --cw-accent-dark: #9b7837;
+  --cw-on-accent: #0b0b0b;
+  --cw-success: #3fb67a;
+  --cw-warning: #e8913a;
+  --cw-danger: #e5484d;
+  --cw-info: #5b9bd5;
+  --cw-focus: #e5c77a;
+  color-scheme: dark;
+}
+
+/* Optionaler, abgestimmter Light Mode */
+:root[data-theme="light"] {
+  --cw-bg: #f7f6f3;
+  --cw-bg-2: #efede8;
+  --cw-surface: #ffffff;
+  --cw-surface-2: #f3f1ec;
+  --cw-border: #dedad1;
+  --cw-text: #141414;
+  --cw-text-2: #555555;
+  --cw-text-3: #6b6b6b;
+  --cw-accent: #9b7837;
+  --cw-accent-light: #b58f45;
+  --cw-accent-dark: #7a5d29;
+  --cw-on-accent: #ffffff;
+  --cw-success: #1f8a54;
+  --cw-warning: #b3621a;
+  --cw-danger: #c2272d;
+  --cw-focus: #9b7837;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--cw-bg);
+  --color-bg-2: var(--cw-bg-2);
+  --color-surface: var(--cw-surface);
+  --color-surface-2: var(--cw-surface-2);
+  --color-line: var(--cw-border);
+  --color-fg: var(--cw-text);
+  --color-fg-2: var(--cw-text-2);
+  --color-fg-3: var(--cw-text-3);
+  --color-gold: var(--cw-accent);
+  --color-gold-light: var(--cw-accent-light);
+  --color-gold-dark: var(--cw-accent-dark);
+  --color-on-gold: var(--cw-on-accent);
+  --color-success: var(--cw-success);
+  --color-warning: var(--cw-warning);
+  --color-danger: var(--cw-danger);
+  --color-info: var(--cw-info);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-card: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--cw-bg);
+  color: var(--cw-text);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+}
+
+:focus-visible {
+  outline: 2px solid var(--cw-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--cw-accent) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .cw-skeleton {
+    background: linear-gradient(90deg, var(--cw-surface) 0%, var(--cw-surface-2) 50%, var(--cw-surface) 100%);
+    background-size: 200% 100%;
+    animation: cw-shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes cw-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media print {
+  :root { --cw-bg: #fff; --cw-surface: #fff; --cw-text: #000; --cw-text-2: #333; --cw-border: #ccc; }
+  .no-print { display: none !important; }
 }

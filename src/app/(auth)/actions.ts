@@ -1,0 +1,102 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { publicEnv } from "@/lib/env";
+import { rateLimit } from "@/lib/rate-limit";
+import { clientIp, safeNext } from "@/lib/request";
+import { emailSchema, loginSchema, passwordSchema, registerSchema } from "@/lib/validation/auth";
+import type { ActionState } from "@/lib/action-state";
+
+export async function loginAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const ip = await clientIp();
+  if (!rateLimit(`login:${ip}`, 10, 60_000)) return { error: "errors.rateLimited" };
+  const parsed = loginSchema.safeParse({ email: form.get("email"), password: form.get("password") });
+  if (!parsed.success) return { error: "errors.invalidCredentials", data: { email: String(form.get("email") ?? "") } };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  if (error) {
+    const key = error.code === "email_not_confirmed" ? "errors.emailNotConfirmed" : "errors.invalidCredentials";
+    return { error: key, data: { email: parsed.data.email } };
+  }
+  // MFA erforderlich? (AAL2 nötig, wenn Faktor registriert)
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  const next = safeNext(form.get("next"), "/app");
+  if (aal && aal.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+    redirect(`/login/mfa?next=${encodeURIComponent(next)}`);
+  }
+  redirect(next);
+}
+
+export async function registerAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const ip = await clientIp();
+  if (!rateLimit(`register:${ip}`, 5, 10 * 60_000)) return { error: "errors.rateLimited" };
+  const raw = Object.fromEntries(["fullName", "email", "password", "passwordConfirm", "adult", "terms"].map((k) => [k, form.get(k) ?? undefined]));
+  const parsed = registerSchema.safeParse(raw);
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const field = String(issue.path[0]);
+      fieldErrors[field] =
+        field === "email" ? "errors.invalidEmail"
+        : field === "password" ? "errors.passwordTooShort"
+        : field === "passwordConfirm" ? "errors.passwordMismatch"
+        : field === "fullName" ? "errors.nameRequired"
+        : field === "adult" ? "errors.adultRequired"
+        : "common.required";
+    }
+    return { error: "errors.validation", fieldErrors, data: { fullName: String(raw.fullName ?? ""), email: String(raw.email ?? "") } };
+  }
+  const next = safeNext(form.get("next"), "/onboarding");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signUp({
+    email: parsed.data.email,
+    password: parsed.data.password,
+    options: {
+      data: { full_name: parsed.data.fullName, adult_confirmed: true },
+      emailRedirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}`,
+    },
+  });
+  // Keine Auskunft darüber, ob die Adresse bereits existiert (Enumeration-Schutz).
+  if (error && error.code !== "user_already_exists") {
+    return { error: error.code === "weak_password" ? "errors.passwordTooShort" : "errors.generic", data: { fullName: parsed.data.fullName, email: parsed.data.email } };
+  }
+  return { ok: true, data: { email: parsed.data.email } };
+}
+
+export async function forgotPasswordAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const ip = await clientIp();
+  if (!rateLimit(`forgot:${ip}`, 5, 10 * 60_000)) return { error: "errors.rateLimited" };
+  const parsed = emailSchema.safeParse(form.get("email"));
+  if (!parsed.success) return { fieldErrors: { email: "errors.invalidEmail" } };
+  const supabase = await createClient();
+  await supabase.auth.resetPasswordForEmail(parsed.data, {
+    redirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/confirm?next=/passwort-neu`,
+  });
+  return { ok: true };
+}
+
+export async function resetPasswordAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const password = passwordSchema.safeParse(form.get("password"));
+  if (!password.success) return { fieldErrors: { password: "errors.passwordTooShort" } };
+  if (form.get("password") !== form.get("passwordConfirm")) return { fieldErrors: { passwordConfirm: "errors.passwordMismatch" } };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password: password.data });
+  if (error) return { error: "errors.generic" };
+  return { ok: true };
+}
+
+export async function verifyMfaAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const code = String(form.get("code") ?? "").replace(/\s/g, "");
+  if (!/^\d{6}$/.test(code)) return { error: "auth.mfa.invalidCode" };
+  const ip = await clientIp();
+  if (!rateLimit(`mfa:${ip}`, 10, 60_000)) return { error: "errors.rateLimited" };
+  const supabase = await createClient();
+  const { data: factors } = await supabase.auth.mfa.listFactors();
+  const factor = factors?.totp.find((f) => f.status === "verified");
+  if (!factor) redirect("/app");
+  const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: factor.id, code });
+  if (error) return { error: "auth.mfa.invalidCode" };
+  redirect(safeNext(form.get("next"), "/app"));
+}
