@@ -179,7 +179,18 @@ Kundenstatus, Schlagwort, Gruppe, aktiver Vertrag; jeweils auch verneint), Warte
 pausiert in der Queue und wird danach fortgesetzt, Bedingungen und Gegenstand werden dabei erneut geprüft), bedingte
 Schritte als Verzweigung („nur ausführen, wenn …“), Testmodus als Probelauf für einen Kunden (zeigt, welche Schritte
 laufen würden, sendet und speichert nichts). Hinweis: Wird ein Ablauf während einer Wartezeit umgebaut, setzt die
-laufende Ausführung beim nächsten Schritt nach Position fort. Zeitgesteuerte Ausführung braucht den Cron-Job (siehe §34/OFFEN). 21: OFFEN.
+laufende Ausführung beim nächsten Schritt nach Position fort. Zeitgesteuerte Ausführung braucht den Cron-Job (siehe §34/OFFEN).
+21: **I/T** – REST-API v1 (`/api/v1`: me, clients GET/POST/GET id/PATCH, appointments, tasks GET/POST/PATCH, leads, groups),
+API-Schlüssel je Organisation (nur SHA-256-Hash gespeichert, einmalige Anzeige, Scopes, Ablauf, Widerruf), Rate-Limit je
+Schlüssel/Minute in der Datenbank (Header X-RateLimit-*, 429), Anfrageprotokoll ohne Parameter/Inhalte (30 Tage),
+Versionierung über den Pfad, OpenAPI 3.1 unter `/api/v1/openapi.json`, signierte Webhooks (HMAC-SHA256 mit Zeitstempel,
+7 Ereignisse, Wiederholungen mit Backoff, automatische Pause nach 25 Fehlern, SSRF-Schutz inkl. DNS-Prüfung, keine
+Weiterleitungen), Testumgebung (Test-Schlüssel/-Webhooks nur mit Demo-Kunden). Gesundheitsdaten sind vollständig
+ausgeschlossen (keine Endpunkte/Ereignisse für Check-ins, Messwerte, Ernährung, Training, Fotos, Anamnese; Kunden ohne
+Ziele/Freifelder; Interessenten ohne Formularantworten). Freigabe über Tarif-Funktion „integrations“ (derzeit nur im
+Enterprise-Tarif; Zuordnung im Super-Admin änderbar). **EXT**: Zapier/Make/n8n – keine offizielle App, Nutzung über
+HTTP-Module und Webhook-Empfänger (dokumentiert); eine gelistete Zapier-App erfordert ein Zapier-Entwicklerkonto.
+Zustellung der Webhooks braucht den Cron-Job.
 
 ### 22–28 Coach-Websites, native Apps, Wearables, White-Label, Videotelefonie, Marktplätze
 22: Bewerbungsformulare öffentlich (V), Profilseite OFFEN. 23/24: PWA vorhanden (V), native Apps/Wearables EXT.
