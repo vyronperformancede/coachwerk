@@ -92,3 +92,4 @@ Details und Status je Punkt: [docs/erweiterung/FUNKTIONSMATRIX.md](docs/erweiter
 |---|---|---|
 | 1 | Check-in-Cockpit, Trainingsstatistiken, Autoregulation | ✅ (Unit, RLS, E2E) |
 | 2 | Coaching-Roadmap, Wochenberichte mit Freigabe, Kundenbindung/Befragungen, Leistungstests | ✅ (Unit, RLS, E2E inkl. axe und Responsivität) |
+| 3 | Videoanalyse (Zeichenwerkzeuge, Winkel, Zeitlupe, Vergleich, Sprachkommentare), Bildschirmaufnahmen, Direkt-Upload großer Dateien | ✅ (Unit, RLS, E2E; Bildschirmfreigabe im Test simuliert) |

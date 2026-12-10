@@ -155,6 +155,7 @@ export const de = {
     },
   },
   nav: {
+    videos: "Videos",
     weeklyReports: "Wochenberichte",
     retention: "Kundenbindung",
     assessments: "Leistungstests",
@@ -2114,6 +2115,8 @@ export const de = {
         client_inactive: "Wir haben länger nichts von dir gehört.",
         report_sent: "Dein Coach hat dir einen neuen Bericht geschickt.",
         survey_request: "Dein Coach bittet um dein Feedback (freiwillig).",
+        video_analysis: "Dein Coach hat eine Videoanalyse für dich freigegeben.",
+        screen_recording: "Dein Coach hat dir ein Erklärvideo geschickt.",
       },
       coach: {
         checkin_due: "Check-in von {name} ist heute fällig.",
@@ -2129,6 +2132,7 @@ export const de = {
         client_inactive: "{name} war länger nicht aktiv.",
         client_assigned: "Dir wurde {name} zur Betreuung übergeben.",
         report_draft: "Neuer Berichtsentwurf für {name} wartet auf deine Freigabe.",
+        video_request: "Ein Kunde hat ein Video zur Technikanalyse eingereicht.",
       },
       message: { new: "Neue Nachricht in einer Unterhaltung." },
       support: { reply: "Neue Antwort auf deine Support-Anfrage." },
