@@ -24,6 +24,7 @@ export async function runScheduledJobs() {
   await step("importPurge", async () => { const r = await db.rpc("purge_import_jobs"); return r.error ? "error" : r.data; });
   await step("webhooks", () => deliverWebhooks(100));
   await step("apiPurge", async () => { const r = await db.rpc("purge_api_data"); return r.error ? "error" : r.data; });
+  await step("courseExpiry", async () => { const r = await db.rpc("expire_course_enrollments"); return r.error ? "error" : r.data; });
   await step("emails", () => sendOutbox(50));
   await step("push", () => sendPushOutbox(200));
   await step("retention", async () => { const r = await db.rpc("run_retention"); return r.error ? "error" : r.data; });

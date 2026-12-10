@@ -11,7 +11,7 @@ const CLIENT_TABLES = [
   "nutrition_assignments", "nutrition_logs", "water_logs", "nutrition_feedback", "client_nutrition_settings", "saved_meals", "foods",
   "checkin_schedules", "checkins", "checkin_answers", "checkin_attachments", "checkin_feedback",
   "body_measurements", "goals", "progress_photos", "habits", "habit_logs", "habit_comments", "activities",
-  "appointments", "coaching_contracts", "coaching_payments", "library_reads", "onboarding_responses",
+  "appointments", "coaching_contracts", "coaching_payments", "library_reads", "course_enrollments", "course_progress", "onboarding_responses",
 ] as const;
 
 const FILE_COLUMNS = "id, purpose, mime_type, size_bytes, status, created_at";

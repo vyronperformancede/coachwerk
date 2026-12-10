@@ -101,7 +101,7 @@ export const en: Messages = {
     checkins: "Check-ins", habits: "Habits", activities: "Cardio", progress: "Progress", messages: "Messages", calendar: "Calendar", tasks: "Tasks",
     documents: "Documents",
     library: "Library", exercises: "Exercises", workout: "Workout", payments: "Payments", automations: "Automations", reports: "Reports", privacyRequests: "Privacy", support: "Support", mainNav: "Main navigation", team: "Team",
-    live: "Live training", website: "Website",
+    live: "Live training", website: "Website", courses: "Courses & programs",
     integrations: "API & webhooks",
     settings: "Settings", more: "More", home: "Home", admin: "Super admin", adminPlans: "Plans", backToApp: "Back to app",
   },
@@ -1707,6 +1707,7 @@ export const en: Messages = {
         screen_recording: "Your coach sent you an explanation video.",
       },
       coach: {
+        course_purchase: "Purchase request for “{course}”: please check the payment or send a payment link.",
         checkin_due: "Check-in from {name} is due today.",
         checkin_overdue: "Check-in from {name} overdue since {date}.",
         plan_assigned: "{name} has a new training plan.",
