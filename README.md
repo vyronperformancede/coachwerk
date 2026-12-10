@@ -1,4 +1,4 @@
-# VYRON A-I-1 (Projektname: Coachwerk)
+# A-I-1 by VYRON (Projektname: Coachwerk)
 
 Mandantenfähige Coaching-Plattform (SaaS) für Online-Coaches, Personal Trainer, Ernährungscoaches,
 Coaching-Teams und deren Kundinnen und Kunden. Teil der VYRON-Produktfamilie.
@@ -67,4 +67,4 @@ PW_CHANNEL=chrome pnpm test:e2e   # Browser-Tests (Desktop + Mobile)
 ## Branding
 
 Produktname und Logo sind Platzhalter. Alles Markenbezogene liegt zentral in
-`src/config/brand.ts`, `src/components/brand/logo.tsx` und `public/icons/` (PNG-Icons mit `pnpm icons` neu erzeugen).
+`src/config/brand.ts`, `src/components/brand/logo.tsx` und `public/branding/` (aus dem Branding-Paket mit `pnpm icons <paketordner>` übernehmen; Logos nur unverändert oder proportional verkleinert). Auth-E-Mail-Vorlagen: `node scripts/auth-email-templates.mjs [--apply]`.

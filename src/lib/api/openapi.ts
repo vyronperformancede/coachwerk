@@ -18,7 +18,7 @@ export function openApiSpec(serverUrl: string) {
   return {
     openapi: "3.1.0",
     info: {
-      title: "VYRON A-I-1 API", version: "1.0.0",
+      title: "A-I-1 by VYRON API", version: "1.0.0",
       description: "REST API v1. Authentifizierung per Bearer-API-Schlüssel (Einstellungen → API & Webhooks). Rate-Limit je Schlüssel und Minute (Header X-RateLimit-*). Testschlüssel (vyr_test_…) sehen und erzeugen ausschließlich Demo-Daten. Gesundheitsdaten (Check-ins, Messwerte, Ernährung, Training, Fotos, Anamnese) sind über die API nicht verfügbar.",
     },
     servers: [{ url: `${serverUrl}/api/v1` }],

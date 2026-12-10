@@ -7,7 +7,7 @@ import { loadGoals, loadMetricDefs, loadSeries } from "@/server/progress";
 import { aggregate, rangeStart, RANGES, toDisplay, unitLabel, type RangeKey, type UnitSystem } from "@/lib/progress/series";
 import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
-import { brand } from "@/config/brand";
+import { PrintLogo } from "@/components/brand/logo";
 import { PrintButton } from "@/app/app/training/[programId]/druck/print-button";
 import { ProgressLineChart } from "./line-chart";
 import { metricLabel } from "./progress-view";
@@ -32,7 +32,7 @@ export async function ProgressReport({ clientId, orgId, name, range: rangeParam 
     <article className="mx-auto max-w-3xl space-y-6 print:max-w-none">
       <header className="flex items-start justify-between gap-4 border-b border-line pb-4">
         <div>
-          <p className="text-xs uppercase tracking-wider text-fg-3">{brand.productName}</p>
+          <PrintLogo className="mb-3" />
           <h1 className="text-2xl font-semibold">{t("progress.reportTitle")} · {name}</h1>
           <p className="text-sm text-fg-2">{t("progress.reportPeriod", { from: formatDate(from ?? withData[0]?.points[0]?.date ?? today, locale), to: formatDate(today, locale) })}</p>
           <p className="text-xs text-fg-3">{t("progress.reportGenerated", { date: formatDate(today, locale) })} · {t("progress.noMedical")}</p>

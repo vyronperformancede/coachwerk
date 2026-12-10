@@ -6,7 +6,7 @@ import { formatDate } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/server/auth";
 import { loadVersionStructure } from "@/server/training";
-import { Logo } from "@/components/brand/logo";
+import { PrintLogo } from "@/components/brand/logo";
 import { ProgramView } from "../program-view";
 import { PrintButton } from "./print-button";
 
@@ -30,7 +30,7 @@ export default async function PrintProgramPage({ params, searchParams }: PagePro
     <article className="mx-auto max-w-3xl print:max-w-none">
       <div className="mb-6 flex items-start justify-between gap-4 border-b border-line pb-4">
         <div>
-          <Logo />
+          <PrintLogo />
           <h1 className="mt-4 text-2xl font-semibold">{program.name}</h1>
           {program.clients && <p className="text-fg-2">{program.clients.first_name} {program.clients.last_name}</p>}
           <p className="text-sm text-fg-3">

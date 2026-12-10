@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Markenauftritt A-I-1 by VYRON (2026-12-10)
+
+### Geändert
+- Neuer offizieller Produktname „A-I-1 by VYRON“ mit Slogan „ONE BRAND. ONE VISION. ONE SYSTEM.“ und Werbeslogan „Dein gesamtes Coaching. Ein System.“
+- Freigegebene Logos auf Startseite, Anmeldung, Navigation, mobiler Ansicht, Druck-/PDF-Ansichten, App-Icons und Favicons
+- Gebrandete Anmelde-E-Mails (Bestätigung, Passwort, Einladung, Anmeldelink, E-Mail-Wechsel, Code) auf Deutsch
+
 ## [Unreleased] – Markenauftritt VYRON A-I-1 (2026-12-10)
 
 ### Geändert

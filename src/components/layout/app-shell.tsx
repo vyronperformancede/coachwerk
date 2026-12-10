@@ -104,7 +104,7 @@ export function AppShell({
     <div className="flex h-full flex-col">
       <div className="px-4 pb-4 pt-5">
         <div className="flex items-center justify-between gap-2">
-          <Logo compact />
+          <Logo />
           {notifications && <span className="hidden lg:block"><NotificationBell {...notifications} /></span>}
         </div>
         <p className="mt-4 truncate text-xs font-medium uppercase tracking-wider text-fg-3" title={orgName}>{orgName}</p>

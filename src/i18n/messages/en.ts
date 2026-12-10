@@ -1383,7 +1383,7 @@ export const en: Messages = {
   },
   billing: {
     title: "Subscription & plan",
-    subtitle: "Your {product} plan, usage and invoices.",
+    subtitle: "Your plan with {product}, usage and invoices.",
     link: "Manage subscription & plan",
     current: "Current plan",
     statuses: { trialing: "Trial", active: "Active", past_due: "Payment due", unpaid: "Unpaid", canceled: "Cancelled", incomplete: "Incomplete", incomplete_expired: "Aborted", paused: "Paused", expired: "Expired", none: "No plan" },
@@ -2067,7 +2067,7 @@ export const en: Messages = {
   site: {
     nav: { main: "Main navigation", product: "Product", company: "Company", features: "Features", pricing: "Pricing", faq: "FAQ", help: "Help", about: "About", contact: "Contact", changelog: "What's new", status: "System status", audiences: "Who it's for", menu: "Menu", cancel: "Cancel contracts", withdrawal: "Withdrawal" },
     meta: {
-      home: { title: "Coaching software for online coaches and personal trainers", description: "Client management, training and nutrition plans, check-ins, progress, messages and appointments – the coaching platform by VYRON." },
+      home: { title: "Coaching software for online coaches and personal trainers", description: "Client management, training and nutrition plans, check-ins, progress, messages and appointments – the all-in-one coaching platform by VYRON." },
       features: { title: "Features", description: "All modules at a glance: CRM, training planning, workout tracker, nutrition, check-ins, progress, messaging, calendar, contracts, automations and more." },
       onlineCoaches: { title: "Software for online coaches", description: "Coach online clients in a structured way: plans, check-ins, progress photos and messages in one place." },
       personalTrainers: { title: "Software for personal trainers", description: "Appointments, training plans, workout tracking and client management for personal trainers." },
@@ -2280,7 +2280,7 @@ export const en: Messages = {
   },
   marketing: {
     nav: { features: "Features", pricing: "Pricing", faq: "FAQ", about: "About", login: "Sign in", start: "Start free trial" },
-    heroTitle: "Your coaching. Your system. Your {product}.",
+    heroTitle: "Your entire coaching. One system.",
     heroSubtitle: "Manage clients, build training and nutrition plans, organise check-ins and track progress – all on one platform.",
     ctaPrimary: "Create coach account", ctaSecondary: "See features",
     audiences: "For online coaches, personal trainers, nutrition coaches and coaching teams.",

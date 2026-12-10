@@ -1810,7 +1810,7 @@ export const de = {
   },
   billing: {
     title: "Abo & Tarif",
-    subtitle: "Dein {product}-Tarif, Nutzung und Rechnungen.",
+    subtitle: "Dein Tarif bei {product}, Nutzung und Rechnungen.",
     link: "Abo & Tarif verwalten",
     current: "Aktueller Tarif",
     statuses: { trialing: "Testphase", active: "Aktiv", past_due: "Zahlung offen", unpaid: "Unbezahlt", canceled: "Gekündigt", incomplete: "Unvollständig", incomplete_expired: "Abgebrochen", paused: "Pausiert", expired: "Abgelaufen", none: "Kein Tarif" },
@@ -2494,7 +2494,7 @@ export const de = {
   site: {
     nav: { main: "Hauptnavigation", product: "Produkt", company: "Unternehmen", features: "Funktionen", pricing: "Preise", faq: "FAQ", help: "Hilfe", about: "Über uns", contact: "Kontakt", changelog: "Neuerungen", status: "Systemstatus", audiences: "Für wen", menu: "Menü", cancel: "Verträge kündigen", withdrawal: "Widerruf" },
     meta: {
-      home: { title: "Coaching-Software für Online-Coaches und Personal Trainer", description: "Kundenverwaltung, Trainings- und Ernährungspläne, Check-ins, Fortschritt, Nachrichten und Termine – die Coaching-Plattform von VYRON." },
+      home: { title: "Coaching-Software für Online-Coaches und Personal Trainer", description: "Kundenverwaltung, Trainings- und Ernährungspläne, Check-ins, Fortschritt, Nachrichten und Termine – die All-in-One-Coaching-Plattform von VYRON." },
       features: { title: "Funktionen", description: "Alle Module im Überblick: CRM, Trainingsplanung, Workout-Tracker, Ernährung, Check-ins, Fortschritt, Nachrichten, Kalender, Verträge, Automatisierungen und mehr." },
       onlineCoaches: { title: "Software für Online-Coaches", description: "Betreue Online-Kunden strukturiert: Pläne, Check-ins, Fortschrittsbilder und Nachrichten an einem Ort." },
       personalTrainers: { title: "Software für Personal Trainer", description: "Termine, Trainingspläne, Workout-Tracking und Kundenverwaltung für Personal Trainer." },
@@ -2707,7 +2707,7 @@ export const de = {
   },
   marketing: {
     nav: { features: "Funktionen", pricing: "Preise", faq: "FAQ", about: "Über {product}", login: "Anmelden", start: "Kostenlos testen" },
-    heroTitle: "Dein Coaching. Dein System. Deine {product}.",
+    heroTitle: "Dein gesamtes Coaching. Ein System.",
     heroSubtitle: "Verwalte deine Kunden, erstelle Trainings- und Ernährungspläne, organisiere Check-ins und dokumentiere Fortschritte – zentral auf einer Plattform.",
     ctaPrimary: "Coach-Konto erstellen",
     ctaSecondary: "Funktionen ansehen",

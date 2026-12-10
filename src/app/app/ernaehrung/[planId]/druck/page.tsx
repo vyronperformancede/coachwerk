@@ -6,7 +6,7 @@ import { formatDate } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/server/auth";
 import { loadNutritionStructure } from "@/server/nutrition";
-import { Logo } from "@/components/brand/logo";
+import { PrintLogo } from "@/components/brand/logo";
 import { PrintButton } from "@/app/app/training/[programId]/druck/print-button";
 import { PlanView } from "../plan-view";
 import { ShoppingList } from "../shopping-list";
@@ -30,7 +30,7 @@ export default async function PrintNutritionPage({ params, searchParams }: PageP
     <article className="mx-auto max-w-3xl space-y-6 print:max-w-none">
       <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
         <div>
-          <Logo />
+          <PrintLogo />
           <h1 className="mt-4 text-2xl font-semibold">{plan.name}</h1>
           {plan.clients && <p className="text-fg-2">{plan.clients.first_name} {plan.clients.last_name}</p>}
           <p className="text-sm text-fg-3">{t("training.editor.version", { version: version.version })}{version.effective_from ? ` · ${t("training.editor.publishedOn", { date: formatDate(version.effective_from, locale) })}` : ""}</p>

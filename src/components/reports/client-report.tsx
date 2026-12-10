@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
-import { brand } from "@/config/brand";
+import { PrintLogo } from "@/components/brand/logo";
 import type { ClientReportData } from "@/server/reporting";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, StatCard } from "@/components/ui/feedback";
@@ -26,7 +26,7 @@ export async function ClientReport({ report, name, basePath, period, progressPat
     <article className="mx-auto max-w-3xl space-y-6 print:max-w-none">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
         <div>
-          <p className="text-xs uppercase tracking-wider text-fg-3">{brand.productName}</p>
+          <PrintLogo className="mb-3" />
           <h1 className="text-2xl font-semibold">{title}</h1>
           <p className="text-sm text-fg-2">{name} · {t("reports.periodLabel", { from: formatDate(period.from, locale), to: formatDate(period.to, locale) })}</p>
           <p className="text-xs text-fg-3">{t("reports.generated", { date: formatDate(period.today, locale) })} · {t("reports.client.noMedical")}</p>

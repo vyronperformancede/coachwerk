@@ -12,11 +12,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: `${brand.productName} – Coaching-Software für Trainer und Coaches`, template: `%s · ${brand.shortName}` },
   description:
-    "Kundenverwaltung, Trainings- und Ernährungspläne, Check-ins und Fortschrittsdokumentation – die Coaching-Plattform von VYRON.",
+    "Kundenverwaltung, Trainings- und Ernährungspläne, Check-ins und Fortschrittsdokumentation – die All-in-One-Coaching-Plattform von VYRON.",
   applicationName: brand.productName,
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: brand.shortName, statusBarStyle: "black-translucent" },
-  icons: { apple: brand.icons.apple },
+  // /favicon.ico kommt aus src/app/favicon.ico (identisch mit brand.icons.favicon)
+  icons: {
+    icon: [
+      { url: brand.icons.png16, sizes: "16x16", type: "image/png" },
+      { url: brand.icons.png32, sizes: "32x32", type: "image/png" },
+      { url: brand.icons.png48, sizes: "48x48", type: "image/png" },
+      { url: brand.icons.png192, sizes: "192x192", type: "image/png" },
+    ],
+    apple: { url: brand.icons.apple, sizes: "180x180" },
+  },
   openGraph: { siteName: brand.productName, type: "website", locale: "de_DE" },
   twitter: { card: "summary_large_image" },
 };

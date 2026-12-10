@@ -267,7 +267,7 @@ test("Geschützte Bereiche erfordern Anmeldung", async ({ page }) => {
 
 test("Öffentliche Startseite ist mobil nutzbar", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Dein Coaching. Dein System.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Dein gesamtes Coaching. Ein System.");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(overflow).toBe(false);
 });
