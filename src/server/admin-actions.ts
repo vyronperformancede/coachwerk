@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { requireSuperAdmin } from "@/server/auth";
 import { FEATURES } from "@/server/billing";
 import type { ActionState } from "@/lib/action-state";
@@ -62,4 +62,118 @@ export async function savePlanAction(_prev: ActionState, form: FormData): Promis
   revalidatePath("/admin/tarife");
   revalidatePath("/app/einstellungen/abo");
   return { ok: true, message: "admin.saved" };
+}
+
+// ---------------------------------------------------------------------
+// Organisationen, Benutzer, System (Phase 26) – jede Aktion prüft Super-Admin + 2FA (App und DB)
+// ---------------------------------------------------------------------
+const reasonSchema = z.string().trim().min(5).max(500);
+
+function adminError(message?: string) {
+  const m = message ?? "";
+  if (m.includes("reason_required")) return "admin.errors.reason";
+  if (m.includes("cannot_lock_self")) return "admin.errors.lockSelf";
+  if (m.includes("invalid_setting")) return "errors.validation";
+  return "errors.generic";
+}
+
+export async function setOrganizationStatusAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.object({ org: z.uuid(), status: z.enum(["active", "suspended"]), reason: reasonSchema })
+    .safeParse({ org: form.get("org"), status: form.get("status"), reason: form.get("reason") });
+  if (!parsed.success) return { error: "admin.errors.reason" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_organization_status", { p_org: parsed.data.org, p_status: parsed.data.status, p_reason: parsed.data.reason });
+  if (error) return { error: adminError(error.message) };
+  revalidatePath("/admin/organisationen");
+  return { ok: true, message: parsed.data.status === "suspended" ? "admin.orgs.suspended" : "admin.orgs.activated" };
+}
+
+export async function saveOverridesAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.object({
+    org: z.uuid(), max_active_clients: optInt(0), max_staff: optInt(1), storage_mb: optInt(0),
+    extra_features: z.array(z.enum(FEATURES)).max(FEATURES.length), note: z.string().trim().max(500).optional().transform((v) => v || null),
+  }).safeParse({ ...Object.fromEntries(form), extra_features: form.getAll("extra_features") });
+  if (!parsed.success) return { error: "errors.validation" };
+  const { org, ...values } = parsed.data;
+  const supabase = await createClient();
+  const empty = values.max_active_clients == null && values.max_staff == null && values.storage_mb == null && values.extra_features.length === 0 && !values.note;
+  const { error } = empty
+    ? await supabase.from("organization_entitlement_overrides").delete().eq("organization_id", org)
+    : await supabase.from("organization_entitlement_overrides").upsert({ organization_id: org, ...values });
+  if (error) return { error: "errors.generic" };
+  revalidatePath("/admin/organisationen");
+  return { ok: true, message: "admin.orgs.overridesSaved" };
+}
+
+export async function setUserLockAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.object({ user: z.uuid(), locked: z.enum(["1", "0"]), reason: reasonSchema })
+    .safeParse({ user: form.get("user"), locked: form.get("locked"), reason: form.get("reason") });
+  if (!parsed.success) return { error: "admin.errors.reason" };
+  const locked = parsed.data.locked === "1";
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_user_lock", { p_user: parsed.data.user, p_locked: locked, p_reason: parsed.data.reason });
+  if (error) return { error: adminError(error.message) };
+  // Zusätzlich Anmeldung in Supabase Auth sperren (verhindert neue Sitzungen und Token-Erneuerung)
+  const service = createServiceClient();
+  const ban = await service.auth.admin.updateUserById(parsed.data.user, { ban_duration: locked ? "876000h" : "none" });
+  if (ban.error) return { error: "admin.errors.authBan" };
+  revalidatePath("/admin/benutzer");
+  return { ok: true, message: locked ? "admin.users.locked" : "admin.users.unlocked" };
+}
+
+export async function saveSystemNoticeAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.object({
+    maintenance: z.boolean(), maintenanceMessage: z.string().trim().max(500),
+    announcement: z.boolean(), announcementMessage: z.string().trim().max(500), tone: z.enum(["info", "warning", "success"]),
+    promotionCodes: z.boolean(),
+  }).safeParse({
+    maintenance: form.get("maintenance") === "on", maintenanceMessage: form.get("maintenanceMessage") ?? "",
+    announcement: form.get("announcement") === "on", announcementMessage: form.get("announcementMessage") ?? "", tone: form.get("tone") ?? "info",
+    promotionCodes: form.get("promotionCodes") === "on",
+  });
+  if (!parsed.success) return { error: "errors.validation" };
+  const d = parsed.data;
+  if (d.announcement && !d.announcementMessage) return { error: "admin.system.announcementEmpty" };
+  const supabase = await createClient();
+  const rows: { key: string; value: Record<string, string | boolean> }[] = [
+    { key: "system.maintenance", value: { enabled: d.maintenance, message: d.maintenanceMessage } },
+    { key: "system.announcement", value: { enabled: d.announcement, message: d.announcementMessage, tone: d.tone } },
+    { key: "billing.promotion_codes", value: { enabled: d.promotionCodes } },
+  ];
+  for (const r of rows) {
+    const { error } = await supabase.from("system_settings").upsert(r);
+    if (error) return { error: adminError(error.message) };
+  }
+  revalidatePath("/admin/system");
+  return { ok: true, message: "admin.system.saved" };
+}
+
+export async function saveFeatureFlagAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.object({ key: z.string().regex(/^[a-z0-9_.]{2,60}$/), description: z.string().trim().max(300), enabled: z.boolean() })
+    .safeParse({ key: form.get("key"), description: form.get("description") ?? "", enabled: form.get("enabled") === "on" });
+  if (!parsed.success) return { error: "admin.flags.invalidKey" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("feature_flags").upsert({ ...parsed.data, updated_at: new Date().toISOString() });
+  if (error) return { error: "errors.generic" };
+  revalidatePath("/admin/system");
+  return { ok: true, message: "admin.flags.saved" };
+}
+
+export async function updatePrivacyRequestAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.object({ id: z.uuid(), status: z.enum(["open", "in_progress", "completed", "rejected"]) })
+    .safeParse({ id: form.get("id"), status: form.get("status") });
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("privacy_requests")
+    .update({ status: parsed.data.status, completed_at: ["completed", "rejected"].includes(parsed.data.status) ? new Date().toISOString() : null })
+    .eq("id", parsed.data.id).is("organization_id", null).select("id");
+  if (error || !data?.length) return { error: "errors.forbidden" };
+  revalidatePath("/admin/datenschutz");
+  return { ok: true, message: "admin.privacy.saved" };
 }

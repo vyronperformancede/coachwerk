@@ -8,7 +8,12 @@ export const metadata: Metadata = { title: "Super-Admin", robots: { index: false
 
 const adminNav: NavItem[] = [
   { href: "/admin", label: "nav.admin", icon: "ShieldCheck" },
+  { href: "/admin/organisationen", label: "admin.nav.orgs", icon: "Building2" },
+  { href: "/admin/benutzer", label: "admin.nav.users", icon: "UsersRound" },
   { href: "/admin/tarife", label: "nav.adminPlans", icon: "CreditCard" },
+  { href: "/admin/system", label: "admin.nav.system", icon: "Settings" },
+  { href: "/admin/protokoll", label: "admin.nav.logs", icon: "ScrollText" },
+  { href: "/admin/datenschutz", label: "admin.nav.privacy", icon: "Lock" },
   { href: "/app", label: "nav.backToApp", icon: "ArrowLeft" },
 ];
 

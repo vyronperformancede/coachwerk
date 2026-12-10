@@ -15,9 +15,17 @@ export const getSessionUser = cache(async () => {
   return data.user ?? null;
 });
 
+/** Gesperrtes Konto (Super-Admin)? Wird einmal pro Anfrage geprüft. */
+export const isAccountLocked = cache(async () => {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("my_account_locked");
+  return data === true;
+});
+
 export async function requireUser() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
+  if (await isAccountLocked()) redirect("/auth/gesperrt");
   return user;
 }
 

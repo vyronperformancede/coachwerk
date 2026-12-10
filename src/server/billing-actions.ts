@@ -49,7 +49,8 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
       customer,
       client_reference_id: membership.organizationId,
       line_items: [{ price: price.stripe_price_id, quantity: 1 }],
-      allow_promotion_codes: true,
+      // Rabattcodes werden in Stripe verwaltet; Freischaltung im Super-Admin-Bereich
+      allow_promotion_codes: await promotionCodesEnabled(),
       subscription_data: { metadata: { organization_id: membership.organizationId } },
       success_url: `${base()}/app/einstellungen/abo?checkout=erfolg`,
       cancel_url: `${base()}/app/einstellungen/abo?checkout=abgebrochen`,
@@ -74,4 +75,10 @@ export async function openPortalAction(): Promise<UrlResult> {
   } catch {
     return { ok: false, error: "billing.errors.stripe" };
   }
+}
+
+async function promotionCodesEnabled() {
+  const db = createServiceClient();
+  const { data } = await db.from("system_settings").select("value").eq("key", "billing.promotion_codes").maybeSingle();
+  return (data?.value as { enabled?: boolean } | null)?.enabled === true;
 }

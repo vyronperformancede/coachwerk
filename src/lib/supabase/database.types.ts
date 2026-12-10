@@ -1061,6 +1061,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"error_events": {
+                  Row: {
+                    "context": string | null,"created_at": string,"digest": string | null,"id": number,"kind": string,"method": string | null,"route": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "context"?: string | null,"created_at"?: string,"digest"?: string | null,"id"?: never,"kind": string,"method"?: string | null,"route": string
+                  }
+                  Update: {
+                    "context"?: string | null,"created_at"?: string,"digest"?: string | null,"id"?: never,"kind"?: string,"method"?: string | null,"route"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"exercise_alternatives": {
                   Row: {
                     "alternative_id": string,"exercise_id": string,"organization_id": string | null
@@ -2790,6 +2804,24 @@ isOneToOne: false
 "add_conversation_members":
 { Args: { "p_client_ids": (string)[],"p_conv": string,"p_staff_ids": (string)[] }; Returns: undefined
                            },
+"admin_list_organizations":
+{ Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string }; Returns: Json
+                           },
+"admin_list_users":
+{ Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string }; Returns: Json
+                           },
+"admin_platform_stats":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_set_organization_status":
+{ Args: { "p_org": string,"p_reason": string,"p_status": Database["public"]['Enums']["org_status"] }; Returns: undefined
+                           },
+"admin_set_user_lock":
+{ Args: { "p_locked": boolean,"p_reason": string,"p_user": string }; Returns: undefined
+                           },
+"admin_system_status":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "available_slots":
 { Args: { "p_from": string,"p_host": string,"p_to": string,"p_type": string }; Returns: {
               "ends_at": string,"starts_at": string
@@ -2909,6 +2941,9 @@ isOneToOne: false
 "mark_payment_failed":
 { Args: { "p_payment": string }; Returns: undefined
                            },
+"my_account_locked":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "my_entitlements":
 { Args: { "p_org": string }; Returns: Json
                            },
@@ -3001,6 +3036,9 @@ isOneToOne: false
                            },
 "sync_due_checkins":
 { Args: { "p_client": string }; Returns: number
+                           },
+"system_notice":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "update_conversation":
 { Args: { "p_archived": boolean,"p_conv": string,"p_read_receipts": boolean,"p_title": string }; Returns: undefined

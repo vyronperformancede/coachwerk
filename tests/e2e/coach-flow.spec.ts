@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { findMail, latestLinkFor } from "./mailpit";
+import { createE2EUser, resetSystemNotice } from "./admin-setup";
 
 /**
  * Kernablauf mit synthetischen Daten:
@@ -143,6 +144,61 @@ test("Kunden-App: Startseite mit Schnellzugriff und untere Navigation (Smartphon
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+test("Super-Admin: 2FA-Pflicht, Organisationen, Benutzersperre und Ankündigung", async ({ page, browser }, info) => {
+  test.skip(info.project.name !== "desktop");
+  const sa = await createE2EUser("admin", { superAdmin: true });
+  const victim = await createE2EUser("sperre");
+  await page.goto("/login");
+  await page.getByLabel("E-Mail-Adresse").fill(sa.email);
+  await page.getByLabel("Passwort").fill(sa.password);
+  await page.getByRole("button", { name: "Anmelden" }).click();
+  await expect(page).toHaveURL(/\/login\/mfa/);
+  await page.getByLabel("Bestätigungscode").fill(sa.totp());
+  await page.getByRole("button", { name: "Bestätigen" }).click();
+  await expect(page).not.toHaveURL(/\/login/);
+  await page.goto("/admin");
+  await expect(page.getByRole("heading", { name: "Super-Admin" })).toBeVisible();
+  await expect(page.getByText("Benutzerkonten")).toBeVisible();
+
+  // Organisation des Testcoachs: Zählwerte, keine Kundendaten
+  await page.goto("/admin/organisationen");
+  await page.getByLabel("Name oder Kürzel").fill("Testcoach");
+  await page.getByRole("button", { name: "Suchen" }).click();
+  await expect(page.getByText(coachEmail)).toBeVisible();
+
+  // Benutzer sperren → Anmeldung nicht mehr möglich
+  await page.goto(`/admin/benutzer?q=${encodeURIComponent(victim.email)}`);
+  await page.getByRole("button", { name: "Sperren" }).click();
+  await page.getByLabel("Begründung (wird protokolliert)").fill("Synthetischer Sperrtest");
+  await page.getByRole("form", { name: "Sperren" }).getByRole("button", { name: "Sperren" }).click();
+  await expect(page.getByText("Benutzer gesperrt und abgemeldet.")).toBeVisible();
+
+  // Ankündigung für alle angemeldeten Nutzer
+  await page.goto("/admin/system");
+  await page.getByLabel("Ankündigung anzeigen").check();
+  await page.getByLabel("Ankündigungstext (für alle angemeldeten Nutzer)").fill("Synthetische Wartungsankündigung");
+  await page.getByRole("form", { name: "Wartungsmodus, Ankündigung und Rabattcodes" }).getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Einstellungen gespeichert.")).toBeVisible();
+  await page.goto("/admin/protokoll?q=user.");
+  await expect(page.getByRole("row").filter({ hasText: victim.id })).toContainText("Synthetischer Sperrtest");
+
+  const other = await browser.newContext({ locale: "de-DE" });
+  try {
+    const p2 = await other.newPage();
+    await p2.goto("/login");
+    await p2.getByLabel("E-Mail-Adresse").fill(victim.email);
+    await p2.getByLabel("Passwort").fill(victim.password);
+    await p2.getByRole("button", { name: "Anmelden" }).click();
+    await expect(p2.getByText("Dieses Konto ist gesperrt. Bitte wende dich an den Support.")).toBeVisible();
+    await login(p2, coachEmail);
+    await expect(p2).toHaveURL(/\/app/);
+    await expect(p2.getByText("Synthetische Wartungsankündigung")).toBeVisible();
+  } finally {
+    await other.close();
+    await resetSystemNotice();
+  }
+});
+
 test("Geschützte Bereiche erfordern Anmeldung", async ({ page }) => {
   await page.goto("/app");
   await expect(page).toHaveURL(/\/login\?next=%2Fapp/);
@@ -164,10 +220,21 @@ function todayIndexBerlin() {
 }
 
 async function login(page: import("@playwright/test").Page, email: string) {
-  await page.goto("/login");
-  await page.getByLabel("E-Mail-Adresse").fill(email);
-  await page.getByLabel("Passwort").fill(password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await page.goto("/login");
+    await page.getByLabel("E-Mail-Adresse").fill(email);
+    await page.getByLabel("Passwort").fill(password);
+    await page.getByRole("button", { name: "Anmelden" }).click();
+    // Das Login-Limit (30/min je IP) ist gewollt; die serielle Suite meldet sich oft an → einmal abwarten
+    const limited = page.getByText("Zu viele Versuche. Bitte warte einen Moment.");
+    const outcome = await Promise.race([
+      page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 10_000 }).then(() => "ok"),
+      limited.waitFor({ timeout: 10_000 }).then(() => "limited"),
+    ]).catch(() => "other");
+    if (outcome !== "limited") return;
+    test.info().setTimeout(test.info().timeout + 75_000);
+    await page.waitForTimeout(61_000);
+  }
 }
 
 test("Trainingsplan bauen, veröffentlichen und zuweisen", async ({ page }, info) => {

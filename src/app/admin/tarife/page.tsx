@@ -1,9 +1,11 @@
 import { getT } from "@/i18n/server";
+import { requireSuperAdmin } from "@/server/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { PlanForm } from "@/components/admin/plan-form";
 
 export default async function AdminPlansPage() {
+  await requireSuperAdmin();
   const { t } = await getT();
   const supabase = await createClient();
   const { data: plans } = await supabase.from("subscription_plans")

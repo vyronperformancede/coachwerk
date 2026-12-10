@@ -85,6 +85,12 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Abo-Seite mit Nutzung, Checkout und Kundenportal über Stripe (derzeit nur Testmodus, Preise noch nicht festgelegt), Rechnungen
 - Super-Admin: Tarife, Limits, Funktionen und Preise pflegen
 
+## Plattformverwaltung (Super-Admin, nur mit 2FA)
+- Kennzahlen der Plattform, Organisationen und Benutzer suchen, sperren und entsperren (mit Begründung)
+- Individuelle Limits und Zusatzfunktionen je Organisation
+- Systemstatus, Wartungsmodus, Ankündigungen, Rabattcodes im Checkout, Feature Flags
+- Audit-Log, Fehlerprotokoll und Datenschutzanfragen – ohne Einblick in Kundendaten
+
 ## Zahlungen
 - Forderungen an Kunden, Zahlungseingänge (Überweisung, bar, Kartenterminal, PayPal), Erstattungen, Stornos, Übersicht offener und überfälliger Zahlungen
 - Rechnungen mit fortlaufender Nummer und Druckansicht (Vorlage, steuerlich zu prüfen)

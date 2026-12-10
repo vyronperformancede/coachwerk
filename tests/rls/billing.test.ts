@@ -1,22 +1,23 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
-import { admin, createUser, slug, type TestUser } from "./helpers";
+import { admin, createSuperAdmin, createUser, slug, type TestUser } from "./helpers";
 
 /** Synthetische Testdaten für Tarife, Testphase, Limits und Abo-Daten. */
-let ownerA: TestUser, ownerB: TestUser, coachA: TestUser, clientUser: TestUser, superAdmin: TestUser, newStaff: TestUser;
+let ownerA: TestUser, ownerB: TestUser, coachA: TestUser, clientUser: TestUser, superAdmin: TestUser, superNoMfa: TestUser, newStaff: TestUser;
 let orgA: string, orgB: string;
 const anon = () => createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
 
 beforeAll(async () => {
-  [ownerA, ownerB, coachA, clientUser, superAdmin, newStaff] = await Promise.all(["b-ownerA", "b-ownerB", "b-coachA", "b-client", "b-super", "b-staff"].map(createUser));
+  [ownerA, ownerB, coachA, clientUser, newStaff] = await Promise.all(["b-ownerA", "b-ownerB", "b-coachA", "b-client", "b-staff"].map(createUser));
+  superAdmin = await createSuperAdmin("b-super");
+  superNoMfa = await createSuperAdmin("b-super-nomfa", { mfa: false });
   orgA = (await ownerA.client.rpc("create_organization", { p_name: "Abo A", p_slug: slug("abo-a") })).data as string;
   orgB = (await ownerB.client.rpc("create_organization", { p_name: "Abo B", p_slug: slug("abo-b") })).data as string;
   await admin().from("organization_members").insert([
     { organization_id: orgA, user_id: coachA.id, role: "coach" },
     { organization_id: orgA, user_id: clientUser.id, role: "client" },
   ]);
-  await admin().from("platform_admins").insert({ user_id: superAdmin.id });
 });
 
 describe("Tarife", () => {
@@ -28,6 +29,8 @@ describe("Tarife", () => {
     expect(prices.data!.length).toBe(6);
     expect(prices.data!.every((p) => p.amount_cents === null && p.stripe_price_id === null)).toBe(true);
     expect((await ownerA.client.from("subscription_plans").update({ max_active_clients: 999 }).eq("key", "starter").select("id")).data ?? []).toEqual([]);
+    // Ohne Zwei-Faktor-Anmeldung keine Admin-Rechte (auch nicht direkt über die API)
+    expect((await superNoMfa.client.from("subscription_plans").update({ description: "Ohne MFA" }).eq("key", "starter").select("id")).data ?? []).toEqual([]);
     expect((await superAdmin.client.from("subscription_plans").update({ description: "Geprüft" }).eq("key", "starter").select("id")).data).toHaveLength(1);
   });
 

@@ -33,14 +33,15 @@
 | Hintergrundjobs/Automatisierungen | Cron-Endpunkt nur mit Secret (≥ 32 Zeichen, zeitkonstanter Vergleich); Queue-/Versandfunktionen nur für Service-Role; Benachrichtigungen ohne sensible Inhalte, E-Mail-Betreff generisch, keine Adressen/Inhalte in Logs (getestet) |
 | Statistiken | Berichte nur per RPC mit Rechteprüfung (`reports.view` + Tariffunktion bzw. `progress.view`/eigener Kunde); Aggregation nur über sichtbare Kunden, Umsatz nur mit `payments.view`, Teamzahlen nur mit `clients.view_all`; CSV mit Schutz gegen Formel-Injection (getestet) |
 | Bibliothek | Schreiben nur mit `library.manage` (RLS), Kunden sehen nur veröffentlichte, freigegebene und an sie gerichtete Einträge; Dateien nur über RLS + Signed URL, Kunden nur die aktuelle Datei; Artikel werden als reiner Text gerendert (kein HTML), Links nur https ohne Zugangsdaten mit `noopener noreferrer`; keine eingebetteten Fremd-Player (keine Drittanbieter-Cookies) (getestet) |
-| Super-Admin-Bereich | Nur Plattform-Admins mit abgeschlossener 2FA (aal2), Tarifänderungen im Audit-Log; weiterhin kein Zugriff auf Kundendaten |
+| Super-Admin-Bereich | Nur Plattform-Admins mit abgeschlossener 2FA (aal2) – in App **und** Datenbank (`private.is_super_admin` prüft den `aal`-Claim); Admin-RPCs liefern nur Zählwerte, keine Kundendaten; Sperren von Organisationen/Benutzern nur mit Begründung, im Audit-Log; Änderungen an Systemeinstellungen, Feature Flags und Sonderregelungen per Trigger im Audit-Log; gesperrte Konten: Supabase-Auth-Sperre + Abmeldung beim nächsten Aufruf; Fehlerprotokoll ohne Fehlermeldungen, Parameter oder Nutzerdaten; Wartungsmodus sperrt App- und Kundenbereich (getestet) |
 | Datei-Abruf | `/api/files/[id]`: RLS-Prüfung, 120-s-Signed-URL, `no-store` |
 
 ## Offen / geplant
 
 - Verteiltes Rate Limiting (Redis/Upstash o. ä.) für Mehrinstanzbetrieb
 - Malware-Scan für Uploads (z. B. ClamAV als eigener Dienst; Anbieter/Betrieb offen). PDFs, Audio und Video werden bis dahin nur per Typ/Größe geprüft
-- 2FA-Pflicht für Super-Admins zusätzlich in der Datenbank (`is_super_admin` mit aal2) erzwingen
+- Ausnahmezugriffe von Super-Admins auf Kundendaten: Antrags-/Freigabeprozess fehlt, Zugriff bleibt bis dahin gesperrt
+- Login-Rate-Limit nutzt `x-forwarded-for` – nur hinter vertrauenswürdigem Proxy korrekt (Prüfung in der Sicherheitsphase)
 - Passkeys (Supabase-WebAuthn-Unterstützung prüfen)
 - Abhängigkeitsscans in CI (`pnpm audit`, Dependabot), Sicherheits-Audit vor Livegang
 - Backup-/Wiederherstellungstests (siehe DEPLOYMENT.md)

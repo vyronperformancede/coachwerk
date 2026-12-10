@@ -1,17 +1,54 @@
 import { getT } from "@/i18n/server";
-import { Alert, PageHeader } from "@/components/ui/feedback";
-import { Card, CardHeader } from "@/components/ui/card";
+import { requireSuperAdmin } from "@/server/auth";
+import { formatMoney, formatNumber } from "@/i18n/format";
+import { Alert, PageHeader, StatCard } from "@/components/ui/feedback";
+import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
+import { formatBytes, loadPlatformStats } from "@/server/admin";
 
 export default async function AdminHome() {
-  const { t } = await getT();
+  await requireSuperAdmin(); // Layout und Seite rendern parallel – Prüfung auch hier
+  const { t, locale } = await getT();
+  const s = await loadPlatformStats();
+  const n = (v: number) => formatNumber(v, locale);
+  const byPlan = Object.entries(s.subscriptions.byPlan).sort((a, b) => b[1] - a[1]);
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <PageHeader title={t("admin.title")} description={t("admin.overviewText")} />
       <Alert tone="info">{t("admin.notice")}</Alert>
-      <Card>
-        <CardHeader title={t("admin.plans")} description={t("admin.plansText")} action={<ButtonLink href="/admin/tarife" variant="secondary" size="sm">{t("admin.plans")}</ButtonLink>} />
-      </Card>
+      <section aria-label={t("admin.overview")} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard label={t("admin.stats.orgs")} value={n(s.organizations.total)}
+          hint={t("admin.stats.orgsHint", { active: s.organizations.active, suspended: s.organizations.suspended, new: s.organizations.new30 })} />
+        <StatCard label={t("admin.stats.users")} value={n(s.users.total)} hint={t("admin.stats.usersHint", { new: s.users.new30, locked: s.users.locked })} />
+        <StatCard label={t("admin.stats.coaches")} value={n(s.activeCoaches)} />
+        <StatCard label={t("admin.stats.clients")} value={n(s.activeClients)} />
+        <StatCard label={t("admin.stats.subs")} value={n(s.subscriptions.active)} />
+        <StatCard label={t("admin.stats.trials")} value={n(s.subscriptions.trialing)} />
+        <StatCard label={t("admin.stats.pastDue")} value={n(s.subscriptions.pastDue)} />
+        <StatCard label={t("admin.stats.canceled")} value={n(s.subscriptions.canceled30)} />
+        <StatCard label={t("admin.stats.mrr")} value={formatMoney(s.mrrCents, locale)} hint={t("admin.stats.revenueHint", { unpriced: s.subscriptions.unpriced })} />
+        <StatCard label={t("admin.stats.arr")} value={formatMoney(s.arrCents, locale)} />
+        <StatCard label={t("admin.stats.storage")} value={formatBytes(s.storageBytes)} />
+        <StatCard label={t("admin.stats.errors")} value={n(s.errors24h)} />
+      </section>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card>
+          <CardHeader title={t("admin.stats.byPlan")} />
+          <CardBody>
+            {byPlan.length ? (
+              <ul className="divide-y divide-line text-sm">
+                {byPlan.map(([plan, count]) => <li key={plan} className="flex justify-between py-2"><span className="text-fg-2">{plan}</span><span className="tabular-nums text-fg">{n(count)}</span></li>)}
+              </ul>
+            ) : <p className="text-sm text-fg-3">{t("admin.logs.empty")}</p>}
+          </CardBody>
+        </Card>
+        <Card>
+          <CardHeader title={t("admin.stats.privacy")} description={n(s.openPrivacyRequests)}
+            action={<ButtonLink href="/admin/datenschutz" variant="secondary" size="sm">{t("admin.nav.privacy")}</ButtonLink>} />
+          <CardHeader title={t("admin.plans")} description={t("admin.plansText")}
+            action={<ButtonLink href="/admin/tarife" variant="secondary" size="sm">{t("admin.plans")}</ButtonLink>} />
+        </Card>
+      </div>
     </div>
   );
 }

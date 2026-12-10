@@ -1,6 +1,7 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { coachNav } from "@/components/layout/nav-config";
 import { BrandStyle } from "@/components/brand/brand-style";
+import { SystemNoticeGate } from "@/components/layout/system-notice";
 import { SubscriptionBanner } from "@/components/billing/subscription-banner";
 import { getProfile, isSuperAdmin, requireStaff } from "@/server/auth";
 import { loadUnreadTotal } from "@/server/messaging";
@@ -24,8 +25,10 @@ export default async function CoachLayout({ children }: LayoutProps<"/app">) {
     <>
       <BrandStyle accent={membership.accentColor} />
       <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={membership.organizationName} notifications={{ href: "/app/benachrichtigungen", count: notes }}>
-        {ent && <SubscriptionBanner ent={ent} canManage={permissions.has("billing.manage")} />}
-        {children}
+        <SystemNoticeGate>
+          {ent && <SubscriptionBanner ent={ent} canManage={permissions.has("billing.manage")} />}
+          {children}
+        </SystemNoticeGate>
       </AppShell>
     </>
   );

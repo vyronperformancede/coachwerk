@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] – Phase 26: Super-Admin-Bereich (2026-12-10)
+
+### Hinzugefügt
+- Plattform-Übersicht mit Kennzahlen (Organisationen, Benutzer, Abos, MRR/ARR nur aus freigegebenen Preisen, Speicher, Fehler)
+- Organisationen und Benutzer verwalten: Suche, Sperren/Entsperren mit Pflichtbegründung, individuelle Limits und Zusatzfunktionen
+- Systemstatus, Integrationsstatus, Wartungsmodus, Ankündigungen, Rabattcodes-Schalter, Feature Flags
+- Audit-Log und datensparsames Fehlerprotokoll, Übersicht der Datenschutzanfragen
+- 6 RLS-Tests, E2E-Ablauf Super-Admin (2FA, Organisationen, Sperre, Ankündigung)
+
+### Sicherheit
+- Super-Admin-Rechte in der Datenbank nur noch mit abgeschlossener 2FA (aal2)
+- Gesperrte Konten werden abgemeldet und können sich nicht mehr anmelden
+
 ## [Unreleased] – Phase 25: Kunden-App (2026-12-10)
 
 ### Hinzugefügt

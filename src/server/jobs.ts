@@ -18,5 +18,7 @@ export async function runScheduledJobs() {
   await step("enqueued", async () => { const r = await db.rpc("enqueue_automation_runs"); return r.error ? "error" : r.data; });
   await step("automations", async () => { const r = await db.rpc("process_automation_runs", { p_limit: 500 }); return r.error ? "error" : r.data; });
   await step("emails", () => sendOutbox(50));
+  // Für den Systemstatus im Super-Admin-Bereich (nur Zeitpunkt und Schrittstatus, keine Inhalte)
+  await db.from("system_settings").upsert({ key: "jobs.last_run", value: { at: new Date().toISOString(), result } as never });
   return result;
 }

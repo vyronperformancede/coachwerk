@@ -22,8 +22,13 @@ export async function loginAction(_prev: ActionState, form: FormData): Promise<A
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) {
     recordHit(acctKey);
-    const key = error.code === "email_not_confirmed" ? "errors.emailNotConfirmed" : "errors.invalidCredentials";
+    const key = error.code === "email_not_confirmed" ? "errors.emailNotConfirmed" : error.code === "user_banned" ? "errors.accountLocked" : "errors.invalidCredentials";
     return { error: key, data: { email: parsed.data.email } };
+  }
+  // Durch die Plattform gesperrte Konten
+  if ((await supabase.rpc("my_account_locked")).data === true) {
+    await supabase.auth.signOut();
+    return { error: "errors.accountLocked", data: { email: parsed.data.email } };
   }
   // MFA erforderlich? (AAL2 nötig, wenn Faktor registriert)
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
 import { clientNav } from "@/components/layout/nav-config";
 import { brand } from "@/config/brand";
+import { SystemNoticeGate } from "@/components/layout/system-notice";
 import { BrandStyle } from "@/components/brand/brand-style";
 import { getActiveMembership, getProfile, requireUser } from "@/server/auth";
 import { loadUnreadTotal } from "@/server/messaging";
@@ -21,7 +22,7 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
     <>
       <BrandStyle accent={membership?.accentColor ?? null} />
       <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={membership?.organizationName ?? brand.productName} poweredBy notifications={membership ? { href: "/kunde/benachrichtigungen", count: notes } : undefined}>
-        {children}
+        <SystemNoticeGate>{children}</SystemNoticeGate>
       </AppShell>
     </>
   );
