@@ -46,6 +46,9 @@ export function checkEnv(env, opts = {}) {
     else if (!/^(sk|rk)_(test|live)_/.test(env.STRIPE_SECRET_KEY)) err("STRIPE_SECRET_KEY", "unbekanntes Format");
     else ok("STRIPE_SECRET_KEY", env.STRIPE_SECRET_KEY.includes("_test_") ? "Testmodus" : "Live");
     if (!set(env.STRIPE_WEBHOOK_SECRET)) warn("STRIPE_WEBHOOK_SECRET", "fehlt – Webhooks werden abgelehnt");
+    else if (!/^whsec_/.test(env.STRIPE_WEBHOOK_SECRET)) err("STRIPE_WEBHOOK_SECRET", "unbekanntes Format (erwartet whsec_…)");
+    if (!set(env.STRIPE_PORTAL_CONFIGURATION_ID)) warn("STRIPE_PORTAL_CONFIGURATION_ID", "fehlt – Kundenportal nutzt die Standardkonfiguration des Stripe-Kontos");
+    else if (!/^bpc_[A-Za-z0-9]+$/.test(env.STRIPE_PORTAL_CONFIGURATION_ID)) err("STRIPE_PORTAL_CONFIGURATION_ID", "unbekanntes Format (erwartet bpc_…)");
     if (set(env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)) {
       const sMode = env.STRIPE_SECRET_KEY.includes("_live_") ? "live" : "test";
       const pMode = env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY.includes("_live_") ? "live" : "test";

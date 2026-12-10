@@ -31,6 +31,11 @@ describe("checkEnv", () => {
     expect(errors({ ...base, STRIPE_SECRET_KEY: "sk_live_123" })).toContain("STRIPE_SECRET_KEY");
     expect(errors({ ...base, STRIPE_SECRET_KEY: "sk_test_123", STRIPE_WEBHOOK_SECRET: "whsec_x" })).toEqual([]);
   });
+  it("prüft Format von Webhook-Secret und Portal-Konfiguration", () => {
+    expect(errors({ ...base, STRIPE_SECRET_KEY: "sk_test_1", STRIPE_WEBHOOK_SECRET: "geheim" })).toContain("STRIPE_WEBHOOK_SECRET");
+    expect(errors({ ...base, STRIPE_SECRET_KEY: "sk_test_1", STRIPE_PORTAL_CONFIGURATION_ID: "xyz" })).toContain("STRIPE_PORTAL_CONFIGURATION_ID");
+    expect(errors({ ...base, STRIPE_SECRET_KEY: "sk_test_1", STRIPE_WEBHOOK_SECRET: "whsec_x", STRIPE_PORTAL_CONFIGURATION_ID: "bpc_1Abc" })).toEqual([]);
+  });
   it("erkennt Modus-Mismatch und Geheimnisse mit NEXT_PUBLIC_", () => {
     expect(errors({ ...base, STRIPE_SECRET_KEY: "sk_test_1", NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: "pk_live_1" })).toContain("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY");
     expect(errors({ ...base, NEXT_PUBLIC_SERVICE_ROLE_KEY: "x" })).toContain("NEXT_PUBLIC_SERVICE_ROLE_KEY");

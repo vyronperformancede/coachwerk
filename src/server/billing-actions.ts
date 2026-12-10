@@ -3,7 +3,8 @@
 import { z } from "zod";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
-import { getStripe } from "@/lib/stripe";
+import { getStripe, stripeConfig } from "@/lib/stripe";
+import { getLocale } from "@/i18n/server";
 import { publicEnv } from "@/lib/env";
 import { rateLimit } from "@/lib/rate-limit";
 
@@ -44,6 +45,9 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
   if (sub?.stripe_subscription_id && !["canceled", "incomplete_expired"].includes(sub.status)) return { ok: false, error: "billing.errors.alreadySubscribed" };
   try {
     const customer = await ensureCustomer(membership.organizationId, user.email);
+    // Ältere, noch offene Checkout-Sitzungen der Organisation schließen: sonst könnten zwei Sitzungen
+    // nacheinander bezahlt werden und es entstünden zwei parallele Abos.
+    await expireOpenCheckouts(customer);
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       customer,
@@ -51,10 +55,11 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
       line_items: [{ price: price.stripe_price_id, quantity: 1 }],
       // Rabattcodes werden in Stripe verwaltet; Freischaltung im Super-Admin-Bereich
       allow_promotion_codes: await promotionCodesEnabled(),
+      locale: (await getLocale()) === "en" ? "en" : "de",
       subscription_data: { metadata: { organization_id: membership.organizationId } },
       success_url: `${base()}/app/einstellungen/abo?checkout=erfolg`,
       cancel_url: `${base()}/app/einstellungen/abo?checkout=abgebrochen`,
-    }, { idempotencyKey: `checkout-${membership.organizationId}-${price.stripe_price_id}-${Math.floor(Date.now() / 60_000)}` });
+    });
     return session.url ? { ok: true, url: session.url } : { ok: false, error: "errors.generic" };
   } catch {
     return { ok: false, error: "billing.errors.stripe" };
@@ -70,10 +75,24 @@ export async function openPortalAction(): Promise<UrlResult> {
   const { data } = await supabase.from("stripe_customers").select("stripe_customer_id").eq("organization_id", membership.organizationId).maybeSingle();
   if (!data) return { ok: false, error: "billing.errors.noCustomer" };
   try {
-    const session = await stripe.billingPortal.sessions.create({ customer: data.stripe_customer_id, return_url: `${base()}/app/einstellungen/abo` });
+    const session = await stripe.billingPortal.sessions.create({
+      customer: data.stripe_customer_id,
+      return_url: `${base()}/app/einstellungen/abo`,
+      configuration: stripeConfig().portalConfiguration,
+      locale: (await getLocale()) === "en" ? "en" : "de",
+    });
     return { ok: true, url: session.url };
   } catch {
     return { ok: false, error: "billing.errors.stripe" };
+  }
+}
+
+async function expireOpenCheckouts(customer: string) {
+  const stripe = getStripe()!;
+  const open = await stripe.checkout.sessions.list({ customer, status: "open", limit: 20 });
+  for (const s of open.data) {
+    if (s.mode !== "subscription") continue;
+    try { await stripe.checkout.sessions.expire(s.id); } catch { /* bereits abgeschlossen oder abgelaufen */ }
   }
 }
 

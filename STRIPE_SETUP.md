@@ -13,6 +13,7 @@
 | `STRIPE_SECRET_KEY` | `sk_test_…` (oder eingeschränkter Schlüssel `rk_test_…`) |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | `pk_test_…` (derzeit nicht benötigt, Checkout läuft über Stripe-gehostete Seite) |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` des Webhook-Endpunkts |
+| `STRIPE_PORTAL_CONFIGURATION_ID` | `bpc_…` der Coachwerk-Kundenportal-Konfiguration (sonst gilt die Standardkonfiguration des Kontos) |
 | `NEXT_PUBLIC_SITE_URL` | z. B. `https://coachwerk.vyronshop.de` (Rücksprung-URLs) |
 
 Ohne Schlüssel zeigt die Abo-Seite einen Hinweis; Checkout und Portal sind deaktiviert (keine vorgetäuschte Integration).
@@ -36,10 +37,26 @@ Verarbeitung: Signaturprüfung (5 min Toleranz gegen Replay), max. 512 KB, Idemp
 veraltete Events (Reihenfolge nicht garantiert) werden über den Event-Zeitstempel ignoriert. Fehler → HTTP 500,
 Stripe stellt erneut zu. Lokal: `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
 
+Den Endpunkt mit der API-Version des SDK anlegen (`stripe@23.3.0` → `2026-11-18.endive`), damit die Payloads zum
+Code passen.
+
 ### 4. Kundenportal
 
-Im Dashboard (Testmodus) unter *Settings → Billing → Customer portal* aktivieren: Zahlungsmethode, Rechnungsadresse,
-Rechnungen, Kündigung (zum Periodenende), Tarifwechsel zwischen den angelegten Preisen.
+Eine **eigene** Portal-Konfiguration für Coachwerk anlegen (Zahlungsmethode, Rechnungsadresse, Rechnungen,
+Kündigung zum Periodenende, Titel „… Abo verwalten“, Links auf Coachwerk-Datenschutz/AGB) und deren ID als
+`STRIPE_PORTAL_CONFIGURATION_ID` setzen. Ohne diese Angabe nutzt Stripe die Standardkonfiguration des Kontos.
+
+### Geteiltes Stripe-Konto mit Vialwerk
+
+Die derzeit eingetragenen Testschlüssel gehören zur Sandbox „VYRON Performance Sandbox“, in der auch Vialwerk läuft
+(Produkte, Standard-Kundenportal, Webhook auf vialwerk.vyronshop.de). Folgen:
+
+- Der Vialwerk-Webhook empfängt auch Coachwerk-Ereignisse (`checkout.session.completed`, `customer.subscription.*`,
+  `invoice.paid`, `invoice.payment_failed`). Ob Vialwerk fremde Ereignisse sauber ignoriert, ist nicht geprüft.
+- Umgekehrt ignoriert Coachwerk Vialwerk-Ereignisse nachweislich (Kunde/Organisation unbekannt → `ignored`).
+- Ohne eigene Portal-Konfiguration sähen Coachwerk-Kunden das Vialwerk-Portal.
+
+Empfehlung: eine eigene Stripe-Sandbox (bzw. später ein eigenes Konto) für Coachwerk.
 
 ### 5. Ablauf in der App
 
@@ -57,9 +74,20 @@ Organisations-ID. Keine Gesundheits-, Trainings-, Körper- oder Ernährungsdaten
 
 ### Teststand
 
-Der Webhook-Handler ist mit **lokal signierten, synthetischen Events** getestet (`tests/rls/stripe-webhook.test.ts`).
-Ein Durchlauf gegen Stripe selbst (Testmodus) steht aus: Dafür werden Testschlüssel und die Freigabe der Domain
-`api.stripe.com` in der Netzwerkkonfiguration der Entwicklungsumgebung benötigt.
+Stand 10.12.2026, gegen die Stripe-Test-API (lokale App, lokaler Supabase-Stack):
+
+- **Checkout:** Sitzung wird angelegt (Abo-Modus, Coachwerk-Kunde mit nur `organization_id` als Metadaten,
+  `client_reference_id`, Rücksprung-URLs, Sprache), Weiterleitung auf `checkout.stripe.com`. Bei aktivem Abo ist
+  „Tarif wählen“ gesperrt. Ältere offene Checkout-Sitzungen werden beim erneuten Start beendet (kein Doppel-Abo).
+- **Kundenportal:** Sitzung mit eigener Portal-Konfiguration und Rücksprung-URL, Weiterleitung auf `billing.stripe.com`.
+- **Webhook:** echte Stripe-Ereignisse (API-Version `2026-11-18.endive`) aus dem Testkonto lokal neu signiert und an
+  `/api/stripe/webhook` gesendet: fremde Ereignisse → `ignored`; auf einen Coachwerk-Kunden umgeschrieben →
+  Abo aktiv mit Tarif, Intervall und Periodenende, Rechnung bezahlt mit Nummer und Link; Wiederholung → `duplicate`;
+  falsche Signatur und abgelaufener Zeitstempel → 400; älteres Ereignis → `ignored`.
+- **Nicht geprüft:** Bezahlen auf der Stripe-Checkout-Seite selbst und die Zustellung durch Stripe an einen
+  öffentlichen Endpunkt (die Entwicklungsumgebung hat keine öffentliche URL, `checkout.stripe.com` ist gesperrt, und
+  ein echtes Test-Abo würde im geteilten Konto Ereignisse an Vialwerk senden). Connect (Ebene B) bleibt gesperrt.
+- Synthetische Events zusätzlich in `tests/rls/stripe-webhook.test.ts`.
 
 ## Ebene B – Kunde zahlt an den Coach (Phase 21, vorbereitet, nicht freigeschaltet)
 
