@@ -63,6 +63,12 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Textbausteine (privat oder Team), Willkommensnachricht, Abwesenheitsnotiz, Geschäftszeiten
 - Neue Nachrichten erscheinen live (Realtime) bzw. spätestens nach 20 s
 
+## Kalender
+- Wochenkalender, Termintypen (Dauer, Puffer, Ort, Fristen), wöchentliche Verfügbarkeit, Abwesenheiten
+- Termine mit oder ohne Kunde, wiederkehrend (wöchentlich/14-tägig), Status und Serien-Absage, Videolink
+- Kunden buchen online freie Zeiten ihres Coaches, sagen ab oder verschieben innerhalb der Frist
+- ICS-Export einzelner oder aller anstehenden Termine; Zeitzone der Organisation
+
 ## Kunden-App
 - Check-ins: offene Check-ins auf der Startseite, mobil ausfüllen mit Fotos und Dateien, Entwurf speichern, bis zur Prüfung änderbar, Gesprächswunsch, Historie mit Coach-Feedback (Text, Audio, Video)
 - Ernährung: Tagesprotokoll nach Mahlzeiten mit Zielvergleich, Mahlzeit aus dem Plan übernehmen, Suche, Favoriten, zuletzt verwendet, Barcode-Scanner, eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten, Wasser, Wochenübersicht, Coach-Feedback, Einkaufsliste

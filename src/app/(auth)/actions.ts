@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env";
-import { rateLimit } from "@/lib/rate-limit";
+import { isRateLimited, rateLimit, recordHit } from "@/lib/rate-limit";
 import { clientIp, safeNext } from "@/lib/request";
 import { emailSchema, loginSchema, passwordSchema, registerSchema } from "@/lib/validation/auth";
 import type { ActionState } from "@/lib/action-state";
@@ -14,11 +14,14 @@ export async function loginAction(_prev: ActionState, form: FormData): Promise<A
   if (!rateLimit(`login:${ip}`, 30, 60_000)) return { error: "errors.rateLimited" };
   const parsed = loginSchema.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!parsed.success) return { error: "errors.invalidCredentials", data: { email: String(form.get("email") ?? "") } };
-  if (!rateLimit(`login:acct:${parsed.data.email.toLowerCase()}`, 10, 15 * 60_000)) return { error: "errors.rateLimited" };
+  // Pro Konto zählen nur Fehlversuche (10 in 15 Minuten)
+  const acctKey = `login:acct:${parsed.data.email.toLowerCase()}`;
+  if (isRateLimited(acctKey, 10, 15 * 60_000)) return { error: "errors.rateLimited" };
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) {
+    recordHit(acctKey);
     const key = error.code === "email_not_confirmed" ? "errors.emailNotConfirmed" : "errors.invalidCredentials";
     return { error: key, data: { email: parsed.data.email } };
   }

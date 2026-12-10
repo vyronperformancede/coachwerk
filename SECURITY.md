@@ -14,7 +14,7 @@
 | Sitzungen | httpOnly-Cookies (@supabase/ssr), Refresh im Proxy; Logout per POST + `Clear-Site-Data` |
 | Open Redirect | `safeNext()` erlaubt nur relative interne Pfade |
 | Account-Enumeration | Registrierung/Reset geben keine Auskunft über existierende Adressen |
-| Rate Limiting | Login (30/min je IP, 10/15 min je Konto), Registrierung, Reset, 2FA (In-Memory pro Instanz) + Supabase-Auth-Limits |
+| Rate Limiting | Login (30/min je IP, 10 Fehlversuche/15 min je Konto), Registrierung, Reset, 2FA (In-Memory pro Instanz) + Supabase-Auth-Limits |
 | XSS | React-Escaping, keine `dangerouslySetInnerHTML` außer JSON-LD (escaped), CSP mit Nonce + `strict-dynamic` |
 | Header | HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP |
 | SQL-Injection | Nur parametrisierte Abfragen (PostgREST/RPC); Suchbegriffe für PostgREST-Filter bereinigt |
@@ -25,6 +25,7 @@
 | Super-Admin | Kein pauschaler Datenzugriff (getestet) |
 | Datei-Uploads | Route `/api/files/upload`: Same-Origin-Prüfung (CSRF), Rate Limit 30/min, Rollen-/Zweck-Whitelist, Typ per Magic Bytes (Content-Type/Endung werden ignoriert), Größenlimits je Typ, Bilder via sharp neu kodiert (entfernt EXIF und eingebettete Inhalte, Pixel-Limit gegen Dekompressionsbomben), privater Bucket mit MIME-Whitelist, Storage-Policies über Metadaten (getestet) |
 | Nachrichten | Senden nur über Server-Action mit Zod-Validierung und Rate Limit (60/min je Nutzer) **und** RLS (`can_post_message`); Trigger prüft Antwort-Ziel (gleiche Unterhaltung), Anhang (eigener, fertiger Upload dieser Unterhaltung, Typ passend, einmalig) und Verknüpfung (Lesezugriff des Absenders); keine UPDATE/DELETE-Rechte für API-Rollen, Bearbeiten/Löschen per RPC; Moderationslöschung im Audit-Log (ohne Inhalt); Realtime-Abos unterliegen RLS (getestet) |
+| Terminbuchung | Kunden buchen nur über RPC: Gastgeber muss zugewiesener Coach mit Kalenderrecht sein, Startzeit muss einem freien Rasterplatz entsprechen, Fristen werden in der DB geprüft; Exclusion-Constraint verhindert Doppelbuchungen auch bei gleichzeitigen Anfragen; Rate Limit für Slot-Abfragen und Buchungen |
 | Datei-Abruf | `/api/files/[id]`: RLS-Prüfung, 120-s-Signed-URL, `no-store` |
 
 ## Offen / geplant

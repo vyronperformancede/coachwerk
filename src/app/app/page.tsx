@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlarmClock, CalendarClock, ListChecks, PauseCircle, Plus, UserPlus, Users } from "lucide-react";
+import { AlarmClock, CalendarClock, ListChecks, MessageCircle, PauseCircle, Plus, UserPlus, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
+import { loadUnreadTotal } from "@/server/messaging";
+import { loadOrgTz, loadUpcoming } from "@/server/calendar";
+import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { getProfile, requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, EmptyState, StatCard } from "@/components/ui/feedback";
@@ -33,6 +36,11 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
       .eq("status", "active").gte("coaching_end", today).lte("coaching_end", in30).order("coaching_end").limit(5),
   ]);
   const s = (statsRaw ?? {}) as unknown as Stats;
+  const [unread, appointments, tz] = await Promise.all([
+    permissions.has("messages.use") ? loadUnreadTotal() : Promise.resolve(0),
+    permissions.has("calendar.manage") ? loadUpcoming(5, { hostId: profile?.id }) : Promise.resolve([]),
+    loadOrgTz(membership.organizationId),
+  ]);
   const denied = (await searchParams).denied === "1";
   const firstName = (profile?.full_name || "").split(" ")[0];
 
@@ -62,9 +70,22 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
         <StatCard label={t("dashboard.openTasks")} value={s.openTasks ?? 0} icon={<ListChecks className="size-4" />} />
         <StatCard label={t("dashboard.overdueTasks")} value={s.overdueTasks ?? 0} icon={<AlarmClock className="size-4" />} />
         <StatCard label={t("dashboard.followUps")} value={s.followUps ?? 0} icon={<CalendarClock className="size-4" />} />
+        {permissions.has("messages.use") && <StatCard label={t("dashboard.unreadMessages")} value={unread} icon={<MessageCircle className="size-4" />} />}
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
+        {permissions.has("calendar.manage") && (
+          <Card>
+            <CardHeader title={t("dashboard.upcomingAppointments")} action={<Link href="/app/kalender" className="text-sm text-gold hover:text-gold-light">{t("nav.calendar")}</Link>} />
+            <CardBody>
+              {appointments.length ? (
+                <ul className="space-y-2">
+                  {appointments.map((a) => <li key={a.id}><AppointmentCard a={a} href={`/app/kalender/${a.id}`} t={t} locale={locale} tz={tz} showDate /></li>)}
+                </ul>
+              ) : <p className="text-sm text-fg-3">{t("calendar.noUpcoming")}</p>}
+            </CardBody>
+          </Card>
+        )}
         <Card>
           <CardHeader title={t("dashboard.recentClients")} action={<Link href="/app/kunden" className="text-sm text-gold hover:text-gold-light">{t("nav.clients")}</Link>} />
           {recent?.length ? (

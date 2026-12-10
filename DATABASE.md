@@ -17,6 +17,7 @@ PostgreSQL (Supabase). Alle Änderungen ausschließlich über `supabase/migratio
 | `20261210000800_progress.sql` | Eigene Messwert-Definitionen, Messwerte (Quelle manuell/Check-in/Import, Methode), Ziele, Fortschrittsbilder (Veröffentlichungs-Einwilligung), Trigger Check-in → Messwerte |
 | `20261210000900_habits_activities.sql` | Gewohnheiten, Protokoll, Coach-Kommentare, Aktivitäten (Planung durch Team, Durchführung durch Kunde – per Trigger getrennt) |
 | `20261210001000_messaging.sql` | Unterhaltungen (direkt/Gruppe/Ankündigung), Mitglieder (Anzeigename-Snapshot), Lesestand, Nachrichten (Antwort, Anhang, Verknüpfung, System), Textbausteine, Einstellungen (Geschäftszeiten, Abwesenheit, Willkommen); `files` um Unterhaltungen erweitert; RPCs `ensure_direct_conversation`, `create_group_conversation`, `update_conversation`, `add_conversation_members`, `remove_conversation_member`, `edit_message`, `delete_message`, `mark_conversation_read`, `set_conversation_muted`, `my_unread_counts`; Realtime-Publikation für `messages` |
+| `20261210001100_calendar.sql` | Termintypen, Verfügbarkeitsregeln, Abwesenheiten, Termine (Exclusion-Constraint gegen Überschneidungen je Gastgeber, `blocked_until` inkl. Puffer); RPCs `bookable_hosts`, `available_slots`, `book_appointment`, `client_cancel_appointment`, `client_reschedule_appointment`; Hilfsfunktion `private.user_has_permission` |
 | `20261210000600_nutrition.sql` | Lebensmittel (Org/kundeneigen, Quelle), Rezepte + Zutaten, Ernährungspläne + Versionen, Tagestypen, Mahlzeiten, Einträge (mit Alternativen), Zuweisungen, Protokoll (Nährwert-Snapshots), Wasser, Coach-Feedback, Einstellungen (Allergien nur mit Einwilligung), Favoriten, gespeicherte Mahlzeiten, RPCs für Versionierung |
 
 ```bash
@@ -38,7 +39,7 @@ supabase db push --linked   # Produktion (nach Review, siehe DEPLOYMENT.md)
 - **Indizes** auf allen Filter-/Join-Spalten (`organization_id, status`, Zuweisungen, Aufgaben nach Fälligkeit, GIN auf Tags).
 - **Audit-Log** append-only, nur über `private.write_audit` bzw. `log_event()` beschreibbar, keine Inhaltsdaten.
 
-## Entitäten (Stand Phase 7)
+## Entitäten (Stand Phase 8)
 
 Umgesetzt: Users (auth.users), Profiles, Organizations, OrganizationMembers, Roles (Enum `org_role`), Permissions,
 RolePermissions, MemberPermissionOverrides, Clients, CoachClientAssignments, ClientNotes, ClientGroups,
@@ -48,7 +49,7 @@ Exercises, ExerciseMedia, ExerciseAlternatives, WorkoutPrograms (inkl. Vorlagen 
 WorkoutWeeks, WorkoutDays, WorkoutExercises, ProgramAssignments, WorkoutSessions, WorkoutSets, PersonalRecords,
 Foods, Recipes, RecipeIngredients, NutritionPlans, NutritionPlanVersions, NutritionDays, Meals, MealItems,
 NutritionAssignments, NutritionLogs, WaterLogs, NutritionFeedback, ClientNutritionSettings, FoodFavorites, SavedMeals,
-Files (= Attachments), CheckInTemplates, CheckInQuestions, CheckInSchedules, CheckIns, CheckInAnswers, CheckInAttachments, CheckInFeedback, ProgressMetricDefinitions, BodyMeasurements, Goals, ProgressPhotos, Habits, HabitLogs, HabitComments, Activities, Conversations, ConversationMembers, ConversationReads, Messages, MessageSnippets, MessagingSettings.
+Files (= Attachments), CheckInTemplates, CheckInQuestions, CheckInSchedules, CheckIns, CheckInAnswers, CheckInAttachments, CheckInFeedback, ProgressMetricDefinitions, BodyMeasurements, Goals, ProgressPhotos, Habits, HabitLogs, HabitComments, Activities, Conversations, ConversationMembers, ConversationReads, Messages, MessageSnippets, MessagingSettings, AppointmentTypes, Availability (AvailabilityRules, AvailabilityExceptions), Appointments.
 
 Besonderheiten:
 - **Versionierung (Training/Ernährung):** Struktur wird nur in Entwürfen über `save_*_structure` ersetzt; veröffentlichte Versionen sind unveränderlich (`version_not_draft`). Kunden sehen nur veröffentlichte Versionen zugewiesener Pläne. Gültige Version für ein Datum: `program_version_on` / `nutrition_version_on`.
@@ -60,7 +61,7 @@ Besonderheiten:
 - **Nährwerte:** pro 100 g/ml, `NULL` = unbekannt; Summen werden als unvollständig gekennzeichnet.
 
 Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md):
-Appointments/Availability, Leads, CoachingPackages/Contracts, Documents, Notifications, SubscriptionPlans/Subscriptions/
+Leads, CoachingPackages/Contracts, Documents, Notifications, SubscriptionPlans/Subscriptions/
 Entitlements, Stripe*, CoachingPayments, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
 
 ## Löschregeln

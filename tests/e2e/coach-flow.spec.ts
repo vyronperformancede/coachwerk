@@ -565,3 +565,63 @@ test("Nachrichten: Coach schreibt, Kunde antwortet mit Bild, Suche und Bearbeite
   await page.getByRole("link", { name: /Super, alle Einheiten geschafft!/ }).click();
   await expect(page.getByRole("log").getByText("Gelesen")).toBeVisible();
 });
+
+test("Kalender: Termintyp, Verfügbarkeit, Kundenbuchung, Absage und ICS", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto("/app/kalender/einstellungen");
+  const typeForm = page.locator("form", { has: page.getByRole("button", { name: "Termintyp anlegen" }) });
+  await typeForm.getByLabel("Name", { exact: true }).fill("Coaching-Call");
+  await typeForm.getByLabel("Mindestvorlauf (Stunden)").fill("0");
+  await typeForm.getByRole("button", { name: "Termintyp anlegen" }).click();
+  await expect(page.getByText("Termintyp gespeichert.")).toBeVisible();
+  const avail = page.locator("form", { has: page.getByRole("button", { name: "Verfügbarkeit speichern" }) });
+  for (const d of ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]) {
+    await avail.getByRole("checkbox", { name: d, exact: true }).check();
+    await avail.getByLabel(`${d} Von`, { exact: true }).fill("00:00");
+    await avail.getByLabel(`${d} Bis`, { exact: true }).fill("23:59");
+  }
+  await avail.getByRole("button", { name: "Verfügbarkeit speichern" }).click();
+  await expect(page.getByText("Verfügbarkeit gespeichert.")).toBeVisible();
+
+  // Kunde bucht (Smartphone)
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/kalender/buchen");
+  // Termin in der nächsten Woche (außerhalb der 24-h-Absagefrist)
+  await page.getByRole("button", { name: "Spätere Tage" }).click();
+  const slot = page.locator("button[aria-pressed]").nth(3);
+  await expect(slot).toBeVisible();
+  await slot.click();
+  await page.getByLabel("Nachricht an deinen Coach (optional)").fill("Fragen zum Ernährungsplan");
+  await page.getByRole("button", { name: "Verbindlich buchen" }).click();
+  await expect(page).toHaveURL(/\/kunde\/kalender\?gebucht=1/);
+  await expect(page.getByText("Termin gebucht.")).toBeVisible();
+  await expect(page.getByText("Coaching-Call").first()).toBeVisible();
+  const ics = await page.request.get("/api/calendar/ics");
+  expect(ics.status()).toBe(200);
+  expect(await ics.text()).toContain("SUMMARY:Coaching-Call");
+
+  // Coach sieht den Termin
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await expect(page.getByRole("link", { name: /Coaching-Call/ }).first()).toBeVisible();
+  await page.getByRole("link", { name: /Coaching-Call/ }).first().click();
+  await expect(page.getByText("Vom Kunden gebucht")).toBeVisible();
+  await expect(page.getByText("Fragen zum Ernährungsplan")).toBeVisible();
+
+  // Kunde sagt ab
+  await page.context().clearCookies();
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/kalender");
+  await page.getByRole("button", { name: "Absagen" }).first().click();
+  await page.getByRole("button", { name: "Absage bestätigen" }).click();
+  await expect(page.getByText("Keine anstehenden Termine.")).toBeVisible();
+  await expect(page.getByText("Abgesagt").first()).toBeVisible();
+});

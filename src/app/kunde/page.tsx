@@ -7,6 +7,9 @@ import { getActiveMembership, getProfile } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { ClientTaskList } from "./task-list";
+import { loadOrgTz, loadUpcoming } from "@/server/calendar";
+import { loadUnreadTotal } from "@/server/messaging";
+import { AppointmentCard } from "@/components/calendar/appointment-card";
 
 export const metadata: Metadata = { title: "Start" };
 
@@ -26,12 +29,27 @@ export default async function ClientHome() {
       ])
     : [{ data: [] }, { data: [] }, { data: [] }];
   const firstName = (profile?.full_name || "").split(" ")[0];
+  const [nextAppts, unread, tz] = me
+    ? await Promise.all([loadUpcoming(1, { clientId: me.id }), loadUnreadTotal(), loadOrgTz(membership.organizationId)])
+    : [[], 0, "Europe/Berlin"] as const;
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">{t("client.welcome", { name: firstName })}</h1>
         <p className="mt-1 text-sm text-fg-2">{t("client.yourCoach", { org: membership.organizationName })}</p>
       </div>
+      {unread > 0 && (
+        <Link href="/kunde/nachrichten" className="flex min-h-12 items-center justify-between rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold">
+          <span>{t("dashboard.unreadMessages")}</span>
+          <span className="font-semibold text-gold">{unread}</span>
+        </Link>
+      )}
+      {nextAppts.length > 0 && (
+        <Card>
+          <CardHeader title={t("calendar.nextAppointment")} />
+          <CardBody><AppointmentCard a={nextAppts[0]} href="/kunde/kalender" t={t} locale={locale} tz={tz} showDate showClient={false} /></CardBody>
+        </Card>
+      )}
       {!!openCheckins?.length && (
         <Card>
           <CardHeader title={t("checkinClient.open")} />

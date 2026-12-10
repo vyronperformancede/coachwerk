@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] – Phase 8: Kalender (2026-12-10)
+
+### Hinzugefügt
+- Termintypen, wöchentliche Verfügbarkeit, Abwesenheiten
+- Coach-Wochenkalender, Termine mit Serien, Status und Serien-Absage
+- Online-Buchung durch Kunden, Absage/Verschiebung innerhalb der Frist, ICS-Export
+- Doppelbuchungsschutz per Exclusion-Constraint
+- Nächste Termine und ungelesene Nachrichten auf Dashboard und Kunden-Startseite
+- 7 RLS-Tests, 7 Unit-Tests, E2E-Ablauf Kalender
+
+### Geändert
+- Login-Limit pro Konto zählt nur noch Fehlversuche
+
 ## [Unreleased] – Phase 7: Nachrichten (2026-12-10)
 
 ### Hinzugefügt

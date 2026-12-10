@@ -22,3 +22,16 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   }
   return true;
 }
+
+/** Nur prüfen, ohne zu zählen (z. B. für Fehlversuchs-Limits). */
+export function isRateLimited(key: string, limit: number, windowMs: number): boolean {
+  const now = Date.now();
+  return (buckets.get(key) ?? []).filter((t) => now - t < windowMs).length >= limit;
+}
+
+/** Einen Versuch zählen (z. B. nach fehlgeschlagener Anmeldung). */
+export function recordHit(key: string): void {
+  const hits = buckets.get(key) ?? [];
+  hits.push(Date.now());
+  buckets.set(key, hits);
+}
