@@ -69,6 +69,11 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Kunden buchen online freie Zeiten ihres Coaches, sagen ab oder verschieben innerhalb der Frist
 - ICS-Export einzelner oder aller anstehenden Termine; Zeitzone der Organisation
 
+## Interessenten
+- Öffentliche Bewerbungsformulare mit eigenen Fragen, Warteliste und direkter Erstgespräch-Buchung
+- Pipeline mit sieben Status, Liste mit Suche, Verlauf, Wiedervorlagen, Zuständigkeit, Quelle
+- Umwandlung in Kunden mit einem Klick, E-Mail-Vorlagen, Empfehlungscodes, Auswertung (Quellen, Abschlussquote)
+
 ## Kunden-App
 - Check-ins: offene Check-ins auf der Startseite, mobil ausfüllen mit Fotos und Dateien, Entwurf speichern, bis zur Prüfung änderbar, Gesprächswunsch, Historie mit Coach-Feedback (Text, Audio, Video)
 - Ernährung: Tagesprotokoll nach Mahlzeiten mit Zielvergleich, Mahlzeit aus dem Plan übernehmen, Suche, Favoriten, zuletzt verwendet, Barcode-Scanner, eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten, Wasser, Wochenübersicht, Coach-Feedback, Einkaufsliste

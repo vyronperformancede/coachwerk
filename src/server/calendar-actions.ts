@@ -152,6 +152,7 @@ export async function createAppointmentAction(_prev: ActionState, form: FormData
     typeId: z.union([z.literal(""), uuid]),
     hostId: uuid,
     clientId: z.union([z.literal(""), uuid]),
+    leadId: z.union([z.literal(""), uuid]),
     start: localDateTime,
     duration: z.coerce.number().int().min(5).max(720),
     location: z.enum(LOCATIONS),
@@ -162,7 +163,7 @@ export async function createAppointmentAction(_prev: ActionState, form: FormData
     count: z.coerce.number().int().min(1).max(52),
   }).safeParse({
     title: form.get("title"), kind: form.get("kind"), typeId: form.get("typeId") ?? "", hostId: form.get("hostId") || user.id,
-    clientId: form.get("clientId") ?? "", start: form.get("start"), duration: form.get("duration"), location: form.get("location"),
+    clientId: form.get("clientId") ?? "", leadId: form.get("leadId") ?? "", start: form.get("start"), duration: form.get("duration"), location: form.get("location"),
     locationDetail: form.get("locationDetail") ?? "", meetingUrl: form.get("meetingUrl") ?? "", description: form.get("description") ?? "",
     repeat: form.get("repeat") ?? "none", count: form.get("count") || 1,
   });
@@ -187,10 +188,12 @@ export async function createAppointmentAction(_prev: ActionState, form: FormData
     id: i === 0 ? firstId : randomUUID(), organization_id: membership.organizationId, type_id: p.typeId || null, kind: p.kind, title: p.title,
     description: p.description || null, host_user_id: p.hostId, client_id: p.clientId || null, starts_at: s.toISOString(),
     ends_at: new Date(s.getTime() + p.duration * 60000).toISOString(), buffer_min: buffer, location: p.location,
-    location_detail: p.locationDetail || null, meeting_url: p.meetingUrl || null, series_id: seriesId, created_by: user.id,
+    location_detail: p.locationDetail || null, meeting_url: p.meetingUrl || null, series_id: seriesId, created_by: user.id, lead_id: p.leadId || null,
   }));
   const { error } = await supabase.from("appointments").insert(rows);
   if (error) return { error: mapError(error.message) };
+  // Erstgespräch mit Interessent: Pipeline-Status nachziehen (RLS prüft das Lead-Recht)
+  if (p.leadId) await supabase.from("leads").update({ status: "call_scheduled" }).eq("id", p.leadId).in("status", ["new", "contacted"]);
   revalidateCalendar();
   redirect(`/app/kalender/${firstId}`);
 }

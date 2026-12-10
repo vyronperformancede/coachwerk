@@ -18,9 +18,9 @@ const LOCATIONS = ["video", "in_person", "phone"] as const;
 
 interface TypeOption { id: string; name: string; kind: string; duration_min: number; location: string; location_detail: string | null }
 
-export function AppointmentForm({ types, hosts, clients, me, canChooseHost, defaultStart, defaultClientId }: {
+export function AppointmentForm({ types, hosts, clients, me, canChooseHost, defaultStart, defaultClientId, lead }: {
   types: TypeOption[]; hosts: { id: string; name: string }[]; clients: { id: string; name: string }[]; me: string; canChooseHost: boolean;
-  defaultStart: string; defaultClientId?: string;
+  defaultStart: string; defaultClientId?: string; lead?: { id: string; name: string };
 }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(createAppointmentAction, initialState);
@@ -32,6 +32,7 @@ export function AppointmentForm({ types, hosts, clients, me, canChooseHost, defa
   return (
     <form action={action} className="space-y-4">
       <FormError error={state.error} />
+      {lead && <><input type="hidden" name="leadId" value={lead.id} /><p className="text-sm text-fg-2">{t("calendar.fields.lead", { name: lead.name })}</p></>}
       <Field label={t("calendar.fields.type")}>{(p) => (
         <Select {...p} name="typeId" value={typeId} onChange={(e) => setTypeId(e.target.value)}>
           <option value="">{t("calendar.fields.typeNone")}</option>
@@ -40,10 +41,10 @@ export function AppointmentForm({ types, hosts, clients, me, canChooseHost, defa
       )}</Field>
       {/* Schlüssel erzwingt neue Standardwerte beim Wechsel des Termintyps */}
       <div key={typeId} className="space-y-4">
-        <Field label={t("calendar.fields.title")} error={err("title")}>{(p) => <Input {...p} name="title" maxLength={120} required defaultValue={type?.name ?? ""} />}</Field>
+        <Field label={t("calendar.fields.title")} error={err("title")}>{(p) => <Input {...p} name="title" maxLength={120} required defaultValue={type?.name ?? (lead ? `${t("calendar.kinds.consultation")} – ${lead.name}` : "")} />}</Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t("calendar.fields.kind")}>{(p) => (
-            <Select {...p} name="kind" defaultValue={type?.kind ?? "coaching_call"}>
+            <Select {...p} name="kind" defaultValue={type?.kind ?? (lead ? "consultation" : "coaching_call")}>
               {KINDS.map((k) => <option key={k} value={k}>{t(`calendar.kinds.${k}`)}</option>)}
             </Select>
           )}</Field>

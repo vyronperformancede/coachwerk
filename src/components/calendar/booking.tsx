@@ -24,9 +24,11 @@ function useFormatters(tz: string) {
   };
 }
 
-/** Wochenweise Auswahl freier Zeitfenster. */
-function SlotPicker({ typeId, hostId, tz, today, value, onChange }: {
-  typeId: string; hostId: string; tz: string; today: string; value: string | null; onChange: (iso: string | null) => void;
+type SlotLoader = (from: string, to: string) => Promise<{ ok: true; slots: string[] } | { ok: false; error: string }>;
+
+/** Wochenweise Auswahl freier Zeitfenster. `load` ersetzt die Standardabfrage (z. B. öffentliche Erstgespräch-Buchung). */
+export function SlotPicker({ typeId, hostId, tz, today, value, onChange, load }: {
+  typeId: string; hostId: string; tz: string; today: string; value: string | null; onChange: (iso: string | null) => void; load?: SlotLoader;
 }) {
   const { t } = useT();
   const f = useFormatters(tz);
@@ -42,14 +44,14 @@ function SlotPicker({ typeId, hostId, tz, today, value, onChange }: {
   useEffect(() => {
     if (!typeId || !hostId) return;
     start(async () => {
-      const r = await loadSlotsAction(typeId, hostId, from, to);
+      const r = load ? await load(from, to) : await loadSlotsAction(typeId, hostId, from, to);
       if (!r.ok) { setError(r.error); setSlots([]); return; }
       setError(undefined);
       setSlots(r.slots);
       const firstDay = r.slots.map(f.dayOf).find((d) => d >= from);
       setDay((current) => (current >= from && current <= to && r.slots.some((s) => f.dayOf(s) === current) ? current : firstDay ?? from));
     });
-    // f.dayOf hängt nur von tz ab
+    // f.dayOf hängt nur von tz ab; load ist an typeId/hostId gebunden
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [typeId, hostId, from, to]);
 

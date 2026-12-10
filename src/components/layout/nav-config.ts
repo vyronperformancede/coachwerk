@@ -17,6 +17,7 @@ export interface NavItem {
 export const coachNav: NavItem[] = [
   { href: "/app", label: "nav.dashboard", icon: "LayoutDashboard" },
   { href: "/app/kunden", label: "nav.clients", icon: "Users" },
+  { href: "/app/interessenten", label: "nav.leads", icon: "UserPlus", permission: "leads.manage" },
   { href: "/app/training", label: "nav.training", icon: "Dumbbell" },
   { href: "/app/ernaehrung", label: "nav.nutrition", icon: "Salad" },
   { href: "/app/nachrichten", label: "nav.messages", icon: "MessageCircle", permission: "messages.use" },

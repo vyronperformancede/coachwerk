@@ -625,3 +625,81 @@ test("Kalender: Termintyp, Verfügbarkeit, Kundenbuchung, Absage und ICS", async
   await expect(page.getByText("Keine anstehenden Termine.")).toBeVisible();
   await expect(page.getByText("Abgesagt").first()).toBeVisible();
 });
+
+test("Interessenten: Formular, öffentliche Bewerbung mit Empfehlung, Erstgespräch und Umwandlung", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.getByRole("navigation", { name: "Hauptnavigation" }).getByRole("link", { name: "Interessenten" }).click();
+  await expect(page.getByRole("heading", { name: "Interessenten", exact: true })).toBeVisible();
+
+  // Formular mit Auswahlfrage und Erstgespräch
+  await page.goto("/app/interessenten/formulare/neu");
+  await page.getByLabel("Titel").fill("Bewerbung Online-Coaching");
+  await page.getByLabel("Kurzname in der Adresse").fill("coaching");
+  await page.getByLabel("Erstgespräch direkt buchen lassen").selectOption({ label: "Coaching-Call · Testcoach Synthetisch" });
+  await page.getByRole("button", { name: "Frage hinzufügen" }).click();
+  await page.getByLabel("Frage 2").fill("Wie oft kannst du trainieren?");
+  await page.getByLabel("Antworttyp").nth(1).selectOption("single_choice");
+  await page.getByLabel("Auswahlmöglichkeiten (eine pro Zeile)").fill("2x pro Woche\n3x pro Woche\n4x oder mehr");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page).toHaveURL(/\/app\/interessenten\/formulare\/[0-9a-f-]{36}$/);
+  const publicUrl = await page.getByRole("link", { name: /\/bewerbung\// }).getAttribute("href");
+  expect(publicUrl).toContain(`/bewerbung/testcoaching-${id}/coaching`);
+
+  // Empfehlungscode
+  await page.goto("/app/interessenten/empfehlungen");
+  await page.getByLabel("Code", { exact: true }).fill("TEST-FREUND");
+  await page.getByRole("button", { name: "Code anlegen" }).click();
+  await expect(page.getByText("TEST-FREUND").first()).toBeVisible();
+
+  // Öffentliche Bewerbung ohne Anmeldung (Smartphone), Empfehlungslink leitet weiter
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/bewerbung/testcoaching-${id}?ref=TEST-FREUND`);
+  await expect(page).toHaveURL(/\/coaching\?ref=TEST-FREUND/);
+  await expect(page.getByRole("heading", { name: "Bewerbung Online-Coaching" })).toBeVisible();
+  await expect(page.getByLabel(/^Empfehlungscode/)).toHaveValue("TEST-FREUND");
+  await page.getByLabel("Vorname").fill("Interessentin");
+  await page.getByLabel(/^Nachname/).fill("Synthetisch");
+  await page.getByLabel("E-Mail").fill(`lead-${id}@test.coachwerk.invalid`);
+  await page.getByLabel("Was ist dein wichtigstes Ziel?").fill("Kraft aufbauen");
+  await page.getByLabel("Wie oft kannst du trainieren?").selectOption("3x pro Woche");
+  await page.getByRole("button", { name: "Bewerbung absenden" }).click();
+  // ohne Einwilligung verhindert der Browser das Absenden
+  await expect(page.getByText("Danke für deine Bewerbung!")).toHaveCount(0);
+  await page.getByLabel(/Datenschutzhinweise gelesen/).check();
+  await page.getByLabel("Ich bin mindestens 18 Jahre alt.").check();
+  await page.getByRole("button", { name: "Bewerbung absenden" }).click();
+  await expect(page.getByText("Danke für deine Bewerbung!")).toBeVisible();
+  await page.getByRole("button", { name: "Spätere Tage" }).click();
+  const slot = page.locator("button[aria-pressed]").nth(2);
+  await expect(slot).toBeVisible();
+  await slot.click();
+  await page.getByRole("button", { name: "Termin verbindlich buchen" }).click();
+  await expect(page.getByText(/Dein Erstgespräch ist gebucht/)).toBeVisible();
+
+  // Coach: Pipeline, Detail, Notiz, Umwandlung
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto("/app/interessenten");
+  const column = page.getByRole("region", { name: "Erstgespräch geplant" });
+  await expect(column.getByText("Interessentin Synthetisch")).toBeVisible();
+  await column.getByText("Interessentin Synthetisch").click();
+  await expect(page.getByText("Kraft aufbauen")).toBeVisible();
+  await expect(page.getByText("3x pro Woche")).toBeVisible();
+  await expect(page.getByText("Empfehlungscode: TEST-FREUND")).toBeVisible();
+  await expect(page.getByText(/Coaching-Call/).first()).toBeVisible();
+  await page.getByLabel("Text").first().fill("Sehr motiviert, Angebot vorbereiten");
+  await page.getByRole("button", { name: "Eintrag hinzufügen" }).click();
+  await expect(page.getByText("Sehr motiviert, Angebot vorbereiten")).toBeVisible();
+  await page.getByRole("button", { name: "In Kunden umwandeln" }).click();
+  await page.getByRole("button", { name: "Jetzt umwandeln" }).click();
+  await expect(page).toHaveURL(/\/app\/kunden\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("heading", { name: /Interessentin Synthetisch/ })).toBeVisible();
+
+  // Auswertung
+  await page.goto("/app/interessenten/auswertung");
+  await expect(page.getByRole("cell", { name: "Empfehlung" })).toBeVisible();
+});

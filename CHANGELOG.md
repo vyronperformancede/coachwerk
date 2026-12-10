@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Phase 9: Interessenten (2026-12-10)
+
+### Hinzugefügt
+- Öffentliche Bewerbungsformulare mit eigenen Fragen, Einwilligung, Volljährigkeit, Warteliste und Spamschutz
+- Erstgespräch-Buchung direkt nach der Bewerbung (Einmal-Token, freie Zeiten aus dem Kalender)
+- Pipeline (Spalten/Liste), Verlauf, Wiedervorlagen, Zuständigkeit, Quellen, Umwandlung in Kunden
+- E-Mail-Vorlagen (Versand über das eigene Mailprogramm), Empfehlungscodes, Auswertung
+- Termine können einem Interessenten zugeordnet werden
+- 12 RLS-Tests, E2E-Ablauf Interessenten
+
 ## [Unreleased] – Phase 8: Kalender (2026-12-10)
 
 ### Hinzugefügt

@@ -91,14 +91,14 @@ isOneToOne: false
                   ]
                 },"appointments": {
                   Row: {
-                    "blocked_until": string,"booked_by_client": boolean,"buffer_min": number,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"description": string | null,"ends_at": string,"host_user_id": string,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"meeting_url": string | null,"organization_id": string,"series_id": string | null,"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"title": string,"type_id": string | null,"updated_at": string
+                    "blocked_until": string,"booked_by_client": boolean,"buffer_min": number,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"description": string | null,"ends_at": string,"host_user_id": string,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"lead_id": string | null,"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"meeting_url": string | null,"organization_id": string,"series_id": string | null,"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"title": string,"type_id": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at": string,"host_user_id": string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id": string,"series_id"?: string | null,"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"title": string,"type_id"?: string | null,"updated_at"?: string
+                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at": string,"host_user_id": string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"lead_id"?: string | null,"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id": string,"series_id"?: string | null,"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"title": string,"type_id"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at"?: string,"host_user_id"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id"?: string,"series_id"?: string | null,"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"title"?: string,"type_id"?: string | null,"updated_at"?: string
+                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at"?: string,"host_user_id"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"lead_id"?: string | null,"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id"?: string,"series_id"?: string | null,"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"title"?: string,"type_id"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -106,6 +106,12 @@ isOneToOne: false
       columns: ["client_id"]
 isOneToOne: false
       referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appointments_lead_id_fkey"
+      columns: ["lead_id"]
+isOneToOne: false
+      referencedRelation: "leads"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "appointments_organization_id_fkey"
@@ -737,6 +743,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"email_templates": {
+                  Row: {
+                    "body": string,"created_at": string,"id": string,"name": string,"organization_id": string,"purpose": string,"subject": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"created_at"?: string,"id"?: string,"name": string,"organization_id": string,"purpose"?: string,"subject": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "body"?: string,"created_at"?: string,"id"?: string,"name"?: string,"organization_id"?: string,"purpose"?: string,"subject"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "email_templates_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"exercise_alternatives": {
                   Row: {
                     "alternative_id": string,"exercise_id": string,"organization_id": string | null
@@ -1052,6 +1078,96 @@ isOneToOne: false
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"lead_activities": {
+                  Row: {
+                    "body": string | null,"created_at": string,"created_by": string | null,"id": string,"kind": string,"lead_id": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"kind": string,"lead_id": string,"organization_id": string
+                  }
+                  Update: {
+                    "body"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"kind"?: string,"lead_id"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lead_activities_lead_id_fkey"
+      columns: ["lead_id"]
+isOneToOne: false
+      referencedRelation: "leads"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lead_activities_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"lead_forms": {
+                  Row: {
+                    "booking_host_id": string | null,"booking_type_id": string | null,"created_at": string,"id": string,"intro": string | null,"is_active": boolean,"organization_id": string,"questions": NonNullable<Json>,"slug": string,"success_text": string | null,"title": string,"updated_at": string,"waitlist_only": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "booking_host_id"?: string | null,"booking_type_id"?: string | null,"created_at"?: string,"id"?: string,"intro"?: string | null,"is_active"?: boolean,"organization_id": string,"questions"?: NonNullable<Json>,"slug": string,"success_text"?: string | null,"title": string,"updated_at"?: string,"waitlist_only"?: boolean
+                  }
+                  Update: {
+                    "booking_host_id"?: string | null,"booking_type_id"?: string | null,"created_at"?: string,"id"?: string,"intro"?: string | null,"is_active"?: boolean,"organization_id"?: string,"questions"?: NonNullable<Json>,"slug"?: string,"success_text"?: string | null,"title"?: string,"updated_at"?: string,"waitlist_only"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lead_forms_booking_type_id_fkey"
+      columns: ["booking_type_id"]
+isOneToOne: false
+      referencedRelation: "appointment_types"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lead_forms_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"leads": {
+                  Row: {
+                    "answers": NonNullable<Json>,"assigned_user_id": string | null,"booking_token_expires_at": string | null,"booking_token_hash": string | null,"converted_client_id": string | null,"created_at": string,"created_by": string | null,"email": string | null,"first_name": string,"follow_up_at": string | null,"form_id": string | null,"id": string,"last_name": string,"organization_id": string,"package_id": string | null,"phone": string | null,"privacy_consent_at": string | null,"referral_code_id": string | null,"source": string,"status": Database["public"]['Enums']["lead_status"],"status_changed_at": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answers"?: NonNullable<Json>,"assigned_user_id"?: string | null,"booking_token_expires_at"?: string | null,"booking_token_hash"?: string | null,"converted_client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"email"?: string | null,"first_name": string,"follow_up_at"?: string | null,"form_id"?: string | null,"id"?: string,"last_name"?: string,"organization_id": string,"package_id"?: string | null,"phone"?: string | null,"privacy_consent_at"?: string | null,"referral_code_id"?: string | null,"source"?: string,"status"?: Database["public"]['Enums']["lead_status"],"status_changed_at"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "answers"?: NonNullable<Json>,"assigned_user_id"?: string | null,"booking_token_expires_at"?: string | null,"booking_token_hash"?: string | null,"converted_client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"email"?: string | null,"first_name"?: string,"follow_up_at"?: string | null,"form_id"?: string | null,"id"?: string,"last_name"?: string,"organization_id"?: string,"package_id"?: string | null,"phone"?: string | null,"privacy_consent_at"?: string | null,"referral_code_id"?: string | null,"source"?: string,"status"?: Database["public"]['Enums']["lead_status"],"status_changed_at"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "leads_converted_client_id_fkey"
+      columns: ["converted_client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "leads_form_id_fkey"
+      columns: ["form_id"]
+isOneToOne: false
+      referencedRelation: "lead_forms"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "leads_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "leads_referral_code_id_fkey"
+      columns: ["referral_code_id"]
+isOneToOne: false
+      referencedRelation: "referral_codes"
       referencedColumns: ["id"]
     }
                   ]
@@ -1685,6 +1801,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"referral_codes": {
+                  Row: {
+                    "client_id": string | null,"code": string,"created_at": string,"id": string,"is_active": boolean,"label": string | null,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id"?: string | null,"code": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"label"?: string | null,"organization_id": string
+                  }
+                  Update: {
+                    "client_id"?: string | null,"code"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"label"?: string | null,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "referral_codes_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "referral_codes_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"role_permissions": {
                   Row: {
                     "permission_key": string,"role": Database["public"]['Enums']["org_role"]
@@ -2055,6 +2197,9 @@ isOneToOne: false
 "coach_dashboard_stats":
 { Args: { "p_org": string }; Returns: Json
                            },
+"convert_lead":
+{ Args: { "p_lead": string }; Returns: string
+                           },
 "create_group_conversation":
 { Args: { "p_client_ids": (string)[],"p_kind": Database["public"]['Enums']["conversation_kind"],"p_org": string,"p_staff_ids": (string)[],"p_title": string }; Returns: string
                            },
@@ -2097,6 +2242,17 @@ isOneToOne: false
 "is_slug_available":
 { Args: { "p_slug": string }; Returns: boolean
                            },
+"lead_available_slots":
+{ Args: { "p_from": string,"p_to": string,"p_token": string }; Returns: {
+              "ends_at": string,"starts_at": string
+            }[]
+                           },
+"lead_book_call":
+{ Args: { "p_start": string,"p_token": string }; Returns: string
+                           },
+"lead_stats":
+{ Args: { "p_org": string,"p_since": string }; Returns: Json
+                           },
 "log_event":
 { Args: { "p_action": string,"p_entity_id"?: string,"p_entity_type": string,"p_metadata"?: Json,"p_org": string }; Returns: undefined
                            },
@@ -2121,6 +2277,14 @@ isOneToOne: false
                            },
 "program_version_on":
 { Args: { "p_date": string,"p_program": string }; Returns: string
+                           },
+"public_lead_form":
+{ Args: { "p_form_slug": string,"p_org_slug": string }; Returns: Json
+                           },
+"public_lead_forms":
+{ Args: { "p_org_slug": string }; Returns: {
+              "slug": string,"title": string
+            }[]
                            },
 "publish_nutrition_version":
 { Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
@@ -2149,6 +2313,9 @@ isOneToOne: false
 "submit_checkin":
 { Args: { "p_answers": Json,"p_call_requested": boolean,"p_checkin": string,"p_final": boolean,"p_note": string }; Returns: undefined
                            },
+"submit_lead":
+{ Args: { "p_adult": boolean,"p_answers": Json,"p_email": string,"p_first_name": string,"p_form_slug": string,"p_last_name": string,"p_org_slug": string,"p_phone": string,"p_privacy_consent": boolean,"p_referral"?: string,"p_source"?: string }; Returns: Json
+                           },
 "sync_due_checkins":
 { Args: { "p_client": string }; Returns: number
                            },
@@ -2157,7 +2324,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "appointment_kind": "training"|"checkin"|"coaching_call"|"consultation"|"custom","appointment_location": "in_person"|"video"|"phone","appointment_status": "scheduled"|"cancelled"|"completed"|"no_show","checkin_question_kind": "number"|"scale"|"short_text"|"long_text"|"yes_no"|"single_choice"|"multi_choice"|"photo"|"file","checkin_status": "open"|"submitted"|"reviewed"|"completed","client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","conversation_kind": "direct"|"group"|"announcement","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","file_purpose": "checkin"|"checkin_feedback"|"progress_photo"|"message"|"document","food_unit": "g"|"ml","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","message_kind": "text"|"voice"|"image"|"video"|"file"|"system","message_link_type": "workout_program"|"nutrition_plan"|"checkin","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff"
+            "appointment_kind": "training"|"checkin"|"coaching_call"|"consultation"|"custom","appointment_location": "in_person"|"video"|"phone","appointment_status": "scheduled"|"cancelled"|"completed"|"no_show","checkin_question_kind": "number"|"scale"|"short_text"|"long_text"|"yes_no"|"single_choice"|"multi_choice"|"photo"|"file","checkin_status": "open"|"submitted"|"reviewed"|"completed","client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","conversation_kind": "direct"|"group"|"announcement","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","file_purpose": "checkin"|"checkin_feedback"|"progress_photo"|"message"|"document","food_unit": "g"|"ml","lead_status": "new"|"contacted"|"call_scheduled"|"offer_sent"|"won"|"rejected"|"waitlist","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","message_kind": "text"|"voice"|"image"|"video"|"file"|"system","message_link_type": "workout_program"|"nutrition_plan"|"checkin","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -2277,7 +2444,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "appointment_kind": ["training", "checkin", "coaching_call", "consultation", "custom"],"appointment_location": ["in_person", "video", "phone"],"appointment_status": ["scheduled", "cancelled", "completed", "no_show"],"checkin_question_kind": ["number", "scale", "short_text", "long_text", "yes_no", "single_choice", "multi_choice", "photo", "file"],"checkin_status": ["open", "submitted", "reviewed", "completed"],"client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"conversation_kind": ["direct", "group", "announcement"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"file_purpose": ["checkin", "checkin_feedback", "progress_photo", "message", "document"],"food_unit": ["g", "ml"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"message_kind": ["text", "voice", "image", "video", "file", "system"],"message_link_type": ["workout_program", "nutrition_plan", "checkin"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"]
+            "appointment_kind": ["training", "checkin", "coaching_call", "consultation", "custom"],"appointment_location": ["in_person", "video", "phone"],"appointment_status": ["scheduled", "cancelled", "completed", "no_show"],"checkin_question_kind": ["number", "scale", "short_text", "long_text", "yes_no", "single_choice", "multi_choice", "photo", "file"],"checkin_status": ["open", "submitted", "reviewed", "completed"],"client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"conversation_kind": ["direct", "group", "announcement"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"file_purpose": ["checkin", "checkin_feedback", "progress_photo", "message", "document"],"food_unit": ["g", "ml"],"lead_status": ["new", "contacted", "call_scheduled", "offer_sent", "won", "rejected", "waitlist"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"message_kind": ["text", "voice", "image", "video", "file", "system"],"message_link_type": ["workout_program", "nutrition_plan", "checkin"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"]
           }
         }
 } as const
