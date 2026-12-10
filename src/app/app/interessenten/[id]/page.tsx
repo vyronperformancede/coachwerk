@@ -8,6 +8,8 @@ import type { MessageKey } from "@/i18n/translate";
 import { getProfile, requirePermission } from "@/server/auth";
 import { loadHosts, loadOrgTz } from "@/server/calendar";
 import { fillTemplate, loadEmailTemplates, loadLead, type LeadQuestion } from "@/server/leads";
+import { loadPackages } from "@/server/contracts";
+import { LeadOfferForm } from "@/components/contracts/contract-forms";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, PageHeader } from "@/components/ui/feedback";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
@@ -28,12 +30,13 @@ export default async function LeadPage({ params }: PageProps<"/app/interessenten
   const { user, membership, permissions } = await requirePermission("leads.manage");
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const { t, locale } = await getT();
-  const [lead, team, templates, tz, profile] = await Promise.all([
-    loadLead(id), loadHosts(membership.organizationId), loadEmailTemplates(), loadOrgTz(membership.organizationId), getProfile(),
+  const [lead, team, templates, tz, profile, packages] = await Promise.all([
+    loadLead(id), loadHosts(membership.organizationId), loadEmailTemplates(), loadOrgTz(membership.organizationId), getProfile(), loadPackages(),
   ]);
   if (!lead) notFound();
   const coach = profile?.display_name || profile?.full_name || "";
-  const vars = { firstName: lead.first_name, lastName: lead.last_name, coach };
+  const offered = packages.find((p) => p.id === lead.package_id);
+  const vars = { firstName: lead.first_name, lastName: lead.last_name, coach, packageName: offered?.name ?? "" };
   const filled = templates.filter((x) => x.purpose !== "client").map((x) => ({ id: x.id, name: x.name, subject: fillTemplate(x.subject, vars), body: fillTemplate(x.body, vars) }));
   const questions = ((lead.lead_forms?.questions ?? []) as unknown as LeadQuestion[]);
   const answers = (lead.answers ?? {}) as Record<string, unknown>;
@@ -109,6 +112,12 @@ export default async function LeadPage({ params }: PageProps<"/app/interessenten
             <CardHeader title={t("leads.detail.contact")} />
             <CardBody><LeadForm lead={lead} team={team} me={user.id} /></CardBody>
           </Card>
+          {packages.length > 0 && !lead.converted_client_id && (
+            <Card>
+              <CardHeader title={t("contracts.offer.title")} />
+              <CardBody><LeadOfferForm leadId={lead.id} packages={packages.filter((p) => p.is_active)} current={lead.package_id ?? null} /></CardBody>
+            </Card>
+          )}
           <Card>
             <CardHeader title={t("leads.detail.appointments")} action={permissions.has("calendar.manage") ? (
               <Link href={`/app/kalender/neu?interessent=${lead.id}`} className={buttonClasses("ghost", "sm")}><CalendarPlus className="size-4" aria-hidden />{t("leads.detail.planCall")}</Link>
@@ -127,7 +136,10 @@ export default async function LeadPage({ params }: PageProps<"/app/interessenten
           <Card>
             <CardBody className="space-y-3">
               {lead.converted_client_id ? (
-                <ButtonLink href={`/app/kunden/${lead.converted_client_id}`} variant="secondary">{t("leads.detail.openClient")}</ButtonLink>
+                <div className="flex flex-wrap gap-2">
+                  <ButtonLink href={`/app/kunden/${lead.converted_client_id}`} variant="secondary">{t("leads.detail.openClient")}</ButtonLink>
+                  {permissions.has("contracts.manage") && <ButtonLink href={`/app/vertraege/neu?kunde=${lead.converted_client_id}`}>{t("contracts.newContract")}</ButtonLink>}
+                </div>
               ) : permissions.has("clients.manage") ? <ConvertLeadButton id={lead.id} /> : null}
               <DeleteLeadButton id={lead.id} />
             </CardBody>

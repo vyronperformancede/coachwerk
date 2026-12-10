@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, TrendingUp, UserPlus, Users, UsersRound, X } from "lucide-react";
+import { FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, TrendingUp, UserPlus, Users, UsersRound, X } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/feedback";
@@ -10,7 +10,7 @@ import { cn } from "@/components/ui/cn";
 import type { NavItem } from "./nav-config";
 import { brand } from "@/config/brand";
 
-const icons = { CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, UserPlus, Users, UsersRound } as const;
+const icons = { FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, UserPlus, Users, UsersRound } as const;
 
 function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => void }) {
   const pathname = usePathname();

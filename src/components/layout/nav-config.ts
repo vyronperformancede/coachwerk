@@ -18,6 +18,7 @@ export const coachNav: NavItem[] = [
   { href: "/app", label: "nav.dashboard", icon: "LayoutDashboard" },
   { href: "/app/kunden", label: "nav.clients", icon: "Users" },
   { href: "/app/interessenten", label: "nav.leads", icon: "UserPlus", permission: "leads.manage" },
+  { href: "/app/vertraege", label: "nav.contracts", icon: "FileSignature", permission: "contracts.manage" },
   { href: "/app/training", label: "nav.training", icon: "Dumbbell" },
   { href: "/app/ernaehrung", label: "nav.nutrition", icon: "Salad" },
   { href: "/app/nachrichten", label: "nav.messages", icon: "MessageCircle", permission: "messages.use" },
@@ -38,5 +39,6 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/kalender", label: "nav.calendar", icon: "CalendarDays" },
   { href: "/kunde/gewohnheiten", label: "nav.habits", icon: "ListTodo" },
   { href: "/kunde/aktivitaeten", label: "nav.activities", icon: "Footprints" },
+  { href: "/kunde/vertrag", label: "nav.contract", icon: "FileSignature" },
   { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings" },
 ];

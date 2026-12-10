@@ -703,3 +703,78 @@ test("Interessenten: Formular, öffentliche Bewerbung mit Empfehlung, Erstgespr�
   await page.goto("/app/interessenten/auswertung");
   await expect(page.getByRole("cell", { name: "Empfehlung" })).toBeVisible();
 });
+
+test("Verträge: Vorlage, Paket, Vertrag senden, Kunde bestätigt digital, Kündigung", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+
+  // Vorlage aus Muster
+  await page.goto("/app/vertraege/vorlagen/neu");
+  await expect(page.getByLabel("Vertragstext")).toHaveValue(/ENTWURF – vor Verwendung rechtlich prüfen/);
+  await page.getByRole("button", { name: "Anlegen", exact: true }).click();
+  await expect(page).toHaveURL(/\/app\/vertraege\/vorlagen\/[0-9a-f-]{36}$/);
+  await expect(page.getByText("Prüfung ausstehend")).toBeVisible();
+
+  // Paket
+  await page.goto("/app/vertraege/pakete");
+  await page.getByLabel("Paketname").fill("Online-Coaching 3 Monate");
+  await page.getByLabel(/^Preis/).fill("149,00");
+  await page.getByLabel("Laufzeit (Monate)", { exact: true }).fill("3");
+  await page.getByLabel("Mindestlaufzeit (Monate)").fill("3");
+  await page.getByLabel("Kündigungsfrist (Tage)").fill("14");
+  await page.getByLabel(/Enthaltene Leistungen/).fill("Individueller Trainingsplan\nWöchentlicher Check-in");
+  await page.getByRole("button", { name: "Anlegen", exact: true }).click();
+  await expect(page).toHaveURL(/\/app\/vertraege\/pakete$/);
+  await expect(page.getByRole("link", { name: /Online-Coaching 3 Monate/ })).toBeVisible();
+
+  // Vertrag aus der Kundenakte
+  await page.goto("/app/kunden");
+  await page.getByRole("link", { name: /Erika Beispiel/ }).first().click();
+  await page.getByRole("link", { name: "Neuer Vertrag" }).click();
+  await expect(page).toHaveURL(/\/app\/vertraege\/neu\?kunde=/);
+  await page.getByLabel("Paket", { exact: true }).selectOption({ label: "Online-Coaching 3 Monate" });
+  await expect(page.getByLabel("Vertragstitel")).toHaveValue("Online-Coaching 3 Monate");
+  await page.getByLabel(/^Individuelle Vereinbarungen/).fill("Zwei Videocalls pro Monat");
+  await page.getByRole("button", { name: "Anlegen", exact: true }).click();
+  await expect(page).toHaveURL(/\/app\/vertraege\/[0-9a-f-]{36}$/);
+  const preview = page.locator("pre");
+  await expect(preview).toContainText("Erika Beispiel");
+  await expect(preview).toContainText("149,00");
+  await expect(preview).toContainText("Zwei Videocalls pro Monat");
+  await page.getByRole("button", { name: "Zur Bestätigung an Kunden senden" }).click();
+  await page.getByRole("group").getByRole("button", { name: "Zur Bestätigung an Kunden senden" }).click();
+  await expect(page.getByText("Wartet auf Bestätigung").first()).toBeVisible();
+  const contractUrl = page.url();
+
+  // Kunde bestätigt (Smartphone)
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.getByRole("link", { name: "Bitte prüfe und bestätige deinen Coaching-Vertrag." }).click();
+  await expect(page.locator("pre")).toContainText("Individueller Trainingsplan");
+  const accept = page.getByRole("button", { name: "Vertrag bestätigen" });
+  await expect(accept).toBeDisabled();
+  await page.getByLabel(/Ich habe den Vertrag vollständig gelesen/).check();
+  await accept.click();
+  await expect(page.getByText("Aktiv").first()).toBeVisible();
+  await expect(page.getByText("Vom Kunden bestätigt")).toBeVisible();
+  await expect(page.getByText(/Frühestmögliches Vertragsende/)).toBeVisible();
+
+  // Coach sieht Bestätigung, Druckansicht, Kündigung
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto(contractUrl);
+  await expect(page.getByText(/Digital bestätigt am/)).toBeVisible();
+  await page.getByRole("link", { name: "Drucken / als PDF speichern" }).click();
+  await expect(page.getByText(/Prüfsumme \(SHA-256\)/)).toBeVisible();
+  await page.goto(contractUrl);
+  await page.getByLabel("Grund (optional)").fill("Umzug");
+  await page.getByRole("button", { name: "Kündigen" }).click();
+  await page.getByRole("group").getByRole("button", { name: "Kündigen" }).click();
+  await expect(page.getByText("Gekündigt", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/Gekündigt am .* zum/)).toBeVisible();
+});

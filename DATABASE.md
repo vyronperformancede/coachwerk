@@ -19,6 +19,7 @@ PostgreSQL (Supabase). Alle Änderungen ausschließlich über `supabase/migratio
 | `20261210001000_messaging.sql` | Unterhaltungen (direkt/Gruppe/Ankündigung), Mitglieder (Anzeigename-Snapshot), Lesestand, Nachrichten (Antwort, Anhang, Verknüpfung, System), Textbausteine, Einstellungen (Geschäftszeiten, Abwesenheit, Willkommen); `files` um Unterhaltungen erweitert; RPCs `ensure_direct_conversation`, `create_group_conversation`, `update_conversation`, `add_conversation_members`, `remove_conversation_member`, `edit_message`, `delete_message`, `mark_conversation_read`, `set_conversation_muted`, `my_unread_counts`; Realtime-Publikation für `messages` |
 | `20261210001100_calendar.sql` | Termintypen, Verfügbarkeitsregeln, Abwesenheiten, Termine (Exclusion-Constraint gegen Überschneidungen je Gastgeber, `blocked_until` inkl. Puffer); RPCs `bookable_hosts`, `available_slots`, `book_appointment`, `client_cancel_appointment`, `client_reschedule_appointment`; Hilfsfunktion `private.user_has_permission` |
 | `20261210001200_leads.sql` | Bewerbungsformulare (Fragen als JSON, Warteliste, Erstgespräch-Typ/Gastgeber), Empfehlungscodes, Interessenten (Status-Enum `lead_status`, Antworten, Einwilligung, Buchungs-Token nur als SHA-256-Hash), Verlauf, E-Mail-Vorlagen, `appointments.lead_id`; RPCs `public_lead_form`, `public_lead_forms`, `submit_lead`, `lead_available_slots`, `lead_book_call` (anon), `convert_lead`, `lead_stats` |
+| `20261210001300_contracts.sql` | Vertragsvorlagen (Version, Prüfvermerk), Coaching-Pakete, Verträge (Status-Enum `contract_status`, Text-Snapshot + SHA-256, Bestätigung, Kündigung), Vertragsprotokoll; FKs `clients.package_id`/`leads.package_id`; RPCs `send_contract`, `accept_contract`, `withdraw_contract`, `contract_cancel_date`, `cancel_contract`, `renew_contract`, `end_contract`, `process_contract_lifecycle` (nur service_role) |
 | `20261210000600_nutrition.sql` | Lebensmittel (Org/kundeneigen, Quelle), Rezepte + Zutaten, Ernährungspläne + Versionen, Tagestypen, Mahlzeiten, Einträge (mit Alternativen), Zuweisungen, Protokoll (Nährwert-Snapshots), Wasser, Coach-Feedback, Einstellungen (Allergien nur mit Einwilligung), Favoriten, gespeicherte Mahlzeiten, RPCs für Versionierung |
 
 ```bash
@@ -40,7 +41,7 @@ supabase db push --linked   # Produktion (nach Review, siehe DEPLOYMENT.md)
 - **Indizes** auf allen Filter-/Join-Spalten (`organization_id, status`, Zuweisungen, Aufgaben nach Fälligkeit, GIN auf Tags).
 - **Audit-Log** append-only, nur über `private.write_audit` bzw. `log_event()` beschreibbar, keine Inhaltsdaten.
 
-## Entitäten (Stand Phase 9)
+## Entitäten (Stand Phase 10)
 
 Umgesetzt: Users (auth.users), Profiles, Organizations, OrganizationMembers, Roles (Enum `org_role`), Permissions,
 RolePermissions, MemberPermissionOverrides, Clients, CoachClientAssignments, ClientNotes, ClientGroups,
@@ -50,7 +51,7 @@ Exercises, ExerciseMedia, ExerciseAlternatives, WorkoutPrograms (inkl. Vorlagen 
 WorkoutWeeks, WorkoutDays, WorkoutExercises, ProgramAssignments, WorkoutSessions, WorkoutSets, PersonalRecords,
 Foods, Recipes, RecipeIngredients, NutritionPlans, NutritionPlanVersions, NutritionDays, Meals, MealItems,
 NutritionAssignments, NutritionLogs, WaterLogs, NutritionFeedback, ClientNutritionSettings, FoodFavorites, SavedMeals,
-Files (= Attachments), CheckInTemplates, CheckInQuestions, CheckInSchedules, CheckIns, CheckInAnswers, CheckInAttachments, CheckInFeedback, ProgressMetricDefinitions, BodyMeasurements, Goals, ProgressPhotos, Habits, HabitLogs, HabitComments, Activities, Conversations, ConversationMembers, ConversationReads, Messages, MessageSnippets, MessagingSettings, AppointmentTypes, Availability (AvailabilityRules, AvailabilityExceptions), Appointments, Leads, LeadForms, LeadActivities, ReferralCodes, EmailTemplates.
+Files (= Attachments), CheckInTemplates, CheckInQuestions, CheckInSchedules, CheckIns, CheckInAnswers, CheckInAttachments, CheckInFeedback, ProgressMetricDefinitions, BodyMeasurements, Goals, ProgressPhotos, Habits, HabitLogs, HabitComments, Activities, Conversations, ConversationMembers, ConversationReads, Messages, MessageSnippets, MessagingSettings, AppointmentTypes, Availability (AvailabilityRules, AvailabilityExceptions), Appointments, Leads, LeadForms, LeadActivities, ReferralCodes, EmailTemplates, CoachingPackages, ContractTemplates, CoachingContracts, ContractEvents.
 
 Besonderheiten:
 - **Versionierung (Training/Ernährung):** Struktur wird nur in Entwürfen über `save_*_structure` ersetzt; veröffentlichte Versionen sind unveränderlich (`version_not_draft`). Kunden sehen nur veröffentlichte Versionen zugewiesener Pläne. Gültige Version für ein Datum: `program_version_on` / `nutrition_version_on`.
@@ -60,10 +61,11 @@ Besonderheiten:
 - **Dateien:** Metadatenzeile zuerst (RLS prüft Kundenzugriff), danach Upload; Storage-Policies erlauben Lesen/Schreiben nur über passende `files`-Zeilen. Pfad `<org>/<kunde>/<zweck>/<id>.<ext>` per Check-Constraint erzwungen.
 - **Nachrichten:** Zugriff nur über aktive Mitgliedschaft (`private.is_conversation_member`): Kunden über ihre Kundenakte, Team zusätzlich mit `messages.use` und – im Direktchat – aktuellem Kundenzugriff. Nachrichten sind für API-Rollen nicht änderbar; Bearbeiten/Löschen nur per RPC. Systemnachrichten (Willkommen/Abwesenheit) erzeugen nur Trigger/RPCs. Lesebestätigungen liegen in `conversation_reads` (für andere nur sichtbar, wenn aktiviert). Chat-Anhänge: `files.conversation_id`, Pfad `<org>/conversations/<id>/<file>.<ext>`.
 - **Interessenten:** Anonyme Einreichung ausschließlich über SECURITY-DEFINER-RPCs (keine Tabellenrechte für `anon`); Antworten werden gegen die Formularfragen geprüft und auf bekannte Schlüssel reduziert. Statuswechsel erzeugt per Trigger einen Verlaufseintrag; `converted_client_id` setzt nur `convert_lead`.
+- **Verträge:** Nur Entwürfe sind änderbar (Invoker-Trigger `contract_lock`); Status, Text, Prüfsumme, Bestätigung und Kündigung setzen ausschließlich RPCs. Der Kunde bestätigt mit der Prüfsumme des angezeigten Texts. Bestätigung/Kündigung/Verlängerung schreiben Paket und Laufzeit in die Kundenakte (`coaching_start`/`coaching_end`).
 - **Nährwerte:** pro 100 g/ml, `NULL` = unbekannt; Summen werden als unvollständig gekennzeichnet.
 
 Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md):
-CoachingPackages/Contracts, Documents, Notifications, SubscriptionPlans/Subscriptions/
+Documents, Notifications, SubscriptionPlans/Subscriptions/
 Entitlements, Stripe*, CoachingPayments, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
 
 ## Löschregeln

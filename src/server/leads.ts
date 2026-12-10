@@ -33,7 +33,7 @@ export type LeadListItem = Awaited<ReturnType<typeof loadLeads>>[number];
 export async function loadLead(id: string) {
   const supabase = await createClient();
   const { data: lead } = await supabase.from("leads")
-    .select(`${LIST_FIELDS}, answers, privacy_consent_at, form_id, referral_code_id, updated_at, lead_forms(title, questions), referral_codes(code, label)`)
+    .select(`${LIST_FIELDS}, package_id, answers, privacy_consent_at, form_id, referral_code_id, updated_at, lead_forms(title, questions), referral_codes(code, label)`)
     .eq("id", id).maybeSingle();
   if (!lead) return null;
   const [acts, appts] = await Promise.all([
@@ -103,8 +103,8 @@ export async function loadMyReferral(clientId: string) {
   return data?.code ?? null;
 }
 
-/** Platzhalter in E-Mail-Vorlagen ersetzen ({vorname}, {nachname}, {coach}). */
-export function fillTemplate(text: string, vars: { firstName: string; lastName: string; coach: string }) {
-  return text.replaceAll("{vorname}", vars.firstName).replaceAll("{nachname}", vars.lastName).replaceAll("{coach}", vars.coach)
+/** Platzhalter in E-Mail-Vorlagen ersetzen ({vorname}, {nachname}, {coach}, {paket}). */
+export function fillTemplate(text: string, vars: { firstName: string; lastName: string; coach: string; packageName?: string }) {
+  return text.replaceAll("{vorname}", vars.firstName).replaceAll("{nachname}", vars.lastName).replaceAll("{coach}", vars.coach).replaceAll("{paket}", vars.packageName ?? "")
     .replaceAll("{firstName}", vars.firstName).replaceAll("{lastName}", vars.lastName);
 }

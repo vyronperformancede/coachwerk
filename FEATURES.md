@@ -74,6 +74,12 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Pipeline mit sieben Status, Liste mit Suche, Verlauf, Wiedervorlagen, Zuständigkeit, Quelle
 - Umwandlung in Kunden mit einem Klick, E-Mail-Vorlagen, Empfehlungscodes, Auswertung (Quellen, Abschlussquote)
 
+## Verträge
+- Coaching-Pakete mit eigenen Preisen, Laufzeiten, Fristen, Testphase, Verlängerung, Leistungen und Kundenlimit
+- Vertragsvorlagen mit Platzhaltern und Mustervorlage (Entwurf, rechtlich zu prüfen), versioniert
+- Verträge senden, vom Kunden digital bestätigen lassen, kündigen (frühestmögliches Ende wird berechnet), verlängern, beenden, drucken
+- Angebot an Interessenten mit Paketauswahl
+
 ## Kunden-App
 - Check-ins: offene Check-ins auf der Startseite, mobil ausfüllen mit Fotos und Dateien, Entwurf speichern, bis zur Prüfung änderbar, Gesprächswunsch, Historie mit Coach-Feedback (Text, Audio, Video)
 - Ernährung: Tagesprotokoll nach Mahlzeiten mit Zielvergleich, Mahlzeit aus dem Plan übernehmen, Suche, Favoriten, zuletzt verwendet, Barcode-Scanner, eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten, Wasser, Wochenübersicht, Coach-Feedback, Einkaufsliste

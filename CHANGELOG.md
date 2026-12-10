@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Phase 10: Verträge und Pakete (2026-12-10)
+
+### Hinzugefügt
+- Coaching-Pakete mit Preis, Laufzeit, Fristen, Testphase, Verlängerung, Leistungen und Kundenlimit
+- Vertragsvorlagen mit Platzhaltern und Muster (Entwurf, rechtlich zu prüfen), Versionierung und Prüfvermerk
+- Verträge: Entwurf mit Vorschau, Versand mit festgeschriebenem Text und Prüfsumme, digitale Bestätigung durch den Kunden, Kündigung mit berechnetem Ende, Verlängerung, Beenden, Protokoll, Druckansicht
+- Angebote an Interessenten (Paketauswahl), Verträge in Kundenakte und Kunden-App
+- 8 RLS-Tests, 3 Unit-Tests, E2E-Ablauf Verträge
+
 ## [Unreleased] – Phase 9: Interessenten (2026-12-10)
 
 ### Hinzugefügt

@@ -21,6 +21,7 @@ import { ClientTrainingPanel } from "@/components/training/client-training-panel
 import { ClientNutritionPanel } from "@/components/nutrition/client-nutrition-panel";
 import { ClientCheckinPanel } from "@/components/checkins/client-checkin-panel";
 import { ClientDailyPanel } from "@/components/daily/client-daily-panel";
+import { ClientContractPanel } from "@/components/contracts/client-contract-panel";
 
 export const metadata: Metadata = { title: "Kunde" };
 
@@ -156,6 +157,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
               </CardBody>
             </Card>
           )}
+          {permissions.has("contracts.manage") && <ClientContractPanel clientId={client.id} />}
           <Card>
             <CardHeader title={t("clients.tasks")} />
             <CardBody className="space-y-4">

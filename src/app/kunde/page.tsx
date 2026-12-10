@@ -21,13 +21,14 @@ export default async function ClientHome() {
   const supabase = await createClient();
   const { data: me } = await supabase.from("clients").select("id").eq("organization_id", membership.organizationId).eq("user_id", profile!.id).maybeSingle();
   if (me) await supabase.rpc("sync_due_checkins", { p_client: me.id });
-  const [{ data: tasks }, { data: notes }, { data: openCheckins }] = me
+  const [{ data: tasks }, { data: notes }, { data: openCheckins }, { data: pendingContract }] = me
     ? await Promise.all([
         supabase.from("tasks").select("id, title, status, due_at").eq("client_id", me.id).eq("audience", "client").order("status").order("due_at", { nullsFirst: false }).limit(20),
         supabase.from("client_notes").select("id, body, created_at").eq("client_id", me.id).eq("visibility", "shared").order("created_at", { ascending: false }).limit(5),
         supabase.from("checkins").select("id, title, due_date").eq("client_id", me.id).eq("status", "open").order("due_date").limit(3),
+        supabase.from("coaching_contracts").select("id").eq("client_id", me.id).eq("status", "pending").limit(1).maybeSingle(),
       ])
-    : [{ data: [] }, { data: [] }, { data: [] }];
+    : [{ data: [] }, { data: [] }, { data: [] }, { data: null }];
   const firstName = (profile?.full_name || "").split(" ")[0];
   const [nextAppts, unread, tz] = me
     ? await Promise.all([loadUpcoming(1, { clientId: me.id }), loadUnreadTotal(), loadOrgTz(membership.organizationId)])
@@ -38,6 +39,11 @@ export default async function ClientHome() {
         <h1 className="text-2xl font-semibold tracking-tight">{t("client.welcome", { name: firstName })}</h1>
         <p className="mt-1 text-sm text-fg-2">{t("client.yourCoach", { org: membership.organizationName })}</p>
       </div>
+      {pendingContract && (
+        <Link href={`/kunde/vertrag/${pendingContract.id}`} className="flex min-h-12 items-center rounded-[var(--radius-card)] border border-warning/40 bg-warning/10 px-5 py-3 text-sm hover:border-warning">
+          {t("contracts.client.pending")}
+        </Link>
+      )}
       {unread > 0 && (
         <Link href="/kunde/nachrichten" className="flex min-h-12 items-center justify-between rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold">
           <span>{t("dashboard.unreadMessages")}</span>
