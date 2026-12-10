@@ -61,6 +61,7 @@ PW_CHANNEL=chrome pnpm test:e2e   # Browser-Tests (Desktop + Mobile)
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Fehlerbehebung in Entwicklung und Betrieb |
 | [STRIPE_SETUP.md](STRIPE_SETUP.md) | Stripe (Testmodus) |
 | [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) | ehrlicher Umsetzungsstand |
+| [ABSCHLUSSBERICHT.md](ABSCHLUSSBERICHT.md) | Abnahmebericht: implementiert, getestet, offen, Voraussetzungen |
 | [ROADMAP.md](ROADMAP.md) / [CHANGELOG.md](CHANGELOG.md) | Planung und Änderungen |
 
 ## Branding
