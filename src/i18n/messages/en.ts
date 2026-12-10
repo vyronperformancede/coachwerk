@@ -91,6 +91,7 @@ export const en: Messages = {
     groups: "Groups",
     community: "Community",
     challenges: "Challenges",
+    dataImport: "Data import",
     weeklyReports: "Weekly reports",
     retention: "Retention",
     assessments: "Assessments",
