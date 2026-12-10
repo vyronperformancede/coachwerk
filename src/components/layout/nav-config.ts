@@ -25,6 +25,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/vertraege", label: "nav.contracts", icon: "FileSignature", permission: "contracts.manage", feature: "crm" },
   { href: "/app/zahlungen", label: "nav.payments", icon: "Wallet", permission: "payments.view", feature: "payments" },
   { href: "/app/training", label: "nav.training", icon: "Dumbbell" },
+  { href: "/app/live", label: "nav.live", icon: "Activity", permission: "training.manage" },
   { href: "/app/ernaehrung", label: "nav.nutrition", icon: "Salad", feature: "nutrition" },
   { href: "/app/nachrichten", label: "nav.messages", icon: "MessageCircle", permission: "messages.use" },
   { href: "/app/kalender", label: "nav.calendar", icon: "CalendarDays", permission: "calendar.manage", feature: "calendar" },

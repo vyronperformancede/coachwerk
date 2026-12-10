@@ -2229,6 +2229,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"live_sessions": {
+                  Row: {
+                    "coach_user_id": string,"created_at": string,"finished_at": string | null,"group_id": string | null,"id": string,"notes": string | null,"organization_id": string,"started_at": string,"status": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "coach_user_id": string,"created_at"?: string,"finished_at"?: string | null,"group_id"?: string | null,"id"?: string,"notes"?: string | null,"organization_id": string,"started_at"?: string,"status"?: string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "coach_user_id"?: string,"created_at"?: string,"finished_at"?: string | null,"group_id"?: string | null,"id"?: string,"notes"?: string | null,"organization_id"?: string,"started_at"?: string,"status"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "live_sessions_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "client_groups"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "live_sessions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"meal_items": {
                   Row: {
                     "alternative_group": number | null,"amount": number,"food_id": string | null,"id": string,"meal_id": string,"notes": string | null,"organization_id": string,"recipe_id": string | null,"sort_order": number
@@ -3783,14 +3809,14 @@ isOneToOne: false
                   ]
                 },"workout_sessions": {
                   Row: {
-                    "assignment_id": string | null,"client_id": string,"created_at": string,"finished_at": string | null,"id": string,"notes": string | null,"organization_id": string,"paused_seconds": number,"perceived_exertion": number | null,"started_at": string,"status": string,"title": string,"updated_at": string,"workout_day_id": string | null
+                    "assignment_id": string | null,"client_id": string,"created_at": string,"finished_at": string | null,"id": string,"live_session_id": string | null,"logged_by": string | null,"notes": string | null,"organization_id": string,"paused_seconds": number,"perceived_exertion": number | null,"started_at": string,"status": string,"title": string,"updated_at": string,"workout_day_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "assignment_id"?: string | null,"client_id": string,"created_at"?: string,"finished_at"?: string | null,"id": string,"notes"?: string | null,"organization_id": string,"paused_seconds"?: number,"perceived_exertion"?: number | null,"started_at"?: string,"status"?: string,"title": string,"updated_at"?: string,"workout_day_id"?: string | null
+                    "assignment_id"?: string | null,"client_id": string,"created_at"?: string,"finished_at"?: string | null,"id": string,"live_session_id"?: string | null,"logged_by"?: string | null,"notes"?: string | null,"organization_id": string,"paused_seconds"?: number,"perceived_exertion"?: number | null,"started_at"?: string,"status"?: string,"title": string,"updated_at"?: string,"workout_day_id"?: string | null
                   }
                   Update: {
-                    "assignment_id"?: string | null,"client_id"?: string,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"notes"?: string | null,"organization_id"?: string,"paused_seconds"?: number,"perceived_exertion"?: number | null,"started_at"?: string,"status"?: string,"title"?: string,"updated_at"?: string,"workout_day_id"?: string | null
+                    "assignment_id"?: string | null,"client_id"?: string,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"live_session_id"?: string | null,"logged_by"?: string | null,"notes"?: string | null,"organization_id"?: string,"paused_seconds"?: number,"perceived_exertion"?: number | null,"started_at"?: string,"status"?: string,"title"?: string,"updated_at"?: string,"workout_day_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -3804,6 +3830,12 @@ isOneToOne: false
       columns: ["client_id"]
 isOneToOne: false
       referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_sessions_live_session_id_fkey"
+      columns: ["live_session_id"]
+isOneToOne: false
+      referencedRelation: "live_sessions"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "workout_sessions_organization_id_fkey"
