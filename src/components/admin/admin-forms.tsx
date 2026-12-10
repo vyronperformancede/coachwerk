@@ -9,7 +9,7 @@ import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { FormError } from "@/components/ui/form-message";
 import { initialState, type ActionState } from "@/lib/action-state";
 import {
-  saveFeatureFlagAction, saveOverridesAction, saveSystemNoticeAction, setOrganizationStatusAction, setUserLockAction, updatePrivacyRequestAction,
+  saveFeatureFlagAction, saveOverridesAction, saveSystemNoticeAction, setOrganizationStatusAction, setUserLockAction, updateContactRequestAction, updatePrivacyRequestAction,
 } from "@/server/admin-actions";
 
 const FEATURE_KEYS = ["nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations"] as const;
@@ -142,6 +142,21 @@ export function PrivacyStatusForm({ id, status }: { id: string; status: string }
       <input type="hidden" name="id" value={id} />
       <Select name="status" defaultValue={status} aria-label={t("admin.privacy.status")} className="w-44">
         {(["open", "in_progress", "completed", "rejected"] as const).map((s) => <option key={s} value={s}>{t(`admin.privacy.statuses.${s}`)}</option>)}
+      </Select>
+      <Button type="submit" size="sm" variant="secondary" disabled={pending}>{t("common.save")}</Button>
+      <Result state={state} />
+    </form>
+  );
+}
+
+export function ContactStatusForm({ id, status }: { id: string; status: string }) {
+  const { t } = useT();
+  const [state, action, pending] = useActionState(updateContactRequestAction, initialState);
+  return (
+    <form action={action} className="flex flex-wrap items-center gap-2">
+      <input type="hidden" name="id" value={id} />
+      <Select name="status" defaultValue={status} aria-label={t("admin.contact.status")} className="w-44">
+        {(["new", "in_progress", "done", "spam"] as const).map((s) => <option key={s} value={s}>{t(`admin.contact.statuses.${s}`)}</option>)}
       </Select>
       <Button type="submit" size="sm" variant="secondary" disabled={pending}>{t("common.save")}</Button>
       <Result state={state} />

@@ -41,6 +41,7 @@ ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 - Open Food Facts: übertragen wird nur der Barcode bzw. Suchbegriff (serverseitig, ohne Personenbezug). Datenquelle wird angezeigt (ODbL-Hinweis)
 - Benachrichtigungen: Push-Texte und E-Mail-Betreffe sind generisch (keine Namen, Inhalte oder Gesundheitsdaten); Nutzer wählen E-Mail/Push je Kategorie und Ruhezeiten selbst; Push-Abos werden beim Abmelden und bei Ablauf entfernt. Push-Dienste der Browser-Hersteller (Google, Apple, Mozilla, Microsoft) erhalten nur verschlüsselte, generische Nachrichten – in die Unterauftragnehmer-/Empfängerdokumentation aufnehmen ⚖️
 - KI-Assistent deaktiviert: keine Übertragung an KI-Anbieter. Vor einer Aktivierung: Anbieter mit EU-Verarbeitung, AVV, Ausschluss von Training mit Kundendaten, Pseudonymisierung (vorbereitet), Prüfung der Rechtsgrundlage für Gesundheitsdaten ⚖️
+- Kontaktformular: Name, E-Mail, Anliegen und Nachricht mit Einwilligungszeitpunkt; Hinweis, keine Gesundheitsdaten zu senden; Zugriff nur Plattform-Admins. Löschfrist für erledigte Anfragen festlegen ⚖️
 
 ## Offen
 

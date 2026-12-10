@@ -177,3 +177,14 @@ export async function updatePrivacyRequestAction(_prev: ActionState, form: FormD
   revalidatePath("/admin/datenschutz");
   return { ok: true, message: "admin.privacy.saved" };
 }
+
+export async function updateContactRequestAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.object({ id: z.uuid(), status: z.enum(["new", "in_progress", "done", "spam"]) }).safeParse({ id: form.get("id"), status: form.get("status") });
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("contact_requests").update({ status: parsed.data.status }).eq("id", parsed.data.id).select("id");
+  if (error || !data?.length) return { error: "errors.forbidden" };
+  revalidatePath("/admin/kontakt");
+  return { ok: true, message: "admin.contact.saved" };
+}

@@ -1,7 +1,13 @@
 import type { MetadataRoute } from "next";
 import { brand } from "@/config/brand";
 
+const PAGES: [string, number][] = [
+  ["", 1], ["/funktionen", 0.9], ["/preise", 0.9], ["/fuer-online-coaches", 0.8], ["/fuer-personal-trainer", 0.8], ["/fuer-ernaehrungscoaches", 0.8],
+  ["/faq", 0.7], ["/hilfe", 0.6], ["/ueber-uns", 0.5], ["/kontakt", 0.5], ["/neuerungen", 0.4], ["/registrieren", 0.6], ["/login", 0.3],
+  ["/impressum", 0.2], ["/datenschutz", 0.2], ["/agb", 0.2], ["/widerruf", 0.1], ["/kuendigung", 0.1],
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
-  return ["", "/registrieren", "/login", "/impressum", "/datenschutz", "/agb"].map((p) => ({ url: `${base}${p}`, changeFrequency: "monthly" }));
+  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl).replace(/\/$/, "");
+  return PAGES.map(([p, priority]) => ({ url: `${base}${p}`, changeFrequency: "monthly", priority }));
 }

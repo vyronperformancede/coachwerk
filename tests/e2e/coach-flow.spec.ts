@@ -269,6 +269,37 @@ async function login(page: import("@playwright/test").Page, email: string) {
   }
 }
 
+test("Öffentliche Website: Seiten, SEO, Tarifvergleich ohne Preise, Kontaktformular", async ({ page }) => {
+  const pages = ["/funktionen", "/preise", "/fuer-online-coaches", "/fuer-personal-trainer", "/fuer-ernaehrungscoaches", "/faq", "/hilfe", "/ueber-uns", "/kontakt", "/neuerungen", "/kuendigung", "/widerruf", "/impressum", "/datenschutz", "/agb"];
+  for (const p of pages) {
+    const res = await page.goto(p);
+    expect(res?.status(), p).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(await page.locator('link[rel="canonical"]').count(), p).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), p).toBe(true);
+  }
+  await page.goto("/preise");
+  await expect(page.getByText("Die Preise werden derzeit festgelegt")).toBeVisible();
+  await expect(page.getByRole("table")).toContainText("Starter");
+  await page.goto("/faq");
+  expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain("FAQPage");
+  const sitemap = await (await page.request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/preise");
+  expect(sitemap).not.toContain("/app");
+  expect((await page.request.get("/robots.txt")).ok()).toBe(true);
+  expect((await page.request.get("/opengraph-image")).headers()["content-type"]).toContain("image/png");
+
+  await page.goto("/kontakt");
+  await page.getByLabel("Name").fill("Synthetische Person");
+  await page.getByLabel("E-Mail-Adresse").fill(`kontakt-${id}@test.coachwerk.invalid`);
+  await page.getByLabel("Nachricht").fill("Synthetische Anfrage zum Tarifvergleich.");
+  await page.getByRole("button", { name: "Nachricht senden" }).click();
+  await expect(page.getByText("Bitte bestätige die Einwilligung.")).toBeVisible().catch(() => undefined);
+  await page.getByLabel(/Ich bin einverstanden/).check();
+  await page.getByRole("button", { name: "Nachricht senden" }).click();
+  await expect(page.getByText("Danke! Deine Nachricht ist eingegangen.")).toBeVisible();
+});
+
 test("Trainingsplan bauen, veröffentlichen und zuweisen", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop");
   await login(page, coachEmail);

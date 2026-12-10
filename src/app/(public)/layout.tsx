@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Menu } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { Logo } from "@/components/brand/logo";
@@ -6,30 +7,59 @@ import { ButtonLink } from "@/components/ui/button";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const { t } = await getT();
+  const main = [
+    { href: "/funktionen", label: t("site.nav.features") },
+    { href: "/preise", label: t("site.nav.pricing") },
+    { href: "/faq", label: t("site.nav.faq") },
+    { href: "/hilfe", label: t("site.nav.help") },
+  ];
+  const footer = [
+    { title: t("site.nav.product"), links: [...main, { href: "/neuerungen", label: t("site.nav.changelog") }] },
+    { title: t("site.nav.audiences"), links: [
+      { href: "/fuer-online-coaches", label: t("site.audiences.onlineCoaches.title") },
+      { href: "/fuer-personal-trainer", label: t("site.audiences.personalTrainers.title") },
+      { href: "/fuer-ernaehrungscoaches", label: t("site.audiences.nutritionCoaches.title") },
+    ] },
+    { title: t("site.nav.company"), links: [{ href: "/ueber-uns", label: t("site.nav.about") }, { href: "/kontakt", label: t("site.nav.contact") }] },
+    { title: t("marketing.footer.legal"), links: [
+      { href: "/impressum", label: t("marketing.footer.imprint") }, { href: "/datenschutz", label: t("marketing.footer.privacy") },
+      { href: "/agb", label: t("marketing.footer.terms") }, { href: "/widerruf", label: t("site.nav.withdrawal") }, { href: "/kuendigung", label: t("site.nav.cancel") },
+    ] },
+  ];
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
           <Link href="/" aria-label={brand.productName}><Logo compact /></Link>
-          <nav className="flex items-center gap-2" aria-label="Hauptnavigation">
-            <Link href="/#funktionen" className="hidden px-3 py-2 text-sm text-fg-2 hover:text-fg sm:block">{t("marketing.nav.features")}</Link>
+          <nav className="flex items-center gap-1" aria-label={t("site.nav.main")}>
+            {main.map((l) => <Link key={l.href} href={l.href} className="hidden px-3 py-2 text-sm text-fg-2 hover:text-fg md:block">{l.label}</Link>)}
             <Link href="/login" className="px-3 py-2 text-sm text-fg-2 hover:text-fg">{t("marketing.nav.login")}</Link>
-            <ButtonLink href="/registrieren" size="sm">{t("marketing.nav.start")}</ButtonLink>
+            <ButtonLink href="/registrieren" size="sm" className="hidden sm:inline-flex">{t("marketing.nav.start")}</ButtonLink>
+            <details className="relative md:hidden">
+              <summary className="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg text-fg-2 hover:text-fg" aria-label={t("site.nav.menu")}>
+                <Menu className="size-5" aria-hidden />
+              </summary>
+              <div className="absolute right-0 top-12 w-56 rounded-xl border border-line bg-surface p-2 shadow-lg">
+                {main.map((l) => <Link key={l.href} href={l.href} className="block rounded-lg px-3 py-3 text-sm text-fg-2 hover:bg-bg-2 hover:text-fg">{l.label}</Link>)}
+                <Link href="/registrieren" className="block rounded-lg px-3 py-3 text-sm font-medium text-gold hover:bg-bg-2">{t("marketing.nav.start")}</Link>
+              </div>
+            </details>
           </nav>
         </div>
       </header>
       <div className="flex-1">{children}</div>
       <footer className="border-t border-line bg-bg-2">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-fg-2 sm:flex-row sm:justify-between">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-fg-2 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <Logo compact />
             <p className="mt-3 text-xs text-fg-3">{t("marketing.footer.rights", { year: new Date().getFullYear() })}</p>
           </div>
-          <nav aria-label={t("marketing.footer.legal")} className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/impressum" className="hover:text-fg">{t("marketing.footer.imprint")}</Link>
-            <Link href="/datenschutz" className="hover:text-fg">{t("marketing.footer.privacy")}</Link>
-            <Link href="/agb" className="hover:text-fg">{t("marketing.footer.terms")}</Link>
-          </nav>
+          {footer.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <p className="mb-2 text-xs font-medium uppercase tracking-wider text-fg-3">{col.title}</p>
+              <ul className="space-y-1.5">{col.links.map((l) => <li key={l.href}><Link href={l.href} className="hover:text-fg">{l.label}</Link></li>)}</ul>
+            </nav>
+          ))}
         </div>
       </footer>
     </div>

@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import { getT } from "@/i18n/server";
+import type { MessageKey } from "@/i18n/translate";
+import { brand } from "@/config/brand";
+
+export type SiteMetaKey = "home" | "features" | "onlineCoaches" | "personalTrainers" | "nutritionCoaches" | "pricing" | "faq" | "about" | "contact" | "help" | "changelog" | "cancel" | "withdrawal";
+
+/** Titel, Beschreibung, Canonical und Open-Graph-Daten einer öffentlichen Seite (übersetzt). */
+export async function siteMetadata(key: SiteMetaKey, path: string): Promise<Metadata> {
+  const { t, locale } = await getT();
+  const title = t(`site.meta.${key}.title` as MessageKey);
+  const description = t(`site.meta.${key}.description` as MessageKey);
+  return {
+    title: key === "home" ? { absolute: `${brand.productName} – ${title}` } : title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title: `${title} · ${brand.productName}`, description, url: path, siteName: brand.productName, type: "website", locale: locale === "de" ? "de_DE" : "en_GB" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Phase 29: Öffentliche Website (2026-12-10)
+
+### Hinzugefügt
+- Neue Seiten: Funktionen, Zielgruppen, Preise mit Tarifvergleich, FAQ, Hilfe-Center, Über uns, Kontakt, Neuerungen, Kündigung, Widerruf
+- Kontaktformular mit Spam- und Missbrauchsschutz; Anfragen im Super-Admin-Bereich
+- Suchmaschinenoptimierung: Seitentitel, Beschreibungen, Canonical-Links, Open-Graph-Bild, Sitemap, strukturierte Daten
+
 ## [Unreleased] – Phase 28: KI-Assistent vorbereitet (2026-12-10)
 
 ### Hinzugefügt

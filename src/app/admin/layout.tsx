@@ -14,6 +14,7 @@ const adminNav: NavItem[] = [
   { href: "/admin/system", label: "admin.nav.system", icon: "Settings" },
   { href: "/admin/protokoll", label: "admin.nav.logs", icon: "ScrollText" },
   { href: "/admin/datenschutz", label: "admin.nav.privacy", icon: "Lock" },
+  { href: "/admin/kontakt", label: "admin.nav.contact", icon: "MessageCircle" },
   { href: "/app", label: "nav.backToApp", icon: "ArrowLeft" },
 ];
 

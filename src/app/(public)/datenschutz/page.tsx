@@ -3,7 +3,7 @@ import { getT } from "@/i18n/server";
 import { Alert } from "@/components/ui/feedback";
 import { LegalBody } from "@/components/legal/legal-body";
 
-export const metadata: Metadata = { title: "Datenschutzerklärung" };
+export const metadata: Metadata = { title: "Datenschutzerklärung", alternates: { canonical: "/datenschutz" } };
 
 export default async function Page() {
   const { t } = await getT();

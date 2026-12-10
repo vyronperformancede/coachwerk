@@ -871,6 +871,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"contact_requests": {
+                  Row: {
+                    "consent_at": string,"created_at": string,"email": string,"id": string,"message": string,"name": string,"status": string,"topic": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "consent_at": string,"created_at"?: string,"email": string,"id"?: string,"message": string,"name": string,"status"?: string,"topic": string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "consent_at"?: string,"created_at"?: string,"email"?: string,"id"?: string,"message"?: string,"name"?: string,"status"?: string,"topic"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"contract_events": {
                   Row: {
                     "actor_id": string | null,"contract_id": string,"created_at": string,"details": NonNullable<Json>,"id": string,"kind": string,"organization_id": string
@@ -2858,6 +2872,9 @@ isOneToOne: false
 "admin_list_users":
 { Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string }; Returns: Json
                            },
+"admin_open_contact_requests":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "admin_platform_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -3089,6 +3106,9 @@ isOneToOne: false
                            },
 "submit_checkin":
 { Args: { "p_answers": Json,"p_call_requested": boolean,"p_checkin": string,"p_final": boolean,"p_note": string }; Returns: undefined
+                           },
+"submit_contact_request":
+{ Args: { "p_consent": boolean,"p_email": string,"p_message": string,"p_name": string,"p_topic": string }; Returns: undefined
                            },
 "submit_lead":
 { Args: { "p_adult": boolean,"p_answers": Json,"p_email": string,"p_first_name": string,"p_form_slug": string,"p_last_name": string,"p_org_slug": string,"p_phone": string,"p_privacy_consent": boolean,"p_referral"?: string,"p_source"?: string }; Returns: Json
