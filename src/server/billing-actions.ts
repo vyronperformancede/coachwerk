@@ -45,6 +45,9 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
   if (sub?.stripe_subscription_id && !["canceled", "incomplete_expired"].includes(sub.status)) return { ok: false, error: "billing.errors.alreadySubscribed" };
   try {
     const customer = await ensureCustomer(membership.organizationId, user.email);
+    // Bis der Webhook eintrifft, kennt die Datenbank ein gerade bezahltes Abo noch nicht. Deshalb zusätzlich
+    // bei Stripe prüfen, ob für den Kunden schon ein laufendes Abo besteht.
+    if (await hasLiveSubscription(customer)) return { ok: false, error: "billing.errors.alreadySubscribed" };
     // Ältere, noch offene Checkout-Sitzungen der Organisation schließen: sonst könnten zwei Sitzungen
     // nacheinander bezahlt werden und es entstünden zwei parallele Abos.
     await expireOpenCheckouts(customer);
@@ -85,6 +88,11 @@ export async function openPortalAction(): Promise<UrlResult> {
   } catch {
     return { ok: false, error: "billing.errors.stripe" };
   }
+}
+
+async function hasLiveSubscription(customer: string) {
+  const subs = await getStripe()!.subscriptions.list({ customer, status: "all", limit: 20 });
+  return subs.data.some((s) => !["canceled", "incomplete_expired"].includes(s.status));
 }
 
 async function expireOpenCheckouts(customer: string) {
