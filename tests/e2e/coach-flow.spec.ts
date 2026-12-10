@@ -131,3 +131,97 @@ test("Öffentliche Startseite ist mobil nutzbar", async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(overflow).toBe(false);
 });
+
+/** Wochentag (0 = Montag) in Europe/Berlin – so rechnet auch die App. */
+function todayIndexBerlin() {
+  const iso = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  return (new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7;
+}
+
+async function login(page: import("@playwright/test").Page, email: string) {
+  await page.goto("/login");
+  await page.getByLabel("E-Mail-Adresse").fill(email);
+  await page.getByLabel("Passwort").fill(password);
+  await page.getByRole("button", { name: "Anmelden" }).click();
+}
+
+test("Trainingsplan bauen, veröffentlichen und zuweisen", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+
+  await page.getByRole("link", { name: "Training" }).first().click();
+  await page.getByRole("button", { name: "Neues Programm" }).click();
+  await page.getByLabel("Name").fill("Oberkörper Basis");
+  await page.getByRole("button", { name: "Neues Programm" }).click();
+  await expect(page.getByRole("heading", { name: "Oberkörper Basis" })).toBeVisible();
+
+  const di = todayIndexBerlin();
+  await page.getByTestId(`empty-day-${di}`).getByRole("button", { name: "Trainingstag anlegen" }).click();
+  const day = page.getByTestId(`day-${di}`);
+  await day.getByPlaceholder("z. B. Oberkörper A").fill("Push");
+  await day.getByRole("button", { name: "Übung hinzufügen" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Übung suchen …").fill("Bankdrücken");
+  await dialog.getByRole("button", { name: /^Bankdrücken Brust/ }).click();
+  await dialog.getByRole("button", { name: "Schließen" }).click();
+  await expect(day.getByText("1. Bankdrücken")).toBeVisible();
+  await day.getByLabel("Gewicht (kg)").fill("60");
+  await expect(page.getByText("Entwurf gespeichert")).toBeVisible({ timeout: 10_000 });
+
+  await page.getByRole("button", { name: "Veröffentlichen" }).click();
+  await expect(page.getByText("Version 1 veröffentlicht.")).toBeVisible();
+  await expect(page.getByText(/Diese Version ist veröffentlicht/)).toBeVisible();
+
+  // Zuweisung an Erika
+  await page.goto("/app/kunden?q=Erika");
+  await page.getByRole("link", { name: /Erika Beispiel/ }).click();
+  await page.getByRole("button", { name: "Programm zuweisen" }).click();
+  await page.getByLabel("Programm", { exact: true }).selectOption({ label: "Oberkörper Basis" });
+  await page.getByRole("button", { name: "Programm zuweisen" }).click();
+  await expect(page.getByText("Programm zugewiesen.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Oberkörper Basis" })).toBeVisible();
+});
+
+test("Kunde absolviert Training mit Pausen-Timer und Rekord (Smartphone)", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "nutzt die Konten aus den vorherigen Schritten");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/training");
+  await expect(page.getByText("Bankdrücken")).toBeVisible();
+  await page.getByRole("link", { name: "Training starten" }).first().click();
+  await expect(page).toHaveURL(/session\?id=/);
+
+  const ex = page.getByTestId("exercise-0");
+  await expect(ex.getByText("Bankdrücken")).toBeVisible();
+  await ex.getByLabel("kg 1").fill("62,5");
+  await ex.getByLabel("Wdh. 1").fill("10");
+  await ex.getByRole("button", { name: "Erledigt 1" }).click();
+  await expect(ex.getByText("Neuer Rekord!")).toBeVisible();
+  await expect(page.getByRole("timer")).toBeVisible();
+  await page.getByRole("button", { name: "Pause beenden" }).click();
+
+  // Offline weiter erfassen – wird lokal gespeichert und später synchronisiert
+  await page.context().setOffline(true);
+  await page.evaluate(() => window.dispatchEvent(new Event("offline")));
+  await expect(page.getByText(/Offline – Eingaben werden lokal gespeichert/)).toBeVisible();
+  await ex.getByLabel("Wdh. 2").fill("8");
+  await ex.getByRole("button", { name: "Erledigt 2" }).click();
+  await page.getByRole("button", { name: "Pause beenden" }).click();
+  await page.context().setOffline(false);
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+
+  await page.getByRole("button", { name: "Training abschließen" }).click();
+  await page.getByRole("button", { name: "Bestätigen" }).click();
+  await expect(page.getByRole("heading", { name: "Zusammenfassung" })).toBeVisible();
+  await expect(page.getByText("1105 kg")).toBeVisible();
+  // Serverseitig gespeicherter Stand (inkl. offline erfasstem Satz)
+  await page.getByRole("link", { name: "Trainingshistorie" }).click();
+  await expect(page.getByText("1105 kg")).toBeVisible();
+
+  await page.goto("/kunde/training/rekorde");
+  await expect(page.getByText("83.3 kg")).toBeVisible();
+  await page.goto("/kunde/training/verlauf");
+  await expect(page.getByRole("link", { name: /Push/ })).toBeVisible();
+});

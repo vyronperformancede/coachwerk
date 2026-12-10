@@ -1,0 +1,428 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Check, Pause, Play, Plus, Repeat, SkipForward, Timer, Trash2, Trophy, WifiOff } from "lucide-react";
+import { useT } from "@/i18n/client";
+import { Button, buttonClasses } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Alert } from "@/components/ui/feedback";
+import { Select, Textarea } from "@/components/ui/form";
+import { cn } from "@/components/ui/cn";
+import { ExercisePicker, type PickerHit } from "@/components/training/exercise-picker";
+import { getLocalSession, putLocalSession } from "@/lib/offline/workout-store";
+import {
+  activeSeconds, applyRecords, formatDuration, recordsBroken, sessionStats,
+  type KnownRecords, type TrackerExercise, type TrackerSet, type TrackerState,
+} from "@/lib/workout/tracker-model";
+import { searchExercisesForClientAction } from "../actions";
+import { syncSession } from "../sync";
+
+export type PreviousPerformance = Record<string, { session: string; sets: { set_index: number; weight_kg: number | null; reps: number | null; duration_seconds: number | null; distance_m: number | null }[] }>;
+
+const DEFAULT_REST = 90;
+const SYNC_DELAY = 1500;
+
+const emptySet = (prev?: TrackerSet): TrackerSet => ({
+  id: crypto.randomUUID(), set_type: prev?.set_type === "warmup" ? "work" : (prev?.set_type ?? "work"),
+  weight_kg: prev?.weight_kg ?? null, reps: prev?.reps ?? null, rpe: null, rir: null,
+  duration_seconds: prev?.duration_seconds ?? null, distance_m: prev?.distance_m ?? null, completed: false, completed_at: null,
+});
+
+export function WorkoutTracker({ sessionId, serverState, template, previous, records }: {
+  sessionId: string | null;
+  serverState: TrackerState | null;
+  template: Omit<TrackerState, "id" | "started_at" | "updatedAt"> | null;
+  previous: PreviousPerformance;
+  records: KnownRecords;
+}) {
+  const { t } = useT();
+  const router = useRouter();
+  const [state, setState] = useState<TrackerState | null>(null);
+  const [missing, setMissing] = useState(false);
+  const [online, setOnline] = useState(true);
+  const [syncing, setSyncing] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+  const [restEnd, setRestEnd] = useState<number | null>(null);
+  const [known, setKnown] = useState<KnownRecords>(records);
+  const [prFlash, setPrFlash] = useState<string | null>(null);
+  const [picker, setPicker] = useState<{ mode: "add" } | { mode: "replace"; key: string } | null>(null);
+  const [confirm, setConfirm] = useState<"finish" | "abandon" | null>(null);
+  const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const immediateRef = useRef(false);
+  const lastPersisted = useRef(0);
+
+  // Initialisierung: lokaler Stand (offline) vs. Serverstand – der neuere gewinnt
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      if (sessionId) {
+        const local = await getLocalSession(sessionId);
+        const pick = local && (!serverState || local.updatedAt >= serverState.updatedAt) ? local : serverState;
+        if (cancelled) return;
+        if (pick) setState(pick); else setMissing(true);
+        return;
+      }
+      if (!template) { setMissing(true); return; }
+      const id = crypto.randomUUID();
+      const ts = Date.now();
+      const fresh: TrackerState = { ...template, id, started_at: new Date(ts).toISOString(), updatedAt: ts };
+      await putLocalSession(fresh);
+      if (cancelled) return;
+      window.history.replaceState(null, "", `/kunde/training/session?id=${id}`);
+      immediateRef.current = true;
+      setState(fresh);
+    })();
+    return () => { cancelled = true; };
+    // Nur beim ersten Rendern
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    update();
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    const tick = setInterval(() => setNow(Date.now()), 1000);
+    return () => { window.removeEventListener("online", update); window.removeEventListener("offline", update); clearInterval(tick); };
+  }, []);
+
+  const scheduleSync = useCallback((s: TrackerState, immediate = false) => {
+    if (syncTimer.current) clearTimeout(syncTimer.current);
+    const run = async () => {
+      setSyncing(true);
+      const ok = await syncSession(s);
+      setSyncing(false);
+      if (ok) {
+        setState((prev) => prev && prev.id === s.id && prev.updatedAt <= s.updatedAt
+          ? { ...prev, syncedAt: s.updatedAt, deletedSetIds: prev.deletedSetIds.filter((id) => !s.deletedSetIds.includes(id)) }
+          : prev);
+      }
+    };
+    if (immediate) run(); else syncTimer.current = setTimeout(run, SYNC_DELAY);
+  }, []);
+
+  // Bei Wiederverbindung ausstehende Änderungen übertragen
+  useEffect(() => {
+    if (online && state && (state.syncedAt === null || state.updatedAt > state.syncedAt)) scheduleSync(state, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online]);
+
+  // Pausen-Timer abgelaufen → Vibration (falls unterstützt)
+  useEffect(() => {
+    if (!restEnd) return;
+    const id = setTimeout(() => {
+      setRestEnd(null);
+      if ("vibrate" in navigator) navigator.vibrate?.([200, 100, 200]);
+    }, Math.max(0, restEnd - Date.now()));
+    return () => clearTimeout(id);
+  }, [restEnd]);
+
+  const mutate = useCallback((fn: (s: TrackerState) => TrackerState, opts?: { immediate?: boolean }) => {
+    if (opts?.immediate) immediateRef.current = true;
+    setState((prev) => (prev ? { ...fn(prev), updatedAt: Date.now() } : prev));
+  }, []);
+
+  // Jede lokale Änderung sofort in IndexedDB sichern und (verzögert) synchronisieren
+  useEffect(() => {
+    if (!state || state.updatedAt <= lastPersisted.current) return;
+    lastPersisted.current = state.updatedAt;
+    if (state.syncedAt !== null && state.updatedAt <= state.syncedAt) return;
+    putLocalSession(state);
+    scheduleSync(state, immediateRef.current);
+    immediateRef.current = false;
+  }, [state, scheduleSync]);
+
+  const updateEx = (key: string, fn: (e: TrackerExercise) => TrackerExercise) =>
+    mutate((s) => ({ ...s, exercises: s.exercises.map((e) => (e.key === key ? fn(e) : e)) }));
+
+  const updateSet = (exKey: string, setId: string, patch: Partial<TrackerSet>) =>
+    updateEx(exKey, (e) => ({ ...e, sets: e.sets.map((x) => (x.id === setId ? { ...x, ...patch } : x)) }));
+
+  const toggleDone = (ex: TrackerExercise, set: TrackerSet) => {
+    const done = !set.completed;
+    const updated = { ...set, completed: done, completed_at: done ? new Date().toISOString() : null };
+    updateSet(ex.key, set.id, { completed: done, completed_at: updated.completed_at });
+    if (done) {
+      if (ex.exercise_id) {
+        const broken = recordsBroken(updated, known[ex.exercise_id]);
+        if (broken.length && (known[ex.exercise_id] || broken.includes("e1rm"))) setPrFlash(ex.key + set.id);
+        setKnown((k) => applyRecords(k, ex.exercise_id!, updated));
+      }
+      if (set.set_type !== "warmup") setRestEnd(Date.now() + (ex.rest_seconds ?? DEFAULT_REST) * 1000);
+    }
+  };
+
+  if (missing) {
+    return (
+      <div className="mx-auto max-w-xl space-y-4">
+        <Alert tone="warning">{t("errors.notFound")}</Alert>
+        <Link href="/kunde/training" className={buttonClasses("secondary")}>{t("common.back")}</Link>
+      </div>
+    );
+  }
+  if (!state) return <p className="p-6 text-center text-fg-3">{t("common.loading")}</p>;
+
+  const stats = sessionStats(state);
+  const duration = activeSeconds(state, now);
+  const finished = state.status === "completed" || state.status === "abandoned";
+  const pendingSync = state.syncedAt === null || state.updatedAt > state.syncedAt;
+  const restLeft = restEnd ? Math.max(0, Math.ceil((restEnd - now) / 1000)) : 0;
+
+  if (finished) {
+    return (
+      <div className="mx-auto max-w-xl space-y-4">
+        <h1 className="text-2xl font-semibold">{t("workout.summary")}</h1>
+        <Card className="grid grid-cols-2 gap-4 p-4 text-center sm:grid-cols-4">
+          <Stat label={t("workout.duration")} value={formatDuration(duration)} />
+          <Stat label={t("workout.totalSets")} value={stats.sets} />
+          <Stat label={t("workout.totalReps")} value={stats.reps} />
+          <Stat label={t("workout.volume")} value={`${stats.volume} kg`} />
+        </Card>
+        {pendingSync && <Alert tone="warning">{t("workout.offline")}</Alert>}
+        <div className="flex gap-2">
+          <Link href="/kunde/training" className={buttonClasses("primary")}>{t("workout.title")}</Link>
+          {state.status === "completed" && !pendingSync && <Link href={`/kunde/training/verlauf/${state.id}`} className={buttonClasses("secondary")}>{t("workout.history")}</Link>}
+        </div>
+      </div>
+    );
+  }
+
+  const paused = state.status === "paused";
+
+  return (
+    <div className="mx-auto max-w-2xl pb-40">
+      <div className="sticky top-0 z-20 -mx-4 mb-4 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur lg:top-0">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="truncate text-lg font-semibold">{state.title}</h1>
+            <p className="text-sm tabular-nums text-fg-3" aria-live="off">
+              {formatDuration(duration)} · {stats.sets} {t("workout.totalSets")} · {stats.volume} kg
+            </p>
+          </div>
+          <div className="flex items-center gap-1">
+            {!online && <WifiOff className="size-4 text-warning" aria-label={t("workout.offline")} />}
+            <span className="sr-only" role="status">{syncing ? t("workout.syncing") : pendingSync ? "" : t("workout.synced")}</span>
+            <Button size="sm" variant="secondary" aria-label={paused ? t("workout.resume") : t("workout.pause")}
+              onClick={() => mutate((s) => paused
+                ? { ...s, status: "in_progress", paused_seconds: s.paused_seconds + Math.floor((Date.now() - Date.parse(s.paused_at ?? new Date().toISOString())) / 1000), paused_at: null }
+                : { ...s, status: "paused", paused_at: new Date().toISOString() }, { immediate: true })}>
+              {paused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
+            </Button>
+            <Button size="sm" onClick={() => setConfirm("finish")}>{t("workout.finish")}</Button>
+          </div>
+        </div>
+        {!online && <p className="mt-2 text-xs text-warning">{t("workout.offline")}</p>}
+      </div>
+
+      {paused && <Alert tone="info" className="mb-4">{t("workout.pause")} – <button type="button" className="underline" onClick={() => mutate((s) => ({ ...s, status: "in_progress", paused_seconds: s.paused_seconds + Math.floor((Date.now() - Date.parse(s.paused_at ?? new Date().toISOString())) / 1000), paused_at: null }), { immediate: true })}>{t("workout.resume")}</button></Alert>}
+
+      {confirm && (
+        <Card className="mb-4 space-y-3 border-gold/50 p-4" role="alertdialog" aria-labelledby="confirm-title">
+          <p id="confirm-title" className="font-medium">{confirm === "finish" ? t("workout.finishConfirm") : t("workout.abandonConfirm")}</p>
+          {confirm === "finish" && (
+            <>
+              <label className="block space-y-1 text-sm">
+                <span className="text-fg-2">{t("workout.exertion")}</span>
+                <Select value={state.perceived_exertion ?? ""} onChange={(e) => mutate((s) => ({ ...s, perceived_exertion: e.target.value ? Number(e.target.value) : null }))}>
+                  <option value="">–</option>
+                  {Array.from({ length: 10 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+                </Select>
+              </label>
+              <label className="block space-y-1 text-sm">
+                <span className="text-fg-2">{t("workout.notes")}</span>
+                <Textarea value={state.notes} maxLength={4000} onChange={(e) => mutate((s) => ({ ...s, notes: e.target.value }))} />
+              </label>
+            </>
+          )}
+          <div className="flex flex-wrap justify-end gap-2">
+            {confirm === "finish" && <Button variant="ghost" onClick={() => setConfirm("abandon")}>{t("workout.abandon")}</Button>}
+            <Button variant="secondary" onClick={() => setConfirm(null)}>{t("common.cancel")}</Button>
+            <Button variant={confirm === "abandon" ? "danger" : "primary"} onClick={() => {
+              const finishedAt = new Date().toISOString();
+              mutate((s) => ({
+                ...s,
+                status: confirm === "finish" ? "completed" : "abandoned",
+                finished_at: finishedAt,
+                paused_seconds: s.paused_at ? s.paused_seconds + Math.floor((Date.now() - Date.parse(s.paused_at)) / 1000) : s.paused_seconds,
+                paused_at: null,
+              }), { immediate: true });
+              setConfirm(null);
+              setRestEnd(null);
+              if (confirm === "abandon") router.push("/kunde/training");
+            }}>{t("common.confirm")}</Button>
+          </div>
+        </Card>
+      )}
+
+      <ol className="space-y-4">
+        {state.exercises.map((ex, exIndex) => {
+          const prev = ex.exercise_id ? previous[ex.exercise_id] : undefined;
+          const showWeight = ex.measure === "reps_weight";
+          const showReps = ex.measure.includes("reps");
+          const showTime = ex.measure.includes("time");
+          const showDist = ex.measure.includes("distance");
+          let workIdx = 0;
+          return (
+            <li key={ex.key}>
+              <Card className={cn("p-4", ex.skipped && "opacity-60")} data-testid={`exercise-${exIndex}`}>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 className="font-semibold">{ex.group_key && <span className="mr-1 text-gold">{ex.group_key}</span>}{ex.name}</h2>
+                    {ex.target && <p className="text-xs text-fg-3">{t("workout.target")}: {ex.target}</p>}
+                    {ex.notes && <p className="text-xs text-fg-3">{t("workout.exerciseNote")}: {ex.notes}</p>}
+                  </div>
+                  <div className="flex">
+                    <Button size="sm" variant="ghost" aria-label={t("workout.replace")} disabled={ex.sets.some((s) => s.completed)}
+                      onClick={() => setPicker({ mode: "replace", key: ex.key })}><Repeat className="size-4" aria-hidden /></Button>
+                    <Button size="sm" variant="ghost" aria-label={t("workout.skip")} aria-pressed={ex.skipped}
+                      onClick={() => updateEx(ex.key, (e) => ({ ...e, skipped: !e.skipped }))}><SkipForward className="size-4" aria-hidden /></Button>
+                  </div>
+                </div>
+                {ex.skipped ? <p className="mt-2 text-sm text-fg-3">{t("workout.skipped")}</p> : (
+                  <>
+                    <div className="mt-3 grid grid-cols-[2.5rem_1fr_repeat(var(--cols),minmax(0,5rem))_3rem] items-center gap-2 text-[11px] uppercase tracking-wide text-fg-3"
+                      style={{ "--cols": [showWeight, showReps, showTime, showDist].filter(Boolean).length } as React.CSSProperties}>
+                      <span>{t("workout.set")}</span>
+                      <span>{t("workout.previous")}</span>
+                      {showWeight && <span>{t("workout.weight")}</span>}
+                      {showReps && <span>{t("workout.reps")}</span>}
+                      {showTime && <span>{t("workout.time")}</span>}
+                      {showDist && <span>{t("workout.distance")}</span>}
+                      <span className="sr-only">{t("workout.done")}</span>
+                    </div>
+                    <ul className="mt-1 space-y-1.5">
+                      {ex.sets.map((s) => {
+                        const isWarm = s.set_type === "warmup";
+                        const label = isWarm ? t("workout.warmup") : String(++workIdx);
+                        const p = !isWarm ? prev?.sets[workIdx - 1] : undefined;
+                        const prevText = p ? [p.weight_kg != null && `${p.weight_kg} kg`, p.reps != null && `× ${p.reps}`, p.duration_seconds != null && `${p.duration_seconds} s`, p.distance_m != null && `${p.distance_m} m`].filter(Boolean).join(" ") : "–";
+                        return (
+                          <li key={s.id}
+                            className={cn("grid grid-cols-[2.5rem_1fr_repeat(var(--cols),minmax(0,5rem))_3rem] items-center gap-2 rounded-lg px-1 py-1", s.completed && "bg-success/10")}
+                            style={{ "--cols": [showWeight, showReps, showTime, showDist].filter(Boolean).length } as React.CSSProperties}>
+                            <span className={cn("text-center text-sm font-semibold", isWarm ? "text-warning" : "text-fg-2")}>{label}</span>
+                            <button type="button" className="truncate text-left text-xs text-fg-3 hover:text-fg" disabled={!p}
+                              onClick={() => p && updateSet(ex.key, s.id, { weight_kg: p.weight_kg, reps: p.reps, duration_seconds: p.duration_seconds, distance_m: p.distance_m })}>
+                              {prevText}
+                            </button>
+                            {showWeight && <NumInput label={`${t("workout.weight")} ${label}`} value={s.weight_kg} decimal onChange={(v) => updateSet(ex.key, s.id, { weight_kg: v })} />}
+                            {showReps && <NumInput label={`${t("workout.reps")} ${label}`} value={s.reps} onChange={(v) => updateSet(ex.key, s.id, { reps: v })} />}
+                            {showTime && <NumInput label={`${t("workout.time")} ${label}`} value={s.duration_seconds} onChange={(v) => updateSet(ex.key, s.id, { duration_seconds: v })} />}
+                            {showDist && <NumInput label={`${t("workout.distance")} ${label}`} value={s.distance_m} onChange={(v) => updateSet(ex.key, s.id, { distance_m: v })} />}
+                            <button type="button" onClick={() => toggleDone(ex, s)} aria-pressed={s.completed} aria-label={`${t("workout.done")} ${label}`}
+                              className={cn("flex size-11 items-center justify-center rounded-lg border transition-colors", s.completed ? "border-success bg-success text-bg" : "border-line text-fg-3 hover:border-gold")}>
+                              <Check className="size-5" aria-hidden />
+                            </button>
+                            {prFlash === ex.key + s.id && (
+                              <p className="col-span-full flex items-center gap-1 text-sm font-medium text-gold" role="status">
+                                <Trophy className="size-4" aria-hidden />{t("workout.newPr")}
+                              </p>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <div className="mt-2 flex gap-2">
+                      <Button size="sm" variant="ghost" disabled={ex.sets.length >= 30}
+                        onClick={() => updateEx(ex.key, (e) => ({ ...e, sets: [...e.sets, emptySet(e.sets.at(-1))] }))}>
+                        <Plus className="size-4" aria-hidden />{t("workout.addSet")}
+                      </Button>
+                      <Button size="sm" variant="ghost" disabled={ex.sets.length === 0}
+                        onClick={() => mutate((st) => {
+                          const target = st.exercises.find((e) => e.key === ex.key);
+                          const last = target?.sets.at(-1);
+                          if (!target || !last) return st;
+                          return {
+                            ...st,
+                            deletedSetIds: [...st.deletedSetIds, last.id],
+                            exercises: st.exercises.map((e) => (e.key === ex.key ? { ...e, sets: e.sets.slice(0, -1) } : e)),
+                          };
+                        })}>
+                        <Trash2 className="size-4" aria-hidden />{t("workout.removeSet")}
+                      </Button>
+                    </div>
+                  </>
+                )}
+              </Card>
+            </li>
+          );
+        })}
+      </ol>
+
+      <Button variant="secondary" className="mt-4 w-full" onClick={() => setPicker({ mode: "add" })}>
+        <Plus className="size-4" aria-hidden />{t("workout.addExercise")}
+      </Button>
+
+      {restEnd && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gold/40 bg-surface/95 p-3 backdrop-blur" role="timer" aria-live="polite">
+          <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
+            <span className="flex items-center gap-2 text-lg font-semibold tabular-nums">
+              <Timer className="size-5 text-gold" aria-hidden />{t("workout.restTimer")} {formatDuration(restLeft)}
+            </span>
+            <div className="flex gap-2">
+              <Button size="sm" variant="secondary" onClick={() => setRestEnd((r) => (r ? r + 15_000 : r))}>{t("workout.restAdd")}</Button>
+              <Button size="sm" onClick={() => setRestEnd(null)}>{t("workout.restSkip")}</Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <ExercisePicker
+        open={picker !== null}
+        onClose={() => setPicker(null)}
+        search={searchExercisesForClientAction}
+        onPick={(hit: PickerHit) => {
+          if (picker?.mode === "replace") {
+            updateEx(picker.key, (e) => ({ ...e, exercise_id: hit.id, name: hit.name, measure: hit.measure, planned_exercise_id: e.planned_exercise_id }));
+            setPicker(null);
+          } else {
+            mutate((s) => ({
+              ...s,
+              exercises: [...s.exercises, {
+                key: crypto.randomUUID(), exercise_id: hit.id, name: hit.name, measure: hit.measure, planned_exercise_id: null, group_key: "",
+                rest_seconds: null, target: "", notes: "", skipped: false, sets: [emptySet(), emptySet(), emptySet()],
+              }].slice(0, 60),
+            }));
+          }
+        }}
+      />
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div>
+      <p className="text-xl font-semibold tabular-nums">{value}</p>
+      <p className="text-xs text-fg-3">{label}</p>
+    </div>
+  );
+}
+
+function NumInput({ label, value, onChange, decimal = false }: { label: string; value: number | null; onChange: (v: number | null) => void; decimal?: boolean }) {
+  const [text, setText] = useState(value == null ? "" : String(value));
+  const [lastValue, setLastValue] = useState(value);
+  if (value !== lastValue) {
+    setLastValue(value);
+    setText(value == null ? "" : String(value));
+  }
+  return (
+    <input
+      aria-label={label}
+      inputMode={decimal ? "decimal" : "numeric"}
+      className="h-11 w-full rounded-lg border border-line bg-bg-2 px-2 text-center text-base tabular-nums text-fg focus:border-gold focus:outline-none"
+      value={text}
+      onChange={(e) => {
+        const raw = e.target.value.replace(",", ".");
+        if (!/^\d*\.?\d{0,2}$/.test(raw)) return;
+        setText(e.target.value);
+        const n = raw === "" ? null : decimal ? parseFloat(raw) : parseInt(raw, 10);
+        const v = n == null || !Number.isFinite(n) ? null : n;
+        setLastValue(v);
+        onChange(v);
+      }}
+    />
+  );
+}

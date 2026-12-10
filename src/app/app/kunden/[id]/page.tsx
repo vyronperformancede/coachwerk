@@ -16,6 +16,7 @@ import { NewTaskForm } from "@/components/tasks/new-task-form";
 import { deleteNoteAction, setClientStatusAction, updateClientAction } from "../actions";
 import { NoteForm } from "./note-form";
 import { InvitePanel } from "./invite-panel";
+import { ClientTrainingPanel } from "@/components/training/client-training-panel";
 
 export const metadata: Metadata = { title: "Kunde" };
 
@@ -85,6 +86,10 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
               )}
             </CardBody>
           </Card>
+
+          {(permissions.has("training.manage") || permissions.has("progress.view")) && (
+            <ClientTrainingPanel clientId={client.id} canManage={permissions.has("training.manage")} />
+          )}
 
           <Card>
             <CardHeader title={t("clients.notes")} />

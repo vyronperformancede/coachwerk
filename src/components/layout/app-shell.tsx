@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { Home, LayoutDashboard, ListChecks, LogOut, Menu, Settings, ShieldCheck, Users, UsersRound, X } from "lucide-react";
+import { Dumbbell, Home, LayoutDashboard, ListChecks, LogOut, Menu, Settings, ShieldCheck, Users, UsersRound, X } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/feedback";
@@ -10,7 +10,7 @@ import { cn } from "@/components/ui/cn";
 import type { NavItem } from "./nav-config";
 import { brand } from "@/config/brand";
 
-const icons = { Home, LayoutDashboard, ListChecks, Settings, ShieldCheck, Users, UsersRound } as const;
+const icons = { Dumbbell, Home, LayoutDashboard, ListChecks, Settings, ShieldCheck, Users, UsersRound } as const;
 
 function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -73,9 +73,9 @@ export function AppShell({
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold">
         {t("common.skipToContent")}
       </a>
-      <aside className="hidden border-r border-line bg-bg-2 lg:sticky lg:top-0 lg:block lg:h-dvh">{sidebar}</aside>
+      <aside className="hidden print:!hidden border-r border-line bg-bg-2 lg:sticky lg:top-0 lg:block lg:h-dvh">{sidebar}</aside>
 
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-bg/95 px-4 backdrop-blur lg:hidden">
+      <header className="print:!hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-bg/95 px-4 backdrop-blur lg:hidden">
         <Logo compact />
         <button type="button" onClick={() => setOpen(true)} className="flex size-11 items-center justify-center rounded-lg text-fg-2 hover:text-fg" aria-expanded={open} aria-controls="mobile-nav">
           <Menu className="size-5" aria-hidden />

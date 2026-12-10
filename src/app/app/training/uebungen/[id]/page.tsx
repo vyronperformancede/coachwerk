@@ -1,0 +1,100 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ExternalLink } from "lucide-react";
+import { z } from "zod";
+import { getT } from "@/i18n/server";
+import type { MessageKey } from "@/i18n/translate";
+import { createClient } from "@/lib/supabase/server";
+import { requireStaff } from "@/server/auth";
+import { Card, CardBody, CardHeader } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
+import { ExerciseForm } from "../exercise-form";
+import { archiveExerciseAction } from "../../actions";
+
+export const metadata: Metadata = { title: "Übung" };
+
+export default async function ExercisePage({ params, searchParams }: PageProps<"/app/training/uebungen/[id]">) {
+  const { id } = await params;
+  const sp = await searchParams;
+  if (!z.string().uuid().safeParse(id).success) notFound();
+  const { permissions } = await requireStaff();
+  const { t } = await getT();
+  const supabase = await createClient();
+  const { data: e } = await supabase.from("exercises").select("*, exercise_media(kind, url, title)").eq("id", id).maybeSingle();
+  if (!e) notFound();
+  const video = e.exercise_media?.find((m) => m.kind === "video_url")?.url ?? null;
+  const isCustom = e.organization_id !== null;
+  const canEdit = isCustom && permissions.has("exercises.manage") && sp.edit === "1";
+
+  const { data: similar } = await supabase
+    .from("exercises")
+    .select("id, name_de")
+    .eq("primary_muscle", e.primary_muscle)
+    .neq("id", e.id)
+    .is("archived_at", null)
+    .limit(6);
+
+  if (canEdit) {
+    return (
+      <div className="mx-auto max-w-3xl">
+        <PageHeader title={e.name_de} />
+        <ExerciseForm values={{ ...e, video_url: video }} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-4">
+      {sp.saved && <Alert tone="success">{t("training.exerciseSaved")}</Alert>}
+      <PageHeader
+        title={e.name_de}
+        description={e.name_en ?? undefined}
+        actions={isCustom && permissions.has("exercises.manage") && (
+          <>
+            <Link href={`/app/training/uebungen/${e.id}?edit=1`} className="inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-sm hover:border-gold">{t("common.edit")}</Link>
+            <form action={archiveExerciseAction}>
+              <input type="hidden" name="id" value={e.id} />
+              <Button type="submit" variant="ghost">{t("training.archive")}</Button>
+            </form>
+          </>
+        )}
+      />
+      <div className="flex flex-wrap gap-2">
+        <Badge tone={isCustom ? "gold" : "neutral"}>{isCustom ? t("training.customBadge") : t("training.libraryBadge")}</Badge>
+        <Badge>{t(`training.muscles.${e.primary_muscle}` as MessageKey)}</Badge>
+        {e.secondary_muscles.map((m) => <Badge key={m}>{t(`training.muscles.${m}` as MessageKey)}</Badge>)}
+        <Badge>{t(`training.equipments.${e.equipment}` as MessageKey)}</Badge>
+        <Badge>{t(`training.difficulties.${e.difficulty}` as MessageKey)}</Badge>
+        <Badge>{t(`training.measures.${e.measure}` as MessageKey)}</Badge>
+        {e.is_unilateral && <Badge>{t("training.unilateral")}</Badge>}
+      </div>
+      {(e.primary_muscle === "rehab_general" || e.primary_muscle === "mobility") && <Alert tone="info">{t("training.rehabNotice")}</Alert>}
+      {e.description && <p className="text-fg-2">{e.description}</p>}
+      {video && (
+        <a href={video} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex min-h-11 items-center gap-2 text-gold hover:underline">
+          <ExternalLink className="size-4" aria-hidden />{t("training.openVideo")}
+        </a>
+      )}
+      {e.instructions.length > 0 && (
+        <Card><CardHeader title={t("training.instructions")} /><CardBody>
+          <ol className="list-decimal space-y-1 pl-5 text-fg-2">{e.instructions.map((s, i) => <li key={i}>{s}</li>)}</ol>
+        </CardBody></Card>
+      )}
+      {e.common_mistakes.length > 0 && (
+        <Card><CardHeader title={t("training.mistakes")} /><CardBody>
+          <ul className="list-disc space-y-1 pl-5 text-fg-2">{e.common_mistakes.map((s, i) => <li key={i}>{s}</li>)}</ul>
+        </CardBody></Card>
+      )}
+      {e.tags.length > 0 && <p className="text-sm text-fg-3">{t("training.tags")}: {e.tags.join(", ")}</p>}
+      {!!similar?.length && (
+        <Card><CardHeader title={t("training.similar")} /><CardBody>
+          <ul className="grid gap-1 sm:grid-cols-2">
+            {similar.map((s) => <li key={s.id}><Link href={`/app/training/uebungen/${s.id}`} className="inline-flex min-h-11 items-center text-fg-2 hover:text-gold">{s.name_de}</Link></li>)}
+          </ul>
+        </CardBody></Card>
+      )}
+    </div>
+  );
+}

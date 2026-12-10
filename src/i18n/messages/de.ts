@@ -38,6 +38,7 @@ export const de = {
     savedSuccess: "Änderungen gespeichert.",
   },
   errors: {
+    versionNotDraft: "Diese Version ist bereits veröffentlicht und kann nicht mehr geändert werden.",
     generic: "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     notFound: "Diese Seite existiert nicht oder du hast keinen Zugriff.",
     forbidden: "Dafür fehlt dir die Berechtigung.",
@@ -373,6 +374,8 @@ export const de = {
     instructionsHint: "Ein Schritt pro Zeile.",
     mistakes: "Häufige Technikfehler",
     mistakesHint: "Ein Punkt pro Zeile.",
+    goal: "Ziel",
+    tagsHint: "Mit Komma trennen.",
     tags: "Tags",
     similar: "Ähnliche Übungen",
     media: "Video oder Bild",

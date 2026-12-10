@@ -97,3 +97,19 @@ export const isSuperAdmin = cache(async () => {
   const { data } = await supabase.from("platform_admins").select("user_id").eq("user_id", user.id).maybeSingle();
   return Boolean(data);
 });
+
+/** Kundenbereich: angemeldet + Kunde einer Organisation; liefert die eigene Kundenakte. */
+export const requireClient = cache(async () => {
+  const user = await requireUser();
+  const membership = await getActiveMembership("client");
+  if (!membership) redirect("/kunde");
+  const supabase = await createClient();
+  const { data: me } = await supabase
+    .from("clients")
+    .select("id, first_name")
+    .eq("organization_id", membership.organizationId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (!me) redirect("/kunde");
+  return { user, membership, clientId: me.id, firstName: me.first_name };
+});

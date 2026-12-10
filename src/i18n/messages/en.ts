@@ -11,6 +11,7 @@ export const en: Messages = {
     savedSuccess: "Changes saved.",
   },
   errors: {
+    versionNotDraft: "This version has already been published and can no longer be changed.",
     generic: "Something went wrong. Please try again.",
     notFound: "This page does not exist or you do not have access.",
     forbidden: "You do not have permission to do this.",
@@ -165,7 +166,7 @@ export const en: Messages = {
     newExercise: "Create custom exercise", searchExercises: "Search exercise …", muscle: "Muscle group",
     secondaryMuscles: "Secondary muscle groups", equipment: "Equipment", difficulty: "Difficulty", measure: "Tracking",
     unilateral: "Unilateral exercise", nameDe: "German name", nameEn: "English name", instructions: "Execution",
-    instructionsHint: "One step per line.", mistakes: "Common mistakes", mistakesHint: "One item per line.", tags: "Tags",
+    instructionsHint: "One step per line.", mistakes: "Common mistakes", mistakesHint: "One item per line.", tags: "Tags", tagsHint: "Separate with commas.", goal: "Goal",
     similar: "Similar exercises", media: "Video or image", videoUrl: "Video link (https)",
     videoHint: "Link to your own video (e.g. unlisted YouTube or Vimeo). Only use content you hold the rights to.",
     openVideo: "Open video", libraryBadge: "Library", customBadge: "Custom", archive: "Archive",

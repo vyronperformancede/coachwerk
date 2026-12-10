@@ -1,0 +1,72 @@
+"use client";
+
+import { useEffect, useRef, useState, useTransition } from "react";
+import { X } from "lucide-react";
+import { useT } from "@/i18n/client";
+import type { MessageKey } from "@/i18n/translate";
+import { Badge } from "@/components/ui/feedback";
+import { Input, Select } from "@/components/ui/form";
+import { MUSCLES } from "@/lib/validation/training";
+
+export interface PickerHit { id: string; name: string; measure: string; primary_muscle: string; equipment: string; custom: boolean }
+
+export function ExercisePicker({ open, onClose, onPick, search }: {
+  open: boolean; onClose: () => void; onPick: (hit: PickerHit) => void; search: (q: string, muscle: string | null) => Promise<PickerHit[]>;
+}) {
+  const { t } = useT();
+  const ref = useRef<HTMLDialogElement>(null);
+  const [q, setQ] = useState("");
+  const [muscle, setMuscle] = useState("");
+  const [hits, setHits] = useState<PickerHit[]>([]);
+  const [pending, start] = useTransition();
+  const [added, setAdded] = useState<string | null>(null);
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const id = setTimeout(() => start(async () => setHits(await search(q, muscle || null))), 250);
+    return () => clearTimeout(id);
+  }, [q, muscle, open, search]);
+
+  return (
+    <dialog ref={ref} onClose={onClose} aria-labelledby="picker-title"
+      className="m-auto w-[min(640px,calc(100vw-1rem))] rounded-xl border border-line bg-surface p-0 text-fg backdrop:bg-black/70">
+      <div className="flex items-center justify-between border-b border-line p-4">
+        <h2 id="picker-title" className="font-semibold">{t("training.editor.pickerTitle")}</h2>
+        <button type="button" onClick={onClose} className="flex size-11 items-center justify-center rounded-lg hover:bg-surface-2" aria-label={t("common.close")}>
+          <X className="size-5" aria-hidden />
+        </button>
+      </div>
+      <div className="grid gap-2 p-4 sm:grid-cols-[1fr_180px]">
+        <label className="sr-only" htmlFor="picker-q">{t("training.searchExercises")}</label>
+        <Input id="picker-q" type="search" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("training.searchExercises")} />
+        <label className="sr-only" htmlFor="picker-m">{t("training.muscle")}</label>
+        <Select id="picker-m" value={muscle} onChange={(e) => setMuscle(e.target.value)}>
+          <option value="">{t("training.muscle")}</option>
+          {MUSCLES.map((m) => <option key={m} value={m}>{t(`training.muscles.${m}` as MessageKey)}</option>)}
+        </Select>
+      </div>
+      <ul className="max-h-[55vh] overflow-y-auto px-2 pb-4" aria-busy={pending}>
+        {!pending && hits.length === 0 && <li className="p-4 text-sm text-fg-3">{t("training.noExercises")}</li>}
+        {hits.map((h) => (
+          <li key={h.id}>
+            <button type="button" onClick={() => { onPick(h); setAdded(h.id); setTimeout(() => setAdded(null), 1200); }}
+              className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg px-3 text-left hover:bg-surface-2 focus-visible:bg-surface-2">
+              <span>
+                <span className="block text-sm text-fg">{h.name}</span>
+                <span className="block text-xs text-fg-3">{t(`training.muscles.${h.primary_muscle}` as MessageKey)} · {t(`training.equipments.${h.equipment}` as MessageKey)}</span>
+              </span>
+              {added === h.id ? <Badge tone="success">✓</Badge> : h.custom ? <Badge tone="gold">{t("training.customBadge")}</Badge> : null}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </dialog>
+  );
+}

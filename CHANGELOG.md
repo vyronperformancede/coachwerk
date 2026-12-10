@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Phase 2: Training (2026-12-11)
+
+### Hinzugefügt
+- Übungsbibliothek (260 eigene Übungen), eigene Übungen mit Video-Link
+- Trainingsplan-Builder mit Wochen/Tagen, Drag-and-drop, Autosave, Versionierung, Vorlagen, Druckansicht
+- Zuweisung von Programmen an Kunden (optional als individuelle Kopie)
+- Workout-Tracker für Kunden inkl. Offline-Erfassung (IndexedDB) und Synchronisierung, Pausen-Timer, Rekorde, Historie
+- Unit-Tests für Rekord-/Statistiklogik und Plan-Kalender, E2E-Test für den kompletten Trainingsablauf inkl. Offline-Satz
+
 ## [Unreleased] – Phase 1 (2026-12-10)
 
 ### Hinzugefügt
