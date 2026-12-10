@@ -90,6 +90,11 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Rechnungen mit fortlaufender Nummer und Druckansicht (Vorlage, steuerlich zu prüfen)
 - Online-Zahlung über das eigene Stripe-Konto des Coaches (vorbereitet, noch nicht freigeschaltet)
 
+## Bibliothek
+- Leitfäden, PDFs, Rezeptbücher, FAQ, Artikel, Videos und externe Links an einem Ort, mit Kategorien, Tags und Suche
+- Gezielt freigeben: alle Kunden, einzelne Kunden, Kundengruppen oder nur intern für das Team – auch zeitgesteuert
+- Lesebestätigung und Lesestatus je Kunde; Änderungen erzeugen automatisch eine neue Version
+
 ## Automatisierungen und Benachrichtigungen
 - Erinnerungen und Hinweise zu Check-ins, Terminen, Trainingsplänen, Verträgen, Zahlungen und Inaktivität
 - Willkommens- und Abschlussnachrichten, Aufgaben, E-Mails – mit Ruhezeiten und Protokoll
@@ -105,6 +110,8 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Trainingshistorie mit Zusammenfassung, persönliche Rekorde
 - Startseite mit eigenen Aufgaben (abhakbar) und Coach-Hinweisen
 - Einstellungen: Profil, Sprache, Darstellung, Einheiten, 2FA, Datenexport, Löschantrag
+
+- Dokumente: freigegebene Unterlagen des Coaches mit Suche, Hinweis auf neue/aktualisierte Inhalte und Lesebestätigung
 
 ## Allgemein
 - Deutsch/Englisch, Dark Mode (Standard) und Light Mode, mobil optimiert, Tastaturbedienung, Skip-Link

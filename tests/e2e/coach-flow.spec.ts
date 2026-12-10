@@ -915,3 +915,66 @@ test("Automatisierungen: Termin-Erinnerung per Benachrichtigung und E-Mail über
   const mail = await findMail(clientEmail, "Neue Nachricht von");
   expect(mail.text).toContain("Hallo Erika, wir sehen uns bald!");
 });
+
+test("Bibliothek: PDF mit Lesebestätigung, interner Artikel, Kunde bestätigt", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto("/app/bibliothek");
+  await expect(page.getByText("Noch keine Einträge")).toBeVisible();
+  await page.getByRole("link", { name: "Neuer Eintrag" }).click();
+  await page.getByLabel("Titel").fill("Onboarding-Leitfaden");
+  await page.getByLabel(/^Kategorie/).fill("Onboarding");
+  await page.getByLabel(/^Tags/).fill("Start, Ablauf");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page).toHaveURL(/\/app\/bibliothek\/[0-9a-f-]{36}\?gespeichert=1$/);
+  const itemUrl = page.url().replace("?gespeichert=1", "");
+  // Veröffentlichen ohne Datei wird abgelehnt
+  await page.getByLabel("Status").selectOption("published");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Zum Veröffentlichen fehlt Inhalt")).toBeVisible();
+  // Gefälschte Datei wird abgelehnt, echte PDF angenommen
+  await page.getByTestId("library-file-input").setInputFiles({ name: "x.pdf", mimeType: "application/pdf", buffer: Buffer.from("<html></html>") });
+  await expect(page.getByRole("alert").filter({ hasText: /Dateityp/ })).toBeVisible();
+  await page.getByTestId("library-file-input").setInputFiles({ name: "leitfaden.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n% synthetisch\n") });
+  await expect(page.getByText("Datei hochgeladen.")).toBeVisible();
+  await expect(page.getByText("leitfaden.pdf")).toBeVisible();
+  await page.getByLabel("Status").selectOption("published");
+  await page.getByLabel("Lesebestätigung anfordern").check();
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Eintrag gespeichert.")).toBeVisible();
+  await expect(page.getByTestId("library-reads").getByRole("listitem").filter({ hasText: "Erika Beispiel" }).getByText("Nicht bestätigt")).toBeVisible();
+
+  // Interner Artikel (nur Team)
+  await page.goto("/app/bibliothek/neu");
+  await page.getByLabel("Art").selectOption("article");
+  await page.getByLabel("Titel").fill("Internes Coaching-Handbuch");
+  await page.getByLabel("Inhalt").fill("Nur für das Team.\n\nZweiter Absatz.");
+  await page.getByLabel("Status").selectOption("published");
+  await page.getByLabel("Sichtbar für").selectOption("team");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page).toHaveURL(/gespeichert=1$/);
+  await page.goto("/app/bibliothek?q=Onboarding");
+  await expect(page.getByRole("link", { name: /Onboarding-Leitfaden/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Internes Coaching-Handbuch/ })).toHaveCount(0);
+
+  await page.context().clearCookies();
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/dokumente");
+  await expect(page.getByText("Internes Coaching-Handbuch")).toHaveCount(0);
+  await expect(page.getByText("Bestätigung erforderlich")).toBeVisible();
+  await page.getByRole("link", { name: /Onboarding-Leitfaden/ }).click();
+  const fileLink = page.getByRole("link", { name: "Herunterladen" });
+  const href = await fileLink.getAttribute("href");
+  const res = await page.request.get(href!, { maxRedirects: 0 });
+  expect(res.status()).toBe(302);
+  await page.getByRole("button", { name: "Gelesen und verstanden" }).click();
+  await expect(page.getByText(/Du hast diesen Inhalt am .* bestätigt/)).toBeVisible();
+
+  await page.context().clearCookies();
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto(itemUrl);
+  await expect(page.getByTestId("library-reads").getByRole("listitem").filter({ hasText: "Erika Beispiel" }).getByText("Bestätigt", { exact: true })).toBeVisible();
+});

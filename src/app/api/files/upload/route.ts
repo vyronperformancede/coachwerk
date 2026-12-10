@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { getActiveMembership, getPermissions } from "@/server/auth";
-import { storeClientFile, type FilePurpose } from "@/server/files";
+import { deleteOwnFile, storeClientFile, type FilePurpose } from "@/server/files";
 import { rateLimit } from "@/lib/rate-limit";
 import type { FileKind } from "@/lib/files/sniff";
 
@@ -18,10 +18,12 @@ const RULES: Record<string, { who: "client" | "staff" | "member"; permission?: s
   message_file: { who: "member", allow: ["pdf", "image"] },
   message_audio: { who: "member", allow: ["audio"] },
   message_video: { who: "member", allow: ["video"] },
+  // Dokumentenbibliothek: ersetzt die aktuelle Datei des Eintrags (neue Version)
+  library_file: { who: "staff", permission: "library.manage", allow: ["pdf", "image", "audio", "video"] },
 };
 const PURPOSE: Record<string, FilePurpose> = {
   checkin_image: "checkin", progress_photo: "progress_photo", checkin_file: "checkin", checkin_feedback_audio: "checkin_feedback", checkin_feedback_video: "checkin_feedback",
-  message_image: "message", message_file: "message", message_audio: "message", message_video: "message",
+  message_image: "message", message_file: "message", message_audio: "message", message_video: "message", library_file: "document",
 };
 
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -38,8 +40,8 @@ export async function POST(request: NextRequest) {
 
   const form = await request.formData().catch(() => null);
   if (!form) return json({ error: "errors.validation" }, 400);
-  const parsed = z.object({ scope: z.enum(Object.keys(RULES) as [string, ...string[]]), clientId: z.string().uuid().optional(), conversationId: z.string().uuid().optional() })
-    .safeParse({ scope: form.get("scope"), clientId: form.get("clientId") ?? undefined, conversationId: form.get("conversationId") ?? undefined });
+  const parsed = z.object({ scope: z.enum(Object.keys(RULES) as [string, ...string[]]), clientId: z.string().uuid().optional(), conversationId: z.string().uuid().optional(), libraryItemId: z.string().uuid().optional() })
+    .safeParse({ scope: form.get("scope"), clientId: form.get("clientId") ?? undefined, conversationId: form.get("conversationId") ?? undefined, libraryItemId: form.get("libraryItemId") ?? undefined });
   const file = form.get("file");
   if (!parsed.success || !(file instanceof File)) return json({ error: "errors.validation" }, 400);
   const rule = RULES[parsed.data.scope];
@@ -56,6 +58,23 @@ export async function POST(request: NextRequest) {
 
   const membership = await getActiveMembership(rule.who);
   if (!membership) return json({ error: "errors.forbidden" }, 403);
+  if (parsed.data.scope === "library_file") {
+    if (!(await getPermissions(membership.organizationId)).has("library.manage")) return json({ error: "errors.forbidden" }, 403);
+    const { data: item } = await supabase.from("library_items").select("id").eq("id", parsed.data.libraryItemId ?? "").eq("organization_id", membership.organizationId).maybeSingle();
+    if (!item) return json({ error: "errors.forbidden" }, 403);
+    const result = await storeClientFile({
+      supabase, userId: auth.user.id, organizationId: membership.organizationId, libraryItemId: item.id,
+      purpose: "document", file, allow: rule.allow,
+    });
+    if (!result.ok) return json({ error: result.error }, 400);
+    const name = file.name.replace(/[\u0000-\u001f\\/]/g, "").slice(0, 200) || null;
+    const link = await supabase.from("library_items").update({ file_id: result.id, file_name: name }).eq("id", item.id).select("id");
+    if (link.error || !link.data?.length) {
+      await deleteOwnFile(supabase, result.id);
+      return json({ error: "errors.forbidden" }, 400);
+    }
+    return json({ id: result.id, mime: result.mime });
+  }
   let clientId: string | undefined;
   if (rule.who === "client") {
     const { data: me } = await supabase.from("clients").select("id").eq("organization_id", membership.organizationId).eq("user_id", auth.user.id).maybeSingle();

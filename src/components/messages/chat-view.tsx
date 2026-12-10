@@ -65,7 +65,7 @@ function scopeFor(file: File): UploadScope | null {
 }
 const kindForScope: Record<UploadScope, Exclude<Kind, "text" | "system">> = {
   message_image: "image", message_video: "video", message_audio: "voice", message_file: "file",
-  progress_photo: "image", checkin_image: "image", checkin_file: "file", checkin_feedback_audio: "voice", checkin_feedback_video: "video",
+  progress_photo: "image", checkin_image: "image", checkin_file: "file", checkin_feedback_audio: "voice", checkin_feedback_video: "video", library_file: "file",
 };
 
 export function ChatView(props: ChatViewProps) {

@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Phase 23: Dokumentenbibliothek (2026-12-10)
+
+### Hinzugefügt
+- Bibliothek für Dateien/PDFs, Artikel, Links und Videos mit Kategorien, Tags, Suche und Filtern
+- Zielgruppen (alle Kunden, ausgewählte Kunden/Gruppen, nur Team), zeitgesteuerte Freigabe, Lesebestätigung
+- Automatische Versionierung veröffentlichter Inhalte, Lesestatus je Empfänger
+- Kunden-App „Dokumente“
+- 6 RLS-/Integrationstests, 2 Unit-Tests, E2E-Ablauf Bibliothek
+
 ## [Unreleased] – Phase 22: Automatisierungen (2026-12-10)
 
 ### Hinzugefügt
