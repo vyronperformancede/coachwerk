@@ -46,17 +46,19 @@ Eine **eigene** Portal-Konfiguration für Coachwerk anlegen (Zahlungsmethode, Re
 Kündigung zum Periodenende, Titel „… Abo verwalten“, Links auf Coachwerk-Datenschutz/AGB) und deren ID als
 `STRIPE_PORTAL_CONFIGURATION_ID` setzen. Ohne diese Angabe nutzt Stripe die Standardkonfiguration des Kontos.
 
-### Geteiltes Stripe-Konto mit Vialwerk
+### Eigene Sandbox „Coachwerk“
 
-Die derzeit eingetragenen Testschlüssel gehören zur Sandbox „VYRON Performance Sandbox“, in der auch Vialwerk läuft
-(Produkte, Standard-Kundenportal, Webhook auf vialwerk.vyronshop.de). Folgen:
+Seit 10.12.2026 nutzt Coachwerk eine **eigene, leere Stripe-Sandbox „Coachwerk“** (ohne Kopie eines Live-Kontos).
+Vialwerk (Sandbox „VYRON Performance Sandbox“) ist davon vollständig getrennt; dort angelegte Coachwerk-Testobjekte
+sind deaktiviert. In der Coachwerk-Sandbox angelegt:
 
-- Der Vialwerk-Webhook empfängt auch Coachwerk-Ereignisse (`checkout.session.completed`, `customer.subscription.*`,
-  `invoice.paid`, `invoice.payment_failed`). Ob Vialwerk fremde Ereignisse sauber ignoriert, ist nicht geprüft.
-- Umgekehrt ignoriert Coachwerk Vialwerk-Ereignisse nachweislich (Kunde/Organisation unbekannt → `ignored`).
-- Ohne eigene Portal-Konfiguration sähen Coachwerk-Kunden das Vialwerk-Portal.
-
-Empfehlung: eine eigene Stripe-Sandbox (bzw. später ein eigenes Konto) für Coachwerk.
+| Objekt | ID | Hinweis |
+|---|---|---|
+| Produkt „Coachwerk TEST Starter“ | `prod_Vme90eQZVBO10E` | nur Test |
+| Preis monatlich | `price_1Ul4rdBftWMj7BAIOjBL1umn` | **Platzhalter 1 €, kein Endpreis** |
+| Preis jährlich | `price_1Ul4rdBftWMj7BAISW69VDrl` | **Platzhalter 10 €, kein Endpreis** |
+| Kundenportal „Coachwerk (Test)“ | `bpc_1Ul4rmBftWMj7BAI5q0p5itC` | Zahlungsmethode, Rechnungen, Name/E-Mail/Adresse/USt-ID, Kündigung zum Periodenende mit Grund; Links auf `/datenschutz` und `/agb` |
+| Webhook-Endpunkt | `we_1Ul4rmBftWMj7BAIb8zrXp4f` | `https://coachwerk.vyronshop.de/api/stripe/webhook`, API-Version `2026-11-18.endive`, alle Ereignisse aus Abschnitt 3. **Deaktiviert**, bis die App unter der Domain läuft (sonst laufen Zustellungen ins Leere); beim Go-live im Dashboard aktivieren und das Signing-Secret als `STRIPE_WEBHOOK_SECRET` setzen |
 
 ### 5. Ablauf in der App
 
@@ -74,20 +76,31 @@ Organisations-ID. Keine Gesundheits-, Trainings-, Körper- oder Ernährungsdaten
 
 ### Teststand
 
-Stand 10.12.2026, gegen die Stripe-Test-API (lokale App, lokaler Supabase-Stack):
+Stand 10.12.2026, eigene Sandbox „Coachwerk“, lokale App (`pnpm build && pnpm start`) mit lokalem Supabase-Stack.
+Webhooks: Da die Entwicklungsumgebung keine öffentliche URL hat, wurden die **echten Stripe-Ereignisse** über die
+API abgeholt, mit dem Signing-Secret des Endpunkts signiert (wie Stripe es tut) und an `/api/stripe/webhook`
+gesendet. Alle Ereignisse hatten die API-Version `2026-11-18.endive`.
 
-- **Checkout:** Sitzung wird angelegt (Abo-Modus, Coachwerk-Kunde mit nur `organization_id` als Metadaten,
-  `client_reference_id`, Rücksprung-URLs, Sprache), Weiterleitung auf `checkout.stripe.com`. Bei aktivem Abo ist
-  „Tarif wählen“ gesperrt. Ältere offene Checkout-Sitzungen werden beim erneuten Start beendet (kein Doppel-Abo).
-- **Kundenportal:** Sitzung mit eigener Portal-Konfiguration und Rücksprung-URL, Weiterleitung auf `billing.stripe.com`.
-- **Webhook:** echte Stripe-Ereignisse (API-Version `2026-11-18.endive`) aus dem Testkonto lokal neu signiert und an
-  `/api/stripe/webhook` gesendet: fremde Ereignisse → `ignored`; auf einen Coachwerk-Kunden umgeschrieben →
-  Abo aktiv mit Tarif, Intervall und Periodenende, Rechnung bezahlt mit Nummer und Link; Wiederholung → `duplicate`;
-  falsche Signatur und abgelaufener Zeitstempel → 400; älteres Ereignis → `ignored`.
-- **Nicht geprüft:** Bezahlen auf der Stripe-Checkout-Seite selbst und die Zustellung durch Stripe an einen
-  öffentlichen Endpunkt (die Entwicklungsumgebung hat keine öffentliche URL, `checkout.stripe.com` ist gesperrt, und
-  ein echtes Test-Abo würde im geteilten Konto Ereignisse an Vialwerk senden). Connect (Ebene B) bleibt gesperrt.
-- Synthetische Events zusätzlich in `tests/rls/stripe-webhook.test.ts`.
+| Ablauf | Ergebnis |
+|---|---|
+| Checkout aus der App („Tarif wählen“, Starter monatlich) | ✅ Sitzung im Abo-Modus, Coachwerk-Kunde nur mit `organization_id`, `client_reference_id`, 1,00 €, Sprache de, Rücksprung-URLs |
+| Erneuter Checkout | ✅ ältere offene Sitzung wird beendet (`expired`), bestehender Stripe-Kunde wiederverwendet |
+| Testzahlung (Testkarte Visa) per API-Abo | ✅ `invoice.finalized`, `invoice.paid`, `customer.subscription.created` → Abo „Aktiv“, Starter, monatlich, Periodenende; Rechnung „Bezahlt“ mit Nummer und Link |
+| Bei aktivem Abo | ✅ „Tarif wählen“ ausgeblendet, Portal-Button aktiv |
+| Kundenportal aus der App | ✅ Sitzung mit eigener Portal-Konfiguration, Weiterleitung auf `billing.stripe.com` |
+| Kündigung zum Periodenende / Rücknahme | ✅ `customer.subscription.updated` → „Endet am …“ bzw. wieder „Verlängert sich“ |
+| Tarifwechsel auf jährlich mit abgelehnter Karte | ✅ `invoice.payment_failed`, Abo „Zahlung offen“ (`past_due`), Banner „Die letzte Zahlung ist fehlgeschlagen“ |
+| Offene Rechnung mit gültiger Karte bezahlt | ✅ `invoice.paid`, Abo wieder „Aktiv“, jährlich |
+| Sofortige Kündigung | ✅ `customer.subscription.deleted` → „Gekündigt“; danach ist ein neuer Checkout möglich |
+| Fremder Stripe-Kunde ohne Coachwerk-Bezug | ✅ alle Ereignisse `ignored` |
+| Wiederholte Zustellung | ✅ `duplicate` |
+| Falsches Secret, Zeitstempel älter als 5 min, fehlende Signatur | ✅ HTTP 400 |
+
+**Nicht geprüft:** das Bezahlen auf der von Stripe gehosteten Checkout-Seite selbst und damit ein echtes
+`checkout.session.completed`-Ereignis (`checkout.stripe.com` ist aus der Entwicklungsumgebung gesperrt; die
+Verarbeitung ist mit synthetischen Events in `tests/rls/stripe-webhook.test.ts` abgedeckt; das Abo wird ohnehin
+über `customer.subscription.created` mit `organization_id` in den Metadaten zugeordnet) sowie die Zustellung durch
+Stripe an die echte Domain. Connect (Ebene B) bleibt gesperrt.
 
 ## Ebene B – Kunde zahlt an den Coach (Phase 21, vorbereitet, nicht freigeschaltet)
 

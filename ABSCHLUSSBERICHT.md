@@ -70,7 +70,7 @@ Nachrichten, Terminbuchung, Lead-Umwandlung, Verträge, Rechnungen, Automatisier
 
 | Was | Stand |
 |---|---|
-| **Stripe-Testschlüssel** | Eingetragen und geprüft (10.12.2026): Checkout, Kundenportal und Webhook-Verarbeitung funktionieren gegen die Stripe-Test-API (Details in `STRIPE_SETUP.md`). Die Schlüssel gehören zur Sandbox, die auch Vialwerk nutzt; eine eigene Sandbox für Coachwerk wird empfohlen. Offen: Bezahlung auf der Stripe-Seite und Webhook-Zustellung an die echte Domain. |
+| **Stripe-Testschlüssel** | Eigene Sandbox „Coachwerk“ (getrennt von Vialwerk), End-to-End geprüft (10.12.2026): Checkout, Testzahlung, Kundenportal, Kündigung, Zahlungsausfall und Nachzahlung, Webhook-Verarbeitung mit echten Stripe-Ereignissen (Details in `STRIPE_SETUP.md`). Offen: Bezahlen auf der gehosteten Checkout-Seite und Webhook-Zustellung an die echte Domain. |
 | Supabase-Produktionsprojekt (EU) | offen, Freigabe nötig. Free-Tarif möglich, Backups erst ab Pro (kostenpflichtig) |
 | Hosting + Domain `coachwerk.vyronshop.de` | offen. Vercel Hobby ist laut Vercel nicht für kommerzielle Nutzung gedacht, Vercel Pro ist kostenpflichtig |
 | SMTP-Anbieter (EU, mit AV-Vertrag) | offen. Ohne SMTP werden Einladungslinks angezeigt und E-Mails bleiben im Ausgang |
@@ -120,6 +120,7 @@ Schritt für Schritt in `DEPLOYMENT.md`. Kurz:
 
 **Abnahmestatus nach §47:** Die implementierbaren Kernmodule funktionieren und sind getestet, der Production Build
 läuft und die Dokumentation ist vollständig. **Zwei Bedingungen sind noch nicht erfüllt:** die
-vollständige Stripe-Testzahlung bis zur Webhook-Zustellung (Checkout, Portal und Webhook-Verarbeitung sind gegen
-Stripe geprüft; es fehlen eine eigene Sandbox und eine öffentliche URL) und der Betrieb auf der
+vollständige Stripe-Testzahlung bis zur Webhook-Zustellung (in der eigenen Sandbox sind Checkout-Sitzung,
+Testzahlung, Portal und Webhook-Verarbeitung End-to-End geprüft; es fehlen das Bezahlen auf der gehosteten
+Checkout-Seite und eine öffentliche URL) und der Betrieb auf der
 Zieldomain (wartet auf Freigabe).
