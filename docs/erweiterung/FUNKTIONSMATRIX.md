@@ -109,10 +109,32 @@ nur mit freigegebenen Einträgen. Getestet: Unit, RLS, E2E.
 Workout-Tracker für Kunden mit Offline-Sync vorhanden (V). Trainer-geführte Einheit, mehrere Athleten, Gruppen: **OFFEN**
 
 ### 9 Gruppencoaching
-Kundengruppen und Gruppenchats vorhanden (V). Gruppendashboard, -programme, -aufgaben, -Check-ins, -termine, -statistiken: **OFFEN**
+Kundengruppen und Gruppenchats waren vorhanden (V). Neu **I/T**: Gruppenseite mit Kennzahlen (aktive Mitglieder,
+Aktivität 7 Tage, Trainingseinheiten 30 Tage) und Mitglieder-Übersicht nur für das Team, Mitgliederverwaltung,
+Beschreibung, Sichtbarkeit für Mitglieder (Opt-in je Gruppe), Gruppenprogramm (gemeinsames Programm an alle aktiven
+Mitglieder, ohne Doppelzuweisung), Aufgabe an alle, Check-in-Rhythmus für alle, Gruppentermine mit Ort/Online-Link,
+Absage und Benachrichtigung, Gruppenchat aus der Gruppe, eigener Community-Bereich je Gruppe. Kundenansicht „Meine
+Gruppen“: Name, Beschreibung, Anzahl Teilnehmender, Termine – nie Namen oder Daten anderer Mitglieder (RLS-getestet).
 
-### 10 Community · 11 Challenges · 12 On-Demand-Programme · 13 Kurse
-Nicht vorhanden. **OFFEN**
+### 10 Community
+**I/T** – Bereiche (alle Kunden oder je Gruppe; „alle posten“ oder „nur Team postet“), Community-Regeln (Pflicht vor
+Öffnung, Kunden akzeptieren vor Beitritt), freiwilliger Beitritt mit frei gewähltem Anzeigenamen, Beiträge,
+Kommentare, Reaktionen, Anheften, Melden (Gründe inkl. gefährliche Gesundheitsinhalte/Privatsphäre), Moderations-
+warteschlange (ausblenden, verwerfen), Löschen eigener Inhalte, Austritt mit optionaler Löschung aller eigenen Inhalte,
+Benachrichtigung bei Kommentaren. Autorname wird serverseitig gesetzt (kein Klarname von Kunden).
+Ankündigungen = Bereich „nur Team postet“ + Anheften. **T (teilweise)**: Bilder/Videos in Beiträgen, Umfragen,
+Sperrfunktion für einzelne Mitglieder und eigene Community-Benachrichtigungseinstellungen sind noch OFFEN.
+
+### 11 Challenges
+**I/T** – Nur Aktivitätskennzahlen (abgeschlossene Trainings, Aktivitätsminuten, Schritte, erledigte Gewohnheiten,
+Check-ins, eigene Kennzahl mit manuellen Einträgen); feste Kennzahlliste in der Datenbank plus Wortprüfung gegen
+Wettbewerbe um Gewicht, Kalorien, Fasten, Medikamente u. Ä. Zeitraum, Ziel, Zielgruppe (alle/Gruppe), Entwurf → Läuft →
+Beendet. Freiwillige Teilnahme mit Alias; Rangliste aus/anonym/mit Namen (Namen nur mit Zustimmung der Teilnehmenden);
+Werte werden serverseitig berechnet, andere Teilnehmende sehen keine Kunden-IDs oder Gesundheitsdaten.
+**T (teilweise)**: Abzeichen und Erinnerungen sind noch OFFEN.
+
+### 12 On-Demand-Programme · 13 Kurse
+Nicht vorhanden. **OFFEN** (Paket 7, Zahlungen nur über Stripe Connect)
 
 ### 14 Autoregulation · 15 Trainingsstatistiken
 **I/T** – Progressionsregeln (doppelte Progression, Wdh., Gewicht, RIR, RPE) je Organisation oder Kunde,

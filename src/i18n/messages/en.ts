@@ -88,6 +88,9 @@ export const en: Messages = {
   },
   nav: {
     videos: "Videos",
+    groups: "Groups",
+    community: "Community",
+    challenges: "Challenges",
     weeklyReports: "Weekly reports",
     retention: "Retention",
     assessments: "Assessments",
@@ -1694,6 +1697,8 @@ export const en: Messages = {
         report_sent: "Your coach sent you a new report.",
         survey_request: "Your coach is asking for your feedback (optional).",
         video_analysis: "Your coach released a video analysis for you.",
+        group_event: "New group session on {date}.",
+        community_comment: "Someone commented on your community post.",
         screen_recording: "Your coach sent you an explanation video.",
       },
       coach: {
@@ -1711,6 +1716,7 @@ export const en: Messages = {
         client_assigned: "{name} has been handed over to you.",
         report_draft: "New report draft for {name} is waiting for your approval.",
         video_request: "A client submitted a video for technique analysis.",
+        community_comment: "New comment on your community post.",
       },
       message: { new: "New message in a conversation." },
       support: { reply: "New reply to your support request." },

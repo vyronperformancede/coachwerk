@@ -28,7 +28,7 @@ export default async function GroupsPage() {
                 const count = (g.client_group_members as unknown as { count: number }[])?.[0]?.count ?? 0;
                 return (
                   <li key={g.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
-                    <Link href={`/app/kunden?gruppe=${g.id}`} className="font-medium hover:text-gold">{g.name}</Link>
+                    <Link href={`/app/gruppen/${g.id}`} className="font-medium hover:text-gold">{g.name}</Link>
                     <span className="flex items-center gap-3 text-sm text-fg-3">
                       {t("clients.groups.members", { count })}
                       {canManage && <DeleteGroupButton id={g.id} />}
