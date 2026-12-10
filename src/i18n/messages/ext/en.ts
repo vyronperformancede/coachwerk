@@ -730,4 +730,23 @@ export const enExt: ExtMessages = {
       rights: "Please confirm that you may use this recipe.",
     },
   },
+  automationFlow: {
+    flow: "Flow", when: "When", onlyIf: "Only for clients where", noConditions: "No restriction – applies to all affected clients.",
+    addCondition: "Add condition", removeCondition: "Remove condition", conditionKind: "Condition", conditionValue: "Value",
+    negate: "does not apply", not: "not", yes: "Yes", no: "No",
+    kinds: { has_account: "Has app access", client_status: "Client status", client_tag: "Has tag", client_group: "Is in group", active_contract: "Has active contract" },
+    statuses: { prospect: "Prospect", invited: "Invited", onboarding: "Onboarding", active: "Active", paused: "Paused", cancelled: "Cancelled", completed: "Completed", archived: "Archived" },
+    step: "Step {n}", moveUp: "Move step {n} up", moveDown: "Move step {n} down", removeStep: "Remove step {n}",
+    waitFor: "Wait for", unit: "Unit", hours: "hours", days: "days",
+    stepCondition: "Only run if … (branch)", addStepType: "New step", addStep: "Add step",
+    errors: { condition: "A condition is invalid (e.g. deleted group)." },
+    test: {
+      title: "Test mode", hint: "Dry run for one client: shows which steps would run. Nothing is sent or created.",
+      noClients: "No clients available for a dry run yet.", client: "Client", choose: "Choose client", run: "Start dry run",
+      conditionsOk: "All conditions are met.", conditionsFail: "At least one condition is not met – the automation would be skipped.",
+      met: "met", notMet: "not met", wouldRun: "would run",
+      reasons: { conditions: "skipped", disabled: "disabled", condition: "condition not met", no_account: "no app access" },
+      after: "after {amount} {unit}", nothingSent: "Dry run: nothing was sent or saved.",
+    },
+  },
 };

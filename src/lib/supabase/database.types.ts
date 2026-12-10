@@ -233,14 +233,14 @@ isOneToOne: false
                   ]
                 },"automation_runs": {
                   Row: {
-                    "attempts": number,"automation_id": string,"client_id": string | null,"created_at": string,"dedupe_key": string,"finished_at": string | null,"id": string,"last_error": string | null,"organization_id": string,"result": Json | null,"scheduled_for": string,"started_at": string | null,"status": Database["public"]['Enums']["automation_run_status"],"subject_id": string | null,"trigger": Database["public"]['Enums']["automation_trigger"]
+                    "attempts": number,"automation_id": string,"client_id": string | null,"created_at": string,"dedupe_key": string,"finished_at": string | null,"id": string,"last_error": string | null,"next_step": number,"organization_id": string,"result": Json | null,"scheduled_for": string,"started_at": string | null,"status": Database["public"]['Enums']["automation_run_status"],"subject_id": string | null,"trigger": Database["public"]['Enums']["automation_trigger"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "attempts"?: number,"automation_id": string,"client_id"?: string | null,"created_at"?: string,"dedupe_key": string,"finished_at"?: string | null,"id"?: string,"last_error"?: string | null,"organization_id": string,"result"?: Json | null,"scheduled_for"?: string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["automation_run_status"],"subject_id"?: string | null,"trigger": Database["public"]['Enums']["automation_trigger"]
+                    "attempts"?: number,"automation_id": string,"client_id"?: string | null,"created_at"?: string,"dedupe_key": string,"finished_at"?: string | null,"id"?: string,"last_error"?: string | null,"next_step"?: number,"organization_id": string,"result"?: Json | null,"scheduled_for"?: string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["automation_run_status"],"subject_id"?: string | null,"trigger": Database["public"]['Enums']["automation_trigger"]
                   }
                   Update: {
-                    "attempts"?: number,"automation_id"?: string,"client_id"?: string | null,"created_at"?: string,"dedupe_key"?: string,"finished_at"?: string | null,"id"?: string,"last_error"?: string | null,"organization_id"?: string,"result"?: Json | null,"scheduled_for"?: string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["automation_run_status"],"subject_id"?: string | null,"trigger"?: Database["public"]['Enums']["automation_trigger"]
+                    "attempts"?: number,"automation_id"?: string,"client_id"?: string | null,"created_at"?: string,"dedupe_key"?: string,"finished_at"?: string | null,"id"?: string,"last_error"?: string | null,"next_step"?: number,"organization_id"?: string,"result"?: Json | null,"scheduled_for"?: string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["automation_run_status"],"subject_id"?: string | null,"trigger"?: Database["public"]['Enums']["automation_trigger"]
                   }
                   Relationships: [
                     {
@@ -285,14 +285,14 @@ isOneToOne: true
                   ]
                 },"automations": {
                   Row: {
-                    "actions": NonNullable<Json>,"config": NonNullable<Json>,"created_at": string,"created_by": string | null,"enabled": boolean,"id": string,"is_system": boolean,"name": string,"organization_id": string,"trigger": Database["public"]['Enums']["automation_trigger"],"updated_at": string
+                    "actions": NonNullable<Json>,"conditions": NonNullable<Json>,"config": NonNullable<Json>,"created_at": string,"created_by": string | null,"enabled": boolean,"id": string,"is_system": boolean,"name": string,"organization_id": string,"trigger": Database["public"]['Enums']["automation_trigger"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "actions": NonNullable<Json>,"config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"enabled"?: boolean,"id"?: string,"is_system"?: boolean,"name": string,"organization_id": string,"trigger": Database["public"]['Enums']["automation_trigger"],"updated_at"?: string
+                    "actions": NonNullable<Json>,"conditions"?: NonNullable<Json>,"config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"enabled"?: boolean,"id"?: string,"is_system"?: boolean,"name": string,"organization_id": string,"trigger": Database["public"]['Enums']["automation_trigger"],"updated_at"?: string
                   }
                   Update: {
-                    "actions"?: NonNullable<Json>,"config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"enabled"?: boolean,"id"?: string,"is_system"?: boolean,"name"?: string,"organization_id"?: string,"trigger"?: Database["public"]['Enums']["automation_trigger"],"updated_at"?: string
+                    "actions"?: NonNullable<Json>,"conditions"?: NonNullable<Json>,"config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"enabled"?: boolean,"id"?: string,"is_system"?: boolean,"name"?: string,"organization_id"?: string,"trigger"?: Database["public"]['Enums']["automation_trigger"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -3815,6 +3815,9 @@ isOneToOne: false
                            },
 "audit_client_export":
 { Args: { "p_client": string }; Returns: undefined
+                           },
+"automation_preview":
+{ Args: { "p_automation": string,"p_client": string }; Returns: Json
                            },
 "available_slots":
 { Args: { "p_from": string,"p_host": string,"p_to": string,"p_type": string }; Returns: {

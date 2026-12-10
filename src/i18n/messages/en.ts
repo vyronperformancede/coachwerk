@@ -1774,6 +1774,7 @@ export const en: Messages = {
       message_client: "Message to client (chat)",
       email_client: "Email to client",
       create_task: "Create task for coach",
+      wait: "Wait",
       template: "Text",
       taskTitle: "Task title",
       dueDays: "Due in days",

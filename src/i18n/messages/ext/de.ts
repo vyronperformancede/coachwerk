@@ -729,4 +729,23 @@ export const deExt = {
       rights: "Bitte bestätige, dass du das Rezept verwenden darfst.",
     },
   },
+  automationFlow: {
+    flow: "Ablauf", when: "Wenn", onlyIf: "Nur für Kunden, bei denen gilt", noConditions: "Keine Einschränkung – gilt für alle betroffenen Kunden.",
+    addCondition: "Bedingung hinzufügen", removeCondition: "Bedingung entfernen", conditionKind: "Bedingung", conditionValue: "Wert",
+    negate: "trifft nicht zu", not: "nicht", yes: "Ja", no: "Nein",
+    kinds: { has_account: "Hat App-Zugang", client_status: "Kundenstatus", client_tag: "Hat Schlagwort", client_group: "Ist in Gruppe", active_contract: "Hat aktiven Vertrag" },
+    statuses: { prospect: "Interessent", invited: "Eingeladen", onboarding: "Onboarding", active: "Aktiv", paused: "Pausiert", cancelled: "Gekündigt", completed: "Abgeschlossen", archived: "Archiviert" },
+    step: "Schritt {n}", moveUp: "Schritt {n} nach oben", moveDown: "Schritt {n} nach unten", removeStep: "Schritt {n} entfernen",
+    waitFor: "Warten für", unit: "Einheit", hours: "Stunden", days: "Tage",
+    stepCondition: "Nur ausführen, wenn … (Verzweigung)", addStepType: "Neuer Schritt", addStep: "Schritt hinzufügen",
+    errors: { condition: "Eine Bedingung ist ungültig (z. B. gelöschte Gruppe)." },
+    test: {
+      title: "Testmodus", hint: "Probelauf für einen Kunden: zeigt, welche Schritte ausgeführt würden. Es wird nichts gesendet oder angelegt.",
+      noClients: "Noch keine Kunden für einen Probelauf vorhanden.", client: "Kunde", choose: "Kunden wählen", run: "Probelauf starten",
+      conditionsOk: "Alle Bedingungen sind erfüllt.", conditionsFail: "Mindestens eine Bedingung ist nicht erfüllt – die Automatisierung würde übersprungen.",
+      met: "erfüllt", notMet: "nicht erfüllt", wouldRun: "würde ausgeführt",
+      reasons: { conditions: "übersprungen", disabled: "deaktiviert", condition: "Bedingung nicht erfüllt", no_account: "kein App-Zugang" },
+      after: "nach {amount} {unit}", nothingSent: "Probelauf: Es wurde nichts gesendet oder gespeichert.",
+    },
+  },
 } as const;

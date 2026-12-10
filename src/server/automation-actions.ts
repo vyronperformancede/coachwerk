@@ -6,7 +6,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
 import { requireFeature } from "@/server/billing";
-import { CONFIG_FIELD, parseActions, TRIGGERS, type Trigger } from "@/lib/automations";
+import { CONFIG_FIELD, parseFlow, TRIGGERS, type Trigger } from "@/lib/automations";
 import type { ActionState } from "@/lib/action-state";
 
 async function manage() {
@@ -18,6 +18,7 @@ function mapError(message?: string) {
   const m = message ?? "";
   if (m.includes("plan_feature_custom_automations")) return "automations.errors.customLocked";
   if (m.includes("plan_feature_automations")) return "automations.errors.locked";
+  if (m.includes("invalid_condition")) return "automationFlow.errors.condition";
   if (m.includes("invalid_")) return "automations.errors.invalid";
   return "errors.generic";
 }
@@ -47,9 +48,9 @@ export async function saveAutomationAction(_prev: ActionState, form: FormData): 
     trigger = t.data;
   }
   const config = configFor(trigger, form.get("config"));
-  const actions = parseActions((k) => { const v = form.get(k); return typeof v === "string" ? v : null; });
-  if (!config || !actions) return { error: "automations.errors.invalid" };
-  const values = { name: name.data, config, actions: actions as unknown as never, enabled: form.get("enabled") === "on" };
+  const flow = parseFlow(String(form.get("steps_json") ?? ""), String(form.get("conditions_json") ?? "[]"));
+  if (!config || !flow) return { error: "automations.errors.invalid" };
+  const values = { name: name.data, config, actions: flow.steps as unknown as never, conditions: flow.conditions as unknown as never, enabled: form.get("enabled") === "on" };
   if (id.data) {
     const { data, error } = await supabase.from("automations").update(values).eq("id", id.data).select("id");
     if (error || !data?.length) return { error: error ? mapError(error.message) : "errors.forbidden" };
