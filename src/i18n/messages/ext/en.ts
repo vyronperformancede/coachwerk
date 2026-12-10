@@ -618,7 +618,12 @@ export const enExt: ExtMessages = {
     displayName: "Display name", displayNameHint: "2–40 characters. Does not have to be your real name.",
     acceptRules: "I have read and accept the community rules.", join: "Join", joined: "Welcome to the community!",
     profile: "My community profile", leaveHint: "You can leave the community at any time.", deleteMyContent: "Also delete my posts and comments", leave: "Leave community",
-    errors: { join: "Please enter a display name and accept the rules.", staffOnly: "Only the team posts in this space." },
+    addPoll: "Add poll", pollQuestion: "Question", pollOptions: "Answer options", pollOptionsHint: "2–6 answers, one per line.",
+    pollDays: "Ends after … days", pollMultiple: "Allow multiple choice", pollMultipleHint: "Multiple choice", pollSingleHint: "Single choice",
+    pollVotes: "{count} votes", pollClosed: "closed", closePoll: "Close poll",
+    ban: "Ban", bans: "Banned members", bansHint: "Banned clients can neither read nor write in the community.", unknownMember: "Member without profile", unban: "Unban",
+    banned: "Your access to the community is blocked.", bannedHint: "Please contact your coaching team if you have questions.",
+    errors: { join: "Please enter a display name and accept the rules.", staffOnly: "Only the team posts in this space.", poll: "Poll: question up to 200 characters and 2–6 answers (up to 100 characters each)." },
   },
   challenges: {
     title: "Challenges", subtitle: "Motivating activity challenges with voluntary participation.",
@@ -650,6 +655,7 @@ export const enExt: ExtMessages = {
     showName: "Show my display name to others on the leaderboard", saved: "Saved.", leave: "Leave challenge",
     joinTitle: "Join", joinHint: "Participation is voluntary and can be ended at any time.", join: "Take part",
     ended: "This challenge has ended.",
+    badges: "My badges", badgeReached: "Target reached", badgeFinished: "Took part",
     errors: { alias: "Please enter a display name with 2–40 characters.", notActive: "This challenge is not running.", period: "The date is outside the period." },
   },
 };

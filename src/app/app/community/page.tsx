@@ -7,7 +7,7 @@ import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/server/auth";
 import { loadOrgTz } from "@/server/calendar";
-import { createSpaceAction, moderateAction, resolveReportAction, saveRulesAction } from "@/server/community-actions";
+import { createSpaceAction, moderateAction, resolveReportAction, saveRulesAction, unbanMemberAction } from "@/server/community-actions";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ export default async function CommunityAdminPage() {
   const supabase = await createClient();
   const canManage = permissions.has("clients.manage");
   const tz = await loadOrgTz(membership.organizationId);
-  const [{ data: spaces }, { data: settings }, { data: groups }, { data: reports }] = await Promise.all([
+  const [{ data: spaces }, { data: settings }, { data: groups }, { data: reports }, { data: bans }] = await Promise.all([
     supabase.from("community_spaces").select("id, name, description, posting, group_id, client_groups(name), community_posts(count)")
       .eq("organization_id", membership.organizationId).is("archived_at", null).order("created_at"),
     supabase.from("community_settings").select("rules").eq("organization_id", membership.organizationId).maybeSingle(),
@@ -31,7 +31,14 @@ export default async function CommunityAdminPage() {
       .select("id, reason, note, created_at, post_id, comment_id, community_posts(body, space_id, author_name), community_comments(body, author_name, community_posts(space_id))")
       .eq("organization_id", membership.organizationId).is("resolved_at", null).order("created_at").limit(100)
       : Promise.resolve({ data: [] }),
+    canManage ? supabase.from("community_bans").select("user_id, created_at").eq("organization_id", membership.organizationId).order("created_at")
+      : Promise.resolve({ data: [] as { user_id: string; created_at: string }[] }),
   ]);
+  const banIds = (bans ?? []).map((b) => b.user_id);
+  const { data: banProfiles } = banIds.length
+    ? await supabase.from("community_profiles").select("user_id, display_name").eq("organization_id", membership.organizationId).in("user_id", banIds)
+    : { data: [] as { user_id: string; display_name: string }[] };
+  const banName = new Map((banProfiles ?? []).map((b) => [b.user_id, b.display_name]));
   type R = { id: string; reason: string; note: string | null; created_at: string; post_id: string | null; comment_id: string | null;
     community_posts: { body: string; space_id: string; author_name: string } | null;
     community_comments: { body: string; author_name: string; community_posts: { space_id: string } | null } | null };
@@ -102,6 +109,23 @@ export default async function CommunityAdminPage() {
               )}
             </CardBody>
           </Card>
+
+          {(bans ?? []).length > 0 && (
+            <Card>
+              <CardHeader title={t("community.bans")} description={t("community.bansHint")} />
+              <CardBody>
+                <ul className="divide-y divide-line">
+                  {(bans ?? []).map((b) => (
+                    <li key={b.user_id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+                      <span>{banName.get(b.user_id) ?? t("community.unknownMember")} <span className="text-fg-3">· {formatDateTime(b.created_at, locale, tz)}</span></span>
+                      <form action={unbanMemberAction}><input type="hidden" name="userId" value={b.user_id} />
+                        <Button type="submit" variant="ghost" size="sm">{t("community.unban")}</Button></form>
+                    </li>
+                  ))}
+                </ul>
+              </CardBody>
+            </Card>
+          )}
 
           <div className="grid gap-6 lg:grid-cols-2">
             <Card className="min-w-0">

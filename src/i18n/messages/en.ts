@@ -1698,6 +1698,8 @@ export const en: Messages = {
         survey_request: "Your coach is asking for your feedback (optional).",
         video_analysis: "Your coach released a video analysis for you.",
         group_event: "New group session on {date}.",
+        challenge_started: "A new challenge has started – join voluntarily.",
+        challenge_ending: "Your challenge ends in 2 days.",
         community_comment: "Someone commented on your community post.",
         screen_recording: "Your coach sent you an explanation video.",
       },

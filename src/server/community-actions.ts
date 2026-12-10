@@ -28,11 +28,29 @@ export async function createPostAction(_prev: ActionState, form: FormData): Prom
   if (!parsed.success) return { error: "errors.validation" };
   const org = await spaceOrg(parsed.data.spaceId);
   if (!org) return { error: "errors.forbidden" };
+  // Optionale Umfrage: Frage + 2–6 Antworten (eine pro Zeile)
+  const question = String(form.get("poll_question") ?? "").trim();
+  const options = String(form.get("poll_options") ?? "").split("\n").map((o) => o.trim()).filter(Boolean);
+  if (question && (question.length > 200 || options.length < 2 || options.length > 6 || options.some((o) => o.length > 100))) {
+    return { error: "community.errors.poll" };
+  }
   const supabase = await createClient();
+  const postId = crypto.randomUUID();
   const { error } = await supabase.from("community_posts").insert({
-    space_id: parsed.data.spaceId, organization_id: org, author_name: "-", body: parsed.data.body, pinned: form.get("pinned") === "on",
+    id: postId, space_id: parsed.data.spaceId, organization_id: org, author_name: "-", body: parsed.data.body, pinned: form.get("pinned") === "on",
   });
   if (error) return { error: error.message.includes("staff_only") ? "community.errors.staffOnly" : "errors.forbidden" };
+  if (question) {
+    const days = Number(form.get("poll_days") ?? 0);
+    const { error: pollErr } = await supabase.from("community_polls").insert({
+      post_id: postId, organization_id: org, question, options, multiple: form.get("poll_multiple") === "on",
+      closes_at: days > 0 && days <= 60 ? new Date(Date.now() + days * 86_400_000).toISOString() : null,
+    });
+    if (pollErr) {
+      await supabase.from("community_posts").delete().eq("id", postId);
+      return { error: "community.errors.poll" };
+    }
+  }
   refresh(parsed.data.spaceId);
   return { ok: true, message: "community.posted" };
 }
@@ -190,4 +208,51 @@ export async function leaveCommunityAction(form: FormData) {
   }
   await supabase.from("community_profiles").delete().eq("user_id", user.id).eq("organization_id", membership.organizationId);
   revalidatePath("/kunde/community");
+}
+
+export async function votePollAction(form: FormData) {
+  const user = await requireUser();
+  const parsed = z.object({ spaceId: uuid, pollId: uuid, option: z.coerce.number().int().min(0).max(5) }).safeParse(Object.fromEntries(form));
+  if (!parsed.success) return;
+  const supabase = await createClient();
+  const { data: poll } = await supabase.from("community_polls").select("organization_id, multiple").eq("id", parsed.data.pollId).maybeSingle();
+  if (!poll) return;
+  const { data: mine } = await supabase.from("community_poll_votes").select("option_idx").eq("poll_id", parsed.data.pollId).eq("user_id", user.id);
+  const has = (mine ?? []).some((v) => v.option_idx === parsed.data.option);
+  if (has) {
+    await supabase.from("community_poll_votes").delete().eq("poll_id", parsed.data.pollId).eq("user_id", user.id).eq("option_idx", parsed.data.option);
+  } else {
+    // Einfachauswahl: bisherige Stimme ersetzen
+    if (!poll.multiple && mine?.length) await supabase.from("community_poll_votes").delete().eq("poll_id", parsed.data.pollId).eq("user_id", user.id);
+    await supabase.from("community_poll_votes").insert({ poll_id: parsed.data.pollId, user_id: user.id, organization_id: poll.organization_id, option_idx: parsed.data.option });
+  }
+  refresh(parsed.data.spaceId);
+}
+
+export async function closePollAction(form: FormData) {
+  await requireUser();
+  const parsed = z.object({ spaceId: uuid, pollId: uuid }).safeParse(Object.fromEntries(form));
+  if (!parsed.success) return;
+  const supabase = await createClient();
+  await supabase.from("community_polls").update({ closes_at: new Date().toISOString() }).eq("id", parsed.data.pollId);
+  refresh(parsed.data.spaceId);
+}
+
+/** Sperre: Kunde kann die Community nicht mehr lesen oder beschreiben (Team kann nicht gesperrt werden). */
+export async function banMemberAction(form: FormData) {
+  const { membership, user } = await requirePermission("clients.manage");
+  const parsed = z.object({ spaceId: uuid.optional(), userId: uuid }).safeParse(Object.fromEntries(form));
+  if (!parsed.success) return;
+  const supabase = await createClient();
+  await supabase.from("community_bans").upsert({ organization_id: membership.organizationId, user_id: parsed.data.userId, created_by: user.id });
+  if (parsed.data.spaceId) refresh(parsed.data.spaceId);
+  revalidatePath("/app/community");
+}
+
+export async function unbanMemberAction(form: FormData) {
+  const { membership } = await requirePermission("clients.manage");
+  const userId = uuid.parse(form.get("userId"));
+  const supabase = await createClient();
+  await supabase.from("community_bans").delete().eq("organization_id", membership.organizationId).eq("user_id", userId);
+  revalidatePath("/app/community");
 }

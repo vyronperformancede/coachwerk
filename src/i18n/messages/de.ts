@@ -2120,6 +2120,8 @@ export const de = {
         survey_request: "Dein Coach bittet um dein Feedback (freiwillig).",
         video_analysis: "Dein Coach hat eine Videoanalyse für dich freigegeben.",
         group_event: "Neuer Gruppentermin am {date}.",
+        challenge_started: "Eine neue Challenge hat begonnen – mach freiwillig mit.",
+        challenge_ending: "Deine Challenge endet in 2 Tagen.",
         community_comment: "Jemand hat deinen Community-Beitrag kommentiert.",
         screen_recording: "Dein Coach hat dir ein Erklärvideo geschickt.",
       },

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Trophy } from "lucide-react";
+import { Award, Trophy } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
-import { Card } from "@/components/ui/card";
+import { Card, CardBody } from "@/components/ui/card";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 
 export const metadata: Metadata = { title: "Challenges" };
@@ -21,9 +21,30 @@ export default async function ClientChallengesPage() {
     supabase.from("challenge_participants").select("challenge_id").eq("client_id", clientId),
   ]);
   const joined = new Set((mine ?? []).map((m) => m.challenge_id));
+  // Abzeichen: beendete Challenges, an denen teilgenommen wurde (Ziel erreicht oder abgeschlossen)
+  const endedJoined = (rows ?? []).filter((c) => c.status === "ended" && joined.has(c.id)).slice(0, 30);
+  const { data: targets } = endedJoined.length ? await supabase.from("challenges").select("id, target").in("id", endedJoined.map((c) => c.id)) : { data: [] as { id: string; target: number | null }[] };
+  const badges = await Promise.all(endedJoined.map(async (c) => {
+    const { data: lb } = await supabase.rpc("challenge_leaderboard", { p_challenge: c.id });
+    const value = Number((lb ?? []).find((r) => r.is_me)?.value ?? 0);
+    const target = targets?.find((x) => x.id === c.id)?.target;
+    return { id: c.id, title: c.title, reached: target ? value >= Number(target) : false };
+  }));
   return (
     <div className="space-y-6">
       <PageHeader title={t("clientChallenges.title")} description={t("clientChallenges.subtitle")} />
+      {badges.length > 0 && (
+        <Card><CardBody>
+          <h2 className="mb-3 font-medium">{t("clientChallenges.badges")}</h2>
+          <ul className="flex flex-wrap gap-3" data-testid="badges">
+            {badges.map((b) => (
+              <li key={b.id} className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm ${b.reached ? "border-gold text-gold" : "border-line text-fg-2"}`}>
+                <Award className="size-4" aria-hidden />{b.title} · {b.reached ? t("clientChallenges.badgeReached") : t("clientChallenges.badgeFinished")}
+              </li>
+            ))}
+          </ul>
+        </CardBody></Card>
+      )}
       {!rows?.length ? <EmptyState icon={<Trophy className="size-6" aria-hidden />} title={t("clientChallenges.empty")} /> : (
         <Card><ul className="divide-y divide-line">
           {rows.map((c) => (
