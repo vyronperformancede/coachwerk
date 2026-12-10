@@ -23,11 +23,13 @@
 | Caching | Geschützte Bereiche `Cache-Control: private, no-store`, `X-Robots-Tag: noindex` |
 | Secrets | Nur über Umgebungsvariablen; `.env*` in `.gitignore`. `.env.test` enthält ausschließlich die öffentlich dokumentierten Supabase-Entwicklungsschlüssel |
 | Super-Admin | Kein pauschaler Datenzugriff (getestet) |
+| Datei-Uploads | Route `/api/files/upload`: Same-Origin-Prüfung (CSRF), Rate Limit 30/min, Rollen-/Zweck-Whitelist, Typ per Magic Bytes (Content-Type/Endung werden ignoriert), Größenlimits je Typ, Bilder via sharp neu kodiert (entfernt EXIF und eingebettete Inhalte, Pixel-Limit gegen Dekompressionsbomben), privater Bucket mit MIME-Whitelist, Storage-Policies über Metadaten (getestet) |
+| Datei-Abruf | `/api/files/[id]`: RLS-Prüfung, 120-s-Signed-URL, `no-store` |
 
 ## Offen / geplant
 
 - Verteiltes Rate Limiting (Redis/Upstash o. ä.) für Mehrinstanzbetrieb
-- Datei-Uploads: Typ-/Größenprüfung, Malware-Scan (Anbieter offen), EXIF-Entfernung, private Buckets
+- Malware-Scan für Uploads (z. B. ClamAV als eigener Dienst; Anbieter/Betrieb offen). PDFs, Audio und Video werden bis dahin nur per Typ/Größe geprüft
 - Stripe-Webhooks: Signaturprüfung, Idempotenz, Replay-Schutz (Phase 20)
 - Passkeys (Supabase-WebAuthn-Unterstützung prüfen)
 - Abhängigkeitsscans in CI (`pnpm audit`, Dependabot), Sicherheits-Audit vor Livegang

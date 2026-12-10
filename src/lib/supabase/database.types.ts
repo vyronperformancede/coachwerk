@@ -63,6 +63,230 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"checkin_answers": {
+                  Row: {
+                    "checkin_id": string,"client_id": string,"kind": Database["public"]['Enums']["checkin_question_kind"],"metric_key": string | null,"organization_id": string,"question_key": string,"value_bool": boolean | null,"value_choices": (string)[] | null,"value_number": number | null,"value_text": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "checkin_id": string,"client_id": string,"kind": Database["public"]['Enums']["checkin_question_kind"],"metric_key"?: string | null,"organization_id": string,"question_key": string,"value_bool"?: boolean | null,"value_choices"?: (string)[] | null,"value_number"?: number | null,"value_text"?: string | null
+                  }
+                  Update: {
+                    "checkin_id"?: string,"client_id"?: string,"kind"?: Database["public"]['Enums']["checkin_question_kind"],"metric_key"?: string | null,"organization_id"?: string,"question_key"?: string,"value_bool"?: boolean | null,"value_choices"?: (string)[] | null,"value_number"?: number | null,"value_text"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checkin_answers_checkin_id_fkey"
+      columns: ["checkin_id"]
+isOneToOne: false
+      referencedRelation: "checkins"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_answers_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_answers_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"checkin_attachments": {
+                  Row: {
+                    "checkin_id": string,"client_id": string,"file_id": string,"organization_id": string,"question_key": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "checkin_id": string,"client_id": string,"file_id": string,"organization_id": string,"question_key": string
+                  }
+                  Update: {
+                    "checkin_id"?: string,"client_id"?: string,"file_id"?: string,"organization_id"?: string,"question_key"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checkin_attachments_checkin_id_fkey"
+      columns: ["checkin_id"]
+isOneToOne: false
+      referencedRelation: "checkins"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_attachments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_attachments_file_id_fkey"
+      columns: ["file_id"]
+isOneToOne: false
+      referencedRelation: "files"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_attachments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"checkin_feedback": {
+                  Row: {
+                    "author_id": string | null,"body": string | null,"checkin_id": string,"client_id": string,"created_at": string,"file_id": string | null,"id": string,"kind": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"body"?: string | null,"checkin_id": string,"client_id": string,"created_at"?: string,"file_id"?: string | null,"id"?: string,"kind"?: string,"organization_id": string
+                  }
+                  Update: {
+                    "author_id"?: string | null,"body"?: string | null,"checkin_id"?: string,"client_id"?: string,"created_at"?: string,"file_id"?: string | null,"id"?: string,"kind"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checkin_feedback_checkin_id_fkey"
+      columns: ["checkin_id"]
+isOneToOne: false
+      referencedRelation: "checkins"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_feedback_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_feedback_file_id_fkey"
+      columns: ["file_id"]
+isOneToOne: false
+      referencedRelation: "files"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_feedback_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"checkin_questions": {
+                  Row: {
+                    "config": NonNullable<Json>,"help": string | null,"id": string,"key": string,"kind": Database["public"]['Enums']["checkin_question_kind"],"label": string,"metric_key": string | null,"organization_id": string,"position": number,"required": boolean,"template_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "config"?: NonNullable<Json>,"help"?: string | null,"id"?: string,"key": string,"kind": Database["public"]['Enums']["checkin_question_kind"],"label": string,"metric_key"?: string | null,"organization_id": string,"position": number,"required"?: boolean,"template_id": string
+                  }
+                  Update: {
+                    "config"?: NonNullable<Json>,"help"?: string | null,"id"?: string,"key"?: string,"kind"?: Database["public"]['Enums']["checkin_question_kind"],"label"?: string,"metric_key"?: string | null,"organization_id"?: string,"position"?: number,"required"?: boolean,"template_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checkin_questions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_questions_template_id_fkey"
+      columns: ["template_id"]
+isOneToOne: false
+      referencedRelation: "checkin_templates"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"checkin_schedules": {
+                  Row: {
+                    "active": boolean,"client_id": string,"created_at": string,"created_by": string | null,"id": string,"interval_days": number,"organization_id": string,"start_date": string,"template_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"client_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"interval_days": number,"organization_id": string,"start_date": string,"template_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"interval_days"?: number,"organization_id"?: string,"start_date"?: string,"template_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checkin_schedules_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_schedules_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_schedules_template_id_fkey"
+      columns: ["template_id"]
+isOneToOne: false
+      referencedRelation: "checkin_templates"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"checkin_templates": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"name": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"name": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"name"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checkin_templates_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"checkins": {
+                  Row: {
+                    "call_requested": boolean,"client_id": string,"client_note": string | null,"completed_at": string | null,"created_at": string,"created_by": string | null,"due_date": string,"id": string,"needs_followup": boolean,"organization_id": string,"questions": NonNullable<Json>,"reviewed_at": string | null,"reviewed_by": string | null,"schedule_id": string | null,"status": Database["public"]['Enums']["checkin_status"],"submitted_at": string | null,"template_id": string | null,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "call_requested"?: boolean,"client_id": string,"client_note"?: string | null,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"due_date": string,"id"?: string,"needs_followup"?: boolean,"organization_id": string,"questions": NonNullable<Json>,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"schedule_id"?: string | null,"status"?: Database["public"]['Enums']["checkin_status"],"submitted_at"?: string | null,"template_id"?: string | null,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "call_requested"?: boolean,"client_id"?: string,"client_note"?: string | null,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"due_date"?: string,"id"?: string,"needs_followup"?: boolean,"organization_id"?: string,"questions"?: NonNullable<Json>,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"schedule_id"?: string | null,"status"?: Database["public"]['Enums']["checkin_status"],"submitted_at"?: string | null,"template_id"?: string | null,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checkins_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkins_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkins_schedule_id_fkey"
+      columns: ["schedule_id"]
+isOneToOne: false
+      referencedRelation: "checkin_schedules"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkins_template_id_fkey"
+      columns: ["template_id"]
+isOneToOne: false
+      referencedRelation: "checkin_templates"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_group_members": {
                   Row: {
                     "client_id": string,"group_id": string,"organization_id": string
@@ -376,6 +600,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"files": {
+                  Row: {
+                    "bucket": string,"client_id": string,"created_at": string,"height": number | null,"id": string,"mime_type": string,"organization_id": string,"path": string,"purpose": Database["public"]['Enums']["file_purpose"],"size_bytes": number,"status": string,"uploaded_by": string | null,"width": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bucket"?: string,"client_id": string,"created_at"?: string,"height"?: number | null,"id": string,"mime_type": string,"organization_id": string,"path": string,"purpose": Database["public"]['Enums']["file_purpose"],"size_bytes": number,"status"?: string,"uploaded_by"?: string | null,"width"?: number | null
+                  }
+                  Update: {
+                    "bucket"?: string,"client_id"?: string,"created_at"?: string,"height"?: number | null,"id"?: string,"mime_type"?: string,"organization_id"?: string,"path"?: string,"purpose"?: Database["public"]['Enums']["file_purpose"],"size_bytes"?: number,"status"?: string,"uploaded_by"?: string | null,"width"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "files_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "files_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"food_favorites": {
                   Row: {
@@ -1327,6 +1577,9 @@ isOneToOne: false
 "estimate_1rm":
 { Args: { "p_reps": number,"p_weight": number }; Returns: number
                            },
+"generate_due_checkins":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "is_slug_available":
 { Args: { "p_slug": string }; Returns: boolean
                            },
@@ -1353,15 +1606,27 @@ isOneToOne: false
 "publish_program_version":
 { Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
                            },
+"request_checkin":
+{ Args: { "p_client": string,"p_due": string,"p_template": string }; Returns: string
+                           },
+"save_checkin_template":
+{ Args: { "p_description": string,"p_name": string,"p_org": string,"p_questions": Json,"p_template": string }; Returns: string
+                           },
 "save_nutrition_structure":
 { Args: { "p_structure": Json,"p_version": string }; Returns: undefined
                            },
 "save_program_structure":
 { Args: { "p_structure": Json,"p_version": string }; Returns: undefined
+                           },
+"submit_checkin":
+{ Args: { "p_answers": Json,"p_call_requested": boolean,"p_checkin": string,"p_final": boolean,"p_note": string }; Returns: undefined
+                           },
+"sync_due_checkins":
+{ Args: { "p_client": string }; Returns: number
                            }
           }
           Enums: {
-            "client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","food_unit": "g"|"ml","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff"
+            "checkin_question_kind": "number"|"scale"|"short_text"|"long_text"|"yes_no"|"single_choice"|"multi_choice"|"photo"|"file","checkin_status": "open"|"submitted"|"reviewed"|"completed","client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","file_purpose": "checkin"|"checkin_feedback"|"progress_photo"|"message"|"document","food_unit": "g"|"ml","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1481,7 +1746,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"food_unit": ["g", "ml"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"]
+            "checkin_question_kind": ["number", "scale", "short_text", "long_text", "yes_no", "single_choice", "multi_choice", "photo", "file"],"checkin_status": ["open", "submitted", "reviewed", "completed"],"client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"file_purpose": ["checkin", "checkin_feedback", "progress_photo", "message", "document"],"food_unit": ["g", "ml"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"]
           }
         }
 } as const

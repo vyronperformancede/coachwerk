@@ -18,18 +18,22 @@ export async function GET() {
     supabase.from("clients").select("*").eq("user_id", uid),
   ]);
   const clientIds = (clientRecords.data ?? []).map((c) => c.id);
-  const [sharedNotes, tasks] = clientIds.length
+  const [sharedNotes, tasks, checkins, checkinAnswers, checkinFeedback] = clientIds.length
     ? await Promise.all([
         supabase.from("client_notes").select("body, created_at").in("client_id", clientIds).eq("visibility", "shared"),
         supabase.from("tasks").select("title, status, due_at, created_at").in("client_id", clientIds).eq("audience", "client"),
+        supabase.from("checkins").select("id, title, questions, due_date, status, client_note, call_requested, submitted_at").in("client_id", clientIds),
+        supabase.from("checkin_answers").select("checkin_id, question_key, value_number, value_text, value_bool, value_choices").in("client_id", clientIds),
+        supabase.from("checkin_feedback").select("checkin_id, kind, body, file_id, created_at").in("client_id", clientIds),
       ])
-    : [{ data: [] }, { data: [] }];
+    : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }, { data: [] }];
   const payload = {
     exported_at: new Date().toISOString(),
     account: { id: uid, email: auth.user.email, created_at: auth.user.created_at },
     profile: profile.data, memberships: memberships.data, consents: consents.data, privacy_requests: privacy.data,
     client_records: clientRecords.data, shared_notes: sharedNotes.data, tasks: tasks.data,
-    note: "Weitere Module (Training, Ernährung, Check-ins …) werden mit ihrer Implementierung in diesen Export aufgenommen.",
+    checkins: checkins.data, checkin_answers: checkinAnswers.data, checkin_feedback: checkinFeedback.data,
+    note: "Dateien (Fotos, Anhänge) sind über ihre ID abrufbar. Training und Ernährung werden mit dem Datenschutzmodul ergänzt.",
   };
   return new NextResponse(JSON.stringify(payload, null, 2), {
     headers: {

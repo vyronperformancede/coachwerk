@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Phase 4: Check-ins (2026-12-10)
+
+### Hinzugefügt
+- Private Dateiablage (Supabase Storage) mit Metadaten-Tabelle, Typprüfung per Magic Bytes, EXIF-Entfernung, Signed URLs
+- Check-in-Vorlagen mit 9 Fragetypen und 25 vordefinierten Fragen, Standardvorlage
+- Zeitpläne je Kunde, Einzelanforderung, Eingang mit Filtern, Vergleich mit vorherigem Check-in
+- Feedback als Text, Sprachaufnahme oder Video; Aufgaben aus Check-ins; Rücksprache-Markierung
+- Kunden-App: Check-ins ausfüllen (Entwurf, Fotos, Gesprächswunsch), Historie, Feedback
+- 7 RLS-Tests, 9 Unit-Tests, E2E-Ablauf Check-in
+
 ## [Unreleased] – Phase 3: Ernährung (2026-12-10)
 
 ### Hinzugefügt

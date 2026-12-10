@@ -37,7 +37,15 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Versionen mit „Gültig ab“, Duplizieren, als Vorlage speichern, Druck-/PDF-Ansicht, Einkaufsliste für eine Woche
 - Zuweisung an Kunden (optional als individuelle Kopie), Protokollübersicht der letzten 7 Tage und Feedback im Kundenprofil
 
+## Check-ins (Coach)
+- Vorlagen mit Fragetypen Zahl, Skala, Kurztext, Freitext, Ja/Nein, Einfach-/Mehrfachauswahl, Fotos, Dateien; Pflichtfragen, Hinweise, Einheiten, Skalenbeschriftungen; 25 vordefinierte Fragen und Standardvorlage
+- Zeitpläne pro Kunde (wöchentlich, 14 oder 28 Tage, individuell; fester Wochentag), pausieren/fortsetzen, Check-in sofort anfordern
+- Eingang mit Filtern (zu prüfen, überfällig, Rücksprache, erledigt), Status offen/eingereicht/bearbeitet/abgeschlossen
+- Prüfansicht: Antworten mit Vorwert und Veränderung, Fotos im Vergleich zum vorherigen Check-in, Nachricht und Gesprächswunsch des Kunden
+- Feedback schriftlich, als Sprachaufnahme im Browser oder als Video; Aufgaben aus dem Check-in (Team oder Kunde); Rücksprache markieren
+
 ## Kunden-App
+- Check-ins: offene Check-ins auf der Startseite, mobil ausfüllen mit Fotos und Dateien, Entwurf speichern, bis zur Prüfung änderbar, Gesprächswunsch, Historie mit Coach-Feedback (Text, Audio, Video)
 - Ernährung: Tagesprotokoll nach Mahlzeiten mit Zielvergleich, Mahlzeit aus dem Plan übernehmen, Suche, Favoriten, zuletzt verwendet, Barcode-Scanner, eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten, Wasser, Wochenübersicht, Coach-Feedback, Einkaufsliste
 - Ernährungseinstellungen: Kalorien/Körpergewicht ausblenden, Präferenzen, Allergien (nur mit ausdrücklicher Einwilligung)
 - Training: heutiges Training laut Plan, Wochenübersicht, freies Training

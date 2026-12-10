@@ -12,6 +12,8 @@ PostgreSQL (Supabase). Alle Änderungen ausschließlich über `supabase/migratio
 | `20261210000400_app_rpc.sql` | RPCs: `my_permissions`, `peek_invitation`, `is_slug_available`, `coach_dashboard_stats`, `log_event` |
 | `20261210000500_training.sql` | Übungen (global/Org), Medien, Alternativen, Programme, Versionen, Wochen, Tage, Planübungen, Zuweisungen, Sessions, Sätze, persönliche Rekorde (Trigger, e1RM nach Epley), RPCs für Versionierung |
 | `20261210000510_exercise_library.sql` | 260 Bibliotheksübungen (generiert aus `supabase/seed-data/exercises/*.txt` via `scripts/build-exercise-seed.mjs`) |
+| `20261210000700_files_storage.sql` | Privater Bucket `client-files`, Tabelle `files` (Metadaten, Zweck, Status), Storage-Policies über die Metadaten |
+| `20261210000710_checkins.sql` | Check-in-Vorlagen + Fragen, Zeitpläne, Check-ins (Fragen-Snapshot, Status), Antworten, Anhänge, Feedback; RPCs `save_checkin_template`, `request_checkin`, `sync_due_checkins`, `submit_checkin`, `generate_due_checkins` (nur service_role) |
 | `20261210000600_nutrition.sql` | Lebensmittel (Org/kundeneigen, Quelle), Rezepte + Zutaten, Ernährungspläne + Versionen, Tagestypen, Mahlzeiten, Einträge (mit Alternativen), Zuweisungen, Protokoll (Nährwert-Snapshots), Wasser, Coach-Feedback, Einstellungen (Allergien nur mit Einwilligung), Favoriten, gespeicherte Mahlzeiten, RPCs für Versionierung |
 
 ```bash
@@ -33,7 +35,7 @@ supabase db push --linked   # Produktion (nach Review, siehe DEPLOYMENT.md)
 - **Indizes** auf allen Filter-/Join-Spalten (`organization_id, status`, Zuweisungen, Aufgaben nach Fälligkeit, GIN auf Tags).
 - **Audit-Log** append-only, nur über `private.write_audit` bzw. `log_event()` beschreibbar, keine Inhaltsdaten.
 
-## Entitäten (Stand Phase 3)
+## Entitäten (Stand Phase 4)
 
 Umgesetzt: Users (auth.users), Profiles, Organizations, OrganizationMembers, Roles (Enum `org_role`), Permissions,
 RolePermissions, MemberPermissionOverrides, Clients, CoachClientAssignments, ClientNotes, ClientGroups,
@@ -42,15 +44,18 @@ AuditLogs, SystemSettings, FeatureFlags, AdminAccessGrants,
 Exercises, ExerciseMedia, ExerciseAlternatives, WorkoutPrograms (inkl. Vorlagen = WorkoutTemplates), WorkoutProgramVersions,
 WorkoutWeeks, WorkoutDays, WorkoutExercises, ProgramAssignments, WorkoutSessions, WorkoutSets, PersonalRecords,
 Foods, Recipes, RecipeIngredients, NutritionPlans, NutritionPlanVersions, NutritionDays, Meals, MealItems,
-NutritionAssignments, NutritionLogs, WaterLogs, NutritionFeedback, ClientNutritionSettings, FoodFavorites, SavedMeals.
+NutritionAssignments, NutritionLogs, WaterLogs, NutritionFeedback, ClientNutritionSettings, FoodFavorites, SavedMeals,
+Files (= Attachments), CheckInTemplates, CheckInQuestions, CheckInSchedules, CheckIns, CheckInAnswers, CheckInAttachments, CheckInFeedback.
 
 Besonderheiten:
 - **Versionierung (Training/Ernährung):** Struktur wird nur in Entwürfen über `save_*_structure` ersetzt; veröffentlichte Versionen sind unveränderlich (`version_not_draft`). Kunden sehen nur veröffentlichte Versionen zugewiesener Pläne. Gültige Version für ein Datum: `program_version_on` / `nutrition_version_on`.
 - **Vergangene Daten bleiben erhalten:** Sätze und Ernährungseinträge speichern Snapshots (Übungsname, Nährwerte), Planänderungen überschreiben sie nicht.
 - **Offline-Idempotenz:** `workout_sessions`, `workout_sets`, `nutrition_logs` nutzen clientseitig erzeugte UUIDs (Upsert).
+- **Check-ins:** Fragen werden beim Erstellen als Snapshot gespeichert (Vorlagenänderungen wirken nur auf künftige Check-ins). Antworten schreibt nur der Kunde über `submit_checkin` (Validierung gegen den Snapshot: Pflicht, Typ, Wertebereich, Auswahl, eigene Dateien); das Team ändert nur Status/Rücksprache. Antworten mit `metric_key` (z. B. `weight`, `waist`) sind für das Fortschrittsmodul indiziert.
+- **Dateien:** Metadatenzeile zuerst (RLS prüft Kundenzugriff), danach Upload; Storage-Policies erlauben Lesen/Schreiben nur über passende `files`-Zeilen. Pfad `<org>/<kunde>/<zweck>/<id>.<ext>` per Check-Constraint erzwungen.
 - **Nährwerte:** pro 100 g/ml, `NULL` = unbekannt; Summen werden als unvollständig gekennzeichnet.
 
-Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md): CheckIn*, BodyMeasurements, ProgressPhotos, Goals, Habits, Activities, Conversations/Messages/Attachments,
+Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md): BodyMeasurements, ProgressPhotos, Goals, Habits, Activities, Conversations/Messages,
 Appointments/Availability, Leads, CoachingPackages/Contracts, Documents, Notifications, SubscriptionPlans/Subscriptions/
 Entitlements, Stripe*, CoachingPayments, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
 

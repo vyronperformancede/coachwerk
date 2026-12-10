@@ -303,3 +303,83 @@ test("Ernährungsplan erstellen, zuweisen und vom Kunden protokollieren", async 
   await page.getByRole("button", { name: "Speichern" }).click();
   await expect(page.getByText("Änderungen gespeichert.")).toBeVisible();
 });
+
+test("Check-in planen, mit Foto einreichen und Feedback geben", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+
+  // Standardvorlage anlegen und speichern
+  await page.goto("/app/check-ins?tab=templates");
+  await page.getByRole("button", { name: "Standardvorlage anlegen" }).first().click();
+  await expect(page.getByRole("heading", { name: "Wöchentlicher Check-in" })).toBeVisible();
+  await page.getByTestId("add-preset").selectOption({ label: "Schritte pro Tag (Durchschnitt)" });
+  await expect(page.getByTestId("question-17")).toBeVisible();
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Vorlage gespeichert.")).toBeVisible();
+
+  // Wöchentlichen Zeitplan ab heute im Kundenprofil anlegen
+  await page.goto("/app/kunden?q=Erika");
+  await page.getByRole("link", { name: /Erika Beispiel/ }).click();
+  await page.getByRole("button", { name: "Zeitplan anlegen" }).click();
+  await page.getByRole("button", { name: "Speichern" }).last().click();
+  await expect(page.getByTestId("checkin-schedules").getByText("· Wöchentlich")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Wöchentlicher Check-in ·/ })).toBeVisible();
+
+  // Kunde füllt auf dem Smartphone aus
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.getByRole("link", { name: /Wöchentlicher Check-in/ }).click();
+  await expect(page.getByRole("heading", { name: "Wöchentlicher Check-in" })).toBeVisible();
+  await page.getByRole("button", { name: "Check-in absenden" }).click();
+  await expect(page.getByText("Bitte beantworte alle Pflichtfragen.")).toBeVisible();
+  await page.getByLabel(/Körpergewicht/).fill("80.4");
+  await page.getByTestId("answer-energy").getByRole("radio", { name: "7", exact: true }).click();
+  // Synthetisches Testbild (1×1 PNG)
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==", "base64");
+  await page.getByTestId("file-photo_front").setInputFiles({ name: "front.png", mimeType: "image/png", buffer: png });
+  await expect(page.getByTestId("answer-photo_front").getByRole("button", { name: "Datei entfernen" })).toBeVisible({ timeout: 15_000 });
+  // Getarnte Datei wird abgelehnt
+  await page.getByTestId("file-photo_side").setInputFiles({ name: "fake.png", mimeType: "image/png", buffer: Buffer.from("<html><script>alert(1)</script></html>") });
+  await expect(page.getByTestId("answer-photo_side").getByText("Dieser Dateityp wird nicht unterstützt.")).toBeVisible();
+  await page.getByLabel(/Nachricht an deinen Coach/).fill("Synthetische Testnotiz");
+  await page.getByLabel("Ich wünsche mir ein kurzes Gespräch").check();
+  await page.getByRole("button", { name: "Check-in absenden" }).click();
+  await expect(page.getByText("Danke! Dein Check-in wurde eingereicht.")).toBeVisible();
+
+  // Coach prüft, vergleicht und gibt Feedback
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto("/app/check-ins");
+  await page.getByTestId("checkin-inbox").getByRole("link", { name: /Erika Beispiel/ }).click();
+  await expect(page.getByText("Synthetische Testnotiz")).toBeVisible();
+  await expect(page.getByText("Gespräch gewünscht")).toBeVisible();
+  const answers = page.getByTestId("checkin-answers");
+  await expect(answers.getByText("80,4 kg")).toBeVisible();
+  await expect(answers.getByText("7 / 10")).toBeVisible();
+  const img = answers.locator("img").first();
+  await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  await page.getByLabel("Schriftliches Feedback").fill("Gut gemacht, weiter so.");
+  await page.getByRole("button", { name: "Feedback senden" }).click();
+  await expect(page.getByTestId("feedback-list").getByText("Gut gemacht, weiter so.")).toBeVisible();
+  await expect(page.getByText("Bearbeitet").first()).toBeVisible();
+  await page.getByLabel("Titel").fill("Rückruf vereinbaren");
+  await page.getByRole("button", { name: "Anlegen" }).click();
+  await expect(page.getByText("Aufgabe angelegt.")).toBeVisible();
+  await page.getByRole("button", { name: "Abschließen" }).click();
+  await expect(page.getByText("Abgeschlossen").first()).toBeVisible();
+
+  // Kunde sieht Feedback, Check-in ist gesperrt
+  await page.context().clearCookies();
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/check-ins");
+  await page.getByRole("link", { name: /Feedback erhalten/ }).click();
+  await expect(page.getByTestId("client-feedback").getByText("Gut gemacht, weiter so.")).toBeVisible();
+  await expect(page.getByText("Dieser Check-in wurde bereits bearbeitet")).toBeVisible();
+});
