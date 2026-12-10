@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Phase 6: Gewohnheiten und Aktivitäten (2026-12-10)
+
+### Hinzugefügt
+- Gewohnheiten mit Wochentagen oder Wochenziel, Zielwerten, optionalen Serien, Pausieren, Coach-Kommentaren
+- Cardio-/Aktivitätstracking: Coach plant, Kunde erfasst oder erledigt geplante Einheiten
+- 5 RLS-Tests, 6 Unit-Tests, E2E-Ablauf
+
 ## [Unreleased] – Phase 5: Fortschritt (2026-12-10)
 
 ### Hinzugefügt

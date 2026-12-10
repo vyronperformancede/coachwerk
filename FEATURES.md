@@ -51,6 +51,11 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Fortschrittsbilder (vorne/seitlich/hinten/eigene), Vergleich nebeneinander mit synchronem Zoom oder als Vorher-Nachher-Slider, Veröffentlichungs-Einwilligung durch den Kunden
 - CSV-Export und druckbarer Bericht (PDF über den Browser)
 
+## Gewohnheiten und Cardio
+- Coach legt Gewohnheiten an (abhaken oder Zielwert, Wochentage oder x-mal pro Woche, Zeitraum, optionale Serien), pausiert, archiviert und kommentiert
+- Kunde hakt heute ab oder trägt Werte ein, sieht Wochenansicht und Kommentare; ermutigende Texte, keine Bestrafung
+- Coach plant Cardio-Einheiten mit Ziel-Dauer/-Distanz und Hinweis; Kunde trägt sie als erledigt ein, lässt sie aus oder erfasst eigene Aktivitäten (Dauer, Distanz, Geschwindigkeit, Herzfrequenz manuell, Belastungsempfinden, Schritte, Notizen)
+
 ## Kunden-App
 - Check-ins: offene Check-ins auf der Startseite, mobil ausfüllen mit Fotos und Dateien, Entwurf speichern, bis zur Prüfung änderbar, Gesprächswunsch, Historie mit Coach-Feedback (Text, Audio, Video)
 - Ernährung: Tagesprotokoll nach Mahlzeiten mit Zielvergleich, Mahlzeit aus dem Plan übernehmen, Suche, Favoriten, zuletzt verwendet, Barcode-Scanner, eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten, Wasser, Wochenübersicht, Coach-Feedback, Einkaufsliste

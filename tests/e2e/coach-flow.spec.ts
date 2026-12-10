@@ -58,7 +58,7 @@ test("Kunde anlegen, Notiz, Aufgabe und Einladung", async ({ page }, info) => {
   await page.getByLabel("Nachname").fill("Beispiel");
   await page.getByLabel(/^E-Mail/).fill(clientEmail);
   await page.getByLabel(/^Tags/).fill("Muskelaufbau, Online");
-  await page.getByRole("button", { name: "Anlegen" }).click();
+  await page.getByRole("button", { name: "Anlegen", exact: true }).click();
   await expect(page.getByText("Kunde angelegt.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Erika Beispiel" })).toBeVisible();
 
@@ -73,7 +73,7 @@ test("Kunde anlegen, Notiz, Aufgabe und Einladung", async ({ page }, info) => {
 
   await page.getByPlaceholder("Neue Aufgabe").fill("Ersten Check-in ausfüllen");
   await page.locator('select[name="audience"]').selectOption("client");
-  await page.getByRole("button", { name: "Anlegen" }).click();
+  await page.getByRole("button", { name: "Anlegen", exact: true }).click();
   await expect(page.getByText("Ersten Check-in ausfüllen")).toBeVisible();
 
   await page.getByRole("button", { name: "Zur App einladen" }).click();
@@ -369,7 +369,7 @@ test("Check-in planen, mit Foto einreichen und Feedback geben", async ({ page },
   await expect(page.getByTestId("feedback-list").getByText("Gut gemacht, weiter so.")).toBeVisible();
   await expect(page.getByText("Bearbeitet").first()).toBeVisible();
   await page.getByLabel("Titel").fill("Rückruf vereinbaren");
-  await page.getByRole("button", { name: "Anlegen" }).click();
+  await page.getByRole("button", { name: "Anlegen", exact: true }).click();
   await expect(page.getByText("Aufgabe angelegt.")).toBeVisible();
   await page.getByRole("button", { name: "Abschließen" }).click();
   await expect(page.getByText("Abgeschlossen").first()).toBeVisible();
@@ -443,4 +443,57 @@ test("Fortschritt: Messwerte, Ziel, Bilder mit Vergleich und Einwilligung", asyn
   expect(await csv.text()).toContain("weight");
   await page.getByRole("link", { name: "Bericht drucken / PDF" }).click();
   await expect(page.getByRole("heading", { name: /Fortschrittsbericht · Erika Beispiel/ })).toBeVisible();
+});
+
+test("Gewohnheiten und Cardio: Coach plant, Kunde erfasst", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto("/app/kunden?q=Erika");
+  await page.getByRole("link", { name: /Erika Beispiel/ }).click();
+
+  await page.getByRole("button", { name: "Gewohnheit anlegen" }).click();
+  const habitForm = page.locator("form", { has: page.getByLabel("Bezeichnung") });
+  await habitForm.getByLabel("Bezeichnung").fill("Spaziergang 20 Minuten");
+  await habitForm.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Gewohnheit gespeichert.")).toBeVisible();
+  await habitForm.getByLabel("Bezeichnung").fill("Schritte");
+  await habitForm.getByLabel("Art", { exact: true }).selectOption("count");
+  await habitForm.getByLabel("Zielwert", { exact: true }).fill("8000");
+  await habitForm.getByLabel("Einheit", { exact: true }).fill("Schritte");
+  await habitForm.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByTestId("coach-habits").locator(":scope > li")).toHaveCount(2);
+
+  await page.getByRole("button", { name: "Aktivität planen" }).click();
+  const actForm = page.locator("form", { has: page.getByLabel("Ziel-Dauer (min)") });
+  await actForm.getByLabel("Ziel-Dauer (min)").fill("30");
+  await actForm.getByLabel("Hinweis für den Kunden").fill("Locker im Gesprächstempo");
+  await actForm.getByRole("button", { name: "Aktivität planen" }).click();
+  await expect(page.getByText("Aktivität gespeichert.")).toBeVisible();
+
+  // Kunde (Smartphone)
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/gewohnheiten");
+  await page.getByRole("button", { name: "Spaziergang 20 Minuten: Als erledigt markieren" }).click();
+  await expect(page.getByRole("button", { name: "Spaziergang 20 Minuten: Rückgängig" })).toBeVisible();
+  await page.getByLabel("Schritte: Wert").fill("9000");
+  await page.getByTestId("client-habits").getByRole("button", { name: "Speichern" }).click();
+  await page.waitForTimeout(500);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Spaziergang 20 Minuten: Rückgängig" })).toBeVisible();
+  await expect(page.getByLabel("Schritte: Wert")).toHaveValue("9000");
+
+  await page.goto("/kunde/aktivitaeten");
+  const planned = page.getByTestId("planned-activities");
+  await expect(planned.getByText("Locker im Gesprächstempo")).toBeVisible();
+  await planned.getByRole("button", { name: "Erledigt eintragen" }).click();
+  await expect(planned.getByLabel("Dauer (min)")).toHaveValue("30");
+  await planned.getByLabel("Distanz (km)").fill("5");
+  await planned.getByRole("button", { name: "Speichern" }).click();
+  const history = page.getByTestId("activity-history");
+  await expect(history.getByText("30 min · 5 km · 10 km/h")).toBeVisible();
+  await expect(page.getByTestId("activity-week")).toContainText("1 Aktivitäten · 30 min");
 });

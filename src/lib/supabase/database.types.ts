@@ -23,7 +23,33 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "admin_access_grants": {
+            "activities": {
+                  Row: {
+                    "activity_type": string,"avg_heart_rate": number | null,"client_id": string,"coach_note": string | null,"created_at": string,"created_by": string | null,"custom_type": string | null,"distance_km": number | null,"duration_min": number | null,"id": string,"notes": string | null,"organization_id": string,"performed_on": string | null,"planned_by": string | null,"planned_date": string | null,"rpe": number | null,"status": string,"steps": number | null,"target_distance_km": number | null,"target_duration_min": number | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activity_type": string,"avg_heart_rate"?: number | null,"client_id": string,"coach_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_type"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"id": string,"notes"?: string | null,"organization_id": string,"performed_on"?: string | null,"planned_by"?: string | null,"planned_date"?: string | null,"rpe"?: number | null,"status"?: string,"steps"?: number | null,"target_distance_km"?: number | null,"target_duration_min"?: number | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "activity_type"?: string,"avg_heart_rate"?: number | null,"client_id"?: string,"coach_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_type"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"id"?: string,"notes"?: string | null,"organization_id"?: string,"performed_on"?: string | null,"planned_by"?: string | null,"planned_date"?: string | null,"rpe"?: number | null,"status"?: string,"steps"?: number | null,"target_distance_km"?: number | null,"target_duration_min"?: number | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "activities_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "activities_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"admin_access_grants": {
                   Row: {
                     "admin_id": string,"approved_by": string | null,"created_at": string,"expires_at": string,"id": string,"organization_id": string,"reason": string
                   }
@@ -731,6 +757,96 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "goals_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"habit_comments": {
+                  Row: {
+                    "author_id": string | null,"body": string,"client_id": string,"created_at": string,"habit_id": string,"id": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"body": string,"client_id": string,"created_at"?: string,"habit_id": string,"id"?: string,"organization_id": string
+                  }
+                  Update: {
+                    "author_id"?: string | null,"body"?: string,"client_id"?: string,"created_at"?: string,"habit_id"?: string,"id"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "habit_comments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "habit_comments_habit_id_fkey"
+      columns: ["habit_id"]
+isOneToOne: false
+      referencedRelation: "habits"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "habit_comments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"habit_logs": {
+                  Row: {
+                    "client_id": string,"habit_id": string,"log_date": string,"note": string | null,"organization_id": string,"updated_at": string,"value": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"habit_id": string,"log_date": string,"note"?: string | null,"organization_id": string,"updated_at"?: string,"value"?: number
+                  }
+                  Update: {
+                    "client_id"?: string,"habit_id"?: string,"log_date"?: string,"note"?: string | null,"organization_id"?: string,"updated_at"?: string,"value"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "habit_logs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "habit_logs_habit_id_fkey"
+      columns: ["habit_id"]
+isOneToOne: false
+      referencedRelation: "habits"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "habit_logs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"habits": {
+                  Row: {
+                    "archived_at": string | null,"client_id": string,"created_at": string,"created_by": string | null,"description": string | null,"end_date": string | null,"frequency": string,"id": string,"kind": string,"organization_id": string,"paused_at": string | null,"start_date": string,"streaks_enabled": boolean,"target_value": number | null,"times_per_week": number | null,"title": string,"unit": string | null,"updated_at": string,"weekdays": (number)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"client_id": string,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"end_date"?: string | null,"frequency"?: string,"id"?: string,"kind"?: string,"organization_id": string,"paused_at"?: string | null,"start_date": string,"streaks_enabled"?: boolean,"target_value"?: number | null,"times_per_week"?: number | null,"title": string,"unit"?: string | null,"updated_at"?: string,"weekdays"?: (number)[]
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"end_date"?: string | null,"frequency"?: string,"id"?: string,"kind"?: string,"organization_id"?: string,"paused_at"?: string | null,"start_date"?: string,"streaks_enabled"?: boolean,"target_value"?: number | null,"times_per_week"?: number | null,"title"?: string,"unit"?: string | null,"updated_at"?: string,"weekdays"?: (number)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "habits_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "habits_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"

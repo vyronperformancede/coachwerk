@@ -19,6 +19,7 @@ import { InvitePanel } from "./invite-panel";
 import { ClientTrainingPanel } from "@/components/training/client-training-panel";
 import { ClientNutritionPanel } from "@/components/nutrition/client-nutrition-panel";
 import { ClientCheckinPanel } from "@/components/checkins/client-checkin-panel";
+import { ClientDailyPanel } from "@/components/daily/client-daily-panel";
 
 export const metadata: Metadata = { title: "Kunde" };
 
@@ -99,6 +100,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
             <ClientNutritionPanel clientId={client.id} canManage={permissions.has("nutrition.manage")} />
           )}
           {permissions.has("checkins.manage") && <ClientCheckinPanel clientId={client.id} />}
+          {(permissions.has("training.manage") || permissions.has("nutrition.manage") || permissions.has("checkins.manage") || permissions.has("progress.view")) && (
+            <ClientDailyPanel clientId={client.id} canEdit={permissions.has("training.manage") || permissions.has("nutrition.manage") || permissions.has("checkins.manage")} />
+          )}
 
           <Card>
             <CardHeader title={t("clients.notes")} />
