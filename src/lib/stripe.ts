@@ -1,5 +1,6 @@
 import "server-only";
 import Stripe from "stripe";
+import { brand } from "@/config/brand";
 
 /**
  * Stripe-Konfiguration. Bis zur ausdrücklichen Freigabe sind ausschließlich Testschlüssel zulässig:
@@ -26,7 +27,7 @@ let client: Stripe | null = null;
 /** Stripe-Client oder null, wenn kein zulässiger Schlüssel konfiguriert ist (keine vorgetäuschte Integration). */
 export function getStripe(): Stripe | null {
   if (!stripeConfig().configured) return null;
-  client ??= new Stripe(process.env.STRIPE_SECRET_KEY!, { appInfo: { name: "VYRON Coaching Suite" }, maxNetworkRetries: 2, timeout: 20_000 });
+  client ??= new Stripe(process.env.STRIPE_SECRET_KEY!, { appInfo: { name: brand.productName }, maxNetworkRetries: 2, timeout: 20_000 });
   return client;
 }
 

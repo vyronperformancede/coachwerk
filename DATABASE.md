@@ -6,6 +6,7 @@ PostgreSQL (Supabase). Alle Änderungen ausschließlich über `supabase/migratio
 
 | Datei | Inhalt |
 |---|---|
+| `20261210000050_api_default_privileges.sql` | Standardrechte der API-Rollen in `public` wie im lokalen Stack (neue Cloud-Projekte vergeben sie nicht mehr automatisch) |
 | `20261210000100_foundation.sql` | Profile, Plattform-Admins, Organisationen, Mitglieder, Rollen/Berechtigungen, Hilfsfunktionen, Audit-Log, Einwilligungen, Datenschutzanfragen, System-Einstellungen, Feature Flags, Admin-Ausnahmezugriffe |
 | `20261210000200_permissions_seed.sql` | Berechtigungskatalog + Standardrechte je Rolle |
 | `20261210000300_clients_crm.sql` | Kunden, Zuweisungen, Notizen, Gruppen, benutzerdefinierte Felder, Einladungen, Aufgaben |

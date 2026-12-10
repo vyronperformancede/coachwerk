@@ -1,4 +1,4 @@
-# VYRON Coaching Suite (Arbeitstitel, Projektname: Coachwerk)
+# VYRON A-I-1 (Projektname: Coachwerk)
 
 Mandantenfähige Coaching-Plattform (SaaS) für Online-Coaches, Personal Trainer, Ernährungscoaches,
 Coaching-Teams und deren Kundinnen und Kunden. Teil der VYRON-Produktfamilie.
