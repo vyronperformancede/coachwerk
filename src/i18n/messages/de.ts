@@ -2196,6 +2196,7 @@ export const de = {
       message_client: "Nachricht an Kunden (Chat)",
       email_client: "E-Mail an Kunden",
       create_task: "Aufgabe für Coach erstellen",
+      wait: "Warten",
       template: "Text",
       taskTitle: "Aufgabentitel",
       dueDays: "Fällig in Tagen",

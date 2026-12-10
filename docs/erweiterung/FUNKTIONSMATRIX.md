@@ -173,8 +173,13 @@ freiwillige Befragungen (Zufriedenheit, Feedback, Abschluss/Kündigungsgrund) mi
 Auswertung (Antwortquote, Ø Bewertung, NPS). Fix: `last_activity_at` wird jetzt automatisch gepflegt.
 
 ### 20 Automatisierungen · 21 API
-20: Regeln mit Auslösern, Aktionen, Queue, Duplikatschutz, Protokoll vorhanden (V); visueller Editor, Bedingungen,
-Wartezeiten, Verzweigungen, mehrstufig, Testmodus: OFFEN. 21: OFFEN.
+20: Regeln mit Auslösern, Aktionen, Queue, Duplikatschutz, Protokoll vorhanden (V). Neu **I/T**: visueller
+Ablauf-Editor (Auslöser → Bedingungen → bis zu 12 Schritte, Reihenfolge per Pfeiltasten), Bedingungen (App-Zugang,
+Kundenstatus, Schlagwort, Gruppe, aktiver Vertrag; jeweils auch verneint), Wartezeiten (1 Stunde bis 60 Tage; Ablauf
+pausiert in der Queue und wird danach fortgesetzt, Bedingungen und Gegenstand werden dabei erneut geprüft), bedingte
+Schritte als Verzweigung („nur ausführen, wenn …“), Testmodus als Probelauf für einen Kunden (zeigt, welche Schritte
+laufen würden, sendet und speichert nichts). Hinweis: Wird ein Ablauf während einer Wartezeit umgebaut, setzt die
+laufende Ausführung beim nächsten Schritt nach Position fort. Zeitgesteuerte Ausführung braucht den Cron-Job (siehe §34/OFFEN). 21: OFFEN.
 
 ### 22–28 Coach-Websites, native Apps, Wearables, White-Label, Videotelefonie, Marktplätze
 22: Bewerbungsformulare öffentlich (V), Profilseite OFFEN. 23/24: PWA vorhanden (V), native Apps/Wearables EXT.

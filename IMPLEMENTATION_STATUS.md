@@ -96,3 +96,4 @@ Details und Status je Punkt: [docs/erweiterung/FUNKTIONSMATRIX.md](docs/erweiter
 | 4 | Gruppen-Coaching (Gruppenseite, Sammelaktionen, Termine), Community (Bereiche, Regeln, Moderation, Meldungen, Umfragen, Sperren), Challenges (Aktivitätskennzahlen, anonyme Rangliste, Erinnerungen, Abzeichen) | ✅ (Unit, RLS, E2E inkl. axe und Responsivität) |
 | 5a | Import-Assistent (CSV/Excel/JSON, Zuordnung, Vorschau, Dubletten, Fehlerbericht, Rückgängig) für Kunden, Übungen, Messwerte | ✅ (Unit, RLS, E2E inkl. axe) |
 | 5b | Ernährung erweitert: Mikronährstoffe (ohne Schätzung), Zielbereiche ± %, Rezeptimport (JSON-LD, Rechte-Bestätigung), Rezeptskalierung | ✅ (Unit, E2E inkl. axe) |
+| 6a | Automatisierungen v2: Ablauf-Editor, Bedingungen, Wartezeiten, bedingte Schritte, Testmodus (Probelauf) | ✅ (Unit, RLS, E2E inkl. axe) |

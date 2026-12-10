@@ -16,3 +16,39 @@ describe("parseActions", () => {
     expect(parseActions(getter({ act_unknown: "on" }))).toBeNull();
   });
 });
+
+import { parseFlow, splitWait, validCondition } from "./index";
+
+describe("parseFlow", () => {
+  const g = "3f1d2c4b-1a2b-4c3d-8e9f-0a1b2c3d4e5f";
+  it("liest mehrstufige Abläufe mit Wartezeit und bedingten Schritten", () => {
+    const r = parseFlow(JSON.stringify([
+      { type: "notify_client" }, { type: "wait", hours: 48 },
+      { type: "message_client", template: " Hallo ", when: { kind: "has_account", value: "true" } },
+      { type: "create_task", title: "Anrufen", dueDays: 1, when: { kind: "client_tag", value: " VIP ", negate: true } },
+    ]), JSON.stringify([{ kind: "client_group", value: g }]));
+    expect(r).toEqual({
+      steps: [
+        { type: "notify_client" }, { type: "wait", hours: 48 },
+        { type: "message_client", template: "Hallo", when: { kind: "has_account", value: "true" } },
+        { type: "create_task", title: "Anrufen", dueDays: 1, when: { kind: "client_tag", value: "VIP", negate: true } },
+      ],
+      conditions: [{ kind: "client_group", value: g }],
+    });
+  });
+  it("lehnt ungültige Abläufe ab", () => {
+    expect(parseFlow("kein json", "[]")).toBeNull();
+    expect(parseFlow(JSON.stringify([{ type: "wait", hours: 2 }]), "[]")).toBeNull();
+    expect(parseFlow(JSON.stringify([{ type: "wait", hours: 0 }, { type: "notify_coach" }]), "[]")).toBeNull();
+    expect(parseFlow(JSON.stringify([{ type: "notify_coach", when: { kind: "x", value: "1" } }]), "[]")).toBeNull();
+    expect(parseFlow(JSON.stringify([{ type: "wait", hours: 2, when: { kind: "has_account", value: "true" } }, { type: "notify_coach" }]), "[]")).toBeNull();
+    expect(parseFlow(JSON.stringify(Array.from({ length: 13 }, () => ({ type: "notify_coach" }))), "[]")).toBeNull();
+    expect(parseFlow(JSON.stringify([{ type: "notify_coach" }]), JSON.stringify([{ kind: "client_group", value: "abc" }]))).toBeNull();
+  });
+  it("prüft Bedingungen und teilt Wartezeiten", () => {
+    expect(validCondition({ kind: "client_status", value: "paused" })).toBe(true);
+    expect(validCondition({ kind: "client_status", value: "deleted" })).toBe(false);
+    expect(splitWait(72)).toEqual({ amount: 3, unit: "days" });
+    expect(splitWait(5)).toEqual({ amount: 5, unit: "hours" });
+  });
+});

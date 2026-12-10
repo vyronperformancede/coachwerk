@@ -1067,7 +1067,8 @@ test("Automatisierungen: Termin-Erinnerung per Benachrichtigung und E-Mail über
 
   await page.getByRole("link", { name: /Termin-Erinnerung/ }).click();
   await page.getByLabel("Stunden vor dem Termin").fill("168");
-  await page.getByRole("checkbox", { name: "E-Mail an Kunden" }).check();
+  await page.getByLabel("Neuer Schritt").selectOption("email_client");
+  await page.getByRole("button", { name: "Schritt hinzufügen" }).click();
   await page.getByLabel("Text").fill("Hallo {vorname}, wir sehen uns bald!");
   await page.getByRole("button", { name: "Speichern" }).click();
   await expect(page.getByText("Automatisierung gespeichert.")).toBeVisible();
