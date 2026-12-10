@@ -16,6 +16,7 @@ export async function runScheduledJobs() {
   };
   await step("checkins", async () => (await db.rpc("generate_due_checkins")).error ? "error" : "ok");
   await step("contracts", async () => (await db.rpc("process_contract_lifecycle")).error ? "error" : "ok");
+  await step("reportDrafts", async () => { const r = await db.rpc("generate_report_drafts"); return r.error ? "error" : r.data; });
   await step("enqueued", async () => { const r = await db.rpc("enqueue_automation_runs"); return r.error ? "error" : r.data; });
   await step("automations", async () => { const r = await db.rpc("process_automation_runs", { p_limit: 500 }); return r.error ? "error" : r.data; });
   await step("emails", () => sendOutbox(50));

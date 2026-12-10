@@ -10,10 +10,15 @@ import { PrintButton } from "./print-button";
 import { PeriodPicker } from "./period-picker";
 
 /** Kundenbericht (Wochen-, Monats-, Abschlussbericht) – druckoptimiert, PDF über die Browser-Druckfunktion. */
-export async function ClientReport({ report, name, basePath, period, progressPath, title }: {
+export async function ClientReport({ report, name, basePath, period, progressPath, title, sections, picker = true, children }: {
   report: ClientReportData | null; name: string; basePath: string; title: string; progressPath: string;
   period: { preset: string; from: string; to: string; today: string };
+  /** Optional: nur diese Abschnitte (training, progress, checkins, habits, nutrition, activities) */
+  sections?: readonly string[];
+  picker?: boolean;
+  children?: React.ReactNode;
 }) {
+  const show = (k: string) => !sections || sections.includes(k);
   const { t, locale } = await getT();
   const n = (v: number | null | undefined, d = 0) => (v == null ? "–" : formatNumber(v, locale, d));
   const kg = (v: number | null | undefined, d = 1) => (v == null ? "–" : t("reports.client.kg", { value: n(v, d) }));
@@ -28,9 +33,11 @@ export async function ClientReport({ report, name, basePath, period, progressPat
         </div>
         <PrintButton label={t("reports.print")} />
       </header>
-      <PeriodPicker basePath={basePath} presets={["7", "30", "gesamt"]} labelPrefix="reports.client.presets" current={period.preset} from={period.from} to={period.to} t={t} />
+      {children}
+      {picker && <PeriodPicker basePath={basePath} presets={["7", "30", "gesamt"]} labelPrefix="reports.client.presets" current={period.preset} from={period.from} to={period.to} t={t} />}
       {!report ? <Alert tone="danger">{t("reports.error")}</Alert> : (
         <>
+          {show("training") && (
           <section className="break-inside-avoid space-y-3" aria-labelledby="cr-training">
             <h2 id="cr-training" className="text-lg font-semibold">{t("reports.client.training")}</h2>
             {report.training.sessions === 0 ? <p className="text-sm text-fg-3">{t("reports.client.noTraining")}</p> : (
@@ -100,7 +107,9 @@ export async function ClientReport({ report, name, basePath, period, progressPat
               </>
             )}
           </section>
+          )}
 
+          {show("progress") && (
           <section className="break-inside-avoid space-y-2" aria-labelledby="cr-weight">
             <h2 id="cr-weight" className="text-lg font-semibold">{t("reports.client.weight")}</h2>
             {report.weight.count === 0 || report.weight.first == null || report.weight.last == null
@@ -111,7 +120,9 @@ export async function ClientReport({ report, name, basePath, period, progressPat
                 })}</p>}
             <Link href={progressPath} className="text-sm text-gold hover:underline print:hidden">{t("reports.client.progressLink")}</Link>
           </section>
+          )}
 
+          {show("checkins") && (
           <section className="break-inside-avoid space-y-2" aria-labelledby="cr-checkins">
             <h2 id="cr-checkins" className="text-lg font-semibold">{t("reports.client.checkins")}</h2>
             <p className="text-sm text-fg-2">{t("reports.client.checkinSummary", { submitted: report.checkins.submitted, due: report.checkins.due })}</p>
@@ -121,7 +132,9 @@ export async function ClientReport({ report, name, basePath, period, progressPat
               </ul>
             )}
           </section>
+          )}
 
+          {show("habits") && (
           <section className="break-inside-avoid space-y-2" aria-labelledby="cr-habits">
             <h2 id="cr-habits" className="text-lg font-semibold">{t("reports.client.habits")}</h2>
             {report.habits.length === 0 ? <p className="text-sm text-fg-3">{t("reports.client.noHabits")}</p> : (
@@ -130,7 +143,9 @@ export async function ClientReport({ report, name, basePath, period, progressPat
               </ul>
             )}
           </section>
+          )}
 
+          {show("nutrition") && (
           <section className="break-inside-avoid space-y-2" aria-labelledby="cr-nutrition">
             <h2 id="cr-nutrition" className="text-lg font-semibold">{t("reports.client.nutrition")}</h2>
             <div className="grid gap-3 sm:grid-cols-4">
@@ -141,7 +156,9 @@ export async function ClientReport({ report, name, basePath, period, progressPat
             </div>
             <p className="text-xs text-fg-3">{t("reports.client.nutritionNote")}</p>
           </section>
+          )}
 
+          {show("activities") && (
           <section className="break-inside-avoid space-y-2" aria-labelledby="cr-activities">
             <h2 id="cr-activities" className="text-lg font-semibold">{t("reports.client.activities")}</h2>
             {report.activities.count === 0 ? <p className="text-sm text-fg-3">{t("reports.client.noActivities")}</p> : (
@@ -153,6 +170,7 @@ export async function ClientReport({ report, name, basePath, period, progressPat
               </>
             )}
           </section>
+          )}
         </>
       )}
     </article>

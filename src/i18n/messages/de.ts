@@ -155,6 +155,11 @@ export const de = {
     },
   },
   nav: {
+    weeklyReports: "Wochenberichte",
+    retention: "Kundenbindung",
+    assessments: "Leistungstests",
+    roadmap: "Roadmap",
+    feedback: "Feedback",
     dashboard: "Dashboard",
     clients: "Kunden",
     leads: "Interessenten",
@@ -2107,6 +2112,8 @@ export const de = {
         coaching_completed: "Dein Coaching ist abgeschlossen.",
         invitation_pending: "Deine Einladung wartet.",
         client_inactive: "Wir haben länger nichts von dir gehört.",
+        report_sent: "Dein Coach hat dir einen neuen Bericht geschickt.",
+        survey_request: "Dein Coach bittet um dein Feedback (freiwillig).",
       },
       coach: {
         checkin_due: "Check-in von {name} ist heute fällig.",
@@ -2121,6 +2128,7 @@ export const de = {
         invitation_pending: "{name} hat die Einladung noch nicht angenommen.",
         client_inactive: "{name} war länger nicht aktiv.",
         client_assigned: "Dir wurde {name} zur Betreuung übergeben.",
+        report_draft: "Neuer Berichtsentwurf für {name} wartet auf deine Freigabe.",
       },
       message: { new: "Neue Nachricht in einer Unterhaltung." },
       support: { reply: "Neue Antwort auf deine Support-Anfrage." },
