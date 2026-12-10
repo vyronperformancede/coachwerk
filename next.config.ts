@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import pkg from "./package.json";
+
+// Versionsinformationen (zur Build-Zeit eingebettet; dienen auch als Cache-Version des Service Workers)
+const buildTime = new Date().toISOString();
 
 const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
@@ -11,6 +15,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: { NEXT_PUBLIC_APP_VERSION: pkg.version, NEXT_PUBLIC_BUILD_TIME: buildTime },
   reactStrictMode: true,
   experimental: { serverActions: { bodySizeLimit: "2mb" } },
   turbopack: {

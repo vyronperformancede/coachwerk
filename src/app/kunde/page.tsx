@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { InstallHint } from "@/components/pwa/install-hint";
 import { ClipboardCheck, Dumbbell, ListTodo, Play, Salad, Scale } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
@@ -114,6 +115,7 @@ export default async function ClientHome() {
         <h1 className="text-2xl font-semibold tracking-tight">{t("client.welcome", { name: firstName })}</h1>
         <p className="mt-1 text-sm text-fg-2">{t("client.yourCoach", { org: membership.organizationName })}</p>
       </div>
+      <InstallHint />
 
       {pendingContract && (
         <Link href={`/kunde/vertrag/${pendingContract.id}`} className="flex min-h-12 items-center rounded-[var(--radius-card)] border border-warning/40 bg-warning/10 px-5 py-3 text-sm hover:border-warning">

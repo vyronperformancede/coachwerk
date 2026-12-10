@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] – Phase 27: PWA und Benachrichtigungen (2026-12-10)
+
+### Hinzugefügt
+- Service Worker mit Offline-Seite, automatischer Update-Erkennung und Versionsanzeige
+- Installationshinweis für Android und iOS
+- Web-Push-Benachrichtigungen (VAPID) mit generischen Texten, je Gerät aktivierbar
+- Benachrichtigungseinstellungen je Kategorie (E-Mail, Push) und persönliche Ruhezeiten mit Zeitzone
+- In-App-Hinweis bei neuen Chat-Nachrichten (ohne Inhalt)
+- 6 RLS-Tests, E2E-Ablauf PWA und Einstellungen
+
+### Sicherheit/Datenschutz
+- Service Worker speichert keine Seiten oder Nutzerdaten; Push-Abo des Geräts wird beim Abmelden entfernt
+
 ## [Unreleased] – Phase 26: Super-Admin-Bereich (2026-12-10)
 
 ### Hinzugefügt

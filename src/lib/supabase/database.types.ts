@@ -1797,6 +1797,20 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"notification_preferences": {
+                  Row: {
+                    "channels": NonNullable<Json>,"quiet_enabled": boolean,"quiet_end": string,"quiet_start": string,"timezone": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channels"?: NonNullable<Json>,"quiet_enabled"?: boolean,"quiet_end"?: string,"quiet_start"?: string,"timezone"?: string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "channels"?: NonNullable<Json>,"quiet_enabled"?: boolean,"quiet_end"?: string,"quiet_start"?: string,"timezone"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"notifications": {
                   Row: {
                     "category": string,"created_at": string,"dedupe_key": string | null,"id": string,"link": string | null,"organization_id": string | null,"params": NonNullable<Json>,"read_at": string | null,"type_key": string,"user_id": string
@@ -2300,6 +2314,40 @@ isOneToOne: false
       referencedRelation: "organizations"
       referencedColumns: ["id"]
     }
+                  ]
+                },"push_outbox": {
+                  Row: {
+                    "attempts": number,"created_at": string,"id": string,"next_attempt_at": string,"notification_id": string,"sent_at": string | null,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"created_at"?: string,"id"?: string,"next_attempt_at"?: string,"notification_id": string,"sent_at"?: string | null,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "attempts"?: number,"created_at"?: string,"id"?: string,"next_attempt_at"?: string,"notification_id"?: string,"sent_at"?: string | null,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "push_outbox_notification_id_fkey"
+      columns: ["notification_id"]
+isOneToOne: true
+      referencedRelation: "notifications"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"push_subscriptions": {
+                  Row: {
+                    "auth_secret": string,"created_at": string,"device_label": string | null,"endpoint": string,"failure_count": number,"id": string,"last_success_at": string | null,"p256dh": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth_secret": string,"created_at"?: string,"device_label"?: string | null,"endpoint": string,"failure_count"?: number,"id"?: string,"last_success_at"?: string | null,"p256dh": string,"user_id": string
+                  }
+                  Update: {
+                    "auth_secret"?: string,"created_at"?: string,"device_label"?: string | null,"endpoint"?: string,"failure_count"?: number,"id"?: string,"last_success_at"?: string | null,"p256dh"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"recipe_ingredients": {
                   Row: {
@@ -2843,6 +2891,11 @@ isOneToOne: false
               "attempts": number,"body": string,"email": string,"id": string,"locale": string,"subject_key": string,"subject_params": Json
             }[]
                            },
+"claim_push_outbox":
+{ Args: { "p_limit"?: number }; Returns: {
+              "category": string,"id": string,"link": string,"locale": string,"subscriptions": Json,"user_id": string
+            }[]
+                           },
 "client_cancel_appointment":
 { Args: { "p_id": string,"p_reason"?: string }; Returns: undefined
                            },
@@ -2857,6 +2910,9 @@ isOneToOne: false
                            },
 "complete_email":
 { Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
+                           },
+"complete_push":
+{ Args: { "p_delivered"?: (string)[],"p_gone"?: (string)[],"p_id": string,"p_ok": boolean }; Returns: undefined
                            },
 "contract_cancel_date":
 { Args: { "p_contract": string,"p_on"?: string }; Returns: string
@@ -3000,6 +3056,9 @@ isOneToOne: false
                            },
 "record_refund":
 { Args: { "p_amount_cents": number,"p_payment": string }; Returns: undefined
+                           },
+"register_push_subscription":
+{ Args: { "p_auth": string,"p_endpoint": string,"p_label"?: string,"p_p256dh": string }; Returns: undefined
                            },
 "remove_conversation_member":
 { Args: { "p_conv": string,"p_user": string }; Returns: undefined

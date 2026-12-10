@@ -4,6 +4,7 @@ import "./globals.css";
 import { brand } from "@/config/brand";
 import { getLocale, getMessages } from "@/i18n/server";
 import { I18nProvider } from "@/i18n/client";
+import { PwaProvider } from "@/components/pwa/pwa-provider";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
 
@@ -34,6 +35,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full bg-bg text-fg">
         <I18nProvider messages={messages} locale={locale}>
           {children}
+          <PwaProvider />
         </I18nProvider>
       </body>
     </html>

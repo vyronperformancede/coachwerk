@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
+import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile, requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -39,6 +40,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
           <CardHeader title={t("billing.title")} description={t("billing.subtitle")} action={<ButtonLink href="/app/einstellungen/abo" variant="secondary" size="sm">{t("billing.link")}</ButtonLink>} />
         </Card>
       )}
+      {profile && <NotificationAndAppSettings userId={profile.id} />}
       <Card>
         <CardHeader title={t("auth.mfa.title")} />
         <CardBody><MfaPanel /></CardBody>

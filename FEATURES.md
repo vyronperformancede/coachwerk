@@ -85,6 +85,11 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Abo-Seite mit Nutzung, Checkout und Kundenportal über Stripe (derzeit nur Testmodus, Preise noch nicht festgelegt), Rechnungen
 - Super-Admin: Tarife, Limits, Funktionen und Preise pflegen
 
+## App und Benachrichtigungen
+- Als App auf dem Startbildschirm installierbar (Android, iOS), Offline-Seite, automatische Updates
+- Push-Benachrichtigungen je Gerät, Benachrichtigungseinstellungen je Bereich (E-Mail, Push) und Ruhezeiten
+- Hinweis bei neuen Nachrichten – ohne Inhalte
+
 ## Plattformverwaltung (Super-Admin, nur mit 2FA)
 - Kennzahlen der Plattform, Organisationen und Benutzer suchen, sperren und entsperren (mit Begründung)
 - Individuelle Limits und Zusatzfunktionen je Organisation

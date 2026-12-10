@@ -26,6 +26,7 @@ PostgreSQL (Supabase). Alle Änderungen ausschließlich über `supabase/migratio
 | `20261210001700_library.sql` | Bibliothek: Einträge, Zielgruppen, Versionen, Lesebestätigungen; Dateien mit Bibliotheksbezug |
 | `20261210001800_reporting.sql` | Kundenstatusverlauf, RPCs `org_report`, `client_report` |
 | `20261210001900_admin.sql` | `is_super_admin` mit aal2, Admin-Lesezugriff auf Audit-Log/Datenschutzanfragen, `error_events`, Systemhinweise (`system_notice`), Audit-Trigger für Systemeinstellungen/Feature Flags/Sonderregelungen, RPCs `admin_platform_stats`, `admin_list_organizations`, `admin_set_organization_status`, `admin_list_users`, `admin_set_user_lock`, `admin_system_status`, `my_account_locked` |
+| `20261210002000_notifications_push.sql` | Benachrichtigungseinstellungen (Kanäle je Kategorie, Ruhezeiten, Zeitzone), Push-Abonnements, Push-Warteschlange; RPCs `register_push_subscription`, `claim_push_outbox`/`complete_push` (nur service_role); Trigger: Benachrichtigung → Push, E-Mail-Einstellungen, neue Chat-Nachricht → Benachrichtigung, gelesen → erledigt |
 | `20261210000600_nutrition.sql` | Lebensmittel (Org/kundeneigen, Quelle), Rezepte + Zutaten, Ernährungspläne + Versionen, Tagestypen, Mahlzeiten, Einträge (mit Alternativen), Zuweisungen, Protokoll (Nährwert-Snapshots), Wasser, Coach-Feedback, Einstellungen (Allergien nur mit Einwilligung), Favoriten, gespeicherte Mahlzeiten, RPCs für Versionierung |
 
 ```bash

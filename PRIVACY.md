@@ -39,6 +39,7 @@ ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 - Verträge: Kunden sehen nur eigene, versendete Verträge; Entwürfe bleiben intern. Die digitale Bestätigung speichert Zeitpunkt, Nutzerkonto und Prüfsumme, keine IP-Adresse
 - Datenexport enthält Check-ins, Antworten und Feedback
 - Open Food Facts: übertragen wird nur der Barcode bzw. Suchbegriff (serverseitig, ohne Personenbezug). Datenquelle wird angezeigt (ODbL-Hinweis)
+- Benachrichtigungen: Push-Texte und E-Mail-Betreffe sind generisch (keine Namen, Inhalte oder Gesundheitsdaten); Nutzer wählen E-Mail/Push je Kategorie und Ruhezeiten selbst; Push-Abos werden beim Abmelden und bei Ablauf entfernt. Push-Dienste der Browser-Hersteller (Google, Apple, Mozilla, Microsoft) erhalten nur verschlüsselte, generische Nachrichten – in die Unterauftragnehmer-/Empfängerdokumentation aufnehmen ⚖️
 
 ## Offen
 
@@ -46,7 +47,6 @@ ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 - Löschung verwaister Dateien (hochgeladen, aber nie eingereicht) per Job – gilt auch für Chat-Anhänge und für Speicherobjekte gelöschter Kunden/Unterhaltungen
 - Aufbewahrungsfrist für nicht umgewandelte Interessenten festlegen und automatisch löschen ⚖️
 - Nachrichten in den JSON-Datenexport aufnehmen; Aufbewahrungsfristen für Chats festlegen ⚖️
-- Push-/E-Mail-Benachrichtigungen ohne Nachrichteninhalt (nur „Neue Nachricht“) mit Phase 22/27
 
 - Einwilligungsabfrage für Gesundheitsdaten im Kunden-Onboarding (Anamnese-Modul)
 - ⚖️ Open-Food-Facts-Lizenz (ODbL, Share-Alike für abgeleitete Datenbanken) vor Produktivbetrieb prüfen: übernommene Produkte werden organisationsintern gespeichert

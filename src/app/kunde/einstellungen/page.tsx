@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
+import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { getProfile, requireClient } from "@/server/auth";
 import { loadMyReferral, loadOrgSlug } from "@/server/leads";
 import { publicEnv } from "@/lib/env";
@@ -26,6 +27,7 @@ export default async function ClientSettingsPage() {
           <code className="break-all text-sm text-gold">{referralUrl}</code><CopyLinkButton url={referralUrl} />
         </CardBody></Card>
       )}
+      {profile && <NotificationAndAppSettings userId={profile.id} />}
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><MfaPanel /></CardBody></Card>
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
     </div>

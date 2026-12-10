@@ -199,6 +199,38 @@ test("Super-Admin: 2FA-Pflicht, Organisationen, Benutzersperre und Ankündigung"
   }
 });
 
+test("PWA: Manifest, Service Worker, Offline-Seite und Benachrichtigungseinstellungen", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  const manifest = await page.request.get("/manifest.webmanifest");
+  expect(manifest.ok()).toBe(true);
+  expect((await manifest.json()).display).toBe("standalone");
+  const sw = await page.request.get("/sw.js");
+  expect(sw.headers()["content-type"]).toContain("javascript");
+  expect(sw.headers()["cache-control"]).toContain("no-store");
+  const swText = await sw.text();
+  expect(swText).toContain('addEventListener("push"');
+  expect(swText).not.toMatch(/\/api\/|\/kunde|\/app\//); // keine geschützten Inhalte im Cache
+  await page.goto("/offline");
+  await expect(page.getByRole("heading", { name: "Keine Internetverbindung" })).toBeVisible();
+
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app/);
+  // Service Worker wird registriert und übernimmt die Seite
+  await page.goto("/app");
+  expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).active?.scriptURL ?? "")).toContain("/sw.js");
+  await page.goto("/app/einstellungen#benachrichtigungen");
+  const form = page.getByRole("form", { name: "Benachrichtigungen" });
+  await form.getByRole("checkbox", { name: "Nachrichten: E-Mail" }).uncheck();
+  await form.getByLabel("Ruhezeiten (keine Push-Nachrichten und E-Mails)").check();
+  await form.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Einstellungen gespeichert.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("form", { name: "Benachrichtigungen" }).getByRole("checkbox", { name: "Nachrichten: E-Mail" })).not.toBeChecked();
+  // Ohne VAPID-Schlüssel: ehrlicher Hinweis statt Scheinfunktion
+  await expect(page.getByText("Push-Benachrichtigungen sind auf der Plattform noch nicht eingerichtet.")).toBeVisible();
+  await expect(page.getByText(/^Version: /)).toBeVisible();
+});
+
 test("Geschützte Bereiche erfordern Anmeldung", async ({ page }) => {
   await page.goto("/app");
   await expect(page).toHaveURL(/\/login\?next=%2Fapp/);

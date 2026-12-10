@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
+import { unsubscribePushBeforeLogout } from "@/components/pwa/push-toggle";
 import { ArrowLeft, BarChart3, Building2, Lock, ScrollText, Bell, BookOpen, Workflow, CreditCard, Wallet, FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, TrendingUp, UserPlus, Users, UsersRound, X } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Logo } from "@/components/brand/logo";
@@ -115,7 +116,15 @@ export function AppShell({
         <div className="flex items-center gap-3 px-2 py-2">
           <Avatar name={userName} size={32} />
           <span className="min-w-0 flex-1 truncate text-sm">{userName}</span>
-          <form action="/auth/signout" method="post">
+          <form action="/auth/signout" method="post" onSubmit={async (e) => {
+            // Push-Abo dieses Geräts serverseitig entfernen, danach regulär abmelden (Clear-Site-Data leert den Browser-Speicher)
+            const form = e.currentTarget;
+            if (form.dataset.ready) return;
+            e.preventDefault();
+            await unsubscribePushBeforeLogout();
+            form.dataset.ready = "1";
+            form.requestSubmit();
+          }}>
             <button type="submit" className="flex size-11 items-center justify-center rounded-lg text-fg-2 hover:bg-surface hover:text-fg" title={t("auth.logout")}>
               <LogOut className="size-[18px]" aria-hidden />
               <span className="sr-only">{t("auth.logout")}</span>
