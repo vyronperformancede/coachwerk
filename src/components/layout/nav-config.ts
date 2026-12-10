@@ -27,6 +27,7 @@ export const clientNav: NavItem[] = [
   { href: "/kunde", label: "nav.home", icon: "Home" },
   { href: "/kunde/training", label: "nav.workout", icon: "Dumbbell" },
   { href: "/kunde/ernaehrung", label: "nav.nutrition", icon: "Salad" },
+  { href: "/kunde/fortschritt", label: "nav.progress", icon: "TrendingUp" },
   { href: "/kunde/check-ins", label: "nav.checkins", icon: "ClipboardCheck" },
   { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings" },
 ];

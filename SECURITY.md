@@ -14,7 +14,7 @@
 | Sitzungen | httpOnly-Cookies (@supabase/ssr), Refresh im Proxy; Logout per POST + `Clear-Site-Data` |
 | Open Redirect | `safeNext()` erlaubt nur relative interne Pfade |
 | Account-Enumeration | Registrierung/Reset geben keine Auskunft über existierende Adressen |
-| Rate Limiting | Login, Registrierung, Reset, 2FA (In-Memory pro Instanz) + Supabase-Auth-Limits |
+| Rate Limiting | Login (30/min je IP, 10/15 min je Konto), Registrierung, Reset, 2FA (In-Memory pro Instanz) + Supabase-Auth-Limits |
 | XSS | React-Escaping, keine `dangerouslySetInnerHTML` außer JSON-LD (escaped), CSP mit Nonce + `strict-dynamic` |
 | Header | HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP |
 | SQL-Injection | Nur parametrisierte Abfragen (PostgREST/RPC); Suchbegriffe für PostgREST-Filter bereinigt |

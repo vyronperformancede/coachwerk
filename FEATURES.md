@@ -44,6 +44,13 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Prüfansicht: Antworten mit Vorwert und Veränderung, Fotos im Vergleich zum vorherigen Check-in, Nachricht und Gesprächswunsch des Kunden
 - Feedback schriftlich, als Sprachaufnahme im Browser oder als Video; Aufgaben aus dem Check-in (Team oder Kunde); Rücksprache markieren
 
+## Fortschritt (Coach und Kunde)
+- Messwerte: Gewicht, Körperfett (mit Messmethode), Größe, Umfänge, Schlaf, Schritte, eigene Messwerte; Wasser und Trainingseinheiten aus den Protokollen; Körpermaße aus Check-ins automatisch übernommen
+- Verlaufsdiagramm mit Zeitraum (30 Tage bis Gesamt), Tag/Woche/Monat/Jahr, gleitendem Durchschnitt, Zielverlauf und Tooltip; aktuelle Werte und Veränderung
+- Ziele mit Fortschritt, als erreicht markieren oder beenden
+- Fortschrittsbilder (vorne/seitlich/hinten/eigene), Vergleich nebeneinander mit synchronem Zoom oder als Vorher-Nachher-Slider, Veröffentlichungs-Einwilligung durch den Kunden
+- CSV-Export und druckbarer Bericht (PDF über den Browser)
+
 ## Kunden-App
 - Check-ins: offene Check-ins auf der Startseite, mobil ausfüllen mit Fotos und Dateien, Entwurf speichern, bis zur Prüfung änderbar, Gesprächswunsch, Historie mit Coach-Feedback (Text, Audio, Video)
 - Ernährung: Tagesprotokoll nach Mahlzeiten mit Zielvergleich, Mahlzeit aus dem Plan übernehmen, Suche, Favoriten, zuletzt verwendet, Barcode-Scanner, eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten, Wasser, Wochenübersicht, Coach-Feedback, Einkaufsliste

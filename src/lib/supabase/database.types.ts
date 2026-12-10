@@ -63,6 +63,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"body_measurements": {
+                  Row: {
+                    "checkin_id": string | null,"client_id": string,"created_at": string,"created_by": string | null,"id": string,"measured_on": string,"metric_key": string,"organization_id": string,"source": string,"source_note": string | null,"value": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "checkin_id"?: string | null,"client_id": string,"created_at"?: string,"created_by"?: string | null,"id": string,"measured_on": string,"metric_key": string,"organization_id": string,"source"?: string,"source_note"?: string | null,"value": number
+                  }
+                  Update: {
+                    "checkin_id"?: string | null,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"measured_on"?: string,"metric_key"?: string,"organization_id"?: string,"source"?: string,"source_note"?: string | null,"value"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "body_measurements_checkin_id_fkey"
+      columns: ["checkin_id"]
+isOneToOne: false
+      referencedRelation: "checkins"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "body_measurements_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "body_measurements_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"checkin_answers": {
                   Row: {
                     "checkin_id": string,"client_id": string,"kind": Database["public"]['Enums']["checkin_question_kind"],"metric_key": string | null,"organization_id": string,"question_key": string,"value_bool": boolean | null,"value_choices": (string)[] | null,"value_number": number | null,"value_text": string | null
@@ -679,6 +711,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"goals": {
+                  Row: {
+                    "client_id": string,"created_at": string,"created_by": string | null,"id": string,"metric_key": string,"note": string | null,"organization_id": string,"start_date": string,"start_value": number | null,"status": string,"target_date": string | null,"target_value": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"metric_key": string,"note"?: string | null,"organization_id": string,"start_date": string,"start_value"?: number | null,"status"?: string,"target_date"?: string | null,"target_value": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"metric_key"?: string,"note"?: string | null,"organization_id"?: string,"start_date"?: string,"start_value"?: number | null,"status"?: string,"target_date"?: string | null,"target_value"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "goals_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "goals_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"invitations": {
                   Row: {
                     "accepted_at": string | null,"accepted_by": string | null,"client_id": string | null,"created_at": string,"email": string,"expires_at": string,"id": string,"invited_by": string | null,"organization_id": string,"reminder_sent_at": string | null,"revoked_at": string | null,"role": Database["public"]['Enums']["org_role"],"token_hash": string
@@ -1150,6 +1208,58 @@ isOneToOne: false
       columns: ["program_id"]
 isOneToOne: false
       referencedRelation: "workout_programs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"progress_metric_definitions": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"higher_is_better": boolean | null,"id": string,"key": string,"label": string,"organization_id": string,"unit": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"higher_is_better"?: boolean | null,"id"?: string,"key": string,"label": string,"organization_id": string,"unit"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"higher_is_better"?: boolean | null,"id"?: string,"key"?: string,"label"?: string,"organization_id"?: string,"unit"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "progress_metric_definitions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"progress_photos": {
+                  Row: {
+                    "client_id": string,"created_at": string,"created_by": string | null,"custom_label": string | null,"file_id": string,"id": string,"organization_id": string,"publication_consent_at": string | null,"taken_on": string,"view": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"created_by"?: string | null,"custom_label"?: string | null,"file_id": string,"id"?: string,"organization_id": string,"publication_consent_at"?: string | null,"taken_on": string,"view": string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"created_by"?: string | null,"custom_label"?: string | null,"file_id"?: string,"id"?: string,"organization_id"?: string,"publication_consent_at"?: string | null,"taken_on"?: string,"view"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "progress_photos_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "progress_photos_file_id_fkey"
+      columns: ["file_id"]
+isOneToOne: true
+      referencedRelation: "files"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "progress_photos_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
       referencedColumns: ["id"]
     }
                   ]

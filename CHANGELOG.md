@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] – Phase 5: Fortschritt (2026-12-10)
+
+### Hinzugefügt
+- Messwerte (inkl. eigener Messwerte), automatische Übernahme von Körpermaßen aus Check-ins
+- Verlaufsdiagramm mit Zeiträumen, Tag/Woche/Monat/Jahr, gleitendem Durchschnitt und Zielverlauf
+- Ziele, CSV-Export, Druckbericht
+- Fortschrittsbilder mit Vergleich (nebeneinander mit synchronem Zoom, Slider) und Veröffentlichungs-Einwilligung
+- 5 RLS-Tests, 6 Unit-Tests, E2E-Ablauf Fortschritt
+
+### Geändert
+- Login-Rate-Limit zweistufig: 30/min pro IP und 10/15 min pro Konto
+
 ## [Unreleased] – Phase 4: Check-ins (2026-12-10)
 
 ### Hinzugefügt

@@ -10,9 +10,11 @@ import type { ActionState } from "@/lib/action-state";
 
 export async function loginAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const ip = await clientIp();
-  if (!rateLimit(`login:${ip}`, 10, 60_000)) return { error: "errors.rateLimited" };
+  // Zwei Ebenen: pro IP (geteilte Anschlüsse, z. B. Studio-WLAN) und pro Konto (gezieltes Durchprobieren)
+  if (!rateLimit(`login:${ip}`, 30, 60_000)) return { error: "errors.rateLimited" };
   const parsed = loginSchema.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!parsed.success) return { error: "errors.invalidCredentials", data: { email: String(form.get("email") ?? "") } };
+  if (!rateLimit(`login:acct:${parsed.data.email.toLowerCase()}`, 10, 15 * 60_000)) return { error: "errors.rateLimited" };
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);

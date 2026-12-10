@@ -383,3 +383,64 @@ test("Check-in planen, mit Foto einreichen und Feedback geben", async ({ page },
   await expect(page.getByTestId("client-feedback").getByText("Gut gemacht, weiter so.")).toBeVisible();
   await expect(page.getByText("Dieser Check-in wurde bereits bearbeitet")).toBeVisible();
 });
+
+test("Fortschritt: Messwerte, Ziel, Bilder mit Vergleich und Einwilligung", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  const todayIso = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+  const daysAgo = (n: number) => new Date(Date.parse(`${todayIso}T12:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10);
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==", "base64");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/fortschritt");
+  // Gewicht aus dem eingereichten Check-in wurde übernommen
+  const entries = page.getByTestId("progress-entries");
+  await expect(entries.getByText("Check-in")).toBeVisible();
+  await expect(entries.getByText("80,4 kg")).toBeVisible();
+  await page.getByLabel("Datum").fill(daysAgo(10));
+  await page.getByLabel("Wert (kg)").fill("82");
+  await page.getByRole("button", { name: "Messwert erfassen" }).click();
+  await expect(page.getByText("Messwert gespeichert.")).toBeVisible();
+  await expect(entries.getByText("82 kg")).toBeVisible();
+  await expect(page.getByTestId("progress-summary").getByText("80,4 kg")).toBeVisible();
+
+  await page.getByRole("button", { name: "Ziel festlegen" }).click();
+  await page.getByLabel("Zielwert").fill("78");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Ziel gespeichert.")).toBeVisible();
+  await expect(page.getByTestId("goals").getByText(/Körpergewicht: 78 kg/)).toBeVisible();
+
+  // Zwei Fortschrittsbilder (vorne) für den Vergleich
+  for (const d of [daysAgo(30), todayIso]) {
+    await page.getByLabel("Aufgenommen am").fill(d);
+    await page.getByTestId("progress-photo-input").setInputFiles({ name: "p.png", mimeType: "image/png", buffer: png });
+    await expect(page.getByText("Bild gespeichert.")).toBeVisible({ timeout: 15_000 });
+  }
+  // Check-in-Foto (vorne) + zwei eigene Bilder
+  await expect(page.getByTestId("photo-gallery").locator("li")).toHaveCount(3);
+  const compare = page.getByTestId("photo-compare");
+  await compare.getByRole("button", { name: "Vorher-Nachher-Slider" }).click();
+  await expect(compare.getByRole("slider", { name: "Trennlinie verschieben" })).toBeVisible();
+  await page.getByRole("button", { name: "Veröffentlichung erlauben" }).first().click();
+  await expect(page.getByRole("button", { name: "Erlaubnis widerrufen" })).toBeVisible();
+
+  // Coach sieht Verlauf, Einwilligungsstatus, Bericht und CSV
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto("/app/kunden?q=Erika");
+  await page.getByRole("link", { name: /Erika Beispiel/ }).click();
+  await page.getByRole("link", { name: "Fortschritt ansehen" }).click();
+  await expect(page.getByRole("heading", { name: /Fortschritt von Erika Beispiel/ })).toBeVisible();
+  await expect(page.getByTestId("progress-summary").getByText("80,4 kg")).toBeVisible();
+  await expect(page.getByText("Veröffentlichung erlaubt", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Veröffentlichung erlauben" })).toHaveCount(0);
+  const csvHref = await page.getByRole("link", { name: "CSV exportieren" }).getAttribute("href");
+  const csv = await page.request.get(csvHref!);
+  expect(csv.status()).toBe(200);
+  expect(await csv.text()).toContain("weight");
+  await page.getByRole("link", { name: "Bericht drucken / PDF" }).click();
+  await expect(page.getByRole("heading", { name: /Fortschrittsbericht · Erika Beispiel/ })).toBeVisible();
+});

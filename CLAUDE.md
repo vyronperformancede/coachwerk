@@ -9,6 +9,7 @@
   und RLS-Tests (`pnpm test:rls`) ergänzen.
 - Geschützte Spalten nicht per `revoke update(col)` absichern (wirkungslos bei Tabellen-Grant), sondern per
   Trigger `private.protect_columns(...)`.
+- In `security definer`-Triggern ist `current_user` der Funktionsbesitzer – Rollenprüfung dort über `auth.role()`/`private.*`, nicht über `current_user`.
 - Kein `INSERT … RETURNING`, wenn der Einfügende die Zeile laut SELECT-Policy evtl. noch nicht sehen darf – ID vorab erzeugen.
 - Server Actions immer mit `requireStaff`/`requirePermission` + Zod-Validierung; Autorisierung zusätzlich per RLS.
 - Service-Role-Client (`createServiceClient`) nur für Systemprozesse (Webhooks, Jobs) nach eigener Prüfung.

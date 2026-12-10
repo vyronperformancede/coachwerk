@@ -8,7 +8,7 @@ import { requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Avatar, Badge, EmptyState } from "@/components/ui/feedback";
 import { Select } from "@/components/ui/form";
-import { Button } from "@/components/ui/button";
+import { ButtonLink, Button } from "@/components/ui/button";
 import { ClientForm } from "@/components/clients/client-form";
 import { ClientStatusBadge } from "@/components/clients/status-badge";
 import { TaskList } from "@/components/tasks/task-list";
@@ -60,6 +60,8 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
             </div>
           </div>
         </div>
+        <div className="flex flex-wrap gap-2">
+        {permissions.has("progress.view") && <ButtonLink href={`/app/kunden/${client.id}/fortschritt`} variant="secondary">{t("progress.open")}</ButtonLink>}
         {canManage && (
           <form action={setClientStatusAction} className="flex gap-2">
             <input type="hidden" name="id" value={client.id} />
@@ -70,6 +72,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
             <Button type="submit" variant="secondary">{t("common.save")}</Button>
           </form>
         )}
+        </div>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_380px]">

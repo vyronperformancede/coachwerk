@@ -1,5 +1,5 @@
 /** Browser-Helfer: lädt eine Datei über /api/files/upload hoch (Prüfung serverseitig). */
-export type UploadScope = "checkin_image" | "checkin_file" | "checkin_feedback_audio" | "checkin_feedback_video";
+export type UploadScope = "progress_photo" | "checkin_image" | "checkin_file" | "checkin_feedback_audio" | "checkin_feedback_video";
 
 export async function uploadFile(file: Blob, scope: UploadScope, clientId?: string, filename = "upload"): Promise<{ id: string; mime: string } | { error: string }> {
   const form = new FormData();

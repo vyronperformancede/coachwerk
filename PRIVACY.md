@@ -18,7 +18,7 @@ Wahrscheinlich erforderlich: systematische Verarbeitung von Gesundheitsdaten (Ar
 Betroffener auf einer Plattform. Empfehlung: DSFA vor Livegang durchführen (VYRON für die Plattform; Coaches ggf. für
 ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 
-## Umgesetzt (Phasen 1–4)
+## Umgesetzt (Phasen 1–5)
 
 - Mandantentrennung auf Datenbankebene, rollenbasierte Rechte, Trennung interner/kundensichtbarer Notizen
 - Versionierte Einwilligungsdokumente (`consent_documents`) und Einwilligungsnachweise (`consent_records`, mit Widerrufszeitpunkt)
@@ -33,12 +33,13 @@ ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 - Offline-Trainingsdaten liegen nur lokal im Browser (IndexedDB) bis zur Synchronisierung; Abmelden löscht den Speicher (`Clear-Site-Data: "storage"`)
 - Check-ins: alle Angaben freiwillig, sofern der Coach sie nicht als Pflicht markiert; keine automatischen Bewertungen oder Diagnosen (Hinweis im Coach-Bereich). Nur der Kunde und zugeordnete Coaches mit Check-in-Recht sehen Check-ins
 - Dateien (Fortschrittsbilder, Anhänge, Audio-/Video-Feedback): privater Bucket, Abruf nur über kurzlebige Signed URLs (120 s) nach Rechteprüfung, keine öffentlichen Links; Bilder werden neu kodiert, EXIF/GPS-Metadaten entfernt; Dateinamen enthalten nur IDs
+- Fortschrittsbilder: Veröffentlichung nur mit separater, freiwilliger, jederzeit widerrufbarer Einwilligung des Kunden (DB-seitig nur vom Kunden setzbar); keine automatische Verwendung für Marketing. Körperfettanteil wird nie berechnet, nur mit Angabe der Messmethode gespeichert
 - Datenexport enthält Check-ins, Antworten und Feedback
 - Open Food Facts: übertragen wird nur der Barcode bzw. Suchbegriff (serverseitig, ohne Personenbezug). Datenquelle wird angezeigt (ODbL-Hinweis)
 
 ## Offen
 
-- Separate, freiwillige Einwilligung für Veröffentlichung von Fortschrittsbildern (Phase 14); Bilder werden nie automatisch für Marketing verwendet
+- Messwerte, Ziele und Fortschrittsbilder in den JSON-Datenexport aufnehmen (CSV-Export der Messwerte ist vorhanden)
 - Löschung verwaister Dateien (hochgeladen, aber nie eingereicht) per Job
 
 - Einwilligungsabfrage für Gesundheitsdaten im Kunden-Onboarding (Anamnese-Modul)
