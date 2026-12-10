@@ -141,6 +141,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_nutrition_settings": {
+                  Row: {
+                    "allergies": string | null,"allergies_consent_at": string | null,"client_id": string,"hide_body_weight": boolean,"hide_calories": boolean,"organization_id": string,"preferences": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "allergies"?: string | null,"allergies_consent_at"?: string | null,"client_id": string,"hide_body_weight"?: boolean,"hide_calories"?: boolean,"organization_id": string,"preferences"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "allergies"?: string | null,"allergies_consent_at"?: string | null,"client_id"?: string,"hide_body_weight"?: boolean,"hide_calories"?: boolean,"organization_id"?: string,"preferences"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_nutrition_settings_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_nutrition_settings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"clients": {
                   Row: {
                     "archived_at": string | null,"avatar_path": string | null,"client_number": number,"coaching_end": string | null,"coaching_start": string | null,"created_at": string,"created_by": string | null,"custom_fields": NonNullable<Json>,"email": string | null,"first_name": string,"follow_up_at": string | null,"goals": string | null,"id": string,"is_demo": boolean,"last_activity_at": string | null,"last_name": string,"organization_id": string,"package_id": string | null,"phone": string | null,"status": Database["public"]['Enums']["client_status"],"tags": (string)[],"training_experience": string | null,"updated_at": string,"user_id": string | null
@@ -351,6 +377,58 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"food_favorites": {
+                  Row: {
+                    "created_at": string,"food_id": string,"organization_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"food_id": string,"organization_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"food_id"?: string,"organization_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "food_favorites_food_id_fkey"
+      columns: ["food_id"]
+isOneToOne: false
+      referencedRelation: "foods"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "food_favorites_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"foods": {
+                  Row: {
+                    "archived_at": string | null,"barcode": string | null,"brand": string | null,"carbs_g": number | null,"created_at": string,"created_by": string | null,"fat_g": number | null,"fiber_g": number | null,"id": string,"kcal": number | null,"name": string,"organization_id": string,"owner_client_id": string | null,"protein_g": number | null,"salt_g": number | null,"serving_label": string | null,"serving_size": number | null,"source": string,"source_ref": string | null,"source_retrieved_at": string | null,"sugar_g": number | null,"unit": Database["public"]['Enums']["food_unit"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"barcode"?: string | null,"brand"?: string | null,"carbs_g"?: number | null,"created_at"?: string,"created_by"?: string | null,"fat_g"?: number | null,"fiber_g"?: number | null,"id"?: string,"kcal"?: number | null,"name": string,"organization_id": string,"owner_client_id"?: string | null,"protein_g"?: number | null,"salt_g"?: number | null,"serving_label"?: string | null,"serving_size"?: number | null,"source"?: string,"source_ref"?: string | null,"source_retrieved_at"?: string | null,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"],"updated_at"?: string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"barcode"?: string | null,"brand"?: string | null,"carbs_g"?: number | null,"created_at"?: string,"created_by"?: string | null,"fat_g"?: number | null,"fiber_g"?: number | null,"id"?: string,"kcal"?: number | null,"name"?: string,"organization_id"?: string,"owner_client_id"?: string | null,"protein_g"?: number | null,"salt_g"?: number | null,"serving_label"?: string | null,"serving_size"?: number | null,"source"?: string,"source_ref"?: string | null,"source_retrieved_at"?: string | null,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "foods_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "foods_owner_client_id_fkey"
+      columns: ["owner_client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"invitations": {
                   Row: {
                     "accepted_at": string | null,"accepted_by": string | null,"client_id": string | null,"created_at": string,"email": string,"expires_at": string,"id": string,"invited_by": string | null,"organization_id": string,"reminder_sent_at": string | null,"revoked_at": string | null,"role": Database["public"]['Enums']["org_role"],"token_hash": string
@@ -371,6 +449,70 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "invitations_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"meal_items": {
+                  Row: {
+                    "alternative_group": number | null,"amount": number,"food_id": string | null,"id": string,"meal_id": string,"notes": string | null,"organization_id": string,"recipe_id": string | null,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alternative_group"?: number | null,"amount": number,"food_id"?: string | null,"id"?: string,"meal_id": string,"notes"?: string | null,"organization_id": string,"recipe_id"?: string | null,"sort_order"?: number
+                  }
+                  Update: {
+                    "alternative_group"?: number | null,"amount"?: number,"food_id"?: string | null,"id"?: string,"meal_id"?: string,"notes"?: string | null,"organization_id"?: string,"recipe_id"?: string | null,"sort_order"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "meal_items_food_id_fkey"
+      columns: ["food_id"]
+isOneToOne: false
+      referencedRelation: "foods"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meal_items_meal_id_fkey"
+      columns: ["meal_id"]
+isOneToOne: false
+      referencedRelation: "meals"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meal_items_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meal_items_recipe_id_fkey"
+      columns: ["recipe_id"]
+isOneToOne: false
+      referencedRelation: "recipes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"meals": {
+                  Row: {
+                    "day_id": string,"id": string,"name": string | null,"notes": string | null,"organization_id": string,"slot": Database["public"]['Enums']["meal_slot"],"sort_order": number,"time_hint": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day_id": string,"id"?: string,"name"?: string | null,"notes"?: string | null,"organization_id": string,"slot"?: Database["public"]['Enums']["meal_slot"],"sort_order"?: number,"time_hint"?: string | null
+                  }
+                  Update: {
+                    "day_id"?: string,"id"?: string,"name"?: string | null,"notes"?: string | null,"organization_id"?: string,"slot"?: Database["public"]['Enums']["meal_slot"],"sort_order"?: number,"time_hint"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "meals_day_id_fkey"
+      columns: ["day_id"]
+isOneToOne: false
+      referencedRelation: "nutrition_days"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meals_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
@@ -407,6 +549,186 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "permissions"
       referencedColumns: ["key"]
+    }
+                  ]
+                },"nutrition_assignments": {
+                  Row: {
+                    "assigned_by": string | null,"client_id": string,"created_at": string,"end_date": string | null,"id": string,"organization_id": string,"plan_id": string,"start_date": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assigned_by"?: string | null,"client_id": string,"created_at"?: string,"end_date"?: string | null,"id"?: string,"organization_id": string,"plan_id": string,"start_date": string,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "assigned_by"?: string | null,"client_id"?: string,"created_at"?: string,"end_date"?: string | null,"id"?: string,"organization_id"?: string,"plan_id"?: string,"start_date"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "nutrition_assignments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_assignments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_assignments_plan_id_fkey"
+      columns: ["plan_id"]
+isOneToOne: false
+      referencedRelation: "nutrition_plans"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"nutrition_days": {
+                  Row: {
+                    "carbs_target_g": number | null,"fat_target_g": number | null,"fiber_target_g": number | null,"id": string,"kcal_target": number | null,"kind": string,"name": string,"notes": string | null,"organization_id": string,"protein_target_g": number | null,"sort_order": number,"version_id": string,"water_target_ml": number | null,"weekdays": (number)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "carbs_target_g"?: number | null,"fat_target_g"?: number | null,"fiber_target_g"?: number | null,"id"?: string,"kcal_target"?: number | null,"kind"?: string,"name": string,"notes"?: string | null,"organization_id": string,"protein_target_g"?: number | null,"sort_order"?: number,"version_id": string,"water_target_ml"?: number | null,"weekdays"?: (number)[]
+                  }
+                  Update: {
+                    "carbs_target_g"?: number | null,"fat_target_g"?: number | null,"fiber_target_g"?: number | null,"id"?: string,"kcal_target"?: number | null,"kind"?: string,"name"?: string,"notes"?: string | null,"organization_id"?: string,"protein_target_g"?: number | null,"sort_order"?: number,"version_id"?: string,"water_target_ml"?: number | null,"weekdays"?: (number)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "nutrition_days_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_days_version_id_fkey"
+      columns: ["version_id"]
+isOneToOne: false
+      referencedRelation: "nutrition_plan_versions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"nutrition_feedback": {
+                  Row: {
+                    "author_id": string,"body": string,"client_id": string,"created_at": string,"id": string,"log_date": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"body": string,"client_id": string,"created_at"?: string,"id"?: string,"log_date": string,"organization_id": string
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string,"client_id"?: string,"created_at"?: string,"id"?: string,"log_date"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "nutrition_feedback_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_feedback_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"nutrition_logs": {
+                  Row: {
+                    "amount": number,"carbs_g": number | null,"client_id": string,"created_at": string,"fat_g": number | null,"fiber_g": number | null,"food_id": string | null,"id": string,"kcal": number | null,"log_date": string,"name": string,"note": string | null,"organization_id": string,"protein_g": number | null,"recipe_id": string | null,"slot": Database["public"]['Enums']["meal_slot"],"unit": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"carbs_g"?: number | null,"client_id": string,"created_at"?: string,"fat_g"?: number | null,"fiber_g"?: number | null,"food_id"?: string | null,"id": string,"kcal"?: number | null,"log_date": string,"name": string,"note"?: string | null,"organization_id": string,"protein_g"?: number | null,"recipe_id"?: string | null,"slot"?: Database["public"]['Enums']["meal_slot"],"unit"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"carbs_g"?: number | null,"client_id"?: string,"created_at"?: string,"fat_g"?: number | null,"fiber_g"?: number | null,"food_id"?: string | null,"id"?: string,"kcal"?: number | null,"log_date"?: string,"name"?: string,"note"?: string | null,"organization_id"?: string,"protein_g"?: number | null,"recipe_id"?: string | null,"slot"?: Database["public"]['Enums']["meal_slot"],"unit"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "nutrition_logs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_logs_food_id_fkey"
+      columns: ["food_id"]
+isOneToOne: false
+      referencedRelation: "foods"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_logs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_logs_recipe_id_fkey"
+      columns: ["recipe_id"]
+isOneToOne: false
+      referencedRelation: "recipes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"nutrition_plan_versions": {
+                  Row: {
+                    "change_note": string | null,"created_at": string,"created_by": string | null,"effective_from": string | null,"id": string,"organization_id": string,"plan_id": string,"published_at": string | null,"status": string,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "change_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"effective_from"?: string | null,"id"?: string,"organization_id": string,"plan_id": string,"published_at"?: string | null,"status"?: string,"version": number
+                  }
+                  Update: {
+                    "change_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"effective_from"?: string | null,"id"?: string,"organization_id"?: string,"plan_id"?: string,"published_at"?: string | null,"status"?: string,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "nutrition_plan_versions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_plan_versions_plan_id_fkey"
+      columns: ["plan_id"]
+isOneToOne: false
+      referencedRelation: "nutrition_plans"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"nutrition_plans": {
+                  Row: {
+                    "archived_at": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"derived_from": string | null,"description": string | null,"id": string,"is_template": boolean,"name": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"derived_from"?: string | null,"description"?: string | null,"id"?: string,"is_template"?: boolean,"name": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"derived_from"?: string | null,"description"?: string | null,"id"?: string,"is_template"?: boolean,"name"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "nutrition_plans_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_plans_derived_from_fkey"
+      columns: ["derived_from"]
+isOneToOne: false
+      referencedRelation: "nutrition_plans"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_plans_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
     }
                   ]
                 },"organization_members": {
@@ -581,6 +903,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"recipe_ingredients": {
+                  Row: {
+                    "amount": number,"food_id": string,"id": string,"note": string | null,"organization_id": string,"recipe_id": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"food_id": string,"id"?: string,"note"?: string | null,"organization_id": string,"recipe_id": string,"sort_order"?: number
+                  }
+                  Update: {
+                    "amount"?: number,"food_id"?: string,"id"?: string,"note"?: string | null,"organization_id"?: string,"recipe_id"?: string,"sort_order"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recipe_ingredients_food_id_fkey"
+      columns: ["food_id"]
+isOneToOne: false
+      referencedRelation: "foods"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recipe_ingredients_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recipe_ingredients_recipe_id_fkey"
+      columns: ["recipe_id"]
+isOneToOne: false
+      referencedRelation: "recipes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"recipes": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"instructions": string | null,"name": string,"organization_id": string,"prep_minutes": number | null,"servings": number,"tags": (string)[],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"instructions"?: string | null,"name": string,"organization_id": string,"prep_minutes"?: number | null,"servings"?: number,"tags"?: (string)[],"updated_at"?: string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"instructions"?: string | null,"name"?: string,"organization_id"?: string,"prep_minutes"?: number | null,"servings"?: number,"tags"?: (string)[],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recipes_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"role_permissions": {
                   Row: {
                     "permission_key": string,"role": Database["public"]['Enums']["org_role"]
@@ -599,6 +973,32 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "permissions"
       referencedColumns: ["key"]
+    }
+                  ]
+                },"saved_meals": {
+                  Row: {
+                    "client_id": string,"created_at": string,"id": string,"items": NonNullable<Json>,"name": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"id"?: string,"items"?: NonNullable<Json>,"name": string,"organization_id": string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"id"?: string,"items"?: NonNullable<Json>,"name"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "saved_meals_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "saved_meals_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
     }
                   ]
                 },"system_settings": {
@@ -635,6 +1035,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "tasks_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"water_logs": {
+                  Row: {
+                    "client_id": string,"log_date": string,"ml": number,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"log_date": string,"ml"?: number,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"log_date"?: string,"ml"?: number,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "water_logs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "water_logs_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
@@ -877,6 +1303,12 @@ isOneToOne: false
 "coach_dashboard_stats":
 { Args: { "p_org": string }; Returns: Json
                            },
+"create_nutrition_draft":
+{ Args: { "p_plan": string }; Returns: string
+                           },
+"create_nutrition_plan":
+{ Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
+                           },
 "create_organization":
 { Args: { "p_focus"?: (string)[],"p_locale"?: string,"p_name": string,"p_slug": string,"p_timezone"?: string }; Returns: string
                            },
@@ -885,6 +1317,9 @@ isOneToOne: false
                            },
 "create_workout_program":
 { Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
+                           },
+"duplicate_nutrition_plan":
+{ Args: { "p_client"?: string,"p_is_template"?: boolean,"p_name": string,"p_plan": string }; Returns: string
                            },
 "duplicate_workout_program":
 { Args: { "p_client"?: string,"p_is_template"?: boolean,"p_name": string,"p_program": string }; Returns: string
@@ -901,6 +1336,9 @@ isOneToOne: false
 "my_permissions":
 { Args: { "p_org": string }; Returns: (string)[]
                            },
+"nutrition_version_on":
+{ Args: { "p_date": string,"p_plan": string }; Returns: string
+                           },
 "peek_invitation":
 { Args: { "p_token": string }; Returns: {
               "expired": boolean,"organization_name": string,"role": Database["public"]['Enums']["org_role"],"used": boolean
@@ -909,15 +1347,21 @@ isOneToOne: false
 "program_version_on":
 { Args: { "p_date": string,"p_program": string }; Returns: string
                            },
+"publish_nutrition_version":
+{ Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
+                           },
 "publish_program_version":
 { Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
+                           },
+"save_nutrition_structure":
+{ Args: { "p_structure": Json,"p_version": string }; Returns: undefined
                            },
 "save_program_structure":
 { Args: { "p_structure": Json,"p_version": string }; Returns: undefined
                            }
           }
           Enums: {
-            "client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","member_status": "invited"|"active"|"suspended"|"removed","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff"
+            "client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","food_unit": "g"|"ml","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1037,7 +1481,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"member_status": ["invited", "active", "suspended", "removed"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"]
+            "client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"food_unit": ["g", "ml"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"]
           }
         }
 } as const
