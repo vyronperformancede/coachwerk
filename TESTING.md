@@ -16,6 +16,9 @@ Hinweise:
 - Vor jedem vollständigen E2E-Lauf den Server neu starten (In-Memory-Rate-Limits der Registrierung).
 - Abläufe bauen aufeinander auf (seriell); einzelne Abläufe mit `-g "Coach-Registrierung|<Name>"` zusammen mit der Registrierung starten.
 
+Demo-Daten: `pnpm demo:seed` legt eine markierte Demo-Organisation mit fiktiven Konten an (Passwort wird einmalig
+ausgegeben), `pnpm demo:seed --remove` entfernt sie. Nur lokal bzw. mit ausdrücklicher Staging-Freigabe.
+
 Regeln:
 - Ausschließlich synthetische Testdaten (`*@test.coachwerk.invalid`).
 - Jede neue Tabelle braucht RLS-Tests mit mindestens zwei Organisationen.

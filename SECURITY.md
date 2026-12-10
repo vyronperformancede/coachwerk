@@ -1,6 +1,6 @@
 # Sicherheitskonzept
 
-## Umgesetzt (Phase 1)
+## Umgesetzt
 
 | Bereich | Maßnahme |
 |---|---|
@@ -37,6 +37,35 @@
 | PWA/Push | Service Worker cached nur Build-Dateien, Icons und `/offline` (keine HTML-Seiten/APIs); Push-Abos nur per RPC für das eigene Konto (Endpunkt-Übernahme bei Kontowechsel im selben Browser), max. 10 je Konto, nur https-Endpunkte; Warteschlange und Versand nur für service_role; Push-Inhalt nur Kategorie-Text und relativer Link; VAPID-Privatschlüssel nur serverseitig (getestet) |
 | Kontaktformular | Kein Tabellenzugriff für anon; Einreichung nur per RPC mit Validierung und Einwilligung, Drosselung je E-Mail (3/h) und global (30/min) in der DB, zusätzlich Honeypot und Rate Limit je IP in der App; nur Super-Admins lesen und ändern den Status (Inhalte unveränderlich) (getestet) |
 | Datei-Abruf | `/api/files/[id]`: RLS-Prüfung, 120-s-Signed-URL, `no-store` |
+| Einladungs-E-Mails | Versand nur nach Rechteprüfung; Betreff ohne persönliche Inhalte; der Link (gültiges Token) wird nach erfolgreichem Versand aus dem E-Mail-Ausgang entfernt; ohne SMTP wird nichts eingereiht (getestet) |
+| Monitoring | `/api/health` und `/status` geben nur ok/degraded/down je Komponente aus – keine Hosts, Versionen oder Fehlermeldungen |
+| Konfiguration | `pnpm env:check` verhindert typische Fehlkonfigurationen (Live-Stripe ohne Freigabe, Geheimnisse mit `NEXT_PUBLIC_`, zu kurzes Cron-Secret, http in Produktion) und gibt keine Werte aus (getestet) |
+
+## Rollen und Berechtigungen
+
+Durchsetzung dreifach: Navigation zeigt nur erlaubte Module, Server Actions prüfen `requirePermission`, und RLS-Policies
+prüfen dieselben Rechte über `private.has_permission(org, key)` in der Datenbank. Inhaber (`owner`) haben implizit alle
+Rechte. Abweichungen je Person über `member_permission_overrides` (Team-Seite, Recht `team.manage`).
+
+| Recht | Bedeutung | Standard für |
+|---|---|---|
+| `clients.view_all` / `clients.view_assigned` | alle bzw. nur zugewiesene Kunden sehen | Inhaber / Coach, Assistenz, Ernährungscoach |
+| `clients.manage`, `clients.delete`, `clients.export`, `clients.reassign` | Kunden anlegen/bearbeiten, löschen, exportieren, übergeben | Inhaber; Coach: manage, export |
+| `clients.notes_internal` | interne Coach-Notizen | Coach, Assistenz, Ernährungscoach |
+| `training.manage`, `exercises.manage` | Trainingspläne, eigene Übungen | Coach (Assistenz: training) |
+| `nutrition.manage` | Ernährungspläne | Coach, Ernährungscoach |
+| `checkins.manage`, `progress.view` | Check-ins bearbeiten, Fortschritt sehen | Coach, Assistenz, Ernährungscoach |
+| `messages.use` | Nachrichten | alle Teamrollen |
+| `calendar.manage` | Kalender und Termine | Coach, Assistenz |
+| `leads.manage`, `contracts.manage` | Interessenten, Pakete/Verträge | Coach |
+| `payments.view`, `payments.manage` | Coaching-Zahlungen sehen bzw. verwalten inkl. Erstattungen | Coach: view |
+| `automations.manage`, `library.manage`, `reports.view`, `ai.use` | Automatisierungen, Bibliothek, Statistiken, KI | Coach |
+| `team.view`, `team.manage` | Team sehen bzw. verwalten | alle Teamrollen / Inhaber |
+| `organization.manage`, `billing.manage`, `privacy.manage`, `audit.view` | Organisation/Branding, Plattform-Abo, Datenschutzanfragen, Audit-Log | Inhaber |
+
+`staff` startet nur mit `messages.use` und `team.view` und erhält weitere Rechte individuell. Kunden (`client`) haben
+keine Teamrechte; ihr Zugriff ist in RLS auf den eigenen Datensatz und freigegebene Inhalte beschränkt. Plattform-Admins
+(`platform_admins`) benötigen 2FA und sehen keine Kundendaten.
 
 ## Sicherheitsprüfung (Phase 31, 2026-12-10)
 
@@ -62,7 +91,7 @@ Geprüft (Code-Review + automatisierte Tests), Ergebnis und Maßnahmen:
 - Bei anderem Hosting als Vercel `TRUSTED_PROXY_HOPS` passend zur Proxy-Kette setzen
 - Externer Penetrationstest vor Livegang (empfohlen, kostenpflichtig – nicht gebucht)
 - Passkeys (Supabase-WebAuthn-Unterstützung prüfen)
-- Abhängigkeitsscans in CI automatisieren (`pnpm audit`, Dependabot)
+- Dependabot o. ä. für Update-Hinweise (`pnpm audit --prod --audit-level high` läuft bereits in CI)
 - Backup-/Wiederherstellungstests (siehe DEPLOYMENT.md)
 
 ## Meldung von Sicherheitslücken

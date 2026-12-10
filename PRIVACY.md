@@ -25,6 +25,8 @@ ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 - Datenexport der eigenen Daten als JSON (Einstellungen → Datenschutz)
 - Löschantrag (`privacy_requests`), Bearbeitung durch berechtigte Personen
 - Nur volljährige Kunden (Bestätigung bei Registrierung und Einladung)
+- Einladungs-E-Mails enthalten nur Organisationsnamen und Link; der Link wird nach dem Versand nicht im E-Mail-Ausgang aufbewahrt
+- Demo-Daten sind vollständig fiktiv, als Demo markiert und nur lokal/in Staging erzeugbar – nie in Produktion
 - Keine Analytics, keine Tracking-Cookies, Schrift lokal gebündelt
 - Keine sensiblen Inhalte in Audit-Logs, URLs oder Fehlermeldungen
 - Trainings- und Ernährungsdaten: nur der Kunde schreibt eigene Einträge; Team liest nur mit Kundenzugriff (zugewiesen bzw. `clients.view_all`)

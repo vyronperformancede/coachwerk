@@ -32,6 +32,7 @@ PostgreSQL (Supabase). Alle Änderungen ausschließlich über `supabase/migratio
 | `20261210002500_dashboard.sql` | `profiles.dashboard_widgets`, RPC `coach_dashboard_extra` (SECURITY INVOKER, zählt nur RLS-sichtbare Daten) |
 | `20261210002200_privacy.sql` | Einwilligungsnachweis bei Registrierung, Schutz-Trigger für Einwilligungen/Datenschutzanfragen, RPCs `audit_client_export`, `delete_client` (gesperrt bei Rechnungen), `run_retention`, `claim_stale_pending_files`, Systemeinstellung `privacy.retention` |
 | `20261210002100_contact.sql` | Kontaktanfragen der Website; RPCs `submit_contact_request` (anon, gedrosselt), `admin_open_contact_requests` |
+| `20261210002600_invitation_email.sql` | `email_outbox.to_email`/`locale` für Empfänger ohne Konto (Einladungen), Einladungslink wird nach Versand entfernt |
 | `20261210000600_nutrition.sql` | Lebensmittel (Org/kundeneigen, Quelle), Rezepte + Zutaten, Ernährungspläne + Versionen, Tagestypen, Mahlzeiten, Einträge (mit Alternativen), Zuweisungen, Protokoll (Nährwert-Snapshots), Wasser, Coach-Feedback, Einstellungen (Allergien nur mit Einwilligung), Favoriten, gespeicherte Mahlzeiten, RPCs für Versionierung |
 
 ```bash
@@ -53,7 +54,7 @@ supabase db push --linked   # Produktion (nach Review, siehe DEPLOYMENT.md)
 - **Indizes** auf allen Filter-/Join-Spalten (`organization_id, status`, Zuweisungen, Aufgaben nach Fälligkeit, GIN auf Tags).
 - **Audit-Log** append-only, nur über `private.write_audit` bzw. `log_event()` beschreibbar, keine Inhaltsdaten.
 
-## Entitäten (Stand Phase 20)
+## Entitäten
 
 Umgesetzt: Users (auth.users), Profiles, Organizations, OrganizationMembers, Roles (Enum `org_role`), Permissions,
 RolePermissions, MemberPermissionOverrides, Clients, CoachClientAssignments, ClientNotes, ClientGroups,
@@ -63,7 +64,7 @@ Exercises, ExerciseMedia, ExerciseAlternatives, WorkoutPrograms (inkl. Vorlagen 
 WorkoutWeeks, WorkoutDays, WorkoutExercises, ProgramAssignments, WorkoutSessions, WorkoutSets, PersonalRecords,
 Foods, Recipes, RecipeIngredients, NutritionPlans, NutritionPlanVersions, NutritionDays, Meals, MealItems,
 NutritionAssignments, NutritionLogs, WaterLogs, NutritionFeedback, ClientNutritionSettings, FoodFavorites, SavedMeals,
-Files (= Attachments), CheckInTemplates, CheckInQuestions, CheckInSchedules, CheckIns, CheckInAnswers, CheckInAttachments, CheckInFeedback, ProgressMetricDefinitions, BodyMeasurements, Goals, ProgressPhotos, Habits, HabitLogs, HabitComments, Activities, Conversations, ConversationMembers, ConversationReads, Messages, MessageSnippets, MessagingSettings, AppointmentTypes, Availability (AvailabilityRules, AvailabilityExceptions), Appointments, Leads, LeadForms, LeadActivities, ReferralCodes, EmailTemplates, CoachingPackages, ContractTemplates, CoachingContracts, ContractEvents.
+Files (= Attachments), CheckInTemplates, CheckInQuestions, CheckInSchedules, CheckIns, CheckInAnswers, CheckInAttachments, CheckInFeedback, ProgressMetricDefinitions, BodyMeasurements, Goals, ProgressPhotos, Habits, HabitLogs, HabitComments, Activities, Conversations, ConversationMembers, ConversationReads, Messages, MessageSnippets, MessagingSettings, AppointmentTypes, Availability (AvailabilityRules, AvailabilityExceptions), Appointments, Leads, LeadForms, LeadActivities, ReferralCodes, EmailTemplates, CoachingPackages, ContractTemplates, CoachingContracts, ContractEvents, SubscriptionPlans, PlanPrices, Subscriptions (inkl. Entitlements über `private.org_entitlements` und `organization_entitlement_overrides`), StripeCustomers, StripeEvents, BillingInvoices, CoachingPayments (inkl. Rechnungen), PaymentSettings, PaymentAccounts, Automations, AutomationRuns, AutomationSettings, EmailOutbox, Notifications, NotificationPreferences, PushSubscriptions, PushOutbox, LibraryItems (= Documents), LibraryItemTargets, LibraryItemVersions, LibraryReads, ClientStatusEvents, ErrorEvents, ContactRequests, OnboardingForms, OnboardingResponses, SupportTickets, SupportMessages.
 
 Besonderheiten:
 - **Versionierung (Training/Ernährung):** Struktur wird nur in Entwürfen über `save_*_structure` ersetzt; veröffentlichte Versionen sind unveränderlich (`version_not_draft`). Kunden sehen nur veröffentlichte Versionen zugewiesener Pläne. Gültige Version für ein Datum: `program_version_on` / `nutrition_version_on`.
@@ -81,8 +82,8 @@ Besonderheiten:
 - **Automatisierungen:** `automations` (Auslöser + Aktionen als validiertes JSON), `automation_settings` (Ruhezeiten), `automation_runs` (Queue, eindeutig je Regel und `dedupe_key`), `email_outbox`, `notifications` (nur Übersetzungsschlüssel + Parameter, Nutzer ändern nur `read_at`). Einreihen per Trigger (Ereignisse) bzw. `enqueue_automation_runs`, Ausführung `process_automation_runs` (nur Service-Role, `for update skip locked`, Unterblock je Lauf).
 - **Nährwerte:** pro 100 g/ml, `NULL` = unbekannt; Summen werden als unvollständig gekennzeichnet.
 
-Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md):
-Documents, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
+Nicht als eigene Tabelle: Integrations (Konfiguration über Umgebungsvariablen; Stripe-Connect-Konten in
+`payment_accounts`). Externe Kalender-/Gesundheits-Integrationen sind nicht umgesetzt (siehe ROADMAP.md).
 
 ## Löschregeln
 

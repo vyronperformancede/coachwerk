@@ -162,3 +162,5 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Deutsch/Englisch, Dark Mode (Standard) und Light Mode, mobil optimiert, Tastaturbedienung, Skip-Link
 - Öffentliche Systemstatusseite (`/status`) und Health-Check (`/api/health`) für Monitoring
 - Zwei-Faktor-Einrichtung unter `/sicherheit`, auch ohne eigenen Arbeitsbereich
+- Einladungen für Kunden und Teammitglieder per E-Mail (zusätzlich Link und QR-Code)
+- Demo-Umgebung mit fiktiven Daten (`pnpm demo:seed`, nur lokal/Staging)
