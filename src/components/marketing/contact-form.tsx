@@ -33,7 +33,7 @@ export function ContactForm() {
       <Field label={t("site.contact.message")}>{(p) => <Textarea {...p} name="message" rows={6} required minLength={10} maxLength={4000} defaultValue={d.message} />}</Field>
       {/* Honeypot (für Menschen unsichtbar) */}
       <div aria-hidden className="absolute -left-[9999px] h-0 overflow-hidden"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      <Checkbox name="consent" required label={<>{t("site.contact.consent")} <Link href="/datenschutz" className="text-gold hover:underline">{t("marketing.footer.privacy")}</Link></>} />
+      <Checkbox name="consent" required label={<>{t("site.contact.consent")} <Link href="/datenschutz" className="text-gold underline underline-offset-2">{t("marketing.footer.privacy")}</Link></>} />
       <Button type="submit" disabled={pending}>{t("site.contact.submit")}</Button>
     </form>
   );

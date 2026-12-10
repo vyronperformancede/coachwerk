@@ -23,7 +23,7 @@ export default async function HelpPage() {
           ))}
         </div>
         <p className="mt-8 text-sm text-fg-2">
-          {t("site.help.moreHelp")} <Link href="/faq" className="text-gold hover:underline">{t("site.nav.faq")}</Link> · <Link href="/kontakt" className="text-gold hover:underline">{t("site.help.contactUs")}</Link>
+          {t("site.help.moreHelp")} <Link href="/faq" className="text-gold underline underline-offset-2">{t("site.nav.faq")}</Link> · <Link href="/kontakt" className="text-gold underline underline-offset-2">{t("site.help.contactUs")}</Link>
         </p>
       </section>
     </>

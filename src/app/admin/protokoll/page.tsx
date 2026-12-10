@@ -30,7 +30,7 @@ export default async function AdminLogsPage({ searchParams }: PageProps<"/admin/
         <CardBody className="space-y-3">
           <AdminSearch action="/admin/protokoll" query={q} label={t("admin.logs.filter")} submitLabel={t("common.search")} />
           {(logs ?? []).length === 0 ? <p className="text-sm text-fg-3">{t("admin.logs.empty")}</p> : (
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="text-xs text-fg-3"><tr><th className="py-2 pr-3 font-medium">{t("admin.logs.when")}</th><th className="pr-3 font-medium">{t("admin.logs.action")}</th><th className="pr-3 font-medium">{t("admin.logs.entity")}</th><th className="font-medium">{t("admin.logs.context")}</th></tr></thead>
                 <tbody className="divide-y divide-line">
@@ -56,7 +56,7 @@ export default async function AdminLogsPage({ searchParams }: PageProps<"/admin/
         <CardHeader title={t("admin.logs.errors")} description={t("admin.logs.errorsHint")} />
         <CardBody>
           {(errors ?? []).length === 0 ? <p className="text-sm text-fg-3">{t("admin.logs.empty")}</p> : (
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="text-xs text-fg-3"><tr><th className="py-2 pr-3 font-medium">{t("admin.logs.when")}</th><th className="pr-3 font-medium">{t("admin.logs.route")}</th><th className="pr-3 font-medium">{t("admin.logs.kind")}</th><th className="font-medium">Digest</th></tr></thead>
                 <tbody className="divide-y divide-line">

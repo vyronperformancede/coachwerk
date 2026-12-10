@@ -49,7 +49,7 @@ export default async function PricingPage() {
                 );
               })}
             </div>
-            <div className="overflow-x-auto rounded-[var(--radius-card)] border border-line">
+            <div tabIndex={0} className="overflow-x-auto rounded-[var(--radius-card)] border border-line">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <caption className="p-4 text-left text-lg font-semibold">{t("site.pricing.compare")}</caption>
                 <thead className="bg-bg-2 text-xs text-fg-3">

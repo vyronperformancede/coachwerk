@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { findMail, latestLinkFor } from "./mailpit";
 import { createE2EUser, resetSystemNotice } from "./admin-setup";
+import AxeBuilder from "@axe-core/playwright";
 
 /**
  * Kernablauf mit synthetischen Daten:
@@ -1209,4 +1210,27 @@ test("Datenschutz: Einwilligungsnachweis, Kundendaten exportieren und Kunde endg
   await expect(page).toHaveURL(/\/app\/kunden\?geloescht=1/);
   await expect(page.getByText("Der Kunde und seine Daten wurden gelöscht.")).toBeVisible();
   expect((await page.request.get(`${clientUrl}/export`)).status()).toBe(404);
+});
+
+test("Barrierefreiheit im Coach- und Kundenbereich (WCAG 2.1 AA, automatisiert)", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  const check = async (path: string) => {
+    await page.goto(path);
+    await page.waitForLoadState("load");
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    const serious = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    return serious.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`);
+  };
+  const problems: string[] = [];
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  for (const p of ["/app", "/app/kunden", "/app/training", "/app/ernaehrung", "/app/check-ins", "/app/nachrichten", "/app/kalender", "/app/zahlungen", "/app/statistiken", "/app/einstellungen"]) problems.push(...(await check(p)));
+  await page.goto("/app/kunden?q=Erika");
+  await page.getByRole("link", { name: /Erika Beispiel/ }).click();
+  problems.push(...(await check(new URL(page.url()).pathname)));
+  await page.context().clearCookies();
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  for (const p of ["/kunde", "/kunde/training", "/kunde/ernaehrung", "/kunde/fortschritt", "/kunde/nachrichten", "/kunde/einstellungen"]) problems.push(...(await check(p)));
+  expect(problems).toEqual([]);
 });

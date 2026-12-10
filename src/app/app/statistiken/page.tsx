@@ -88,7 +88,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/app/stat
                 <BarChart label={t("reports.monthly.chart")} format={(v) => formatNumber(v, locale)}
                   data={r.monthly.map((m) => ({ key: m.month, label: monthLabel(m.month), value: m.active }))} />
               )}
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className="w-full text-sm" data-testid="report-monthly">
                   <thead className="text-left text-xs text-fg-3">
                     <tr>
@@ -118,7 +118,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/app/stat
           {r.staff && (
             <Card className="break-inside-avoid">
               <CardHeader title={t("reports.sections.staff")} />
-              <CardBody className="overflow-x-auto">
+              <CardBody tabIndex={0} className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="text-left text-xs text-fg-3">
                     <tr>

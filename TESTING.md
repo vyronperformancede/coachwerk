@@ -5,7 +5,12 @@
 | Unit | Vitest | `pnpm test` | reine Logik (CSV …) |
 | Datenbank/RLS | Vitest + lokaler Supabase-Stack | `pnpm test:rls` | Mandantentrennung, Rollen, Einladungen, Mass Assignment |
 | End-to-End | Playwright (Desktop + Pixel 7) | `pnpm build && pnpm start` dann `PW_CHANNEL=chrome pnpm test:e2e` | Hauptabläufe im Browser, E-Mails über Mailpit |
+| Barrierefreiheit | Playwright + axe-core | Teil von `pnpm test:e2e` (`tests/e2e/a11y.spec.ts`, Abschnitt im Coach-Ablauf) | WCAG 2.1 A/AA, schwerwiegende/kritische Befunde schlagen fehl |
 | Statisch | tsc, ESLint | `pnpm typecheck`, `pnpm lint` | |
+
+Hinweise:
+- Vor jedem vollständigen E2E-Lauf den Server neu starten (In-Memory-Rate-Limits der Registrierung).
+- Abläufe bauen aufeinander auf (seriell); einzelne Abläufe mit `-g "Coach-Registrierung|<Name>"` zusammen mit der Registrierung starten.
 
 Regeln:
 - Ausschließlich synthetische Testdaten (`*@test.coachwerk.invalid`).

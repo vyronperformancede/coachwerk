@@ -23,7 +23,6 @@ export function Logo({ compact = false, className }: { compact?: boolean; classN
         <span className="text-[15px] font-semibold tracking-[0.2em] text-fg">{brand.wordmark}</span>
         <span className="mt-1 text-[9px] font-medium tracking-[0.24em] text-gold uppercase">{brand.wordmarkSub}</span>
       </span>
-      <span className="sr-only">{brand.productName}</span>
     </span>
   );
 }

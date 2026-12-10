@@ -30,7 +30,7 @@ export function NotificationPreferencesForm({ prefs }: { prefs: NotificationPref
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}
       <p className="text-sm text-fg-2">{t("notifications.prefs.intro")}</p>
-      <div className="overflow-x-auto">
+      <div tabIndex={0} className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="text-xs text-fg-3">
             <tr>

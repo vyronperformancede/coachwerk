@@ -22,7 +22,7 @@ export default async function FaqPage() {
             <p className="mt-2 text-sm text-fg-2">{i.a}</p>
           </details>
         ))}
-        <p className="pt-4 text-sm text-fg-2">{t("site.help.moreHelp")} <Link href="/kontakt" className="text-gold hover:underline">{t("site.help.contactUs")}</Link></p>
+        <p className="pt-4 text-sm text-fg-2">{t("site.help.moreHelp")} <Link href="/kontakt" className="text-gold underline underline-offset-2">{t("site.help.contactUs")}</Link></p>
       </section>
     </>
   );

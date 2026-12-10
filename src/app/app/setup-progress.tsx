@@ -27,7 +27,7 @@ export async function SetupProgress({ orgId }: { orgId: string }) {
           <h2 className="font-semibold">{t("onboarding.steps.title")}</h2>
           <span className="text-sm text-fg-2">{t("onboarding.steps.progress", { done, total: steps.length })}</span>
         </div>
-        <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-bg-2" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={done}>
+        <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-bg-2" role="progressbar" aria-label={t("onboarding.steps.title")} aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={done}>
           <div className="h-full bg-gold" style={{ width: `${(done / steps.length) * 100}%` }} />
         </div>
         <ul className="grid gap-2 sm:grid-cols-3">

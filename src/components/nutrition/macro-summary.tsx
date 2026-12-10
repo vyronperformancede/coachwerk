@@ -30,12 +30,12 @@ export function MacroSummary({ totals, targets, hideCalories = false, className 
               <span className="font-semibold">{Math.round(v)}{unit}</span>
               {totals.incomplete[k] && <span className="ml-0.5 text-warning" title={t("nutrition.incomplete")} aria-label={t("nutrition.incomplete")}>*</span>}
               {target ? <span className="text-xs text-fg-3"> / {target}{unit}</span> : null}
+              {pct !== null && (
+                <span className="mt-1 block h-1.5 rounded-full bg-surface-2" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+                  <span className="block h-full rounded-full bg-gold" style={{ width: `${pct}%` }} />
+                </span>
+              )}
             </dd>
-            {pct !== null && (
-              <div className="mt-1 h-1.5 rounded-full bg-surface-2" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
-                <div className="h-full rounded-full bg-gold" style={{ width: `${pct}%` }} />
-              </div>
-            )}
           </div>
         );
       })}

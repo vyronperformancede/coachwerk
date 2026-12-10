@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Phase 32: Gesamttests (2026-12-10)
+
+### Verbessert
+- Barrierefreiheit: Bedienelemente und Links besser beschriftet bzw. erkennbar, Tabellen per Tastatur scrollbar
+- Automatisierte Barrierefreiheitsprüfung für öffentliche Seiten, Coach- und Kundenbereich
+
 ## [Unreleased] – Phase 31: Sicherheitsprüfung (2026-12-10)
 
 ### Sicherheit

@@ -16,7 +16,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registr
       <RegisterForm next={typeof next === "string" ? next : undefined} />
       <p className="mt-6 text-center text-sm text-fg-2">
         {t("auth.register.haveAccount")}{" "}
-        <Link href="/login" className="text-gold hover:text-gold-light">{t("auth.login.submit")}</Link>
+        <Link href="/login" className="text-gold underline underline-offset-2 hover:text-gold-light">{t("auth.login.submit")}</Link>
       </p>
     </>
   );

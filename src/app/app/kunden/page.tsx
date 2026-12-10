@@ -96,7 +96,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/kund
               action={canManage ? <ButtonLink href="/app/kunden/neu"><Plus className="size-4" aria-hidden />{t("clients.new")}</ButtonLink> : undefined} />
           )
         ) : (
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-line text-xs uppercase tracking-wider text-fg-3">
                 <tr>

@@ -118,7 +118,7 @@ export function PhotoUpload({ today }: { today: string }) {
         {view === "custom" && <Field label={t("progress.photos.customLabel")}>{(p) => <Input {...p} value={label} maxLength={40} onChange={(e) => setLabel(e.target.value)} />}</Field>}
         <Field label={t("progress.photos.takenOn")}>{(p) => <Input {...p} type="date" value={date} max={today} onChange={(e) => setDate(e.target.value)} />}</Field>
       </div>
-      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" data-testid="progress-photo-input"
+      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" data-testid="progress-photo-input" tabIndex={-1} aria-label={t("progress.photos.upload")}
         onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }} />
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="secondary" loading={pending} onClick={() => input.current?.click()}><Camera className="size-4" aria-hidden />{pending ? t("files.uploading") : t("progress.photos.upload")}</Button>

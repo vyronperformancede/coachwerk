@@ -43,7 +43,7 @@ export async function ClientReport({ report, name, basePath, period, progressPat
                 {report.training.avgRpe != null && <p className="text-sm text-fg-2">{t("reports.client.avgRpe")}: {n(report.training.avgRpe, 1)}</p>}
                 <Card>
                   <CardHeader title={t("reports.client.byMuscle")} />
-                  <CardBody className="overflow-x-auto">
+                  <CardBody tabIndex={0} className="overflow-x-auto">
                     <table className="w-full text-sm" data-testid="report-muscles">
                       <thead className="text-left text-xs text-fg-3"><tr>
                         <th className="py-1 pr-3 font-medium">{t("reports.client.muscle")}</th>
@@ -65,7 +65,7 @@ export async function ClientReport({ report, name, basePath, period, progressPat
                 {report.training.topExercises.length > 0 && (
                   <Card>
                     <CardHeader title={t("reports.client.topExercises")} />
-                    <CardBody className="overflow-x-auto">
+                    <CardBody tabIndex={0} className="overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead className="text-left text-xs text-fg-3"><tr>
                           <th className="py-1 pr-3 font-medium">{t("reports.client.exercise")}</th>

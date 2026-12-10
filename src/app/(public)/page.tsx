@@ -58,7 +58,7 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
-          <Link href="/funktionen" className="mt-6 inline-flex items-center gap-1 text-sm text-gold hover:underline">{t("site.home.allFeatures")} <ArrowRight className="size-4" aria-hidden /></Link>
+          <Link href="/funktionen" className="mt-6 inline-flex items-center gap-1 text-sm text-gold underline underline-offset-2">{t("site.home.allFeatures")} <ArrowRight className="size-4" aria-hidden /></Link>
         </div>
       </section>
       <section className="py-16">

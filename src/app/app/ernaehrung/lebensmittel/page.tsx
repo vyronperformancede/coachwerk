@@ -41,7 +41,7 @@ export default async function FoodsPage({ searchParams }: PageProps<"/app/ernaeh
         <button type="submit" className={buttonClasses("secondary")}>{t("common.search")}</button>
       </form>
       {!foods?.length ? <EmptyState title={t("nutrition.noFoods")} /> : (
-        <Card className="overflow-x-auto">
+        <Card tabIndex={0} className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-fg-3">
               <tr>
