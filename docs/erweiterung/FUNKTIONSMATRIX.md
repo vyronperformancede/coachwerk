@@ -73,12 +73,22 @@ Die Statusspalte zeigt den aktuellen Stand. „Ist vorher" beschreibt, was vor d
 | Manuelle Freigabe aller Anpassungen | Coach-Aktionen sind manuell | V |
 
 ### 4 Videoanalyse
-Video-Upload, Zeitlupe, Einzelbild, Geschwindigkeit, Zoom, Linien, Winkel, Pfeile, Markierungen, Zeitstempel-Kommentare,
-Vergleich zweier Videos, Audio-/Textkommentare, Speichern, Versand an Kunden – vorher: nur Video-Feedback-Upload. **OFFEN**
+**I/T** – Upload durch Coach oder Kunde (Kunde reicht Video zur Technikanalyse ein, Coach wird benachrichtigt),
+Direkt-Upload mit Fortschritt und serverseitiger Typ-/Größenprüfung, Zeitlupe (0,1×–2×), Einzelbild vor/zurück,
+Zoom bis 4× mit Verschieben, Linien, Pfeile, Winkel (Gradanzeige), Kreise, Freihand, Textmarkierungen, Farben,
+Kommentare mit Zeitstempel, Sprachkommentare, Vergleich zweier Videos nebeneinander (synchron oder getrennt),
+Zusammenfassung, Freigabe an Kunden (Benachrichtigung, Gesehen-Status), Löschen. Original bleibt unverändert,
+Markierungen getrennt gespeichert. Keine automatische Bewegungs- oder medizinische Auswertung.
+Kunden sehen Videos/Markierungen erst nach Freigabe (auch auf Datei-/Storage-Ebene per RLS).
+Speicher: zählt in das Tariflimit; Videohosting-Kosten siehe Kostendokument.
 
 ### 5 Bildschirmrekorder
-Bildschirm/Fenster, Mikrofon, Webcam-Einblendung, Pause/Fortsetzen, Vorschau, Prüfung vor Versand, private Speicherung,
-Versand, Zuordnung Check-in/Plan, Upload-Fortschritt, Limits, Speicherverwaltung – vorher: nicht vorhanden. **OFFEN**
+**I/T** – Bildschirm/Fenster/Tab, Mikrofon, Webcam-Einblendung (Canvas-Komposition), Pause/Fortsetzen,
+eigener Erklärschritt vor den Browser-Freigaben, Vorschau und Prüfung vor dem Upload, privater Upload mit
+Fortschrittsanzeige, Versand als eigener Schritt, Zuordnung zu Check-in/Trainingsplan/Ernährungsplan, Limits
+(7 Minuten bzw. 48 MB, automatisches Stoppen), Speicherübersicht, Löschen. Kunde sieht Aufnahmen erst nach Versand.
+E2E mit simulierter Bildschirmfreigabe (Testbrowser hat keinen echten Bildschirm); echte Freigabedialoge
+manuell in Chrome zu prüfen.
 
 ### 6 Coaching-Roadmap
 **I/T** – Zeitachse je Kunde mit Spuren (Phasen/Trainingsblöcke/Ernährungsphasen, Meilensteine/Ziele, Termine/Check-ins,

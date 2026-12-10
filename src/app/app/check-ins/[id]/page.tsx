@@ -53,8 +53,11 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
     <>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <Link href={`/app/check-ins${qs}`} className="inline-block text-sm text-fg-2 hover:text-fg">← {t("checkins.review.back")}</Link>
-        {next ? <ButtonLink href={`/app/check-ins/${next.id}${qs}`} variant="secondary" size="sm">{t("cockpit.next", { count: ordered.filter((c) => c.id !== id).length })} →</ButtonLink>
-          : <span className="text-sm text-fg-3">{t("cockpit.noNext")}</span>}
+        <span className="flex flex-wrap items-center gap-2">
+          <ButtonLink href={`/app/videos/aufnahme?kunde=${checkin.client_id}&kontext=checkin&id=${id}`} variant="secondary" size="sm">{t("recorder.forCheckin")}</ButtonLink>
+          {next ? <ButtonLink href={`/app/check-ins/${next.id}${qs}`} variant="secondary" size="sm">{t("cockpit.next", { count: ordered.filter((c) => c.id !== id).length })} →</ButtonLink>
+            : <span className="text-sm text-fg-3">{t("cockpit.noNext")}</span>}
+        </span>
       </div>
       <PageHeader
         title={<>{checkin.title} · <Link href={`/app/kunden/${checkin.client_id}`} className="hover:text-gold">{clientName}</Link></>}

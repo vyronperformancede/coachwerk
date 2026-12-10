@@ -87,6 +87,7 @@ export const en: Messages = {
     },
   },
   nav: {
+    videos: "Videos",
     weeklyReports: "Weekly reports",
     retention: "Retention",
     assessments: "Assessments",
@@ -1692,6 +1693,8 @@ export const en: Messages = {
         client_inactive: "We haven't heard from you for a while.",
         report_sent: "Your coach sent you a new report.",
         survey_request: "Your coach is asking for your feedback (optional).",
+        video_analysis: "Your coach released a video analysis for you.",
+        screen_recording: "Your coach sent you an explanation video.",
       },
       coach: {
         checkin_due: "Check-in from {name} is due today.",
@@ -1707,6 +1710,7 @@ export const en: Messages = {
         client_inactive: "{name} has been inactive for a while.",
         client_assigned: "{name} has been handed over to you.",
         report_draft: "New report draft for {name} is waiting for your approval.",
+        video_request: "A client submitted a video for technique analysis.",
       },
       message: { new: "New message in a conversation." },
       support: { reply: "New reply to your support request." },
