@@ -7,7 +7,7 @@ import { ConsentList } from "@/components/privacy/consent-list";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/button";
-import { MfaPanel, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
+import { MfaPanel, OnboardingFormSettings, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
 
 export const metadata: Metadata = { title: "Einstellungen" };
 
@@ -19,6 +19,9 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
   const supabase = await createClient();
   const { data: org } = permissions.has("organization.manage")
     ? await supabase.from("organizations").select("name, legal_name, address_line1, postal_code, city, vat_id, accent_color").eq("id", membership.organizationId).single()
+    : { data: null };
+  const { data: onboardingForm } = org
+    ? await supabase.from("onboarding_forms").select("enabled, ask_restrictions, intro").eq("organization_id", membership.organizationId).maybeSingle()
     : { data: null };
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -34,6 +37,12 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
         <Card id="organisation">
           <CardHeader title={t("settings.organization")} />
           <CardBody><OrganizationForm initial={org} /></CardBody>
+        </Card>
+      )}
+      {org && (
+        <Card id="anamnese">
+          <CardHeader title={t("anamnesis.settings.title")} description={t("anamnesis.settings.text")} />
+          <CardBody><OnboardingFormSettings initial={onboardingForm ?? { enabled: true, ask_restrictions: true, intro: null }} /></CardBody>
         </Card>
       )}
       {permissions.has("billing.manage") && (

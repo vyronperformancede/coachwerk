@@ -6,6 +6,7 @@ import { loadMyReferral, loadOrgSlug } from "@/server/leads";
 import { publicEnv } from "@/lib/env";
 import { CopyLinkButton } from "@/components/leads/lead-forms";
 import { ConsentList } from "@/components/privacy/consent-list";
+import { ButtonLink } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
@@ -28,6 +29,7 @@ export default async function ClientSettingsPage() {
           <code className="break-all text-sm text-gold">{referralUrl}</code><CopyLinkButton url={referralUrl} />
         </CardBody></Card>
       )}
+      <Card><CardHeader title={t("anamnesis.title")} description={t("anamnesis.settingsText")} action={<ButtonLink href="/kunde/anamnese" variant="secondary" size="sm">{t("anamnesis.open")}</ButtonLink>} /></Card>
       {profile && <NotificationAndAppSettings userId={profile.id} />}
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><MfaPanel /></CardBody></Card>
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>

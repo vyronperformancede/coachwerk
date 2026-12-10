@@ -11,7 +11,7 @@ const CLIENT_TABLES = [
   "nutrition_assignments", "nutrition_logs", "water_logs", "nutrition_feedback", "client_nutrition_settings", "saved_meals", "foods",
   "checkin_schedules", "checkins", "checkin_answers", "checkin_attachments", "checkin_feedback",
   "body_measurements", "goals", "progress_photos", "habits", "habit_logs", "habit_comments", "activities",
-  "appointments", "coaching_contracts", "coaching_payments", "library_reads",
+  "appointments", "coaching_contracts", "coaching_payments", "library_reads", "onboarding_responses",
 ] as const;
 
 const FILE_COLUMNS = "id, purpose, mime_type, size_bytes, status, created_at";
@@ -40,7 +40,7 @@ export async function exportClientData(db: SupabaseClient, clientIds: string[], 
 
 /** Eigene Kontodaten (unabhängig von Organisationen). */
 export async function exportAccountData(db: SupabaseClient, userId: string) {
-  const [profile, memberships, consents, privacy, prefs, pushSubs, notifications, clientRecords] = await Promise.all([
+  const [profile, memberships, consents, privacy, prefs, pushSubs, notifications, clientRecords, tickets] = await Promise.all([
     db.from("profiles").select("*").eq("id", userId).maybeSingle(),
     db.from("organization_members").select("organization_id, role, status, created_at").eq("user_id", userId),
     db.from("consent_records").select("id, consent_document_id, organization_id, granted, granted_at, withdrawn_at, source").eq("user_id", userId),
@@ -49,10 +49,11 @@ export async function exportAccountData(db: SupabaseClient, userId: string) {
     db.from("push_subscriptions").select("device_label, created_at, last_success_at").eq("user_id", userId),
     db.from("notifications").select("category, type_key, params, read_at, created_at").eq("user_id", userId).limit(ROW_LIMIT),
     db.from("clients").select("*").eq("user_id", userId),
+    db.from("support_tickets").select("id, category, priority, status, subject, created_at, support_messages(is_staff, body, created_at)").eq("created_by", userId).limit(ROW_LIMIT),
   ]);
   return {
     profile: profile.data, memberships: memberships.data, consents: consents.data, privacy_requests: privacy.data,
-    notification_preferences: prefs.data, push_devices: pushSubs.data, notifications: notifications.data, client_records: clientRecords.data ?? [],
+    notification_preferences: prefs.data, push_devices: pushSubs.data, notifications: notifications.data, client_records: clientRecords.data ?? [], support_tickets: tickets.data ?? [],
   };
 }
 

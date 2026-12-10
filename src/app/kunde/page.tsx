@@ -48,7 +48,7 @@ export default async function ClientHome() {
   const [
     { data: tasks }, { data: notes }, { data: openCheckins }, { data: pendingContract }, { data: schedules },
     { data: settings }, { data: weights }, { data: openSession }, { data: doneToday },
-    nextAppts, unread, plan, habits, docs,
+    nextAppts, unread, plan, habits, docs, { data: anamnesisForm }, { data: anamnesis },
   ] = await Promise.all([
     supabase.from("tasks").select("id, title, status, due_at").eq("client_id", me.id).eq("audience", "client").in("status", ["open", "in_progress"]).order("due_at", { nullsFirst: false }).limit(5),
     supabase.from("client_notes").select("id, body, created_at").eq("client_id", me.id).eq("visibility", "shared").order("created_at", { ascending: false }).limit(3),
@@ -64,7 +64,10 @@ export default async function ClientHome() {
     loadTodayPlan(me.id, today),
     loadHabits(supabase, me.id, today, { includePaused: false }),
     countClientLibraryOpen(membership.organizationId, me.id),
+    supabase.from("onboarding_forms").select("enabled").eq("organization_id", membership.organizationId).maybeSingle(),
+    supabase.from("onboarding_responses").select("id").eq("client_id", me.id).maybeSingle(),
   ]);
+  const anamnesisOpen = !anamnesis && (anamnesisForm?.enabled ?? true);
 
   // Ernährung heute (nur mit Tariffunktion)
   let nutrition: { planName: string | null; kcalTarget: number | null; proteinTarget: number | null; kcal: number; protein: number; count: number } | null = null;
@@ -117,6 +120,11 @@ export default async function ClientHome() {
       </div>
       <InstallHint />
 
+      {anamnesisOpen && (
+        <Link href="/kunde/anamnese" className="flex min-h-12 items-center rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold">
+          {t("anamnesis.homeBanner")}
+        </Link>
+      )}
       {pendingContract && (
         <Link href={`/kunde/vertrag/${pendingContract.id}`} className="flex min-h-12 items-center rounded-[var(--radius-card)] border border-warning/40 bg-warning/10 px-5 py-3 text-sm hover:border-warning">
           {t("contracts.client.pending")}

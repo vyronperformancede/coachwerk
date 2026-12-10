@@ -2025,6 +2025,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"onboarding_forms": {
+                  Row: {
+                    "ask_restrictions": boolean,"enabled": boolean,"intro": string | null,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ask_restrictions"?: boolean,"enabled"?: boolean,"intro"?: string | null,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "ask_restrictions"?: boolean,"enabled"?: boolean,"intro"?: string | null,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "onboarding_forms_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"onboarding_responses": {
+                  Row: {
+                    "available_times": string | null,"client_id": string,"equipment": string | null,"experience": string,"facilities": (string)[],"goals": string,"health_consent_at": string | null,"id": string,"nutrition_preferences": string | null,"organization_id": string,"restrictions": string | null,"submitted_at": string,"training_days": number | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "available_times"?: string | null,"client_id": string,"equipment"?: string | null,"experience": string,"facilities"?: (string)[],"goals": string,"health_consent_at"?: string | null,"id"?: string,"nutrition_preferences"?: string | null,"organization_id": string,"restrictions"?: string | null,"submitted_at"?: string,"training_days"?: number | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "available_times"?: string | null,"client_id"?: string,"equipment"?: string | null,"experience"?: string,"facilities"?: (string)[],"goals"?: string,"health_consent_at"?: string | null,"id"?: string,"nutrition_preferences"?: string | null,"organization_id"?: string,"restrictions"?: string | null,"submitted_at"?: string,"training_days"?: number | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "onboarding_responses_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "onboarding_responses_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"organization_entitlement_overrides": {
                   Row: {
                     "extra_features": (string)[],"max_active_clients": number | null,"max_staff": number | null,"note": string | null,"organization_id": string,"storage_mb": number | null,"updated_at": string
@@ -2561,6 +2607,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"support_messages": {
+                  Row: {
+                    "author_id": string | null,"body": string,"created_at": string,"id": string,"is_staff": boolean,"ticket_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"body": string,"created_at"?: string,"id"?: string,"is_staff"?: boolean,"ticket_id": string
+                  }
+                  Update: {
+                    "author_id"?: string | null,"body"?: string,"created_at"?: string,"id"?: string,"is_staff"?: boolean,"ticket_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_messages_ticket_id_fkey"
+      columns: ["ticket_id"]
+isOneToOne: false
+      referencedRelation: "support_tickets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"support_tickets": {
+                  Row: {
+                    "category": string,"created_at": string,"created_by": string,"id": string,"last_reply_at": string,"last_reply_by_staff": boolean,"organization_id": string | null,"priority": string,"status": string,"subject": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category": string,"created_at"?: string,"created_by": string,"id"?: string,"last_reply_at"?: string,"last_reply_by_staff"?: boolean,"organization_id"?: string | null,"priority"?: string,"status"?: string,"subject": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "category"?: string,"created_at"?: string,"created_by"?: string,"id"?: string,"last_reply_at"?: string,"last_reply_by_staff"?: boolean,"organization_id"?: string | null,"priority"?: string,"status"?: string,"subject"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_tickets_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"system_settings": {
                   Row: {
                     "key": string,"updated_at": string,"value": NonNullable<Json>
@@ -2960,6 +3046,9 @@ isOneToOne: false
 "create_program_draft":
 { Args: { "p_program": string }; Returns: string
                            },
+"create_support_ticket":
+{ Args: { "p_body": string,"p_category": string,"p_org": string,"p_priority": string,"p_subject": string }; Returns: string
+                           },
 "create_workout_program":
 { Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
                            },
@@ -3081,6 +3170,9 @@ isOneToOne: false
 "publish_program_version":
 { Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
                            },
+"reassign_client":
+{ Args: { "p_client": string,"p_member": string,"p_mode": string }; Returns: undefined
+                           },
 "record_payment":
 { Args: { "p_method": Database["public"]['Enums']["payment_method"],"p_paid_at"?: string,"p_payment": string,"p_reference"?: string }; Returns: undefined
                            },
@@ -3099,11 +3191,17 @@ isOneToOne: false
 "reopen_payment":
 { Args: { "p_payment": string }; Returns: undefined
                            },
+"reply_support_ticket":
+{ Args: { "p_body": string,"p_ticket": string }; Returns: boolean
+                           },
 "request_checkin":
 { Args: { "p_client": string,"p_due": string,"p_template": string }; Returns: string
                            },
 "run_retention":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"run_retention_support":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "save_checkin_template":
 { Args: { "p_description": string,"p_name": string,"p_org": string,"p_questions": Json,"p_template": string }; Returns: string

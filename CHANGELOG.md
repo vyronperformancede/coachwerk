@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Phase 33: Fehlerbehebung und Lücken (2026-12-10)
+
+### Hinzugefügt
+- QR-Code für Einladungslinks
+- Kundenübergabe an andere Coaches und Co-Coaches
+- Digitaler Anamnesebogen für neue Kunden (freiwillige Gesundheitsangaben nur mit Einwilligung)
+- Support-Tickets mit Antworten des Plattform-Supports und Benachrichtigung
+
 ## [Unreleased] – Phase 32: Gesamttests (2026-12-10)
 
 ### Verbessert

@@ -96,6 +96,17 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Systemstatus, Wartungsmodus, Ankündigungen, Rabattcodes im Checkout, Feature Flags
 - Audit-Log, Fehlerprotokoll und Datenschutzanfragen – ohne Einblick in Kundendaten
 
+## Kunden-Onboarding und Betreuung
+
+- QR-Code zum Einladungslink
+- Digitaler Anamnesebogen mit Abschlussübersicht; freiwillige Gesundheitsangaben nur mit ausdrücklicher Einwilligung
+- Kundenübergabe an andere Coaches, Co-Coaches
+
+## Support
+
+- Support-Tickets für Coaches und Teams (Fragen, Fehler, Funktionswünsche, Feedback) mit Status, Priorität und Verlauf
+- Bearbeitung durch den Plattform-Support im Super-Admin-Bereich, Benachrichtigung bei Antworten
+
 ## Datenschutz
 
 - Eigene Daten als JSON exportieren, Kontolöschung beantragen, Einwilligungen einsehen und widerrufen

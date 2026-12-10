@@ -18,6 +18,8 @@ import { deleteNoteAction, setClientStatusAction, updateClientAction } from "../
 import { NoteForm } from "./note-form";
 import { DeleteClientForm } from "./danger-zone";
 import { InvitePanel } from "./invite-panel";
+import { HandoverPanel } from "./handover";
+import { AnamnesisView } from "@/components/clients/anamnesis-view";
 import { ClientTrainingPanel } from "@/components/training/client-training-panel";
 import { ClientNutritionPanel } from "@/components/nutrition/client-nutrition-panel";
 import { ClientCheckinPanel } from "@/components/checkins/client-checkin-panel";
@@ -40,12 +42,23 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
   if (!client) notFound();
 
   const canManage = permissions.has("clients.manage");
-  const [{ data: notes }, { data: tasks }, { data: assignments }, { data: openInvite }] = await Promise.all([
+  const canReassign = permissions.has("clients.reassign");
+  const [{ data: notes }, { data: tasks }, { data: assignments }, { data: openInvite }, { data: team }, { data: anamnesis }] = await Promise.all([
     supabase.from("client_notes").select("id, body, visibility, created_at, author_id").eq("client_id", id).order("created_at", { ascending: false }).limit(50),
     supabase.from("tasks").select("id, title, status, due_at, priority, audience, client_id").eq("client_id", id).order("status").order("due_at", { nullsFirst: false }).limit(50),
-    supabase.from("coach_client_assignments").select("is_primary, organization_members(user_id, profiles(full_name))").eq("client_id", id),
+    supabase.from("coach_client_assignments").select("member_id, is_primary, organization_members(user_id, profiles(full_name))").eq("client_id", id).order("created_at"),
     supabase.from("invitations").select("expires_at").eq("client_id", id).is("accepted_at", null).is("revoked_at", null).gt("expires_at", new Date().toISOString()).maybeSingle(),
+    canReassign
+      ? supabase.from("organization_members").select("id, role, profiles(full_name)").eq("organization_id", membership.organizationId).eq("status", "active").not("role", "in", "(client,prospect)")
+      : Promise.resolve({ data: [] as { id: string; role: string; profiles: { full_name: string } | null }[] }),
+    supabase.from("onboarding_responses").select("*").eq("client_id", id).maybeSingle(),
   ]);
+  const assignedCoaches = (assignments ?? []).map((a) => ({
+    memberId: a.member_id,
+    primary: a.is_primary,
+    name: (a.organization_members as unknown as { profiles: { full_name: string } | null } | null)?.profiles?.full_name ?? "",
+  }));
+  const teamOptions = (team ?? []).map((m) => ({ memberId: m.id, name: (m.profiles as unknown as { full_name: string } | null)?.full_name ?? "" }));
   const sp = await searchParams;
   const created = sp.created === "1";
   const limitHit = sp.limit === "1";
@@ -165,6 +178,14 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
               </CardBody>
             </Card>
           )}
+          <Card>
+            <CardHeader title={t("clients.handover.title")} />
+            <CardBody><HandoverPanel clientId={client.id} assigned={assignedCoaches} team={teamOptions} canReassign={canReassign} /></CardBody>
+          </Card>
+          <Card>
+            <CardHeader title={t("anamnesis.title")} />
+            <CardBody><AnamnesisView data={anamnesis} /></CardBody>
+          </Card>
           {permissions.has("contracts.manage") && features.has("crm") && <ClientContractPanel clientId={client.id} />}
           {permissions.has("payments.view") && features.has("payments") && <ClientPaymentsPanel clientId={client.id} canManage={permissions.has("payments.manage")} />}
           {(permissions.has("clients.export") || permissions.has("clients.delete")) && (

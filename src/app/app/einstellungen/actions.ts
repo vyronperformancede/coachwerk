@@ -72,3 +72,20 @@ export async function withdrawConsentAction(form: FormData) {
   revalidatePath("/app/einstellungen");
   revalidatePath("/kunde/einstellungen");
 }
+
+/** Anamnesebogen der Organisation konfigurieren (organization.manage). */
+export async function saveOnboardingFormAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { membership } = await requirePermission("organization.manage");
+  const parsed = z.object({ intro: z.string().trim().max(2000) }).safeParse({ intro: form.get("intro") ?? "" });
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("onboarding_forms").upsert({
+    organization_id: membership.organizationId,
+    enabled: form.get("enabled") === "on",
+    ask_restrictions: form.get("ask_restrictions") === "on",
+    intro: parsed.data.intro || null,
+  }, { onConflict: "organization_id" });
+  if (error) return { error: "errors.generic" };
+  revalidatePath("/app/einstellungen");
+  return { ok: true, message: "common.savedSuccess" };
+}

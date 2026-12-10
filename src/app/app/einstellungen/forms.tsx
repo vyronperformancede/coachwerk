@@ -6,11 +6,11 @@ import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/feedback";
-import { Field, Input, Select } from "@/components/ui/form";
+import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { FormError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { brand } from "@/config/brand";
-import { requestDeletionAction, updateOrganizationAction, updateProfileAction } from "./actions";
+import { requestDeletionAction, saveOnboardingFormAction, updateOrganizationAction, updateProfileAction } from "./actions";
 
 function Saved({ message }: { message?: string }) {
   const { t } = useT();
@@ -155,5 +155,20 @@ export function PrivacyPanel() {
         <Button type="submit" variant="ghost" loading={pending} className="text-danger hover:text-danger">{t("settings.deleteRequest")}</Button>
       </form>
     </div>
+  );
+}
+
+export function OnboardingFormSettings({ initial }: { initial: { enabled: boolean; ask_restrictions: boolean; intro: string | null } }) {
+  const { t } = useT();
+  const [state, action, pending] = useActionState(saveOnboardingFormAction, initialState);
+  return (
+    <form action={action} className="space-y-3">
+      <FormError error={state.error} />
+      <Saved message={state.ok ? state.message : undefined} />
+      <Checkbox name="enabled" defaultChecked={initial.enabled} label={t("anamnesis.settings.enabled")} />
+      <Checkbox name="ask_restrictions" defaultChecked={initial.ask_restrictions} label={t("anamnesis.settings.askRestrictions")} />
+      <Field label={t("anamnesis.settings.intro")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="intro" maxLength={2000} defaultValue={initial.intro ?? ""} />}</Field>
+      <Button type="submit" loading={pending}>{t("common.save")}</Button>
+    </form>
   );
 }

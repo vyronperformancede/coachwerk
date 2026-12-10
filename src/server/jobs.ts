@@ -21,6 +21,7 @@ export async function runScheduledJobs() {
   await step("emails", () => sendOutbox(50));
   await step("push", () => sendPushOutbox(200));
   await step("retention", async () => { const r = await db.rpc("run_retention"); return r.error ? "error" : r.data; });
+  await step("supportRetention", async () => { const r = await db.rpc("run_retention_support"); return r.error ? "error" : r.data; });
   await step("staleFiles", async () => {
     // Nie fertiggestellte Uploads: Metadaten löschen und Speicherobjekte entfernen
     const { data, error } = await db.rpc("claim_stale_pending_files", { p_limit: 500 });

@@ -216,3 +216,16 @@ export async function deleteClientAction(_prev: ActionState, form: FormData): Pr
   revalidatePath("/app/kunden");
   redirect("/app/kunden?geloescht=1");
 }
+
+/** Kundenübergabe (clients.reassign): Coach wechseln, Co-Coach hinzufügen oder entfernen. Rechteprüfung zusätzlich in der DB. */
+export async function reassignClientAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requirePermission("clients.reassign");
+  const parsed = z.object({ clientId: z.uuid(), memberId: z.uuid(), mode: z.enum(["transfer", "add", "remove"]) })
+    .safeParse({ clientId: form.get("clientId"), memberId: form.get("memberId"), mode: form.get("mode") });
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("reassign_client", { p_client: parsed.data.clientId, p_member: parsed.data.memberId, p_mode: parsed.data.mode });
+  if (error) return { error: error.message.includes("inactive_member") || error.message.includes("invalid_member") ? "clients.handover.invalidMember" : "errors.forbidden" };
+  revalidatePath(`/app/kunden/${parsed.data.clientId}`);
+  return { ok: true };
+}

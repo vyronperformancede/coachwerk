@@ -80,10 +80,11 @@ test("Kunde anlegen, Notiz, Aufgabe und Einladung", async ({ page }, info) => {
   await expect(page.getByText("Ersten Check-in ausfüllen")).toBeVisible();
 
   await page.getByRole("button", { name: "Zur App einladen" }).click();
-  const linkInput = page.getByLabel("Einladungslink");
+  const linkInput = page.getByLabel("Einladungslink", { exact: true });
   await expect(linkInput).toBeVisible();
   inviteLink = await linkInput.inputValue();
   expect(inviteLink).toContain("/einladung/");
+  await expect(page.getByAltText("QR-Code mit dem Einladungslink")).toBeVisible();
 
   await page.goto("/app/kunden?q=Erika");
   await expect(page.getByRole("link", { name: /Erika Beispiel/ })).toBeVisible();
@@ -1233,4 +1234,70 @@ test("Barrierefreiheit im Coach- und Kundenbereich (WCAG 2.1 AA, automatisiert)"
   await expect(page).toHaveURL(/\/kunde$/);
   for (const p of ["/kunde", "/kunde/training", "/kunde/ernaehrung", "/kunde/fortschritt", "/kunde/nachrichten", "/kunde/einstellungen"]) problems.push(...(await check(p)));
   expect(problems).toEqual([]);
+});
+
+test("Anamnesebogen, Betreuung und Support-Ticket mit Antwort des Plattform-Supports", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  // Kunde füllt den Anamnesebogen aus (Gesundheitsangabe nur mit Einwilligung)
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.getByRole("link", { name: /Anamnesebogen aus/ }).click();
+  await page.getByLabel("Deine Ziele").fill("Synthetisches Ziel: 3x pro Woche trainieren");
+  await page.getByLabel("Trainingserfahrung").selectOption("intermediate");
+  await page.getByLabel(/Trainingstage pro Woche/).fill("3");
+  await page.getByLabel("Fitnessstudio").check();
+  await page.getByLabel(/^Einschränkungen/).fill("Synthetische Knieverletzung");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  // Einwilligungs-Checkbox ist Pflicht, sobald Gesundheitsangaben gemacht werden
+  await expect(page).toHaveURL(/\/kunde\/anamnese$/);
+  await page.getByLabel(/Ich willige ausdrücklich ein/).check();
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Danke! Dein Anamnesebogen wurde gespeichert.")).toBeVisible();
+  await expect(page.getByText("Synthetische Knieverletzung")).toBeVisible();
+  await page.goto("/kunde");
+  await expect(page.getByRole("link", { name: /Anamnesebogen aus/ })).toHaveCount(0);
+
+  // Coach sieht Angaben und Betreuung in der Kundenakte
+  await page.context().clearCookies();
+  await login(page, coachEmail);
+  await page.goto("/app/kunden?q=Erika");
+  await page.getByRole("link", { name: /Erika Beispiel/ }).click();
+  await expect(page.getByText("Synthetisches Ziel: 3x pro Woche trainieren")).toBeVisible();
+  await expect(page.getByText(/Einwilligung zu Gesundheitsangaben erteilt am/)).toBeVisible();
+  await expect(page.getByText("Hauptcoach")).toBeVisible();
+
+  // Support-Ticket anlegen
+  await page.getByRole("link", { name: "Support" }).first().click();
+  await expect(page.getByRole("heading", { name: "Hilfe & Support" })).toBeVisible();
+  await page.getByLabel("Art der Anfrage").selectOption("bug");
+  await page.getByLabel("Betreff").fill("Synthetischer Fehlerbericht");
+  await page.getByLabel("Nachricht", { exact: true }).fill("Schritte: synthetisch. Erwartet: synthetisch.");
+  await page.getByRole("button", { name: "Anfrage senden" }).click();
+  await expect(page.getByRole("heading", { name: "Synthetischer Fehlerbericht" })).toBeVisible();
+  const ticketPath = new URL(page.url()).pathname;
+  const ticketId = ticketPath.split("/").pop()!;
+
+  // Plattform-Support antwortet (2FA)
+  await page.context().clearCookies();
+  const sa = await createE2EUser("support", { superAdmin: true });
+  await page.goto("/login");
+  await page.getByLabel("E-Mail-Adresse").fill(sa.email);
+  await page.getByLabel("Passwort").fill(sa.password);
+  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByLabel("Bestätigungscode").fill(sa.totp());
+  await page.getByRole("button", { name: "Bestätigen" }).click();
+  await expect(page).not.toHaveURL(/\/login/);
+  await page.goto("/admin/support");
+  await page.locator(`a[href="/admin/support/${ticketId}"]`).click();
+  await expect(page.getByRole("heading", { name: "Synthetischer Fehlerbericht" })).toBeVisible();
+  await page.getByLabel("Antwort").fill("Synthetische Antwort des Supports");
+  await page.getByRole("button", { name: "Senden" }).click();
+  await expect(page.getByText("Antwort gesendet.")).toBeVisible();
+
+  // Coach sieht die Antwort
+  await page.context().clearCookies();
+  await login(page, coachEmail);
+  await page.goto(ticketPath);
+  await expect(page.getByText("Synthetische Antwort des Supports")).toBeVisible();
+  await expect(page.getByText("Antwort erhalten")).toBeVisible();
 });
