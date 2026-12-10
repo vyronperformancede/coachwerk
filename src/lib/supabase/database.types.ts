@@ -259,6 +259,84 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"exercise_alternatives": {
+                  Row: {
+                    "alternative_id": string,"exercise_id": string,"organization_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alternative_id": string,"exercise_id": string,"organization_id"?: string | null
+                  }
+                  Update: {
+                    "alternative_id"?: string,"exercise_id"?: string,"organization_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "exercise_alternatives_alternative_id_fkey"
+      columns: ["alternative_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_alternatives_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_alternatives_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"exercise_media": {
+                  Row: {
+                    "created_at": string,"exercise_id": string,"id": string,"kind": string,"organization_id": string | null,"sort_order": number,"storage_path": string | null,"title": string | null,"url": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"exercise_id": string,"id"?: string,"kind": string,"organization_id"?: string | null,"sort_order"?: number,"storage_path"?: string | null,"title"?: string | null,"url"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"exercise_id"?: string,"id"?: string,"kind"?: string,"organization_id"?: string | null,"sort_order"?: number,"storage_path"?: string | null,"title"?: string | null,"url"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "exercise_media_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_media_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"exercises": {
+                  Row: {
+                    "archived_at": string | null,"common_mistakes": (string)[],"created_at": string,"created_by": string | null,"description": string | null,"difficulty": number,"equipment": Database["public"]['Enums']["equipment_type"],"id": string,"instructions": (string)[],"is_unilateral": boolean,"measure": Database["public"]['Enums']["exercise_measure"],"name_de": string,"name_en": string | null,"organization_id": string | null,"primary_muscle": Database["public"]['Enums']["muscle_group"],"secondary_muscles": (Database["public"]['Enums']["muscle_group"])[],"slug": string | null,"source": string,"tags": (string)[],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"common_mistakes"?: (string)[],"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"difficulty"?: number,"equipment": Database["public"]['Enums']["equipment_type"],"id"?: string,"instructions"?: (string)[],"is_unilateral"?: boolean,"measure"?: Database["public"]['Enums']["exercise_measure"],"name_de": string,"name_en"?: string | null,"organization_id"?: string | null,"primary_muscle": Database["public"]['Enums']["muscle_group"],"secondary_muscles"?: (Database["public"]['Enums']["muscle_group"])[],"slug"?: string | null,"source"?: string,"tags"?: (string)[],"updated_at"?: string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"common_mistakes"?: (string)[],"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"difficulty"?: number,"equipment"?: Database["public"]['Enums']["equipment_type"],"id"?: string,"instructions"?: (string)[],"is_unilateral"?: boolean,"measure"?: Database["public"]['Enums']["exercise_measure"],"name_de"?: string,"name_en"?: string | null,"organization_id"?: string | null,"primary_muscle"?: Database["public"]['Enums']["muscle_group"],"secondary_muscles"?: (Database["public"]['Enums']["muscle_group"])[],"slug"?: string | null,"source"?: string,"tags"?: (string)[],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "exercises_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"feature_flags": {
                   Row: {
                     "description": string,"enabled": boolean,"key": string,"rollout": NonNullable<Json>,"updated_at": string
@@ -385,6 +463,44 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"personal_records": {
+                  Row: {
+                    "achieved_at": string,"client_id": string,"exercise_id": string,"kind": string,"organization_id": string,"reps": number | null,"set_id": string | null,"value": number,"weight_kg": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "achieved_at": string,"client_id": string,"exercise_id": string,"kind": string,"organization_id": string,"reps"?: number | null,"set_id"?: string | null,"value": number,"weight_kg"?: number | null
+                  }
+                  Update: {
+                    "achieved_at"?: string,"client_id"?: string,"exercise_id"?: string,"kind"?: string,"organization_id"?: string,"reps"?: number | null,"set_id"?: string | null,"value"?: number,"weight_kg"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "personal_records_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "personal_records_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "personal_records_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "personal_records_set_id_fkey"
+      columns: ["set_id"]
+isOneToOne: false
+      referencedRelation: "workout_sets"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"platform_admins": {
                   Row: {
                     "created_at": string,"user_id": string
@@ -432,6 +548,38 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"program_assignments": {
+                  Row: {
+                    "assigned_by": string | null,"client_id": string,"created_at": string,"end_date": string | null,"id": string,"organization_id": string,"program_id": string,"repeat": boolean,"start_date": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assigned_by"?: string | null,"client_id": string,"created_at"?: string,"end_date"?: string | null,"id"?: string,"organization_id": string,"program_id": string,"repeat"?: boolean,"start_date": string,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "assigned_by"?: string | null,"client_id"?: string,"created_at"?: string,"end_date"?: string | null,"id"?: string,"organization_id"?: string,"program_id"?: string,"repeat"?: boolean,"start_date"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "program_assignments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "program_assignments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "program_assignments_program_id_fkey"
+      columns: ["program_id"]
+isOneToOne: false
+      referencedRelation: "workout_programs"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"role_permissions": {
                   Row: {
@@ -493,6 +641,230 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"workout_days": {
+                  Row: {
+                    "day_index": number,"id": string,"is_rest": boolean,"name": string | null,"notes": string | null,"organization_id": string,"week_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day_index": number,"id"?: string,"is_rest"?: boolean,"name"?: string | null,"notes"?: string | null,"organization_id": string,"week_id": string
+                  }
+                  Update: {
+                    "day_index"?: number,"id"?: string,"is_rest"?: boolean,"name"?: string | null,"notes"?: string | null,"organization_id"?: string,"week_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "workout_days_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_days_week_id_fkey"
+      columns: ["week_id"]
+isOneToOne: false
+      referencedRelation: "workout_weeks"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"workout_exercises": {
+                  Row: {
+                    "day_id": string,"distance_m": number | null,"duration_seconds": number | null,"exercise_id": string,"group_key": string | null,"id": string,"notes": string | null,"organization_id": string,"reps_max": number | null,"reps_min": number | null,"rest_seconds": number | null,"rir": number | null,"rpe": number | null,"set_type": Database["public"]['Enums']["set_type"],"sets": number,"sort_order": number,"tempo": string | null,"warmup_sets": number,"weight_kg": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day_id": string,"distance_m"?: number | null,"duration_seconds"?: number | null,"exercise_id": string,"group_key"?: string | null,"id"?: string,"notes"?: string | null,"organization_id": string,"reps_max"?: number | null,"reps_min"?: number | null,"rest_seconds"?: number | null,"rir"?: number | null,"rpe"?: number | null,"set_type"?: Database["public"]['Enums']["set_type"],"sets"?: number,"sort_order": number,"tempo"?: string | null,"warmup_sets"?: number,"weight_kg"?: number | null
+                  }
+                  Update: {
+                    "day_id"?: string,"distance_m"?: number | null,"duration_seconds"?: number | null,"exercise_id"?: string,"group_key"?: string | null,"id"?: string,"notes"?: string | null,"organization_id"?: string,"reps_max"?: number | null,"reps_min"?: number | null,"rest_seconds"?: number | null,"rir"?: number | null,"rpe"?: number | null,"set_type"?: Database["public"]['Enums']["set_type"],"sets"?: number,"sort_order"?: number,"tempo"?: string | null,"warmup_sets"?: number,"weight_kg"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "workout_exercises_day_id_fkey"
+      columns: ["day_id"]
+isOneToOne: false
+      referencedRelation: "workout_days"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_exercises_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_exercises_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"workout_program_versions": {
+                  Row: {
+                    "change_note": string | null,"created_at": string,"created_by": string | null,"effective_from": string | null,"id": string,"organization_id": string,"program_id": string,"published_at": string | null,"status": string,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "change_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"effective_from"?: string | null,"id"?: string,"organization_id": string,"program_id": string,"published_at"?: string | null,"status"?: string,"version": number
+                  }
+                  Update: {
+                    "change_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"effective_from"?: string | null,"id"?: string,"organization_id"?: string,"program_id"?: string,"published_at"?: string | null,"status"?: string,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "workout_program_versions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_program_versions_program_id_fkey"
+      columns: ["program_id"]
+isOneToOne: false
+      referencedRelation: "workout_programs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"workout_programs": {
+                  Row: {
+                    "archived_at": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"derived_from": string | null,"description": string | null,"goal": string | null,"id": string,"is_template": boolean,"name": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"derived_from"?: string | null,"description"?: string | null,"goal"?: string | null,"id"?: string,"is_template"?: boolean,"name": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"derived_from"?: string | null,"description"?: string | null,"goal"?: string | null,"id"?: string,"is_template"?: boolean,"name"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "workout_programs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_programs_derived_from_fkey"
+      columns: ["derived_from"]
+isOneToOne: false
+      referencedRelation: "workout_programs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_programs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"workout_sessions": {
+                  Row: {
+                    "assignment_id": string | null,"client_id": string,"created_at": string,"finished_at": string | null,"id": string,"notes": string | null,"organization_id": string,"paused_seconds": number,"perceived_exertion": number | null,"started_at": string,"status": string,"title": string,"updated_at": string,"workout_day_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assignment_id"?: string | null,"client_id": string,"created_at"?: string,"finished_at"?: string | null,"id": string,"notes"?: string | null,"organization_id": string,"paused_seconds"?: number,"perceived_exertion"?: number | null,"started_at"?: string,"status"?: string,"title": string,"updated_at"?: string,"workout_day_id"?: string | null
+                  }
+                  Update: {
+                    "assignment_id"?: string | null,"client_id"?: string,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"notes"?: string | null,"organization_id"?: string,"paused_seconds"?: number,"perceived_exertion"?: number | null,"started_at"?: string,"status"?: string,"title"?: string,"updated_at"?: string,"workout_day_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "workout_sessions_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "program_assignments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_sessions_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_sessions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_sessions_workout_day_id_fkey"
+      columns: ["workout_day_id"]
+isOneToOne: false
+      referencedRelation: "workout_days"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"workout_sets": {
+                  Row: {
+                    "client_id": string,"completed": boolean,"completed_at": string | null,"distance_m": number | null,"duration_seconds": number | null,"exercise_id": string | null,"exercise_name": string,"exercise_order": number,"id": string,"notes": string | null,"organization_id": string,"planned_exercise_id": string | null,"reps": number | null,"rir": number | null,"rpe": number | null,"session_id": string,"set_index": number,"set_type": Database["public"]['Enums']["set_type"],"updated_at": string,"weight_kg": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"completed"?: boolean,"completed_at"?: string | null,"distance_m"?: number | null,"duration_seconds"?: number | null,"exercise_id"?: string | null,"exercise_name": string,"exercise_order"?: number,"id": string,"notes"?: string | null,"organization_id": string,"planned_exercise_id"?: string | null,"reps"?: number | null,"rir"?: number | null,"rpe"?: number | null,"session_id": string,"set_index": number,"set_type"?: Database["public"]['Enums']["set_type"],"updated_at"?: string,"weight_kg"?: number | null
+                  }
+                  Update: {
+                    "client_id"?: string,"completed"?: boolean,"completed_at"?: string | null,"distance_m"?: number | null,"duration_seconds"?: number | null,"exercise_id"?: string | null,"exercise_name"?: string,"exercise_order"?: number,"id"?: string,"notes"?: string | null,"organization_id"?: string,"planned_exercise_id"?: string | null,"reps"?: number | null,"rir"?: number | null,"rpe"?: number | null,"session_id"?: string,"set_index"?: number,"set_type"?: Database["public"]['Enums']["set_type"],"updated_at"?: string,"weight_kg"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "workout_sets_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_sets_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_sets_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_sets_planned_exercise_id_fkey"
+      columns: ["planned_exercise_id"]
+isOneToOne: false
+      referencedRelation: "workout_exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_sets_session_id_fkey"
+      columns: ["session_id"]
+isOneToOne: false
+      referencedRelation: "workout_sessions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"workout_weeks": {
+                  Row: {
+                    "id": string,"is_deload": boolean,"label": string | null,"organization_id": string,"phase": string | null,"version_id": string,"week_index": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"is_deload"?: boolean,"label"?: string | null,"organization_id": string,"phase"?: string | null,"version_id": string,"week_index": number
+                  }
+                  Update: {
+                    "id"?: string,"is_deload"?: boolean,"label"?: string | null,"organization_id"?: string,"phase"?: string | null,"version_id"?: string,"week_index"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "workout_weeks_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "workout_weeks_version_id_fkey"
+      columns: ["version_id"]
+isOneToOne: false
+      referencedRelation: "workout_program_versions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -508,6 +880,18 @@ isOneToOne: false
 "create_organization":
 { Args: { "p_focus"?: (string)[],"p_locale"?: string,"p_name": string,"p_slug": string,"p_timezone"?: string }; Returns: string
                            },
+"create_program_draft":
+{ Args: { "p_program": string }; Returns: string
+                           },
+"create_workout_program":
+{ Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
+                           },
+"duplicate_workout_program":
+{ Args: { "p_client"?: string,"p_is_template"?: boolean,"p_name": string,"p_program": string }; Returns: string
+                           },
+"estimate_1rm":
+{ Args: { "p_reps": number,"p_weight": number }; Returns: number
+                           },
 "is_slug_available":
 { Args: { "p_slug": string }; Returns: boolean
                            },
@@ -521,10 +905,19 @@ isOneToOne: false
 { Args: { "p_token": string }; Returns: {
               "expired": boolean,"organization_name": string,"role": Database["public"]['Enums']["org_role"],"used": boolean
             }[]
+                           },
+"program_version_on":
+{ Args: { "p_date": string,"p_program": string }; Returns: string
+                           },
+"publish_program_version":
+{ Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
+                           },
+"save_program_structure":
+{ Args: { "p_structure": Json,"p_version": string }; Returns: undefined
                            }
           }
           Enums: {
-            "client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","member_status": "invited"|"active"|"suspended"|"removed","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted"
+            "client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","member_status": "invited"|"active"|"suspended"|"removed","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -644,7 +1037,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"member_status": ["invited", "active", "suspended", "removed"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"]
+            "client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"member_status": ["invited", "active", "suspended", "removed"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"]
           }
         }
 } as const
