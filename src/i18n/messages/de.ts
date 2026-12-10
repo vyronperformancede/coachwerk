@@ -186,6 +186,7 @@ export const de = {
     payments: "Zahlungen",
     automations: "Automatisierungen",
     website: "Website",
+    courses: "Kurse & Programme",
     live: "Live-Training",
     integrations: "API & Webhooks",
     reports: "Statistiken",
@@ -2130,6 +2131,7 @@ export const de = {
         screen_recording: "Dein Coach hat dir ein Erklärvideo geschickt.",
       },
       coach: {
+        course_purchase: "Kaufanfrage für „{course}“: Bitte Zahlung prüfen oder Zahlungslink senden.",
         checkin_due: "Check-in von {name} ist heute fällig.",
         checkin_overdue: "Check-in von {name} ist seit {date} überfällig.",
         plan_assigned: "{name} hat einen neuen Trainingsplan.",

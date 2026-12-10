@@ -148,7 +148,15 @@ Hinweis an berechtigte Kunden beim Start, Erinnerung 2 Tage vor Ende, automatisc
 `/api/jobs/run`; in der Vorschau erst aktiv, sobald der Cron eingerichtet ist), Abzeichen „Ziel erreicht“/„Teilgenommen“.
 
 ### 12 On-Demand-Programme · 13 Kurse
-Nicht vorhanden. **OFFEN** (Paket 7, Zahlungen nur über Stripe Connect)
+Kurse und On-Demand-Programme (`/app/kurse`, `/kunde/kurse`): Kapitel, Lektionen (Text, Video/PDF/Link aus der Bibliothek),
+Quiz mit serverseitiger Auswertung (Lösungen nie beim Kunden), Bestehensgrenze, Voraussetzungen, zeitgesteuerte Freischaltung
+je Kapitel (auch für die verknüpften Medien), Lernfortschritt, Abschluss mit druckbarer Teilnahmebestätigung, Kursbibliothek mit
+Suche, Vorschau (Gliederung), Laufzeit, automatische Trainingsplan-Zuweisung, Zugangsverwaltung (manuell gewähren/beenden,
+Ablauf per Job) (TI). Kostenlos: Selbsteinschreibung (TI). Kostenpflichtig: Kaufanfrage erzeugt offene Forderung in der
+bestehenden Zahlungsverwaltung; Freischaltung automatisch bei Zahlungseingang (manuell verbucht: TI; Stripe-Checkout als
+Direct Charge über Connect: I, aktiv erst mit STRIPE_CONNECT_ENABLED = EXT). Monatsabo: Zugang verlängert sich je bezahlter
+Monatszahlung (TI); automatische wiederkehrende Abbuchung über Connect-Subscriptions: EXT. Ernährungsprogramme als
+Lektionsinhalte (TI); Verkauf an Nicht-Kunden über einen Marktplatz: siehe §28 (RECHT).
 
 ### 14 Autoregulation · 15 Trainingsstatistiken
 **I/T** – Progressionsregeln (doppelte Progression, Wdh., Gewicht, RIR, RPE) je Organisation oder Kunde,

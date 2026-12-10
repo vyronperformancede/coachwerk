@@ -11,6 +11,7 @@ import { connectConfig, getStripe } from "@/lib/stripe";
 import { publicEnv } from "@/lib/env";
 import { rateLimit } from "@/lib/rate-limit";
 import { normalizeIban, parseMoney } from "@/lib/money";
+import { createCheckoutForPayment } from "@/server/payment-checkout";
 import type { ActionState } from "@/lib/action-state";
 
 type Simple = { ok: true; url?: string } | { ok: false; error: string };
@@ -259,31 +260,12 @@ export async function createPaymentLinkAction(id: string): Promise<Simple> {
   if (!stripe || !connectConfig().enabled) return { ok: false, error: "payments.errors.connectDisabled" };
   if (!rateLimit(`paylink:${membership.organizationId}`, 20, 60_000)) return { ok: false, error: "errors.rateLimited" };
   const supabase = await createClient();
-  const { data: p } = await supabase.from("coaching_payments").select("id, status, amount_cents, currency, invoice_number, client_id, stripe_checkout_session_id, checkout_expires_at").eq("id", id).eq("organization_id", membership.organizationId).maybeSingle();
+  // Sichtbarkeit über RLS prüfen, danach Checkout mit dem Systemclient erzeugen
+  const { data: p } = await supabase.from("coaching_payments").select("id").eq("id", id).eq("organization_id", membership.organizationId).maybeSingle();
   if (!p) return { ok: false, error: "errors.forbidden" };
-  if (p.status !== "open") return { ok: false, error: "payments.errors.status" };
-  const { data: acc } = await supabase.from("payment_accounts").select("stripe_account_id, charges_enabled").eq("organization_id", membership.organizationId).maybeSingle();
-  if (!acc?.charges_enabled) return { ok: false, error: "payments.errors.connectNotReady" };
-  const service = createServiceClient();
-  const { data: fee } = await service.from("system_settings").select("value").eq("key", "payments.platform_fee_bps").maybeSingle();
-  const feeBps = Math.max(0, Math.min(2000, Number(fee?.value ?? 0) || 0));
-  try {
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      line_items: [{ quantity: 1, price_data: { currency: p.currency.toLowerCase(), unit_amount: p.amount_cents, product_data: { name: p.invoice_number ? `Coaching – ${p.invoice_number}` : "Coaching" } } }],
-      payment_intent_data: { ...(feeBps > 0 ? { application_fee_amount: Math.floor((p.amount_cents * feeBps) / 10000) } : {}), metadata: { coaching_payment_id: p.id } },
-      metadata: { coaching_payment_id: p.id },
-      client_reference_id: p.id,
-      success_url: `${base()}/kunde/zahlungen?zahlung=erfolg`,
-      cancel_url: `${base()}/kunde/zahlungen?zahlung=abgebrochen`,
-    }, { stripeAccount: acc.stripe_account_id, idempotencyKey: `paylink-${p.id}-${p.stripe_checkout_session_id ?? "first"}` });
-    await service.from("coaching_payments").update({
-      stripe_checkout_session_id: session.id, checkout_url: session.url, checkout_expires_at: session.expires_at ? new Date(session.expires_at * 1000).toISOString() : null,
-    }).eq("id", p.id).eq("organization_id", membership.organizationId);
-    await supabase.rpc("log_event", { p_org: membership.organizationId, p_action: "payment.link_created", p_entity_type: "coaching_payment", p_entity_id: p.id });
-  } catch {
-    return { ok: false, error: "payments.errors.stripe" };
-  }
+  const r = await createCheckoutForPayment(p.id, membership.organizationId);
+  if (!r.ok) return r;
+  await supabase.rpc("log_event", { p_org: membership.organizationId, p_action: "payment.link_created", p_entity_type: "coaching_payment", p_entity_id: p.id });
   touch(p.id);
   return { ok: true };
 }

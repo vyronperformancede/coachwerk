@@ -25,6 +25,7 @@ export default async function ClientPaymentsPage({ searchParams }: PageProps<"/k
       <PageHeader title={t("payments.clientTitle")} description={t("payments.clientSubtitle")} />
       {sp.zahlung === "erfolg" && <Alert tone="success">{t("billing.checkoutSuccess")}</Alert>}
       {sp.zahlung === "abgebrochen" && <Alert tone="info">{t("billing.checkoutCancelled")}</Alert>}
+      {sp.kurs === "angefragt" && <Alert tone="success">{t("courses.purchaseRequested")}</Alert>}
       <Card>
         {payments.length === 0 ? <p className="p-4 text-sm text-fg-2">{t("payments.clientEmpty")}</p> : (
           <ul className="divide-y divide-line">

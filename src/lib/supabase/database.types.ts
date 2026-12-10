@@ -1087,14 +1087,14 @@ isOneToOne: false
                   ]
                 },"coaching_payments": {
                   Row: {
-                    "amount_cents": number,"checkout_expires_at": string | null,"checkout_url": string | null,"client_id": string,"contract_id": string | null,"created_at": string,"created_by": string | null,"currency": string,"description": string,"due_date": string | null,"failure_count": number,"id": string,"invoice": Json | null,"invoice_issued_at": string | null,"invoice_number": string | null,"method": Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at": string | null,"reference": string | null,"refunded_cents": number,"service_period_end": string | null,"service_period_start": string | null,"status": Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id": string | null,"stripe_payment_intent_id": string | null,"updated_at": string
+                    "amount_cents": number,"checkout_expires_at": string | null,"checkout_url": string | null,"client_id": string,"contract_id": string | null,"course_id": string | null,"created_at": string,"created_by": string | null,"currency": string,"description": string,"due_date": string | null,"failure_count": number,"id": string,"invoice": Json | null,"invoice_issued_at": string | null,"invoice_number": string | null,"method": Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at": string | null,"reference": string | null,"refunded_cents": number,"service_period_end": string | null,"service_period_start": string | null,"status": Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id": string | null,"stripe_payment_intent_id": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_cents": number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id": string,"contract_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description": string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
+                    "amount_cents": number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id": string,"contract_id"?: string | null,"course_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description": string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "amount_cents"?: number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id"?: string,"contract_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id"?: string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
+                    "amount_cents"?: number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id"?: string,"contract_id"?: string | null,"course_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id"?: string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1108,6 +1108,12 @@ isOneToOne: false
       columns: ["contract_id"]
 isOneToOne: false
       referencedRelation: "coaching_contracts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coaching_payments_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "coaching_payments_organization_id_fkey"
@@ -1546,6 +1552,198 @@ isOneToOne: false
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"course_enrollments": {
+                  Row: {
+                    "access_until": string | null,"client_id": string,"completed_at": string | null,"course_id": string,"created_at": string,"granted_by": string | null,"id": string,"organization_id": string,"source": string,"started_at": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "access_until"?: string | null,"client_id": string,"completed_at"?: string | null,"course_id": string,"created_at"?: string,"granted_by"?: string | null,"id"?: string,"organization_id": string,"source": string,"started_at"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "access_until"?: string | null,"client_id"?: string,"completed_at"?: string | null,"course_id"?: string,"created_at"?: string,"granted_by"?: string | null,"id"?: string,"organization_id"?: string,"source"?: string,"started_at"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "course_enrollments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_enrollments_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_enrollments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"course_lessons": {
+                  Row: {
+                    "body": string | null,"course_id": string,"created_at": string,"id": string,"library_item_id": string | null,"module_id": string,"organization_id": string,"pass_percent": number,"position": number,"prerequisite_lesson_id": string | null,"quiz": Json | null,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"course_id": string,"created_at"?: string,"id"?: string,"library_item_id"?: string | null,"module_id": string,"organization_id": string,"pass_percent"?: number,"position"?: number,"prerequisite_lesson_id"?: string | null,"quiz"?: Json | null,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "body"?: string | null,"course_id"?: string,"created_at"?: string,"id"?: string,"library_item_id"?: string | null,"module_id"?: string,"organization_id"?: string,"pass_percent"?: number,"position"?: number,"prerequisite_lesson_id"?: string | null,"quiz"?: Json | null,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "course_lessons_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_lessons_library_item_id_fkey"
+      columns: ["library_item_id"]
+isOneToOne: false
+      referencedRelation: "library_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_lessons_module_id_fkey"
+      columns: ["module_id"]
+isOneToOne: false
+      referencedRelation: "course_modules"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_lessons_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_lessons_prerequisite_lesson_id_fkey"
+      columns: ["prerequisite_lesson_id"]
+isOneToOne: false
+      referencedRelation: "course_lessons"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"course_modules": {
+                  Row: {
+                    "course_id": string,"created_at": string,"id": string,"organization_id": string,"position": number,"title": string,"unlock_after_days": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "course_id": string,"created_at"?: string,"id"?: string,"organization_id": string,"position"?: number,"title": string,"unlock_after_days"?: number
+                  }
+                  Update: {
+                    "course_id"?: string,"created_at"?: string,"id"?: string,"organization_id"?: string,"position"?: number,"title"?: string,"unlock_after_days"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "course_modules_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_modules_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"course_progress": {
+                  Row: {
+                    "client_id": string,"completed_at": string | null,"enrollment_id": string,"lesson_id": string,"organization_id": string,"quiz_attempts": number,"quiz_score": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"completed_at"?: string | null,"enrollment_id": string,"lesson_id": string,"organization_id": string,"quiz_attempts"?: number,"quiz_score"?: number | null
+                  }
+                  Update: {
+                    "client_id"?: string,"completed_at"?: string | null,"enrollment_id"?: string,"lesson_id"?: string,"organization_id"?: string,"quiz_attempts"?: number,"quiz_score"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "course_progress_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_progress_enrollment_id_fkey"
+      columns: ["enrollment_id"]
+isOneToOne: false
+      referencedRelation: "course_enrollments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_progress_lesson_id_fkey"
+      columns: ["lesson_id"]
+isOneToOne: false
+      referencedRelation: "course_lessons"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_progress_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"course_quiz_keys": {
+                  Row: {
+                    "answers": NonNullable<Json>,"lesson_id": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answers": NonNullable<Json>,"lesson_id": string,"organization_id": string
+                  }
+                  Update: {
+                    "answers"?: NonNullable<Json>,"lesson_id"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "course_quiz_keys_lesson_id_fkey"
+      columns: ["lesson_id"]
+isOneToOne: true
+      referencedRelation: "course_lessons"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_quiz_keys_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"courses": {
+                  Row: {
+                    "access": string,"billing": string,"created_at": string,"created_by": string | null,"currency": string,"description": string | null,"duration_days": number | null,"id": string,"kind": string,"organization_id": string,"price_cents": number | null,"published_at": string | null,"status": string,"summary": string | null,"title": string,"updated_at": string,"workout_program_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "access"?: string,"billing"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string | null,"duration_days"?: number | null,"id"?: string,"kind"?: string,"organization_id": string,"price_cents"?: number | null,"published_at"?: string | null,"status"?: string,"summary"?: string | null,"title": string,"updated_at"?: string,"workout_program_id"?: string | null
+                  }
+                  Update: {
+                    "access"?: string,"billing"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string | null,"duration_days"?: number | null,"id"?: string,"kind"?: string,"organization_id"?: string,"price_cents"?: number | null,"published_at"?: string | null,"status"?: string,"summary"?: string | null,"title"?: string,"updated_at"?: string,"workout_program_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "courses_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "courses_workout_program_id_fkey"
+      columns: ["workout_program_id"]
+isOneToOne: false
+      referencedRelation: "workout_programs"
       referencedColumns: ["id"]
     }
                   ]
@@ -2123,14 +2321,14 @@ isOneToOne: false
                   ]
                 },"library_item_targets": {
                   Row: {
-                    "available_from": string | null,"client_id": string | null,"group_id": string | null,"id": string,"item_id": string,"organization_id": string
+                    "available_from": string | null,"client_id": string | null,"course_enrollment_id": string | null,"group_id": string | null,"id": string,"item_id": string,"organization_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "available_from"?: string | null,"client_id"?: string | null,"group_id"?: string | null,"id"?: string,"item_id": string,"organization_id": string
+                    "available_from"?: string | null,"client_id"?: string | null,"course_enrollment_id"?: string | null,"group_id"?: string | null,"id"?: string,"item_id": string,"organization_id": string
                   }
                   Update: {
-                    "available_from"?: string | null,"client_id"?: string | null,"group_id"?: string | null,"id"?: string,"item_id"?: string,"organization_id"?: string
+                    "available_from"?: string | null,"client_id"?: string | null,"course_enrollment_id"?: string | null,"group_id"?: string | null,"id"?: string,"item_id"?: string,"organization_id"?: string
                   }
                   Relationships: [
                     {
@@ -2138,6 +2336,12 @@ isOneToOne: false
       columns: ["client_id"]
 isOneToOne: false
       referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "library_item_targets_course_enrollment_id_fkey"
+      columns: ["course_enrollment_id"]
+isOneToOne: false
+      referencedRelation: "course_enrollments"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "library_item_targets_group_id_fkey"
@@ -4052,6 +4256,9 @@ isOneToOne: false
 "coach_dashboard_stats":
 { Args: { "p_org": string }; Returns: Json
                            },
+"complete_course_lesson":
+{ Args: { "p_lesson": string }; Returns: undefined
+                           },
 "complete_email":
 { Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
                            },
@@ -4063,6 +4270,11 @@ isOneToOne: false
                            },
 "convert_lead":
 { Args: { "p_lead": string }; Returns: string
+                           },
+"course_outline":
+{ Args: { "p_course": string }; Returns: {
+              "completed": boolean,"is_quiz": boolean,"lesson_id": string,"lesson_position": number,"lesson_title": string,"module_id": string,"module_position": number,"module_title": string,"unlock_at": string,"unlocked": boolean
+            }[]
                            },
 "create_group_conversation":
 { Args: { "p_client_ids": (string)[],"p_kind": Database["public"]['Enums']["conversation_kind"],"p_org": string,"p_staff_ids": (string)[],"p_title": string }; Returns: string
@@ -4111,11 +4323,17 @@ isOneToOne: false
 "enqueue_automation_runs":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"enroll_free_course":
+{ Args: { "p_course": string }; Returns: string
+                           },
 "ensure_direct_conversation":
 { Args: { "p_client": string }; Returns: string
                            },
 "estimate_1rm":
 { Args: { "p_reps": number,"p_weight": number }; Returns: number
+                           },
+"expire_course_enrollments":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "finish_webhook_delivery":
 { Args: { "p_error": string,"p_id": string,"p_ok": boolean,"p_status": number }; Returns: undefined
@@ -4259,6 +4477,9 @@ isOneToOne: false
 "request_checkin":
 { Args: { "p_client": string,"p_due": string,"p_template": string }; Returns: string
                            },
+"request_course_purchase":
+{ Args: { "p_course": string }; Returns: string
+                           },
 "run_retention":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -4288,6 +4509,9 @@ isOneToOne: false
                            },
 "submit_contact_request":
 { Args: { "p_consent": boolean,"p_email": string,"p_message": string,"p_name": string,"p_topic": string }; Returns: undefined
+                           },
+"submit_course_quiz":
+{ Args: { "p_answers": Json,"p_lesson": string }; Returns: Json
                            },
 "submit_lead":
 { Args: { "p_adult": boolean,"p_answers": Json,"p_email": string,"p_first_name": string,"p_form_slug": string,"p_last_name": string,"p_org_slug": string,"p_phone": string,"p_privacy_consent": boolean,"p_referral"?: string,"p_source"?: string }; Returns: Json
