@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Menu } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { Logo } from "@/components/brand/logo";
+import { brand } from "@/config/brand";
 import { ButtonLink } from "@/components/ui/button";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -29,11 +30,11 @@ export default async function PublicLayout({ children }: { children: React.React
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
-          <Link href="/"><Logo compact /></Link>
+          <Link href="/" className="shrink-0"><Logo compact className="sm:hidden" /><Logo className="hidden sm:block" /></Link>
           <nav className="flex items-center gap-1" aria-label={t("site.nav.main")}>
             {main.map((l) => <Link key={l.href} href={l.href} className="hidden px-3 py-2 text-sm text-fg-2 hover:text-fg md:block">{l.label}</Link>)}
             <Link href="/login" className="px-3 py-2 text-sm text-fg-2 hover:text-fg">{t("marketing.nav.login")}</Link>
-            <ButtonLink href="/registrieren" size="sm" className="hidden sm:inline-flex">{t("marketing.nav.start")}</ButtonLink>
+            <span className="hidden sm:inline-flex"><ButtonLink href="/registrieren" size="sm">{t("marketing.nav.start")}</ButtonLink></span>
             <details className="relative md:hidden">
               <summary className="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg text-fg-2 hover:text-fg" aria-label={t("site.nav.menu")}>
                 <Menu className="size-5" aria-hidden />
@@ -50,8 +51,9 @@ export default async function PublicLayout({ children }: { children: React.React
       <footer className="border-t border-line bg-bg-2">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-fg-2 sm:grid-cols-2 lg:grid-cols-5">
           <div>
-            <Logo compact />
-            <p className="mt-3 text-xs text-fg-3">{t("marketing.footer.rights", { year: new Date().getFullYear() })}</p>
+            <Logo />
+            <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.25em] text-gold">{brand.claim}</p>
+            <p className="mt-2 text-xs text-fg-3">{t("marketing.footer.rights", { year: new Date().getFullYear() })}</p>
           </div>
           {footer.map((col) => (
             <nav key={col.title} aria-label={col.title}>

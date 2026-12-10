@@ -12,6 +12,7 @@ import { Alert, PageHeader, StatCard } from "@/components/ui/feedback";
 import { PrintButton } from "@/components/reports/print-button";
 import { PeriodPicker } from "@/components/reports/period-picker";
 import { BarChart } from "@/components/reports/bar-chart";
+import { PrintLogo } from "@/components/brand/logo";
 
 export const metadata: Metadata = { title: "Statistiken" };
 
@@ -27,6 +28,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/app/stat
 
   return (
     <div className="space-y-6">
+      <PrintLogo className="mb-4 hidden print:inline-flex" />
       <PageHeader title={t("reports.title")}
         description={`${t("reports.periodLabel", { from: formatDate(period.from, locale), to: formatDate(period.to, locale) })}${r?.scope === "assigned" ? ` · ${t("reports.scopeAssigned")}` : ""}`}
         actions={<>

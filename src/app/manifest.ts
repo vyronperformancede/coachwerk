@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: brand.productName,
     short_name: brand.shortName,
-    description: "Coaching-Plattform von VYRON",
+    description: brand.tagline,
     start_url: "/app",
     scope: "/",
     display: "standalone",
@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       { src: brand.icons.png192, sizes: "192x192", type: "image/png" },
       { src: brand.icons.png512, sizes: "512x512", type: "image/png" },
-      { src: brand.icons.maskable512, sizes: "512x512", type: "image/png", purpose: "maskable" },
+      // Bewusst kein "maskable": die gelieferten Icons sind nicht auf die Safe-Zone geprüft.
     ],
   };
 }

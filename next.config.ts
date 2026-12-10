@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
     "/agb": ["./docs/legal/**/*"],
     "/datenschutz": ["./docs/legal/**/*"],
     "/neuerungen": ["./CHANGELOG.md"],
-    "/opengraph-image": ["./assets/brand/og-mark.png"],
+    "/opengraph-image": ["./assets/brand/og-logo.png"],
   },
   turbopack: {
     rules: {

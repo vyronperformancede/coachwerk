@@ -1,36 +1,46 @@
 /**
  * ZENTRALE BRANDING-KONFIGURATION
  * ------------------------------------------------------------------
- * Produktname: "VYRON A-I-1" (All in One), Logo-Freigabe 10.12.2026.
+ * Produktname: "A-I-1 by VYRON" (A-I-1 = All in One), finales Branding-Paket vom 10.12.2026.
  * Bei Markenänderungen nur diese Datei, die Logo-Komponente
  * (src/components/brand/logo.tsx) und die Assets austauschen:
- *   pnpm icons <ordner-mit-original-logos>   → public/brand/*, public/icons/*, src/app/icon.png
+ *   pnpm icons <ordner-des-branding-pakets>   → public/branding/*, public/branding/icons/*, assets/brand/*
+ * Logos werden nie neu gezeichnet, umgefärbt, beschnitten oder verzerrt – nur unverändert oder
+ * proportional verkleinert verwendet (siehe scripts/generate-icons.mjs).
  * Alle UI-Texte beziehen den Produktnamen über den Platzhalter {product}.
  */
 export const brand = {
-  productName: "VYRON A-I-1",
-  shortName: "VYRON A-I-1",
+  productName: "A-I-1 by VYRON",
+  /** Kurzname für Startbildschirm-Icons und Browser-Tabs */
+  shortName: "A-I-1",
   /** Alternativtext der Bildmarke (Logo-Grafiken) */
-  logoAlt: "VYRON A-I-1",
-  tagline: "All in One",
-  claim: "One Brand. One Vision. One System.",
-  poweredBy: "Powered by VYRON A-I-1",
+  logoAlt: "A-I-1 by VYRON",
+  /** Untertitel (Englisch, sprachunabhängig) */
+  tagline: "All-in-One Coaching Platform",
+  /** Offizieller Slogan (sprachunabhängig, als HTML-Text) */
+  claim: "ONE BRAND. ONE VISION. ONE SYSTEM.",
+  poweredBy: "Powered by A-I-1 by VYRON",
   company: "VYRON",
   /** Vorgesehene Produktionsdomain (über NEXT_PUBLIC_SITE_URL überschreibbar) */
   defaultUrl: "https://coachwerk.vyronshop.de",
   themeColor: "#080808",
-  /** Logo-Grafiken (transparente WebP, aus den Originalen erzeugt) mit Pixelmaßen */
+  gold: "#CFAE5A",
+  /** Logo-Grafiken (aus dem Branding-Paket, proportional verkleinert) mit Pixelmaßen */
   logos: {
-    mark: { src: "/brand/mark.webp", width: 256, height: 154 },
-    wordmark: { src: "/brand/wordmark.webp", width: 572, height: 96 },
-    suffix: { src: "/brand/a-i-1.webp", width: 317, height: 72 },
-    full: { src: "/brand/logo-full.webp", width: 960, height: 1159 },
+    /** Original-VYRON-V (Bildmarke) */
+    mark: { src: "/branding/vyron-v-512.webp", width: 512, height: 302 },
+    /** Header-/Navigationsvariante: V + A-I-1 + by VYRON */
+    header: { src: "/branding/header-700.webp", width: 700, height: 235 },
+    /** CI-Komposition (quadratisch, transparent) für Login, Landingpage und Druck */
+    full: { src: "/branding/ci-logo-1024.webp", width: 1024, height: 1024 },
   },
   icons: {
-    favicon: "/icon.png",
-    png192: "/icons/icon-192.png",
-    png512: "/icons/icon-512.png",
-    maskable512: "/icons/icon-maskable-512.png",
-    apple: "/icons/apple-touch-icon.png",
+    favicon: "/branding/icons/favicon.ico",
+    png16: "/branding/icons/icon-16.png",
+    png32: "/branding/icons/icon-32.png",
+    png48: "/branding/icons/icon-48.png",
+    apple: "/branding/icons/icon-180.png",
+    png192: "/branding/icons/icon-192.png",
+    png512: "/branding/icons/icon-512.png",
   },
 } as const;

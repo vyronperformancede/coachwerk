@@ -1,38 +1,54 @@
-// Erzeugt Marken-Assets (public/brand/*) und App-Icons (public/icons/*, src/app/icon.png)
-// aus den Original-Logos (transparente PNGs). Bei Logo-Tausch erneut ausführen:
-//   pnpm icons <ordner-mit-originalen>
-// Erwartete Dateien im Ordner: vyron-emblem.png, vyron-wortmarke.png, a-i-1.png, vyron-a-i-1-hauptlogo.png
-// Ohne Ordner werden nur die Icons aus assets/brand/mark.png neu erzeugt.
+// Übernimmt das freigegebene Branding-Paket „A-I-1 by VYRON“ in das Portal.
+//   pnpm icons <pfad>/AI1-by-VYRON-Logo-Paket
+//
+// Regeln (README des Pakets): Logos werden NICHT neu gezeichnet, umgefärbt, beschnitten oder verzerrt.
+// Erlaubt und hier ausschließlich verwendet: unveränderte Kopie sowie proportionales Verkleinern
+// (gleiches Seitenverhältnis, kein Trim, kein Filter) für kleinere Web-Dateien.
 import sharp from "sharp";
-import { mkdir } from "node:fs/promises";
+import { copyFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 
-const BG = "#080808";
-const src = process.argv[2];
-await mkdir("public/brand", { recursive: true });
+const pkg = process.argv[2];
+if (!pkg) {
+  console.error("Aufruf: pnpm icons <ordner-des-branding-pakets>");
+  process.exit(1);
+}
+const OUT = "public/branding";
+const ICONS = `${OUT}/icons`;
+const ARCHIVE = "assets/brand/ai1";
+await mkdir(ICONS, { recursive: true });
+await mkdir(ARCHIVE, { recursive: true });
+const p = (...s) => path.join(pkg, ...s);
 
-const trimmed = (file) => sharp(path.join(src, file)).trim({ threshold: 1 });
-if (src) {
-  // Quelle für Icons (PNG) und Web-Varianten (WebP, klein; werden direkt ausgeliefert)
-  await trimmed("vyron-emblem.png").resize({ width: 1024 }).png({ compressionLevel: 9 }).toFile("assets/brand/mark.png");
-  await trimmed("vyron-emblem.png").resize({ width: 256 }).webp({ quality: 90, alphaQuality: 100 }).toFile("public/brand/mark.webp");
-  await trimmed("vyron-wortmarke.png").resize({ height: 96 }).webp({ quality: 90, alphaQuality: 100 }).toFile("public/brand/wordmark.webp");
-  await trimmed("a-i-1.png").resize({ height: 72 }).webp({ quality: 90, alphaQuality: 100 }).toFile("public/brand/a-i-1.webp");
-  await trimmed("vyron-a-i-1-hauptlogo.png").resize({ width: 960 }).webp({ quality: 88, alphaQuality: 100 }).toFile("public/brand/logo-full.webp");
+/** Proportional verkleinern (Breite), Seitenverhältnis bleibt exakt erhalten. */
+async function scale(src, width, out) {
+  const img = sharp(src);
+  const { width: w } = await img.metadata();
+  if (w < width) throw new Error(`${src}: Quelle kleiner als Zielbreite`);
+  const pipe = img.resize({ width, kernel: "lanczos3" });
+  await (out.endsWith(".png") ? pipe.png({ compressionLevel: 9 }) : pipe.webp({ quality: 92, alphaQuality: 100, effort: 6 })).toFile(out);
 }
 
-const mark = "assets/brand/mark.png";
-// Kleine PNG-Variante für das Open-Graph-Bild (next/og kann kein WebP)
-await sharp(mark).resize({ width: 360 }).png({ compressionLevel: 9 }).toFile("assets/brand/og-mark.png");
-/** Emblem mittig auf dunklem Quadrat; pad = Anteil Rand je Seite */
-async function square(size, pad, background = BG) {
-  const inner = Math.round(size * (1 - 2 * pad));
-  const emblem = await sharp(mark).resize(inner, inner, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
-  return sharp({ create: { width: size, height: size, channels: 4, background } }).composite([{ input: emblem, gravity: "center" }]).png();
+// 1) Logos für das Portal
+await scale(p("portal", "ci-logo-2048-transparent.png"), 1024, `${OUT}/ci-logo-1024.webp`); // Login, Landingpage, Druck
+await scale(p("portal", "header-horizontal.png"), 700, `${OUT}/header-700.webp`); // Navigation/Sidebar (2x für ~52px Höhe)
+await scale(p("elemente", "vyron-v-original.png"), 512, `${OUT}/vyron-v-512.webp`); // Bildmarke
+await scale(p("portal", "header-horizontal.png"), 560, `${OUT}/email-header-560.png`); // E-Mail-Kopf (PNG: WebP wird von vielen Mail-Programmen nicht angezeigt)
+await scale(p("portal", "ci-logo-2048-transparent.png"), 600, "assets/brand/og-logo.png"); // Open-Graph-Bild (next/og kann kein WebP)
+
+// 2) App-Icons und Favicons: unverändert aus dem Paket
+for (const f of ["favicon.ico", "icon-16.png", "icon-32.png", "icon-48.png", "icon-180.png", "icon-192.png", "icon-512.png"]) {
+  await copyFile(p("icons", f), `${ICONS}/${f}`);
 }
-await (await square(192, 0.1)).toFile("public/icons/icon-192.png");
-await (await square(512, 0.1)).toFile("public/icons/icon-512.png");
-await (await square(512, 0.2)).toFile("public/icons/icon-maskable-512.png");
-await (await square(180, 0.12)).toFile("public/icons/apple-touch-icon.png");
-await sharp(await (await square(64, 0.04, { r: 0, g: 0, b: 0, alpha: 0 })).toBuffer()).resize(32, 32).toFile("src/app/icon.png");
-console.log("Marken-Assets und Icons erzeugt.");
+
+// 3) Archiv der verwendeten Quelldateien (unverändert, für spätere Exporte)
+for (const [dir, f] of [
+  ["portal", "ci-logo-2048-transparent.png"],
+  ["portal", "header-horizontal.png"],
+  ["elemente", "vyron-v-original.png"],
+  ["elemente", "vyron-wortmarke-original.png"],
+]) {
+  await copyFile(p(dir, f), `${ARCHIVE}/${f}`);
+}
+await rm("assets/brand/og-mark.png", { force: true });
+console.log("Branding-Paket A-I-1 by VYRON übernommen.");

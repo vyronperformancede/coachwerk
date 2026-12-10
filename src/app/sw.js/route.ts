@@ -9,9 +9,9 @@ const VERSION = `${process.env.NEXT_PUBLIC_APP_VERSION}-${process.env.NEXT_PUBLI
 
 const source = `
 const VERSION = ${JSON.stringify(VERSION)};
-const CACHE = "cw-static-" + VERSION;
+const CACHE = "cw-static-ai1-" + VERSION;
 const OFFLINE_URL = "/offline";
-const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png", "/brand/mark.webp"];
+const PRECACHE = [OFFLINE_URL, "/branding/icons/icon-192.png", "/branding/header-700.webp"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/branding/")) {
     event.respondWith(caches.open(CACHE).then(async (cache) => {
       const hit = await cache.match(req);
       if (hit) return hit;
@@ -55,7 +55,7 @@ self.addEventListener("push", (event) => {
   const title = typeof data.title === "string" ? data.title : "";
   const body = typeof data.body === "string" ? data.body : "";
   event.waitUntil(self.registration.showNotification(title, {
-    body, tag: data.tag || "cw", icon: "/icons/icon-192.png", badge: "/icons/icon-192.png",
+    body, tag: data.tag || "cw", icon: "/branding/icons/icon-192.png", badge: "/branding/icons/icon-192.png",
     data: { url: typeof data.url === "string" && data.url.startsWith("/") && !data.url.startsWith("//") ? data.url : "/" },
   }));
 });

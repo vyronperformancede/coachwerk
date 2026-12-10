@@ -282,13 +282,15 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // Gebrandete Auth-Vorlagen „A-I-1 by VYRON“ (erzeugt mit scripts/auth-email-templates.mjs, identisch mit der Cloud)
+      "template": {
+        "confirmation": { "subject": "Bestätige deine E-Mail-Adresse – A-I-1 by VYRON", "content_path": "./supabase/templates/confirmation.html" },
+        "recovery": { "subject": "Passwort zurücksetzen – A-I-1 by VYRON", "content_path": "./supabase/templates/recovery.html" },
+        "invite": { "subject": "Deine Einladung zu A-I-1 by VYRON", "content_path": "./supabase/templates/invite.html" },
+        "magic_link": { "subject": "Dein Anmeldelink – A-I-1 by VYRON", "content_path": "./supabase/templates/magic_link.html" },
+        "email_change": { "subject": "Bestätige deine neue E-Mail-Adresse – A-I-1 by VYRON", "content_path": "./supabase/templates/email_change.html" },
+        "reauthentication": { "subject": "Dein Bestätigungscode – A-I-1 by VYRON", "content_path": "./supabase/templates/reauthentication.html" }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {

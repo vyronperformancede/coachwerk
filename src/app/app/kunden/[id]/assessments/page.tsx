@@ -16,6 +16,7 @@ import { PrintButton } from "@/components/ui/print-button";
 import { cn } from "@/components/ui/cn";
 import { AssessmentComparison } from "@/components/assessments/comparison";
 import { AssessmentMetaForm, CreateAssessmentForm, ResultsForm } from "./forms";
+import { PrintLogo } from "@/components/brand/logo";
 
 export const metadata: Metadata = { title: "Tests" };
 
@@ -41,6 +42,7 @@ export default async function ClientAssessmentsPage({ params, searchParams }: Pa
   return (
     <>
       <Link href={`/app/kunden/${id}`} className="mb-2 inline-block text-sm text-fg-2 hover:text-fg print:hidden">← {name}</Link>
+      <PrintLogo className="mb-4 hidden print:inline-flex" />
       <PageHeader title={t("assessments.clientPageTitle", { name })} description={t("assessments.clientPageSubtitle")} actions={<PrintButton label={t("assessments.print")} />} />
       <Alert className="mb-6">{t("assessments.disclaimer")}</Alert>
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">

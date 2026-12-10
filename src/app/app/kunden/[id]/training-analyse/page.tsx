@@ -19,6 +19,7 @@ import { BarChart } from "@/components/reports/bar-chart";
 import { PeriodPicker } from "@/components/reports/period-picker";
 import { AdjustmentForm, RuleForm } from "./forms";
 import { resetClientRuleAction } from "./actions";
+import { PrintLogo } from "@/components/brand/logo";
 
 export const metadata: Metadata = { title: "Trainingsanalyse" };
 
@@ -54,6 +55,7 @@ export default async function TrainingAnalysisPage({ params, searchParams }: Pag
   const header = (
     <>
       <Link href={`/app/kunden/${id}`} className="mb-2 inline-block text-sm text-fg-2 hover:text-fg print:hidden">← {name}</Link>
+      <PrintLogo className="mb-4 hidden print:inline-flex" />
       <PageHeader title={`${t("trainingStats.title")} · ${name}`} description={t("trainingStats.subtitle")} />
       {nav}
     </>

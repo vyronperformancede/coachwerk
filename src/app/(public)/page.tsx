@@ -37,7 +37,7 @@ export default async function HomePage() {
           { "@type": "Organization", name: brand.company, url: site },
         ],
       }} />
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-16 sm:pt-24 lg:grid-cols-[1fr_auto]">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-24">
         <div>
         <p className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-gold">{t("marketing.audiences")}</p>
         <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{t("marketing.heroTitle")}</h1>
@@ -48,7 +48,11 @@ export default async function HomePage() {
         </div>
         <Alert tone="info" className="mt-10 max-w-2xl">{t("marketing.statusNote")}</Alert>
         </div>
-        <LogoFull width={320} priority className="mx-auto hidden lg:block" />
+        <div className="order-first flex flex-col items-center lg:order-none">
+          <LogoFull width={340} priority className="w-56 sm:w-72 lg:w-[340px]" />
+          <p className="mt-2 text-center text-[11px] font-medium uppercase tracking-[0.3em] text-gold sm:text-xs">{brand.claim}</p>
+          <p className="mt-1 text-center text-xs tracking-wider text-fg-3">{brand.tagline}</p>
+        </div>
       </section>
       <section id="funktionen" className="border-t border-line bg-bg-2 py-16">
         <div className="mx-auto max-w-6xl px-4">
