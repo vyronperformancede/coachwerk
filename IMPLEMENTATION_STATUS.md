@@ -99,3 +99,4 @@ Details und Status je Punkt: [docs/erweiterung/FUNKTIONSMATRIX.md](docs/erweiter
 | 6a | Automatisierungen v2: Ablauf-Editor, Bedingungen, Wartezeiten, bedingte Schritte, Testmodus (Probelauf) | ✅ (Unit, RLS, E2E inkl. axe) |
 | 6b | REST-API v1 (Schlüssel, Scopes, Rate-Limit, Protokoll, OpenAPI, Testmodus) und signierte Webhooks mit SSRF-Schutz; Gesundheitsdaten ausgeschlossen | ✅ (Unit, RLS, E2E inkl. axe) |
 | 7a | Personal-Training-Live-Modus: mehrere Athleten, Plan-Tage, Satzpausen-Timer, offline mit Auto-Sync, Tablet-Ansicht | ✅ (Unit, RLS, E2E inkl. axe/Tablet) |
+| 7b | Coach-Website `/coach/<slug>`: Profil, Bilder (WebP, ohne Metadaten), Pakete, Bewerbung, Kontaktformular → CRM, SEO/noindex, eigenes Impressum/Datenschutz; eigene Domain offen (EXT) | ✅ (RLS, E2E inkl. axe/Mobil) |

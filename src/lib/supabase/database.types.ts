@@ -995,6 +995,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"coach_sites": {
+                  Row: {
+                    "about": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"imprint": string | null,"languages": (string)[],"location_text": string | null,"noindex": boolean,"organization_id": string,"package_ids": (string)[],"photo_path": string | null,"privacy": string | null,"published": boolean,"published_at": string | null,"qualifications": (string)[],"qualifications_confirmed_at": string | null,"seo_description": string | null,"seo_title": string | null,"show_application": boolean,"show_contact": boolean,"show_prices": boolean,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "about"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"imprint"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"noindex"?: boolean,"organization_id": string,"package_ids"?: (string)[],"photo_path"?: string | null,"privacy"?: string | null,"published"?: boolean,"published_at"?: string | null,"qualifications"?: (string)[],"qualifications_confirmed_at"?: string | null,"seo_description"?: string | null,"seo_title"?: string | null,"show_application"?: boolean,"show_contact"?: boolean,"show_prices"?: boolean,"updated_at"?: string
+                  }
+                  Update: {
+                    "about"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"imprint"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"noindex"?: boolean,"organization_id"?: string,"package_ids"?: (string)[],"photo_path"?: string | null,"privacy"?: string | null,"published"?: boolean,"published_at"?: string | null,"qualifications"?: (string)[],"qualifications_confirmed_at"?: string | null,"seo_description"?: string | null,"seo_title"?: string | null,"show_application"?: boolean,"show_contact"?: boolean,"show_prices"?: boolean,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "coach_sites_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"coaching_contracts": {
                   Row: {
                     "accepted_at": string | null,"accepted_by": string | null,"auto_renew": boolean,"billing": Database["public"]['Enums']["billing_interval"],"body": string | null,"body_sha256": string | null,"cancel_effective_date": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string,"created_at": string,"created_by": string | null,"currency": string,"end_date": string | null,"ended_at": string | null,"id": string,"individual_terms": string | null,"lead_id": string | null,"min_term_end": string | null,"notice_days": number,"organization_id": string,"package_id": string | null,"price_cents": number | null,"renewal_months": number | null,"sent_at": string | null,"services": (string)[],"start_date": string,"status": Database["public"]['Enums']["contract_status"],"template_id": string | null,"template_version": number | null,"title": string,"trial_days": number,"updated_at": string
@@ -4189,6 +4209,9 @@ isOneToOne: false
 "program_version_on":
 { Args: { "p_date": string,"p_program": string }; Returns: string
                            },
+"public_coach_site":
+{ Args: { "p_slug": string }; Returns: Json
+                           },
 "public_lead_form":
 { Args: { "p_form_slug": string,"p_org_slug": string }; Returns: Json
                            },
@@ -4268,6 +4291,9 @@ isOneToOne: false
                            },
 "submit_lead":
 { Args: { "p_adult": boolean,"p_answers": Json,"p_email": string,"p_first_name": string,"p_form_slug": string,"p_last_name": string,"p_org_slug": string,"p_phone": string,"p_privacy_consent": boolean,"p_referral"?: string,"p_source"?: string }; Returns: Json
+                           },
+"submit_site_contact":
+{ Args: { "p_email": string,"p_first_name": string,"p_last_name": string,"p_message": string,"p_phone": string,"p_privacy_consent": boolean,"p_slug": string }; Returns: undefined
                            },
 "sync_due_checkins":
 { Args: { "p_client": string }; Returns: number

@@ -199,7 +199,11 @@ HTTP-Module und Webhook-Empfänger (dokumentiert); eine gelistete Zapier-App erf
 Zustellung der Webhooks braucht den Cron-Job.
 
 ### 22–28 Coach-Websites, native Apps, Wearables, White-Label, Videotelefonie, Marktplätze
-22: Bewerbungsformulare öffentlich (V), Profilseite OFFEN. 23/24: PWA vorhanden (V), native Apps/Wearables EXT.
+22: Bewerbungsformulare öffentlich (V). Coach-Website `/coach/<slug>` mit Profilfoto, Logo, Über mich, Schwerpunkten,
+Qualifikationen (nur mit Bestätigung), Sprachen, Angebotsformen, Paketen mit optionalen Preisen, Bewerbungslinks,
+Kontaktformular → Interessent im CRM (Einwilligung, Honeypot, Ratenbegrenzung), SEO-Titel/-Beschreibung, noindex,
+eigenem Impressum/Datenschutz (Pflicht-Impressum vor Veröffentlichung), Entwurfsvorschau nur fürs Team (TI). Eigene Domain je
+Coach: EXT (DNS/Zertifikate, Vercel-Domains-API). Rechtstexte verantwortet der Coach: RECHT. 23/24: PWA vorhanden (V), native Apps/Wearables EXT.
 25: Logo/Akzentfarbe je Organisation (V), Rest OFFEN/EXT. 26: OFFEN. 27/28: OFFEN, RECHT.
 
 ### 29–33 Standorte, QR-Check-in, Laborwerte, Zyklus, Tarife
