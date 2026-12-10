@@ -1,6 +1,7 @@
 # Deployment
 
-Stand: Vorbereitung abgeschlossen, **noch nicht live**. Ein öffentliches Deployment (Supabase-Projekt, Hosting, DNS)
+Stand 10.12.2026: **Vorschau** auf Vercel (Hobby, Region fra1) mit eigenem Supabase-Projekt (Free, Frankfurt), Stripe im Testmodus.
+E-Mail-Versand (SMTP) und Cron für `/api/jobs/run` sind noch nicht eingerichtet. Ein öffentliches Deployment (Supabase-Projekt, Hosting, DNS)
 erfolgt erst nach ausdrücklicher Freigabe. Kostenpflichtige Tarife (Supabase Pro, Vercel Pro, SMTP-Anbieter) werden
 nicht ohne Freigabe gebucht.
 
@@ -62,6 +63,11 @@ node --env-file=.env.production scripts/check-env.mjs --production
    npx supabase db push          # wendet supabase/migrations/* an, keine Seeds
    ```
    Der Storage-Bucket `client-files` (privat, 50 MB, MIME-Whitelist) wird per Migration angelegt.
+   Neue Supabase-Projekte geben den API-Rollen in `public` standardmäßig keine Rechte mehr; die erste Migration
+   (`20261210000050_api_default_privileges.sql`) stellt das von der App erwartete Verhalten her (Schutz über RLS).
+   Ohne direkten Datenbankzugang lassen sich die Migrationen auch über die Management-API
+   (`POST /v1/projects/<ref>/database/query`) einspielen; dann je Migration einen Eintrag in
+   `supabase_migrations.schema_migrations` schreiben, damit ein späteres `db push` sie als erledigt erkennt.
 6. Ersten Super-Admin setzen (SQL-Editor, nach Registrierung des Kontos):
    `insert into public.platform_admins (user_id) values ('<user-uuid>');`
    Der Admin-Bereich ist erst nach Anmeldung mit zweitem Faktor (TOTP, AAL2) zugänglich.
