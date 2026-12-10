@@ -5,6 +5,7 @@ import { getProfile, requireClient } from "@/server/auth";
 import { loadMyReferral, loadOrgSlug } from "@/server/leads";
 import { publicEnv } from "@/lib/env";
 import { CopyLinkButton } from "@/components/leads/lead-forms";
+import { ConsentList } from "@/components/privacy/consent-list";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
@@ -30,6 +31,7 @@ export default async function ClientSettingsPage() {
       {profile && <NotificationAndAppSettings userId={profile.id} />}
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><MfaPanel /></CardBody></Card>
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
+      {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}
     </div>
   );
 }

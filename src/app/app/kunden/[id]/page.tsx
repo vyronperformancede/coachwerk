@@ -16,6 +16,7 @@ import { NewTaskForm } from "@/components/tasks/new-task-form";
 import { openStaffChatAction } from "@/server/messaging-actions";
 import { deleteNoteAction, setClientStatusAction, updateClientAction } from "../actions";
 import { NoteForm } from "./note-form";
+import { DeleteClientForm } from "./danger-zone";
 import { InvitePanel } from "./invite-panel";
 import { ClientTrainingPanel } from "@/components/training/client-training-panel";
 import { ClientNutritionPanel } from "@/components/nutrition/client-nutrition-panel";
@@ -166,6 +167,17 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
           )}
           {permissions.has("contracts.manage") && features.has("crm") && <ClientContractPanel clientId={client.id} />}
           {permissions.has("payments.view") && features.has("payments") && <ClientPaymentsPanel clientId={client.id} canManage={permissions.has("payments.manage")} />}
+          {(permissions.has("clients.export") || permissions.has("clients.delete")) && (
+            <Card>
+              <CardHeader title={t("clients.dataTitle")} description={t("clients.dataText")} />
+              <CardBody className="space-y-3">
+                {permissions.has("clients.export") && (
+                  <a href={`/app/kunden/${client.id}/export`} className="inline-flex h-11 items-center rounded-lg border border-line bg-surface px-4 text-sm hover:border-gold/60">{t("clients.exportData")}</a>
+                )}
+                {permissions.has("clients.delete") && <DeleteClientForm clientId={client.id} name={`${client.first_name} ${client.last_name ?? ""}`.trim()} />}
+              </CardBody>
+            </Card>
+          )}
           <Card>
             <CardHeader title={t("clients.tasks")} />
             <CardBody className="space-y-4">

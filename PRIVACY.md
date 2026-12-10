@@ -43,16 +43,16 @@ ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 - KI-Assistent deaktiviert: keine Übertragung an KI-Anbieter. Vor einer Aktivierung: Anbieter mit EU-Verarbeitung, AVV, Ausschluss von Training mit Kundendaten, Pseudonymisierung (vorbereitet), Prüfung der Rechtsgrundlage für Gesundheitsdaten ⚖️
 - Kontaktformular: Name, E-Mail, Anliegen und Nachricht mit Einwilligungszeitpunkt; Hinweis, keine Gesundheitsdaten zu senden; Zugriff nur Plattform-Admins. Löschfrist für erledigte Anfragen festlegen ⚖️
 
+- Phase 30: Datenexport (Art. 15/20) für Nutzer vollständig (inkl. Messwerte, Ziele, Fotos-Metadaten, Nachrichten) und für das Team je Kunde (protokolliert); endgültige Kundenlöschung (Art. 17) inkl. Speicherobjekten mit Audit ohne Namen – gesperrt bei ausgestellten Rechnungen (Art. 17 Abs. 3 lit. b, § 147 AO; stattdessen archivieren); Löschanträge erreichen Plattform und Coach-Organisationen (`/app/datenschutz`); Einwilligungsnachweis bei Registrierung, Widerruf freiwilliger Einwilligungen; Aufbewahrungsfristen (`system_settings` → `privacy.retention`, Standard: gelesene Benachrichtigungen 180 Tage, ungelesene 365, E-Mail-/Push-Ausgang 30, Fehlerprotokoll 90, Automatisierungsläufe 180, erledigte Kontaktanfragen 180, verwaiste Uploads 24 h) mit täglichem Löschjob ⚖️ Fristen rechtlich bestätigen
+
 ## Offen
 
-- Messwerte, Ziele und Fortschrittsbilder in den JSON-Datenexport aufnehmen (CSV-Export der Messwerte ist vorhanden)
-- Löschung verwaister Dateien (hochgeladen, aber nie eingereicht) per Job – gilt auch für Chat-Anhänge und für Speicherobjekte gelöschter Kunden/Unterhaltungen
-- Aufbewahrungsfrist für nicht umgewandelte Interessenten festlegen und automatisch löschen ⚖️
-- Nachrichten in den JSON-Datenexport aufnehmen; Aufbewahrungsfristen für Chats festlegen ⚖️
+- Aufbewahrungsfrist für nicht umgewandelte Interessenten und für Chats festlegen und automatisch löschen ⚖️
+- Löschung von Kunden nach Ablauf der Rechnungsaufbewahrung (derzeit manuell nach Archivierung)
+- Speicherobjekte gelöschter Unterhaltungen (Chat-Anhänge) beim Löschen ganzer Unterhaltungen entfernen
 
 - Einwilligungsabfrage für Gesundheitsdaten im Kunden-Onboarding (Anamnese-Modul)
 - ⚖️ Open-Food-Facts-Lizenz (ODbL, Share-Alike für abgeleitete Datenbanken) vor Produktivbetrieb prüfen: übernommene Produkte werden organisationsintern gespeichert
-- Automatisierte Löschfristen (Job), Bearbeitungsoberfläche für Datenschutzanfragen im Coach- und Admin-Bereich
 - Unterauftragnehmerliste (Hosting, Supabase, Stripe, E-Mail) nach Anbieterwahl
 - AVV-Vorlage, Datenschutzerklärung und AGB juristisch prüfen (`docs/legal/*` sind Entwürfe)
 - Verschlüsselung gespeicherter Daten: Supabase verschlüsselt at rest; zusätzliche Feldverschlüsselung für besonders sensible Freitexte prüfen

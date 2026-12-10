@@ -64,7 +64,7 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
-      data: { full_name: parsed.data.fullName, adult_confirmed: true },
+      data: { full_name: parsed.data.fullName, adult_confirmed: true, terms_accepted: true },
       emailRedirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}`,
     },
   });

@@ -2887,6 +2887,9 @@ isOneToOne: false
 "admin_system_status":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"audit_client_export":
+{ Args: { "p_client": string }; Returns: undefined
+                           },
 "available_slots":
 { Args: { "p_from": string,"p_host": string,"p_to": string,"p_type": string }; Returns: {
               "ends_at": string,"starts_at": string
@@ -2911,6 +2914,11 @@ isOneToOne: false
 "claim_push_outbox":
 { Args: { "p_limit"?: number }; Returns: {
               "category": string,"id": string,"link": string,"locale": string,"subscriptions": Json,"user_id": string
+            }[]
+                           },
+"claim_stale_pending_files":
+{ Args: { "p_limit"?: number }; Returns: {
+              "bucket": string,"id": string,"path": string
             }[]
                            },
 "client_cancel_appointment":
@@ -2954,6 +2962,11 @@ isOneToOne: false
                            },
 "create_workout_program":
 { Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
+                           },
+"delete_client":
+{ Args: { "p_client": string }; Returns: {
+              "bucket": string,"path": string
+            }[]
                            },
 "delete_message":
 { Args: { "p_message": string }; Returns: string
@@ -3088,6 +3101,9 @@ isOneToOne: false
                            },
 "request_checkin":
 { Args: { "p_client": string,"p_due": string,"p_template": string }; Returns: string
+                           },
+"run_retention":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "save_checkin_template":
 { Args: { "p_description": string,"p_name": string,"p_org": string,"p_questions": Json,"p_template": string }; Returns: string

@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] – Phase 30: Datenschutzfunktionen (2026-12-10)
+
+### Hinzugefügt
+- Vollständiger Datenexport für Nutzer und Kundendatenexport für das Team (JSON)
+- Kunden endgültig löschen inklusive Dateien, mit Bestätigung und Protokoll
+- Datenschutzanfragen der Kunden für Coaches (Bereich „Datenschutz“)
+- Übersicht und Widerruf von Einwilligungen in den Einstellungen; Nachweis der Zustimmung bei Registrierung
+- Automatische Löschung abgelaufener Betriebsdaten nach konfigurierbaren Fristen
+
+### Sicherheit/Datenschutz
+- Kunden mit ausgestellten Rechnungen können wegen gesetzlicher Aufbewahrung nicht gelöscht werden (stattdessen archivieren)
+
 ## [Unreleased] – Phase 29: Öffentliche Website (2026-12-10)
 
 ### Hinzugefügt

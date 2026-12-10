@@ -20,6 +20,16 @@ export async function runScheduledJobs() {
   await step("automations", async () => { const r = await db.rpc("process_automation_runs", { p_limit: 500 }); return r.error ? "error" : r.data; });
   await step("emails", () => sendOutbox(50));
   await step("push", () => sendPushOutbox(200));
+  await step("retention", async () => { const r = await db.rpc("run_retention"); return r.error ? "error" : r.data; });
+  await step("staleFiles", async () => {
+    // Nie fertiggestellte Uploads: Metadaten löschen und Speicherobjekte entfernen
+    const { data, error } = await db.rpc("claim_stale_pending_files", { p_limit: 500 });
+    if (error) return "error";
+    const byBucket = new Map<string, string[]>();
+    for (const f of data ?? []) byBucket.set(f.bucket, [...(byBucket.get(f.bucket) ?? []), f.path]);
+    for (const [bucket, paths] of byBucket) for (let i = 0; i < paths.length; i += 100) await db.storage.from(bucket).remove(paths.slice(i, i + 100));
+    return (data ?? []).length;
+  });
   // Für den Systemstatus im Super-Admin-Bereich (nur Zeitpunkt und Schrittstatus, keine Inhalte)
   await db.from("system_settings").upsert({ key: "jobs.last_run", value: { at: new Date().toISOString(), result } as never });
   return result;

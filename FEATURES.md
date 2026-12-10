@@ -96,6 +96,13 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Systemstatus, Wartungsmodus, Ankündigungen, Rabattcodes im Checkout, Feature Flags
 - Audit-Log, Fehlerprotokoll und Datenschutzanfragen – ohne Einblick in Kundendaten
 
+## Datenschutz
+
+- Eigene Daten als JSON exportieren, Kontolöschung beantragen, Einwilligungen einsehen und widerrufen
+- Kundendaten exportieren und Kunden endgültig löschen (mit Rechten, protokolliert)
+- Datenschutzanfragen der Kunden im Coach-Bereich bearbeiten
+- Automatische Löschfristen für Betriebsdaten
+
 ## Zahlungen
 - Forderungen an Kunden, Zahlungseingänge (Überweisung, bar, Kartenterminal, PayPal), Erstattungen, Stornos, Übersicht offener und überfälliger Zahlungen
 - Rechnungen mit fortlaufender Nummer und Druckansicht (Vorlage, steuerlich zu prüfen)

@@ -3,6 +3,7 @@ import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile, requireStaff } from "@/server/auth";
+import { ConsentList } from "@/components/privacy/consent-list";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/button";
@@ -53,6 +54,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
         <CardHeader title={t("settings.privacy")} />
         <CardBody><PrivacyPanel /></CardBody>
       </Card>
+      {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}
     </div>
   );
 }

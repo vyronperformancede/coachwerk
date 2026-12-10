@@ -4,7 +4,7 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env";
 import { parseCsv } from "@/lib/csv";
 import { CLIENT_STATUSES, clientSchema } from "@/lib/validation/clients";
@@ -192,4 +192,27 @@ export async function importClientsAction(_prev: ActionState, form: FormData): P
   }
   revalidatePath("/app/kunden");
   return { ok: true, message: "clients.csv.done", data: { count: String(imported), imported: "1" } };
+}
+
+/** Kunde endgültig löschen (Recht clients.delete): Datenbank per RPC (Kaskade + Audit), danach Dateien im privaten Speicher. */
+export async function deleteClientAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { membership } = await requirePermission("clients.delete");
+  const parsed = z.object({ id: z.uuid(), confirm: z.string().trim() }).safeParse({ id: form.get("id"), confirm: form.get("confirm") });
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { data: client } = await supabase.from("clients").select("first_name, last_name").eq("id", parsed.data.id).eq("organization_id", membership.organizationId).maybeSingle();
+  if (!client) return { error: "errors.forbidden" };
+  const fullName = `${client.first_name} ${client.last_name ?? ""}`.trim();
+  if (parsed.data.confirm.toLowerCase() !== fullName.toLowerCase()) return { error: "clients.delete.confirmMismatch" };
+  const { data: paths, error } = await supabase.rpc("delete_client", { p_client: parsed.data.id });
+  if (error) return { error: error.message.includes("invoices_retained") ? "clients.delete.invoicesRetained" : "errors.forbidden" };
+  // Speicherobjekte entfernen (nach erfolgreicher Rechteprüfung in der DB; Service-Role nur für den Speicher)
+  const byBucket = new Map<string, string[]>();
+  for (const p of paths ?? []) byBucket.set(p.bucket, [...(byBucket.get(p.bucket) ?? []), p.path]);
+  const service = createServiceClient();
+  for (const [bucket, list] of byBucket) {
+    for (let i = 0; i < list.length; i += 100) await service.storage.from(bucket).remove(list.slice(i, i + 100));
+  }
+  revalidatePath("/app/kunden");
+  redirect("/app/kunden?geloescht=1");
 }

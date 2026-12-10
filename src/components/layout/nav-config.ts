@@ -34,6 +34,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/statistiken", label: "nav.reports", icon: "BarChart3", permission: "reports.view", feature: "analytics" },
   { href: "/app/automatisierungen", label: "nav.automations", icon: "Workflow", permission: "automations.manage", feature: "automations" },
   { href: "/app/team", label: "nav.team", icon: "UsersRound", permission: "team.view" },
+  { href: "/app/datenschutz", label: "nav.privacyRequests", icon: "ShieldCheck", permission: "privacy.manage" },
   { href: "/app/einstellungen", label: "nav.settings", icon: "Settings" },
 ];
 

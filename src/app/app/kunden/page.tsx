@@ -8,7 +8,7 @@ import { CLIENT_STATUSES, listQuerySchema } from "@/lib/validation/clients";
 import { requireStaff } from "@/server/auth";
 import { Card } from "@/components/ui/card";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
-import { Avatar, EmptyState, PageHeader } from "@/components/ui/feedback";
+import { Alert, Avatar, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Input, Select } from "@/components/ui/form";
 import { ClientStatusBadge } from "@/components/clients/status-badge";
 
@@ -21,7 +21,9 @@ const sanitize = (q: string) => q.replace(/[,()*%\\:"']/g, " ").trim();
 export default async function ClientsPage({ searchParams }: PageProps<"/app/kunden">) {
   const { permissions } = await requireStaff();
   const { t, locale } = await getT();
-  const query = listQuerySchema.parse(await searchParams);
+  const sp = await searchParams;
+  const query = listQuerySchema.parse(sp);
+  const deleted = sp.geloescht === "1";
   const supabase = await createClient();
 
   let req = supabase
@@ -53,6 +55,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/kund
 
   return (
     <>
+      {deleted && <Alert tone="success" className="mb-4">{t("clients.deleted")}</Alert>}
       <PageHeader
         title={t("clients.title")}
         description={t("clients.subtitle")}

@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { requirePermission, requireUser } from "@/server/auth";
+import { getMemberships, requirePermission, requireUser } from "@/server/auth";
 import { LOCALE_COOKIE } from "@/i18n/config";
 import type { ActionState } from "@/lib/action-state";
 
@@ -50,10 +50,25 @@ export async function updateOrganizationAction(_prev: ActionState, form: FormDat
 export async function requestDeletionAction(): Promise<ActionState> {
   const user = await requireUser();
   const supabase = await createClient();
-  const { data: existing } = await supabase.from("privacy_requests").select("id").eq("user_id", user.id).eq("kind", "erasure").in("status", ["open", "in_progress"]).maybeSingle();
-  if (!existing) {
-    const { error } = await supabase.from("privacy_requests").insert({ user_id: user.id, kind: "erasure" });
+  // Kunden: Anfrage an jede Organisation, die ihre Coaching-Daten verantwortet (Coach ist Verantwortlicher),
+  // zusätzlich eine Anfrage an die Plattform für das Benutzerkonto selbst.
+  const targets: (string | null)[] = [null, ...(await getMemberships()).filter((m) => m.role === "client").map((m) => m.organizationId)];
+  const { data: existing } = await supabase.from("privacy_requests").select("organization_id").eq("user_id", user.id).eq("kind", "erasure").in("status", ["open", "in_progress"]);
+  const open = new Set((existing ?? []).map((r) => r.organization_id ?? "platform"));
+  for (const org of targets) {
+    if (open.has(org ?? "platform")) continue;
+    const { error } = await supabase.from("privacy_requests").insert({ user_id: user.id, kind: "erasure", organization_id: org });
     if (error) return { error: "errors.generic" };
   }
   return { ok: true, message: "settings.deleteRequested" };
+}
+
+export async function withdrawConsentAction(form: FormData) {
+  const user = await requireUser();
+  const id = z.uuid().safeParse(form.get("id"));
+  if (!id.success) return;
+  const supabase = await createClient();
+  await supabase.from("consent_records").update({ withdrawn_at: new Date().toISOString() }).eq("id", id.data).eq("user_id", user.id).is("withdrawn_at", null);
+  revalidatePath("/app/einstellungen");
+  revalidatePath("/kunde/einstellungen");
 }

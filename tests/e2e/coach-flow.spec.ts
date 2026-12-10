@@ -1166,3 +1166,47 @@ test("Statistiken: Kennzahlen, Zeitraum, CSV und Kundenbericht", async ({ page }
   const denied = await page.request.get("/app/statistiken/export?zeitraum=30");
   expect(denied.status()).toBe(401);
 });
+
+test("Datenschutz: Einwilligungsnachweis, Kundendaten exportieren und Kunde endgültig löschen", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+
+  // Einwilligungen aus der Registrierung (AGB + Datenschutz, als Entwurf gekennzeichnet)
+  await page.goto("/app/einstellungen");
+  await expect(page.getByRole("heading", { name: "Einwilligungen" })).toBeVisible();
+  await expect(page.getByText("Datenschutzerklärung", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("Entwurf – rechtlich zu prüfen").first()).toBeVisible();
+
+  // Datenschutzanfragen der Organisation
+  await page.getByRole("link", { name: "Datenschutz" }).first().click();
+  await expect(page.getByRole("heading", { name: "Datenschutzanfragen", exact: true })).toBeVisible();
+
+  // Wegwerf-Kunde anlegen, exportieren, löschen
+  await page.goto("/app/kunden/neu");
+  await page.getByLabel("Vorname").fill("Lena");
+  await page.getByLabel("Nachname").fill("Löschtest");
+  await page.getByRole("button", { name: "Anlegen", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Lena Löschtest" })).toBeVisible();
+  await page.getByLabel("Notiz hinzufügen").fill("Synthetische Notiz zum Export");
+  await page.getByRole("button", { name: "Notiz hinzufügen" }).click();
+  await expect(page.getByText("Synthetische Notiz zum Export")).toBeVisible();
+
+  const clientUrl = new URL(page.url()).pathname;
+  const exp = await page.request.get(`${clientUrl}/export`);
+  expect(exp.status()).toBe(200);
+  expect(exp.headers()["content-disposition"]).toContain("attachment");
+  const body = await exp.text();
+  expect(body).toContain("Löschtest");
+  expect(body).toContain("Synthetische Notiz zum Export");
+
+  await page.getByRole("button", { name: "Kunde endgültig löschen" }).click();
+  await page.getByLabel(/Zur Bestätigung den Namen eingeben/).fill("Falscher Name");
+  await page.getByRole("button", { name: "Endgültig löschen" }).click();
+  await expect(page.getByText("Der eingegebene Name stimmt nicht überein.")).toBeVisible();
+  await page.getByLabel(/Zur Bestätigung den Namen eingeben/).fill("Lena Löschtest");
+  await page.getByRole("button", { name: "Endgültig löschen" }).click();
+  await expect(page).toHaveURL(/\/app\/kunden\?geloescht=1/);
+  await expect(page.getByText("Der Kunde und seine Daten wurden gelöscht.")).toBeVisible();
+  expect((await page.request.get(`${clientUrl}/export`)).status()).toBe(404);
+});
