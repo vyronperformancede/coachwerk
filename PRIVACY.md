@@ -18,7 +18,7 @@ Wahrscheinlich erforderlich: systematische Verarbeitung von Gesundheitsdaten (Ar
 Betroffener auf einer Plattform. Empfehlung: DSFA vor Livegang durchführen (VYRON für die Plattform; Coaches ggf. für
 ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 
-## Umgesetzt (Phase 1)
+## Umgesetzt (Phasen 1–3)
 
 - Mandantentrennung auf Datenbankebene, rollenbasierte Rechte, Trennung interner/kundensichtbarer Notizen
 - Versionierte Einwilligungsdokumente (`consent_documents`) und Einwilligungsnachweise (`consent_records`, mit Widerrufszeitpunkt)
@@ -27,10 +27,16 @@ ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 - Nur volljährige Kunden (Bestätigung bei Registrierung und Einladung)
 - Keine Analytics, keine Tracking-Cookies, Schrift lokal gebündelt
 - Keine sensiblen Inhalte in Audit-Logs, URLs oder Fehlermeldungen
+- Trainings- und Ernährungsdaten: nur der Kunde schreibt eigene Einträge; Team liest nur mit Kundenzugriff (zugewiesen bzw. `clients.view_all`)
+- Allergien/Unverträglichkeiten (Gesundheitsdaten): freiwillig, nur mit ausdrücklicher Einwilligung speicherbar (DB-Constraint `allergies_consent_at`); Leeren des Feldes = Widerruf, Angabe und Einwilligungszeitpunkt werden entfernt
+- Kalorien- und Körpergewichtsanzeige individuell abschaltbar
+- Offline-Trainingsdaten liegen nur lokal im Browser (IndexedDB) bis zur Synchronisierung; Abmelden löscht den Speicher (`Clear-Site-Data: "storage"`)
+- Open Food Facts: übertragen wird nur der Barcode bzw. Suchbegriff (serverseitig, ohne Personenbezug). Datenquelle wird angezeigt (ODbL-Hinweis)
 
 ## Offen
 
 - Einwilligungsabfrage für Gesundheitsdaten im Kunden-Onboarding (Anamnese-Modul)
+- ⚖️ Open-Food-Facts-Lizenz (ODbL, Share-Alike für abgeleitete Datenbanken) vor Produktivbetrieb prüfen: übernommene Produkte werden organisationsintern gespeichert
 - Automatisierte Löschfristen (Job), Bearbeitungsoberfläche für Datenschutzanfragen im Coach- und Admin-Bereich
 - Unterauftragnehmerliste (Hosting, Supabase, Stripe, E-Mail) nach Anbieterwahl
 - AVV-Vorlage, Datenschutzerklärung und AGB juristisch prüfen (`docs/legal/*` sind Entwürfe)

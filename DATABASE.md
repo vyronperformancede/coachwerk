@@ -10,6 +10,9 @@ PostgreSQL (Supabase). Alle Änderungen ausschließlich über `supabase/migratio
 | `20261210000200_permissions_seed.sql` | Berechtigungskatalog + Standardrechte je Rolle |
 | `20261210000300_clients_crm.sql` | Kunden, Zuweisungen, Notizen, Gruppen, benutzerdefinierte Felder, Einladungen, Aufgaben |
 | `20261210000400_app_rpc.sql` | RPCs: `my_permissions`, `peek_invitation`, `is_slug_available`, `coach_dashboard_stats`, `log_event` |
+| `20261210000500_training.sql` | Übungen (global/Org), Medien, Alternativen, Programme, Versionen, Wochen, Tage, Planübungen, Zuweisungen, Sessions, Sätze, persönliche Rekorde (Trigger, e1RM nach Epley), RPCs für Versionierung |
+| `20261210000510_exercise_library.sql` | 260 Bibliotheksübungen (generiert aus `supabase/seed-data/exercises/*.txt` via `scripts/build-exercise-seed.mjs`) |
+| `20261210000600_nutrition.sql` | Lebensmittel (Org/kundeneigen, Quelle), Rezepte + Zutaten, Ernährungspläne + Versionen, Tagestypen, Mahlzeiten, Einträge (mit Alternativen), Zuweisungen, Protokoll (Nährwert-Snapshots), Wasser, Coach-Feedback, Einstellungen (Allergien nur mit Einwilligung), Favoriten, gespeicherte Mahlzeiten, RPCs für Versionierung |
 
 ```bash
 pnpm db:reset   # lokal: DB neu aufbauen
@@ -30,15 +33,24 @@ supabase db push --linked   # Produktion (nach Review, siehe DEPLOYMENT.md)
 - **Indizes** auf allen Filter-/Join-Spalten (`organization_id, status`, Zuweisungen, Aufgaben nach Fälligkeit, GIN auf Tags).
 - **Audit-Log** append-only, nur über `private.write_audit` bzw. `log_event()` beschreibbar, keine Inhaltsdaten.
 
-## Entitäten (Stand Phase 1)
+## Entitäten (Stand Phase 3)
 
 Umgesetzt: Users (auth.users), Profiles, Organizations, OrganizationMembers, Roles (Enum `org_role`), Permissions,
 RolePermissions, MemberPermissionOverrides, Clients, CoachClientAssignments, ClientNotes, ClientGroups,
 ClientGroupMembers, CustomFieldDefinitions, Invitations, Tasks, ConsentDocuments, ConsentRecords, PrivacyRequests,
-AuditLogs, SystemSettings, FeatureFlags, AdminAccessGrants.
+AuditLogs, SystemSettings, FeatureFlags, AdminAccessGrants,
+Exercises, ExerciseMedia, ExerciseAlternatives, WorkoutPrograms (inkl. Vorlagen = WorkoutTemplates), WorkoutProgramVersions,
+WorkoutWeeks, WorkoutDays, WorkoutExercises, ProgramAssignments, WorkoutSessions, WorkoutSets, PersonalRecords,
+Foods, Recipes, RecipeIngredients, NutritionPlans, NutritionPlanVersions, NutritionDays, Meals, MealItems,
+NutritionAssignments, NutritionLogs, WaterLogs, NutritionFeedback, ClientNutritionSettings, FoodFavorites, SavedMeals.
 
-Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md): Exercises, Workout*, Nutrition*, Foods, Recipes,
-CheckIn*, BodyMeasurements, ProgressPhotos, Goals, Habits, Activities, Conversations/Messages/Attachments,
+Besonderheiten:
+- **Versionierung (Training/Ernährung):** Struktur wird nur in Entwürfen über `save_*_structure` ersetzt; veröffentlichte Versionen sind unveränderlich (`version_not_draft`). Kunden sehen nur veröffentlichte Versionen zugewiesener Pläne. Gültige Version für ein Datum: `program_version_on` / `nutrition_version_on`.
+- **Vergangene Daten bleiben erhalten:** Sätze und Ernährungseinträge speichern Snapshots (Übungsname, Nährwerte), Planänderungen überschreiben sie nicht.
+- **Offline-Idempotenz:** `workout_sessions`, `workout_sets`, `nutrition_logs` nutzen clientseitig erzeugte UUIDs (Upsert).
+- **Nährwerte:** pro 100 g/ml, `NULL` = unbekannt; Summen werden als unvollständig gekennzeichnet.
+
+Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md): CheckIn*, BodyMeasurements, ProgressPhotos, Goals, Habits, Activities, Conversations/Messages/Attachments,
 Appointments/Availability, Leads, CoachingPackages/Contracts, Documents, Notifications, SubscriptionPlans/Subscriptions/
 Entitlements, Stripe*, CoachingPayments, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
 

@@ -225,3 +225,81 @@ test("Kunde absolviert Training mit Pausen-Timer und Rekord (Smartphone)", async
   await page.goto("/kunde/training/verlauf");
   await expect(page.getByRole("link", { name: /Push/ })).toBeVisible();
 });
+
+test("Ernährungsplan erstellen, zuweisen und vom Kunden protokollieren", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+
+  // Synthetisches Testlebensmittel (keine realen Nährwertangaben)
+  await page.goto("/app/ernaehrung/lebensmittel/neu");
+  await page.getByLabel("Name", { exact: true }).fill("Testflocken synthetisch");
+  await page.getByLabel("kcal").fill("400");
+  await page.getByLabel("Protein (g)").fill("10");
+  await page.getByLabel("Kohlenhydrate (g)").fill("60");
+  await page.getByLabel("Fett (g)").fill("5");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Lebensmittel gespeichert.")).toBeVisible();
+
+  await page.goto("/app/ernaehrung");
+  await page.getByRole("button", { name: "Neuer Ernährungsplan" }).click();
+  await page.getByLabel("Name").fill("Aufbau Basis");
+  await page.getByRole("button", { name: "Neuer Ernährungsplan" }).click();
+  await expect(page.getByRole("heading", { name: "Aufbau Basis" })).toBeVisible();
+  await page.getByRole("button", { name: "Tagestyp hinzufügen" }).click();
+  for (const d of ["Fr", "Sa", "So"]) await page.getByRole("checkbox", { name: d, exact: true }).check({ force: true });
+  await page.getByLabel("kcal", { exact: true }).fill("2500");
+  await page.getByRole("button", { name: "Mahlzeit hinzufügen" }).click();
+  await page.getByTestId("meal-0").getByRole("button", { name: "Lebensmittel/Rezept hinzufügen" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Lebensmittel suchen …").fill("Testflocken");
+  await dialog.getByRole("button", { name: /Testflocken synthetisch/ }).click();
+  await dialog.getByRole("button", { name: "Schließen" }).click();
+  await page.getByTestId("meal-0").getByLabel("Menge Testflocken synthetisch").fill("80");
+  await expect(page.getByTestId("meal-0").getByText("320 kcal").first()).toBeVisible();
+  await expect(page.getByText("Entwurf gespeichert")).toBeVisible({ timeout: 10_000 });
+  await page.getByRole("button", { name: "Veröffentlichen" }).click();
+  await expect(page.getByText("Version 1 veröffentlicht.")).toBeVisible();
+  await expect(page.getByText("Einkaufsliste (1 Woche)")).toBeVisible();
+  await expect(page.getByText("560 g")).toBeVisible();
+
+  await page.goto("/app/kunden?q=Erika");
+  await page.getByRole("link", { name: /Erika Beispiel/ }).click();
+  await page.getByRole("button", { name: "Ernährungsplan zuweisen" }).click();
+  await page.getByLabel("Ernährungsplan", { exact: true }).selectOption({ label: "Aufbau Basis" });
+  await page.getByRole("button", { name: "Ernährungsplan zuweisen" }).click();
+  await expect(page.getByText("Ernährungsplan zugewiesen.")).toBeVisible();
+
+  // Kunde (Smartphone)
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/ernaehrung");
+  await expect(page.getByText("Plan für heute: Trainingstag")).toBeVisible();
+  const breakfast = page.getByTestId("slot-breakfast");
+  await breakfast.getByRole("button", { name: "Aus Plan übernehmen" }).click();
+  await expect(breakfast.getByRole("button", { name: "Eintrag löschen: Testflocken synthetisch" })).toBeVisible();
+  await expect(breakfast.getByText("320 kcal").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "+250 ml" }).click();
+  await expect(page.getByText(/^250 ml/)).toBeVisible();
+
+  // Eintrag über die Suche
+  await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack hinzufügen/ }).click();
+  const add = page.getByRole("dialog");
+  await add.getByLabel("Lebensmittel suchen …").fill("Testflocken");
+  await add.getByRole("button", { name: /Testflocken synthetisch/ }).click();
+  await add.getByLabel("Menge").fill("50");
+  await add.getByRole("button", { name: "Hinzufügen" }).click();
+  await expect(page.getByTestId("slot-snack").getByText("200 kcal").first()).toBeVisible();
+
+  // Allergien nur mit Einwilligung
+  await page.goto("/kunde/ernaehrung/einstellungen");
+  await page.getByLabel(/^Allergien und Unverträglichkeiten/).fill("Testangabe");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Bitte bestätige die Einwilligung oder lass das Feld leer.").first()).toBeVisible();
+  await page.getByLabel(/Ich willige ausdrücklich ein/).check();
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Änderungen gespeichert.")).toBeVisible();
+});

@@ -17,6 +17,7 @@ import { deleteNoteAction, setClientStatusAction, updateClientAction } from "../
 import { NoteForm } from "./note-form";
 import { InvitePanel } from "./invite-panel";
 import { ClientTrainingPanel } from "@/components/training/client-training-panel";
+import { ClientNutritionPanel } from "@/components/nutrition/client-nutrition-panel";
 
 export const metadata: Metadata = { title: "Kunde" };
 
@@ -89,6 +90,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
 
           {(permissions.has("training.manage") || permissions.has("progress.view")) && (
             <ClientTrainingPanel clientId={client.id} canManage={permissions.has("training.manage")} />
+          )}
+          {(permissions.has("nutrition.manage") || permissions.has("progress.view")) && (
+            <ClientNutritionPanel clientId={client.id} canManage={permissions.has("nutrition.manage")} />
           )}
 
           <Card>

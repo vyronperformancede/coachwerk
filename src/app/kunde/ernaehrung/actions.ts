@@ -1,0 +1,223 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { createClient } from "@/lib/supabase/server";
+import { requireClient } from "@/server/auth";
+import { loadRecipeRefs, toFoodRef, type ItemRef } from "@/server/nutrition";
+import { offProductByBarcode } from "@/server/open-food-facts";
+import { nutrientsFor } from "@/lib/nutrition/calc";
+import { rateLimit } from "@/lib/rate-limit";
+import { foodFormSchema, logEntrySchema, MEAL_SLOTS } from "@/lib/validation/nutrition";
+import type { ActionState } from "@/lib/action-state";
+
+const uuid = z.string().uuid();
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, source";
+type Result = { ok: true } | { ok: false; error: string };
+
+function done(): Result {
+  revalidatePath("/kunde/ernaehrung");
+  return { ok: true };
+}
+
+/** Lebensmittel der Organisation + eigene + Rezepte. Ohne Suchbegriff: Favoriten und zuletzt verwendet. */
+export async function searchClientItemsAction(query: string): Promise<ItemRef[]> {
+  const { membership, clientId, user } = await requireClient();
+  const supabase = await createClient();
+  const q = query.replace(/[,()*%\\:"']/g, " ").trim().slice(0, 60);
+  if (!q) {
+    const [{ data: fav }, { data: recent }] = await Promise.all([
+      supabase.from("food_favorites").select(`foods(${FOOD_COLS})`).eq("user_id", user.id).limit(20),
+      supabase.from("nutrition_logs").select(`food_id, recipe_id, foods(${FOOD_COLS})`).eq("client_id", clientId).order("created_at", { ascending: false }).limit(60),
+    ]);
+    const seen = new Set<string>();
+    const out: ItemRef[] = [];
+    for (const f of [...(fav ?? []).map((x) => x.foods), ...(recent ?? []).map((x) => x.foods)]) {
+      if (f && !seen.has(f.id)) { seen.add(f.id); out.push(toFoodRef(f)); }
+    }
+    const recipeIds = [...new Set((recent ?? []).map((r) => r.recipe_id).filter((x): x is string => !!x))].slice(0, 10);
+    return [...out.slice(0, 25), ...(await loadRecipeRefs(recipeIds)).values()];
+  }
+  let foods = supabase.from("foods").select(FOOD_COLS).eq("organization_id", membership.organizationId).is("archived_at", null)
+    .or(`owner_client_id.is.null,owner_client_id.eq.${clientId}`);
+  foods = /^[0-9]{6,14}$/.test(q) ? foods.eq("barcode", q) : foods.or(`name.ilike.%${q}%,brand.ilike.%${q}%`);
+  const [{ data: f }, { data: r }] = await Promise.all([
+    foods.order("name").limit(30),
+    supabase.from("recipes").select("id").eq("organization_id", membership.organizationId).is("archived_at", null).ilike("name", `%${q}%`).limit(10),
+  ]);
+  return [...(await loadRecipeRefs((r ?? []).map((x) => x.id))).values(), ...(f ?? []).map(toFoodRef)];
+}
+
+/** Nährwerte werden serverseitig aus der Quelle berechnet – nie vom Browser übernommen. */
+async function buildLog(entry: z.infer<typeof logEntrySchema>) {
+  const supabase = await createClient();
+  if (entry.food_id) {
+    const { data: f } = await supabase.from("foods").select(FOOD_COLS).eq("id", entry.food_id).maybeSingle();
+    if (!f) return null;
+    const ref = toFoodRef(f);
+    const grams = entry.unit === "serving" ? (ref.serving_size ? entry.amount * ref.serving_size : null) : entry.amount;
+    if (grams === null) return null;
+    return { name: f.brand ? `${f.name} (${f.brand})` : f.name, unit: entry.unit === "serving" ? "serving" : f.unit, ...nutrientsFor(ref.per100, grams) };
+  }
+  const recipe = (await loadRecipeRefs([entry.recipe_id!])).get(entry.recipe_id!);
+  if (!recipe) return null;
+  const n = recipe.perServing;
+  const scale = (v: number | null) => (v === null ? null : Math.round(v * entry.amount * 10) / 10);
+  return { name: recipe.name, unit: "serving", kcal: scale(n.kcal), protein_g: scale(n.protein_g), carbs_g: scale(n.carbs_g), fat_g: scale(n.fat_g), fiber_g: scale(n.fiber_g) };
+}
+
+export async function addLogAction(payload: unknown): Promise<Result> {
+  const { membership, clientId, user } = await requireClient();
+  if (!rateLimit(`nlog:${user.id}`, 120, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const parsed = logEntrySchema.safeParse(payload);
+  if (!parsed.success) return { ok: false, error: "errors.validation" };
+  const built = await buildLog(parsed.data);
+  if (!built) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("nutrition_logs").upsert({
+    id: parsed.data.id, organization_id: membership.organizationId, client_id: clientId, log_date: parsed.data.log_date, slot: parsed.data.slot,
+    food_id: parsed.data.food_id, recipe_id: parsed.data.recipe_id, amount: parsed.data.amount, note: parsed.data.note ?? null, ...built,
+  }, { onConflict: "id" });
+  return error ? { ok: false, error: "errors.generic" } : done();
+}
+
+export async function deleteLogAction(id: string): Promise<Result> {
+  const { clientId } = await requireClient();
+  if (!uuid.safeParse(id).success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  await supabase.from("nutrition_logs").delete().eq("id", id).eq("client_id", clientId);
+  return done();
+}
+
+/** Mahlzeit aus dem Plan ins Protokoll übernehmen (bei Alternativen jeweils die erste Option). */
+export async function copyPlanMealAction(mealId: string, date: string): Promise<Result> {
+  const { membership, clientId } = await requireClient();
+  if (!uuid.safeParse(mealId).success || !isoDate.safeParse(date).success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { data: meal } = await supabase.from("meals").select("slot, meal_items(food_id, recipe_id, amount, alternative_group, sort_order)").eq("id", mealId).maybeSingle();
+  if (!meal) return { ok: false, error: "errors.forbidden" };
+  const seen = new Set<number>();
+  const items = [...(meal.meal_items ?? [])].sort((a, b) => a.sort_order - b.sort_order).filter((i) => {
+    if (i.alternative_group == null) return true;
+    if (seen.has(i.alternative_group)) return false;
+    seen.add(i.alternative_group);
+    return true;
+  });
+  for (const i of items) {
+    const entry = { id: crypto.randomUUID(), log_date: date, slot: meal.slot, food_id: i.food_id, recipe_id: i.recipe_id, amount: Number(i.amount), unit: i.recipe_id ? "serving" as const : "g" as const };
+    const built = await buildLog(entry);
+    if (!built) continue;
+    await supabase.from("nutrition_logs").insert({ ...entry, organization_id: membership.organizationId, client_id: clientId, ...built });
+  }
+  return done();
+}
+
+export async function setWaterAction(date: string, ml: number): Promise<Result> {
+  const { membership, clientId } = await requireClient();
+  if (!isoDate.safeParse(date).success || !Number.isInteger(ml) || ml < 0 || ml > 20000) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("water_logs").upsert({ client_id: clientId, organization_id: membership.organizationId, log_date: date, ml, updated_at: new Date().toISOString() });
+  return error ? { ok: false, error: "errors.generic" } : done();
+}
+
+export async function toggleFavoriteAction(foodId: string, on: boolean): Promise<Result> {
+  const { membership, user } = await requireClient();
+  if (!uuid.safeParse(foodId).success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  if (on) await supabase.from("food_favorites").upsert({ user_id: user.id, food_id: foodId, organization_id: membership.organizationId });
+  else await supabase.from("food_favorites").delete().eq("user_id", user.id).eq("food_id", foodId);
+  return { ok: true };
+}
+
+export async function createOwnFoodAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { membership, clientId, user } = await requireClient();
+  const raw = Object.fromEntries(["name", "brand", "barcode", "unit", "kcal", "protein_g", "carbs_g", "fat_g", "fiber_g", "sugar_g", "salt_g", "serving_size", "serving_label"].map((k) => [k, (form.get(k) as string | null) ?? ""]));
+  const parsed = foodFormSchema.safeParse(raw);
+  if (!parsed.success) return { error: "errors.validation", data: raw };
+  const supabase = await createClient();
+  const { error } = await supabase.from("foods").insert({ ...parsed.data, organization_id: membership.organizationId, owner_client_id: clientId, created_by: user.id });
+  if (error) return { error: "errors.generic", data: raw };
+  return { ok: true, message: "nutrition.foodSaved" };
+}
+
+/** Barcode: zuerst eigene/Org-Lebensmittel, dann Open Food Facts (als eigenes Lebensmittel mit Quellenangabe gespeichert). */
+export async function lookupBarcodeAction(code: string): Promise<{ ok: true; item: ItemRef } | { ok: false; error: string }> {
+  const { membership, clientId, user } = await requireClient();
+  if (!/^[0-9]{6,14}$/.test(code)) return { ok: false, error: "nutrition.offNotFound" };
+  if (!rateLimit(`barcode:${user.id}`, 30, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const supabase = await createClient();
+  const { data: local } = await supabase.from("foods").select(FOOD_COLS).eq("organization_id", membership.organizationId).eq("barcode", code)
+    .is("archived_at", null).or(`owner_client_id.is.null,owner_client_id.eq.${clientId}`).limit(1).maybeSingle();
+  if (local) return { ok: true, item: toFoodRef(local) };
+  const res = await offProductByBarcode(code);
+  if (!res.ok) return { ok: false, error: res.error === "not_found" ? "nutrition.offNotFound" : res.error === "disabled" ? "nutrition.offDisabled" : "nutrition.offUnreachable" };
+  const id = crypto.randomUUID();
+  const { barcode, ...rest } = res.data;
+  const { error } = await supabase.from("foods").insert({
+    ...rest, id, barcode, organization_id: membership.organizationId, owner_client_id: clientId, source: "open_food_facts", source_ref: barcode,
+    source_retrieved_at: new Date().toISOString(), created_by: user.id,
+  });
+  if (error) return { ok: false, error: "errors.generic" };
+  const { data: f } = await supabase.from("foods").select(FOOD_COLS).eq("id", id).single();
+  return f ? { ok: true, item: toFoodRef(f) } : { ok: false, error: "errors.generic" };
+}
+
+export async function saveMealTemplateAction(date: string, slot: string, name: string): Promise<Result> {
+  const { membership, clientId } = await requireClient();
+  const p = z.object({ date: isoDate, slot: z.enum(MEAL_SLOTS), name: z.string().trim().min(1).max(80) }).safeParse({ date, slot, name });
+  if (!p.success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { data: logs } = await supabase.from("nutrition_logs").select("food_id, recipe_id, amount, unit").eq("client_id", clientId).eq("log_date", p.data.date).eq("slot", p.data.slot);
+  const items = (logs ?? []).filter((l) => l.food_id || l.recipe_id).map((l) => ({ food_id: l.food_id, recipe_id: l.recipe_id, amount: Number(l.amount), unit: l.unit }));
+  if (!items.length) return { ok: false, error: "errors.validation" };
+  const { error } = await supabase.from("saved_meals").insert({ organization_id: membership.organizationId, client_id: clientId, name: p.data.name, items });
+  return error ? { ok: false, error: "errors.generic" } : done();
+}
+
+export async function applySavedMealAction(savedId: string, date: string, slot: string): Promise<Result> {
+  const { membership, clientId } = await requireClient();
+  const p = z.object({ savedId: uuid, date: isoDate, slot: z.enum(MEAL_SLOTS) }).safeParse({ savedId, date, slot });
+  if (!p.success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { data: saved } = await supabase.from("saved_meals").select("items").eq("id", p.data.savedId).eq("client_id", clientId).maybeSingle();
+  if (!saved) return { ok: false, error: "errors.forbidden" };
+  const items = z.array(z.object({ food_id: uuid.nullable(), recipe_id: uuid.nullable(), amount: z.number().positive(), unit: z.enum(["g", "ml", "serving"]) })).safeParse(saved.items);
+  if (!items.success) return { ok: false, error: "errors.validation" };
+  for (const i of items.data) {
+    const entry = { id: crypto.randomUUID(), log_date: p.data.date, slot: p.data.slot, ...i };
+    const built = await buildLog(entry);
+    if (built) await supabase.from("nutrition_logs").insert({ ...entry, organization_id: membership.organizationId, client_id: clientId, ...built });
+  }
+  return done();
+}
+
+export async function deleteSavedMealAction(id: string): Promise<Result> {
+  const { clientId } = await requireClient();
+  if (!uuid.safeParse(id).success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  await supabase.from("saved_meals").delete().eq("id", id).eq("client_id", clientId);
+  return done();
+}
+
+export async function saveNutritionSettingsAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { membership, clientId } = await requireClient();
+  const allergies = String(form.get("allergies") ?? "").trim().slice(0, 2000);
+  const consent = form.get("allergies_consent") === "on";
+  if (allergies && !consent) return { error: "diary.allergiesConsentRequired", fieldErrors: { allergies: "diary.allergiesConsentRequired" } };
+  const supabase = await createClient();
+  const { data: existing } = await supabase.from("client_nutrition_settings").select("allergies_consent_at").eq("client_id", clientId).maybeSingle();
+  const { error } = await supabase.from("client_nutrition_settings").upsert({
+    client_id: clientId, organization_id: membership.organizationId,
+    hide_calories: form.get("hide_calories") === "on",
+    hide_body_weight: form.get("hide_body_weight") === "on",
+    preferences: String(form.get("preferences") ?? "").trim().slice(0, 2000) || null,
+    allergies: allergies || null,
+    // Leeres Feld = Widerruf: Angabe und Einwilligungszeitpunkt werden entfernt
+    allergies_consent_at: allergies ? (existing?.allergies_consent_at ?? new Date().toISOString()) : null,
+    updated_at: new Date().toISOString(),
+  });
+  if (error) return { error: "errors.generic" };
+  revalidatePath("/kunde/ernaehrung");
+  return { ok: true, message: "common.savedSuccess" };
+}

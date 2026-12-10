@@ -7,7 +7,7 @@ import { Field, Input } from "@/components/ui/form";
 import { FormError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { publishVersionAction } from "../actions";
-import { useSaveStatus } from "./save-status";
+import { useSaveStatus } from "@/lib/save-status";
 
 export function PublishForm({ versionId, programId, defaultDate }: { versionId: string; programId: string; defaultDate: string }) {
   const { t } = useT();

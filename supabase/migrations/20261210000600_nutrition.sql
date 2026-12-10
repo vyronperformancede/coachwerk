@@ -427,7 +427,7 @@ create policy foods_select on public.foods for select to authenticated using (
 );
 create policy foods_insert on public.foods for insert to authenticated with check (
   (owner_client_id is null and private.has_permission(organization_id, 'nutrition.manage'))
-  or (owner_client_id is not null and private.is_own_client(owner_client_id) and source = 'custom'
+  or (owner_client_id is not null and private.is_own_client(owner_client_id)
       and exists (select 1 from public.clients c where c.id = owner_client_id and c.organization_id = foods.organization_id))
 );
 create policy foods_update on public.foods for update to authenticated

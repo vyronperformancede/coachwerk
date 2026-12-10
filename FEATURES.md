@@ -30,7 +30,16 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Duplizieren, als Vorlage speichern, Druck-/PDF-Ansicht
 - Zuweisung an Kunden (Start, Ende, Wiederholung, optional individuelle Kopie); Trainings und Rekorde im Kundenprofil
 
+## Ernährung (Coach)
+- Lebensmittel: eigene anlegen (Nährwerte pro 100 g/ml, unbekannte Werte bleiben leer), Import aus Open Food Facts per Suche oder Barcode mit Quellenangabe
+- Rezepte mit Zutaten, automatischer Nährwertberechnung gesamt und pro Portion
+- Ernährungspläne und Vorlagen: Tagestypen (Trainingstag, Ruhetag, individuell) mit Wochentagen und Zielwerten, Mahlzeiten mit Uhrzeit, Lebensmittel/Rezepte mit Mengen und Alternativen, Live-Summen gegen Ziel
+- Versionen mit „Gültig ab“, Duplizieren, als Vorlage speichern, Druck-/PDF-Ansicht, Einkaufsliste für eine Woche
+- Zuweisung an Kunden (optional als individuelle Kopie), Protokollübersicht der letzten 7 Tage und Feedback im Kundenprofil
+
 ## Kunden-App
+- Ernährung: Tagesprotokoll nach Mahlzeiten mit Zielvergleich, Mahlzeit aus dem Plan übernehmen, Suche, Favoriten, zuletzt verwendet, Barcode-Scanner, eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten, Wasser, Wochenübersicht, Coach-Feedback, Einkaufsliste
+- Ernährungseinstellungen: Kalorien/Körpergewicht ausblenden, Präferenzen, Allergien (nur mit ausdrücklicher Einwilligung)
 - Training: heutiges Training laut Plan, Wochenübersicht, freies Training
 - Workout-Tracker: Sätze erfassen, Vorwerte übernehmen, Pausen-Timer, Rekord-Hinweis, Übungen ersetzen/überspringen/hinzufügen, pausieren, abschließen mit Belastungsempfinden
 - Funktioniert bei Verbindungsabbruch weiter (lokale Speicherung, automatische Synchronisierung)

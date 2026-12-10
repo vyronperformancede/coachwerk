@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Phase 3: Ernährung (2026-12-10)
+
+### Hinzugefügt
+- Lebensmittel (eigene + Open Food Facts mit Quellenangabe), Rezepte mit automatischer Nährwertberechnung
+- Ernährungsplan-Builder mit Tagestypen, Mahlzeiten, Alternativen, Zielwerten, Versionierung, Druckansicht, Einkaufsliste
+- Zuweisung und Coach-Feedback im Kundenprofil
+- Ernährungstracker für Kunden: Protokoll, Plan übernehmen, Barcode, Favoriten, Wasser, gespeicherte Mahlzeiten, Einstellungen
+- 8 RLS-Tests, 6 Unit-Tests, E2E-Ablauf Ernährung
+
 ## [Unreleased] – Phase 2: Training (2026-12-10)
 
 ### Hinzugefügt

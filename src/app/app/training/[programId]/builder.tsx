@@ -15,7 +15,7 @@ import { SET_TYPES, type SetType } from "@/lib/validation/training";
 import { saveProgramStructureAction, searchExercisesAction } from "../actions";
 import { cloneDay, cloneWeek, newKey, toStructure, type EditorDay, type EditorExercise, type EditorWeek } from "./editor-types";
 import { ExercisePicker } from "@/components/training/exercise-picker";
-import { setSaveStatus, useSaveStatus } from "./save-status";
+import { setSaveStatus, useSaveStatus } from "@/lib/save-status";
 
 const AUTOSAVE_MS = 1200;
 
