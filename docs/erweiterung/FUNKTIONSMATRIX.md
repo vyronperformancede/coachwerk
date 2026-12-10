@@ -111,7 +111,13 @@ nur mit freigegebenen Einträgen. Getestet: Unit, RLS, E2E.
 Rohdaten der Importdatei werden nach 30 Tagen automatisch gelöscht (Systemjob). Keine Abfrage fremder Konten.
 
 ### 8 Personal-Training-Live-Modus
-Workout-Tracker für Kunden mit Offline-Sync vorhanden (V). Trainer-geführte Einheit, mehrere Athleten, Gruppen: **OFFEN**
+Workout-Tracker für Kunden mit Offline-Sync vorhanden (V). Neu **I/T**: Live-Modus unter `/app/live` – Trainer startet
+eine Einheit für 1–10 Athleten (Einzel-, Partner-, Kleingruppentraining; Vorauswahl aus Kundengruppe), lädt je Athlet einen
+Tag aus dessen aktuellem Plan oder fügt spontan Übungen hinzu, erfasst Gewicht/Wiederholungen/RPE je Satz, Satzpausen-Timer
+(±15 s), Übungswechsel per Athleten-Reiter, Notizen je Athlet und Einheit, Tablet-optimierte Bedienung (große
+Eingabefelder), Offline-Erfassung mit lokalem Speicher und automatischer Synchronisierung. Jede Teilnahme ist eine
+normale Trainingseinheit des Kunden (individuelle Historie, Rekorde, Statistiken); vom Trainer erfasste Einheiten sind für
+Kunden schreibgeschützt (RLS).
 
 ### 9 Gruppencoaching
 Kundengruppen und Gruppenchats waren vorhanden (V). Neu **I/T**: Gruppenseite mit Kennzahlen (aktive Mitglieder,
