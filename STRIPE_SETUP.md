@@ -92,15 +92,13 @@ gesendet. Alle Ereignisse hatten die API-Version `2026-11-18.endive`.
 | Tarifwechsel auf jährlich mit abgelehnter Karte | ✅ `invoice.payment_failed`, Abo „Zahlung offen“ (`past_due`), Banner „Die letzte Zahlung ist fehlgeschlagen“ |
 | Offene Rechnung mit gültiger Karte bezahlt | ✅ `invoice.paid`, Abo wieder „Aktiv“, jährlich |
 | Sofortige Kündigung | ✅ `customer.subscription.deleted` → „Gekündigt“; danach ist ein neuer Checkout möglich |
+| **Bezahlen auf der gehosteten Checkout-Seite** (Betreiber, Testkarte 4242) | ✅ echtes `checkout.session.completed`, `customer.subscription.created`, `invoice.paid` → Demo-Organisation „Aktiv“, Starter monatlich, „Verlängert sich am …“ |
+| Neuer Checkout, bevor der Webhook ein gerade bezahltes Abo gemeldet hat | ❌ zunächst möglich (Doppel-Abo-Risiko) → behoben: vor dem Checkout wird zusätzlich bei Stripe nach laufenden Abos des Kunden gesucht; erneut geprüft ✅ |
 | Fremder Stripe-Kunde ohne Coachwerk-Bezug | ✅ alle Ereignisse `ignored` |
 | Wiederholte Zustellung | ✅ `duplicate` |
 | Falsches Secret, Zeitstempel älter als 5 min, fehlende Signatur | ✅ HTTP 400 |
 
-**Nicht geprüft:** das Bezahlen auf der von Stripe gehosteten Checkout-Seite selbst und damit ein echtes
-`checkout.session.completed`-Ereignis (`checkout.stripe.com` ist aus der Entwicklungsumgebung gesperrt; die
-Verarbeitung ist mit synthetischen Events in `tests/rls/stripe-webhook.test.ts` abgedeckt; das Abo wird ohnehin
-über `customer.subscription.created` mit `organization_id` in den Metadaten zugeordnet) sowie die Zustellung durch
-Stripe an die echte Domain. Connect (Ebene B) bleibt gesperrt.
+**Nicht geprüft:** die Zustellung durch Stripe an die echte Domain (Endpunkt bis zum Go-live deaktiviert). Connect (Ebene B) bleibt gesperrt.
 
 ## Ebene B – Kunde zahlt an den Coach (Phase 21, vorbereitet, nicht freigeschaltet)
 
