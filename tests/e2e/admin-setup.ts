@@ -13,7 +13,7 @@ function env(name: string) {
 const service = () => createClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
 
 /** Synthetisches Konto (bestätigt); optional als Plattform-Admin mit eingerichteter TOTP-2FA. */
-export async function createE2EUser(label: string, opts: { superAdmin?: boolean } = {}) {
+export async function createE2EUser(label: string, opts: { superAdmin?: boolean; withMfa?: boolean } = {}) {
   const email = `${label}-${randomUUID().slice(0, 8)}@test.coachwerk.invalid`;
   const password = `E2e!${randomUUID()}`;
   const { data, error } = await service().auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { full_name: `${label} Synthetisch` } });
@@ -21,6 +21,8 @@ export async function createE2EUser(label: string, opts: { superAdmin?: boolean 
   let secret = "";
   if (opts.superAdmin) {
     await service().from("platform_admins").insert({ user_id: data.user.id });
+  }
+  if (opts.superAdmin && opts.withMfa !== false) {
     const client = createClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("NEXT_PUBLIC_SUPABASE_ANON_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
     const { error: sErr } = await client.auth.signInWithPassword({ email, password });
     if (sErr) throw sErr;

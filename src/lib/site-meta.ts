@@ -3,7 +3,7 @@ import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { brand } from "@/config/brand";
 
-export type SiteMetaKey = "home" | "features" | "onlineCoaches" | "personalTrainers" | "nutritionCoaches" | "pricing" | "faq" | "about" | "contact" | "help" | "changelog" | "cancel" | "withdrawal";
+export type SiteMetaKey = "home" | "features" | "onlineCoaches" | "personalTrainers" | "nutritionCoaches" | "pricing" | "faq" | "about" | "contact" | "help" | "changelog" | "status" | "cancel" | "withdrawal";
 
 /** Titel, Beschreibung, Canonical und Open-Graph-Daten einer öffentlichen Seite (übersetzt). */
 export async function siteMetadata(key: SiteMetaKey, path: string): Promise<Metadata> {

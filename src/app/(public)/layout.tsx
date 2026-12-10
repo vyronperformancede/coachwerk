@@ -13,7 +13,7 @@ export default async function PublicLayout({ children }: { children: React.React
     { href: "/hilfe", label: t("site.nav.help") },
   ];
   const footer = [
-    { title: t("site.nav.product"), links: [...main, { href: "/neuerungen", label: t("site.nav.changelog") }] },
+    { title: t("site.nav.product"), links: [...main, { href: "/neuerungen", label: t("site.nav.changelog") }, { href: "/status", label: t("site.nav.status") }] },
     { title: t("site.nav.audiences"), links: [
       { href: "/fuer-online-coaches", label: t("site.audiences.onlineCoaches.title") },
       { href: "/fuer-personal-trainer", label: t("site.audiences.personalTrainers.title") },

@@ -131,6 +131,6 @@ export const requireSuperAdmin = cache(async () => {
   if (!(await isSuperAdmin())) redirect("/app?denied=1");
   const supabase = await createClient();
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (aal?.currentLevel !== "aal2") redirect("/app/einstellungen?mfa=admin");
+  if (aal?.currentLevel !== "aal2") redirect("/sicherheit?mfa=admin");
   return user;
 });

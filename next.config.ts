@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_APP_VERSION: pkg.version, NEXT_PUBLIC_BUILD_TIME: buildTime },
   reactStrictMode: true,
   experimental: { serverActions: { bodySizeLimit: "2mb" } },
+  // Zur Laufzeit gelesene Dateien in den Server-Build aufnehmen (z. B. Vercel/Standalone)
+  outputFileTracingIncludes: {
+    "/impressum": ["./docs/legal/**/*"],
+    "/agb": ["./docs/legal/**/*"],
+    "/datenschutz": ["./docs/legal/**/*"],
+    "/neuerungen": ["./CHANGELOG.md"],
+  },
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },

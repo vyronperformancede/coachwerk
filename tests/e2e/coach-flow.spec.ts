@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { findMail, latestLinkFor } from "./mailpit";
 import { createE2EUser, resetSystemNotice } from "./admin-setup";
+import { totp } from "../rls/helpers";
 import AxeBuilder from "@axe-core/playwright";
 
 /**
@@ -146,6 +147,26 @@ test("Kunden-App: Startseite mit Schnellzugriff und untere Navigation (Smartphon
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+test("Super-Admin ohne Organisation richtet 2FA auf /sicherheit ein", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  const sa = await createE2EUser("admin-neu", { superAdmin: true, withMfa: false });
+  await page.goto("/login");
+  await page.getByLabel("E-Mail-Adresse").fill(sa.email);
+  await page.getByLabel("Passwort").fill(sa.password);
+  await page.getByRole("button", { name: "Anmelden" }).click();
+  await expect(page).not.toHaveURL(/\/login/);
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/\/sicherheit\?mfa=admin/);
+  await expect(page.getByText("Für den Super-Admin-Bereich ist eine Zwei-Faktor-Anmeldung erforderlich")).toBeVisible();
+  await page.getByRole("button", { name: "2FA einrichten" }).click();
+  const secret = (await page.locator("code").textContent())!.trim();
+  await page.getByLabel("Bestätigungscode").fill(totp(secret));
+  await page.getByRole("button", { name: "Bestätigen" }).click();
+  await expect(page.getByText("2FA ist aktiv.")).toBeVisible();
+  await page.getByRole("link", { name: "Weiter" }).click();
+  await expect(page.getByRole("heading", { name: "Super-Admin" })).toBeVisible();
+});
+
 test("Super-Admin: 2FA-Pflicht, Organisationen, Benutzersperre und Ankündigung", async ({ page, browser }, info) => {
   test.skip(info.project.name !== "desktop");
   const sa = await createE2EUser("admin", { superAdmin: true });
@@ -272,7 +293,7 @@ async function login(page: import("@playwright/test").Page, email: string) {
 }
 
 test("Öffentliche Website: Seiten, SEO, Tarifvergleich ohne Preise, Kontaktformular", async ({ page }) => {
-  const pages = ["/funktionen", "/preise", "/fuer-online-coaches", "/fuer-personal-trainer", "/fuer-ernaehrungscoaches", "/faq", "/hilfe", "/ueber-uns", "/kontakt", "/neuerungen", "/kuendigung", "/widerruf", "/impressum", "/datenschutz", "/agb"];
+  const pages = ["/funktionen", "/preise", "/fuer-online-coaches", "/fuer-personal-trainer", "/fuer-ernaehrungscoaches", "/faq", "/hilfe", "/ueber-uns", "/kontakt", "/neuerungen", "/status", "/kuendigung", "/widerruf", "/impressum", "/datenschutz", "/agb"];
   for (const p of pages) {
     const res = await page.goto(p);
     expect(res?.status(), p).toBe(200);

@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Phase 34: Deployment-Vorbereitung (2026-12-10)
+
+### Hinzugefügt
+- Öffentliche Systemstatusseite und Health-Check für Uptime-Monitoring
+- Zwei-Faktor-Einrichtung auch für Konten ohne eigenen Arbeitsbereich
+- Prüfskript für Umgebungsvariablen vor dem Deployment
+- Automatische Prüfungen (CI) bei jeder Änderung
+
 ## [Unreleased] – Phase 33: Fehlerbehebung und Lücken (2026-12-10)
 
 ### Hinzugefügt

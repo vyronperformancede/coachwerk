@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 /** Barrierefreiheit (WCAG 2.1 AA, automatisiert prüfbarer Teil) für öffentliche Seiten und Anmeldung. */
-const PAGES = ["/", "/funktionen", "/preise", "/faq", "/hilfe", "/ueber-uns", "/fuer-online-coaches", "/neuerungen", "/kontakt", "/login", "/registrieren", "/passwort-vergessen", "/impressum", "/datenschutz"];
+const PAGES = ["/", "/funktionen", "/preise", "/faq", "/hilfe", "/ueber-uns", "/fuer-online-coaches", "/neuerungen", "/status", "/kontakt", "/login", "/registrieren", "/passwort-vergessen", "/impressum", "/datenschutz"];
 
 for (const path of PAGES) {
   test(`Barrierefreiheit: ${path}`, async ({ page }) => {

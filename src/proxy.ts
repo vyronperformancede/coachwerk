@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED = ["/app", "/kunde", "/admin", "/onboarding"];
+const PROTECTED = ["/app", "/kunde", "/admin", "/onboarding", "/sicherheit"];
 
 function buildCsp(nonce: string) {
   const isDev = process.env.NODE_ENV === "development";

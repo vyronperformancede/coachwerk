@@ -2026,7 +2026,7 @@ export const en: Messages = {
     appTitle: "App and device",
   },
   site: {
-    nav: { main: "Main navigation", product: "Product", company: "Company", features: "Features", pricing: "Pricing", faq: "FAQ", help: "Help", about: "About", contact: "Contact", changelog: "What's new", audiences: "Who it's for", menu: "Menu", cancel: "Cancel contracts", withdrawal: "Withdrawal" },
+    nav: { main: "Main navigation", product: "Product", company: "Company", features: "Features", pricing: "Pricing", faq: "FAQ", help: "Help", about: "About", contact: "Contact", changelog: "What's new", status: "System status", audiences: "Who it's for", menu: "Menu", cancel: "Cancel contracts", withdrawal: "Withdrawal" },
     meta: {
       home: { title: "Coaching software for online coaches and personal trainers", description: "Client management, training and nutrition plans, check-ins, progress, messages and appointments – the coaching platform by VYRON." },
       features: { title: "Features", description: "All modules at a glance: CRM, training planning, workout tracker, nutrition, check-ins, progress, messaging, calendar, contracts, automations and more." },
@@ -2039,6 +2039,7 @@ export const en: Messages = {
       contact: { title: "Contact", description: "Questions, feedback or ideas? Write to us." },
       help: { title: "Help centre", description: "Guides on setup, clients, plans, check-ins, the app and privacy." },
       changelog: { title: "What's new", description: "What has changed in the platform." },
+      status: { title: "System status", description: "Current state of app, database and sign-in." },
       cancel: { title: "Cancel contracts", description: "How to cancel your subscription or coaching contract." },
       withdrawal: { title: "Right of withdrawal", description: "Information on the right of withdrawal." },
     },
@@ -2139,6 +2140,16 @@ export const en: Messages = {
       contactUs: "Get in touch",
     },
     changelog: { title: "What's new", intro: "What has changed in the platform (newest first)." },
+    status: {
+      title: "System status",
+      intro: "Live check of the main components when this page is loaded.",
+      overall: { ok: "All systems operational", degraded: "Degraded performance", down: "Outage" },
+      state: { ok: "Operational", degraded: "Slow", down: "Unreachable" },
+      components: { app: "Web app", database: "Database", auth: "Sign-in" },
+      maintenance: "Maintenance mode is active. Some features are temporarily unavailable.",
+      checkedAt: "Checked at {time}",
+      note: "This page shows the current state without history. If you have problems, contact us via the contact form.",
+    },
     cancel: {
       title: "Cancel contracts",
       coachTitle: "Platform subscription (coaches)",

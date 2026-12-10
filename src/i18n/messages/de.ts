@@ -2448,7 +2448,7 @@ export const de = {
     appTitle: "App und Gerät",
   },
   site: {
-    nav: { main: "Hauptnavigation", product: "Produkt", company: "Unternehmen", features: "Funktionen", pricing: "Preise", faq: "FAQ", help: "Hilfe", about: "Über uns", contact: "Kontakt", changelog: "Neuerungen", audiences: "Für wen", menu: "Menü", cancel: "Verträge kündigen", withdrawal: "Widerruf" },
+    nav: { main: "Hauptnavigation", product: "Produkt", company: "Unternehmen", features: "Funktionen", pricing: "Preise", faq: "FAQ", help: "Hilfe", about: "Über uns", contact: "Kontakt", changelog: "Neuerungen", status: "Systemstatus", audiences: "Für wen", menu: "Menü", cancel: "Verträge kündigen", withdrawal: "Widerruf" },
     meta: {
       home: { title: "Coaching-Software für Online-Coaches und Personal Trainer", description: "Kundenverwaltung, Trainings- und Ernährungspläne, Check-ins, Fortschritt, Nachrichten und Termine – die Coaching-Plattform von VYRON." },
       features: { title: "Funktionen", description: "Alle Module im Überblick: CRM, Trainingsplanung, Workout-Tracker, Ernährung, Check-ins, Fortschritt, Nachrichten, Kalender, Verträge, Automatisierungen und mehr." },
@@ -2461,6 +2461,7 @@ export const de = {
       contact: { title: "Kontakt", description: "Fragen, Feedback oder Anregungen? Schreib uns." },
       help: { title: "Hilfe-Center", description: "Anleitungen zu Einrichtung, Kunden, Plänen, Check-ins, App und Datenschutz." },
       changelog: { title: "Neuerungen", description: "Was sich in der Plattform geändert hat." },
+      status: { title: "Systemstatus", description: "Aktueller Zustand von App, Datenbank und Anmeldung." },
       cancel: { title: "Verträge kündigen", description: "So kündigst du dein Abo oder deinen Coaching-Vertrag." },
       withdrawal: { title: "Widerrufsbelehrung", description: "Hinweise zum Widerrufsrecht." },
     },
@@ -2561,6 +2562,16 @@ export const de = {
       contactUs: "Kontakt aufnehmen",
     },
     changelog: { title: "Neuerungen", intro: "Was sich in der Plattform geändert hat (neueste zuerst)." },
+    status: {
+      title: "Systemstatus",
+      intro: "Live-Prüfung der wichtigsten Komponenten beim Aufruf dieser Seite.",
+      overall: { ok: "Alle Systeme laufen normal", degraded: "Eingeschränkte Leistung", down: "Störung" },
+      state: { ok: "In Betrieb", degraded: "Verlangsamt", down: "Nicht erreichbar" },
+      components: { app: "Web-App", database: "Datenbank", auth: "Anmeldung" },
+      maintenance: "Wartungsmodus ist aktiv. Einige Funktionen sind vorübergehend nicht verfügbar.",
+      checkedAt: "Geprüft am {time}",
+      note: "Diese Seite zeigt den aktuellen Zustand ohne Verlauf. Bei Problemen erreichst du uns über das Kontaktformular.",
+    },
     cancel: {
       title: "Verträge kündigen",
       coachTitle: "Abo der Plattform (Coaches)",
