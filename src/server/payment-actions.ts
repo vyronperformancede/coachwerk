@@ -259,7 +259,7 @@ export async function createPaymentLinkAction(id: string): Promise<Simple> {
   if (!stripe || !connectConfig().enabled) return { ok: false, error: "payments.errors.connectDisabled" };
   if (!rateLimit(`paylink:${membership.organizationId}`, 20, 60_000)) return { ok: false, error: "errors.rateLimited" };
   const supabase = await createClient();
-  const { data: p } = await supabase.from("coaching_payments").select("id, status, amount_cents, currency, invoice_number, client_id, stripe_checkout_session_id, checkout_expires_at").eq("id", id).maybeSingle();
+  const { data: p } = await supabase.from("coaching_payments").select("id, status, amount_cents, currency, invoice_number, client_id, stripe_checkout_session_id, checkout_expires_at").eq("id", id).eq("organization_id", membership.organizationId).maybeSingle();
   if (!p) return { ok: false, error: "errors.forbidden" };
   if (p.status !== "open") return { ok: false, error: "payments.errors.status" };
   const { data: acc } = await supabase.from("payment_accounts").select("stripe_account_id, charges_enabled").eq("organization_id", membership.organizationId).maybeSingle();

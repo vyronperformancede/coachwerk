@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Phase 31: Sicherheitsprüfung (2026-12-10)
+
+### Sicherheit
+- Rate Limits nutzen eine nicht fälschbare Client-IP (konfigurierbare Proxy-Kette)
+- Strengere Prüfung von Weiterleitungszielen
+- Interne Datenbankfunktionen sind ohne Anmeldung nicht mehr aufrufbar
+
 ## [Unreleased] – Phase 30: Datenschutzfunktionen (2026-12-10)
 
 ### Hinzugefügt

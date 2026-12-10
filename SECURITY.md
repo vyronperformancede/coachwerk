@@ -11,8 +11,8 @@
 | Passwörter | Supabase Auth (bcrypt), Mindestlänge 10 |
 | E-Mail-Verifizierung | Pflicht vor erstem Login |
 | 2FA | TOTP (Authenticator-App); Login fordert AAL2, wenn Faktor registriert |
-| Sitzungen | httpOnly-Cookies (@supabase/ssr), Refresh im Proxy; Logout per POST + `Clear-Site-Data` |
-| Open Redirect | `safeNext()` erlaubt nur relative interne Pfade |
+| Sitzungen | Cookies über @supabase/ssr (SameSite=Lax, in Produktion Secure), Refresh im Proxy; Logout per POST + `Clear-Site-Data`. Die Sitzungs-Cookies sind **nicht** httpOnly, weil der Browser-Client (Realtime, 2FA-Einrichtung) die Sitzung liest – der XSS-Schutz (CSP mit Nonce, kein HTML-Rendering von Nutzerinhalten) ist daher zentral |
+| Open Redirect | `safeNext()` erlaubt nur relative interne Pfade; Backslashes, Steuerzeichen (z. B. `/\t/evil` → `//evil`) und Fremd-Origins werden abgelehnt (getestet) |
 | Account-Enumeration | Registrierung/Reset geben keine Auskunft über existierende Adressen |
 | Rate Limiting | Login (30/min je IP, 10 Fehlversuche/15 min je Konto), Registrierung, Reset, 2FA (In-Memory pro Instanz) + Supabase-Auth-Limits |
 | XSS | React-Escaping, keine `dangerouslySetInnerHTML` außer JSON-LD (escaped), CSP mit Nonce + `strict-dynamic` |
@@ -38,14 +38,31 @@
 | Kontaktformular | Kein Tabellenzugriff für anon; Einreichung nur per RPC mit Validierung und Einwilligung, Drosselung je E-Mail (3/h) und global (30/min) in der DB, zusätzlich Honeypot und Rate Limit je IP in der App; nur Super-Admins lesen und ändern den Status (Inhalte unveränderlich) (getestet) |
 | Datei-Abruf | `/api/files/[id]`: RLS-Prüfung, 120-s-Signed-URL, `no-store` |
 
+## Sicherheitsprüfung (Phase 31, 2026-12-10)
+
+Geprüft (Code-Review + automatisierte Tests), Ergebnis und Maßnahmen:
+
+| Prüfpunkt | Ergebnis |
+|---|---|
+| RLS-Abdeckung | Alle Tabellen im Schema `public` haben RLS aktiv (Abfrage `pg_class.relrowsecurity`). anon liest keine Mandanten-/Personendaten (Test `tests/rls/security.test.ts`) |
+| SECURITY-DEFINER-Funktionen | Alle mit festem `search_path`. Vier interne Check-in-RPCs waren für `anon` ausführbar (prüften Rechte intern) → Ausführungsrecht für anon entzogen; neue Funktionen sind per Default-Privileges nicht mehr für anon ausführbar (öffentliche RPCs brauchen ein explizites GRANT) |
+| Client-IP für Rate Limits | Vorher wurde der erste `x-forwarded-for`-Eintrag genutzt (vom Client fälschbar → Umgehung von IP-Limits). Jetzt der Eintrag, den der eigene Proxy anhängt (`TRUSTED_PROXY_HOPS`, Standard 1 = Vercel); ungültige Werte → `unknown` (getestet) |
+| Open Redirect | Härtung von `safeNext()` (siehe oben) |
+| IDOR | Route-Handler und Server Actions mit Service-Role-Client geprüft: Rechteprüfung jeweils vorher, Datensätze auf die aktive Organisation eingeschränkt. Korrektur: Zahlungslink lädt die Forderung jetzt zusätzlich nur aus der aktiven Organisation |
+| Abhängigkeiten | `pnpm audit --prod`: keine bekannten Schwachstellen (Stand 2026-12-10) |
+| Header | CSP (Nonce, strict-dynamic, `object-src 'none'`, `frame-ancestors 'none'`, `form-action 'self'`), HSTS, nosniff, X-Frame-Options, Referrer-/Permissions-Policy, COOP auf allen Antworten geprüft |
+| Secrets | Keine Schlüssel im Repository (Suche nach Stripe-/JWT-Mustern); `.env.test` nur mit öffentlichen lokalen Entwicklungsschlüsseln |
+| Account-Enumeration | Registrierung und Passwort-Reset antworten unabhängig von der Existenz der Adresse gleich |
+
 ## Offen / geplant
 
 - Verteiltes Rate Limiting (Redis/Upstash o. ä.) für Mehrinstanzbetrieb
 - Malware-Scan für Uploads (z. B. ClamAV als eigener Dienst; Anbieter/Betrieb offen). PDFs, Audio und Video werden bis dahin nur per Typ/Größe geprüft
 - Ausnahmezugriffe von Super-Admins auf Kundendaten: Antrags-/Freigabeprozess fehlt, Zugriff bleibt bis dahin gesperrt
-- Login-Rate-Limit nutzt `x-forwarded-for` – nur hinter vertrauenswürdigem Proxy korrekt (Prüfung in der Sicherheitsphase)
+- Bei anderem Hosting als Vercel `TRUSTED_PROXY_HOPS` passend zur Proxy-Kette setzen
+- Externer Penetrationstest vor Livegang (empfohlen, kostenpflichtig – nicht gebucht)
 - Passkeys (Supabase-WebAuthn-Unterstützung prüfen)
-- Abhängigkeitsscans in CI (`pnpm audit`, Dependabot), Sicherheits-Audit vor Livegang
+- Abhängigkeitsscans in CI automatisieren (`pnpm audit`, Dependabot)
 - Backup-/Wiederherstellungstests (siehe DEPLOYMENT.md)
 
 ## Meldung von Sicherheitslücken

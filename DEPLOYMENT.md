@@ -17,7 +17,7 @@ Jede Umgebung hat eigene Schlüssel (`.env.example`). Demo-Daten nie in Produkti
 2. E-Mail-Vorlagen anpassen (Bestätigung/Reset verweisen auf `/auth/confirm`).
 3. `supabase link --project-ref …` und `supabase db push`.
 4. Hosting: Node 22, `pnpm install --frozen-lockfile && pnpm build && pnpm start` (oder Vercel, Region Frankfurt).
-5. Umgebungsvariablen setzen (Service-Role-Key nur serverseitig). Für Web-Push einmalig `npx web-push generate-vapid-keys` ausführen und `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` setzen (ohne diese bleibt Push deaktiviert).
+5. Umgebungsvariablen setzen (Service-Role-Key nur serverseitig). Für Web-Push einmalig `npx web-push generate-vapid-keys` ausführen und `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` setzen (ohne diese bleibt Push deaktiviert). `TRUSTED_PROXY_HOPS` = Anzahl eigener Proxys vor der App (Vercel: 1).
 6. DNS `coachwerk.vyronshop.de` → Hosting, TLS erzwingen.
 
 ## Backup und Wiederherstellung

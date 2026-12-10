@@ -11,6 +11,7 @@
   Trigger `private.protect_columns(...)`.
 - In `security definer`-Triggern ist `current_user` der Funktionsbesitzer – Rollenprüfung dort über `auth.role()`/`private.*`, nicht über `current_user`.
 - Kein `INSERT … RETURNING`, wenn der Einfügende die Zeile laut SELECT-Policy evtl. noch nicht sehen darf – ID vorab erzeugen.
+- Neue `public`-Funktionen sind für `anon` nicht ausführbar (Default-Privileges); öffentliche RPCs explizit `grant execute … to anon`.
 - Server Actions immer mit `requireStaff`/`requirePermission` + Zod-Validierung; Autorisierung zusätzlich per RLS.
 - Service-Role-Client (`createServiceClient`) nur für Systemprozesse (Webhooks, Jobs) nach eigener Prüfung.
 - Keine sensiblen Daten in Logs, URLs, Stripe-Metadaten, Push-Texten oder E-Mail-Betreffs.
