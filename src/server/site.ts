@@ -1,0 +1,36 @@
+import "server-only";
+import { cache } from "react";
+import { createClient } from "@/lib/supabase/server";
+
+export interface PublicSite {
+  slug: string; name: string; accent_color: string | null; logo_path: string | null; legal_name: string | null; city: string | null; currency: string;
+  headline: string | null; about: string | null; qualifications: string[]; focus_areas: string[]; languages: string[]; formats: string[];
+  location_text: string | null; photo_path: string | null; show_prices: boolean; show_contact: boolean;
+  seo_title: string | null; seo_description: string | null; noindex: boolean; imprint: string | null; privacy: string | null;
+  packages: { id: string; name: string; description: string | null; billing: string; price_cents: number | null; currency: string; duration_months: number | null }[];
+  forms: { slug: string; title: string; booking: boolean }[];
+  draft?: boolean;
+}
+
+/**
+ * Veröffentlichte Coach-Website laden. Unveröffentlicht sieht nur das eigene Team eine Vorschau (RLS),
+ * die nie indexiert wird.
+ */
+export const loadSite = cache(async (slug: string): Promise<PublicSite | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("public_coach_site", { p_slug: slug });
+  if (data) return data as unknown as PublicSite;
+  const { data: org } = await supabase.from("organizations").select("id, slug, name, accent_color, logo_path, legal_name, city, currency").eq("slug", slug).maybeSingle();
+  if (!org) return null;
+  const { data: s } = await supabase.from("coach_sites").select("*").eq("organization_id", org.id).maybeSingle();
+  if (!s) return null;
+  const [{ data: packages }, { data: forms }] = await Promise.all([
+    s.package_ids.length ? supabase.from("coaching_packages").select("id, name, description, billing, price_cents, currency, duration_months").in("id", s.package_ids).eq("is_active", true) : Promise.resolve({ data: [] }),
+    s.show_application ? supabase.from("lead_forms").select("slug, title, booking_type_id").eq("organization_id", org.id).eq("is_active", true) : Promise.resolve({ data: [] }),
+  ]);
+  return {
+    ...org, ...s, noindex: true, draft: true,
+    packages: (packages ?? []).map((k) => ({ ...k, price_cents: s.show_prices ? k.price_cents : null })),
+    forms: (forms ?? []).map((f) => ({ slug: f.slug, title: f.title, booking: !!f.booking_type_id })),
+  } as PublicSite;
+});
