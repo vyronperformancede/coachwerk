@@ -41,6 +41,21 @@ for (const f of ["favicon.ico", "icon-16.png", "icon-32.png", "icon-48.png", "ic
   await copyFile(p("icons", f), `${ICONS}/${f}`);
 }
 
+// 2b) Android-„maskable“-Icons: Original-V unverändert (nur proportional verkleinert) mittig auf #080808.
+// Safe-Zone laut Android/W3C: Kreis mit 40 % Radius. Das V (Seitenverhältnis 1,698:1) wird so skaliert,
+// dass seine Diagonale höchstens 74 % der Kantenlänge misst (innerhalb des 80-%-Kreises, geprüft: max. ca. 37 % Radius).
+async function maskable(size, out) {
+  const vSrc = p("elemente", "vyron-v-original.png");
+  const { width: vw, height: vh } = await sharp(vSrc).metadata();
+  const diag = Math.hypot(vw, vh);
+  const w = Math.round((size * 0.74 * vw) / diag);
+  const v = await sharp(vSrc).resize({ width: w, kernel: "lanczos3" }).png().toBuffer();
+  await sharp({ create: { width: size, height: size, channels: 4, background: "#080808" } })
+    .composite([{ input: v, gravity: "center" }]).png({ compressionLevel: 9 }).toFile(out);
+}
+await maskable(192, `${ICONS}/maskable-192.png`);
+await maskable(512, `${ICONS}/maskable-512.png`);
+
 // 3) Archiv der verwendeten Quelldateien (unverändert, für spätere Exporte)
 for (const [dir, f] of [
   ["portal", "ci-logo-2048-transparent.png"],
