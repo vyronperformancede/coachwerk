@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Phase 28: KI-Assistent vorbereitet (2026-12-10)
+
+### Hinzugefügt
+- Integrationspunkt und Schutzregeln (Ablehnung medizinischer/Substanz-Anfragen, Pseudonymisierung) – Modul bleibt ohne freigegebenen Anbieter deaktiviert
+- Hinweis in den Einstellungen, dass keine Daten an KI-Dienste übertragen werden
+
 ## [Unreleased] – Phase 27: PWA und Benachrichtigungen (2026-12-10)
 
 ### Hinzugefügt

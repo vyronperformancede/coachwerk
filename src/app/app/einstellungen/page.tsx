@@ -42,6 +42,10 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
       <Card>
+        <CardHeader title={t("settings.ai.title")} description={t("settings.ai.disabled")} />
+        <CardBody><p className="text-xs text-fg-3">{t("settings.ai.scope")}</p></CardBody>
+      </Card>
+      <Card>
         <CardHeader title={t("auth.mfa.title")} />
         <CardBody><MfaPanel /></CardBody>
       </Card>

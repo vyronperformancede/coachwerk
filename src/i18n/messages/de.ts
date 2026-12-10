@@ -319,6 +319,11 @@ export const de = {
     deny: "Verweigert",
   },
   settings: {
+    ai: {
+      title: "KI-Assistent",
+      disabled: "Der KI-Assistent ist deaktiviert. Er wird erst freigeschaltet, wenn ein datenschutzkonformer Anbieter geprüft und vertraglich abgesichert ist. Bis dahin werden keine Daten an KI-Dienste übertragen.",
+      scope: "Geplant: Entwürfe für Trainingspläne, Übungsalternativen, Feedback und Nachrichten sowie Zusammenfassungen – immer nur als Entwurf zur Prüfung durch dich, ohne medizinische Inhalte.",
+    },
     title: "Einstellungen",
     profile: "Profil",
     organization: "Organisation",

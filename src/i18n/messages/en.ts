@@ -146,6 +146,11 @@ export const en: Messages = {
     defaultOn: "Default (on)", defaultOff: "Default (off)", grant: "Granted", deny: "Denied",
   },
   settings: {
+    ai: {
+      title: "AI assistant",
+      disabled: "The AI assistant is disabled. It will only be enabled once a privacy-compliant provider has been reviewed and contractually secured. Until then no data is sent to AI services.",
+      scope: "Planned: drafts for training plans, exercise alternatives, feedback and messages as well as summaries – always only as a draft for you to review, without medical content.",
+    },
     title: "Settings", profile: "Profile", organization: "Organization", security: "Security", privacy: "Privacy",
     theme: "Appearance", themeDark: "Dark", themeLight: "Light", units: "Units",
     metric: "Metric (kg, cm, km)", imperial: "Imperial (lb, in, mi)", exportData: "Export my data (JSON)",
