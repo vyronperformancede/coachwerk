@@ -1301,3 +1301,70 @@ test("Anamnesebogen, Betreuung und Support-Ticket mit Antwort des Plattform-Supp
   await expect(page.getByText("Synthetische Antwort des Supports")).toBeVisible();
   await expect(page.getByText("Antwort erhalten")).toBeVisible();
 });
+
+test("Dashboard: Kennzahlen, Zeitraum und persönliche Widget-Auswahl", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  const kpis = page.getByRole("region", { name: "Kennzahlen" });
+  await expect(kpis.getByText("Offene Check-ins")).toBeVisible();
+  await expect(kpis.getByText("Coaching-Einnahmen")).toBeVisible();
+  await page.getByRole("link", { name: "90 Tage" }).click();
+  await expect(page).toHaveURL(/zeitraum=90/);
+  await expect(kpis.getByText("90 Tage").first()).toBeVisible();
+
+  await page.getByText("Dashboard anpassen").click();
+  await page.getByRole("checkbox", { name: "Pausierte Kunden" }).uncheck();
+  await page.getByRole("button", { name: "Neue Kunden nach oben" }).click();
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Änderungen gespeichert.").first()).toBeVisible();
+  await page.reload();
+  await expect(kpis.getByText("Pausierte Kunden")).toHaveCount(0);
+  await expect(kpis.locator(":scope > *").first()).toContainText("Neue Kunden");
+  await page.getByText("Dashboard anpassen").click();
+  await page.getByRole("button", { name: "Standard wiederherstellen" }).click();
+  await page.reload();
+  await expect(kpis.getByText("Pausierte Kunden")).toBeVisible();
+});
+
+test("CRM: Kundengruppen, Sammelaktion, benutzerdefinierte Felder", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await page.goto("/app/kunden/gruppen");
+  await page.getByLabel("Name der Gruppe").fill("Synthetische Gruppe");
+  await page.getByRole("button", { name: "Gruppe anlegen" }).click();
+  await expect(page.getByText("Gruppe angelegt.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Synthetische Gruppe" })).toBeVisible();
+
+  await page.goto("/app/kunden/felder");
+  await page.getByLabel("Bezeichnung").fill("Kleidergröße");
+  await page.getByLabel("Typ").selectOption("select");
+  await page.getByLabel("Auswahlwerte").fill("S, M, L");
+  await page.getByRole("button", { name: "Feld anlegen" }).click();
+  await expect(page.getByText("Feld angelegt.")).toBeVisible();
+
+  // Sammelaktion: Erika zur Gruppe hinzufügen und Tag setzen
+  await page.goto("/app/kunden?q=Erika");
+  await page.getByRole("checkbox", { name: "Erika Beispiel auswählen" }).check();
+  await page.getByLabel("Sammelaktion").selectOption({ label: "Synthetische Gruppe" });
+  await page.getByRole("button", { name: "Auf Auswahl anwenden" }).click();
+  await expect(page.getByText("Sammelaktion ausgeführt.")).toBeVisible();
+  await page.getByRole("checkbox", { name: "Erika Beispiel auswählen" }).check();
+  await page.getByLabel("Sammelaktion").selectOption("tag_add");
+  await page.getByLabel("Tags", { exact: true }).fill("Synthetisch");
+  await page.getByRole("button", { name: "Auf Auswahl anwenden" }).click();
+  await expect(page.getByText("Sammelaktion ausgeführt.")).toBeVisible();
+  await page.goto("/app/kunden");
+  await page.getByLabel("Gruppe").selectOption({ label: "Synthetische Gruppe" });
+  await page.getByRole("button", { name: "Suchen" }).click();
+  await expect(page.getByRole("link", { name: /Erika Beispiel/ })).toBeVisible();
+  await expect(page.getByText("Synthetisch", { exact: false }).first()).toBeVisible();
+
+  // Feldwert in der Kundenakte
+  await page.getByRole("link", { name: /Erika Beispiel/ }).click();
+  await page.getByLabel("Kleidergröße").selectOption("M");
+  await page.locator("form", { has: page.getByLabel("Kleidergröße") }).getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Änderungen gespeichert.").first()).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("Kleidergröße")).toHaveValue("M");
+});

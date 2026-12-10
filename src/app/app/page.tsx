@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlarmClock, CalendarClock, ListChecks, MessageCircle, PauseCircle, Plus, UserPlus, Users } from "lucide-react";
+import { AlarmClock, AlertTriangle, CalendarClock, ClipboardCheck, Dumbbell, Euro, ListChecks, MessageCircle, PauseCircle, Plus, Receipt, UserMinus, UserPlus, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
-import { formatDate } from "@/i18n/format";
+import { formatDate, formatMoney } from "@/i18n/format";
+import { PANEL_WIDGETS, PERIODS, STAT_WIDGETS, resolveWidgets, type WidgetKey } from "@/lib/dashboard-widgets";
+import { DashboardCustomizer } from "./dashboard-customizer";
 import { createClient } from "@/lib/supabase/server";
 import { loadUnreadTotal } from "@/server/messaging";
 import { loadOrgTz, loadUpcoming } from "@/server/calendar";
@@ -18,6 +20,7 @@ import { SetupProgress } from "./setup-progress";
 export const metadata: Metadata = { title: "Dashboard" };
 
 interface Stats { active: number; new30: number; inactive: number; onboarding: number; ending30: number; followUps: number; openTasks: number; overdueTasks: number }
+interface Extra { openCheckins: number; overdueCheckins: number; reviewCheckins: number; sessions: number; sessionsToday: number; newClients: number; cancellations: number; revenueCents: number; openPayments: number; failedPayments: number; canSeePayments: boolean }
 
 export default async function DashboardPage({ searchParams }: PageProps<"/app">) {
   const { membership, permissions } = await requireStaff();
@@ -28,21 +31,57 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
   const today = new Date(now).toISOString().slice(0, 10);
   const in30 = new Date(now + 30 * 86_400_000).toISOString().slice(0, 10);
 
-  const [{ data: statsRaw }, { data: recent }, { data: ending }] = await Promise.all([
+  const sp = await searchParams;
+  const days = PERIODS.find((d) => String(d) === sp.zeitraum) ?? 30;
+  const [{ data: statsRaw }, { data: extraRaw }, { data: recent }, { data: ending }] = await Promise.all([
     supabase.rpc("coach_dashboard_stats", { p_org: membership.organizationId }),
+    supabase.rpc("coach_dashboard_extra", { p_org: membership.organizationId, p_days: days }),
     supabase.from("clients").select("id, first_name, last_name, status, created_at").eq("organization_id", membership.organizationId)
       .neq("status", "archived").order("created_at", { ascending: false }).limit(5),
     supabase.from("clients").select("id, first_name, last_name, coaching_end").eq("organization_id", membership.organizationId)
       .eq("status", "active").gte("coaching_end", today).lte("coaching_end", in30).order("coaching_end").limit(5),
   ]);
   const s = (statsRaw ?? {}) as unknown as Stats;
+  const x = (extraRaw ?? {}) as unknown as Extra;
   const [unread, appointments, tz] = await Promise.all([
     permissions.has("messages.use") ? loadUnreadTotal() : Promise.resolve(0),
     permissions.has("calendar.manage") ? loadUpcoming(5, { hostId: profile?.id }) : Promise.resolve([]),
     loadOrgTz(membership.organizationId),
   ]);
-  const denied = (await searchParams).denied === "1";
+  const denied = sp.denied === "1";
   const firstName = (profile?.full_name || "").split(" ")[0];
+
+  // Widgets: nur, was die Person nutzen darf; Anordnung pro Profil
+  const allowed = (k: WidgetKey) =>
+    k === "unread" ? permissions.has("messages.use")
+    : k === "appointments" ? permissions.has("calendar.manage")
+    : ["openCheckins", "overdueCheckins", "reviewCheckins"].includes(k) ? permissions.has("checkins.manage")
+    : ["revenue", "openPayments", "failedPayments"].includes(k) ? Boolean(x.canSeePayments)
+    : true;
+  const available = [...STAT_WIDGETS, ...PANEL_WIDGETS].filter(allowed);
+  const active = resolveWidgets(profile?.dashboard_widgets).filter(allowed);
+  const period = t("dashboard.periodDays", { days });
+  const stat: Record<(typeof STAT_WIDGETS)[number], { value: React.ReactNode; icon: React.ReactNode; href?: string; hint?: string }> = {
+    active: { value: s.active ?? 0, icon: <Users className="size-4" />, href: "/app/kunden?status=active" },
+    newClients: { value: x.newClients ?? 0, icon: <UserPlus className="size-4" />, hint: period },
+    inactive: { value: s.inactive ?? 0, icon: <PauseCircle className="size-4" />, href: "/app/kunden?status=paused" },
+    expiring: { value: s.ending30 ?? 0, icon: <CalendarClock className="size-4" /> },
+    openCheckins: { value: x.openCheckins ?? 0, icon: <ClipboardCheck className="size-4" />, href: "/app/check-ins" },
+    overdueCheckins: { value: x.overdueCheckins ?? 0, icon: <AlarmClock className="size-4" />, href: "/app/check-ins" },
+    reviewCheckins: { value: x.reviewCheckins ?? 0, icon: <ClipboardCheck className="size-4" />, href: "/app/check-ins" },
+    unread: { value: unread, icon: <MessageCircle className="size-4" />, href: "/app/nachrichten" },
+    openTasks: { value: s.openTasks ?? 0, icon: <ListChecks className="size-4" />, href: "/app/aufgaben" },
+    overdueTasks: { value: s.overdueTasks ?? 0, icon: <AlarmClock className="size-4" />, href: "/app/aufgaben" },
+    followUps: { value: s.followUps ?? 0, icon: <CalendarClock className="size-4" /> },
+    sessionsToday: { value: x.sessionsToday ?? 0, icon: <Dumbbell className="size-4" /> },
+    sessions: { value: x.sessions ?? 0, icon: <Dumbbell className="size-4" />, hint: period },
+    revenue: { value: formatMoney(x.revenueCents ?? 0, locale), icon: <Euro className="size-4" />, href: "/app/zahlungen", hint: period },
+    openPayments: { value: x.openPayments ?? 0, icon: <Receipt className="size-4" />, href: "/app/zahlungen" },
+    failedPayments: { value: x.failedPayments ?? 0, icon: <AlertTriangle className="size-4" />, href: "/app/zahlungen" },
+    cancellations: { value: x.cancellations ?? 0, icon: <UserMinus className="size-4" />, hint: period },
+  };
+  const statKeys = active.filter((k): k is (typeof STAT_WIDGETS)[number] => (STAT_WIDGETS as readonly string[]).includes(k));
+  const panelKeys = active.filter((k): k is (typeof PANEL_WIDGETS)[number] => (PANEL_WIDGETS as readonly string[]).includes(k));
 
   return (
     <div className="space-y-6">
@@ -62,20 +101,29 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
 
       {membership.role === "owner" && <SetupProgress orgId={membership.organizationId} />}
 
-      <section aria-label="Kennzahlen" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label={t("dashboard.activeClients")} value={s.active ?? 0} icon={<Users className="size-4" />} />
-        <StatCard label={t("dashboard.newClients")} value={s.new30 ?? 0} icon={<UserPlus className="size-4" />} />
-        <StatCard label={t("dashboard.inactiveClients")} value={s.inactive ?? 0} icon={<PauseCircle className="size-4" />} />
-        <StatCard label={t("dashboard.expiringContracts")} value={s.ending30 ?? 0} icon={<CalendarClock className="size-4" />} />
-        <StatCard label={t("dashboard.openTasks")} value={s.openTasks ?? 0} icon={<ListChecks className="size-4" />} />
-        <StatCard label={t("dashboard.overdueTasks")} value={s.overdueTasks ?? 0} icon={<AlarmClock className="size-4" />} />
-        <StatCard label={t("dashboard.followUps")} value={s.followUps ?? 0} icon={<CalendarClock className="size-4" />} />
-        {permissions.has("messages.use") && <StatCard label={t("dashboard.unreadMessages")} value={unread} icon={<MessageCircle className="size-4" />} />}
-      </section>
+      <nav aria-label={t("dashboard.period")} className="flex flex-wrap items-center gap-2 text-sm">
+        <span className="text-fg-3">{t("dashboard.period")}:</span>
+        {PERIODS.map((d) => (
+          <Link key={d} href={d === 30 ? "/app" : `/app?zeitraum=${d}`} aria-current={d === days ? "page" : undefined}
+            className={`rounded-full border px-3 py-1 ${d === days ? "border-gold text-gold" : "border-line text-fg-2 hover:text-gold"}`}>
+            {t("dashboard.periodDays", { days: d })}
+          </Link>
+        ))}
+      </nav>
+
+      {statKeys.length > 0 && (
+        <section aria-label={t("dashboard.kpis")} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {statKeys.map((k) => {
+            const w = stat[k];
+            const card = <StatCard label={t(`dashboard.widgets.${k}`)} value={w.value} icon={w.icon} hint={w.hint} />;
+            return w.href ? <Link key={k} href={w.href} className="rounded-[var(--radius-card)] transition-colors hover:[&>div]:border-gold/50">{card}</Link> : <div key={k}>{card}</div>;
+          })}
+        </section>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {permissions.has("calendar.manage") && (
-          <Card>
+        {panelKeys.includes("appointments") && (
+          <Card style={{ order: panelKeys.indexOf("appointments") }}>
             <CardHeader title={t("dashboard.upcomingAppointments")} action={<Link href="/app/kalender" className="text-sm text-gold hover:text-gold-light">{t("nav.calendar")}</Link>} />
             <CardBody>
               {appointments.length ? (
@@ -86,7 +134,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
             </CardBody>
           </Card>
         )}
-        <Card>
+        {panelKeys.includes("recentClients") && <Card style={{ order: panelKeys.indexOf("recentClients") }}>
           <CardHeader title={t("dashboard.recentClients")} action={<Link href="/app/kunden" className="text-sm text-gold hover:text-gold-light">{t("nav.clients")}</Link>} />
           {recent?.length ? (
             <ul className="divide-y divide-line">
@@ -102,8 +150,8 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
           ) : (
             <CardBody><EmptyState title={t("clients.emptyTitle")} text={t("clients.emptyText")} /></CardBody>
           )}
-        </Card>
-        <Card>
+        </Card>}
+        {panelKeys.includes("upcomingEnds") && <Card style={{ order: panelKeys.indexOf("upcomingEnds") }}>
           <CardHeader title={t("dashboard.upcomingEnds")} />
           {ending?.length ? (
             <ul className="divide-y divide-line">
@@ -119,8 +167,10 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
           ) : (
             <CardBody><p className="text-sm text-fg-3">{t("dashboard.noData")}</p></CardBody>
           )}
-        </Card>
+        </Card>}
       </div>
+
+      <DashboardCustomizer active={active} available={available} />
     </div>
   );
 }

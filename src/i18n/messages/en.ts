@@ -2,6 +2,7 @@ import type { Messages } from "./de";
 
 export const en: Messages = {
   common: {
+    pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
     back: "Back", next: "Next", search: "Search", loading: "Loading …", close: "Close", confirm: "Confirm",
     yes: "Yes", no: "No", optional: "optional", required: "Required", all: "All", none: "Not specified",
@@ -90,6 +91,21 @@ export const en: Messages = {
     settings: "Settings", more: "More", home: "Home", admin: "Super admin", adminPlans: "Plans", backToApp: "Back to app",
   },
   dashboard: {
+    kpis: "Key figures",
+    period: "Period",
+    periodDays: "{days} days",
+    widgets: {
+      active: "Active clients", newClients: "New clients", inactive: "Paused clients", expiring: "Coaching ending (30 days)",
+      openCheckins: "Open check-ins", overdueCheckins: "Overdue check-ins", reviewCheckins: "Check-ins to review", unread: "Unread messages",
+      openTasks: "Open tasks", overdueTasks: "Overdue tasks", followUps: "Follow-ups", sessionsToday: "Workouts completed today",
+      sessions: "Completed workouts", revenue: "Coaching revenue", openPayments: "Open invoices", failedPayments: "Failed payments",
+      cancellations: "Cancellations", appointments: "Upcoming appointments", recentClients: "Newest clients", upcomingEnds: "Coaching end dates",
+    },
+    customize: {
+      title: "Customise dashboard",
+      hint: "Choose the sections and set their order. This setting applies only to you.",
+      up: "Move {name} up", down: "Move {name} down", reset: "Restore default",
+    },
     greeting: "Hello {name}", subtitle: "Your overview for today.", activeClients: "Active clients",
     newClients: "New clients (30 days)", inactiveClients: "Paused / inactive",
     expiringContracts: "Coaching ends within 30 days", openTasks: "Open tasks", overdueTasks: "Overdue tasks",
@@ -127,6 +143,26 @@ export const en: Messages = {
     inviteCopy: "Copy invitation link",
     inviteQrAlt: "QR code containing the invitation link",
     inviteQrHint: "For scanning with a smartphone, e.g. in a face-to-face session. The code is generated only in your browser.",
+    groups: {
+      title: "Client groups", subtitle: "Groups for filters, bulk actions, library sharing and group chats.",
+      empty: "No groups yet.", new: "New group", name: "Group name", create: "Create group", created: "Group created.",
+      exists: "A group with this name already exists.", members: "{count} clients", confirmDelete: "Delete group? Clients are kept.",
+      filter: "Group", all: "All groups",
+    },
+    fields: {
+      title: "Custom fields", short: "Fields", subtitle: "Your own fields for the client record (e.g. clothing size, membership number). No health data – use the intake questionnaire with consent for that.",
+      empty: "No fields yet.", new: "New field", label: "Label", type: "Type", options: "Choices", optionsHint: "Comma-separated, at least two.",
+      create: "Create field", created: "Field created.", exists: "A field with this label already exists.", tooMany: "At most 30 fields.",
+      optionsRequired: "Please provide at least two choices.", invalidValue: "At least one value does not match the field type.",
+      confirmDelete: "Delete field? Stored values will no longer be shown.",
+      types: { text: "Text", number: "Number", date: "Date", boolean: "Yes/No", select: "Choice" },
+    },
+    bulk: {
+      title: "Bulk action", choose: "Choose action …", setStatus: "Set status", addToGroup: "Add to group", removeFromGroup: "Remove from group",
+      addTag: "Add tag", apply: "Apply to selection", select: "Selection", selectOne: "Select {name}",
+      noneSelected: "Please select at least one client.", tagRequired: "Please enter a tag.", done: "Bulk action completed.",
+      partial: "The action could not be applied to all selected clients.",
+    },
     handover: {
       title: "Coaching team",
       saved: "Assignment updated.",

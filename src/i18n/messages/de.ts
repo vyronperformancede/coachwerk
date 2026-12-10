@@ -4,6 +4,7 @@
  */
 export const de = {
     common: {
+    pagination: "Seitennavigation",
     save: "Speichern",
     saving: "Wird gespeichert …",
     cancel: "Abbrechen",
@@ -184,6 +185,21 @@ export const de = {
     backToApp: "Zur App",
   },
   dashboard: {
+    kpis: "Kennzahlen",
+    period: "Zeitraum",
+    periodDays: "{days} Tage",
+    widgets: {
+      active: "Aktive Kunden", newClients: "Neue Kunden", inactive: "Pausierte Kunden", expiring: "Coaching endet (30 Tage)",
+      openCheckins: "Offene Check-ins", overdueCheckins: "Überfällige Check-ins", reviewCheckins: "Check-ins zu prüfen", unread: "Ungelesene Nachrichten",
+      openTasks: "Offene Aufgaben", overdueTasks: "Überfällige Aufgaben", followUps: "Wiedervorlagen", sessionsToday: "Trainings heute abgeschlossen",
+      sessions: "Abgeschlossene Trainings", revenue: "Coaching-Einnahmen", openPayments: "Offene Forderungen", failedPayments: "Fehlgeschlagene Zahlungen",
+      cancellations: "Kündigungen", appointments: "Anstehende Termine", recentClients: "Neueste Kunden", upcomingEnds: "Coaching-Enden",
+    },
+    customize: {
+      title: "Dashboard anpassen",
+      hint: "Wähle die Bereiche aus und lege die Reihenfolge fest. Die Einstellung gilt nur für dich.",
+      up: "{name} nach oben", down: "{name} nach unten", reset: "Standard wiederherstellen",
+    },
     greeting: "Hallo {name}",
     subtitle: "Dein Überblick für heute.",
     activeClients: "Aktive Kunden",
@@ -263,6 +279,26 @@ export const de = {
     inviteCopy: "Einladungslink kopieren",
     inviteQrAlt: "QR-Code mit dem Einladungslink",
     inviteQrHint: "Zum Scannen mit dem Smartphone, z. B. im persönlichen Termin. Der Code wird nur in deinem Browser erzeugt.",
+    groups: {
+      title: "Kundengruppen", subtitle: "Gruppen für Filter, Sammelaktionen, Bibliotheksfreigaben und Gruppenchats.",
+      empty: "Noch keine Gruppen.", new: "Neue Gruppe", name: "Name der Gruppe", create: "Gruppe anlegen", created: "Gruppe angelegt.",
+      exists: "Eine Gruppe mit diesem Namen gibt es bereits.", members: "{count} Kunden", confirmDelete: "Gruppe löschen? Kunden bleiben erhalten.",
+      filter: "Gruppe", all: "Alle Gruppen",
+    },
+    fields: {
+      title: "Benutzerdefinierte Felder", short: "Felder", subtitle: "Eigene Felder für die Kundenakte (z. B. Kleidergröße, Mitgliedsnummer). Keine Gesundheitsdaten – dafür gibt es den Anamnesebogen mit Einwilligung.",
+      empty: "Noch keine Felder.", new: "Neues Feld", label: "Bezeichnung", type: "Typ", options: "Auswahlwerte", optionsHint: "Durch Kommas getrennt, mindestens zwei.",
+      create: "Feld anlegen", created: "Feld angelegt.", exists: "Ein Feld mit dieser Bezeichnung gibt es bereits.", tooMany: "Maximal 30 Felder.",
+      optionsRequired: "Bitte mindestens zwei Auswahlwerte angeben.", invalidValue: "Mindestens ein Wert passt nicht zum Feldtyp.",
+      confirmDelete: "Feld löschen? Gespeicherte Werte werden nicht mehr angezeigt.",
+      types: { text: "Text", number: "Zahl", date: "Datum", boolean: "Ja/Nein", select: "Auswahl" },
+    },
+    bulk: {
+      title: "Sammelaktion", choose: "Aktion wählen …", setStatus: "Status setzen", addToGroup: "Zu Gruppe hinzufügen", removeFromGroup: "Aus Gruppe entfernen",
+      addTag: "Tag hinzufügen", apply: "Auf Auswahl anwenden", select: "Auswahl", selectOne: "{name} auswählen",
+      noneSelected: "Bitte mindestens einen Kunden auswählen.", tagRequired: "Bitte einen Tag eingeben.", done: "Sammelaktion ausgeführt.",
+      partial: "Die Aktion konnte nicht für alle ausgewählten Kunden ausgeführt werden.",
+    },
     handover: {
       title: "Betreuung",
       saved: "Betreuung aktualisiert.",

@@ -2279,14 +2279,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "account_locked_at": string | null,"avatar_path": string | null,"created_at": string,"display_name": string | null,"full_name": string,"id": string,"is_adult_confirmed": boolean,"locale": string,"theme": string,"timezone": string,"unit_system": string,"updated_at": string
+                    "account_locked_at": string | null,"avatar_path": string | null,"created_at": string,"dashboard_widgets": (string)[] | null,"display_name": string | null,"full_name": string,"id": string,"is_adult_confirmed": boolean,"locale": string,"theme": string,"timezone": string,"unit_system": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "account_locked_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"display_name"?: string | null,"full_name"?: string,"id": string,"is_adult_confirmed"?: boolean,"locale"?: string,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
+                    "account_locked_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id": string,"is_adult_confirmed"?: boolean,"locale"?: string,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "account_locked_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"display_name"?: string | null,"full_name"?: string,"id"?: string,"is_adult_confirmed"?: boolean,"locale"?: string,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
+                    "account_locked_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id"?: string,"is_adult_confirmed"?: boolean,"locale"?: string,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -3015,6 +3015,9 @@ isOneToOne: false
                            },
 "client_reschedule_appointment":
 { Args: { "p_id": string,"p_start": string }; Returns: undefined
+                           },
+"coach_dashboard_extra":
+{ Args: { "p_days": number,"p_org": string }; Returns: Json
                            },
 "coach_dashboard_stats":
 { Args: { "p_org": string }; Returns: Json

@@ -19,6 +19,7 @@ import { NoteForm } from "./note-form";
 import { DeleteClientForm } from "./danger-zone";
 import { InvitePanel } from "./invite-panel";
 import { HandoverPanel } from "./handover";
+import { ClientGroupsForm, CustomValuesForm } from "@/components/clients/crm-forms";
 import { AnamnesisView } from "@/components/clients/anamnesis-view";
 import { ClientTrainingPanel } from "@/components/training/client-training-panel";
 import { ClientNutritionPanel } from "@/components/nutrition/client-nutrition-panel";
@@ -43,7 +44,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
 
   const canManage = permissions.has("clients.manage");
   const canReassign = permissions.has("clients.reassign");
-  const [{ data: notes }, { data: tasks }, { data: assignments }, { data: openInvite }, { data: team }, { data: anamnesis }] = await Promise.all([
+  const [{ data: notes }, { data: tasks }, { data: assignments }, { data: openInvite }, { data: team }, { data: anamnesis }, { data: groups }, { data: groupMembers }, { data: fieldDefs }] = await Promise.all([
     supabase.from("client_notes").select("id, body, visibility, created_at, author_id").eq("client_id", id).order("created_at", { ascending: false }).limit(50),
     supabase.from("tasks").select("id, title, status, due_at, priority, audience, client_id").eq("client_id", id).order("status").order("due_at", { nullsFirst: false }).limit(50),
     supabase.from("coach_client_assignments").select("member_id, is_primary, organization_members(user_id, profiles(full_name))").eq("client_id", id).order("created_at"),
@@ -52,6 +53,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
       ? supabase.from("organization_members").select("id, role, profiles(full_name)").eq("organization_id", membership.organizationId).eq("status", "active").not("role", "in", "(client,prospect)")
       : Promise.resolve({ data: [] as { id: string; role: string; profiles: { full_name: string } | null }[] }),
     supabase.from("onboarding_responses").select("*").eq("client_id", id).maybeSingle(),
+    supabase.from("client_groups").select("id, name").eq("organization_id", membership.organizationId).order("name"),
+    supabase.from("client_group_members").select("group_id").eq("client_id", id),
+    supabase.from("custom_field_definitions").select("key, label, field_type, options").eq("organization_id", membership.organizationId).eq("entity", "client").order("sort_order"),
   ]);
   const assignedCoaches = (assignments ?? []).map((a) => ({
     memberId: a.member_id,
@@ -182,6 +186,21 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
             <CardHeader title={t("clients.handover.title")} />
             <CardBody><HandoverPanel clientId={client.id} assigned={assignedCoaches} team={teamOptions} canReassign={canReassign} /></CardBody>
           </Card>
+          {!!groups?.length && (
+            <Card>
+              <CardHeader title={t("clients.groups.title")} />
+              <CardBody>
+                {canManage ? <ClientGroupsForm clientId={client.id} groups={groups} selected={(groupMembers ?? []).map((g) => g.group_id)} />
+                  : <p className="text-sm text-fg-2">{groups.filter((g) => groupMembers?.some((m) => m.group_id === g.id)).map((g) => g.name).join(", ") || "–"}</p>}
+              </CardBody>
+            </Card>
+          )}
+          {!!fieldDefs?.length && (
+            <Card>
+              <CardHeader title={t("clients.fields.title")} />
+              <CardBody><CustomValuesForm clientId={client.id} defs={fieldDefs} values={(client.custom_fields as Record<string, unknown>) ?? {}} canEdit={canManage} /></CardBody>
+            </Card>
+          )}
           <Card>
             <CardHeader title={t("anamnesis.title")} />
             <CardBody><AnamnesisView data={anamnesis} /></CardBody>

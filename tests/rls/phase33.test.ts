@@ -106,3 +106,38 @@ describe("Support-Tickets", () => {
     expect((await coach1.client.rpc("reply_support_ticket", { p_ticket: id, p_body: "noch was" })).error?.message).toContain("ticket_closed");
   });
 });
+
+describe("Dashboard-Kennzahlen", () => {
+  it("zählen nur per RLS sichtbare Daten; Umsätze nur mit payments.view; Widget-Auswahl validiert", async () => {
+    const a = admin();
+    await a.from("coaching_payments").insert({ organization_id: org, client_id: otherClientRow, description: "Synthetisch", amount_cents: 5000 });
+    const own = (await owner.client.rpc("coach_dashboard_extra", { p_org: org, p_days: 30 })).data as Record<string, number | boolean>;
+    expect(own.openPayments).toBeGreaterThanOrEqual(1);
+    expect(own.canSeePayments).toBe(true);
+    const foreign = (await outsider.client.rpc("coach_dashboard_extra", { p_org: org, p_days: 30 })).data as Record<string, number | boolean>;
+    expect(foreign.openPayments).toBe(0);
+    expect(foreign.newClients).toBe(0);
+    expect(foreign.canSeePayments).toBe(false);
+    expect((await coach1.client.from("profiles").update({ dashboard_widgets: ["active", "newClients"] }).eq("id", coach1.id)).error).toBeNull();
+    expect((await coach1.client.from("profiles").update({ dashboard_widgets: ["drop table"] }).eq("id", coach1.id)).error).not.toBeNull();
+  });
+});
+
+describe("Gruppen und benutzerdefinierte Felder", () => {
+  it("Gruppen nur mit clients.manage, keine fremden Kunden; Felddefinitionen nur mit organization.manage", async () => {
+    const g = randomUUID();
+    expect((await clientUser.client.from("client_groups").insert({ id: g, organization_id: org, name: "x" })).error).not.toBeNull();
+    expect((await owner.client.from("client_groups").insert({ id: g, organization_id: org, name: "Synthetische Gruppe" })).error).toBeNull();
+    const foreignClient = randomUUID();
+    await admin().from("clients").insert({ id: foreignClient, organization_id: otherOrg, first_name: "Fremd", status: "active" });
+    expect((await owner.client.from("client_group_members").insert({ group_id: g, client_id: foreignClient, organization_id: org })).error).not.toBeNull();
+    expect((await outsider.client.from("client_group_members").insert({ group_id: g, client_id: foreignClient, organization_id: otherOrg })).error).not.toBeNull();
+    expect((await owner.client.from("client_group_members").insert({ group_id: g, client_id: clientRow, organization_id: org })).error).toBeNull();
+    expect((await outsider.client.from("client_groups").select("id").eq("id", g)).data).toEqual([]);
+
+    expect((await coach1.client.from("custom_field_definitions").insert({ organization_id: org, key: "groesse", label: "Größe", field_type: "text" })).error).not.toBeNull();
+    expect((await owner.client.from("custom_field_definitions").insert({ organization_id: org, key: "groesse", label: "Größe", field_type: "text" })).error).toBeNull();
+    expect((await coach1.client.from("custom_field_definitions").select("key").eq("organization_id", org)).data).toEqual([{ key: "groesse" }]);
+    expect((await clientUser.client.from("custom_field_definitions").select("key").eq("organization_id", org)).data).toEqual([]);
+  });
+});

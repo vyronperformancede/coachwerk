@@ -3,6 +3,8 @@
 ## [Unreleased] – Phase 33: Fehlerbehebung und Lücken (2026-12-10)
 
 ### Hinzugefügt
+- Coach-Dashboard mit allen Kennzahlen, Zeitraumfilter und persönlich anpassbaren Bereichen
+- Kundengruppen, Sammelaktionen und benutzerdefinierte Felder in der Kundenverwaltung
 - QR-Code für Einladungslinks
 - Kundenübergabe an andere Coaches und Co-Coaches
 - Digitaler Anamnesebogen für neue Kunden (freiwillige Gesundheitsangaben nur mit Einwilligung)

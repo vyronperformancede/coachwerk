@@ -96,6 +96,16 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Systemstatus, Wartungsmodus, Ankündigungen, Rabattcodes im Checkout, Feature Flags
 - Audit-Log, Fehlerprotokoll und Datenschutzanfragen – ohne Einblick in Kundendaten
 
+## Dashboard
+
+- Kennzahlen zu Kunden, Check-ins, Nachrichten, Aufgaben, Trainings, Einnahmen, Forderungen und Kündigungen mit Zeitraumfilter
+- Bereiche pro Person ein-/ausblenden und sortieren
+
+## Kundengruppen und Felder
+
+- Gruppen verwalten, filtern, Sammelaktionen (Status, Gruppe, Tag)
+- Benutzerdefinierte Felder für die Kundenakte
+
 ## Kunden-Onboarding und Betreuung
 
 - QR-Code zum Einladungslink
