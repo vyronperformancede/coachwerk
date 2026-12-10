@@ -50,6 +50,8 @@ export const nutritionStructureSchema = z
       fat_target_g: optInt(1000),
       fiber_target_g: optInt(300),
       water_target_ml: optInt(10000),
+      kcal_tolerance_pct: optInt(50),
+      macro_tolerance_pct: optInt(50),
       notes: z.string().max(2000).nullable().optional(),
       meals: z
         .array(

@@ -1,9 +1,16 @@
 import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { sumNutrients } from "@/lib/nutrition/calc";
-import { itemNutrients, type EditorDay } from "@/lib/nutrition/plan";
+import { itemNutrients, microItems, type EditorDay } from "@/lib/nutrition/plan";
+import { MicroTable } from "@/components/nutrition/micro-table";
+import { targetRange } from "@/lib/nutrition/micros";
 import { Card } from "@/components/ui/card";
 import { Badge, EmptyState } from "@/components/ui/feedback";
+
+const fmtT = (target: number, pct?: number | null) => {
+  const r = targetRange(target, pct);
+  return r && r[0] !== r[1] ? `${r[0]}–${r[1]}` : String(target);
+};
 
 /** Lesende Darstellung eines Ernährungsplans (auch für Druck und Kunden-App). */
 export async function PlanView({ days, hideCalories = false }: { days: EditorDay[]; hideCalories?: boolean }) {
@@ -12,10 +19,11 @@ export async function PlanView({ days, hideCalories = false }: { days: EditorDay
   return (
     <div className="space-y-6">
       {days.map((d) => {
-        const total = sumNutrients(d.meals.flatMap((m) => {
+        const counted = d.meals.flatMap((m) => {
           const seen = new Set<number>();
-          return m.items.filter((i) => (i.alternative_group == null ? true : seen.has(i.alternative_group) ? false : (seen.add(i.alternative_group), true))).map((i) => itemNutrients(i.ref, i.amount));
-        }));
+          return m.items.filter((i) => (i.alternative_group == null ? true : seen.has(i.alternative_group) ? false : (seen.add(i.alternative_group), true)));
+        });
+        const total = sumNutrients(counted.map((i) => itemNutrients(i.ref, i.amount)));
         return (
           <section key={d.key} className="break-inside-avoid space-y-3">
             <h2 className="flex flex-wrap items-center gap-2 text-lg font-semibold">
@@ -23,10 +31,10 @@ export async function PlanView({ days, hideCalories = false }: { days: EditorDay
               <span className="text-sm font-normal text-fg-3">{d.weekdays.map((w) => t(`training.weekdaysShort.${w}` as MessageKey)).join(", ")}</span>
             </h2>
             <p className="text-sm text-fg-2 tabular-nums">
-              {!hideCalories && <>{Math.round(total.values.kcal)}{total.incomplete.kcal ? "*" : ""}{d.kcal_target ? ` / ${d.kcal_target}` : ""} kcal · </>}
-              P {Math.round(total.values.protein_g)}{d.protein_target_g ? ` / ${d.protein_target_g}` : ""} g ·
-              KH {Math.round(total.values.carbs_g)}{d.carbs_target_g ? ` / ${d.carbs_target_g}` : ""} g ·
-              F {Math.round(total.values.fat_g)}{d.fat_target_g ? ` / ${d.fat_target_g}` : ""} g
+              {!hideCalories && <>{Math.round(total.values.kcal)}{total.incomplete.kcal ? "*" : ""}{d.kcal_target ? ` / ${fmtT(d.kcal_target, d.kcal_tolerance_pct)}` : ""} kcal · </>}
+              P {Math.round(total.values.protein_g)}{d.protein_target_g ? ` / ${fmtT(d.protein_target_g, d.macro_tolerance_pct)}` : ""} g ·
+              KH {Math.round(total.values.carbs_g)}{d.carbs_target_g ? ` / ${fmtT(d.carbs_target_g, d.macro_tolerance_pct)}` : ""} g ·
+              F {Math.round(total.values.fat_g)}{d.fat_target_g ? ` / ${fmtT(d.fat_target_g, d.macro_tolerance_pct)}` : ""} g
               {d.water_target_ml ? ` · ${t("diary.water")} ${d.water_target_ml} ml` : ""}
             </p>
             <div className="grid gap-3 md:grid-cols-2 print:grid-cols-1">
@@ -50,6 +58,7 @@ export async function PlanView({ days, hideCalories = false }: { days: EditorDay
               ))}
             </div>
             {d.notes && <p className="text-sm text-fg-3">{d.notes}</p>}
+            {!hideCalories && <div className="print:hidden"><MicroTable items={microItems(counted)} /></div>}
           </section>
         );
       })}

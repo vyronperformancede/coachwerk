@@ -20,7 +20,9 @@ export default async function RecipesPage() {
   return (
     <>
       <Link href="/app/ernaehrung" className="mb-2 inline-flex min-h-11 items-center gap-1 text-sm text-fg-3 hover:text-fg"><ArrowLeft className="size-4" aria-hidden />{t("nutrition.title")}</Link>
-      <PageHeader title={t("nutrition.recipes")} actions={permissions.has("nutrition.manage") && <ButtonLink href="/app/ernaehrung/rezepte/neu"><Plus className="size-4" aria-hidden />{t("nutrition.newRecipe")}</ButtonLink>} />
+      <PageHeader title={t("nutrition.recipes")} actions={permissions.has("nutrition.manage") && <span className="flex flex-wrap gap-2">
+        <ButtonLink href="/app/ernaehrung/rezepte/import" variant="secondary">{t("recipeImport.title")}</ButtonLink>
+        <ButtonLink href="/app/ernaehrung/rezepte/neu"><Plus className="size-4" aria-hidden />{t("nutrition.newRecipe")}</ButtonLink></span>} />
       {!recipes.length ? <EmptyState title={t("nutrition.noRecipes")} /> : (
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {recipes.map((r) => (

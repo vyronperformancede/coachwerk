@@ -1701,14 +1701,14 @@ isOneToOne: false
                   ]
                 },"foods": {
                   Row: {
-                    "archived_at": string | null,"barcode": string | null,"brand": string | null,"carbs_g": number | null,"created_at": string,"created_by": string | null,"fat_g": number | null,"fiber_g": number | null,"id": string,"kcal": number | null,"name": string,"organization_id": string,"owner_client_id": string | null,"protein_g": number | null,"salt_g": number | null,"serving_label": string | null,"serving_size": number | null,"source": string,"source_ref": string | null,"source_retrieved_at": string | null,"sugar_g": number | null,"unit": Database["public"]['Enums']["food_unit"],"updated_at": string
+                    "archived_at": string | null,"barcode": string | null,"brand": string | null,"carbs_g": number | null,"created_at": string,"created_by": string | null,"fat_g": number | null,"fiber_g": number | null,"id": string,"kcal": number | null,"micros": NonNullable<Json>,"name": string,"organization_id": string,"owner_client_id": string | null,"protein_g": number | null,"salt_g": number | null,"serving_label": string | null,"serving_size": number | null,"source": string,"source_ref": string | null,"source_retrieved_at": string | null,"sugar_g": number | null,"unit": Database["public"]['Enums']["food_unit"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"barcode"?: string | null,"brand"?: string | null,"carbs_g"?: number | null,"created_at"?: string,"created_by"?: string | null,"fat_g"?: number | null,"fiber_g"?: number | null,"id"?: string,"kcal"?: number | null,"name": string,"organization_id": string,"owner_client_id"?: string | null,"protein_g"?: number | null,"salt_g"?: number | null,"serving_label"?: string | null,"serving_size"?: number | null,"source"?: string,"source_ref"?: string | null,"source_retrieved_at"?: string | null,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"],"updated_at"?: string
+                    "archived_at"?: string | null,"barcode"?: string | null,"brand"?: string | null,"carbs_g"?: number | null,"created_at"?: string,"created_by"?: string | null,"fat_g"?: number | null,"fiber_g"?: number | null,"id"?: string,"kcal"?: number | null,"micros"?: NonNullable<Json>,"name": string,"organization_id": string,"owner_client_id"?: string | null,"protein_g"?: number | null,"salt_g"?: number | null,"serving_label"?: string | null,"serving_size"?: number | null,"source"?: string,"source_ref"?: string | null,"source_retrieved_at"?: string | null,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"],"updated_at"?: string
                   }
                   Update: {
-                    "archived_at"?: string | null,"barcode"?: string | null,"brand"?: string | null,"carbs_g"?: number | null,"created_at"?: string,"created_by"?: string | null,"fat_g"?: number | null,"fiber_g"?: number | null,"id"?: string,"kcal"?: number | null,"name"?: string,"organization_id"?: string,"owner_client_id"?: string | null,"protein_g"?: number | null,"salt_g"?: number | null,"serving_label"?: string | null,"serving_size"?: number | null,"source"?: string,"source_ref"?: string | null,"source_retrieved_at"?: string | null,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"],"updated_at"?: string
+                    "archived_at"?: string | null,"barcode"?: string | null,"brand"?: string | null,"carbs_g"?: number | null,"created_at"?: string,"created_by"?: string | null,"fat_g"?: number | null,"fiber_g"?: number | null,"id"?: string,"kcal"?: number | null,"micros"?: NonNullable<Json>,"name"?: string,"organization_id"?: string,"owner_client_id"?: string | null,"protein_g"?: number | null,"salt_g"?: number | null,"serving_label"?: string | null,"serving_size"?: number | null,"source"?: string,"source_ref"?: string | null,"source_retrieved_at"?: string | null,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -2405,14 +2405,14 @@ isOneToOne: false
                   ]
                 },"nutrition_days": {
                   Row: {
-                    "carbs_target_g": number | null,"fat_target_g": number | null,"fiber_target_g": number | null,"id": string,"kcal_target": number | null,"kind": string,"name": string,"notes": string | null,"organization_id": string,"protein_target_g": number | null,"sort_order": number,"version_id": string,"water_target_ml": number | null,"weekdays": (number)[]
+                    "carbs_target_g": number | null,"fat_target_g": number | null,"fiber_target_g": number | null,"id": string,"kcal_target": number | null,"kcal_tolerance_pct": number | null,"kind": string,"macro_tolerance_pct": number | null,"name": string,"notes": string | null,"organization_id": string,"protein_target_g": number | null,"sort_order": number,"version_id": string,"water_target_ml": number | null,"weekdays": (number)[]
                   }
                   ComputedFields: never
                   Insert: {
-                    "carbs_target_g"?: number | null,"fat_target_g"?: number | null,"fiber_target_g"?: number | null,"id"?: string,"kcal_target"?: number | null,"kind"?: string,"name": string,"notes"?: string | null,"organization_id": string,"protein_target_g"?: number | null,"sort_order"?: number,"version_id": string,"water_target_ml"?: number | null,"weekdays"?: (number)[]
+                    "carbs_target_g"?: number | null,"fat_target_g"?: number | null,"fiber_target_g"?: number | null,"id"?: string,"kcal_target"?: number | null,"kcal_tolerance_pct"?: number | null,"kind"?: string,"macro_tolerance_pct"?: number | null,"name": string,"notes"?: string | null,"organization_id": string,"protein_target_g"?: number | null,"sort_order"?: number,"version_id": string,"water_target_ml"?: number | null,"weekdays"?: (number)[]
                   }
                   Update: {
-                    "carbs_target_g"?: number | null,"fat_target_g"?: number | null,"fiber_target_g"?: number | null,"id"?: string,"kcal_target"?: number | null,"kind"?: string,"name"?: string,"notes"?: string | null,"organization_id"?: string,"protein_target_g"?: number | null,"sort_order"?: number,"version_id"?: string,"water_target_ml"?: number | null,"weekdays"?: (number)[]
+                    "carbs_target_g"?: number | null,"fat_target_g"?: number | null,"fiber_target_g"?: number | null,"id"?: string,"kcal_target"?: number | null,"kcal_tolerance_pct"?: number | null,"kind"?: string,"macro_tolerance_pct"?: number | null,"name"?: string,"notes"?: string | null,"organization_id"?: string,"protein_target_g"?: number | null,"sort_order"?: number,"version_id"?: string,"water_target_ml"?: number | null,"weekdays"?: (number)[]
                   }
                   Relationships: [
                     {
@@ -2995,14 +2995,14 @@ isOneToOne: false
                   ]
                 },"recipes": {
                   Row: {
-                    "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"instructions": string | null,"name": string,"organization_id": string,"prep_minutes": number | null,"servings": number,"tags": (string)[],"updated_at": string
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"instructions": string | null,"name": string,"organization_id": string,"pending_ingredients": (string)[],"prep_minutes": number | null,"servings": number,"source_note": string | null,"source_url": string | null,"tags": (string)[],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"instructions"?: string | null,"name": string,"organization_id": string,"prep_minutes"?: number | null,"servings"?: number,"tags"?: (string)[],"updated_at"?: string
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"instructions"?: string | null,"name": string,"organization_id": string,"pending_ingredients"?: (string)[],"prep_minutes"?: number | null,"servings"?: number,"source_note"?: string | null,"source_url"?: string | null,"tags"?: (string)[],"updated_at"?: string
                   }
                   Update: {
-                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"instructions"?: string | null,"name"?: string,"organization_id"?: string,"prep_minutes"?: number | null,"servings"?: number,"tags"?: (string)[],"updated_at"?: string
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"instructions"?: string | null,"name"?: string,"organization_id"?: string,"pending_ingredients"?: (string)[],"prep_minutes"?: number | null,"servings"?: number,"source_note"?: string | null,"source_url"?: string | null,"tags"?: (string)[],"updated_at"?: string
                   }
                   Relationships: [
                     {

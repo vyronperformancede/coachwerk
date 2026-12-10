@@ -697,4 +697,36 @@ export const deExt = {
       notDraft: "Dieser Import wurde bereits ausgeführt.", undoExpired: "Rückgängig ist nur 7 Tage nach dem Import möglich.",
     },
   },
+  nutritionExt: {
+    kcalTolerance: "Toleranz Kalorien (± %)", macroTolerance: "Toleranz Makros (± %)", inRange: "im Zielbereich",
+    scaleTitle: "Rezept skalieren", scaleHint: "Das Rezept ist für {servings} Portionen angelegt. Mengen werden linear umgerechnet.",
+    portions: "Portionen", scale: "Umrechnen",
+    micros: {
+      title: "Mikronährstoffe", formHint: "Werte je Bezugsmenge ({unit}). Leer lassen, wenn unbekannt – es wird nichts geschätzt.",
+      noData: "Für diese Lebensmittel sind keine Mikronährstoffwerte hinterlegt.",
+      missing: "Für {count} von {total} Einträgen fehlen Werte – die Summe ist unvollständig.",
+      note: "Nur hinterlegte Werte werden summiert. Keine medizinische Empfehlung.",
+      today: "Mikronährstoffe heute", perServing: "Mikronährstoffe pro Portion",
+      groups: { vitamin: "Vitamine", mineral: "Mineralstoffe", trace: "Spurenelemente" },
+      names: {
+        vit_a_ug: "Vitamin A", vit_c_mg: "Vitamin C", vit_d_ug: "Vitamin D", vit_e_mg: "Vitamin E", vit_k_ug: "Vitamin K",
+        vit_b1_mg: "Vitamin B1", vit_b2_mg: "Vitamin B2", vit_b6_mg: "Vitamin B6", vit_b12_ug: "Vitamin B12", folate_ug: "Folat",
+        calcium_mg: "Calcium", magnesium_mg: "Magnesium", potassium_mg: "Kalium", sodium_mg: "Natrium", phosphorus_mg: "Phosphor",
+        iron_mg: "Eisen", zinc_mg: "Zink", iodine_ug: "Jod", selenium_ug: "Selen", copper_mg: "Kupfer",
+      },
+    },
+  },
+  recipeImport: {
+    title: "Rezept importieren", subtitle: "Strukturierte Rezeptdaten (schema.org/Recipe als JSON-LD) übernehmen.",
+    howTo: "Füge den JSON-LD-Block eines Rezepts ein, z. B. aus dem Seitenquelltext oder einem Export. Es wird keine fremde Seite automatisch ausgelesen. Nährwertangaben der Quelle werden nicht übernommen – Zutaten ordnest du danach deinen Lebensmitteln zu.",
+    submit: "Rezept importieren", data: "Rezeptdaten (JSON-LD)", dataHint: "Ein <script type=\"application/ld+json\">-Block oder reines JSON.",
+    sourceUrl: "Quelle (URL)", sourceNote: "Quellenhinweis", sourceNotePlaceholder: "z. B. eigenes Rezept, Kochbuch, Autor",
+    rights: "Ich habe die Rechte, dieses Rezept zu verwenden.", imported: "Rezept importiert. Bitte die offenen Zutaten zuordnen.",
+    pending: "Offene Zutaten", pendingHint: "Diese Zutaten stammen aus dem Import und sind noch keinem Lebensmittel zugeordnet. Füge sie oben als Zutat hinzu und markiere sie dann als erledigt.",
+    markDone: "Erledigt", source: "Quelle",
+    errors: {
+      json: "Die Daten sind kein gültiges JSON.", noRecipe: "Kein Rezept (schema.org/Recipe) in den Daten gefunden.",
+      rights: "Bitte bestätige, dass du das Rezept verwenden darfst.",
+    },
+  },
 } as const;

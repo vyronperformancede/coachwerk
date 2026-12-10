@@ -8,6 +8,7 @@ import { requirePermission } from "@/server/auth";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/feedback";
 import { FoodForm } from "../food-form";
+import { cleanMicros } from "@/lib/nutrition/micros";
 import { archiveFoodAction } from "../../actions";
 
 export const metadata: Metadata = { title: "Lebensmittel" };
@@ -28,7 +29,7 @@ export default async function EditFoodPage({ params }: PageProps<"/app/ernaehrun
       {f.source === "open_food_facts" && (
         <p className="text-sm text-fg-3">{t("nutrition.source")}: {t("nutrition.sources.open_food_facts")} ({f.source_ref}){f.source_retrieved_at ? `, ${formatDate(f.source_retrieved_at, locale)}` : ""}</p>
       )}
-      <FoodForm values={{ ...f, id: f.id }} />
+      <FoodForm values={{ ...f, micros: null, ...Object.fromEntries(Object.entries(cleanMicros(f.micros)).map(([k, v]) => [`micro_${k}`, v])), id: f.id }} />
     </div>
   );
 }

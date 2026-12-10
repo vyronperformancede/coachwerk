@@ -6,7 +6,9 @@ import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
-import { dayForWeekday, loadNutritionStructure } from "@/server/nutrition";
+import { dayForWeekday, loadNutritionStructure, loadRecipeRefs } from "@/server/nutrition";
+import { cleanMicros, type Micros } from "@/lib/nutrition/micros";
+import { MicroTable } from "@/components/nutrition/micro-table";
 import { isoDateInTz, weekdayIndex } from "@/server/training";
 import { buttonClasses } from "@/components/ui/button";
 import { Alert } from "@/components/ui/feedback";
@@ -45,6 +47,22 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
     const { data: versionId } = await supabase.rpc("nutrition_version_on", { p_plan: assignment.plan_id, p_date: date });
     if (versionId) planDay = dayForWeekday(await loadNutritionStructure(versionId), weekdayIndex(date)) ?? null;
   }
+  // Mikronährstoffe des Tages aus den hinterlegten Lebensmittelangaben (freie Einträge zählen als „ohne Angabe“)
+  const foodIds = [...new Set((logs ?? []).map((l) => l.food_id).filter((x): x is string => Boolean(x)))];
+  const [{ data: logFoods }, recipeRefs] = await Promise.all([
+    foodIds.length ? supabase.from("foods").select("id, micros, serving_size").in("id", foodIds) : Promise.resolve({ data: [] as { id: string; micros: unknown; serving_size: number | null }[] }),
+    loadRecipeRefs([...new Set((logs ?? []).map((l) => l.recipe_id).filter((x): x is string => Boolean(x)))]),
+  ]);
+  const microList: { micros: Micros; grams: number }[] = (logs ?? []).flatMap((l) => {
+    if (l.food_id) {
+      const f = logFoods?.find((x) => x.id === l.food_id);
+      const grams = l.unit === "serving" ? (f?.serving_size ? Number(l.amount) * Number(f.serving_size) : 0) : Number(l.amount);
+      return [{ micros: grams ? cleanMicros(f?.micros) : {}, grams }];
+    }
+    const r = l.recipe_id ? recipeRefs.get(l.recipe_id) : undefined;
+    if (r) return r.ingredients.map((i) => ({ micros: i.food.micros ?? {}, grams: (i.amount * Number(l.amount)) / Math.max(r.servings, 0.01) }));
+    return [{ micros: {}, grams: 0 }];
+  });
   const weekDays = Array.from({ length: 7 }, (_, i) => shift(weekStart, i)).map((d) => {
     const rows = (week ?? []).filter((r) => r.log_date === d);
     return { date: d, kcal: rows.reduce((s, r) => s + Number(r.kcal ?? 0), 0), protein: rows.reduce((s, r) => s + Number(r.protein_g ?? 0), 0), count: rows.length };
@@ -77,6 +95,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
         favoriteIds={(favs ?? []).map((f) => f.food_id)}
         week={weekDays}
       />
+      {microList.length > 0 && <MicroTable items={microList} title={t("nutritionExt.micros.today")} />}
       <p className="text-xs text-fg-3">{t("nutrition.disclaimer")} {t("nutrition.offAttribution")}</p>
     </div>
   );

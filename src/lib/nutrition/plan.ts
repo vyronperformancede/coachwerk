@@ -1,5 +1,6 @@
 import type { NutrientValues, Per100 } from "./calc";
 import type { MealSlot } from "@/lib/validation/nutrition";
+import type { Micros } from "./micros";
 
 export interface FoodRef {
   kind: "food";
@@ -10,6 +11,8 @@ export interface FoodRef {
   per100: Per100;
   serving_size: number | null;
   source: string;
+  /** Mikronährstoffe je 100 g/ml (nur vorhandene Angaben) */
+  micros?: Micros;
 }
 export interface RecipeRef {
   kind: "recipe";
@@ -18,7 +21,7 @@ export interface RecipeRef {
   servings: number;
   /** Nährwerte pro Portion (null = mindestens eine Zutat ohne Angabe). */
   perServing: NutrientValues;
-  ingredients: { amount: number; food: { id: string; name: string; unit: string } }[];
+  ingredients: { amount: number; food: { id: string; name: string; unit: string; micros?: Micros } }[];
 }
 export type ItemRef = FoodRef | RecipeRef;
 
@@ -28,6 +31,7 @@ export interface EditorDay {
   key: string; name: string; kind: "training" | "rest" | "custom"; weekdays: number[];
   kcal_target: number | null; protein_target_g: number | null; carbs_target_g: number | null; fat_target_g: number | null;
   fiber_target_g: number | null; water_target_ml: number | null; notes: string; meals: EditorMeal[];
+  kcal_tolerance_pct?: number | null; macro_tolerance_pct?: number | null;
 }
 
 /** Nährwerte eines Plan-Eintrags (Lebensmittel: Menge in g/ml; Rezept: Anzahl Portionen). */
@@ -51,4 +55,11 @@ export function itemNutrients(ref: ItemRef, amount: number): NutrientValues {
 /** Tagestyp für einen Wochentag (erster passender). */
 export function dayForWeekday<T extends { weekdays: number[] }>(days: T[], weekday: number): T | undefined {
   return days.find((d) => d.weekdays.includes(weekday));
+}
+
+/** Positionen für die Mikronährstoff-Summe: Rezepte werden in ihre Zutaten (anteilig je Portion) aufgelöst. */
+export function microItems(items: { ref: ItemRef; amount: number }[]): { micros: Micros; grams: number }[] {
+  return items.flatMap(({ ref, amount }) => ref.kind === "food"
+    ? [{ micros: ref.micros ?? {}, grams: amount }]
+    : ref.ingredients.map((i) => ({ micros: i.food.micros ?? {}, grams: (i.amount * amount) / Math.max(ref.servings, 0.01) })));
 }

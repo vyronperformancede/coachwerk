@@ -25,6 +25,7 @@ function toStructure(days: EditorDay[]): NutritionStructure {
     name: d.name.trim() || "Tag", kind: d.kind, weekdays: [...d.weekdays].sort(),
     kcal_target: d.kcal_target, protein_target_g: d.protein_target_g, carbs_target_g: d.carbs_target_g, fat_target_g: d.fat_target_g,
     fiber_target_g: d.fiber_target_g, water_target_ml: d.water_target_ml, notes: d.notes || null,
+    kcal_tolerance_pct: d.kcal_tolerance_pct ?? null, macro_tolerance_pct: d.macro_tolerance_pct ?? null,
     meals: d.meals.map((m) => ({
       slot: m.slot, name: m.name || null, time_hint: m.time_hint || null, notes: m.notes || null,
       items: m.items.map((i) => ({
@@ -153,10 +154,11 @@ export function NutritionBuilder({ versionId, initial }: { versionId: string; in
                 ))}
               </div>
             </fieldset>
-            <fieldset className="grid grid-cols-2 gap-3 sm:grid-cols-6">
+            <fieldset className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <legend className="mb-2 text-sm text-fg-2">{t("nutrition.editor.targets")}</legend>
               {([["kcal_target", t("nutrition.kcal")], ["protein_target_g", `${t("nutrition.protein")} (g)`], ["carbs_target_g", `${t("nutrition.carbs")} (g)`],
-                ["fat_target_g", `${t("nutrition.fat")} (g)`], ["fiber_target_g", `${t("nutrition.fiber")} (g)`], ["water_target_ml", t("nutrition.editor.water")]] as const).map(([k, label]) => (
+                ["fat_target_g", `${t("nutrition.fat")} (g)`], ["fiber_target_g", `${t("nutrition.fiber")} (g)`], ["water_target_ml", t("nutrition.editor.water")],
+                ["kcal_tolerance_pct", t("nutritionExt.kcalTolerance")], ["macro_tolerance_pct", t("nutritionExt.macroTolerance")]] as const).map(([k, label]) => (
                 <label key={k} className="space-y-1 text-xs text-fg-3">{label}
                   <Input className="h-10" inputMode="numeric" value={day[k] ?? ""} onChange={(e) => updateDay({ [k]: num(e.target.value) } as Partial<EditorDay>)} />
                 </label>
@@ -165,7 +167,8 @@ export function NutritionBuilder({ versionId, initial }: { versionId: string; in
             {totals && (
               <div className="rounded-lg border border-line p-3">
                 <p className="mb-2 text-xs text-fg-3">{t("nutrition.editor.planned")}</p>
-                <MacroSummary totals={totals} targets={{ kcal: day.kcal_target, protein_g: day.protein_target_g, carbs_g: day.carbs_target_g, fat_g: day.fat_target_g }} />
+                <MacroSummary totals={totals} targets={{ kcal: day.kcal_target, protein_g: day.protein_target_g, carbs_g: day.carbs_target_g, fat_g: day.fat_target_g }}
+                  tolerance={{ kcal: day.kcal_tolerance_pct, macro: day.macro_tolerance_pct }} />
               </div>
             )}
           </Card>
