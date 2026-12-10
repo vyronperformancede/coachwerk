@@ -617,7 +617,12 @@ export const deExt = {
     displayName: "Anzeigename", displayNameHint: "2–40 Zeichen. Muss nicht dein echter Name sein.",
     acceptRules: "Ich habe die Community-Regeln gelesen und akzeptiere sie.", join: "Beitreten", joined: "Willkommen in der Community!",
     profile: "Mein Community-Profil", leaveHint: "Du kannst die Community jederzeit verlassen.", deleteMyContent: "Meine Beiträge und Kommentare ebenfalls löschen", leave: "Community verlassen",
-    errors: { join: "Bitte gib einen Anzeigenamen ein und akzeptiere die Regeln.", staffOnly: "In diesem Bereich postet nur das Team." },
+    addPoll: "Umfrage hinzufügen", pollQuestion: "Frage", pollOptions: "Antwortmöglichkeiten", pollOptionsHint: "2–6 Antworten, eine pro Zeile.",
+    pollDays: "Endet nach … Tagen", pollMultiple: "Mehrfachauswahl erlauben", pollMultipleHint: "Mehrfachauswahl", pollSingleHint: "Eine Antwort",
+    pollVotes: "{count} Stimmen", pollClosed: "beendet", closePoll: "Umfrage beenden",
+    ban: "Sperren", bans: "Gesperrte Mitglieder", bansHint: "Gesperrte Kunden können die Community weder lesen noch beschreiben.", unknownMember: "Mitglied ohne Profil", unban: "Entsperren",
+    banned: "Dein Zugang zur Community ist gesperrt.", bannedHint: "Bei Fragen wende dich an dein Coaching-Team.",
+    errors: { join: "Bitte gib einen Anzeigenamen ein und akzeptiere die Regeln.", staffOnly: "In diesem Bereich postet nur das Team.", poll: "Umfrage: Frage bis 200 Zeichen und 2–6 Antworten (je bis 100 Zeichen)." },
   },
   challenges: {
     title: "Challenges", subtitle: "Motivierende Aktivitäts-Challenges mit freiwilliger Teilnahme.",
@@ -649,6 +654,7 @@ export const deExt = {
     showName: "Meinen Anzeigenamen in der Rangliste für andere zeigen", saved: "Gespeichert.", leave: "Teilnahme beenden",
     joinTitle: "Mitmachen", joinHint: "Die Teilnahme ist freiwillig und jederzeit beendbar.", join: "Teilnehmen",
     ended: "Diese Challenge ist beendet.",
+    badges: "Meine Abzeichen", badgeReached: "Ziel erreicht", badgeFinished: "Teilgenommen",
     errors: { alias: "Bitte einen Anzeigenamen mit 2–40 Zeichen angeben.", notActive: "Diese Challenge läuft nicht.", period: "Das Datum liegt außerhalb des Zeitraums." },
   },
 } as const;

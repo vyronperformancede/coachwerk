@@ -1031,6 +1031,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"community_bans": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"organization_id": string,"reason": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"organization_id": string,"reason"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"organization_id"?: string,"reason"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_bans_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"community_comments": {
                   Row: {
                     "author_id": string | null,"author_is_staff": boolean,"author_name": string,"body": string,"created_at": string,"hidden_at": string | null,"id": string,"organization_id": string,"post_id": string
@@ -1053,6 +1073,58 @@ isOneToOne: false
       foreignKeyName: "community_comments_post_id_fkey"
       columns: ["post_id"]
 isOneToOne: false
+      referencedRelation: "community_posts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"community_poll_votes": {
+                  Row: {
+                    "created_at": string,"option_idx": number,"organization_id": string,"poll_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"option_idx": number,"organization_id": string,"poll_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"option_idx"?: number,"organization_id"?: string,"poll_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_poll_votes_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_poll_votes_poll_id_fkey"
+      columns: ["poll_id"]
+isOneToOne: false
+      referencedRelation: "community_polls"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"community_polls": {
+                  Row: {
+                    "closes_at": string | null,"created_at": string,"id": string,"multiple": boolean,"options": (string)[],"organization_id": string,"post_id": string,"question": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "closes_at"?: string | null,"created_at"?: string,"id"?: string,"multiple"?: boolean,"options": (string)[],"organization_id": string,"post_id": string,"question": string
+                  }
+                  Update: {
+                    "closes_at"?: string | null,"created_at"?: string,"id"?: string,"multiple"?: boolean,"options"?: (string)[],"organization_id"?: string,"post_id"?: string,"question"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_polls_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_polls_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: true
       referencedRelation: "community_posts"
       referencedColumns: ["id"]
     }
@@ -3891,8 +3963,16 @@ isOneToOne: false
               "expired": boolean,"organization_name": string,"role": Database["public"]['Enums']["org_role"],"used": boolean
             }[]
                            },
+"poll_results":
+{ Args: { "p_poll": string }; Returns: {
+              "mine": boolean,"option_idx": number,"votes": number
+            }[]
+                           },
 "process_automation_runs":
 { Args: { "p_limit"?: number }; Returns: Json
+                           },
+"process_challenges":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "process_contract_lifecycle":
 { Args: Record<PropertyKey, never>; Returns: Json

@@ -17,10 +17,14 @@ export default async function ClientCommunityPage() {
   const { user, membership } = await requireClient();
   const { t } = await getT();
   const supabase = await createClient();
-  const [{ data: profile }, { data: settings }] = await Promise.all([
+  const [{ data: profile }, { data: settings }, { data: ban }] = await Promise.all([
     supabase.from("community_profiles").select("display_name").eq("organization_id", membership.organizationId).eq("user_id", user.id).maybeSingle(),
     supabase.from("community_settings").select("rules").eq("organization_id", membership.organizationId).maybeSingle(),
+    supabase.from("community_bans").select("created_at").eq("organization_id", membership.organizationId).eq("user_id", user.id).maybeSingle(),
   ]);
+  if (ban) {
+    return (<><PageHeader title={t("community.title")} /><EmptyState icon={<MessagesSquare className="size-6" aria-hidden />} title={t("community.banned")} text={t("community.bannedHint")} /></>);
+  }
 
   if (!settings) {
     return (<><PageHeader title={t("community.title")} /><EmptyState icon={<MessagesSquare className="size-6" aria-hidden />} title={t("community.notOpen")} /></>);

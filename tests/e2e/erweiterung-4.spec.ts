@@ -56,9 +56,13 @@ test("Coach: Gruppe, Termin, Community-Bereich, Challenge", async ({ page }, inf
   await page.getByRole("link", { name: /Allgemein/ }).click();
   await page.getByLabel("Neuer Beitrag").fill("Willkommen in der Community!");
   await page.getByLabel("Oben anheften").check();
+  await page.getByText("Umfrage hinzufügen").click();
+  await page.getByLabel(/^Frage/).fill("Welcher Lauftag passt?");
+  await page.getByLabel("Antwortmöglichkeiten").fill("Dienstag\nDonnerstag");
   await page.getByRole("button", { name: "Veröffentlichen" }).click();
   await expect(page.getByText("Willkommen in der Community!", { exact: true })).toBeVisible();
   await expect(page.getByText("Angeheftet")).toBeVisible();
+  await expect(page.getByTestId("poll")).toContainText("Welcher Lauftag passt?");
 
   // Challenge: riskante Inhalte werden abgelehnt
   await page.goto("/app/challenges");
@@ -94,6 +98,9 @@ test("Kunde: Gruppe, Community-Beitritt, Challenge mit Alias", async ({ page }, 
   await page.getByLabel("Dein Kommentar").fill("Danke!");
   await page.getByRole("button", { name: "Kommentieren" }).click();
   await expect(page.getByText("Danke!", { exact: true })).toBeVisible();
+  await page.getByTestId("poll").getByRole("button", { name: /Donnerstag/ }).click();
+  await expect(page.getByTestId("poll")).toContainText("1 Stimmen");
+  await expect(page.getByTestId("poll").getByRole("button", { name: /Donnerstag/ })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: /^Stark/ }).click();
   await expect(page.getByRole("button", { name: /^Stark/ })).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Neuer Beitrag").fill("Heute 5 km geschafft");
