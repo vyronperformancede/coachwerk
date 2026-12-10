@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Markenauftritt VYRON A-I-1 (2026-12-10)
+
+### Geändert
+- Neuer Produktname „VYRON A-I-1“ mit finalem Logo, App-Icons und Vorschaubild für soziale Netzwerke
+
 ## [Unreleased] – Phase 34: Deployment-Vorbereitung (2026-12-10)
 
 ### Hinzugefügt

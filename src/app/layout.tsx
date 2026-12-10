@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   applicationName: brand.productName,
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: brand.shortName, statusBarStyle: "black-translucent" },
-  icons: { icon: brand.icons.svg, apple: brand.icons.apple },
+  icons: { apple: brand.icons.apple },
   openGraph: { siteName: brand.productName, type: "website", locale: "de_DE" },
   twitter: { card: "summary_large_image" },
 };

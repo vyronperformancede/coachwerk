@@ -11,7 +11,7 @@ const source = `
 const VERSION = ${JSON.stringify(VERSION)};
 const CACHE = "cw-static-" + VERSION;
 const OFFLINE_URL = "/offline";
-const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png", "/icons/icon.svg"];
+const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png", "/brand/mark.webp"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));

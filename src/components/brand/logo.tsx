@@ -1,28 +1,43 @@
 /**
- * Zentrale Logo-Komponente (Platzhalter bis zur finalen Markenfreigabe).
- * Für das finale Logo nur diese Datei bzw. public/brand/* ersetzen;
- * Name/Wortmarke kommen aus src/config/brand.ts.
+ * Zentrale Logo-Komponenten (VYRON A-I-1).
+ * Grafiken und Maße kommen aus src/config/brand.ts (brand.logos); bei Markenänderungen dort bzw. in
+ * public/brand/* tauschen. Die Grafiken sind für dunkle Hintergründe gestaltet (Gold/Silber mit Glanz).
  */
+import Image from "next/image";
 import { brand } from "@/config/brand";
 import { cn } from "../ui/cn";
 
-export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
+const { mark, wordmark, suffix, full } = brand.logos;
+const w = (l: { width: number; height: number }, h: number) => Math.round((l.width / l.height) * h);
+
+/** Bildmarke (V-Emblem). size = Höhe in px */
+export function LogoMark({ size = 28, className, decorative = true }: { size?: number; className?: string; decorative?: boolean }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect x="1" y="1" width="30" height="30" rx="7" fill="#111111" stroke="var(--cw-accent)" strokeWidth="1.5" />
-      <path d="M9 10l7 13 7-13" fill="none" stroke="var(--cw-accent)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <Image src={mark.src} width={w(mark, size)} height={size} alt={decorative ? "" : brand.logoAlt} aria-hidden={decorative || undefined}
+      unoptimized priority className={cn("shrink-0 select-none", className)} draggable={false} />
   );
 }
 
+/** Kopfzeilen-Logo: Emblem + Wortmarke „VYRON“ + „A-I-1“ */
 export function Logo({ compact = false, className }: { compact?: boolean; className?: string }) {
+  const markH = compact ? 26 : 32;
+  const wordH = compact ? 13 : 16;
+  const sufH = compact ? 9 : 11;
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark size={compact ? 28 : 32} />
-      <span className="flex flex-col leading-none">
-        <span className="text-[15px] font-semibold tracking-[0.2em] text-fg">{brand.wordmark}</span>
-        <span className="mt-1 text-[9px] font-medium tracking-[0.24em] text-gold uppercase">{brand.wordmarkSub}</span>
+    <span className={cn("inline-flex items-center gap-2.5", className)} role="img" aria-label={brand.logoAlt}>
+      <LogoMark size={markH} />
+      <span className="flex flex-col items-start gap-[3px]">
+        <Image src={wordmark.src} width={w(wordmark, wordH)} height={wordH} alt="" aria-hidden unoptimized priority draggable={false} />
+        <Image src={suffix.src} width={w(suffix, sufH)} height={sufH} alt="" aria-hidden unoptimized priority draggable={false} />
       </span>
     </span>
+  );
+}
+
+/** Hauptlogo (Emblem, Wortmarke, A-I-1, Claim) für Startseite und Anmeldung. width = Breite in px */
+export function LogoFull({ width = 240, className, priority = false }: { width?: number; className?: string; priority?: boolean }) {
+  return (
+    <Image src={full.src} width={width} height={Math.round((full.height / full.width) * width)} alt={brand.logoAlt}
+      unoptimized priority={priority} className={cn("h-auto select-none", className)} draggable={false} />
   );
 }

@@ -2,7 +2,7 @@
 
 ## 1. Geltungsbereich
 
-Diese AGB gelten für die Nutzung der Software „VYRON Coaching Suite“ durch Unternehmer (§ 14 BGB) – insbesondere Coaches, Personal Trainer und Fitnessstudios. [Anbieter – bitte ergänzen]
+Diese AGB gelten für die Nutzung der Software „VYRON A-I-1“ durch Unternehmer (§ 14 BGB) – insbesondere Coaches, Personal Trainer und Fitnessstudios. [Anbieter – bitte ergänzen]
 
 ## 2. Leistungsbeschreibung
 

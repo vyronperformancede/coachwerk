@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarCheck, Dumbbell, LineChart, Lock, Salad, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
+import { LogoFull } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Alert } from "@/components/ui/feedback";
 import { CtaBand, JsonLd } from "@/components/marketing/sections";
@@ -36,7 +37,8 @@ export default async function HomePage() {
           { "@type": "Organization", name: brand.company, url: site },
         ],
       }} />
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:pt-24">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-16 sm:pt-24 lg:grid-cols-[1fr_auto]">
+        <div>
         <p className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-gold">{t("marketing.audiences")}</p>
         <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{t("marketing.heroTitle")}</h1>
         <p className="mt-5 max-w-2xl text-lg text-fg-2">{t("marketing.heroSubtitle")}</p>
@@ -45,6 +47,8 @@ export default async function HomePage() {
           <ButtonLink href="/funktionen" size="lg" variant="secondary">{t("marketing.ctaSecondary")}</ButtonLink>
         </div>
         <Alert tone="info" className="mt-10 max-w-2xl">{t("marketing.statusNote")}</Alert>
+        </div>
+        <LogoFull width={320} priority className="mx-auto hidden lg:block" />
       </section>
       <section id="funktionen" className="border-t border-line bg-bg-2 py-16">
         <div className="mx-auto max-w-6xl px-4">
