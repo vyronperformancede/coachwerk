@@ -59,7 +59,8 @@ export function Diary({ date, hideCalories, planName, planDay, logs, waterMl, fe
         <CardHeader title={planDay ? t("diary.planToday", { name: planDay.name }) : t("diary.logged")} description={planName ?? undefined} />
         <CardBody>
           <MacroSummary totals={totals} hideCalories={hideCalories}
-            targets={planDay ? { kcal: planDay.kcal_target, protein_g: planDay.protein_target_g, carbs_g: planDay.carbs_target_g, fat_g: planDay.fat_target_g } : undefined} />
+            targets={planDay ? { kcal: planDay.kcal_target, protein_g: planDay.protein_target_g, carbs_g: planDay.carbs_target_g, fat_g: planDay.fat_target_g } : undefined}
+            tolerance={planDay ? { kcal: planDay.kcal_tolerance_pct, macro: planDay.macro_tolerance_pct } : undefined} />
         </CardBody>
       </Card>
 

@@ -11,6 +11,8 @@ import type { OffFood } from "@/lib/nutrition/open-food-facts";
 import type { ActionState } from "@/lib/action-state";
 import type { Json } from "@/lib/supabase/database.types";
 import { foodFormSchema, nutritionStructureSchema, recipeFormSchema } from "@/lib/validation/nutrition";
+import { MICROS, parseMicrosForm } from "@/lib/nutrition/micros";
+import { parseRecipeJsonLd } from "@/lib/nutrition/recipe-import";
 
 const uuid = z.string().uuid();
 const sanitize = (q: string) => q.replace(/[,()*%\\:"']/g, " ").trim().slice(0, 60);
@@ -107,7 +109,8 @@ export async function archiveNutritionPlanAction(form: FormData) {
 // ---------------------------------------------------------------------------
 
 function readFoodForm(form: FormData) {
-  const keys = ["name", "brand", "barcode", "unit", "kcal", "protein_g", "carbs_g", "fat_g", "fiber_g", "sugar_g", "salt_g", "serving_size", "serving_label"];
+  const keys = ["name", "brand", "barcode", "unit", "kcal", "protein_g", "carbs_g", "fat_g", "fiber_g", "sugar_g", "salt_g", "serving_size", "serving_label",
+    ...MICROS.map((m) => `micro_${m.key}`)];
   return Object.fromEntries(keys.map((k) => [k, (form.get(k) as string | null) ?? ""]));
 }
 
@@ -115,6 +118,8 @@ export async function saveFoodAction(_prev: ActionState, form: FormData): Promis
   const { membership, user } = await requirePermission("nutrition.manage");
   const raw = readFoodForm(form);
   const parsed = foodFormSchema.safeParse(raw);
+  const micro = parseMicrosForm((k) => raw[k] ?? null);
+  if (micro.invalid.length) return { error: "errors.validation", fieldErrors: Object.fromEntries(micro.invalid.map((k) => [`micro_${k}`, "errors.validation"])), data: raw };
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const i of parsed.error.issues) fieldErrors[String(i.path[0])] = i.path[0] === "name" ? "errors.nameRequired" : "errors.validation";
@@ -124,10 +129,10 @@ export async function saveFoodAction(_prev: ActionState, form: FormData): Promis
   const existing = form.get("id") ? uuid.parse(form.get("id")) : null;
   if (existing) {
     // Übernommene Open-Food-Facts-Daten werden durch Bearbeitung zur eigenen Angabe
-    const { data } = await supabase.from("foods").update({ ...parsed.data, source: "custom" }).eq("id", existing).is("owner_client_id", null).select("id");
+    const { data } = await supabase.from("foods").update({ ...parsed.data, micros: micro.micros, source: "custom" }).eq("id", existing).is("owner_client_id", null).select("id");
     if (!data?.length) return { error: "errors.forbidden", data: raw };
   } else {
-    const { error } = await supabase.from("foods").insert({ ...parsed.data, organization_id: membership.organizationId, created_by: user.id });
+    const { error } = await supabase.from("foods").insert({ ...parsed.data, micros: micro.micros, organization_id: membership.organizationId, created_by: user.id });
     if (error) return { error: error.code === "23505" ? "errors.validation" : "errors.generic", fieldErrors: error.code === "23505" ? { barcode: "errors.validation" } : undefined, data: raw };
   }
   revalidatePath("/app/ernaehrung/lebensmittel");
@@ -290,4 +295,41 @@ export async function addNutritionFeedbackAction(_prev: ActionState, form: FormD
   if (error) return { error: "errors.forbidden" };
   revalidatePath(`/app/kunden/${parsed.data.clientId}`);
   return { ok: true, message: "common.savedSuccess" };
+}
+
+// ---------------------------------------------------------------------------
+// Rezeptimport (schema.org/Recipe) und offene Zutaten
+// ---------------------------------------------------------------------------
+
+export async function importRecipeAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { membership, user } = await requirePermission("nutrition.manage");
+  const parsed = z.object({
+    data: z.string().min(2).max(200_000), source_url: z.string().trim().max(500).regex(/^https?:\/\//).optional().or(z.literal("")),
+    source_note: z.string().trim().max(300).optional(), rights: z.literal("on"),
+  }).safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { error: parsed.error.issues.some((i) => i.path[0] === "rights") ? "recipeImport.errors.rights" : "errors.validation" };
+  const r = parseRecipeJsonLd(parsed.data.data);
+  if ("error" in r) return { error: r.error };
+  const id = crypto.randomUUID();
+  const supabase = await createClient();
+  const { error } = await supabase.from("recipes").insert({
+    id, organization_id: membership.organizationId, created_by: user.id, name: r.name, description: r.description, instructions: r.instructions,
+    servings: r.servings, prep_minutes: r.prep_minutes, tags: r.tags, pending_ingredients: r.ingredients,
+    source_url: parsed.data.source_url || null, source_note: parsed.data.source_note || null,
+  });
+  if (error) return { error: "errors.generic" };
+  revalidatePath("/app/ernaehrung/rezepte");
+  redirect(`/app/ernaehrung/rezepte/${id}?importiert=1`);
+}
+
+/** Offene Zutat als erledigt markieren (nachdem sie im Editor einem Lebensmittel zugeordnet wurde). */
+export async function resolvePendingIngredientAction(form: FormData) {
+  await requirePermission("nutrition.manage");
+  const id = uuid.parse(form.get("id"));
+  const idx = z.coerce.number().int().min(0).max(99).parse(form.get("index"));
+  const supabase = await createClient();
+  const { data: r } = await supabase.from("recipes").select("pending_ingredients").eq("id", id).maybeSingle();
+  if (!r) return;
+  await supabase.from("recipes").update({ pending_ingredients: r.pending_ingredients.filter((_, i) => i !== idx) }).eq("id", id);
+  revalidatePath(`/app/ernaehrung/rezepte/${id}`);
 }

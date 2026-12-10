@@ -156,7 +156,14 @@ Blockvergleich, Übungshistorie, CSV-Export, Druck/PDF über Browser.
 Tests mit Einheit und Zielrichtung), Durchführung je Kunde, Ergebnisse mit Notizen, Vergleich über Termine (Veränderung
 nur als Richtung zur Zielvorgabe, keine Bewertung), Coach-Kommentar, Freigabe an Kunden, Druckansicht. Hinweis „keine
 Diagnose“ auf allen Seiten.
-17: Ballaststoffe, Trainings-/Ruhetage, Einkaufsliste, Präferenzen, Allergien vorhanden (V); Rest folgt in Paket 5: OFFEN.
+17: Ballaststoffe, Trainings-/Ruhetage, Einkaufsliste, Präferenzen, Allergien vorhanden (V). Neu **I/T**: 20
+Mikronährstoffe je Lebensmittel (optional, nur manuell gepflegte Werte, fehlende Werte werden als „fehlt bei x von y“
+ausgewiesen statt geschätzt) mit Tagessumme im Plan, im Kundentagebuch und pro Rezeptportion; Zielbereiche (± % für
+Kalorien und Makros je Tag, Anzeige „im Zielbereich“); Rezeptimport aus schema.org/Recipe-JSON-LD, das der Coach selbst
+einfügt (keine fremde Seite wird ausgelesen, Rechte-Bestätigung Pflicht, Nährwerte der Quelle werden verworfen, Zutaten
+werden als „offen“ geführt, bis sie eigenen Lebensmitteln zugeordnet sind, Quellenangabe); Rezeptskalierung auf beliebige
+Portionen mit Umrechnung in Portionsgrößen. Keine automatisierten Ernährungsempfehlungen. OFFEN: Import aus Open Food
+Facts liefert Mikros nicht automatisch (Domain im Sandbox gesperrt, ODbL-Prüfung offen).
 18: **I/T** – Berichtsvorlagen (Inhalte, Zeitraum, Wochentag), automatische Entwürfe (nur Entwurf + Hinweis an Coach),
 Datenstand-Snapshot, Coach-Kommentar, Freigabe → Versand (Kunde wird benachrichtigt), Sperre nach Freigabe,
 Lesestatus, Druck/PDF über Browser, Kundenansicht.

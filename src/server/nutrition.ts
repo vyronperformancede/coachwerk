@@ -1,18 +1,20 @@
 import "server-only";
+import { cleanMicros } from "@/lib/nutrition/micros";
 import { createClient } from "@/lib/supabase/server";
 import { recipeNutrients, type NutrientValues } from "@/lib/nutrition/calc";
 import type { EditorDay, EditorItem, FoodRef, ItemRef, RecipeRef } from "@/lib/nutrition/plan";
 export * from "@/lib/nutrition/plan";
 
-const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, source";
+const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, source, micros";
 
-type FoodRow = { id: string; name: string; brand: string | null; unit: "g" | "ml"; kcal: number | null; protein_g: number | null; carbs_g: number | null; fat_g: number | null; fiber_g: number | null; serving_size: number | null; source: string };
+type FoodRow = { id: string; name: string; brand: string | null; unit: "g" | "ml"; kcal: number | null; protein_g: number | null; carbs_g: number | null; fat_g: number | null; fiber_g: number | null; serving_size: number | null; source: string; micros?: unknown };
 
 export function toFoodRef(f: FoodRow): FoodRef {
   return {
     kind: "food", id: f.id, name: f.name, brand: f.brand, unit: f.unit, source: f.source,
     serving_size: f.serving_size === null ? null : Number(f.serving_size),
     per100: { kcal: f.kcal, protein_g: f.protein_g, carbs_g: f.carbs_g, fat_g: f.fat_g, fiber_g: f.fiber_g },
+    micros: cleanMicros(f.micros),
   };
 }
 
@@ -34,7 +36,7 @@ export async function loadRecipeRefs(ids: string[]): Promise<Map<string, RecipeR
     }
     out.set(r.id, {
       kind: "recipe", id: r.id, name: r.name, servings: Number(r.servings), perServing,
-      ingredients: ings.map((i) => ({ amount: Number(i.amount), food: { id: i.foods!.id, name: i.foods!.name, unit: i.foods!.unit } })),
+      ingredients: ings.map((i) => ({ amount: Number(i.amount), food: { id: i.foods!.id, name: i.foods!.name, unit: i.foods!.unit, micros: cleanMicros((i.foods as FoodRow).micros) } })),
     });
   }
   return out;
@@ -55,6 +57,7 @@ export async function loadNutritionStructure(versionId: string): Promise<EditorD
     key: d.id, name: d.name, kind: d.kind as EditorDay["kind"], weekdays: d.weekdays,
     kcal_target: d.kcal_target, protein_target_g: d.protein_target_g, carbs_target_g: d.carbs_target_g, fat_target_g: d.fat_target_g,
     fiber_target_g: d.fiber_target_g, water_target_ml: d.water_target_ml, notes: d.notes ?? "",
+    kcal_tolerance_pct: d.kcal_tolerance_pct, macro_tolerance_pct: d.macro_tolerance_pct,
     meals: [...(d.meals ?? [])].sort((a, b) => a.sort_order - b.sort_order).map((m) => ({
       key: m.id, slot: m.slot, name: m.name ?? "", time_hint: m.time_hint ?? "", notes: m.notes ?? "",
       items: [...(m.meal_items ?? [])].sort((a, b) => a.sort_order - b.sort_order).flatMap((i): EditorItem[] => {

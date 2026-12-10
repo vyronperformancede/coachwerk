@@ -698,4 +698,36 @@ export const enExt: ExtMessages = {
       notDraft: "This import has already been run.", undoExpired: "Undo is only possible within 7 days after the import.",
     },
   },
+  nutritionExt: {
+    kcalTolerance: "Calorie tolerance (± %)", macroTolerance: "Macro tolerance (± %)", inRange: "within target range",
+    scaleTitle: "Scale recipe", scaleHint: "This recipe is set up for {servings} servings. Amounts are converted linearly.",
+    portions: "Servings", scale: "Convert",
+    micros: {
+      title: "Micronutrients", formHint: "Values per reference amount ({unit}). Leave empty if unknown – nothing is estimated.",
+      noData: "No micronutrient values are stored for these foods.",
+      missing: "Values are missing for {count} of {total} entries – the total is incomplete.",
+      note: "Only stored values are summed. Not a medical recommendation.",
+      today: "Micronutrients today", perServing: "Micronutrients per serving",
+      groups: { vitamin: "Vitamins", mineral: "Minerals", trace: "Trace elements" },
+      names: {
+        vit_a_ug: "Vitamin A", vit_c_mg: "Vitamin C", vit_d_ug: "Vitamin D", vit_e_mg: "Vitamin E", vit_k_ug: "Vitamin K",
+        vit_b1_mg: "Vitamin B1", vit_b2_mg: "Vitamin B2", vit_b6_mg: "Vitamin B6", vit_b12_ug: "Vitamin B12", folate_ug: "Folate",
+        calcium_mg: "Calcium", magnesium_mg: "Magnesium", potassium_mg: "Potassium", sodium_mg: "Sodium", phosphorus_mg: "Phosphorus",
+        iron_mg: "Iron", zinc_mg: "Zinc", iodine_ug: "Iodine", selenium_ug: "Selenium", copper_mg: "Copper",
+      },
+    },
+  },
+  recipeImport: {
+    title: "Import recipe", subtitle: "Take over structured recipe data (schema.org/Recipe as JSON-LD).",
+    howTo: "Paste the JSON-LD block of a recipe, e.g. from the page source or an export. No external site is read automatically. Nutrition values from the source are not taken over – you map ingredients to your foods afterwards.",
+    submit: "Import recipe", data: "Recipe data (JSON-LD)", dataHint: "A <script type=\"application/ld+json\"> block or plain JSON.",
+    sourceUrl: "Source (URL)", sourceNote: "Source note", sourceNotePlaceholder: "e.g. own recipe, cookbook, author",
+    rights: "I have the rights to use this recipe.", imported: "Recipe imported. Please map the open ingredients.",
+    pending: "Open ingredients", pendingHint: "These ingredients come from the import and are not yet mapped to a food. Add them above as an ingredient, then mark them done.",
+    markDone: "Done", source: "Source",
+    errors: {
+      json: "The data is not valid JSON.", noRecipe: "No recipe (schema.org/Recipe) found in the data.",
+      rights: "Please confirm that you may use this recipe.",
+    },
+  },
 };
