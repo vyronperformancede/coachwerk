@@ -28,9 +28,20 @@ export function getStripe(): Stripe | null {
 }
 
 /** Signaturprüfung (HMAC-SHA256, Zeitfenster 5 min gegen Replay) – benötigt keinen API-Schlüssel. */
-export function verifyStripeEvent(payload: string, signature: string | null): Stripe.Event {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+export function verifyStripeEvent(payload: string, signature: string | null, secret = process.env.STRIPE_WEBHOOK_SECRET): Stripe.Event {
   if (!secret) throw new Error("webhook_not_configured");
   if (!signature) throw new Error("invalid_signature");
   return Stripe.webhooks.constructEvent(payload, signature, secret, 300);
+}
+
+/**
+ * Stripe Connect (Zahlungsebene B: Kunde → Coach). Zusätzlich zur Testschlüssel-Prüfung muss Connect ausdrücklich
+ * freigeschaltet sein (STRIPE_CONNECT_ENABLED=true). Zahlungen laufen als Direct Charges über das Konto des Coaches.
+ */
+export function connectConfig() {
+  const base = stripeConfig();
+  return {
+    enabled: base.configured && process.env.STRIPE_CONNECT_ENABLED === "true",
+    webhookConfigured: /^whsec_/.test(process.env.STRIPE_CONNECT_WEBHOOK_SECRET ?? ""),
+  };
 }

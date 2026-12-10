@@ -796,3 +796,70 @@ test("Abo & Tarif: Testphase, Nutzung, Tarife ohne freigegebene Preise, Admin ge
   await page.goto("/admin/tarife");
   await expect(page).toHaveURL(/\/app\?denied=1$/);
 });
+
+test("Zahlungen: Forderung, Rechnung, Zahlungseingang, Kunde sieht Rechnung und Bankverbindung", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  // Aussteller-Angaben und Rechnungseinstellungen
+  await page.goto("/app/einstellungen");
+  await page.getByLabel("Straße und Hausnummer").fill("Coachweg 1");
+  await page.getByLabel("PLZ").fill("10115");
+  await page.getByLabel("Ort").fill("Berlin");
+  await page.locator("#organisation").getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Änderungen gespeichert.")).toBeVisible();
+  await page.goto("/app/zahlungen/einstellungen");
+  await page.getByLabel("Umsatzsteuer").selectOption("small_business");
+  await page.getByLabel(/^Kontoinhaber/).fill("Synthetisch Coaching");
+  await page.getByLabel(/^IBAN/).fill("DE02 1203 0000 0000 2020 51");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Gespeichert.")).toBeVisible();
+  await expect(page.getByText("Nicht verbunden")).toBeVisible();
+
+  // Forderung anlegen
+  await page.goto("/app/zahlungen");
+  await page.getByRole("link", { name: "Neue Forderung" }).click();
+  await page.getByLabel("Kunde", { exact: true }).selectOption({ label: "Erika Beispiel" });
+  await page.getByLabel("Leistung", { exact: true }).fill("Online-Coaching Januar");
+  await page.getByLabel(/^Betrag/).fill("149,00");
+  await page.getByRole("button", { name: "Neue Forderung" }).click();
+  await expect(page).toHaveURL(/\/app\/zahlungen\/[0-9a-f-]{36}\?neu=1$/);
+  const paymentUrl = page.url().replace("?neu=1", "");
+  await expect(page.getByText("Forderung angelegt.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Zahlungslink erstellen" })).toBeDisabled();
+
+  // Rechnung ausstellen
+  const invoiceForm = page.getByRole("form", { name: "Rechnung ausstellen" });
+  await invoiceForm.getByLabel("Straße und Hausnummer").fill("Teststraße 5");
+  await invoiceForm.getByLabel("PLZ").fill("12345");
+  await invoiceForm.getByLabel("Ort").fill("Musterstadt");
+  await invoiceForm.getByRole("button", { name: "Rechnung ausstellen" }).click();
+  await expect(page.getByText("Rechnungsnummer: RE-00001")).toBeVisible();
+  await page.getByRole("link", { name: "Rechnung anzeigen" }).click();
+  await expect(page.getByRole("heading", { name: "Rechnung RE-00001" })).toBeVisible();
+  await expect(page.getByText("Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.")).toBeVisible();
+
+  // Zahlungseingang erfassen
+  await page.goto(paymentUrl);
+  await page.getByRole("form", { name: "Zahlungseingang erfassen" }).getByLabel(/^Referenz/).fill("Überweisung 1");
+  await page.getByRole("button", { name: "Als bezahlt markieren" }).click();
+  await expect(page.getByText("Bezahlt", { exact: true })).toBeVisible();
+
+  // Zweite offene Forderung → Kunde sieht Bankverbindung
+  await page.goto("/app/zahlungen/neu");
+  await page.getByLabel("Kunde", { exact: true }).selectOption({ label: "Erika Beispiel" });
+  await page.getByLabel("Leistung", { exact: true }).fill("Online-Coaching Februar");
+  await page.getByLabel(/^Betrag/).fill("149");
+  await page.getByRole("button", { name: "Neue Forderung" }).click();
+  await expect(page.getByText("Forderung angelegt.")).toBeVisible();
+
+  await page.context().clearCookies();
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/zahlungen");
+  await expect(page.getByText("Online-Coaching Januar")).toBeVisible();
+  await expect(page.getByText("Online-Coaching Februar")).toBeVisible();
+  await expect(page.getByText("IBAN DE02120300000000202051")).toBeVisible();
+  await page.getByRole("link", { name: "Rechnung anzeigen" }).click();
+  await expect(page.getByRole("heading", { name: "Rechnung RE-00001" })).toBeVisible();
+});

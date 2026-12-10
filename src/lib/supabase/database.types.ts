@@ -695,6 +695,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"coaching_payments": {
+                  Row: {
+                    "amount_cents": number,"checkout_expires_at": string | null,"checkout_url": string | null,"client_id": string,"contract_id": string | null,"created_at": string,"created_by": string | null,"currency": string,"description": string,"due_date": string | null,"failure_count": number,"id": string,"invoice": Json | null,"invoice_issued_at": string | null,"invoice_number": string | null,"method": Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at": string | null,"reference": string | null,"refunded_cents": number,"service_period_end": string | null,"service_period_start": string | null,"status": Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id": string | null,"stripe_payment_intent_id": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_cents": number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id": string,"contract_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description": string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount_cents"?: number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id"?: string,"contract_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id"?: string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "coaching_payments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coaching_payments_contract_id_fkey"
+      columns: ["contract_id"]
+isOneToOne: false
+      referencedRelation: "coaching_contracts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coaching_payments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"consent_documents": {
                   Row: {
                     "body_md": string,"created_at": string,"id": string,"is_draft_legal": boolean,"kind": string,"organization_id": string | null,"published_at": string | null,"title": string,"version": number
@@ -1733,6 +1765,46 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"payment_accounts": {
+                  Row: {
+                    "charges_enabled": boolean,"created_at": string,"details_submitted": boolean,"livemode": boolean,"organization_id": string,"payouts_enabled": boolean,"stripe_account_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "charges_enabled"?: boolean,"created_at"?: string,"details_submitted"?: boolean,"livemode"?: boolean,"organization_id": string,"payouts_enabled"?: boolean,"stripe_account_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "charges_enabled"?: boolean,"created_at"?: string,"details_submitted"?: boolean,"livemode"?: boolean,"organization_id"?: string,"payouts_enabled"?: boolean,"stripe_account_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payment_accounts_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"payment_settings": {
+                  Row: {
+                    "account_holder": string | null,"bank_name": string | null,"bic": string | null,"created_at": string,"iban": string | null,"invoice_footer": string | null,"invoice_prefix": string,"next_invoice_number": number,"organization_id": string,"payment_terms_days": number,"tax_mode": string,"tax_number": string | null,"tax_rate_bps": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "account_holder"?: string | null,"bank_name"?: string | null,"bic"?: string | null,"created_at"?: string,"iban"?: string | null,"invoice_footer"?: string | null,"invoice_prefix"?: string,"next_invoice_number"?: number,"organization_id": string,"payment_terms_days"?: number,"tax_mode"?: string,"tax_number"?: string | null,"tax_rate_bps"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "account_holder"?: string | null,"bank_name"?: string | null,"bic"?: string | null,"created_at"?: string,"iban"?: string | null,"invoice_footer"?: string | null,"invoice_prefix"?: string,"next_invoice_number"?: number,"organization_id"?: string,"payment_terms_days"?: number,"tax_mode"?: string,"tax_number"?: string | null,"tax_rate_bps"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payment_settings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"permissions": {
                   Row: {
                     "description_de": string,"description_en": string,"key": string,"module": string
@@ -2516,6 +2588,9 @@ isOneToOne: false
 "is_slug_available":
 { Args: { "p_slug": string }; Returns: boolean
                            },
+"issue_invoice":
+{ Args: { "p_payment": string,"p_recipient": Json }; Returns: string
+                           },
 "lead_available_slots":
 { Args: { "p_from": string,"p_to": string,"p_token": string }; Returns: {
               "ends_at": string,"starts_at": string
@@ -2533,8 +2608,14 @@ isOneToOne: false
 "mark_conversation_read":
 { Args: { "p_conv": string }; Returns: undefined
                            },
+"mark_payment_failed":
+{ Args: { "p_payment": string }; Returns: undefined
+                           },
 "my_entitlements":
 { Args: { "p_org": string }; Returns: Json
+                           },
+"my_org_features":
+{ Args: { "p_org": string }; Returns: (string)[]
                            },
 "my_permissions":
 { Args: { "p_org": string }; Returns: (string)[]
@@ -2546,6 +2627,9 @@ isOneToOne: false
                            },
 "nutrition_version_on":
 { Args: { "p_date": string,"p_plan": string }; Returns: string
+                           },
+"payment_stats":
+{ Args: { "p_from": string,"p_org": string,"p_to": string }; Returns: Json
                            },
 "peek_invitation":
 { Args: { "p_token": string }; Returns: {
@@ -2572,11 +2656,20 @@ isOneToOne: false
 "publish_program_version":
 { Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
                            },
+"record_payment":
+{ Args: { "p_method": Database["public"]['Enums']["payment_method"],"p_paid_at"?: string,"p_payment": string,"p_reference"?: string }; Returns: undefined
+                           },
+"record_refund":
+{ Args: { "p_amount_cents": number,"p_payment": string }; Returns: undefined
+                           },
 "remove_conversation_member":
 { Args: { "p_conv": string,"p_user": string }; Returns: undefined
                            },
 "renew_contract":
 { Args: { "p_contract": string,"p_months": number }; Returns: string
+                           },
+"reopen_payment":
+{ Args: { "p_payment": string }; Returns: undefined
                            },
 "request_checkin":
 { Args: { "p_client": string,"p_due": string,"p_template": string }; Returns: string
@@ -2608,12 +2701,15 @@ isOneToOne: false
 "update_conversation":
 { Args: { "p_archived": boolean,"p_conv": string,"p_read_receipts": boolean,"p_title": string }; Returns: undefined
                            },
+"void_payment":
+{ Args: { "p_payment": string }; Returns: undefined
+                           },
 "withdraw_contract":
 { Args: { "p_contract": string }; Returns: undefined
                            }
           }
           Enums: {
-            "appointment_kind": "training"|"checkin"|"coaching_call"|"consultation"|"custom","appointment_location": "in_person"|"video"|"phone","appointment_status": "scheduled"|"cancelled"|"completed"|"no_show","billing_interval": "one_time"|"monthly"|"quarterly"|"yearly","checkin_question_kind": "number"|"scale"|"short_text"|"long_text"|"yes_no"|"single_choice"|"multi_choice"|"photo"|"file","checkin_status": "open"|"submitted"|"reviewed"|"completed","client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","contract_status": "draft"|"pending"|"active"|"cancelled"|"ended"|"void","conversation_kind": "direct"|"group"|"announcement","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","file_purpose": "checkin"|"checkin_feedback"|"progress_photo"|"message"|"document","food_unit": "g"|"ml","lead_status": "new"|"contacted"|"call_scheduled"|"offer_sent"|"won"|"rejected"|"waitlist","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","message_kind": "text"|"voice"|"image"|"video"|"file"|"system","message_link_type": "workout_program"|"nutrition_plan"|"checkin","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","plan_interval": "month"|"year","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"canceled"|"incomplete"|"incomplete_expired"|"paused"|"expired"
+            "appointment_kind": "training"|"checkin"|"coaching_call"|"consultation"|"custom","appointment_location": "in_person"|"video"|"phone","appointment_status": "scheduled"|"cancelled"|"completed"|"no_show","billing_interval": "one_time"|"monthly"|"quarterly"|"yearly","checkin_question_kind": "number"|"scale"|"short_text"|"long_text"|"yes_no"|"single_choice"|"multi_choice"|"photo"|"file","checkin_status": "open"|"submitted"|"reviewed"|"completed","client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","contract_status": "draft"|"pending"|"active"|"cancelled"|"ended"|"void","conversation_kind": "direct"|"group"|"announcement","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","file_purpose": "checkin"|"checkin_feedback"|"progress_photo"|"message"|"document","food_unit": "g"|"ml","lead_status": "new"|"contacted"|"call_scheduled"|"offer_sent"|"won"|"rejected"|"waitlist","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","message_kind": "text"|"voice"|"image"|"video"|"file"|"system","message_link_type": "workout_program"|"nutrition_plan"|"checkin","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","payment_method": "stripe"|"bank_transfer"|"cash"|"card_terminal"|"paypal"|"other","payment_status": "open"|"paid"|"failed"|"refunded"|"partially_refunded"|"void","plan_interval": "month"|"year","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"canceled"|"incomplete"|"incomplete_expired"|"paused"|"expired"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -2733,7 +2829,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "appointment_kind": ["training", "checkin", "coaching_call", "consultation", "custom"],"appointment_location": ["in_person", "video", "phone"],"appointment_status": ["scheduled", "cancelled", "completed", "no_show"],"billing_interval": ["one_time", "monthly", "quarterly", "yearly"],"checkin_question_kind": ["number", "scale", "short_text", "long_text", "yes_no", "single_choice", "multi_choice", "photo", "file"],"checkin_status": ["open", "submitted", "reviewed", "completed"],"client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"contract_status": ["draft", "pending", "active", "cancelled", "ended", "void"],"conversation_kind": ["direct", "group", "announcement"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"file_purpose": ["checkin", "checkin_feedback", "progress_photo", "message", "document"],"food_unit": ["g", "ml"],"lead_status": ["new", "contacted", "call_scheduled", "offer_sent", "won", "rejected", "waitlist"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"message_kind": ["text", "voice", "image", "video", "file", "system"],"message_link_type": ["workout_program", "nutrition_plan", "checkin"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"plan_interval": ["month", "year"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "canceled", "incomplete", "incomplete_expired", "paused", "expired"]
+            "appointment_kind": ["training", "checkin", "coaching_call", "consultation", "custom"],"appointment_location": ["in_person", "video", "phone"],"appointment_status": ["scheduled", "cancelled", "completed", "no_show"],"billing_interval": ["one_time", "monthly", "quarterly", "yearly"],"checkin_question_kind": ["number", "scale", "short_text", "long_text", "yes_no", "single_choice", "multi_choice", "photo", "file"],"checkin_status": ["open", "submitted", "reviewed", "completed"],"client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"contract_status": ["draft", "pending", "active", "cancelled", "ended", "void"],"conversation_kind": ["direct", "group", "announcement"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"file_purpose": ["checkin", "checkin_feedback", "progress_photo", "message", "document"],"food_unit": ["g", "ml"],"lead_status": ["new", "contacted", "call_scheduled", "offer_sent", "won", "rejected", "waitlist"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"message_kind": ["text", "voice", "image", "video", "file", "system"],"message_link_type": ["workout_program", "nutrition_plan", "checkin"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"payment_method": ["stripe", "bank_transfer", "cash", "card_terminal", "paypal", "other"],"payment_status": ["open", "paid", "failed", "refunded", "partially_refunded", "void"],"plan_interval": ["month", "year"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "canceled", "incomplete", "incomplete_expired", "paused", "expired"]
           }
         }
 } as const

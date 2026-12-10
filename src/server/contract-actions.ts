@@ -10,6 +10,7 @@ import { getProfile, requireClient, requirePermission } from "@/server/auth";
 import { buildContractText, loadOrgForContract } from "@/server/contracts";
 import { requestTime } from "@/lib/time";
 import type { ActionState } from "@/lib/action-state";
+import { parseMoney } from "@/lib/money";
 
 const uuid = z.string().uuid();
 const dateRe = /^\d{4}-\d{2}-\d{2}$/;
@@ -17,13 +18,7 @@ const BILLING = ["one_time", "monthly", "quarterly", "yearly"] as const;
 type Result = { ok: true } | { ok: false; error: string };
 
 /** "199", "199,90", "1.299,00" → Cent; leer → null. */
-function parsePrice(raw: FormDataEntryValue | null): number | null | "invalid" {
-  const s = String(raw ?? "").trim().replace(/\s/g, "");
-  if (!s) return null;
-  const normalized = s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s;
-  if (!/^\d{1,7}(\.\d{1,2})?$/.test(normalized)) return "invalid";
-  return Math.round(Number(normalized) * 100);
-}
+const parsePrice = parseMoney;
 const lines = (raw: FormDataEntryValue | null) => String(raw ?? "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 30).map((l) => l.slice(0, 200));
 const optInt = (min: number, max: number) => z.union([z.literal(""), z.coerce.number().int().min(min).max(max)]).transform((v) => (v === "" ? null : v));
 

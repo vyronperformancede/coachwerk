@@ -7,6 +7,7 @@ import { formatDate, formatDateTime } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile, requirePermission } from "@/server/auth";
+import { loadOrgFeatures } from "@/server/billing";
 import { loadClientOptions, loadOrgTz } from "@/server/calendar";
 import { buildContractText, loadContract, loadOrgForContract, loadPackages, loadTemplates, priceLabel } from "@/server/contracts";
 import { requestTime } from "@/lib/time";
@@ -21,7 +22,8 @@ export const metadata: Metadata = { title: "Vertrag" };
 
 export default async function ContractPage({ params }: PageProps<"/app/vertraege/[id]">) {
   const { id } = await params;
-  const { membership } = await requirePermission("contracts.manage");
+  const { membership, permissions } = await requirePermission("contracts.manage");
+  const features = await loadOrgFeatures(membership.organizationId);
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const { t, locale } = await getT();
   const c = await loadContract(id);
@@ -48,6 +50,9 @@ export default async function ContractPage({ params }: PageProps<"/app/vertraege
       <PageHeader title={`${c.title} · ${name}`} description={<ContractStatusBadge status={c.status} t={t} />} actions={
         <>
           <Link href={`/app/kunden/${c.client_id}`} className={buttonClasses("ghost")}>{t("contracts.detail.openClient")}</Link>
+          {c.status !== "draft" && c.status !== "void" && permissions.has("payments.manage") && features.has("payments") && (
+            <Link href={`/app/zahlungen/neu?vertrag=${c.id}`} className={buttonClasses("secondary")}>{t("payments.actions.newFromContract")}</Link>
+          )}
           {c.body && <Link href={`/app/vertraege/${c.id}/druck`} className={buttonClasses("secondary")}><Printer className="size-4" aria-hidden />{t("contracts.detail.print")}</Link>}
         </>
       } />

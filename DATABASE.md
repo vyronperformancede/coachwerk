@@ -63,10 +63,11 @@ Besonderheiten:
 - **Interessenten:** Anonyme Einreichung ausschließlich über SECURITY-DEFINER-RPCs (keine Tabellenrechte für `anon`); Antworten werden gegen die Formularfragen geprüft und auf bekannte Schlüssel reduziert. Statuswechsel erzeugt per Trigger einen Verlaufseintrag; `converted_client_id` setzt nur `convert_lead`.
 - **Verträge:** Nur Entwürfe sind änderbar (Invoker-Trigger `contract_lock`); Status, Text, Prüfsumme, Bestätigung und Kündigung setzen ausschließlich RPCs. Der Kunde bestätigt mit der Prüfsumme des angezeigten Texts. Bestätigung/Kündigung/Verlängerung schreiben Paket und Laufzeit in die Kundenakte (`coaching_start`/`coaching_end`).
 - **Abo/Tarife:** `subscription_plans` + `plan_prices` (Betrag/Stripe-Preis-ID `NULL` = nicht freigegeben) nur durch Super-Admin änderbar (Audit-Trigger). `subscriptions`, `stripe_customers`, `billing_invoices`, `stripe_events` schreibt nur der Webhook (Service-Role). Berechtigungen berechnet `private.org_entitlements` (Tarif + `organization_entitlement_overrides`, Testphase, Kulanzzeit); Limits erzwingen Trigger auf `clients`, `organization_members`, `files` (Fehlercode 54000, gilt auch innerhalb von RPCs über `auth.role()`).
+- **Coaching-Zahlungen:** `coaching_payments` (Forderung + Rechnungs-Snapshot), `payment_settings` (Nummernkreis, Steuer, Bank), `payment_accounts` (Stripe-Connect-Konto, nur Service-Role). Statuswechsel per RPC (`record_payment`, `mark_payment_failed`, `reopen_payment`, `void_payment`, `record_refund`, `issue_invoice`) bzw. Connect-Webhook; Inhalte nach Zahlung/Rechnung/Zahlungslink gesperrt; Rechnungsnummer fortlaufend per Zeilensperre.
 - **Nährwerte:** pro 100 g/ml, `NULL` = unbekannt; Summen werden als unvollständig gekennzeichnet.
 
 Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md):
-Documents, Notifications, CoachingPayments, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
+Documents, Notifications, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
 
 ## Löschregeln
 

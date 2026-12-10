@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Phase 21: Coaching-Zahlungen (2026-12-10)
+
+### Hinzugefügt
+- Forderungen, Zahlungseingänge, Erstattungen, Stornos; Übersicht mit Kennzahlen
+- Rechnungen mit fortlaufender Nummer, Steuer-/Kleinunternehmerausweis und Druckansicht (Vorlage, steuerlich prüfen)
+- Zahlungseinstellungen inkl. Bankverbindung; Kunden-App „Zahlungen“
+- Stripe Connect vorbereitet (eigenes Konto des Coaches, Zahlungslinks, Erstattungen, Connect-Webhook) – nicht freigeschaltet
+- Kunden-App blendet Module nach Tarif aus
+- 14 RLS-/Integrationstests, 3 Unit-Tests, E2E-Ablauf Zahlungen
+
 ## [Unreleased] – Phase 20: Abo und Tarife (2026-12-10)
 
 ### Hinzugefügt

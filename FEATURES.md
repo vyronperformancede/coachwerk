@@ -85,6 +85,11 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Abo-Seite mit Nutzung, Checkout und Kundenportal über Stripe (derzeit nur Testmodus, Preise noch nicht festgelegt), Rechnungen
 - Super-Admin: Tarife, Limits, Funktionen und Preise pflegen
 
+## Zahlungen
+- Forderungen an Kunden, Zahlungseingänge (Überweisung, bar, Kartenterminal, PayPal), Erstattungen, Stornos, Übersicht offener und überfälliger Zahlungen
+- Rechnungen mit fortlaufender Nummer und Druckansicht (Vorlage, steuerlich zu prüfen)
+- Online-Zahlung über das eigene Stripe-Konto des Coaches (vorbereitet, noch nicht freigeschaltet)
+
 ## Kunden-App
 - Check-ins: offene Check-ins auf der Startseite, mobil ausfüllen mit Fotos und Dateien, Entwurf speichern, bis zur Prüfung änderbar, Gesprächswunsch, Historie mit Coach-Feedback (Text, Audio, Video)
 - Ernährung: Tagesprotokoll nach Mahlzeiten mit Zielvergleich, Mahlzeit aus dem Plan übernehmen, Suche, Favoriten, zuletzt verwendet, Barcode-Scanner, eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten, Wasser, Wochenübersicht, Coach-Feedback, Einkaufsliste

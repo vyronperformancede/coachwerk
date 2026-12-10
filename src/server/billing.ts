@@ -41,3 +41,10 @@ export async function loadBillingInvoices(orgId: string) {
     .eq("organization_id", orgId).order("created_at", { ascending: false }).limit(50);
   return data ?? [];
 }
+
+/** Tarif-Funktionen der Organisation (für Teammitglieder und Kunden; steuert sichtbare Module). */
+export const loadOrgFeatures = cache(async (orgId: string): Promise<Set<string>> => {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("my_org_features", { p_org: orgId });
+  return new Set(data ?? []);
+});

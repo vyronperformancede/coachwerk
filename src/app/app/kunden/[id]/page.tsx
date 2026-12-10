@@ -22,13 +22,16 @@ import { ClientNutritionPanel } from "@/components/nutrition/client-nutrition-pa
 import { ClientCheckinPanel } from "@/components/checkins/client-checkin-panel";
 import { ClientDailyPanel } from "@/components/daily/client-daily-panel";
 import { ClientContractPanel } from "@/components/contracts/client-contract-panel";
+import { ClientPaymentsPanel } from "@/components/payments/client-payments-panel";
+import { loadOrgFeatures } from "@/server/billing";
 
 export const metadata: Metadata = { title: "Kunde" };
 
 export default async function ClientDetailPage({ params, searchParams }: PageProps<"/app/kunden/[id]">) {
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const { permissions, user } = await requireStaff();
+  const { permissions, user, membership } = await requireStaff();
+  const features = await loadOrgFeatures(membership.organizationId);
   const { t, locale } = await getT();
   const supabase = await createClient();
 
@@ -160,7 +163,8 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
               </CardBody>
             </Card>
           )}
-          {permissions.has("contracts.manage") && <ClientContractPanel clientId={client.id} />}
+          {permissions.has("contracts.manage") && features.has("crm") && <ClientContractPanel clientId={client.id} />}
+          {permissions.has("payments.view") && features.has("payments") && <ClientPaymentsPanel clientId={client.id} canManage={permissions.has("payments.manage")} />}
           <Card>
             <CardHeader title={t("clients.tasks")} />
             <CardBody className="space-y-4">
