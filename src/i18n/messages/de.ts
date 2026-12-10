@@ -156,6 +156,9 @@ export const de = {
   },
   nav: {
     videos: "Videos",
+    groups: "Gruppen",
+    community: "Community",
+    challenges: "Challenges",
     weeklyReports: "Wochenberichte",
     retention: "Kundenbindung",
     assessments: "Leistungstests",
@@ -2116,6 +2119,8 @@ export const de = {
         report_sent: "Dein Coach hat dir einen neuen Bericht geschickt.",
         survey_request: "Dein Coach bittet um dein Feedback (freiwillig).",
         video_analysis: "Dein Coach hat eine Videoanalyse für dich freigegeben.",
+        group_event: "Neuer Gruppentermin am {date}.",
+        community_comment: "Jemand hat deinen Community-Beitrag kommentiert.",
         screen_recording: "Dein Coach hat dir ein Erklärvideo geschickt.",
       },
       coach: {
@@ -2133,6 +2138,7 @@ export const de = {
         client_assigned: "Dir wurde {name} zur Betreuung übergeben.",
         report_draft: "Neuer Berichtsentwurf für {name} wartet auf deine Freigabe.",
         video_request: "Ein Kunde hat ein Video zur Technikanalyse eingereicht.",
+        community_comment: "Neuer Kommentar zu deinem Community-Beitrag.",
       },
       message: { new: "Neue Nachricht in einer Unterhaltung." },
       support: { reply: "Neue Antwort auf deine Support-Anfrage." },
