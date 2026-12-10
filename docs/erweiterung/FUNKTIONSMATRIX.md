@@ -211,8 +211,11 @@ Zustellung der Webhooks braucht den Cron-Job.
 Qualifikationen (nur mit Bestätigung), Sprachen, Angebotsformen, Paketen mit optionalen Preisen, Bewerbungslinks,
 Kontaktformular → Interessent im CRM (Einwilligung, Honeypot, Ratenbegrenzung), SEO-Titel/-Beschreibung, noindex,
 eigenem Impressum/Datenschutz (Pflicht-Impressum vor Veröffentlichung), Entwurfsvorschau nur fürs Team (TI). Eigene Domain je
-Coach: EXT (DNS/Zertifikate, Vercel-Domains-API). Rechtstexte verantwortet der Coach: RECHT. 23/24: PWA vorhanden (V), native Apps/Wearables EXT.
-25: Logo/Akzentfarbe je Organisation (V), Rest OFFEN/EXT. 26: OFFEN. 27/28: OFFEN, RECHT.
+Coach: EXT (DNS/Zertifikate, Vercel-Domains-API). Rechtstexte verantwortet der Coach: RECHT. 23/24: PWA vorhanden (V), native
+Apps/Wearables EXT (Konzept mit Store-Zahlungsregeln und API-Zugängen in `KONZEPTE.md`). 25: Logo/Akzentfarbe je Organisation (V),
+eigene Domains/Absender/Store-Apps EXT (Konzept). 26: externe Online-Links (V), integrierte Videotelefonie EXT (WebRTC-Optionen und
+Kosten in `KONZEPTE.md`). 27/28: Konzept (`KONZEPTE.md`), Umsetzung erst nach rechtlicher/steuerlicher Prüfung: RECHT.
+Kostenauswirkung aller Pakete: `KOSTEN.md`.
 
 ### 29–33 Standorte, QR-Check-in, Laborwerte, Zyklus, Tarife
 29 (`/app/studio`): mehrere Standorte, Räume mit Kapazität, standortbezogene Mitarbeiter (Rechteeinschränkung per
