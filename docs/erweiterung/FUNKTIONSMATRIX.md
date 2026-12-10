@@ -122,6 +122,8 @@ Gruppen“: Name, Beschreibung, Anzahl Teilnehmender, Termine – nie Namen oder
 Kommentare, Reaktionen, Anheften, Melden (Gründe inkl. gefährliche Gesundheitsinhalte/Privatsphäre), Moderations-
 warteschlange (ausblenden, verwerfen), Löschen eigener Inhalte, Austritt mit optionaler Löschung aller eigenen Inhalte,
 Benachrichtigung bei Kommentaren. Autorname wird serverseitig gesetzt (kein Klarname von Kunden).
+Ankündigungen = Bereich „nur Team postet“ + Anheften. **T (teilweise)**: Bilder/Videos in Beiträgen, Umfragen,
+Sperrfunktion für einzelne Mitglieder und eigene Community-Benachrichtigungseinstellungen sind noch OFFEN.
 
 ### 11 Challenges
 **I/T** – Nur Aktivitätskennzahlen (abgeschlossene Trainings, Aktivitätsminuten, Schritte, erledigte Gewohnheiten,
@@ -129,6 +131,7 @@ Check-ins, eigene Kennzahl mit manuellen Einträgen); feste Kennzahlliste in der
 Wettbewerbe um Gewicht, Kalorien, Fasten, Medikamente u. Ä. Zeitraum, Ziel, Zielgruppe (alle/Gruppe), Entwurf → Läuft →
 Beendet. Freiwillige Teilnahme mit Alias; Rangliste aus/anonym/mit Namen (Namen nur mit Zustimmung der Teilnehmenden);
 Werte werden serverseitig berechnet, andere Teilnehmende sehen keine Kunden-IDs oder Gesundheitsdaten.
+**T (teilweise)**: Abzeichen und Erinnerungen sind noch OFFEN.
 
 ### 12 On-Demand-Programme · 13 Kurse
 Nicht vorhanden. **OFFEN** (Paket 7, Zahlungen nur über Stripe Connect)
