@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { ArrowLeft, CreditCard, Wallet, FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, TrendingUp, UserPlus, Users, UsersRound, X } from "lucide-react";
+import { ArrowLeft, Bell, Workflow, CreditCard, Wallet, FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, TrendingUp, UserPlus, Users, UsersRound, X } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/feedback";
@@ -10,7 +10,7 @@ import { cn } from "@/components/ui/cn";
 import type { NavItem } from "./nav-config";
 import { brand } from "@/config/brand";
 
-const icons = { ArrowLeft, CreditCard, Wallet, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, UserPlus, Users, UsersRound } as const;
+const icons = { ArrowLeft, CreditCard, Wallet, Workflow, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, UserPlus, Users, UsersRound } as const;
 
 function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -44,15 +44,29 @@ function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => 
   );
 }
 
+function NotificationBell({ href, count }: { href: string; count: number }) {
+  const { t } = useT();
+  return (
+    <Link href={href} className="relative flex size-11 items-center justify-center rounded-lg text-fg-2 hover:bg-surface hover:text-fg"
+      aria-label={count > 0 ? `${t("notifications.open")} – ${t("notifications.unread", { count })}` : t("notifications.open")}>
+      <Bell className="size-5" aria-hidden />
+      {count > 0 && <span className="absolute right-1.5 top-1.5 min-w-4 rounded-full bg-gold px-1 text-center text-[10px] font-semibold leading-4 text-on-gold" aria-hidden>{count > 99 ? "99+" : count}</span>}
+    </Link>
+  );
+}
+
 export function AppShell({
-  items, userName, orgName, children, poweredBy,
-}: { items: NavItem[]; userName: string; orgName: string; children: ReactNode; poweredBy?: boolean }) {
+  items, userName, orgName, children, poweredBy, notifications,
+}: { items: NavItem[]; userName: string; orgName: string; children: ReactNode; poweredBy?: boolean; notifications?: { href: string; count: number } }) {
   const [open, setOpen] = useState(false);
   const { t } = useT();
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="px-4 pb-4 pt-5">
-        <Logo compact />
+        <div className="flex items-center justify-between gap-2">
+          <Logo compact />
+          {notifications && <span className="hidden lg:block"><NotificationBell {...notifications} /></span>}
+        </div>
         <p className="mt-4 truncate text-xs font-medium uppercase tracking-wider text-fg-3" title={orgName}>{orgName}</p>
       </div>
       <nav aria-label="Hauptnavigation" className="flex-1 overflow-y-auto px-3">
@@ -83,10 +97,13 @@ export function AppShell({
 
       <header className="print:!hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-bg/95 px-4 backdrop-blur lg:hidden">
         <Logo compact />
+        <span className="flex items-center gap-1">
+        {notifications && <NotificationBell {...notifications} />}
         <button type="button" onClick={() => setOpen(true)} className="flex size-11 items-center justify-center rounded-lg text-fg-2 hover:text-fg" aria-expanded={open} aria-controls="mobile-nav">
           <Menu className="size-5" aria-hidden />
           <span className="sr-only">{t("common.openMenu")}</span>
         </button>
+        </span>
       </header>
 
       {open && (

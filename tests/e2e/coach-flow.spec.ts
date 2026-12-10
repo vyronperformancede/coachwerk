@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
-import { latestLinkFor } from "./mailpit";
+import { readFileSync } from "node:fs";
+import { findMail, latestLinkFor } from "./mailpit";
 
 /**
  * Kernablauf mit synthetischen Daten:
@@ -862,4 +863,55 @@ test("Zahlungen: Forderung, Rechnung, Zahlungseingang, Kunde sieht Rechnung und 
   await expect(page.getByText("IBAN DE02120300000000202051")).toBeVisible();
   await page.getByRole("link", { name: "Rechnung anzeigen" }).click();
   await expect(page.getByRole("heading", { name: "Rechnung RE-00001" })).toBeVisible();
+});
+
+/** CRON_SECRET aus der Umgebung oder .env.local (nur lokal). */
+function cronSecret() {
+  if (process.env.CRON_SECRET) return process.env.CRON_SECRET;
+  const line = readFileSync(".env.local", "utf8").split("\n").find((l) => l.startsWith("CRON_SECRET="));
+  return line?.slice("CRON_SECRET=".length).trim() ?? "";
+}
+
+test("Automatisierungen: Termin-Erinnerung per Benachrichtigung und E-Mail über den Systemjob", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await login(page, coachEmail);
+  await expect(page).toHaveURL(/\/app$/);
+  await page.getByRole("link", { name: "Automatisierungen" }).first().click();
+  await expect(page).toHaveURL(/\/app\/automatisierungen$/);
+  await expect(page.getByRole("switch")).toHaveCount(11);
+  // Ruhezeiten für den Test aus
+  await page.getByRole("checkbox", { name: "Ruhezeiten aktiv" }).uncheck();
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Änderungen gespeichert.")).toBeVisible();
+
+  await page.getByRole("link", { name: /Termin-Erinnerung/ }).click();
+  await page.getByLabel("Stunden vor dem Termin").fill("168");
+  await page.getByRole("checkbox", { name: "E-Mail an Kunden" }).check();
+  await page.getByLabel("Text").fill("Hallo {vorname}, wir sehen uns bald!");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByText("Automatisierung gespeichert.")).toBeVisible();
+
+  // Kunde bucht einen Termin
+  await page.context().clearCookies();
+  await login(page, clientEmail);
+  await expect(page).toHaveURL(/\/kunde$/);
+  await page.goto("/kunde/kalender/buchen");
+  const slot = page.locator("button[aria-pressed]").nth(2);
+  await expect(slot).toBeVisible();
+  await slot.click();
+  await page.getByRole("button", { name: "Verbindlich buchen" }).click();
+  await expect(page.getByText("Termin gebucht.")).toBeVisible();
+
+  // Systemjob: ohne Secret abgelehnt, mit Secret ausgeführt
+  expect((await page.request.post("/api/jobs/run")).status()).toBe(401);
+  const job = await page.request.post("/api/jobs/run", { headers: { authorization: `Bearer ${cronSecret()}` } });
+  expect(job.status()).toBe(200);
+
+  await page.reload();
+  await expect(page.getByRole("link", { name: /Benachrichtigungen öffnen – \d+ ungelesen/ }).first()).toBeVisible();
+  await page.goto("/kunde/benachrichtigungen");
+  await page.getByRole("button", { name: /Erinnerung: Termin am/ }).first().click();
+  await expect(page).toHaveURL(/\/kunde\/kalender$/);
+  const mail = await findMail(clientEmail, "Neue Nachricht von");
+  expect(mail.text).toContain("Hallo Erika, wir sehen uns bald!");
 });

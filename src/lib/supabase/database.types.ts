@@ -147,6 +147,78 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"automation_runs": {
+                  Row: {
+                    "attempts": number,"automation_id": string,"client_id": string | null,"created_at": string,"dedupe_key": string,"finished_at": string | null,"id": string,"last_error": string | null,"organization_id": string,"result": Json | null,"scheduled_for": string,"started_at": string | null,"status": Database["public"]['Enums']["automation_run_status"],"subject_id": string | null,"trigger": Database["public"]['Enums']["automation_trigger"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"automation_id": string,"client_id"?: string | null,"created_at"?: string,"dedupe_key": string,"finished_at"?: string | null,"id"?: string,"last_error"?: string | null,"organization_id": string,"result"?: Json | null,"scheduled_for"?: string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["automation_run_status"],"subject_id"?: string | null,"trigger": Database["public"]['Enums']["automation_trigger"]
+                  }
+                  Update: {
+                    "attempts"?: number,"automation_id"?: string,"client_id"?: string | null,"created_at"?: string,"dedupe_key"?: string,"finished_at"?: string | null,"id"?: string,"last_error"?: string | null,"organization_id"?: string,"result"?: Json | null,"scheduled_for"?: string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["automation_run_status"],"subject_id"?: string | null,"trigger"?: Database["public"]['Enums']["automation_trigger"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "automation_runs_automation_id_fkey"
+      columns: ["automation_id"]
+isOneToOne: false
+      referencedRelation: "automations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "automation_runs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "automation_runs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"automation_settings": {
+                  Row: {
+                    "organization_id": string,"quiet_end": string,"quiet_hours_enabled": boolean,"quiet_start": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "organization_id": string,"quiet_end"?: string,"quiet_hours_enabled"?: boolean,"quiet_start"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "organization_id"?: string,"quiet_end"?: string,"quiet_hours_enabled"?: boolean,"quiet_start"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "automation_settings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"automations": {
+                  Row: {
+                    "actions": NonNullable<Json>,"config": NonNullable<Json>,"created_at": string,"created_by": string | null,"enabled": boolean,"id": string,"is_system": boolean,"name": string,"organization_id": string,"trigger": Database["public"]['Enums']["automation_trigger"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actions": NonNullable<Json>,"config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"enabled"?: boolean,"id"?: string,"is_system"?: boolean,"name": string,"organization_id": string,"trigger": Database["public"]['Enums']["automation_trigger"],"updated_at"?: string
+                  }
+                  Update: {
+                    "actions"?: NonNullable<Json>,"config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"enabled"?: boolean,"id"?: string,"is_system"?: boolean,"name"?: string,"organization_id"?: string,"trigger"?: Database["public"]['Enums']["automation_trigger"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "automations_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"availability_exceptions": {
                   Row: {
                     "created_at": string,"ends_at": string,"id": string,"note": string | null,"organization_id": string,"starts_at": string,"user_id": string
@@ -917,6 +989,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"email_outbox": {
+                  Row: {
+                    "attempts": number,"body": string,"created_at": string,"id": string,"last_error": string | null,"next_attempt_at": string,"organization_id": string | null,"run_id": string | null,"sent_at": string | null,"status": string,"subject_key": string,"subject_params": NonNullable<Json>,"to_user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"body": string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"next_attempt_at"?: string,"organization_id"?: string | null,"run_id"?: string | null,"sent_at"?: string | null,"status"?: string,"subject_key": string,"subject_params"?: NonNullable<Json>,"to_user_id"?: string | null
+                  }
+                  Update: {
+                    "attempts"?: number,"body"?: string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"next_attempt_at"?: string,"organization_id"?: string | null,"run_id"?: string | null,"sent_at"?: string | null,"status"?: string,"subject_key"?: string,"subject_params"?: NonNullable<Json>,"to_user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "email_outbox_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "email_outbox_run_id_fkey"
+      columns: ["run_id"]
+isOneToOne: false
+      referencedRelation: "automation_runs"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"email_templates": {
                   Row: {
                     "body": string,"created_at": string,"id": string,"name": string,"organization_id": string,"purpose": string,"subject": string,"updated_at": string
@@ -1521,6 +1619,26 @@ isOneToOne: false
       foreignKeyName: "messaging_settings_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"notifications": {
+                  Row: {
+                    "category": string,"created_at": string,"dedupe_key": string | null,"id": string,"link": string | null,"organization_id": string | null,"params": NonNullable<Json>,"read_at": string | null,"type_key": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category": string,"created_at"?: string,"dedupe_key"?: string | null,"id"?: string,"link"?: string | null,"organization_id"?: string | null,"params"?: NonNullable<Json>,"read_at"?: string | null,"type_key": string,"user_id": string
+                  }
+                  Update: {
+                    "category"?: string,"created_at"?: string,"dedupe_key"?: string | null,"id"?: string,"link"?: string | null,"organization_id"?: string | null,"params"?: NonNullable<Json>,"read_at"?: string | null,"type_key"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notifications_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
       referencedRelation: "organizations"
       referencedColumns: ["id"]
     }
@@ -2528,6 +2646,11 @@ isOneToOne: false
 "cancel_contract":
 { Args: { "p_contract": string,"p_reason"?: string }; Returns: string
                            },
+"claim_email_outbox":
+{ Args: { "p_limit"?: number }; Returns: {
+              "attempts": number,"body": string,"email": string,"id": string,"locale": string,"subject_key": string,"subject_params": Json
+            }[]
+                           },
 "client_cancel_appointment":
 { Args: { "p_id": string,"p_reason"?: string }; Returns: undefined
                            },
@@ -2536,6 +2659,9 @@ isOneToOne: false
                            },
 "coach_dashboard_stats":
 { Args: { "p_org": string }; Returns: Json
+                           },
+"complete_email":
+{ Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
                            },
 "contract_cancel_date":
 { Args: { "p_contract": string,"p_on"?: string }; Returns: string
@@ -2576,6 +2702,9 @@ isOneToOne: false
 "end_contract":
 { Args: { "p_contract": string }; Returns: undefined
                            },
+"enqueue_automation_runs":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "ensure_direct_conversation":
 { Args: { "p_client": string }; Returns: string
                            },
@@ -2604,6 +2733,9 @@ isOneToOne: false
                            },
 "log_event":
 { Args: { "p_action": string,"p_entity_id"?: string,"p_entity_type": string,"p_metadata"?: Json,"p_org": string }; Returns: undefined
+                           },
+"mark_all_notifications_read":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "mark_conversation_read":
 { Args: { "p_conv": string }; Returns: undefined
@@ -2635,6 +2767,9 @@ isOneToOne: false
 { Args: { "p_token": string }; Returns: {
               "expired": boolean,"organization_name": string,"role": Database["public"]['Enums']["org_role"],"used": boolean
             }[]
+                           },
+"process_automation_runs":
+{ Args: { "p_limit"?: number }; Returns: Json
                            },
 "process_contract_lifecycle":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -2709,7 +2844,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "appointment_kind": "training"|"checkin"|"coaching_call"|"consultation"|"custom","appointment_location": "in_person"|"video"|"phone","appointment_status": "scheduled"|"cancelled"|"completed"|"no_show","billing_interval": "one_time"|"monthly"|"quarterly"|"yearly","checkin_question_kind": "number"|"scale"|"short_text"|"long_text"|"yes_no"|"single_choice"|"multi_choice"|"photo"|"file","checkin_status": "open"|"submitted"|"reviewed"|"completed","client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","contract_status": "draft"|"pending"|"active"|"cancelled"|"ended"|"void","conversation_kind": "direct"|"group"|"announcement","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","file_purpose": "checkin"|"checkin_feedback"|"progress_photo"|"message"|"document","food_unit": "g"|"ml","lead_status": "new"|"contacted"|"call_scheduled"|"offer_sent"|"won"|"rejected"|"waitlist","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","message_kind": "text"|"voice"|"image"|"video"|"file"|"system","message_link_type": "workout_program"|"nutrition_plan"|"checkin","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","payment_method": "stripe"|"bank_transfer"|"cash"|"card_terminal"|"paypal"|"other","payment_status": "open"|"paid"|"failed"|"refunded"|"partially_refunded"|"void","plan_interval": "month"|"year","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"canceled"|"incomplete"|"incomplete_expired"|"paused"|"expired"
+            "appointment_kind": "training"|"checkin"|"coaching_call"|"consultation"|"custom","appointment_location": "in_person"|"video"|"phone","appointment_status": "scheduled"|"cancelled"|"completed"|"no_show","automation_run_status": "pending"|"running"|"done"|"skipped"|"failed","automation_trigger": "client_joined"|"invitation_pending"|"checkin_due"|"checkin_overdue"|"plan_assigned"|"plan_starts"|"contract_ending"|"appointment_upcoming"|"payment_failed"|"coaching_completed"|"client_inactive","billing_interval": "one_time"|"monthly"|"quarterly"|"yearly","checkin_question_kind": "number"|"scale"|"short_text"|"long_text"|"yes_no"|"single_choice"|"multi_choice"|"photo"|"file","checkin_status": "open"|"submitted"|"reviewed"|"completed","client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","contract_status": "draft"|"pending"|"active"|"cancelled"|"ended"|"void","conversation_kind": "direct"|"group"|"announcement","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","file_purpose": "checkin"|"checkin_feedback"|"progress_photo"|"message"|"document","food_unit": "g"|"ml","lead_status": "new"|"contacted"|"call_scheduled"|"offer_sent"|"won"|"rejected"|"waitlist","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","message_kind": "text"|"voice"|"image"|"video"|"file"|"system","message_link_type": "workout_program"|"nutrition_plan"|"checkin","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","payment_method": "stripe"|"bank_transfer"|"cash"|"card_terminal"|"paypal"|"other","payment_status": "open"|"paid"|"failed"|"refunded"|"partially_refunded"|"void","plan_interval": "month"|"year","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"canceled"|"incomplete"|"incomplete_expired"|"paused"|"expired"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -2829,7 +2964,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "appointment_kind": ["training", "checkin", "coaching_call", "consultation", "custom"],"appointment_location": ["in_person", "video", "phone"],"appointment_status": ["scheduled", "cancelled", "completed", "no_show"],"billing_interval": ["one_time", "monthly", "quarterly", "yearly"],"checkin_question_kind": ["number", "scale", "short_text", "long_text", "yes_no", "single_choice", "multi_choice", "photo", "file"],"checkin_status": ["open", "submitted", "reviewed", "completed"],"client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"contract_status": ["draft", "pending", "active", "cancelled", "ended", "void"],"conversation_kind": ["direct", "group", "announcement"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"file_purpose": ["checkin", "checkin_feedback", "progress_photo", "message", "document"],"food_unit": ["g", "ml"],"lead_status": ["new", "contacted", "call_scheduled", "offer_sent", "won", "rejected", "waitlist"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"message_kind": ["text", "voice", "image", "video", "file", "system"],"message_link_type": ["workout_program", "nutrition_plan", "checkin"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"payment_method": ["stripe", "bank_transfer", "cash", "card_terminal", "paypal", "other"],"payment_status": ["open", "paid", "failed", "refunded", "partially_refunded", "void"],"plan_interval": ["month", "year"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "canceled", "incomplete", "incomplete_expired", "paused", "expired"]
+            "appointment_kind": ["training", "checkin", "coaching_call", "consultation", "custom"],"appointment_location": ["in_person", "video", "phone"],"appointment_status": ["scheduled", "cancelled", "completed", "no_show"],"automation_run_status": ["pending", "running", "done", "skipped", "failed"],"automation_trigger": ["client_joined", "invitation_pending", "checkin_due", "checkin_overdue", "plan_assigned", "plan_starts", "contract_ending", "appointment_upcoming", "payment_failed", "coaching_completed", "client_inactive"],"billing_interval": ["one_time", "monthly", "quarterly", "yearly"],"checkin_question_kind": ["number", "scale", "short_text", "long_text", "yes_no", "single_choice", "multi_choice", "photo", "file"],"checkin_status": ["open", "submitted", "reviewed", "completed"],"client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"contract_status": ["draft", "pending", "active", "cancelled", "ended", "void"],"conversation_kind": ["direct", "group", "announcement"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"file_purpose": ["checkin", "checkin_feedback", "progress_photo", "message", "document"],"food_unit": ["g", "ml"],"lead_status": ["new", "contacted", "call_scheduled", "offer_sent", "won", "rejected", "waitlist"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"message_kind": ["text", "voice", "image", "video", "file", "system"],"message_link_type": ["workout_program", "nutrition_plan", "checkin"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"payment_method": ["stripe", "bank_transfer", "cash", "card_terminal", "paypal", "other"],"payment_status": ["open", "paid", "failed", "refunded", "partially_refunded", "void"],"plan_interval": ["month", "year"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "canceled", "incomplete", "incomplete_expired", "paused", "expired"]
           }
         }
 } as const

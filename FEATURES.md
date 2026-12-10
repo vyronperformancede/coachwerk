@@ -90,6 +90,11 @@ Nur tatsächlich nutzbare Funktionen. Geplantes siehe ROADMAP.md.
 - Rechnungen mit fortlaufender Nummer und Druckansicht (Vorlage, steuerlich zu prüfen)
 - Online-Zahlung über das eigene Stripe-Konto des Coaches (vorbereitet, noch nicht freigeschaltet)
 
+## Automatisierungen und Benachrichtigungen
+- Erinnerungen und Hinweise zu Check-ins, Terminen, Trainingsplänen, Verträgen, Zahlungen und Inaktivität
+- Willkommens- und Abschlussnachrichten, Aufgaben, E-Mails – mit Ruhezeiten und Protokoll
+- Benachrichtigungszentrale mit Ungelesen-Zähler für Team und Kunden
+
 ## Kunden-App
 - Check-ins: offene Check-ins auf der Startseite, mobil ausfüllen mit Fotos und Dateien, Entwurf speichern, bis zur Prüfung änderbar, Gesprächswunsch, Historie mit Coach-Feedback (Text, Audio, Video)
 - Ernährung: Tagesprotokoll nach Mahlzeiten mit Zielvergleich, Mahlzeit aus dem Plan übernehmen, Suche, Favoriten, zuletzt verwendet, Barcode-Scanner, eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten, Wasser, Wochenübersicht, Coach-Feedback, Einkaufsliste

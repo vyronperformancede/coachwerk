@@ -30,6 +30,7 @@
 | Verträge | Inhalte nach Versand unveränderlich (Trigger), Statuswechsel nur über RPCs mit Rechteprüfung; Bestätigung nur durch den Kunden selbst und nur für den Text mit passender SHA-256-Prüfsumme; Ereignisse im Vertragsprotokoll und Audit-Log (ohne Inhalte) (getestet) |
 | Abo/Stripe | Nur Testschlüssel akzeptiert (Live gesperrt ohne `BILLING_ALLOW_LIVE`), Live-Events abgelehnt; Webhook mit Signaturprüfung (5 min Toleranz), Größenlimit, Idempotenz (`stripe_events`), Reihenfolge-Schutz; Checkout/Portal nur mit `billing.manage`, Rate Limit, Idempotency-Keys; Stripe-Metadaten nur Organisations-ID; Tariflimits in der DB erzwungen (getestet) |
 | Coaching-Zahlungen | Status nur per RPC/Webhook, Rechnungsinhalte und Nummernkreis unveränderlich, Kunden sehen nur eigene Zahlungen; Connect-Webhook mit eigenem Secret, Signaturprüfung, Idempotenz und Prüfung, dass das sendende Konto zur Organisation gehört und der Betrag stimmt; Connect nur mit Testschlüssel und `STRIPE_CONNECT_ENABLED` (getestet) |
+| Hintergrundjobs/Automatisierungen | Cron-Endpunkt nur mit Secret (≥ 32 Zeichen, zeitkonstanter Vergleich); Queue-/Versandfunktionen nur für Service-Role; Benachrichtigungen ohne sensible Inhalte, E-Mail-Betreff generisch, keine Adressen/Inhalte in Logs (getestet) |
 | Super-Admin-Bereich | Nur Plattform-Admins mit abgeschlossener 2FA (aal2), Tarifänderungen im Audit-Log; weiterhin kein Zugriff auf Kundendaten |
 | Datei-Abruf | `/api/files/[id]`: RLS-Prüfung, 120-s-Signed-URL, `no-store` |
 

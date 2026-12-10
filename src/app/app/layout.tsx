@@ -5,13 +5,15 @@ import { SubscriptionBanner } from "@/components/billing/subscription-banner";
 import { getProfile, isSuperAdmin, requireStaff } from "@/server/auth";
 import { loadUnreadTotal } from "@/server/messaging";
 import { loadEntitlements } from "@/server/billing";
+import { loadUnreadNotificationCount } from "@/server/notifications";
 
 export default async function CoachLayout({ children }: LayoutProps<"/app">) {
   const { user, membership, permissions } = await requireStaff();
-  const [profile, unread, ent] = await Promise.all([
+  const [profile, unread, ent, notes] = await Promise.all([
     getProfile(),
     permissions.has("messages.use") ? loadUnreadTotal() : Promise.resolve(0),
     loadEntitlements(membership.organizationId),
+    loadUnreadNotificationCount(),
   ]);
   const features = new Set(ent?.features ?? []);
   const items = coachNav
@@ -21,7 +23,7 @@ export default async function CoachLayout({ children }: LayoutProps<"/app">) {
   return (
     <>
       <BrandStyle accent={membership.accentColor} />
-      <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={membership.organizationName}>
+      <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={membership.organizationName} notifications={{ href: "/app/benachrichtigungen", count: notes }}>
         {ent && <SubscriptionBanner ent={ent} canManage={permissions.has("billing.manage")} />}
         {children}
       </AppShell>

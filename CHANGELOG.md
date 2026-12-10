@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Phase 22: Automatisierungen (2026-12-10)
+
+### Hinzugefügt
+- Automatisierungen mit 11 Auslösern und 5 Aktionsarten, Vorlagen je Organisation, eigene Regeln (Tariffunktion)
+- Job-Queue mit Duplikatschutz, Wiederholungen, Ruhezeiten und Protokoll; Systemjob `/api/jobs/run`
+- Benachrichtigungszentrale für Team und Kunden; E-Mail-Versand über SMTP (generische Betreffzeilen)
+- 10 RLS-/Integrationstests, 2 Unit-Tests, E2E-Ablauf Termin-Erinnerung
+
 ## [Unreleased] – Phase 21: Coaching-Zahlungen (2026-12-10)
 
 ### Hinzugefügt

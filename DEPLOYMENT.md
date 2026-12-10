@@ -28,5 +28,20 @@ Jede Umgebung hat eigene Schlüssel (`.env.example`). Demo-Daten nie in Produkti
 
 ## Hintergrundjobs
 
-Geplant: geschützter Cron-Endpunkt (`CRON_SECRET`) bzw. Supabase `pg_cron` für Erinnerungen, Automatisierungen,
-Löschfristen. Noch nicht implementiert.
+Zentraler Systemjob: `POST /api/jobs/run` mit Header `Authorization: Bearer <CRON_SECRET>` (mind. 32 Zeichen,
+z. B. `openssl rand -hex 32`). Alle 5–15 Minuten aufrufen, z. B. per Vercel Cron, GitHub Actions oder einem
+beliebigen Scheduler:
+
+```bash
+curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" https://coachwerk.vyronshop.de/api/jobs/run
+```
+
+Der Job führt idempotent aus: fällige Check-ins erzeugen (`generate_due_checkins`), Vertragslebenszyklus
+(`process_contract_lifecycle`), zeitgesteuerte Automatisierungen einreihen (`enqueue_automation_runs`), die
+Queue abarbeiten (`process_automation_runs`, Duplikatschutz, Ruhezeiten, Wiederholungen mit Backoff, max. 5 Versuche)
+und den E-Mail-Ausgang über SMTP versenden. Ohne `SMTP_HOST` bleiben E-Mails im Ausgang (kein vorgetäuschter Versand).
+
+E-Mail: beliebiger SMTP-Anbieter (Empfehlung: EU-Hosting, AV-Vertrag). Variablen `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
+`SMTP_PASSWORD`, `MAIL_FROM`. Lokal nutzt die Entwicklung Mailpit des Supabase-Stacks (`SMTP_PORT=54325`).
+
+Offen: Löschfristen/Aufbewahrung (Phase 30).

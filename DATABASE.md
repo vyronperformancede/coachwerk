@@ -64,10 +64,11 @@ Besonderheiten:
 - **Verträge:** Nur Entwürfe sind änderbar (Invoker-Trigger `contract_lock`); Status, Text, Prüfsumme, Bestätigung und Kündigung setzen ausschließlich RPCs. Der Kunde bestätigt mit der Prüfsumme des angezeigten Texts. Bestätigung/Kündigung/Verlängerung schreiben Paket und Laufzeit in die Kundenakte (`coaching_start`/`coaching_end`).
 - **Abo/Tarife:** `subscription_plans` + `plan_prices` (Betrag/Stripe-Preis-ID `NULL` = nicht freigegeben) nur durch Super-Admin änderbar (Audit-Trigger). `subscriptions`, `stripe_customers`, `billing_invoices`, `stripe_events` schreibt nur der Webhook (Service-Role). Berechtigungen berechnet `private.org_entitlements` (Tarif + `organization_entitlement_overrides`, Testphase, Kulanzzeit); Limits erzwingen Trigger auf `clients`, `organization_members`, `files` (Fehlercode 54000, gilt auch innerhalb von RPCs über `auth.role()`).
 - **Coaching-Zahlungen:** `coaching_payments` (Forderung + Rechnungs-Snapshot), `payment_settings` (Nummernkreis, Steuer, Bank), `payment_accounts` (Stripe-Connect-Konto, nur Service-Role). Statuswechsel per RPC (`record_payment`, `mark_payment_failed`, `reopen_payment`, `void_payment`, `record_refund`, `issue_invoice`) bzw. Connect-Webhook; Inhalte nach Zahlung/Rechnung/Zahlungslink gesperrt; Rechnungsnummer fortlaufend per Zeilensperre.
+- **Automatisierungen:** `automations` (Auslöser + Aktionen als validiertes JSON), `automation_settings` (Ruhezeiten), `automation_runs` (Queue, eindeutig je Regel und `dedupe_key`), `email_outbox`, `notifications` (nur Übersetzungsschlüssel + Parameter, Nutzer ändern nur `read_at`). Einreihen per Trigger (Ereignisse) bzw. `enqueue_automation_runs`, Ausführung `process_automation_runs` (nur Service-Role, `for update skip locked`, Unterblock je Lauf).
 - **Nährwerte:** pro 100 g/ml, `NULL` = unbekannt; Summen werden als unvollständig gekennzeichnet.
 
 Geplant mit den jeweiligen Modulen (siehe IMPLEMENTATION_STATUS.md):
-Documents, Notifications, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
+Documents, Invoices, Automations, Integrations, SupportTickets, OnboardingForms.
 
 ## Löschregeln
 
