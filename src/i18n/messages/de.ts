@@ -2,7 +2,10 @@
  * Deutsche Texte – Quelle der Wahrheit für die Struktur aller Sprachen.
  * Neue Sprachen implementieren den Typ `Messages`.
  */
+import { deExt } from "./ext/de";
+
 export const de = {
+  ...deExt,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",

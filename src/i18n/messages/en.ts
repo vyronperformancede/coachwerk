@@ -1,6 +1,9 @@
 import type { Messages } from "./de";
 
+import { enExt } from "./ext/en";
+
 export const en: Messages = {
+  ...enExt,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
