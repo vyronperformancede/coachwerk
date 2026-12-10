@@ -45,7 +45,7 @@ export function InvitePanel({ clientId, hasEmail, linked, openUntil }: { clientI
               <figcaption className="text-xs text-fg-3">{t("clients.inviteQrHint")}</figcaption>
             </figure>
           )}
-          <p className="text-xs text-fg-3">{t("clients.inviteEmailNotice")}</p>
+          <p className="text-xs text-fg-3">{state.data.emailedTo ? t("clients.inviteEmailed", { email: state.data.emailedTo }) : t("clients.inviteEmailNotice")}</p>
         </>
       ) : (
         <form action={action} className="space-y-2">

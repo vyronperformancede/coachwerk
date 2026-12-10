@@ -145,6 +145,23 @@ describe("Queue und Ausführung", () => {
   });
 });
 
+describe("Einladungs-E-Mails an Adressen ohne Konto", () => {
+  it("nur der Systemprozess reiht ein; Empfänger Pflicht; Link nach Versand entfernt", async () => {
+    const email = `neu-${randomUUID().slice(0, 8)}@test.coachwerk.invalid`;
+    const row = { organization_id: org, to_email: email, locale: "en", subject_key: "emails.invitation.subject", subject_params: { organization: "X" }, body: "Link: https://example.invalid/einladung/geheim" };
+    expect((await owner.client.from("email_outbox").insert(row)).error).not.toBeNull();
+    expect((await admin().from("email_outbox").insert({ ...row, to_email: null })).error).not.toBeNull();
+    expect((await admin().from("email_outbox").insert({ ...row, to_email: "kein-email" })).error).not.toBeNull();
+    const id = randomUUID();
+    expect((await admin().from("email_outbox").insert({ ...row, id })).error).toBeNull();
+    const claimed = (await admin().rpc("claim_email_outbox", { p_limit: 50 })).data as { id: string; email: string; locale: string }[];
+    expect(claimed.find((c) => c.id === id)).toMatchObject({ email, locale: "en" });
+    for (const c of claimed) await admin().rpc("complete_email", { p_id: c.id, p_ok: true });
+    const after = (await admin().from("email_outbox").select("status, body").eq("id", id).single()).data!;
+    expect(after).toEqual({ status: "sent", body: "-" });
+  });
+});
+
 describe("Benachrichtigungen und Systemfunktionen", () => {
   it("nur eigene lesen, nur Lesestatus änderbar, alle als gelesen", async () => {
     const mine = (await clientUser.client.from("notifications").select("id")).data!;

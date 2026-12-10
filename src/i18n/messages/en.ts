@@ -178,6 +178,7 @@ export const en: Messages = {
       invalidMember: "This team member cannot coach the client.",
     },
     inviteEmailNotice: "Email delivery is not configured yet. Please share the link yourself.",
+    inviteEmailed: "The invitation was emailed to {email}. You can also share the link yourself.",
     noEmail: "An email address is required for an invitation.", linked: "Linked to app account",
     notLinked: "No app account yet",
     archiveConfirm: "Really archive this client? The client keeps app access until you remove it.",
@@ -1790,6 +1791,11 @@ export const en: Messages = {
     support: {
       subject: "New reply to your support request",
       body: "Hello,\n\nthere is a new reply to your support request. You can read it here:\n{url}",
+    },
+    invitation: {
+      subject: "Invitation from {organization}",
+      bodyClient: "Hello,\n\n{organization} invites you to the coaching app {product}. Use this personal link to create your account:\n{url}\n\nThe link is valid until {date} and meant only for you. If you did not expect this invitation, you can ignore this email.",
+      bodyTeam: "Hello,\n\n{organization} invites you to join their team on {product}. Use this personal link to accept the invitation:\n{url}\n\nThe link is valid until {date} and meant only for you. If you did not expect this invitation, you can ignore this email.",
     },
     automation: {
       subject: "New message from {organization}",

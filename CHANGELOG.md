@@ -7,6 +7,8 @@
 - Zwei-Faktor-Einrichtung auch für Konten ohne eigenen Arbeitsbereich
 - Prüfskript für Umgebungsvariablen vor dem Deployment
 - Automatische Prüfungen (CI) bei jeder Änderung
+- Einladungen für Kunden und Teammitglieder werden zusätzlich per E-Mail verschickt
+- Separat aktivierbare Demo-Umgebung mit fiktiven Daten
 
 ## [Unreleased] – Phase 33: Fehlerbehebung und Lücken (2026-12-10)
 

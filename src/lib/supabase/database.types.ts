@@ -1031,14 +1031,14 @@ isOneToOne: false
                   ]
                 },"email_outbox": {
                   Row: {
-                    "attempts": number,"body": string,"created_at": string,"id": string,"last_error": string | null,"next_attempt_at": string,"organization_id": string | null,"run_id": string | null,"sent_at": string | null,"status": string,"subject_key": string,"subject_params": NonNullable<Json>,"to_user_id": string | null
+                    "attempts": number,"body": string,"created_at": string,"id": string,"last_error": string | null,"locale": string | null,"next_attempt_at": string,"organization_id": string | null,"run_id": string | null,"sent_at": string | null,"status": string,"subject_key": string,"subject_params": NonNullable<Json>,"to_email": string | null,"to_user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "attempts"?: number,"body": string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"next_attempt_at"?: string,"organization_id"?: string | null,"run_id"?: string | null,"sent_at"?: string | null,"status"?: string,"subject_key": string,"subject_params"?: NonNullable<Json>,"to_user_id"?: string | null
+                    "attempts"?: number,"body": string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"locale"?: string | null,"next_attempt_at"?: string,"organization_id"?: string | null,"run_id"?: string | null,"sent_at"?: string | null,"status"?: string,"subject_key": string,"subject_params"?: NonNullable<Json>,"to_email"?: string | null,"to_user_id"?: string | null
                   }
                   Update: {
-                    "attempts"?: number,"body"?: string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"next_attempt_at"?: string,"organization_id"?: string | null,"run_id"?: string | null,"sent_at"?: string | null,"status"?: string,"subject_key"?: string,"subject_params"?: NonNullable<Json>,"to_user_id"?: string | null
+                    "attempts"?: number,"body"?: string,"created_at"?: string,"id"?: string,"last_error"?: string | null,"locale"?: string | null,"next_attempt_at"?: string,"organization_id"?: string | null,"run_id"?: string | null,"sent_at"?: string | null,"status"?: string,"subject_key"?: string,"subject_params"?: NonNullable<Json>,"to_email"?: string | null,"to_user_id"?: string | null
                   }
                   Relationships: [
                     {

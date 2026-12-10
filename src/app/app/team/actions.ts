@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env";
+import { emailInvitation } from "@/server/invitation-email";
 import { requirePermission } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
 
@@ -15,15 +16,21 @@ export async function inviteTeamMemberAction(_prev: ActionState, form: FormData)
     .safeParse({ email: form.get("email"), role: form.get("role") });
   if (!parsed.success) return { error: "errors.validation", fieldErrors: { email: "errors.invalidEmail" } };
   const token = randomBytes(32).toString("base64url");
+  const expiresAt = new Date(Date.now() + 7 * 86_400_000);
   const supabase = await createClient();
   const { error } = await supabase.from("invitations").insert({
     organization_id: membership.organizationId, email: parsed.data.email, role: parsed.data.role,
     token_hash: createHash("sha256").update(token).digest("hex"), invited_by: user.id,
-    expires_at: new Date(Date.now() + 7 * 86_400_000).toISOString(),
+    expires_at: expiresAt.toISOString(),
   });
   if (error) return { error: "errors.generic" };
+  const link = `${publicEnv.NEXT_PUBLIC_SITE_URL}/einladung/${token}`;
+  const emailed = await emailInvitation({
+    organizationId: membership.organizationId, organizationName: membership.organizationName,
+    email: parsed.data.email, link, expiresAt, kind: "team",
+  });
   revalidatePath("/app/team");
-  return { ok: true, data: { link: `${publicEnv.NEXT_PUBLIC_SITE_URL}/einladung/${token}` } };
+  return { ok: true, data: { link, emailedTo: emailed ? parsed.data.email : "" } };
 }
 
 export async function revokeInvitationAction(form: FormData) {

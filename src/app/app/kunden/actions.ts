@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env";
+import { emailInvitation } from "@/server/invitation-email";
 import { parseCsv } from "@/lib/csv";
 import { CLIENT_STATUSES, clientSchema } from "@/lib/validation/clients";
 import { requirePermission, requireStaff } from "@/server/auth";
@@ -119,6 +120,7 @@ export async function inviteClientAction(_prev: ActionState, form: FormData): Pr
     .eq("client_id", clientId).is("accepted_at", null).is("revoked_at", null);
 
   const token = randomBytes(32).toString("base64url");
+  const expiresAt = new Date(Date.now() + 7 * 86_400_000);
   const { error } = await supabase.from("invitations").insert({
     organization_id: membership.organizationId,
     email: client.email,
@@ -126,11 +128,16 @@ export async function inviteClientAction(_prev: ActionState, form: FormData): Pr
     client_id: clientId,
     token_hash: createHash("sha256").update(token).digest("hex"),
     invited_by: user.id,
-    expires_at: new Date(Date.now() + 7 * 86_400_000).toISOString(),
+    expires_at: expiresAt.toISOString(),
   });
   if (error) return { error: "errors.generic" };
+  const link = `${publicEnv.NEXT_PUBLIC_SITE_URL}/einladung/${token}`;
+  const emailed = await emailInvitation({
+    organizationId: membership.organizationId, organizationName: membership.organizationName,
+    email: client.email, link, expiresAt, kind: "client",
+  });
   revalidatePath(`/app/kunden/${clientId}`);
-  return { ok: true, data: { link: `${publicEnv.NEXT_PUBLIC_SITE_URL}/einladung/${token}` } };
+  return { ok: true, data: { link, emailedTo: emailed ? client.email : "" } };
 }
 
 const csvRow = z.object({

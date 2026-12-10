@@ -314,6 +314,7 @@ export const de = {
       invalidMember: "Dieses Teammitglied kann den Kunden nicht betreuen.",
     },
     inviteEmailNotice: "Der E-Mail-Versand ist noch nicht konfiguriert. Teile den Link bitte selbst.",
+    inviteEmailed: "Die Einladung wurde per E-Mail an {email} gesendet. Du kannst den Link zusätzlich selbst teilen.",
     noEmail: "Für eine Einladung wird eine E-Mail-Adresse benötigt.",
     linked: "Mit App-Konto verbunden",
     notLinked: "Noch kein App-Konto",
@@ -2212,6 +2213,11 @@ export const de = {
     support: {
       subject: "Neue Antwort auf deine Support-Anfrage",
       body: "Hallo,\n\nes gibt eine neue Antwort auf deine Support-Anfrage. Du kannst sie hier lesen:\n{url}",
+    },
+    invitation: {
+      subject: "Einladung von {organization}",
+      bodyClient: "Hallo,\n\n{organization} lädt dich zur Coaching-App {product} ein. Über diesen persönlichen Link erstellst du dein Konto:\n{url}\n\nDer Link ist bis {date} gültig und nur für dich bestimmt. Wenn du diese Einladung nicht erwartet hast, kannst du die E-Mail ignorieren.",
+      bodyTeam: "Hallo,\n\n{organization} lädt dich ins Team auf {product} ein. Über diesen persönlichen Link nimmst du die Einladung an:\n{url}\n\nDer Link ist bis {date} gültig und nur für dich bestimmt. Wenn du diese Einladung nicht erwartet hast, kannst du die E-Mail ignorieren.",
     },
     automation: {
       subject: "Neue Nachricht von {organization}",

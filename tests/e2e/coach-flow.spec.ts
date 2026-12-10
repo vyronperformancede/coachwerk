@@ -86,6 +86,10 @@ test("Kunde anlegen, Notiz, Aufgabe und Einladung", async ({ page }, info) => {
   inviteLink = await linkInput.inputValue();
   expect(inviteLink).toContain("/einladung/");
   await expect(page.getByAltText("QR-Code mit dem Einladungslink")).toBeVisible();
+  // Einladung zusätzlich per E-Mail (lokal Mailpit): generischer Betreff, gleicher Link
+  await expect(page.getByText(`Die Einladung wurde per E-Mail an ${clientEmail} gesendet.`, { exact: false })).toBeVisible();
+  const inviteMail = await findMail(clientEmail, "Einladung von");
+  expect(inviteMail.text).toContain(inviteLink);
 
   await page.goto("/app/kunden?q=Erika");
   await expect(page.getByRole("link", { name: /Erika Beispiel/ })).toBeVisible();

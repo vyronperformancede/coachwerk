@@ -18,7 +18,7 @@ export function InviteMemberForm() {
       {state.ok && state.data?.link && (
         <Alert tone="success" title={t("clients.inviteLink")}>
           <span className="break-all">{state.data.link}</span>
-          <span className="mt-1 block text-xs">{t("clients.inviteEmailNotice")}</span>
+          <span className="mt-1 block text-xs">{state.data.emailedTo ? t("clients.inviteEmailed", { email: state.data.emailedTo }) : t("clients.inviteEmailNotice")}</span>
         </Alert>
       )}
       <Field label={t("clients.email")} error={fe("email")}>
