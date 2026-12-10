@@ -69,6 +69,72 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"api_keys": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"expires_at": string | null,"id": string,"key_hash": string,"last_used_at": string | null,"mode": string,"name": string,"organization_id": string,"prefix": string,"rate_limit_per_min": number,"revoked_at": string | null,"scopes": (string)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"expires_at"?: string | null,"id"?: string,"key_hash": string,"last_used_at"?: string | null,"mode": string,"name": string,"organization_id": string,"prefix": string,"rate_limit_per_min"?: number,"revoked_at"?: string | null,"scopes": (string)[]
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"expires_at"?: string | null,"id"?: string,"key_hash"?: string,"last_used_at"?: string | null,"mode"?: string,"name"?: string,"organization_id"?: string,"prefix"?: string,"rate_limit_per_min"?: number,"revoked_at"?: string | null,"scopes"?: (string)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "api_keys_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"api_rate_buckets": {
+                  Row: {
+                    "hits": number,"key_id": string,"window_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "hits"?: number,"key_id": string,"window_start": string
+                  }
+                  Update: {
+                    "hits"?: number,"key_id"?: string,"window_start"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "api_rate_buckets_key_id_fkey"
+      columns: ["key_id"]
+isOneToOne: false
+      referencedRelation: "api_keys"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"api_request_logs": {
+                  Row: {
+                    "created_at": string,"duration_ms": number | null,"id": string,"key_id": string | null,"method": string,"organization_id": string,"path": string,"status": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"duration_ms"?: number | null,"id"?: string,"key_id"?: string | null,"method": string,"organization_id": string,"path": string,"status": number
+                  }
+                  Update: {
+                    "created_at"?: string,"duration_ms"?: number | null,"id"?: string,"key_id"?: string | null,"method"?: string,"organization_id"?: string,"path"?: string,"status"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "api_request_logs_key_id_fkey"
+      columns: ["key_id"]
+isOneToOne: false
+      referencedRelation: "api_keys"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "api_request_logs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"appointment_types": {
                   Row: {
                     "archived_at": string | null,"buffer_min": number,"cancel_notice_hours": number,"client_bookable": boolean,"created_at": string,"description": string | null,"duration_min": number,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"max_days_ahead": number,"min_notice_hours": number,"name": string,"organization_id": string,"updated_at": string
@@ -3553,6 +3619,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"webhook_deliveries": {
+                  Row: {
+                    "attempts": number,"claimed_at": string | null,"created_at": string,"delivered_at": string | null,"endpoint_id": string,"event_type": string,"id": string,"last_error": string | null,"next_attempt_at": string,"organization_id": string,"payload": NonNullable<Json>,"response_status": number | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"claimed_at"?: string | null,"created_at"?: string,"delivered_at"?: string | null,"endpoint_id": string,"event_type": string,"id"?: string,"last_error"?: string | null,"next_attempt_at"?: string,"organization_id": string,"payload": NonNullable<Json>,"response_status"?: number | null,"status"?: string
+                  }
+                  Update: {
+                    "attempts"?: number,"claimed_at"?: string | null,"created_at"?: string,"delivered_at"?: string | null,"endpoint_id"?: string,"event_type"?: string,"id"?: string,"last_error"?: string | null,"next_attempt_at"?: string,"organization_id"?: string,"payload"?: NonNullable<Json>,"response_status"?: number | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "webhook_deliveries_endpoint_id_fkey"
+      columns: ["endpoint_id"]
+isOneToOne: false
+      referencedRelation: "webhook_endpoints"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "webhook_deliveries_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"webhook_endpoints": {
+                  Row: {
+                    "consecutive_failures": number,"created_at": string,"created_by": string | null,"description": string | null,"disabled_reason": string | null,"enabled": boolean,"events": (string)[],"id": string,"mode": string,"organization_id": string,"secret": string,"updated_at": string,"url": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "consecutive_failures"?: number,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"disabled_reason"?: string | null,"enabled"?: boolean,"events": (string)[],"id"?: string,"mode"?: string,"organization_id": string,"secret": string,"updated_at"?: string,"url": string
+                  }
+                  Update: {
+                    "consecutive_failures"?: number,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"disabled_reason"?: string | null,"enabled"?: boolean,"events"?: (string)[],"id"?: string,"mode"?: string,"organization_id"?: string,"secret"?: string,"updated_at"?: string,"url"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "webhook_endpoints_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"workout_days": {
                   Row: {
                     "day_index": number,"id": string,"is_rest": boolean,"name": string | null,"notes": string | null,"organization_id": string,"week_id": string
@@ -3813,6 +3925,14 @@ isOneToOne: false
 "admin_system_status":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"api_authenticate":
+{ Args: { "p_hash": string }; Returns: {
+              "allowed": boolean,"hits": number,"key_id": string,"mode": string,"organization_id": string,"rate_limit": number,"reason": string,"scopes": (string)[]
+            }[]
+                           },
+"api_can_activate_client":
+{ Args: { "p_org": string }; Returns: boolean
+                           },
 "audit_client_export":
 { Args: { "p_client": string }; Returns: undefined
                            },
@@ -3853,6 +3973,11 @@ isOneToOne: false
 "claim_stale_pending_files":
 { Args: { "p_limit"?: number }; Returns: {
               "bucket": string,"id": string,"path": string
+            }[]
+                           },
+"claim_webhook_deliveries":
+{ Args: { "p_limit"?: number }; Returns: {
+              "attempts": number,"event_type": string,"id": string,"payload": Json,"secret": string,"url": string
             }[]
                            },
 "client_cancel_appointment":
@@ -3939,6 +4064,9 @@ isOneToOne: false
                            },
 "estimate_1rm":
 { Args: { "p_reps": number,"p_weight": number }; Returns: number
+                           },
+"finish_webhook_delivery":
+{ Args: { "p_error": string,"p_id": string,"p_ok": boolean,"p_status": number }; Returns: undefined
                            },
 "generate_due_checkins":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -4043,6 +4171,9 @@ isOneToOne: false
 "publish_program_version":
 { Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
                            },
+"purge_api_data":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "purge_import_jobs":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -4090,6 +4221,9 @@ isOneToOne: false
                            },
 "send_contract":
 { Args: { "p_body": string,"p_contract": string }; Returns: string
+                           },
+"send_webhook_test":
+{ Args: { "p_endpoint": string }; Returns: string
                            },
 "set_conversation_muted":
 { Args: { "p_conv": string,"p_muted": boolean }; Returns: undefined

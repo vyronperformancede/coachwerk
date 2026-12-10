@@ -185,6 +185,7 @@ export const de = {
     workout: "Training",
     payments: "Zahlungen",
     automations: "Automatisierungen",
+    integrations: "API & Webhooks",
     reports: "Statistiken",
     privacyRequests: "Datenschutz",
     support: "Support",

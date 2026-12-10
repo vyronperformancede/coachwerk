@@ -2,6 +2,7 @@ import "server-only";
 import { createServiceClient } from "@/lib/supabase/server";
 import { sendOutbox } from "@/server/email";
 import { sendPushOutbox } from "@/server/push";
+import { deliverWebhooks } from "@/server/webhooks";
 
 /**
  * Zentraler Systemjob (alle 5–15 Minuten per Cron aufrufen):
@@ -21,6 +22,8 @@ export async function runScheduledJobs() {
   await step("automations", async () => { const r = await db.rpc("process_automation_runs", { p_limit: 500 }); return r.error ? "error" : r.data; });
   await step("challenges", async () => { const r = await db.rpc("process_challenges"); return r.error ? "error" : r.data; });
   await step("importPurge", async () => { const r = await db.rpc("purge_import_jobs"); return r.error ? "error" : r.data; });
+  await step("webhooks", () => deliverWebhooks(100));
+  await step("apiPurge", async () => { const r = await db.rpc("purge_api_data"); return r.error ? "error" : r.data; });
   await step("emails", () => sendOutbox(50));
   await step("push", () => sendPushOutbox(200));
   await step("retention", async () => { const r = await db.rpc("run_retention"); return r.error ? "error" : r.data; });

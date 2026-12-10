@@ -41,6 +41,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/import", label: "nav.dataImport", icon: "FileUp", permission: "clients.manage" },
   { href: "/app/statistiken", label: "nav.reports", icon: "BarChart3", permission: "reports.view", feature: "analytics" },
   { href: "/app/automatisierungen", label: "nav.automations", icon: "Workflow", permission: "automations.manage", feature: "automations" },
+  { href: "/app/integrationen", label: "nav.integrations", icon: "Webhook", permission: "organization.manage", feature: "integrations" },
   { href: "/app/team", label: "nav.team", icon: "UsersRound", permission: "team.view" },
   { href: "/app/datenschutz", label: "nav.privacyRequests", icon: "ShieldCheck", permission: "privacy.manage" },
   { href: "/app/support", label: "nav.support", icon: "LifeBuoy" },
