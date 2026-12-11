@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { unsubscribePushBeforeLogout } from "@/components/pwa/push-toggle";
 import { ArrowLeft, BarChart3, Building2, Lock, ScrollText, Bell, BookOpen, Workflow, CreditCard, Wallet, FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, LifeBuoy, TrendingUp, UserPlus, Users, UsersRound, X, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -9,17 +9,78 @@ import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
 import type { NavItem } from "./nav-config";
+import type { MessageKey } from "@/i18n/translate";
 import { brand } from "@/config/brand";
 
 const icons = { ArrowLeft, BarChart3, Building2, Lock, ScrollText, BookOpen, CreditCard, Wallet, Workflow, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, LifeBuoy, UserPlus, Users, UsersRound, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart } as const;
 
+/** Upgrade-Hinweis für gesperrte Menüpunkte (Tarif nicht enthalten). Gibt nichts frei – nur Information und Link. */
+function UpgradeDialog({ item, onClose, onNavigate }: { item: NavItem; onClose: () => void; onNavigate?: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const { t } = useT();
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+  const lock = item.locked!;
+  const feature = t(item.label);
+  return (
+    <dialog ref={ref} onClose={onClose} aria-labelledby="upgrade-title" aria-describedby="upgrade-body" data-testid="upgrade-dialog"
+      onClick={(e) => { if (e.target === e.currentTarget) ref.current?.close(); }}
+      className="m-auto w-[min(440px,calc(100vw-2rem))] rounded-xl border border-gold/40 bg-surface p-0 text-fg backdrop:bg-black/70">
+      <div className="space-y-4 p-6">
+        <div className="flex items-start justify-between gap-3">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-bg-2 text-gold">
+            <Lock className="size-5" aria-hidden />
+          </span>
+          <button type="button" onClick={() => ref.current?.close()} className="-mr-2 -mt-2 flex size-11 items-center justify-center rounded-lg text-fg-2 hover:bg-surface-2 hover:text-fg" aria-label={t("common.close")}>
+            <X className="size-5" aria-hidden />
+          </button>
+        </div>
+        <h2 id="upgrade-title" className="text-lg font-semibold">{t("upgradeHint.title", { feature })}</h2>
+        <p id="upgrade-body" className="text-sm text-fg-2">{t("upgradeHint.body", { plan: lock.planName })}</p>
+        <p className="rounded-lg border border-line bg-bg-2 px-3 py-2 text-sm">
+          <span className="text-fg-2">{t("upgradeHint.includes", { plan: lock.planName })}</span>{" "}
+          <span className="text-fg">{t(`billing.features.${lock.feature}` as MessageKey)}</span>
+        </p>
+        {lock.canUpgrade ? (
+          <Link href={`/app/einstellungen/abo?funktion=${encodeURIComponent(lock.feature)}`}
+            onClick={() => { ref.current?.close(); onNavigate?.(); }}
+            className="flex min-h-11 w-full items-center justify-center rounded-lg bg-gold px-4 text-sm font-semibold text-on-gold hover:opacity-90">
+            {t("upgradeHint.cta")}
+          </Link>
+        ) : (
+          <p className="text-sm text-fg-2">{t("upgradeHint.askOwner")}</p>
+        )}
+      </div>
+    </dialog>
+  );
+}
+
 function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => void }) {
   const pathname = usePathname();
   const { t } = useT();
+  const [upgrade, setUpgrade] = useState<NavItem | null>(null);
   return (
+    <>
     <ul className="space-y-0.5">
       {items.map((item) => {
         const Icon = icons[item.icon as keyof typeof icons] ?? LayoutDashboard;
+        if (item.locked) {
+          return (
+            <li key={item.href}>
+              <button type="button" onClick={() => setUpgrade(item)} data-locked={item.locked.feature}
+                aria-haspopup="dialog" aria-label={`${t(item.label)} – ${t("upgradeHint.locked", { plan: item.locked.planName })}`}
+                className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-fg-3 transition-colors hover:bg-surface hover:text-fg-2">
+                <Icon className="size-[18px]" aria-hidden />
+                <span className="min-w-0 flex-1 truncate">{t(item.label)}</span>
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold" title={item.locked.planName} aria-hidden>
+                  <Lock className="size-3" />
+                </span>
+              </button>
+            </li>
+          );
+        }
         const root = item.href === "/app" || item.href === "/kunde";
         const active = root ? pathname === item.href : pathname.startsWith(item.href);
         return (
@@ -42,6 +103,8 @@ function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => 
         );
       })}
     </ul>
+    {upgrade && <UpgradeDialog item={upgrade} onClose={() => setUpgrade(null)} onNavigate={onNavigate} />}
+    </>
   );
 }
 
@@ -52,7 +115,7 @@ const immersive = (path: string) => path.startsWith("/kunde/training/session") |
 function BottomBar({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   const { t } = useT();
-  const shown = items.filter((i) => i.bottom).slice(0, 5);
+  const shown = items.filter((i) => i.bottom && !i.locked).slice(0, 5);
   if (shown.length === 0 || immersive(pathname)) return null;
   return (
     <nav aria-label={t("client.quick")} className="print:!hidden fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" data-testid="bottom-nav">
@@ -99,7 +162,7 @@ export function AppShell({
   const [open, setOpen] = useState(false);
   const { t } = useT();
   const pathname = usePathname();
-  const hasBottom = items.some((i) => i.bottom) && !immersive(pathname);
+  const hasBottom = items.some((i) => i.bottom && !i.locked) && !immersive(pathname);
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="px-4 pb-4 pt-5">
