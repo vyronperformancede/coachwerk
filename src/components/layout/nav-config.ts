@@ -10,6 +10,11 @@ export interface NavItem {
   feature?: string;
   /** Auf Smartphones zusätzlich in der unteren Navigationsleiste (max. 5). */
   bottom?: boolean;
+  /**
+   * Im Tarif nicht enthalten: Menüpunkt bleibt sichtbar, ist aber gesperrt und öffnet einen Upgrade-Hinweis.
+   * Die Durchsetzung bleibt serverseitig (requireFeature) und per RLS unverändert.
+   */
+  locked?: { feature: string; planName: string; canUpgrade: boolean };
   /** Zähler-Badge (z. B. ungelesene Nachrichten), wird im Layout gesetzt. */
   badge?: number;
 }

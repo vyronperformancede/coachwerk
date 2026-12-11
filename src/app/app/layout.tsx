@@ -5,21 +5,31 @@ import { SystemNoticeGate } from "@/components/layout/system-notice";
 import { SubscriptionBanner } from "@/components/billing/subscription-banner";
 import { getProfile, isSuperAdmin, requireStaff } from "@/server/auth";
 import { loadUnreadTotal } from "@/server/messaging";
-import { loadEntitlements } from "@/server/billing";
+import { loadEntitlements, loadPlans } from "@/server/billing";
+import { requiredPlanFor } from "@/lib/plan-features";
+import type { NavItem } from "@/components/layout/nav-config";
 import { loadUnreadNotificationCount } from "@/server/notifications";
 
 export default async function CoachLayout({ children }: LayoutProps<"/app">) {
   const { user, membership, permissions } = await requireStaff();
-  const [profile, unread, ent, notes] = await Promise.all([
+  const [profile, unread, ent, notes, plans] = await Promise.all([
     getProfile(),
     permissions.has("messages.use") ? loadUnreadTotal() : Promise.resolve(0),
     loadEntitlements(membership.organizationId),
     loadUnreadNotificationCount(),
+    loadPlans(),
   ]);
   const features = new Set(ent?.features ?? []);
+  const canUpgrade = permissions.has("billing.manage");
+  // Nicht enthaltene Module bleiben sichtbar (gesperrt, mit Tarifhinweis), sofern ein Tarif sie enthält.
+  // Ohne Berechtigung bleibt der Menüpunkt wie bisher ausgeblendet.
   const items = coachNav
-    .filter((i) => (!i.permission || permissions.has(i.permission)) && (!i.feature || features.has(i.feature)))
-    .map((i) => (i.href === "/app/nachrichten" ? { ...i, badge: unread } : i));
+    .filter((i) => !i.permission || permissions.has(i.permission))
+    .flatMap((i): NavItem[] => {
+      if (!i.feature || features.has(i.feature)) return [i.href === "/app/nachrichten" ? { ...i, badge: unread } : i];
+      const plan = requiredPlanFor(i.feature, plans);
+      return plan ? [{ ...i, locked: { feature: i.feature, planName: plan.name, canUpgrade } }] : [];
+    });
   if (await isSuperAdmin()) items.push({ href: "/admin", label: "nav.admin", icon: "ShieldCheck" });
   return (
     <>

@@ -13,6 +13,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ButtonLink } from "@/components/ui/button";
 import { pricesVisible, verifyStripePrice } from "@/server/plan-prices";
 import { yearlySavingMonths } from "@/lib/plan-pricing";
+import { requiredPlanFor } from "@/lib/plan-features";
 
 export const metadata: Metadata = { title: "Abo & Tarif" };
 
@@ -68,7 +69,14 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
       <PageHeader title={t("billing.title")} description={t("billing.subtitle")} />
       {sp.checkout === "erfolg" && <Alert tone="success">{t("billing.checkoutSuccess")}</Alert>}
       {sp.checkout === "abgebrochen" && <Alert tone="info">{t("billing.checkoutCancelled")}</Alert>}
-      {feature && <Alert tone="warning" title={t("billing.featureLocked")}>{t(`billing.features.${feature}` as MessageKey)}</Alert>}
+      {feature && (() => {
+        const needed = requiredPlanFor(feature, plans);
+        return (
+          <Alert tone="warning" title={t("billing.featureLocked")}>
+            {t(`billing.features.${feature}` as MessageKey)}{needed ? ` · ${t("upgradeHint.availableFrom", { plan: needed.name })}` : ""}
+          </Alert>
+        );
+      })()}
       {!cfg.configured && <Alert tone="info">{t("billing.notConfiguredInfo")}</Alert>}
       {cfg.configured && !cfg.allowLive && <Alert tone="info">{t("billing.testMode")}</Alert>}
 
