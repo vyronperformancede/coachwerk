@@ -81,7 +81,10 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
               <Badge tone={statusTone[status] ?? "neutral"}>{t(`billing.statuses.${status}` as MessageKey)}</Badge>
             </div>
             {status === "trialing" && ent?.trialEnd && <p className="text-sm text-fg-2">{t("billing.trialEnds", { date: formatDate(ent.trialEnd, locale) })}</p>}
-            {status !== "trialing" && ent?.currentPeriodEnd && (
+            {ent?.manualGrant && status === "active" && (
+              <p className="text-sm text-fg-2">{ent.manualUntil ? t("billing.manualGrantUntil", { date: formatDate(new Date(new Date(ent.manualUntil).getTime() - 1000).toISOString(), locale) }) : t("billing.manualGrant")}</p>
+            )}
+            {status !== "trialing" && !ent?.manualGrant && ent?.currentPeriodEnd && (
               <p className="text-sm text-fg-2">{t(ent.cancelAtPeriodEnd ? "billing.endsOn" : "billing.renewsOn", { date: formatDate(ent.currentPeriodEnd, locale) })}</p>
             )}
             <p className="text-sm text-fg-2">{t("billing.portalHint")}</p>

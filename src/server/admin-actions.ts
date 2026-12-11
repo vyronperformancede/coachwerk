@@ -111,6 +111,57 @@ export async function saveOverridesAction(_prev: ActionState, form: FormData): P
   return { ok: true, message: "admin.orgs.overridesSaved" };
 }
 
+// ---------------------------------------------------------------------
+// Tarif ohne Stripe vergeben / Testphase verlängern (nur Super-Admin, Begründung Pflicht, Audit-Log in der DB)
+// ---------------------------------------------------------------------
+function billingAdminError(message?: string) {
+  const m = message ?? "";
+  if (m.includes("stripe_subscription_active")) return "admin.grants.errors.stripe";
+  if (m.includes("not_trialing")) return "admin.grants.errors.notTrialing";
+  if (m.includes("invalid_date")) return "admin.grants.errors.date";
+  if (m.includes("no_grant")) return "admin.grants.errors.noGrant";
+  return adminError(m);
+}
+const reasonError = (issues: { path: PropertyKey[] }[]) => (issues.some((i) => i.path[0] === "reason") ? "admin.errors.reason" : "errors.validation");
+
+export async function grantPlanAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.object({
+    org: z.uuid(), plan: z.string().regex(/^[a-z0-9_]{2,40}$/), reason: reasonSchema,
+    until: z.preprocess((v) => (v === "" || v == null ? null : v), z.iso.date().nullable()),
+  }).safeParse({ org: form.get("org"), plan: form.get("plan"), reason: form.get("reason"), until: form.get("until") });
+  if (!parsed.success) return { error: reasonError(parsed.error.issues) };
+  const supabase = await createClient();
+  // p_until NULL = unbefristet
+  const { error } = await supabase.rpc("admin_grant_plan", { p_org: parsed.data.org, p_plan: parsed.data.plan, p_until: parsed.data.until as string, p_reason: parsed.data.reason });
+  if (error) return { error: billingAdminError(error.message) };
+  revalidatePath("/admin/organisationen");
+  return { ok: true, message: "admin.grants.granted" };
+}
+
+export async function extendTrialAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.object({ org: z.uuid(), days: z.coerce.number().int().min(1).max(365), reason: reasonSchema })
+    .safeParse({ org: form.get("org"), days: form.get("days"), reason: form.get("reason") });
+  if (!parsed.success) return { error: reasonError(parsed.error.issues) };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_extend_trial", { p_org: parsed.data.org, p_days: parsed.data.days, p_reason: parsed.data.reason });
+  if (error) return { error: billingAdminError(error.message) };
+  revalidatePath("/admin/organisationen");
+  return { ok: true, message: "admin.grants.extended" };
+}
+
+export async function endGrantAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.object({ org: z.uuid(), reason: reasonSchema }).safeParse({ org: form.get("org"), reason: form.get("reason") });
+  if (!parsed.success) return { error: "admin.errors.reason" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_end_grant", { p_org: parsed.data.org, p_reason: parsed.data.reason });
+  if (error) return { error: billingAdminError(error.message) };
+  revalidatePath("/admin/organisationen");
+  return { ok: true, message: "admin.grants.ended" };
+}
+
 export async function setUserLockAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   await requireSuperAdmin();
   const parsed = z.object({ user: z.uuid(), locked: z.enum(["1", "0"]), reason: reasonSchema })

@@ -4007,14 +4007,14 @@ isOneToOne: false
                   ]
                 },"subscriptions": {
                   Row: {
-                    "cancel_at_period_end": boolean,"canceled_at": string | null,"created_at": string,"current_period_end": string | null,"id": string,"interval": Database["public"]['Enums']["plan_interval"] | null,"organization_id": string,"plan_id": string,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created": string | null,"stripe_price_id": string | null,"stripe_subscription_id": string | null,"trial_end": string | null,"updated_at": string
+                    "cancel_at_period_end": boolean,"canceled_at": string | null,"created_at": string,"current_period_end": string | null,"id": string,"interval": Database["public"]['Enums']["plan_interval"] | null,"manual_grant": boolean,"manual_note": string | null,"manual_until": string | null,"organization_id": string,"plan_id": string,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created": string | null,"stripe_price_id": string | null,"stripe_subscription_id": string | null,"trial_end": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"organization_id": string,"plan_id": string,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
+                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"manual_grant"?: boolean,"manual_note"?: string | null,"manual_until"?: string | null,"organization_id": string,"plan_id": string,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"organization_id"?: string,"plan_id"?: string,"status"?: Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
+                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"manual_grant"?: boolean,"manual_note"?: string | null,"manual_until"?: string | null,"organization_id"?: string,"plan_id"?: string,"status"?: Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -4599,6 +4599,15 @@ isOneToOne: false
                            },
 "add_conversation_members":
 { Args: { "p_client_ids": (string)[],"p_conv": string,"p_staff_ids": (string)[] }; Returns: undefined
+                           },
+"admin_end_grant":
+{ Args: { "p_org": string,"p_reason": string }; Returns: undefined
+                           },
+"admin_extend_trial":
+{ Args: { "p_days": number,"p_org": string,"p_reason": string }; Returns: undefined
+                           },
+"admin_grant_plan":
+{ Args: { "p_org": string,"p_plan": string,"p_reason": string,"p_until": string }; Returns: undefined
                            },
 "admin_list_organizations":
 { Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string }; Returns: Json
