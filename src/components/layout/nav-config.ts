@@ -12,11 +12,13 @@ export interface NavItem {
   bottom?: boolean;
   /** Kunden-App: auch im persönlichen Bereich eines Selbst-Trackers (ohne Coach) sichtbar. */
   personal?: boolean;
+  /** Kunden-App: nur im persönlichen Bereich sichtbar (z. B. eigenes Abo). */
+  personalOnly?: boolean;
   /**
    * Im Tarif nicht enthalten: Menüpunkt bleibt sichtbar, ist aber gesperrt und öffnet einen Upgrade-Hinweis.
    * Die Durchsetzung bleibt serverseitig (requireFeature) und per RLS unverändert.
    */
-  locked?: { feature: string; planName: string; canUpgrade: boolean };
+  locked?: { feature: string; planName: string; canUpgrade: boolean; href?: string };
   /** Zähler-Badge (z. B. ungelesene Nachrichten), wird im Layout gesetzt. */
   badge?: number;
 }
@@ -85,5 +87,6 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/zyklus", label: "nav.cycle", icon: "CalendarHeart", feature: "cycle_tracking" },
   { href: "/kunde/vertrag", label: "nav.contract", icon: "FileSignature", feature: "crm" },
   { href: "/kunde/zahlungen", label: "nav.payments", icon: "Wallet", feature: "payments" },
+  { href: "/kunde/abo", label: "nav.myPlan", icon: "CreditCard", personal: true, personalOnly: true },
   { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings", personal: true },
 ];

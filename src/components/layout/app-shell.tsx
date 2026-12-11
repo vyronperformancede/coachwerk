@@ -44,7 +44,7 @@ function UpgradeDialog({ item, onClose, onNavigate }: { item: NavItem; onClose: 
           <span className="text-fg">{t(`billing.features.${lock.feature}` as MessageKey)}</span>
         </p>
         {lock.canUpgrade ? (
-          <Link href={`/app/einstellungen/abo?funktion=${encodeURIComponent(lock.feature)}`}
+          <Link href={lock.href ?? `/app/einstellungen/abo?funktion=${encodeURIComponent(lock.feature)}`}
             onClick={() => { ref.current?.close(); onNavigate?.(); }}
             className="flex min-h-11 w-full items-center justify-center rounded-lg bg-gold px-4 text-sm font-semibold text-on-gold hover:opacity-90">
             {t("upgradeHint.cta")}

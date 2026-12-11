@@ -30,11 +30,13 @@ interface Props {
   params: { metric?: string; range?: string; gran?: string };
   canEdit: boolean;
   canDefine: boolean;
+  /** Persönlicher Bereich ohne Tariffunktion „Fortschrittsfotos“: Upload gesperrt, Hinweis auf das Abo. */
+  photosLocked?: boolean;
 }
 
 const GRANS: Granularity[] = ["day", "week", "month", "year"];
 
-export async function ProgressView({ clientId, orgId, mode, basePath, reportPath, params, canEdit, canDefine }: Props) {
+export async function ProgressView({ clientId, orgId, mode, basePath, reportPath, params, canEdit, canDefine, photosLocked = false }: Props) {
   const { t, locale } = await getT();
   const supabase = await createClient();
   const profile = await getProfile();
@@ -197,7 +199,9 @@ export async function ProgressView({ clientId, orgId, mode, basePath, reportPath
       <Card>
         <CardHeader title={t("progress.photos.title")} description={t("progress.photos.private")} />
         <CardBody className="space-y-5">
-          {mode === "client" && <PhotoUpload today={today} />}
+          {mode === "client" && (photosLocked
+            ? <p className="text-sm text-fg-2"><Link href="/kunde/abo?funktion=progress_photos" className="text-gold underline underline-offset-2">{t("consumerBilling.photosLocked")}</Link></p>
+            : <PhotoUpload today={today} />)}
           {!photos.length ? <p className="text-sm text-fg-3">{t("progress.photos.empty")}</p> : (
             <>
               <PhotoCompare photos={photos.map((p) => ({ file_id: p.file_id, view: p.view, date: p.date, label: p.label ?? "" }))} formatDate={dateMap} />

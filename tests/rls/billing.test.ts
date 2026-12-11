@@ -22,10 +22,10 @@ beforeAll(async () => {
 
 describe("Tarife", () => {
   it("öffentlich lesbar, freigegebene Standardpreise ohne Stripe-Zuordnung, nur Super-Admin ändert", async () => {
-    const plans = await anon().from("subscription_plans").select("key, max_active_clients").order("sort");
+    const plans = await anon().from("subscription_plans").select("key, max_active_clients").eq("audience", "coach").order("sort");
     expect(plans.data?.map((p) => p.key)).toEqual(["starter", "professional", "business", "enterprise"]);
     expect(plans.data?.[0].max_active_clients).toBe(5);
-    const prices = await anon().from("plan_prices").select("amount_cents, stripe_price_id");
+    const prices = await anon().from("plan_prices").select("amount_cents, stripe_price_id, subscription_plans!inner(audience)").eq("subscription_plans.audience", "coach");
     expect(prices.data!.length).toBe(6);
     // Beträge aus der Migration 20261211001800; Stripe-IDs ordnet erst `pnpm billing:stripe-sync` zu
     expect(prices.data!.map((p) => p.amount_cents).sort((x, y) => x! - y!)).toEqual([1999, 4999, 12999, 19990, 49990, 129990]);

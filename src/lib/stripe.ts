@@ -19,6 +19,8 @@ export function stripeConfig() {
     // Eigene Kundenportal-Konfiguration (bpc_…). Ohne Angabe nutzt Stripe die Standardkonfiguration des Kontos –
     // in einem mit anderen Produkten geteilten Konto zeigt das Portal sonst deren Titel und Links.
     portalConfiguration: /^bpc_[A-Za-z0-9]+$/.test(process.env.STRIPE_PORTAL_CONFIGURATION_ID ?? "") ? process.env.STRIPE_PORTAL_CONFIGURATION_ID! : undefined,
+    // Eigenes Kundenportal für Nutzer-Abos (Tarifwechsel nur zwischen Nutzer-Tarifen); optional
+    consumerPortalConfiguration: /^bpc_[A-Za-z0-9]+$/.test(process.env.STRIPE_CONSUMER_PORTAL_CONFIGURATION_ID ?? "") ? process.env.STRIPE_CONSUMER_PORTAL_CONFIGURATION_ID! : undefined,
   };
 }
 

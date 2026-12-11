@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Nutzer-Abos, Stufe 2 (2026-12-11)
+
+### Neu
+- Drei Abos für Selbst-Tracker: Basic, Plus und Premium (Preise folgen nach Freigabe)
+- 7 Tage kostenlos testen im Umfang von Basic, ohne Zahlungsdaten
+- Seite „Mein Abo“ mit Vergleich, Abschluss und Verwaltung; gesperrte Bereiche zeigen, welches Abo sie enthält
+- Nach Ablauf bleiben alle Daten sichtbar und exportierbar, nur neue Einträge sind gesperrt
+
 ## [Unreleased] – Selbst-Tracker, Stufe 1 (2026-12-11)
 
 ### Neu

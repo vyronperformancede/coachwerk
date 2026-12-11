@@ -4,7 +4,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { requireSuperAdmin } from "@/server/auth";
-import { FEATURES } from "@/server/billing";
+import { CONSUMER_FEATURES, FEATURES } from "@/server/billing";
 import type { ActionState } from "@/lib/action-state";
 
 const optInt = (min: number) => z.preprocess((v) => (v === "" || v == null ? null : v), z.coerce.number().int().min(min).max(10_000_000).nullable());
@@ -27,7 +27,7 @@ const planSchema = z.object({
   sort: z.coerce.number().int().min(0).max(1000),
   is_public: z.boolean(),
   contact_sales: z.boolean(),
-  features: z.array(z.enum(FEATURES)).max(FEATURES.length),
+  features: z.array(z.enum([...FEATURES, ...CONSUMER_FEATURES])).max(FEATURES.length + CONSUMER_FEATURES.length),
   month_amount: optPrice, month_stripe: optStripePrice,
   year_amount: optPrice, year_stripe: optStripePrice,
 });
@@ -46,10 +46,17 @@ export async function savePlanAction(_prev: ActionState, form: FormData): Promis
     if (!d.contact_sales) return { error: "admin.errors.priceNeedsId" };
   }
   const supabase = await createClient();
+  // Funktionen je Tarif-Gruppe: Nutzer-Tarife nur Nutzer-Funktionen, Coach-Tarife immer mit Grundfunktionen
+  const { data: current } = await supabase.from("subscription_plans").select("audience").eq("id", d.id).maybeSingle();
+  if (!current) return { error: "errors.generic" };
+  const consumer = current.audience === "consumer";
+  const features = consumer
+    ? d.features.filter((f): f is (typeof CONSUMER_FEATURES)[number] => (CONSUMER_FEATURES as readonly string[]).includes(f))
+    : ["core", ...d.features.filter((f) => (FEATURES as readonly string[]).includes(f))];
   const { error } = await supabase.from("subscription_plans").update({
     name: d.name, description: d.description, max_active_clients: d.max_active_clients, max_staff: d.max_staff, storage_mb: d.storage_mb,
     video_storage_mb: d.video_storage_mb, ai_requests_month: d.ai_requests_month, api_requests_day: d.api_requests_day,
-    sort: d.sort, is_public: d.is_public, contact_sales: d.contact_sales, features: Array.from(new Set(["core", ...d.features])),
+    sort: d.sort, is_public: d.is_public, contact_sales: consumer ? false : d.contact_sales, features: Array.from(new Set<string>(features)),
   }).eq("id", d.id);
   if (error) return { error: "errors.generic" };
   if (!d.contact_sales) {

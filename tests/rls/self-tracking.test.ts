@@ -78,7 +78,7 @@ describe("Persönlicher Bereich", () => {
   let orgA: string;
   let clientA: string;
 
-  it("wird idempotent mit Kundenakte und Kundenrolle angelegt, ohne Coach-Testphase", async () => {
+  it("wird idempotent mit Kundenakte und Kundenrolle angelegt, mit Nutzer- statt Coach-Testphase", async () => {
     const first = await selfA.client.rpc("create_personal_workspace");
     expect(first.error).toBeNull();
     orgA = first.data as string;
@@ -93,14 +93,17 @@ describe("Persönlicher Bereich", () => {
     expect(clients).toHaveLength(1);
     expect(clients[0]).toMatchObject({ user_id: selfA.id, status: "active" });
     clientA = clients[0].id;
-    expect((await admin().from("subscriptions").select("id").eq("organization_id", orgA)).data).toEqual([]);
+    const sub = (await admin().from("subscriptions").select("status, subscription_plans(key)").eq("organization_id", orgA).single()).data!;
+    expect(sub.status).toBe("trialing");
+    expect((sub.subscription_plans as unknown as { key: string }).key).toBe("consumer_basic");
     expect((await admin().from("automations").select("id").eq("organization_id", orgA)).data).toEqual([]);
   });
 
-  it("hat vorläufige Tracking-Rechte (Ernährung) bis zu den Nutzer-Tarifen", async () => {
+  it("hat in der Testphase nur den Basic-Umfang (ohne Ernährung)", async () => {
     const { data, error } = await selfA.client.rpc("my_org_features", { p_org: orgA });
     expect(error).toBeNull();
-    expect(data).toContain("nutrition");
+    expect(data).toContain("self_tracking");
+    expect(data).not.toContain("nutrition");
   });
 
   it("Art des Bereichs ist nicht änderbar", async () => {
