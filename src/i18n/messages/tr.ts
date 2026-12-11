@@ -48,6 +48,14 @@ export const tr: Messages = {
       submit: "Giriş yap", forgot: "Şifreni mi unuttun?", noAccount: "Henüz hesabın yok mu?", register: "Hemen kayıt ol",
     },
     register: {
+      titleChoice: "Hesap oluştur",
+      subtitleChoice: "{product} uygulamasını nasıl kullanmak istediğini seç.",
+      accountType: "Ben …",
+      typeSelf: "Kendim takip etmek istiyorum",
+      typeSelfText: "Antrenmanımı, beslenmemi ve gelişimimi kendim için kaydetmek.",
+      typeCoach: "Koç olarak çalışmak istiyorum",
+      typeCoachText: "Danışanlarımla ilgilenmek ve koçluk işimi yönetmek.",
+      termsSelf: "Kullanım koşullarını kabul ediyorum ve gizlilik politikasını okudum.",
       title: "Koç hesabı oluştur", subtitle: "{product} ile başla ve çalışma alanını kur.",
       fullName: "Ad soyad", email: "E-posta adresi", password: "Şifre", passwordHint: "En az 10 karakter.",
       passwordConfirm: "Şifreyi tekrarla", adult: "Reşit olduğumu onaylıyorum.",
@@ -232,6 +240,10 @@ export const tr: Messages = {
     defaultOn: "Varsayılan (açık)", defaultOff: "Varsayılan (kapalı)", grant: "Verildi", deny: "Reddedildi",
   },
   settings: {
+    publicCode: {
+      title: "Kimliğin",
+      description: "Bir koç seni daha sonra yalnızca onayınla bu kimlikle ekleyebilir. Yalnızca bir koçla çalışmak istiyorsan paylaş.",
+    },
     navOrder: {
       title: "Menü sırası",
       description: "Menü öğelerinin kenar çubuğunda ve mobil menüde hangi sırayla görüneceğini seç. Yalnızca senin için geçerlidir.",
@@ -284,6 +296,7 @@ export const tr: Messages = {
     todayTraining: "Bugünkü antrenman",
     exercisesCount: "{count} egzersiz",
     restDay: "Bugün dinlenme günü.",
+    noTrainingPlanSelf: "İstediğin zaman serbest bir antrenmana başla.",
     noTrainingPlan: "Henüz antrenman planı atanmadı.",
     trainedToday: "Bugün zaten antrenman yaptın – harika iş!",
     todayNutrition: "Bugünkü beslenme",
@@ -717,9 +730,11 @@ export const tr: Messages = {
   },
   habits: {
     title: "Alışkanlıklar",
+    subtitleSelf: "Seni hedeflerine yaklaştıran küçük adımlar.",
     subtitle: "Koçluğunu destekleyen küçük adımlar.",
     panelTitle: "Alışkanlıklar",
     empty: "Henüz alışkanlık yok.",
+    selfEmpty: "Henüz alışkanlık oluşturmadın.",
     clientEmpty: "Koçun henüz senin için alışkanlık belirlemedi.",
     add: "Alışkanlık ekle",
     titleLabel: "Başlık",

@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { requireClient, requireStaff, requireUser } from "@/server/auth";
+import { getActiveMembership, requireClient, requireStaff, requireUser } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
 import { ACTIVITY_TYPES } from "@/lib/habits";
 
@@ -26,8 +26,22 @@ async function staffClient(clientId: string) {
   return { user, supabase, client: data };
 }
 
+/**
+ * Gewohnheiten pflegt der Coach; im persönlichen Bereich eines Selbst-Trackers (ohne Coach) der Nutzer selbst.
+ * RLS erzwingt dasselbe (habits_write bzw. habits_self_write).
+ */
+async function habitOwnerClient(clientId: string) {
+  const self = await getActiveMembership("client");
+  if (self?.kind === "personal") {
+    const { user, clientId: own } = await requireClient();
+    if (own !== clientId) return { user, supabase: await createClient(), client: null };
+    return { user, supabase: await createClient(), client: { id: own, organization_id: self.organizationId } };
+  }
+  return staffClient(clientId);
+}
+
 // ---------------------------------------------------------------------------
-// Coach: Gewohnheiten
+// Coach (bzw. Selbst-Tracker): Gewohnheiten
 // ---------------------------------------------------------------------------
 
 export async function saveHabitAction(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -47,7 +61,7 @@ export async function saveHabitAction(_prev: ActionState, form: FormData): Promi
   if (p.kind === "count" && !p.target) return { error: "errors.validation", fieldErrors: { target: "errors.validation" } };
   if (p.frequency === "weekly" && !p.timesPerWeek) return { error: "errors.validation", fieldErrors: { timesPerWeek: "errors.validation" } };
   if (p.end_date && p.end_date < p.start_date) return { error: "errors.validation" };
-  const { user, supabase, client } = await staffClient(p.clientId);
+  const { user, supabase, client } = await habitOwnerClient(p.clientId);
   if (!client) return { error: "errors.forbidden" };
   const { error } = await supabase.from("habits").insert({
     id: randomUUID(), organization_id: client.organization_id, client_id: client.id, title: p.title, description: p.description || null,
@@ -61,13 +75,13 @@ export async function saveHabitAction(_prev: ActionState, form: FormData): Promi
 }
 
 export async function setHabitStateAction(form: FormData) {
-  await requireStaff();
   const id = uuid.parse(form.get("id"));
   const clientId = uuid.parse(form.get("clientId"));
   const op = z.enum(["pause", "resume", "archive"]).parse(form.get("op"));
-  const supabase = await createClient();
+  const { supabase, client } = await habitOwnerClient(clientId);
+  if (!client) return;
   const now = new Date().toISOString();
-  await supabase.from("habits").update(op === "pause" ? { paused_at: now } : op === "resume" ? { paused_at: null } : { archived_at: now }).eq("id", id);
+  await supabase.from("habits").update(op === "pause" ? { paused_at: now } : op === "resume" ? { paused_at: null } : { archived_at: now }).eq("id", id).eq("client_id", client.id);
   revalidateClient(clientId);
 }
 

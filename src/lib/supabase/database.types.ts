@@ -3291,14 +3291,14 @@ isOneToOne: false
                   ]
                 },"organizations": {
                   Row: {
-                    "accent_color": string | null,"address_line1": string | null,"city": string | null,"country": string | null,"created_at": string,"created_by": string | null,"currency": string,"focus_areas": (string)[],"id": string,"is_demo": boolean,"legal_name": string | null,"locale": string,"logo_path": string | null,"name": string,"onboarding_completed_at": string | null,"onboarding_progress": NonNullable<Json>,"postal_code": string | null,"slug": string,"status": Database["public"]['Enums']["org_status"],"timezone": string,"updated_at": string,"vat_id": string | null
+                    "accent_color": string | null,"address_line1": string | null,"city": string | null,"country": string | null,"created_at": string,"created_by": string | null,"currency": string,"focus_areas": (string)[],"id": string,"is_demo": boolean,"kind": string,"legal_name": string | null,"locale": string,"logo_path": string | null,"name": string,"onboarding_completed_at": string | null,"onboarding_progress": NonNullable<Json>,"postal_code": string | null,"slug": string,"status": Database["public"]['Enums']["org_status"],"timezone": string,"updated_at": string,"vat_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "accent_color"?: string | null,"address_line1"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name": string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug": string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
+                    "accent_color"?: string | null,"address_line1"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"kind"?: string,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name": string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug": string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
                   }
                   Update: {
-                    "accent_color"?: string | null,"address_line1"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name"?: string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug"?: string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
+                    "accent_color"?: string | null,"address_line1"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"kind"?: string,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name"?: string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug"?: string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
                   }
                   Relationships: [
                     
@@ -3485,14 +3485,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "account_locked_at": string | null,"avatar_path": string | null,"created_at": string,"dashboard_widgets": (string)[] | null,"display_name": string | null,"full_name": string,"id": string,"is_adult_confirmed": boolean,"locale": string,"nav_order": (string)[] | null,"theme": string,"timezone": string,"unit_system": string,"updated_at": string
+                    "account_locked_at": string | null,"account_type": string | null,"avatar_path": string | null,"created_at": string,"dashboard_widgets": (string)[] | null,"display_name": string | null,"full_name": string,"id": string,"is_adult_confirmed": boolean,"locale": string,"nav_order": (string)[] | null,"public_code": string,"theme": string,"timezone": string,"unit_system": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "account_locked_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id": string,"is_adult_confirmed"?: boolean,"locale"?: string,"nav_order"?: (string)[] | null,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
+                    "account_locked_at"?: string | null,"account_type"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id": string,"is_adult_confirmed"?: boolean,"locale"?: string,"nav_order"?: (string)[] | null,"public_code": string,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "account_locked_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id"?: string,"is_adult_confirmed"?: boolean,"locale"?: string,"nav_order"?: (string)[] | null,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
+                    "account_locked_at"?: string | null,"account_type"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id"?: string,"is_adult_confirmed"?: boolean,"locale"?: string,"nav_order"?: (string)[] | null,"public_code"?: string,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -4762,6 +4762,9 @@ isOneToOne: false
 "create_organization":
 { Args: { "p_focus"?: (string)[],"p_locale"?: string,"p_name": string,"p_slug": string,"p_timezone"?: string }; Returns: string
                            },
+"create_personal_workspace":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "create_program_draft":
 { Args: { "p_program": string }; Returns: string
                            },
@@ -4976,6 +4979,9 @@ isOneToOne: false
                            },
 "save_program_structure":
 { Args: { "p_structure": Json,"p_version": string }; Returns: undefined
+                           },
+"self_tracking_signup_enabled":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "send_contract":
 { Args: { "p_body": string,"p_contract": string }; Returns: string

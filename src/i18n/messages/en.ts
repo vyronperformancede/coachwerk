@@ -44,6 +44,14 @@ export const en: Messages = {
       submit: "Sign in", forgot: "Forgot password?", noAccount: "No account yet?", register: "Register now",
     },
     register: {
+      titleChoice: "Create account",
+      subtitleChoice: "Choose how you want to use {product}.",
+      accountType: "I want to …",
+      typeSelf: "Track myself",
+      typeSelfText: "Record training, nutrition and progress for myself.",
+      typeCoach: "Work as a coach",
+      typeCoachText: "Look after clients and run my coaching business.",
+      termsSelf: "I accept the terms and have read the privacy policy.",
       title: "Create coach account", subtitle: "Start with {product} and set up your workspace.",
       fullName: "Full name", email: "Email address", password: "Password", passwordHint: "At least 10 characters.",
       passwordConfirm: "Repeat password", adult: "I confirm that I am of legal age.",
@@ -228,6 +236,10 @@ export const en: Messages = {
     defaultOn: "Default (on)", defaultOff: "Default (off)", grant: "Granted", deny: "Denied",
   },
   settings: {
+    publicCode: {
+      title: "Your ID",
+      description: "A coach can use this ID to link you later, only with your consent. Share it only if you want to work with a coach.",
+    },
     navOrder: {
       title: "Menu order",
       description: "Choose the order in which menu items appear in the sidebar and the mobile menu. Applies only to you.",
@@ -280,6 +292,7 @@ export const en: Messages = {
     todayTraining: "Today's workout",
     exercisesCount: "{count} exercises",
     restDay: "Today is a rest day.",
+    noTrainingPlanSelf: "Start a free workout whenever you like.",
     noTrainingPlan: "No training plan assigned yet.",
     trainedToday: "Already trained today – great work!",
     todayNutrition: "Today's nutrition",
@@ -713,9 +726,11 @@ export const en: Messages = {
   },
   habits: {
     title: "Habits",
+    subtitleSelf: "Small steps that bring you closer to your goals.",
     subtitle: "Small steps that support your coaching.",
     panelTitle: "Habits",
     empty: "No habits yet.",
+    selfEmpty: "You have not created any habits yet.",
     clientEmpty: "Your coach has not set up any habits for you yet.",
     add: "Add habit",
     titleLabel: "Title",

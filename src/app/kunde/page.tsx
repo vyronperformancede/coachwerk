@@ -67,7 +67,9 @@ export default async function ClientHome() {
     supabase.from("onboarding_forms").select("enabled").eq("organization_id", membership.organizationId).maybeSingle(),
     supabase.from("onboarding_responses").select("id").eq("client_id", me.id).maybeSingle(),
   ]);
-  const anamnesisOpen = !anamnesis && (anamnesisForm?.enabled ?? true);
+  // Persönlicher Bereich eines Selbst-Trackers: keine Coach-Hinweise (Anamnese, Pläne, Aufgaben)
+  const personal = membership.kind === "personal";
+  const anamnesisOpen = !personal && !anamnesis && (anamnesisForm?.enabled ?? true);
 
   // Ernährung heute (nur mit Tariffunktion)
   let nutrition: { planName: string | null; kcalTarget: number | null; proteinTarget: number | null; kcal: number; protein: number; count: number } | null = null;
@@ -116,7 +118,7 @@ export default async function ClientHome() {
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">{t("client.welcome", { name: firstName })}</h1>
-        <p className="mt-1 text-sm text-fg-2">{t("client.yourCoach", { org: membership.organizationName })}</p>
+        <p className="mt-1 text-sm text-fg-2">{personal ? t("client.subtitle") : t("client.yourCoach", { org: membership.organizationName })}</p>
       </div>
       <InstallHint />
 
@@ -155,7 +157,7 @@ export default async function ClientHome() {
         <CardHeader title={t("client.todayTraining")} description={plan.assignment?.workout_programs?.name ?? undefined} />
         <CardBody>
           {doneToday?.length ? <p className="mb-3 text-sm text-success">{t("client.trainedToday")}</p> : null}
-          {!plan.assignment || !plan.plan ? <p className="text-sm text-fg-2">{t("client.noTrainingPlan")}</p>
+          {!plan.assignment || !plan.plan ? <p className="text-sm text-fg-2">{t(personal ? "client.noTrainingPlanSelf" : "client.noTrainingPlan")}</p>
             : !trainable ? <p className="text-sm text-fg-2">{t("client.restDay")}</p>
             : (
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -173,7 +175,7 @@ export default async function ClientHome() {
         <Card>
           <CardHeader title={t("client.todayNutrition")} description={nutrition.planName ?? undefined} />
           <CardBody className="space-y-2 text-sm">
-            {!nutrition.planName && <p className="text-fg-2">{t("client.noNutritionPlan")}</p>}
+            {!nutrition.planName && !personal && <p className="text-fg-2">{t("client.noNutritionPlan")}</p>}
             {nutrition.count === 0 ? <p className="text-fg-2">{t("client.nothingLogged")}</p> : !hideCalories && (
               <>
                 <p>{nutrition.kcalTarget ? t("client.kcalProgress", { logged: nf(nutrition.kcal), target: nf(nutrition.kcalTarget) }) : t("client.kcalLogged", { logged: nf(nutrition.kcal) })}</p>
@@ -241,10 +243,12 @@ export default async function ClientHome() {
         )}
       </div>
 
-      <Card>
-        <CardHeader title={t("client.openTasks")} action={<Link href="/kunde/aufgaben" className="text-sm text-gold hover:underline">{t("client.allTasks")}</Link>} />
-        <CardBody>{tasks?.length ? <ClientTaskList tasks={tasks} /> : <EmptyState title={t("client.noTasks")} />}</CardBody>
-      </Card>
+      {!personal && (
+        <Card>
+          <CardHeader title={t("client.openTasks")} action={<Link href="/kunde/aufgaben" className="text-sm text-gold hover:underline">{t("client.allTasks")}</Link>} />
+          <CardBody>{tasks?.length ? <ClientTaskList tasks={tasks} /> : <EmptyState title={t("client.noTasks")} />}</CardBody>
+        </Card>
+      )}
 
       {notes && notes.length > 0 && (
         <Card>

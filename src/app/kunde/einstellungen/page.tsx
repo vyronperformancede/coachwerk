@@ -17,6 +17,7 @@ export default async function ClientSettingsPage() {
   const [profile, { clientId, membership }] = await Promise.all([getProfile(), requireClient()]);
   const { t } = await getT();
   const [code, orgSlug] = await Promise.all([loadMyReferral(clientId), loadOrgSlug(membership.organizationId)]);
+  const personal = membership.kind === "personal";
   const referralUrl = code && orgSlug ? `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/bewerbung/${orgSlug}?ref=${code}` : null;
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -24,12 +25,17 @@ export default async function ClientSettingsPage() {
       <Card><CardHeader title={t("settings.profile")} /><CardBody>
         <ProfileForm initial={{ full_name: profile?.full_name ?? "", locale: profile?.locale ?? "de", theme: profile?.theme ?? "dark", unit_system: profile?.unit_system ?? "metric" }} />
       </CardBody></Card>
+      {personal && profile?.public_code && (
+        <Card><CardHeader title={t("settings.publicCode.title")} description={t("settings.publicCode.description")} /><CardBody>
+          <code className="text-lg font-semibold tracking-wider text-gold" data-testid="public-code">{profile.public_code}</code>
+        </CardBody></Card>
+      )}
       {referralUrl && (
         <Card><CardHeader title={t("leads.referrals.clientCardTitle")} description={t("leads.referrals.clientCardText")} /><CardBody className="flex flex-wrap items-center gap-2">
           <code className="break-all text-sm text-gold">{referralUrl}</code><CopyLinkButton url={referralUrl} />
         </CardBody></Card>
       )}
-      <Card><CardHeader title={t("anamnesis.title")} description={t("anamnesis.settingsText")} action={<ButtonLink href="/kunde/anamnese" variant="secondary" size="sm">{t("anamnesis.open")}</ButtonLink>} /></Card>
+      {!personal && <Card><CardHeader title={t("anamnesis.title")} description={t("anamnesis.settingsText")} action={<ButtonLink href="/kunde/anamnese" variant="secondary" size="sm">{t("anamnesis.open")}</ButtonLink>} /></Card>}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><MfaPanel /></CardBody></Card>
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
