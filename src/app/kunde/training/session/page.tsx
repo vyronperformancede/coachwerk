@@ -5,6 +5,7 @@ import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { prescription } from "@/lib/workout/prescription";
+import { librarySlug } from "@/lib/training/muscle-images";
 import type { KnownRecords, TrackerExercise, TrackerState } from "@/lib/workout/tracker-model";
 import { requireClient } from "@/server/auth";
 import { WorkoutTracker, type PreviousPerformance } from "./tracker";
@@ -35,17 +36,19 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       const { data: planned } = plannedIds.length
         ? await supabase.from("workout_exercises").select("*").in("id", plannedIds)
         : { data: [] as never[] };
-      const { data: exInfo } = await supabase.from("exercises").select("id, measure").in("id", [...new Set((sets ?? []).map((x) => x.exercise_id).filter((x): x is string => !!x))]);
+      const { data: exInfo } = await supabase.from("exercises").select("id, measure, slug, organization_id").in("id", [...new Set((sets ?? []).map((x) => x.exercise_id).filter((x): x is string => !!x))]);
       const exercises: TrackerExercise[] = [];
       for (const row of sets ?? []) {
         let ex = exercises[row.exercise_order];
         if (!ex) {
           const p = planned?.find((x) => x.id === row.planned_exercise_id);
+          const info = exInfo?.find((x) => x.id === row.exercise_id);
           ex = exercises[row.exercise_order] = {
             key: `${row.exercise_order}-${row.exercise_id ?? row.exercise_name}`,
             exercise_id: row.exercise_id,
             name: row.exercise_name,
-            measure: exInfo?.find((x) => x.id === row.exercise_id)?.measure ?? "reps_weight",
+            measure: info?.measure ?? "reps_weight",
+            slug: info ? librarySlug(info) : null,
             planned_exercise_id: row.planned_exercise_id,
             group_key: p?.group_key ?? "",
             rest_seconds: p?.rest_seconds ?? null,
@@ -71,7 +74,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   } else if (dayId.success) {
     const { data: day } = await supabase
       .from("workout_days")
-      .select("id, name, day_index, workout_exercises(*, exercises(name_de, measure))")
+      .select("id, name, day_index, workout_exercises(*, exercises(name_de, measure, slug, organization_id))")
       .eq("id", dayId.data)
       .maybeSingle();
     if (!day) notFound();
@@ -86,6 +89,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
         });
         return {
           key: `${i}-${p.id}`, exercise_id: p.exercise_id, name: p.exercises?.name_de ?? "–", measure: p.exercises?.measure ?? "reps_weight",
+          slug: p.exercises ? librarySlug(p.exercises) : null,
           planned_exercise_id: p.id, group_key: p.group_key ?? "", rest_seconds: p.rest_seconds, target: prescription(presc, t), notes: p.notes ?? "",
           skipped: false,
           sets: [...Array.from({ length: p.warmup_sets }, () => mk("warmup")), ...Array.from({ length: p.sets }, () => mk(p.set_type))],

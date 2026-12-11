@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Pause, Play, Plus, Repeat, SkipForward, Timer, Trash2, Trophy, WifiOff } from "lucide-react";
+import { Check, Pause, PersonStanding, Play, Plus, Repeat, SkipForward, Timer, Trash2, Trophy, WifiOff } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -12,6 +12,7 @@ import { Select, Textarea } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { ExercisePicker, type PickerHit } from "@/components/training/exercise-picker";
 import { getLocalSession, putLocalSession } from "@/lib/offline/workout-store";
+import { muscleImageUrl } from "@/lib/training/muscle-images";
 import {
   activeSeconds, applyRecords, formatDuration, recordsBroken, sessionStats,
   type KnownRecords, type TrackerExercise, type TrackerSet, type TrackerState,
@@ -37,7 +38,8 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   previous: PreviousPerformance;
   records: KnownRecords;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
+  const [musclesOpen, setMusclesOpen] = useState<string | null>(null);
   const router = useRouter();
   const [state, setState] = useState<TrackerState | null>(null);
   const [missing, setMissing] = useState(false);
@@ -274,12 +276,21 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                     {ex.notes && <p className="text-xs text-fg-3">{t("workout.exerciseNote")}: {ex.notes}</p>}
                   </div>
                   <div className="flex">
+                    {muscleImageUrl(ex.slug, locale) && (
+                      <Button size="sm" variant="ghost" aria-label={t("training.muscleImageShow")} aria-expanded={musclesOpen === ex.key}
+                        onClick={() => setMusclesOpen((k) => (k === ex.key ? null : ex.key))}><PersonStanding className="size-4" aria-hidden /></Button>
+                    )}
                     <Button size="sm" variant="ghost" aria-label={t("workout.replace")} disabled={ex.sets.some((s) => s.completed)}
                       onClick={() => setPicker({ mode: "replace", key: ex.key })}><Repeat className="size-4" aria-hidden /></Button>
                     <Button size="sm" variant="ghost" aria-label={t("workout.skip")} aria-pressed={ex.skipped}
                       onClick={() => updateEx(ex.key, (e) => ({ ...e, skipped: !e.skipped }))}><SkipForward className="size-4" aria-hidden /></Button>
                   </div>
                 </div>
+                {musclesOpen === ex.key && muscleImageUrl(ex.slug, locale) && (
+                  // eslint-disable-next-line @next/next/no-img-element -- statisches, bereits optimiertes WebP
+                  <img src={muscleImageUrl(ex.slug, locale)!} alt={t("training.muscleImageAlt", { name: ex.name })} width={720} height={900}
+                    className="mx-auto mt-3 h-auto w-full max-w-xs rounded-lg border border-line" />
+                )}
                 {ex.skipped ? <p className="mt-2 text-sm text-fg-3">{t("workout.skipped")}</p> : (
                   <>
                     <div className="mt-3 grid grid-cols-[2.5rem_1fr_repeat(var(--cols),minmax(0,5rem))_3rem] items-center gap-2 text-[11px] uppercase tracking-wide text-fg-3"
@@ -375,13 +386,13 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
         search={searchExercisesForClientAction}
         onPick={(hit: PickerHit) => {
           if (picker?.mode === "replace") {
-            updateEx(picker.key, (e) => ({ ...e, exercise_id: hit.id, name: hit.name, measure: hit.measure, planned_exercise_id: e.planned_exercise_id }));
+            updateEx(picker.key, (e) => ({ ...e, exercise_id: hit.id, name: hit.name, measure: hit.measure, slug: hit.slug ?? null, planned_exercise_id: e.planned_exercise_id }));
             setPicker(null);
           } else {
             mutate((s) => ({
               ...s,
               exercises: [...s.exercises, {
-                key: crypto.randomUUID(), exercise_id: hit.id, name: hit.name, measure: hit.measure, planned_exercise_id: null, group_key: "",
+                key: crypto.randomUUID(), exercise_id: hit.id, name: hit.name, measure: hit.measure, slug: hit.slug ?? null, planned_exercise_id: null, group_key: "",
                 rest_seconds: null, target: "", notes: "", skipped: false, sets: [emptySet(), emptySet(), emptySet()],
               }].slice(0, 60),
             }));

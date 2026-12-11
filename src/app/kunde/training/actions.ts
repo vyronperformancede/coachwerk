@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { librarySlug } from "@/lib/training/muscle-images";
 import { requireClient } from "@/server/auth";
 import { workoutSyncSchema } from "@/lib/validation/training";
 import { rateLimit } from "@/lib/rate-limit";
@@ -44,7 +45,7 @@ export async function syncWorkoutAction(payload: unknown): Promise<SyncResult> {
   return { ok: true, syncedAt: Date.now() };
 }
 
-export interface ClientExerciseHit { id: string; name: string; measure: string; primary_muscle: string; equipment: string; custom: boolean }
+export interface ClientExerciseHit { id: string; name: string; measure: string; primary_muscle: string; equipment: string; custom: boolean; slug: string | null }
 
 /** Übungssuche für freies Training / Übung ersetzen (Bibliothek + Übungen der eigenen Organisation). */
 export async function searchExercisesForClientAction(query: string, muscle: string | null): Promise<ClientExerciseHit[]> {
@@ -52,12 +53,12 @@ export async function searchExercisesForClientAction(query: string, muscle: stri
   const supabase = await createClient();
   let req = supabase
     .from("exercises")
-    .select("id, name_de, primary_muscle, equipment, measure, organization_id")
+    .select("id, name_de, slug, primary_muscle, equipment, measure, organization_id")
     .is("archived_at", null)
     .or(`organization_id.is.null,organization_id.eq.${membership.organizationId}`);
   const q = query.replace(/[,()*%\\:"']/g, " ").trim().slice(0, 60);
   if (q) req = req.or(`name_de.ilike.%${q}%,name_en.ilike.%${q}%`);
   if (muscle && /^[a-z_]{2,20}$/.test(muscle)) req = req.eq("primary_muscle", muscle as "chest");
   const { data } = await req.order("name_de").limit(40);
-  return (data ?? []).map((e) => ({ id: e.id, name: e.name_de, measure: e.measure, primary_muscle: e.primary_muscle, equipment: e.equipment, custom: e.organization_id !== null }));
+  return (data ?? []).map((e) => ({ id: e.id, name: e.name_de, measure: e.measure, primary_muscle: e.primary_muscle, equipment: e.equipment, custom: e.organization_id !== null, slug: librarySlug(e) }));
 }
