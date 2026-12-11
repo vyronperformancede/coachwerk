@@ -984,7 +984,7 @@ test("Abo & Tarif: Testphase, Nutzung, freigegebene Tarife, Admin gesperrt", asy
   await page.getByRole("link", { name: "Abo & Tarif verwalten" }).click();
   await expect(page).toHaveURL(/\/app\/einstellungen\/abo$/);
   await expect(page.locator("#main").getByText("Testphase", { exact: true })).toBeVisible();
-  await expect(page.getByText(/Testphase endet am/)).toBeVisible();
+  await expect(page.getByText(/^Testphase endet am/)).toBeVisible();
   await expect(page.getByRole("meter", { name: "Aktive Kundenplätze" })).toBeVisible();
   await expect(page.getByText("19,99 € / Monat")).toBeVisible();
   await expect(page.getByText("1.299,90 € / Jahr")).toBeVisible();
@@ -1217,11 +1217,11 @@ test("Datenschutz: Einwilligungsnachweis, Kundendaten exportieren und Kunde endg
   await login(page, coachEmail);
   await expect(page).toHaveURL(/\/app$/);
 
-  // Einwilligungen aus der Registrierung: aktive Fassung (v2) von AGB + Datenschutz, nicht mehr als Entwurf gekennzeichnet
+  // Einwilligungen aus der Registrierung: aktive Fassung (v3) von AGB + Datenschutz, nicht mehr als Entwurf gekennzeichnet
   await page.goto("/app/einstellungen");
   await expect(page.getByRole("heading", { name: "Einwilligungen" })).toBeVisible();
   await expect(page.getByText("Datenschutzerklärung", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("v2", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("v3", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Entwurf – rechtlich zu prüfen")).toHaveCount(0);
 
   // Datenschutzanfragen der Organisation

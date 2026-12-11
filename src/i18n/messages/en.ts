@@ -51,7 +51,7 @@ export const en: Messages = {
       typeSelfText: "Record training, nutrition and progress for myself.",
       typeCoach: "Work as a coach",
       typeCoachText: "Look after clients and run my coaching business.",
-      termsSelf: "I accept the terms and have read the privacy policy.",
+      termsSelf: "I accept the terms of use and have read the privacy policy.",
       title: "Create coach account", subtitle: "Start with {product} and set up your workspace.",
       fullName: "Full name", email: "Email address", password: "Password", passwordHint: "At least 10 characters.",
       passwordConfirm: "Repeat password", adult: "I confirm that I am of legal age.",
@@ -275,7 +275,7 @@ export const en: Messages = {
       withdraw: "Withdraw",
       required: "Required to use the service – request account deletion to end it",
       draft: "Draft – legal review required",
-      kind: { terms: "Terms", privacy: "Privacy policy", health_data: "Processing of health data", progress_photos: "Progress photos", marketing_photos: "Use of photos for marketing", ai_processing: "AI processing", vialwerk_link: "Link with Vialwerk", other: "Other consent" },
+      kind: { terms: "Terms", consumer_terms: "Terms of use", privacy: "Privacy policy", health_data: "Processing of health data", progress_photos: "Progress photos", marketing_photos: "Use of photos for marketing", ai_processing: "AI processing", vialwerk_link: "Link with Vialwerk", other: "Other consent" },
     },
     fullName: "Name", orgName: "Business name", legalName: "Legal name", address: "Street and number", postalCode: "Postal code",
     city: "City", vatId: "VAT ID", accentColor: "Accent colour (white label)",
@@ -1953,6 +1953,10 @@ export const en: Messages = {
   },
   emails: {
     openLink: "Open link",
+    order: {
+      subject: "Your subscription confirmation",
+      body: "Hello,\n\nthank you for your order. Your subscription for your personal area in {product} is now active. You will receive the invoice in a separate email.\n\nContract terms (terms of use): {terms}\nWithdrawal information with model withdrawal form: {withdrawal}\n\nYou expressly requested that we start the service before the withdrawal period ends. If you withdraw, you only pay the pro-rata amount up to that point.\n\nYou can manage or cancel your subscription at any time in the app under “My subscription”.",
+    },
     support: {
       subject: "New reply to your support request",
       body: "Hello,\n\nthere is a new reply to your support request. You can read it here:\n{url}",
@@ -2442,7 +2446,7 @@ export const en: Messages = {
     pricingTitle: "Plans", pricingNote: "Prices are being finalised and will be published here once approved.",
     perMonth: "per month", priceTbd: "Price to follow", upToClients: "Up to {count} active clients",
     customLimits: "Custom limits",
-    footer: { legal: "Legal", imprint: "Imprint", privacy: "Privacy", terms: "Terms", dpa: "Data processing agreement", product: "Product", rights: "© {year} VYRON. All rights reserved." },
+    footer: { legal: "Legal", consumerTerms: "Terms of use", imprint: "Imprint", privacy: "Privacy", terms: "Terms", dpa: "Data processing agreement", product: "Product", rights: "© {year} VYRON. All rights reserved." },
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
 };

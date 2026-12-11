@@ -3,7 +3,7 @@ import path from "node:path";
 import { brand } from "@/config/brand";
 import { legalPlaceholders } from "@/config/legal";
 
-export type LegalDoc = "impressum" | "datenschutz" | "agb" | "avv";
+export type LegalDoc = "impressum" | "datenschutz" | "agb" | "avv" | "nutzungsbedingungen" | "widerruf";
 
 type Line = { text: string; dropped: boolean };
 

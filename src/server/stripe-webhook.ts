@@ -1,6 +1,9 @@
 import "server-only";
 import type Stripe from "stripe";
 import { createServiceClient } from "@/lib/supabase/server";
+import { createTranslator } from "@/i18n/translate";
+import { messagesFor } from "@/i18n/dictionaries";
+import { publicEnv } from "@/lib/env";
 
 /**
  * Verarbeitung verifizierter Stripe-Events (Zahlungsebene A). Idempotent über `stripe_events`,
@@ -75,6 +78,20 @@ async function applyInvoice(db: Db, inv: Stripe.Invoice): Promise<"processed" | 
   return "processed";
 }
 
+/** Bestellbestätigung für Verbraucher-Abos (§ 312f BGB): Vertragstext- und Widerrufslinks, Hinweis auf das Verlangen des Beginns. */
+async function confirmConsumerOrder(db: Db, orgId: string) {
+  const { data: org } = await db.from("organizations").select("kind, created_by").eq("id", orgId).maybeSingle();
+  if (org?.kind !== "personal" || !org.created_by) return;
+  const { data: profile } = await db.from("profiles").select("locale").eq("id", org.created_by).maybeSingle();
+  const t = createTranslator(messagesFor(profile?.locale));
+  const site = publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  await db.from("email_outbox").insert({
+    organization_id: orgId, to_user_id: org.created_by, locale: profile?.locale ?? "de",
+    subject_key: "emails.order.subject",
+    body: t("emails.order.body", { terms: `${site}/nutzungsbedingungen`, withdrawal: `${site}/widerruf` }),
+  });
+}
+
 export async function handleStripeEvent(event: Stripe.Event): Promise<{ status: "processed" | "ignored" | "duplicate" }> {
   const db = createServiceClient();
   // Idempotenz: Event nur einmal verarbeiten
@@ -91,7 +108,11 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<{ status: 
       case "checkout.session.completed": {
         const s = event.data.object;
         const orgId = s.client_reference_id && uuidRe.test(s.client_reference_id) ? s.client_reference_id : null;
-        if (orgId && s.customer) { await orgForCustomer(db, idOf(s.customer), orgId); result = "processed"; }
+        if (orgId && s.customer) {
+          await orgForCustomer(db, idOf(s.customer), orgId);
+          if (s.mode === "subscription") await confirmConsumerOrder(db, orgId);
+          result = "processed";
+        }
         break;
       }
       case "customer.subscription.created":

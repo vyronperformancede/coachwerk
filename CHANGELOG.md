@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Rechtstexte für Selbst-Tracker, Stufe 6 (2026-12-11)
+
+### Neu
+- Nutzungsbedingungen für Selbst-Tracker und Widerrufsbelehrung mit Muster-Widerrufsformular
+- Datenschutzerklärung ergänzt um den persönlichen Bereich und „Coach finden“
+- Selbst-Tracker stimmen bei der Registrierung den Nutzungsbedingungen zu
+- Bestellbestätigung per E-Mail nach Abschluss eines Nutzer-Abos
+
 ## [Unreleased] – Übernahme und Datenimport, Stufe 5 (2026-12-11)
 
 ### Neu

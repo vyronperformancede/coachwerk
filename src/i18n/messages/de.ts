@@ -87,7 +87,7 @@ export const de = {
       typeSelfText: "Training, Ernährung und Fortschritt für mich selbst festhalten.",
       typeCoach: "Als Coach arbeiten",
       typeCoachText: "Kunden betreuen und mein Coaching-Business verwalten.",
-      termsSelf: "Ich akzeptiere die AGB und habe die Datenschutzerklärung gelesen.",
+      termsSelf: "Ich akzeptiere die Nutzungsbedingungen und habe die Datenschutzerklärung gelesen.",
       title: "Coach-Konto erstellen",
       subtitle: "Starte mit {product} und richte deinen Arbeitsbereich ein.",
       fullName: "Vor- und Nachname",
@@ -468,7 +468,7 @@ export const de = {
       withdraw: "Widerrufen",
       required: "Für die Nutzung erforderlich – zum Beenden Kontolöschung beantragen",
       draft: "Entwurf – rechtlich zu prüfen",
-      kind: { terms: "AGB", privacy: "Datenschutzerklärung", health_data: "Verarbeitung von Gesundheitsdaten", progress_photos: "Fortschrittsfotos", marketing_photos: "Nutzung von Fotos für Marketing", ai_processing: "KI-Verarbeitung", vialwerk_link: "Verknüpfung mit Vialwerk", other: "Sonstige Einwilligung" },
+      kind: { terms: "AGB", consumer_terms: "Nutzungsbedingungen", privacy: "Datenschutzerklärung", health_data: "Verarbeitung von Gesundheitsdaten", progress_photos: "Fortschrittsfotos", marketing_photos: "Nutzung von Fotos für Marketing", ai_processing: "KI-Verarbeitung", vialwerk_link: "Verknüpfung mit Vialwerk", other: "Sonstige Einwilligung" },
     },
     fullName: "Name",
     orgName: "Unternehmensname",
@@ -2388,6 +2388,10 @@ export const de = {
   },
   emails: {
     openLink: "Link öffnen",
+    order: {
+      subject: "Bestätigung deines Abos",
+      body: "Hallo,\n\nvielen Dank für deine Bestellung. Dein Abo für den persönlichen Bereich von {product} ist abgeschlossen. Die Rechnung erhältst du in einer separaten E-Mail.\n\nVertragstext (Nutzungsbedingungen): {terms}\nWiderrufsbelehrung mit Muster-Widerrufsformular: {withdrawal}\n\nDu hast ausdrücklich verlangt, dass wir vor Ablauf der Widerrufsfrist mit der Leistung beginnen. Bei einem Widerruf zahlst du nur den anteiligen Betrag bis dahin.\n\nVerwalten oder kündigen kannst du dein Abo jederzeit in der App unter „Mein Abo“.",
+    },
     support: {
       subject: "Neue Antwort auf deine Support-Anfrage",
       body: "Hallo,\n\nes gibt eine neue Antwort auf deine Support-Anfrage. Du kannst sie hier lesen:\n{url}",
@@ -2881,7 +2885,7 @@ export const de = {
     priceTbd: "Preis folgt",
     upToClients: "Bis zu {count} aktive Kunden",
     customLimits: "Individuelle Limits",
-    footer: { legal: "Rechtliches", imprint: "Impressum", privacy: "Datenschutz", terms: "AGB", dpa: "AVV", product: "Produkt", rights: "© {year} VYRON. Alle Rechte vorbehalten." },
+    footer: { legal: "Rechtliches", consumerTerms: "Nutzungsbedingungen", imprint: "Impressum", privacy: "Datenschutz", terms: "AGB", dpa: "AVV", product: "Produkt", rights: "© {year} VYRON. Alle Rechte vorbehalten." },
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
 } as const;
