@@ -13,9 +13,9 @@ E-Mail: {{privacyEmail}}
 {{dataProtectionOfficer}}
 
 ## 2. Wer ist wofür verantwortlich?
-{{product}} ist eine Software für Coaches, Personal Trainer und Studios. Dabei gibt es zwei Rollen:
+{{product}} ist eine Software für Coaches, Personal Trainer und Studios und bietet zusätzlich einen persönlichen Bereich für Selbst-Tracker. Dabei gibt es zwei Rollen:
 
-- Für die Website, für Konten und Verträge von Coaches und für die Abrechnung des Abonnements sind wir Verantwortlicher im Sinne der DSGVO.
+- Für die Website, für Konten und Verträge von Coaches, für die Abrechnung der Abonnements und für den persönlichen Bereich von Selbst-Trackern (einschließlich „Coach finden“) sind wir Verantwortlicher im Sinne der DSGVO.
 - Für die Daten, die Coaches über ihre Kundinnen und Kunden in ihrem Arbeitsbereich verarbeiten (z. B. Profile, Trainings- und Ernährungspläne, Check-ins, Fortschrittsbilder, Nachrichten), ist der jeweilige Coach Verantwortlicher. Wir verarbeiten diese Daten nur in seinem Auftrag und nach seinen Weisungen (Auftragsverarbeitung, Art. 28 DSGVO; siehe {{domain}}/avv). Wenn du Kundin oder Kunde eines Coaches bist, wende dich mit Fragen zu deinen Coaching-Daten bitte zuerst an deinen Coach. Die Datenschutzhinweise des Coaches findest du auf dessen Seite.
 
 ## 3. Aufruf der Website
@@ -36,7 +36,7 @@ Für ein Konto verarbeiten wir Name, E-Mail-Adresse, Passwort (nur als sicherer 
 In der App können Coaches und Kunden Ziele, Pläne, Trainings- und Ernährungseinträge, Messwerte, Fortschrittsbilder, Check-ins, Dateien, Videos und Nachrichten speichern. Angaben zur Gesundheit (z. B. Beschwerden, Allergien, Verletzungen) sind freiwillig und werden nur mit deiner ausdrücklichen Einwilligung gespeichert (Art. 9 Abs. 2 lit. a DSGVO). Du kannst die Einwilligung jederzeit in der App widerrufen, indem du die Angabe löschst; die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt unberührt. Dateien liegen in einem privaten Speicher und sind nur nach Rechteprüfung über kurzlebige Links abrufbar; aus Bildern werden Standort- und Kameradaten (EXIF) entfernt. Die Software trifft keine automatisierten Entscheidungen und stellt keine Diagnosen.
 
 ## 7. Abonnement und Zahlungen
-Coaches bezahlen ihr Abonnement über den Zahlungsdienst Stripe. Die Zahlungsdaten (z. B. Kartennummer) gibst du direkt bei Stripe ein; wir erhalten sie nicht. Wir übermitteln an Stripe nur Organisationsname, Rechnungsangaben und die E-Mail-Adresse der Inhaberin bzw. des Inhabers und erhalten von Stripe den Zahlungs- und Abostatus sowie Rechnungen. Rechtsgrundlagen sind Art. 6 Abs. 1 lit. b und c DSGVO. Rechnungs- und Buchungsbelege bewahren wir nach den gesetzlichen Fristen (§ 147 AO, § 257 HGB: bis zu zehn Jahre) auf.
+Coaches und Selbst-Tracker bezahlen ihr Abonnement über den Zahlungsdienst Stripe. Die Zahlungsdaten (z. B. Kartennummer) gibst du direkt bei Stripe ein; wir erhalten sie nicht. Wir übermitteln an Stripe nur Organisationsname, Rechnungsangaben und die E-Mail-Adresse der Inhaberin bzw. des Inhabers und erhalten von Stripe den Zahlungs- und Abostatus sowie Rechnungen. Wirst du als Selbst-Tracker von einem Coach übernommen, pausieren wir dein Abo bei Stripe und setzen es nach der Betreuung fort; dabei werden nur Abo-Kennungen und Beträge verarbeitet, keine Gesundheits- oder Trainingsdaten. Rechtsgrundlagen sind Art. 6 Abs. 1 lit. b und c DSGVO. Rechnungs- und Buchungsbelege bewahren wir nach den gesetzlichen Fristen (§ 147 AO, § 257 HGB: bis zu zehn Jahre) auf.
 
 ## 8. Kontaktformular, Support und E-Mail
 Wenn du uns über das Kontaktformular, ein Support-Ticket oder per E-Mail schreibst, verarbeiten wir Name, E-Mail-Adresse und deine Nachricht, um dein Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Bitte sende uns darüber keine Gesundheitsdaten. Erledigte Kontaktanfragen löschen wir nach 180 Tagen, geschlossene Support-Tickets nach 365 Tagen.
@@ -47,6 +47,14 @@ Wenn du Push-Benachrichtigungen im Browser erlaubst, speichern wir die Push-Adre
 
 ## 10. Bewerbungen und Coach-Websites
 Über die öffentlichen Seiten eines Coaches (z. B. Bewerbungs- oder Kursformulare) übermittelte Angaben gehen an den jeweiligen Coach, der dafür verantwortlich ist. Wir verarbeiten sie als Auftragsverarbeiter. Die Übermittlung setzt deine Einwilligung in die Datenschutzhinweise voraus.
+
+## 10a. Persönlicher Bereich für Selbst-Tracker
+Wenn du dich als Selbst-Tracker registrierst, verarbeiten wir die Einträge in deinem persönlichen Bereich (Training, Ernährung, Messwerte, Gewohnheiten, Cardio, Ziele, Fotos), um dir die App bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO). Gesundheitsbezogene Angaben machst du freiwillig; sie werden nur mit deiner ausdrücklichen Einwilligung gespeichert (Art. 9 Abs. 2 lit. a DSGVO). Deine Daten sieht niemand außer dir, solange du sie nicht selbst an einen Coach übergibst. Jedes Konto erhält eine Kurzkennung (A1-…), die du einem Coach nennen kannst; sie enthält keine persönlichen Angaben.
+
+## 10b. Coach finden
+Mit dem Abo Premium kannst du Steckbriefe von Coaches ansehen. Steckbriefe (Name, Foto, Vorstellungsvideo, Beschreibung, freie Plätze) veröffentlichen Coaches freiwillig; wir prüfen sie vor der Veröffentlichung und zeigen sie nur angemeldeten Selbst-Trackern mit Premium-Abo (Art. 6 Abs. 1 lit. b DSGVO gegenüber dem Coach).
+Wenn du einen Coach anfragst, übermitteln wir mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) deinen Namen, deine E-Mail-Adresse und deine Nachricht an den Coach. Termine für das Kennenlerngespräch werden im Kalender des Coaches gespeichert. Das Gespräch findet über den Videodienst statt, den der Coach angibt; dafür ist der jeweilige Anbieter bzw. der Coach verantwortlich.
+Erst wenn ihr beide der Zusammenarbeit zugestimmt habt und du dem Coach deine Kennung nennst, kann er dich übernehmen. Danach wählst du, welche Bereiche deiner Daten in den Arbeitsbereich des Coaches kopiert werden (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Für diese Kopie und alle Daten aus der Betreuung ist ab dann der Coach verantwortlich; wir verarbeiten sie in seinem Auftrag (siehe Abschnitt 2). Deine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen, indem du die Betreuung beendest; bereits kopierte Daten löscht der Coach nach seinen eigenen Regeln. Anfragen und ihr Verlauf werden gelöscht, wenn dein Konto gelöscht wird.
 
 ## 11. Lebensmitteldatenbank
 Bei der Suche nach Lebensmitteln übermittelt unser Server nur den Suchbegriff bzw. Barcode an Open Food Facts (Open Food Facts, Frankreich). Personenbezogene Daten werden dabei nicht übertragen.

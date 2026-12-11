@@ -80,7 +80,7 @@ export function RegisterForm({ next, offerSelfTracking = false }: { next?: strin
         error={fe("terms")}
         label={
           <>
-            <Link href="/agb" className="text-gold underline underline-offset-2" target="_blank">{t("marketing.footer.terms")}</Link> ·{" "}
+            <Link href={isSelf ? "/nutzungsbedingungen" : "/agb"} className="text-gold underline underline-offset-2" target="_blank">{t(isSelf ? "marketing.footer.consumerTerms" : "marketing.footer.terms")}</Link> ·{" "}
             {!isSelf && (
               <>
                 <Link href="/avv" className="text-gold underline underline-offset-2" target="_blank">{t("marketing.footer.dpa")}</Link> ·{" "}

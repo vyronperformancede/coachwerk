@@ -55,7 +55,7 @@ export const tr: Messages = {
       typeSelfText: "Antrenmanımı, beslenmemi ve gelişimimi kendim için kaydetmek.",
       typeCoach: "Koç olarak çalışmak istiyorum",
       typeCoachText: "Danışanlarımla ilgilenmek ve koçluk işimi yönetmek.",
-      termsSelf: "Kullanım koşullarını kabul ediyorum ve gizlilik politikasını okudum.",
+      termsSelf: "Bireysel kullanım koşullarını kabul ediyorum ve gizlilik politikasını okudum.",
       title: "Koç hesabı oluştur", subtitle: "{product} ile başla ve çalışma alanını kur.",
       fullName: "Ad soyad", email: "E-posta adresi", password: "Şifre", passwordHint: "En az 10 karakter.",
       passwordConfirm: "Şifreyi tekrarla", adult: "Reşit olduğumu onaylıyorum.",
@@ -279,7 +279,7 @@ export const tr: Messages = {
       withdraw: "Geri çek",
       required: "Hizmeti kullanmak için gerekli – sonlandırmak için hesabının silinmesini talep et",
       draft: "Taslak – hukuki inceleme gerekli",
-      kind: { terms: "Kullanım koşulları", privacy: "Gizlilik politikası", health_data: "Sağlık verilerinin işlenmesi", progress_photos: "İlerleme fotoğrafları", marketing_photos: "Fotoğrafların pazarlamada kullanımı", ai_processing: "Yapay zekâ ile işleme", vialwerk_link: "Vialwerk bağlantısı", other: "Diğer onay" },
+      kind: { terms: "Kullanım koşulları", consumer_terms: "Bireysel kullanım koşulları", privacy: "Gizlilik politikası", health_data: "Sağlık verilerinin işlenmesi", progress_photos: "İlerleme fotoğrafları", marketing_photos: "Fotoğrafların pazarlamada kullanımı", ai_processing: "Yapay zekâ ile işleme", vialwerk_link: "Vialwerk bağlantısı", other: "Diğer onay" },
     },
     fullName: "Ad", orgName: "İşletme adı", legalName: "Resmî unvan", address: "Sokak ve numara", postalCode: "Posta kodu",
     city: "Şehir", vatId: "KDV numarası", accentColor: "Vurgu rengi (beyaz etiket)",
@@ -1957,6 +1957,10 @@ export const tr: Messages = {
   },
   emails: {
     openLink: "Bağlantıyı aç",
+    order: {
+      subject: "Abonelik onayın",
+      body: "Merhaba,\n\nsiparişin için teşekkürler. {product} kişisel alanın için aboneliğin başladı. Faturayı ayrı bir e-postayla alacaksın.\n\nSözleşme metni (kullanım koşulları): {terms}\nÖrnek cayma formuyla birlikte cayma bilgilendirmesi: {withdrawal}\n\nHizmete cayma süresi dolmadan başlamamızı açıkça talep ettin. Cayman durumunda yalnızca o ana kadarki orantılı tutarı ödersin.\n\nAboneliğini uygulamada „Aboneliğim“ altında istediğin zaman yönetebilir veya iptal edebilirsin.",
+    },
     support: {
       subject: "Destek talebine yeni yanıt",
       body: "Merhaba,\n\ndestek talebine yeni bir yanıt var. Buradan okuyabilirsin:\n{url}",
@@ -2446,7 +2450,7 @@ export const tr: Messages = {
     pricingTitle: "Paketler", pricingNote: "Fiyatlar kesinleştiriliyor ve onaylandıktan sonra burada yayınlanacak.",
     perMonth: "aylık", priceTbd: "Fiyat yakında", upToClients: "{count} aktif danışana kadar",
     customLimits: "Bireysel sınırlar",
-    footer: { legal: "Yasal", imprint: "Künye", privacy: "Gizlilik", terms: "Kullanım koşulları", dpa: "Veri işleme sözleşmesi", product: "Ürün", rights: "© {year} VYRON. Tüm hakları saklıdır." },
+    footer: { legal: "Yasal", consumerTerms: "Bireysel kullanım koşulları", imprint: "Künye", privacy: "Gizlilik", terms: "Kullanım koşulları", dpa: "Veri işleme sözleşmesi", product: "Ürün", rights: "© {year} VYRON. Tüm hakları saklıdır." },
     legalDraft: "Taslak – bu metin hukuki olarak incelenmedi ve yayınlanmadan önce yetkili bir kişi tarafından onaylanmalıdır.",
   },
 };

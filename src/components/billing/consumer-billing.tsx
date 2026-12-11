@@ -51,7 +51,7 @@ export function ConsumerCheckout({ plan, prices }: { plan: string; prices: { mon
         name={`waiver-${plan}`}
         checked={waiver}
         onChange={(e) => setWaiver(e.currentTarget.checked)}
-        label={<>{t("consumerBilling.waiver")} <Link href="/widerruf" className="text-gold underline underline-offset-2" target="_blank">{t("consumerBilling.withdrawalInfo")}</Link></>}
+        label={<>{t("consumerBilling.waiver")} <Link href="/widerruf" className="text-gold underline underline-offset-2" target="_blank">{t("consumerBilling.withdrawalInfo")}</Link> · <Link href="/nutzungsbedingungen" className="text-gold underline underline-offset-2" target="_blank">{t("marketing.footer.consumerTerms")}</Link></>}
       />
       <Button className="w-full" disabled={!waiver} loading={busy} onClick={() => run(() => startPersonalCheckoutAction(plan, interval, waiver))} data-checkout={plan}>
         {t("consumerBilling.subscribe")}

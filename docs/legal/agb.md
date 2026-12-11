@@ -4,7 +4,7 @@ Stand: {{effectiveDate}}
 
 ## 1. Geltungsbereich und Anbieter
 Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge über die Nutzung der Software {{product}} zwischen {{name}}, {{address}} („Anbieter“) und dem Kunden.
-Das Angebot richtet sich ausschließlich an Unternehmer im Sinne von § 14 BGB, insbesondere Coaches, Personal Trainer, Ernährungsberater und Fitnessstudios. Mit der Registrierung bestätigt der Kunde, dass er in Ausübung seiner gewerblichen oder selbständigen beruflichen Tätigkeit handelt. Verbraucher sind von der Nutzung als Kunde ausgeschlossen.
+Das Angebot richtet sich ausschließlich an Unternehmer im Sinne von § 14 BGB, insbesondere Coaches, Personal Trainer, Ernährungsberater und Fitnessstudios. Mit der Registrierung bestätigt der Kunde, dass er in Ausübung seiner gewerblichen oder selbständigen beruflichen Tätigkeit handelt. Verbraucher sind von der Nutzung als Kunde ausgeschlossen. Für Verbraucher, die einen persönlichen Bereich als Selbst-Tracker nutzen, gelten ausschließlich die Nutzungsbedingungen unter {{domain}}/nutzungsbedingungen.
 Abweichende Bedingungen des Kunden gelten nur, wenn der Anbieter ihnen ausdrücklich in Textform zustimmt.
 
 ## 2. Leistungen
