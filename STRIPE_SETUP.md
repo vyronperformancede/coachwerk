@@ -136,6 +136,24 @@ gesendet. Alle Ereignisse hatten die API-Version `2026-11-18.endive`.
 | Abweichende Preis-ID (Jahrespreis am Monatspreis) | ✅ nur diese Kombination gesperrt, Hinweis „Derzeit nicht buchbar“ |
 | Ältere Preis-ID (1 €) im Webhook | ✅ als Bestandspreis dem Tarif Starter zugeordnet (`tests/rls/tarife.test.ts`) |
 
+## Live-Betrieb (eingerichtet am 11.12.2026)
+
+- Eigenes Live-Konto **„A-I-1 by VYRON“** in der Stripe-Organisation „VYRON“ (getrennt vom Vialwerk-Konto
+  „VYRON Performance“, das nicht verändert wird). Nur Abonnements, kein Stripe Tax.
+- **Steuer:** Kleinunternehmerregelung (§ 19 UStG) – Preise ohne Umsatzsteuer. Der Hinweis „Gemäß § 19 UStG wird
+  keine Umsatzsteuer berechnet.“ steht als Standard-Fußzeile der Rechnungen im Stripe-Dashboard
+  (*Einstellungen → Billing → Rechnungen*). Checkout erfasst Rechnungsanschrift (Pflicht) und optional die USt-IdNr.
+- Live-Objekte wurden mit einem eingeschränkten Einrichtungsschlüssel (nur Produkte, Preise, Kundenportal,
+  Webhook-Endpunkte) angelegt: Produkte „A-I-1 Starter/Professional/Business“, sechs Preise mit
+  `lookup_key` `coachwerk_<tarif>_<intervall>_eur_<cent>` (Beträge aus Migration 20261211001800), eigene
+  Portal-Konfiguration, Webhook-Endpunkt `https://coachwerk.vyronshop.de/api/stripe/webhook`.
+- Produktion (Vercel, nur Environment „Production“): `STRIPE_SECRET_KEY` (Live-Laufzeitschlüssel, vom Betreiber
+  direkt in Vercel eingetragen), `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (pk_live), `STRIPE_WEBHOOK_SECRET` des
+  Live-Endpunkts, `STRIPE_PORTAL_CONFIGURATION_ID`, `BILLING_ALLOW_LIVE=true`. Preview-Deployments behalten die
+  Testschlüssel, teilen aber die Datenbank: Nach der Umstellung zeigen `plan_prices` auf Live-Preise, Checkout in
+  Previews schlägt daher fehl (gewollt, keine Vermischung).
+- Die Preisanzeige auf der Website steuert der Super-Admin-Schalter `billing.prices_published`.
+
 ## Ebene B – Kunde zahlt an den Coach (Phase 21, vorbereitet, nicht freigeschaltet)
 
 - Ohne Stripe funktioniert die **manuelle Zahlungsdokumentation** inkl. Rechnungen sofort.

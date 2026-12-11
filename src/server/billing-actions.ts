@@ -65,6 +65,10 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
       allow_promotion_codes: await promotionCodesEnabled(),
       locale: (await getLocale()) === "en" ? "en" : "de",
       subscription_data: { metadata: { organization_id: membership.organizationId } },
+      // Rechnungen an Unternehmen brauchen Name und Anschrift des Empfängers (§ 14 UStG); USt-IdNr. optional
+      billing_address_collection: "required",
+      tax_id_collection: { enabled: true },
+      customer_update: { address: "auto", name: "auto" },
       success_url: `${base()}/app/einstellungen/abo?checkout=erfolg`,
       cancel_url: `${base()}/app/einstellungen/abo?checkout=abgebrochen`,
     });
