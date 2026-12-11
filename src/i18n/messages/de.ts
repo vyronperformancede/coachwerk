@@ -2654,6 +2654,22 @@ export const de = {
       withdrawal: { title: "Widerrufsbelehrung", description: "Hinweise zum Widerrufsrecht." },
     },
     home: {
+      paths: {
+        eyebrow: "Für Coaches und alle, die ihr Training selbst in die Hand nehmen.",
+        title: "Wähle deinen Weg",
+        subtitle: "Ein Konto ist entweder für dich selbst oder für dein Coaching-Business.",
+        self: {
+          title: "Für mich selbst", text: "Halte Training, Ernährung und Fortschritt fest, ganz ohne Coach. Mit Premium findest du bei Bedarf einen passenden Coach.",
+          p1: "Trainings, Messwerte, Gewohnheiten und Cardio tracken", p2: "Ernährungstagebuch ab Plus", p3: "„Coach finden“ mit Premium",
+          trial: "7 Tage kostenlos testen, ohne Zahlungsdaten.", from: "Ab {price} im Monat", cta: "Kostenlos starten",
+        },
+        coach: {
+          title: "Als Coach", text: "Betreue deine Kunden mit Trainings- und Ernährungsplänen, Check-ins, Nachrichten und Terminen in einem System.",
+          p1: "Kunden, Pläne und Check-ins zentral verwalten", p2: "App für deine Kunden inklusive", p3: "Eigener Steckbrief für „Coach finden“ ab Professional",
+          trial: "7 Tage kostenlos testen, ohne Zahlungsdaten.", cta: "Coach-Konto erstellen", prices: "Coach-Tarife ansehen",
+        },
+        startSelf: "Für mich starten",
+      },
       audiencesTitle: "Für dein Coaching-Modell",
       howTitle: "So startest du",
       steps: {

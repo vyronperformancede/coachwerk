@@ -2219,6 +2219,22 @@ export const en: Messages = {
       withdrawal: { title: "Right of withdrawal", description: "Information on the right of withdrawal." },
     },
     home: {
+      paths: {
+        eyebrow: "For coaches and everyone who takes their training into their own hands.",
+        title: "Choose your path",
+        subtitle: "An account is either for yourself or for your coaching business.",
+        self: {
+          title: "For myself", text: "Track training, nutrition and progress without a coach. With Premium you can find a coach whenever you want one.",
+          p1: "Track workouts, measurements, habits and cardio", p2: "Food diary from Plus", p3: "“Find a coach” with Premium",
+          trial: "Try free for 7 days, no payment details needed.", from: "From {price} per month", cta: "Start for free",
+        },
+        coach: {
+          title: "As a coach", text: "Support your clients with training and nutrition plans, check-ins, messages and appointments in one system.",
+          p1: "Manage clients, plans and check-ins in one place", p2: "App for your clients included", p3: "Own profile for “Find a coach” from Professional",
+          trial: "Try free for 7 days, no payment details needed.", cta: "Create coach account", prices: "View coach plans",
+        },
+        startSelf: "Start for myself",
+      },
       audiencesTitle: "For your coaching model",
       howTitle: "How to get started",
       steps: {
