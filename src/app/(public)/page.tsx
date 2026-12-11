@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Alert } from "@/components/ui/feedback";
 import { CtaBand, JsonLd } from "@/components/marketing/sections";
 import { siteMetadata } from "@/lib/site-meta";
+import { getSiteVisitor } from "@/server/site-visitor";
 
 export const generateMetadata = () => siteMetadata("home", "/");
 
@@ -26,7 +27,7 @@ const AUDIENCES = [
 ] as const;
 
 export default async function HomePage() {
-  const { t } = await getT();
+  const [{ t }, visitor] = await Promise.all([getT(), getSiteVisitor()]);
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
   return (
     <>
@@ -43,7 +44,9 @@ export default async function HomePage() {
         <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{t("marketing.heroTitle")}</h1>
         <p className="mt-5 max-w-2xl text-lg text-fg-2">{t("marketing.heroSubtitle")}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="/registrieren" size="lg">{t("marketing.ctaPrimary")}</ButtonLink>
+          {visitor.member
+            ? <ButtonLink href={visitor.home} size="lg">{t("marketing.nav.portal")}</ButtonLink>
+            : <ButtonLink href="/registrieren" size="lg">{t("marketing.ctaPrimary")}</ButtonLink>}
           <ButtonLink href="/funktionen" size="lg" variant="secondary">{t("marketing.ctaSecondary")}</ButtonLink>
         </div>
         <Alert tone="info" className="mt-10 max-w-2xl">{t("marketing.statusNote")}</Alert>

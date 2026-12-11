@@ -8,7 +8,7 @@ import { FEATURES, loadBillingInvoices, loadEntitlements, loadPlans } from "@/se
 import { stripeConfig } from "@/lib/stripe";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, PageHeader, type BadgeTone } from "@/components/ui/feedback";
-import { CheckoutButton, PortalButton } from "@/components/billing/billing-buttons";
+import { CheckoutButton, PortalButton, UpgradeButton } from "@/components/billing/billing-buttons";
 import { createClient } from "@/lib/supabase/server";
 import { ButtonLink } from "@/components/ui/button";
 import { pricesVisible, verifyStripePrice } from "@/server/plan-prices";
@@ -62,13 +62,15 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
       effective.set(`${p.key}:${iv}`, { amount: r.amount_cents, currency: r.currency, variant: r.variant, label: r.label, endsAt: r.ends_at, bookable: check.ok });
     })),
   ]);
-  const hasLiveSubscription = !!ent?.hasStripe && !["canceled", "incomplete_expired", "expired"].includes(status);
+  const hasLiveSubscription = !!ent?.hasStripe && !ent?.manualGrant && !["canceled", "incomplete_expired", "expired"].includes(status);
+  const currentSort = plans.find((p) => p.key === ent?.plan)?.sort ?? null;
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <PageHeader title={t("billing.title")} description={t("billing.subtitle")} />
       {sp.checkout === "erfolg" && <Alert tone="success">{t("billing.checkoutSuccess")}</Alert>}
       {sp.checkout === "abgebrochen" && <Alert tone="info">{t("billing.checkoutCancelled")}</Alert>}
+      {sp.upgrade === "erfolg" && <Alert tone="success">{t("billing.checkoutSuccess")}</Alert>}
       {feature && (() => {
         const needed = requiredPlanFor(feature, plans);
         return (
@@ -134,11 +136,13 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
         </Card>
       )}
 
-      <section aria-labelledby="plans-h" className="space-y-3">
+      <section id="tarife" aria-labelledby="plans-h" className="scroll-mt-20 space-y-3">
         <h2 id="plans-h" className="text-lg font-semibold text-fg">{t("billing.plans")}</h2>
+        {hasLiveSubscription && <p className="text-sm text-fg-2">{t("billing.upgradeHint")}</p>}
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((p) => {
             const isCurrent = ent?.plan === p.key && status !== "trialing";
+            const isUpgrade = hasLiveSubscription && currentSort != null && p.sort > currentSort;
             const prices = (["month", "year"] as const).map((iv) => ({ iv, price: visible ? p.plan_prices.find((x) => x.interval === iv && x.is_active) : undefined }));
             const quota = (v: number | null, fmt: (n: number) => string) => (p.contact_sales ? t("billing.individual") : v == null ? t("billing.unlimited") : fmt(v));
             const n = (v: number) => formatNumber(v, locale);
@@ -148,7 +152,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                 <CardBody className="flex h-full flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-base font-semibold text-fg">{p.name}</h3>
-                    {isCurrent && <Badge tone="gold">{t("billing.currentPlan")}</Badge>}
+                    {isCurrent && <Badge tone="gold">{t(["active", "past_due"].includes(status) ? "billing.activeBadge" : "billing.currentPlan")}</Badge>}
                   </div>
                   {p.description && <p className="text-sm text-fg-2">{p.description}</p>}
                   <ul className="space-y-1 text-sm text-fg-2">
@@ -190,7 +194,8 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                         {eff && !hasLiveSubscription && eff.bookable && (
                           <CheckoutButton plan={p.key} interval={iv} disabled={!cfg.configured} label={t("billing.choose")} />
                         )}
-                        {eff && !hasLiveSubscription && !eff.bookable && cfg.configured && <p className="text-xs text-warning">{t("billing.priceBlocked")}</p>}
+                        {eff && isUpgrade && eff.bookable && <UpgradeButton plan={p.key} interval={iv} label={t("billing.upgrade")} />}
+                        {eff && (!hasLiveSubscription || isUpgrade) && !eff.bookable && cfg.configured && <p className="text-xs text-warning">{t("billing.priceBlocked")}</p>}
                       </div>
                       );
                     })}

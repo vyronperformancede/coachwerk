@@ -39,7 +39,7 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
   const [{ data: prices }, { data: sub }] = await Promise.all([
     // Wirksamer Preis: Bestandskundenpreis > Einführungspreis (nur Erstabschluss) > Standardpreis
     supabase.rpc("checkout_price", { p_org: membership.organizationId, p_plan: parsed.data.plan, p_interval: parsed.data.interval }),
-    supabase.from("subscriptions").select("status, stripe_subscription_id").eq("organization_id", membership.organizationId).maybeSingle(),
+    supabase.from("subscriptions").select("status, stripe_subscription_id, manual_grant").eq("organization_id", membership.organizationId).maybeSingle(),
   ]);
   const price = prices?.[0];
   if (!price?.stripe_price_id || price.amount_cents == null || !(await pricesVisible())) return { ok: false, error: "billing.errors.priceMissing" };
@@ -47,7 +47,8 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
   const check = await verifyStripePrice(price.stripe_price_id, { amountCents: price.amount_cents, currency: price.currency, interval: parsed.data.interval });
   if (!check.ok) return { ok: false, error: check.issues.includes("unreachable") ? "billing.errors.stripe" : "billing.errors.priceMismatch" };
   // Schutz vor doppelten Abos: bestehendes Abo nur über das Kundenportal ändern
-  if (sub?.stripe_subscription_id && !["canceled", "incomplete_expired"].includes(sub.status)) return { ok: false, error: "billing.errors.alreadySubscribed" };
+  // Bei manueller Freischaltung ist eine gespeicherte Stripe-ID ein altes Abo; laufende Abos fängt die Stripe-Prüfung unten ab
+  if (sub?.stripe_subscription_id && !sub.manual_grant && !["canceled", "incomplete_expired"].includes(sub.status)) return { ok: false, error: "billing.errors.alreadySubscribed" };
   try {
     const customer = await ensureCustomer(membership.organizationId, user.email);
     // Bis der Webhook eintrifft, kennt die Datenbank ein gerade bezahltes Abo noch nicht. Deshalb zusätzlich
@@ -96,6 +97,53 @@ export async function openPortalAction(): Promise<UrlResult> {
     return { ok: true, url: session.url };
   } catch {
     return { ok: false, error: "billing.errors.stripe" };
+  }
+}
+
+/**
+ * Upgrade eines laufenden Stripe-Abos: Der Nutzer bestätigt den Wechsel im Stripe-Kundenportal
+ * (Vorschau mit anteiliger Berechnung). Die Datenbank folgt erst über den Webhook.
+ */
+export async function upgradeSubscriptionAction(planKey: string, interval: string): Promise<UrlResult> {
+  const { membership } = await requirePermission("billing.manage");
+  const parsed = z.object({ plan: z.string().regex(/^[a-z0-9_]{2,40}$/), interval: z.enum(["month", "year"]) }).safeParse({ plan: planKey, interval });
+  if (!parsed.success) return { ok: false, error: "errors.validation" };
+  if (!rateLimit(`upgrade:${membership.organizationId}`, 5, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const stripe = getStripe();
+  if (!stripe) return { ok: false, error: "billing.errors.notConfigured" };
+  const supabase = await createClient();
+  const [{ data: prices }, { data: sub }, { data: customer }, { data: plans }] = await Promise.all([
+    supabase.rpc("checkout_price", { p_org: membership.organizationId, p_plan: parsed.data.plan, p_interval: parsed.data.interval }),
+    supabase.from("subscriptions").select("status, stripe_subscription_id, plan:subscription_plans(key, sort)").eq("organization_id", membership.organizationId).maybeSingle(),
+    supabase.from("stripe_customers").select("stripe_customer_id").eq("organization_id", membership.organizationId).maybeSingle(),
+    supabase.from("subscription_plans").select("key, sort, contact_sales").eq("key", parsed.data.plan).is("archived_at", null),
+  ]);
+  const target = plans?.[0];
+  const price = prices?.[0];
+  // Nur echte Upgrades eines laufenden Abos; Herabstufungen und Kündigungen laufen über das Kundenportal
+  if (!sub?.stripe_subscription_id || !customer || !target || target.contact_sales || !sub.plan || target.sort <= sub.plan.sort) return { ok: false, error: "billing.errors.noUpgrade" };
+  if (["canceled", "incomplete_expired", "expired"].includes(sub.status)) return { ok: false, error: "billing.errors.noUpgrade" };
+  if (!price?.stripe_price_id || price.amount_cents == null || !(await pricesVisible())) return { ok: false, error: "billing.errors.priceMissing" };
+  const check = await verifyStripePrice(price.stripe_price_id, { amountCents: price.amount_cents, currency: price.currency, interval: parsed.data.interval });
+  if (!check.ok) return { ok: false, error: check.issues.includes("unreachable") ? "billing.errors.stripe" : "billing.errors.priceMismatch" };
+  try {
+    const live = await stripe.subscriptions.retrieve(sub.stripe_subscription_id);
+    const item = live.items.data[0];
+    if (live.customer !== customer.stripe_customer_id || !item || ["canceled", "incomplete_expired"].includes(live.status)) return { ok: false, error: "billing.errors.noUpgrade" };
+    const session = await stripe.billingPortal.sessions.create({
+      customer: customer.stripe_customer_id,
+      configuration: stripeConfig().portalConfiguration,
+      locale: (await getLocale()) === "en" ? "en" : "de",
+      return_url: `${base()}/app/einstellungen/abo`,
+      flow_data: {
+        type: "subscription_update_confirm",
+        subscription_update_confirm: { subscription: live.id, items: [{ id: item.id, price: price.stripe_price_id, quantity: 1 }] },
+        after_completion: { type: "redirect", redirect: { return_url: `${base()}/app/einstellungen/abo?upgrade=erfolg` } },
+      },
+    });
+    return { ok: true, url: session.url };
+  } catch {
+    return { ok: false, error: "billing.errors.noUpgrade" };
   }
 }
 

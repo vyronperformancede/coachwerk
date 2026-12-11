@@ -156,9 +156,35 @@ function NotificationBell({ href, count }: { href: string; count: number }) {
   );
 }
 
+/** Laufender Tarif im Coach-Menü, mit Upgrade-Link, wenn ein höherer Tarif existiert. */
+export interface ShellPlan { name: string; status: string; href?: string; upgrade?: boolean }
+
+function PlanBox({ plan, onNavigate }: { plan: ShellPlan; onNavigate?: () => void }) {
+  const { t } = useT();
+  const active = ["active", "past_due"].includes(plan.status);
+  return (
+    <div className="mx-2 mb-2 rounded-lg border border-line bg-surface px-3 py-2 text-xs" data-testid="menu-plan">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-fg-3">{t("billing.menuPlan")}</span>
+        <span className={cn("rounded-full px-2 py-0.5 font-medium", active ? "bg-gold/15 text-gold" : "bg-bg-2 text-fg-2")}>
+          {t(active ? "billing.activeBadge" : (`billing.statuses.${plan.status}` as MessageKey))}
+        </span>
+      </div>
+      <div className="mt-1 flex items-center justify-between gap-2">
+        <span className="truncate text-sm font-medium text-fg">{plan.name}</span>
+        {plan.href && (
+          <Link href={plan.href} onClick={onNavigate} className="shrink-0 font-medium text-gold hover:underline">
+            {t(plan.upgrade ? "billing.upgrade" : "billing.choose")}
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function AppShell({
-  items, userName, orgName, children, poweredBy, notifications,
-}: { items: NavItem[]; userName: string; orgName: string; children: ReactNode; poweredBy?: boolean; notifications?: { href: string; count: number } }) {
+  items, userName, orgName, children, poweredBy, notifications, plan,
+}: { items: NavItem[]; userName: string; orgName: string; children: ReactNode; poweredBy?: boolean; notifications?: { href: string; count: number }; plan?: ShellPlan }) {
   const [open, setOpen] = useState(false);
   const { t } = useT();
   const pathname = usePathname();
@@ -176,6 +202,7 @@ export function AppShell({
         <NavLinks items={items} onNavigate={() => setOpen(false)} />
       </nav>
       <div className="border-t border-line p-3">
+        {plan && <PlanBox plan={plan} onNavigate={() => setOpen(false)} />}
         <div className="flex items-center gap-3 px-2 py-2">
           <Avatar name={userName} size={32} />
           <span className="min-w-0 flex-1 truncate text-sm">{userName}</span>
