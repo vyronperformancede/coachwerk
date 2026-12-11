@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/feedback";
 import { Input, Select } from "@/components/ui/form";
 import { MUSCLES } from "@/lib/validation/training";
 
-export interface PickerHit { id: string; name: string; measure: string; primary_muscle: string; equipment: string; custom: boolean }
+export interface PickerHit { id: string; name: string; measure: string; primary_muscle: string; equipment: string; custom: boolean; slug?: string | null }
 
 export function ExercisePicker({ open, onClose, onPick, search }: {
   open: boolean; onClose: () => void; onPick: (hit: PickerHit) => void; search: (q: string, muscle: string | null) => Promise<PickerHit[]>;

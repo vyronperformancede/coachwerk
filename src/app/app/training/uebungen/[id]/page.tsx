@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
+import { librarySlug, MUSCLE_IMAGE_LANGS, muscleImageUrl } from "@/lib/training/muscle-images";
 import { requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,12 +21,14 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
   const sp = await searchParams;
   if (!z.string().uuid().safeParse(id).success) notFound();
   const { permissions } = await requireStaff();
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const supabase = await createClient();
   const { data: e } = await supabase.from("exercises").select("*, exercise_media(kind, url, title)").eq("id", id).maybeSingle();
   if (!e) notFound();
   const video = e.exercise_media?.find((m) => m.kind === "video_url")?.url ?? null;
   const isCustom = e.organization_id !== null;
+  const slug = librarySlug(e);
+  const muscleImage = muscleImageUrl(slug, locale);
   const canEdit = isCustom && permissions.has("exercises.manage") && sp.edit === "1";
 
   const { data: similar } = await supabase
@@ -72,6 +75,21 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
       </div>
       {(e.primary_muscle === "rehab_general" || e.primary_muscle === "mobility") && <Alert tone="info">{t("training.rehabNotice")}</Alert>}
       {e.description && <p className="text-fg-2">{e.description}</p>}
+      {muscleImage && (
+        <Card><CardHeader title={t("training.muscleImageTitle")} /><CardBody className="space-y-3">
+          {/* eslint-disable-next-line @next/next/no-img-element -- statisches, bereits optimiertes WebP */}
+          <img src={muscleImage} alt={t("training.muscleImageAlt", { name: e.name_de })} width={720} height={900} loading="lazy"
+            className="mx-auto h-auto w-full max-w-sm rounded-lg border border-line" />
+          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-fg-3">
+            <span className="inline-flex items-center gap-1"><Download className="size-4" aria-hidden />{t("training.muscleImageDownload")}:</span>
+            {MUSCLE_IMAGE_LANGS.map((lang) => (
+              <a key={lang} href={muscleImageUrl(slug, lang) ?? undefined} download={`${slug}-${lang}.webp`} className="inline-flex min-h-11 items-center text-gold hover:underline">
+                {t(`training.muscleImageLangs.${lang}`)}
+              </a>
+            ))}
+          </p>
+        </CardBody></Card>
+      )}
       {video && (
         <a href={video} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex min-h-11 items-center gap-2 text-gold hover:underline">
           <ExternalLink className="size-4" aria-hidden />{t("training.openVideo")}

@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Muskelbilder für Übungen (2026-12-11)
+
+### Neu
+- Für alle 260 Übungen der Bibliothek ein Bild mit Primärmuskel (gold) und Hilfsmuskeln (gold schraffiert), Vorder- und Rückansicht und Hauptlogo – auf Deutsch, Englisch und Türkisch
+- Coach-Portal: Bild auf der Übungsseite, Download je Sprache
+- Kunden-App: „Muskeln anzeigen“ je Übung im Training
+
 ## [Unreleased] – Markenauftritt A-I-1 by VYRON (2026-12-10)
 
 ### Geändert
