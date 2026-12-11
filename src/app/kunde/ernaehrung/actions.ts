@@ -5,6 +5,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import { loadRecipeRefs, toFoodRef, type ItemRef } from "@/server/nutrition";
+import { getLocale } from "@/i18n/server";
 import { offProductByBarcode } from "@/server/open-food-facts";
 import { nutrientsFor } from "@/lib/nutrition/calc";
 import { rateLimit } from "@/lib/rate-limit";
@@ -150,7 +151,7 @@ export async function lookupBarcodeAction(code: string): Promise<{ ok: true; ite
   const { data: local } = await supabase.from("foods").select(FOOD_COLS).eq("organization_id", membership.organizationId).eq("barcode", code)
     .is("archived_at", null).or(`owner_client_id.is.null,owner_client_id.eq.${clientId}`).limit(1).maybeSingle();
   if (local) return { ok: true, item: toFoodRef(local) };
-  const res = await offProductByBarcode(code);
+  const res = await offProductByBarcode(code, await getLocale());
   if (!res.ok) return { ok: false, error: res.error === "not_found" ? "nutrition.offNotFound" : res.error === "disabled" ? "nutrition.offDisabled" : "nutrition.offUnreachable" };
   const id = crypto.randomUUID();
   const { barcode, ...rest } = res.data;

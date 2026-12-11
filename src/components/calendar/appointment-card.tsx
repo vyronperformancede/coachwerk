@@ -3,6 +3,7 @@ import { MapPin, Phone, Video } from "lucide-react";
 import type { MessageKey, TranslateFn } from "@/i18n/translate";
 import { Badge } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
+import { intlTag } from "@/i18n/config";
 
 export interface AppointmentRow {
   id: string; title: string; kind: string; status: string; starts_at: string; ends_at: string; location: string;
@@ -10,7 +11,7 @@ export interface AppointmentRow {
 }
 
 export function timeRange(a: { starts_at: string; ends_at: string }, locale: string, tz: string) {
-  const tag = locale === "de" ? "de-DE" : "en-GB";
+  const tag = intlTag(locale);
   const f = new Intl.DateTimeFormat(tag, { timeStyle: "short", timeZone: tz });
   return `${f.format(new Date(a.starts_at))}–${f.format(new Date(a.ends_at))}`;
 }
@@ -19,7 +20,7 @@ export function AppointmentCard({ a, href, t, locale, tz, showDate, showClient =
   a: AppointmentRow; href: string; t: TranslateFn; locale: string; tz: string; showDate?: boolean; showClient?: boolean;
 }) {
   const Icon = a.location === "video" ? Video : a.location === "phone" ? Phone : MapPin;
-  const tag = locale === "de" ? "de-DE" : "en-GB";
+  const tag = intlTag(locale);
   const date = new Intl.DateTimeFormat(tag, { weekday: "short", day: "2-digit", month: "2-digit", timeZone: tz }).format(new Date(a.starts_at));
   return (
     <Link href={href} className={cn("block rounded-lg border border-line bg-bg-2 px-3 py-2 text-sm hover:border-gold/60", a.status === "cancelled" && "opacity-60")}>

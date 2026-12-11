@@ -64,7 +64,7 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
       line_items: [{ price: price.stripe_price_id, quantity: 1 }],
       // Rabattcodes werden in Stripe verwaltet; Freischaltung im Super-Admin-Bereich
       allow_promotion_codes: await promotionCodesEnabled(),
-      locale: (await getLocale()) === "en" ? "en" : "de",
+      locale: await getLocale(),
       subscription_data: { metadata: { organization_id: membership.organizationId } },
       // Rechnungen an Unternehmen brauchen Name und Anschrift des Empfängers (§ 14 UStG); USt-IdNr. optional
       billing_address_collection: "required",
@@ -92,7 +92,7 @@ export async function openPortalAction(): Promise<UrlResult> {
       customer: data.stripe_customer_id,
       return_url: `${base()}/app/einstellungen/abo`,
       configuration: stripeConfig().portalConfiguration,
-      locale: (await getLocale()) === "en" ? "en" : "de",
+      locale: await getLocale(),
     });
     return { ok: true, url: session.url };
   } catch {
@@ -133,7 +133,7 @@ export async function upgradeSubscriptionAction(planKey: string, interval: strin
     const session = await stripe.billingPortal.sessions.create({
       customer: customer.stripe_customer_id,
       configuration: stripeConfig().portalConfiguration,
-      locale: (await getLocale()) === "en" ? "en" : "de",
+      locale: await getLocale(),
       return_url: `${base()}/app/einstellungen/abo`,
       flow_data: {
         type: "subscription_update_confirm",

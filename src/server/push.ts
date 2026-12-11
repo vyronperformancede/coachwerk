@@ -2,8 +2,7 @@ import "server-only";
 import webpush from "web-push";
 import { createServiceClient } from "@/lib/supabase/server";
 import { createTranslator, type MessageKey } from "@/i18n/translate";
-import { de } from "@/i18n/messages/de";
-import { en } from "@/i18n/messages/en";
+import { messagesFor } from "@/i18n/dictionaries";
 import { brand } from "@/config/brand";
 
 /**
@@ -32,7 +31,7 @@ interface ClaimedPush { id: string; user_id: string; category: string; link: str
 
 /** Generischer Push-Text: nur Kategorie, keine Namen, Inhalte oder Gesundheitsdaten. */
 export function pushPayload(category: string, link: string | null, locale: string) {
-  const t = createTranslator(locale === "en" ? en : de);
+  const t = createTranslator(messagesFor(locale));
   return JSON.stringify({
     title: brand.productName,
     body: t(`push.categories.${category}` as MessageKey),

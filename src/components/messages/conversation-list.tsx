@@ -6,6 +6,7 @@ import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Avatar } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
+import { intlTag } from "@/i18n/config";
 
 export interface ConversationListItem {
   id: string;
@@ -20,7 +21,7 @@ export interface ConversationListItem {
 
 export function shortTime(iso: string, locale: string, tz: string, now: number) {
   const d = new Date(iso);
-  const tag = locale === "de" ? "de-DE" : "en-GB";
+  const tag = intlTag(locale);
   const sameDay = new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(d) === new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(now);
   return new Intl.DateTimeFormat(tag, sameDay ? { timeStyle: "short", timeZone: tz } : { day: "2-digit", month: "2-digit", timeZone: tz }).format(d);
 }

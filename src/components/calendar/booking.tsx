@@ -10,12 +10,13 @@ import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { addDaysIso } from "@/lib/calendar";
 import { bookAppointmentAction, clientCancelAction, clientRescheduleAction, loadSlotsAction } from "@/server/calendar-actions";
+import { intlTag } from "@/i18n/config";
 
 interface BookType { id: string; name: string; duration_min: number; description: string | null; cancel_notice_hours: number }
 
 function useFormatters(tz: string) {
   const { locale } = useT();
-  const tag = locale === "de" ? "de-DE" : "en-GB";
+  const tag = intlTag(locale);
   return {
     dayLabel: (iso: string) => new Intl.DateTimeFormat(tag, { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`)),
     time: (iso: string) => new Intl.DateTimeFormat(tag, { timeStyle: "short", timeZone: tz }).format(new Date(iso)),

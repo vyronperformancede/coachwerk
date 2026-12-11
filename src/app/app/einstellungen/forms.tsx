@@ -2,6 +2,7 @@
 import { useActionState, useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { useT } from "@/i18n/client";
+import { locales } from "@/i18n/config";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -27,7 +28,7 @@ export function ProfileForm({ initial }: { initial: { full_name: string; locale:
       <Field label={t("settings.fullName")}>{(p) => <Input {...p} name="full_name" defaultValue={initial.full_name} required maxLength={120} />}</Field>
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label={t("common.language")}>{(p) => (
-          <Select {...p} name="locale" defaultValue={initial.locale}><option value="de">{t("common.german")}</option><option value="en">{t("common.english")}</option></Select>
+          <Select {...p} name="locale" defaultValue={initial.locale}>{locales.map((l) => <option key={l} value={l} lang={l}>{t(`common.localeNames.${l}`)}</option>)}</Select>
         )}</Field>
         <Field label={t("settings.theme")}>{(p) => (
           <Select {...p} name="theme" defaultValue={initial.theme === "light" ? "light" : "dark"}><option value="dark">{t("settings.themeDark")}</option><option value="light">{t("settings.themeLight")}</option></Select>

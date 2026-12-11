@@ -3,6 +3,7 @@ import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { withdrawConsentAction } from "@/app/app/einstellungen/actions";
+import { intlTag } from "@/i18n/config";
 
 /** Pflicht-Dokumente (AGB/Datenschutz) sind nur Nachweis; freiwillige Einwilligungen sind widerrufbar. */
 const REQUIRED = new Set(["terms", "privacy"]);
@@ -17,7 +18,7 @@ export async function ConsentList({ userId }: { userId: string }) {
     .order("granted_at", { ascending: false })
     .limit(50);
   const rows = data ?? [];
-  const fmt = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "de-DE", { dateStyle: "medium" });
+  const fmt = new Intl.DateTimeFormat(intlTag(locale), { dateStyle: "medium" });
   if (rows.length === 0) return <p className="text-sm text-fg-3">{t("settings.consents.empty")}</p>;
   return (
     <ul className="divide-y divide-border">

@@ -11,6 +11,7 @@ import { cn } from "@/components/ui/cn";
 import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { addDaysIso, dayInTz, mondayOf, zonedToUtc } from "@/lib/calendar";
 import { requestTime } from "@/lib/time";
+import { intlTag } from "@/i18n/config";
 
 export const metadata: Metadata = { title: "Kalender" };
 
@@ -27,7 +28,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/app/kal
   const to = zonedToUtc(`${addDaysIso(week, 7)}T00:00`, tz)!;
   const appts = await loadAppointmentsBetween(from.toISOString(), to.toISOString(), { hostId: showAll ? undefined : user.id, includeCancelled: showCancelled });
   const days = Array.from({ length: 7 }, (_, i) => addDaysIso(week, i));
-  const tag = locale === "de" ? "de-DE" : "en-GB";
+  const tag = intlTag(locale);
   const dayLabel = (iso: string) => new Intl.DateTimeFormat(tag, { weekday: "long", day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
   const short = (iso: string) => new Intl.DateTimeFormat(tag, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
   const qs = (w: string) => `/app/kalender?w=${w}${showAll ? "&alle=1" : ""}${showCancelled ? "&abgesagt=1" : ""}`;

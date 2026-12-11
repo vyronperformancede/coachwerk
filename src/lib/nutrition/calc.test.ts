@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { nutrientsFor, recipeNutrients, shoppingList, sumNutrients } from "./calc";
-import { mapOffProduct } from "./open-food-facts";
+import { mapOffProduct, rankByCountry } from "./open-food-facts";
 
 // Synthetische Testwerte – keine realen Produktdaten.
 const food = { kcal: 200, protein_g: 10, carbs_g: 30, fat_g: 4, fiber_g: null };
@@ -45,5 +45,25 @@ describe("Open-Food-Facts-Mapping", () => {
     expect(mapOffProduct({ code: "abc", product_name: "x" })).toBeNull();
     expect(mapOffProduct({ code: "12345678" })).toBeNull();
     expect(mapOffProduct({ code: "12345678", product_name: "x", nutriments: { "energy-kcal_100g": 99999 } })!.kcal).toBeNull();
+  });
+  it("wählt den Produktnamen passend zur Sprache", () => {
+    const raw = { code: "12345678", product_name: "Original", product_name_de: "Deutsch", product_name_en: "English", product_name_tr: "Türkçe" };
+    expect(mapOffProduct(raw)!.name).toBe("Deutsch");
+    expect(mapOffProduct(raw, undefined, "en")!.name).toBe("English");
+    expect(mapOffProduct(raw, undefined, "tr")!.name).toBe("Türkçe");
+    // Fehlt der Name in der Sprache, gilt der Hauptname, dann andere Sprachen
+    expect(mapOffProduct({ code: "12345678", product_name: "Ana ad", product_name_de: "Deutsch" }, undefined, "tr")!.name).toBe("Ana ad");
+    expect(mapOffProduct({ code: "12345678", product_name_de: "Deutsch" }, undefined, "tr")!.name).toBe("Deutsch");
+  });
+  it("zeigt Produkte aus dem Sprachraum zuerst, sonst unveränderte Reihenfolge", () => {
+    const items = [
+      { raw: { countries_tags: ["en:germany"] }, item: "a" },
+      { raw: { countries_tags: ["en:turkey"] }, item: "b" },
+      { raw: {}, item: "c" },
+      { raw: { countries_tags: ["en:turkey", "en:germany"] }, item: "d" },
+    ];
+    expect(rankByCountry(items, "tr")).toEqual(["b", "d", "a", "c"]);
+    expect(rankByCountry(items, "de")).toEqual(["a", "d", "b", "c"]);
+    expect(rankByCountry(items, "en")).toEqual(["a", "b", "c", "d"]);
   });
 });

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission, requireStaff } from "@/server/auth";
+import { getLocale } from "@/i18n/server";
 import { offProductByBarcode, offSearch } from "@/server/open-food-facts";
 import { loadRecipeRefs, toFoodRef, type ItemRef } from "@/server/nutrition";
 import type { OffFood } from "@/lib/nutrition/open-food-facts";
@@ -149,7 +150,7 @@ export async function archiveFoodAction(form: FormData) {
 
 export async function offSearchAction(query: string): Promise<{ ok: true; items: OffFood[] } | { ok: false; error: string }> {
   await requirePermission("nutrition.manage");
-  const res = await offSearch(query);
+  const res = await offSearch(query, await getLocale());
   if (!res.ok) return { ok: false, error: res.error === "disabled" ? "nutrition.offDisabled" : "nutrition.offUnreachable" };
   return { ok: true, items: res.data };
 }
@@ -160,7 +161,7 @@ export async function importOffFoodAction(barcode: string): Promise<{ ok: boolea
   const supabase = await createClient();
   const { data: existing } = await supabase.from("foods").select("id").eq("organization_id", membership.organizationId).eq("barcode", barcode).is("owner_client_id", null).is("archived_at", null).maybeSingle();
   if (existing) return { ok: true, id: existing.id };
-  const res = await offProductByBarcode(barcode);
+  const res = await offProductByBarcode(barcode, await getLocale());
   if (!res.ok) return { ok: false, error: res.error === "not_found" ? "nutrition.offNotFound" : res.error === "disabled" ? "nutrition.offDisabled" : "nutrition.offUnreachable" };
   const id = crypto.randomUUID();
   const { barcode: code, ...rest } = res.data;

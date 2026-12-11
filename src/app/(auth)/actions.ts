@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env";
 import { isRateLimited, rateLimit, recordHit } from "@/lib/rate-limit";
 import { clientIp, safeNext } from "@/lib/request";
+import { getLocale } from "@/i18n/server";
 import { emailSchema, loginSchema, passwordSchema, registerSchema } from "@/lib/validation/auth";
 import type { ActionState } from "@/lib/action-state";
 
@@ -64,7 +65,7 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
-      data: { full_name: parsed.data.fullName, adult_confirmed: true, terms_accepted: true },
+      data: { full_name: parsed.data.fullName, adult_confirmed: true, terms_accepted: true, locale: await getLocale() },
       emailRedirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}`,
     },
   });

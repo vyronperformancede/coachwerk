@@ -1,8 +1,8 @@
 import "server-only";
 import { createServiceClient } from "@/lib/supabase/server";
 import { createTranslator } from "@/i18n/translate";
-import { de } from "@/i18n/messages/de";
-import { en } from "@/i18n/messages/en";
+import { messagesFor } from "@/i18n/dictionaries";
+import { intlTag } from "@/i18n/config";
 import { getLocale } from "@/i18n/server";
 import { sendOutbox, smtpConfigured } from "@/server/email";
 
@@ -16,8 +16,8 @@ export async function emailInvitation(opts: {
 }): Promise<boolean> {
   if (!smtpConfigured()) return false;
   const locale = await getLocale();
-  const t = createTranslator(locale === "en" ? en : de);
-  const date = opts.expiresAt.toLocaleDateString(locale === "en" ? "en-GB" : "de-DE", { timeZone: "Europe/Berlin" });
+  const t = createTranslator(messagesFor(locale));
+  const date = opts.expiresAt.toLocaleDateString(intlTag(locale), { timeZone: "Europe/Berlin" });
   const body = t(opts.kind === "client" ? "emails.invitation.bodyClient" : "emails.invitation.bodyTeam", {
     organization: opts.organizationName, url: opts.link, date,
   });

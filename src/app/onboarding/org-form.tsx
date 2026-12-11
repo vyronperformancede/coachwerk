@@ -1,6 +1,7 @@
 "use client";
 import { useActionState, useState } from "react";
 import { useT } from "@/i18n/client";
+import { locales } from "@/i18n/config";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/form";
 import { FormError, useFieldError } from "@/components/ui/form-message";
@@ -62,8 +63,7 @@ export function OrgForm() {
         <Field label={t("onboarding.language")}>
           {(p) => (
             <Select {...p} name="locale" defaultValue={locale}>
-              <option value="de">{t("common.german")}</option>
-              <option value="en">{t("common.english")}</option>
+              {locales.map((l) => <option key={l} value={l} lang={l}>{t(`common.localeNames.${l}`)}</option>)}
             </Select>
           )}
         </Field>

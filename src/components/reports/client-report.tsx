@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
+import { contentLocale } from "@/i18n/config";
 import type { MessageKey } from "@/i18n/translate";
 import { PrintLogo } from "@/components/brand/logo";
 import type { ClientReportData } from "@/server/reporting";
@@ -99,7 +100,7 @@ export async function ClientReport({ report, name, basePath, period, progressPat
                     <h3 className="mb-1 font-medium">{t("reports.client.records")}</h3>
                     <ul className="space-y-1 text-sm">
                       {report.training.records.map((rec, i) => (
-                        <li key={i}>{(locale === "en" ? rec.nameEn : null) ?? rec.name}: {kg(Number(rec.value))} ({t(`reports.client.recordKinds.${rec.kind}`)}, {formatDate(rec.achievedAt, locale)})</li>
+                        <li key={i}>{(contentLocale(locale) === "en" ? rec.nameEn : null) ?? rec.name}: {kg(Number(rec.value))} ({t(`reports.client.recordKinds.${rec.kind}`)}, {formatDate(rec.achievedAt, locale)})</li>
                       ))}
                     </ul>
                   </div>

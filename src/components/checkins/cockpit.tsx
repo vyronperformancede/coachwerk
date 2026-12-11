@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { formatDate, formatDateTime, formatNumber } from "@/i18n/format";
+import { contentLocale } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 import { loadClientReport } from "@/server/reporting";
 import { loadTodayPlan } from "@/server/training";
@@ -119,7 +120,7 @@ export async function CheckinCockpit({ clientId, dueDate, previousDue, today, ca
                 <div><dt className="text-fg-3">{t("trainingStats.avgRpe")}</dt><dd className="tabular-nums">{n(report.training.avgRpe, 1)}</dd></div>
                 {!!report.training.records.length && (
                   <div className="col-span-2"><dt className="text-fg-3">{t("cockpit.newRecords")}</dt>
-                    <dd>{report.training.records.slice(0, 3).map((r) => `${locale === "en" && r.nameEn ? r.nameEn : r.name} (${n(r.value, 1)} kg)`).join(", ")}</dd></div>
+                    <dd>{report.training.records.slice(0, 3).map((r) => `${contentLocale(locale) === "en" && r.nameEn ? r.nameEn : r.name} (${n(r.value, 1)} kg)`).join(", ")}</dd></div>
                 )}
               </dl>
             )}
