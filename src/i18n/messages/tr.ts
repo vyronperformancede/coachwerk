@@ -101,6 +101,7 @@ export const tr: Messages = {
   },
   nav: {
     myPlan: "Aboneliğim",
+    coachRequests: "Talepler",
     listing: "Profil kartı",
     coachFinder: "Koç bul",
     videos: "Videolar",
@@ -1807,6 +1808,10 @@ export const tr: Messages = {
     open: "Bildirimleri aç",
     types: {
       client: {
+        finder_proposal: "{coach} bir tanışma görüşmesi için randevu öneriyor.",
+        finder_declined: "{coach} talebini reddetti.",
+        finder_coach_agreed: "{coach} seninle çalışmak istiyor.",
+        finder_agreed: "Sen ve {coach} birlikte çalışmayı kabul ettiniz.",
         checkin_due: "Check-in'inin son günü bugün.",
         checkin_overdue: "{date} tarihli check-in'in hâlâ açık.",
         plan_assigned: "Sana yeni bir antrenman planı atandı.",
@@ -1830,6 +1835,12 @@ export const tr: Messages = {
         screen_recording: "Koçun sana bir açıklama videosu gönderdi.",
       },
       coach: {
+        finder_request: "„Koç bul“ üzerinden yeni talep.",
+        finder_withdrawn: "„Koç bul“ üzerinden gelen bir talep geri çekildi.",
+        finder_scheduled: "Randevu önerin kabul edildi.",
+        finder_reschedule: "Lütfen bir talep için başka bir zaman öner.",
+        finder_user_agreed: "Bir kullanıcı seninle çalışmak istiyor. Lütfen onayla veya reddet.",
+        finder_agreed: "İkiniz de birlikte çalışmayı kabul ettiniz.",
         listing_approved: "„Koç bul“ profil kartın onaylandı.",
         listing_rejected: "Profil kartın onaylanmadı. Açıklamayı profil kartında bulabilirsin.",
         course_purchase: "“{course}” için satın alma talebi: lütfen ödemeyi kontrol et veya bir ödeme bağlantısı gönder.",

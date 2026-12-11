@@ -55,6 +55,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/automatisierungen", label: "nav.automations", icon: "Workflow", permission: "automations.manage", feature: "automations" },
   { href: "/app/integrationen", label: "nav.integrations", icon: "Webhook", permission: "organization.manage", feature: "integrations" },
   { href: "/app/website", label: "nav.website", icon: "Globe", permission: "organization.manage" },
+  { href: "/app/anfragen", label: "nav.coachRequests", icon: "Inbox", permission: "leads.manage", feature: "marketplace" },
   { href: "/app/steckbrief", label: "nav.listing", icon: "IdCard", permission: "organization.manage", feature: "marketplace" },
   { href: "/app/team", label: "nav.team", icon: "UsersRound", permission: "team.view" },
   { href: "/app/datenschutz", label: "nav.privacyRequests", icon: "ShieldCheck", permission: "privacy.manage" },

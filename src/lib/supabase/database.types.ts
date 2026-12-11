@@ -1099,6 +1099,44 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"coach_requests": {
+                  Row: {
+                    "appointment_id": string | null,"closed_at": string | null,"closed_reason": string | null,"coach_agreed_at": string | null,"consent_at": string,"created_at": string,"id": string,"lead_id": string | null,"message": string,"organization_id": string,"personal_org_id": string,"proposal_note": string | null,"proposed_by": string | null,"requester_id": string,"status": string,"updated_at": string,"user_agreed_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "appointment_id"?: string | null,"closed_at"?: string | null,"closed_reason"?: string | null,"coach_agreed_at"?: string | null,"consent_at": string,"created_at"?: string,"id"?: string,"lead_id"?: string | null,"message": string,"organization_id": string,"personal_org_id": string,"proposal_note"?: string | null,"proposed_by"?: string | null,"requester_id": string,"status"?: string,"updated_at"?: string,"user_agreed_at"?: string | null
+                  }
+                  Update: {
+                    "appointment_id"?: string | null,"closed_at"?: string | null,"closed_reason"?: string | null,"coach_agreed_at"?: string | null,"consent_at"?: string,"created_at"?: string,"id"?: string,"lead_id"?: string | null,"message"?: string,"organization_id"?: string,"personal_org_id"?: string,"proposal_note"?: string | null,"proposed_by"?: string | null,"requester_id"?: string,"status"?: string,"updated_at"?: string,"user_agreed_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "coach_requests_appointment_id_fkey"
+      columns: ["appointment_id"]
+isOneToOne: false
+      referencedRelation: "appointments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coach_requests_lead_id_fkey"
+      columns: ["lead_id"]
+isOneToOne: false
+      referencedRelation: "leads"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coach_requests_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coach_requests_personal_org_id_fkey"
+      columns: ["personal_org_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"coach_sites": {
                   Row: {
                     "about": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"imprint": string | null,"languages": (string)[],"location_text": string | null,"noindex": boolean,"organization_id": string,"package_ids": (string)[],"photo_path": string | null,"privacy": string | null,"published": boolean,"published_at": string | null,"qualifications": (string)[],"qualifications_confirmed_at": string | null,"seo_description": string | null,"seo_title": string | null,"show_application": boolean,"show_contact": boolean,"show_prices": boolean,"updated_at": string
@@ -4656,6 +4694,9 @@ isOneToOne: false
 "admin_system_status":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"agree_coach_request":
+{ Args: { "p_request": string }; Returns: string
+                           },
 "ai_consume_quota":
 { Args: { "p_feature": string,"p_org": string }; Returns: boolean
                            },
@@ -4812,6 +4853,9 @@ isOneToOne: false
 "decide_training_adjustment":
 { Args: { "p_decision": string,"p_kind": string,"p_method": string,"p_note"?: string,"p_reason": string,"p_reps_max"?: number,"p_reps_min"?: number,"p_weight"?: number,"p_workout_exercise": string }; Returns: string
                            },
+"decline_coach_request":
+{ Args: { "p_reason": string,"p_request": string }; Returns: undefined
+                           },
 "delete_client":
 { Args: { "p_client": string }; Returns: {
               "bucket": string,"path": string
@@ -4902,6 +4946,9 @@ isOneToOne: false
 "my_account_locked":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"my_coach_request":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "my_entitlements":
 { Args: { "p_org": string }; Returns: Json
                            },
@@ -4955,6 +5002,9 @@ isOneToOne: false
 "program_version_on":
 { Args: { "p_date": string,"p_program": string }; Returns: string
                            },
+"propose_request_slot":
+{ Args: { "p_meeting_url": string,"p_minutes": number,"p_note": string,"p_request": string,"p_starts": string }; Returns: undefined
+                           },
 "public_coach_site":
 { Args: { "p_slug": string }; Returns: Json
                            },
@@ -5005,8 +5055,14 @@ isOneToOne: false
 "request_checkin":
 { Args: { "p_client": string,"p_due": string,"p_template": string }; Returns: string
                            },
+"request_coach":
+{ Args: { "p_consent": boolean,"p_message": string,"p_org": string }; Returns: string
+                           },
 "request_course_purchase":
 { Args: { "p_course": string }; Returns: string
+                           },
+"respond_request_slot":
+{ Args: { "p_accept": boolean,"p_request": string }; Returns: undefined
                            },
 "run_retention":
 { Args: Record<PropertyKey, never>; Returns: Json
