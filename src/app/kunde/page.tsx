@@ -6,7 +6,7 @@ import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
 import { getActiveMembership, getProfile } from "@/server/auth";
-import { loadOrgFeatures } from "@/server/billing";
+import { loadOrgFeatures, loadPersonalEntitlements } from "@/server/billing";
 import { loadOrgTz, loadUpcoming } from "@/server/calendar";
 import { loadUnreadTotal } from "@/server/messaging";
 import { loadTodayPlan } from "@/server/training";
@@ -69,6 +69,7 @@ export default async function ClientHome() {
   ]);
   // Persönlicher Bereich eines Selbst-Trackers: keine Coach-Hinweise (Anamnese, Pläne, Aufgaben)
   const personal = membership.kind === "personal";
+  const personalPlan = personal ? await loadPersonalEntitlements() : null;
   const anamnesisOpen = !personal && !anamnesis && (anamnesisForm?.enabled ?? true);
 
   // Ernährung heute (nur mit Tariffunktion)
@@ -121,6 +122,11 @@ export default async function ClientHome() {
         <p className="mt-1 text-sm text-fg-2">{personal ? t("client.subtitle") : t("client.yourCoach", { org: membership.organizationName })}</p>
       </div>
       <InstallHint />
+      {personal && personalPlan && (personalPlan.status === "trialing" || !personalPlan.active) && (
+        <Link href="/kunde/abo" className="flex min-h-12 items-center rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="personal-plan-banner">
+          {personalPlan.active && personalPlan.trialEnd ? t("consumerBilling.bannerTrial", { date: formatDate(personalPlan.trialEnd, locale) }) : t("consumerBilling.bannerInactive")}
+        </Link>
+      )}
 
       {anamnesisOpen && (
         <Link href="/kunde/anamnese" className="flex min-h-12 items-center rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold">

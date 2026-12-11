@@ -38,6 +38,7 @@ node --env-file=.env.production scripts/check-env.mjs --production
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | für Abrechnung | ja | `pk_test_…`, Modus muss zum Secret Key passen |
 | `STRIPE_WEBHOOK_SECRET` | für Abrechnung | nein | Signatur von `/api/stripe/webhook` |
 | `STRIPE_PORTAL_CONFIGURATION_ID` | empfohlen | nein | Eigene Kundenportal-Konfiguration (`bpc_…`) |
+| `STRIPE_CONSUMER_PORTAL_CONFIGURATION_ID` | optional | nein | Kundenportal für Nutzer-Abos (`bpc_…`, Tarifwechsel nur zwischen Basic/Plus/Premium); ohne Angabe gilt die Coach-Konfiguration |
 | `STRIPE_CONNECT_WEBHOOK_SECRET` | nur mit Connect | nein | Signatur von `/api/stripe/connect-webhook` |
 | `STRIPE_CONNECT_ENABLED` | nein (false) | nein | Erst nach rechtlicher/steuerlicher Prüfung auf `true` |
 | `BILLING_ALLOW_LIVE` | nein (false) | nein | Live-Schlüssel werden ohne `true` ignoriert; nur mit Freigabe |

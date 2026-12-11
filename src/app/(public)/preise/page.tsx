@@ -22,7 +22,7 @@ export default async function PricingPage() {
   // Nur öffentliche Tarife; Preise erscheinen erst, wenn sie im Super-Admin-Bereich freigegeben (eingetragen) sind
   const { data } = await supabase.from("subscription_plans")
     .select("id, key, name, sort, description, max_active_clients, max_staff, storage_mb, features, contact_sales, plan_prices(interval, amount_cents, is_active)")
-    .eq("is_public", true).is("archived_at", null).order("sort");
+    .eq("is_public", true).eq("audience", "coach").is("archived_at", null).order("sort");
   const plans = data ?? [];
   const visible = await pricesVisible();
   const active = (p: (typeof plans)[number], iv: "month" | "year") =>

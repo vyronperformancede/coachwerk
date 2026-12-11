@@ -33,7 +33,7 @@ export default async function AdminPlansPage() {
   const supabase = await createClient();
   const [{ data: plans }, { data: addons }, { data: variants }, { data: published }] = await Promise.all([
     supabase.from("subscription_plans")
-      .select("id, key, name, description, max_active_clients, max_staff, storage_mb, video_storage_mb, ai_requests_month, api_requests_day, features, sort, is_public, contact_sales, plan_prices(interval, amount_cents, stripe_price_id)")
+      .select("id, key, name, description, max_active_clients, max_staff, storage_mb, video_storage_mb, ai_requests_month, api_requests_day, features, audience, sort, is_public, contact_sales, plan_prices(interval, amount_cents, stripe_price_id)")
       .is("archived_at", null).order("sort"),
     supabase.from("plan_addons").select("id, key, name, description, extra_active_clients, extra_staff, extra_storage_mb, extra_video_storage_mb, extra_ai_requests_month, extra_api_requests_day, features, amount_cents, interval")
       .is("archived_at", null).order("name"),
@@ -162,7 +162,7 @@ export default async function AdminPlansPage() {
           <PlanForm key={p.id} plan={{
             id: p.id, key: p.key, name: p.name, description: p.description ?? "", max_active_clients: p.max_active_clients, max_staff: p.max_staff,
             storage_mb: p.storage_mb, video_storage_mb: p.video_storage_mb, ai_requests_month: p.ai_requests_month, api_requests_day: p.api_requests_day,
-            features: p.features, sort: p.sort, is_public: p.is_public, contact_sales: p.contact_sales,
+            features: p.features, audience: p.audience, sort: p.sort, is_public: p.is_public, contact_sales: p.contact_sales,
             month_amount: euro(price("month")?.amount_cents), month_stripe: price("month")?.stripe_price_id ?? "",
             year_amount: euro(price("year")?.amount_cents), year_stripe: price("year")?.stripe_price_id ?? "",
           }} />

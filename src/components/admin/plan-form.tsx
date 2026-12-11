@@ -11,12 +11,13 @@ import { FormError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { savePlanAction } from "@/server/admin-actions";
 
+const CONSUMER_KEYS = ["self_tracking", "nutrition", "progress_photos", "reports", "coach_finder"] as const;
 const FEATURE_KEYS = ["nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations", "lab_values", "cycle_tracking"] as const;
 
 export interface PlanValues {
   id: string; key: string; name: string; description: string; max_active_clients: number | null; max_staff: number | null; storage_mb: number | null;
   video_storage_mb: number | null; ai_requests_month: number | null; api_requests_day: number | null;
-  features: string[]; sort: number; is_public: boolean; contact_sales: boolean;
+  features: string[]; audience: string; sort: number; is_public: boolean; contact_sales: boolean;
   month_amount: string; month_stripe: string; year_amount: string; year_stripe: string;
 }
 
@@ -26,7 +27,7 @@ export function PlanForm({ plan }: { plan: PlanValues }) {
   const num = (v: number | null) => (v == null ? "" : String(v));
   return (
     <Card>
-      <CardHeader title={plan.name} description={`${t("admin.key")}: ${plan.key}`} />
+      <CardHeader title={plan.name} description={`${t("admin.key")}: ${plan.key} · ${t(plan.audience === "consumer" ? "admin.audience.consumer" : "admin.audience.coach")}`} />
       <CardBody>
         <form action={action} className="space-y-4" aria-label={plan.name}>
           <input type="hidden" name="id" value={plan.id} />
@@ -47,9 +48,9 @@ export function PlanForm({ plan }: { plan: PlanValues }) {
           </div>
           <fieldset>
             <legend className="mb-1 text-sm font-medium text-fg">{t("admin.fields.features")}</legend>
-            <p className="text-xs text-fg-3">{t("billing.features.core")}</p>
+            {plan.audience !== "consumer" && <p className="text-xs text-fg-3">{t("billing.features.core")}</p>}
             <div className="grid sm:grid-cols-2">
-              {FEATURE_KEYS.map((f) => <Checkbox key={f} name="features" value={f} defaultChecked={plan.features.includes(f)} label={t(`billing.features.${f}` as MessageKey)} />)}
+              {(plan.audience === "consumer" ? CONSUMER_KEYS : FEATURE_KEYS).map((f) => <Checkbox key={f} name="features" value={f} defaultChecked={plan.features.includes(f)} label={t(`billing.features.${f}` as MessageKey)} />)}
             </div>
           </fieldset>
           <div className="grid sm:grid-cols-2">

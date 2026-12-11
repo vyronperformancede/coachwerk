@@ -6,7 +6,9 @@ import { SystemNoticeGate } from "@/components/layout/system-notice";
 import { BrandStyle } from "@/components/brand/brand-style";
 import { getActiveMembership, getProfile, requireUser } from "@/server/auth";
 import { loadUnreadTotal } from "@/server/messaging";
-import { loadOrgFeatures } from "@/server/billing";
+import { loadConsumerPlans, loadOrgFeatures } from "@/server/billing";
+import { requiredPlanFor } from "@/lib/plan-features";
+import type { NavItem } from "@/components/layout/nav-config";
 import { loadUnreadNotificationCount } from "@/server/notifications";
 
 export default async function ClientLayout({ children }: LayoutProps<"/kunde">) {
@@ -20,7 +22,16 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
   const [unread, features, notes] = membership
     ? await Promise.all([loadUnreadTotal(), loadOrgFeatures(membership.organizationId), loadUnreadNotificationCount()])
     : [0, new Set<string>(), 0];
-  const items = clientNav.filter((i) => (!personal || i.personal) && (!i.feature || features.has(i.feature))).map((i) => (i.href === "/kunde/nachrichten" ? { ...i, badge: unread } : i));
+  // Persönlicher Bereich: nicht enthaltene Funktionen bleiben sichtbar, aber gesperrt (Hinweis auf den kleinsten Nutzer-Tarif)
+  const consumerPlans = personal ? await loadConsumerPlans() : [];
+  const items = clientNav
+    .filter((i) => (personal ? i.personal : !i.personalOnly))
+    .map((i): NavItem | null => {
+      if (!i.feature || features.has(i.feature)) return i.href === "/kunde/nachrichten" ? { ...i, badge: unread } : i;
+      const plan = personal ? requiredPlanFor(i.feature, consumerPlans) : null;
+      return plan ? { ...i, bottom: false, locked: { feature: i.feature, planName: plan.name, canUpgrade: true, href: `/kunde/abo?funktion=${i.feature}` } } : null;
+    })
+    .filter((i): i is NavItem => i !== null);
   return (
     <>
       <BrandStyle accent={membership?.accentColor ?? null} />

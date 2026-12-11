@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
-import { requirePermission } from "@/server/auth";
+import { requireClient, requirePermission } from "@/server/auth";
 import { getStripe, stripeConfig } from "@/lib/stripe";
 import { getLocale } from "@/i18n/server";
 import { publicEnv } from "@/lib/env";
@@ -165,4 +165,89 @@ async function promotionCodesEnabled() {
   const db = createServiceClient();
   const { data } = await db.from("system_settings").select("value").eq("key", "billing.promotion_codes").maybeSingle();
   return (data?.value as { enabled?: boolean } | null)?.enabled === true;
+}
+
+// ---------------------------------------------------------------------------
+// Nutzer-Abos (Selbst-Tracker, persönlicher Bereich)
+// ---------------------------------------------------------------------------
+
+async function requirePersonal() {
+  const ctx = await requireClient();
+  if (ctx.membership.kind !== "personal") return null;
+  return ctx;
+}
+
+/**
+ * Checkout für Verbraucher. Voraussetzung: ausdrückliches Verlangen, dass die Leistung vor Ablauf der
+ * Widerrufsfrist beginnt (§ 356 Abs. 4 / § 357a BGB). Abo im flexiblen Abrechnungsmodus (Pausieren bei Coach-Zuordnung).
+ */
+export async function startPersonalCheckoutAction(planKey: string, interval: string, waiver: boolean): Promise<UrlResult> {
+  const ctx = await requirePersonal();
+  if (!ctx) return { ok: false, error: "errors.forbidden" };
+  const parsed = z.object({ plan: z.string().regex(/^consumer_[a-z0-9_]{2,30}$/), interval: z.enum(["month", "year"]), waiver: z.literal(true) })
+    .safeParse({ plan: planKey, interval, waiver });
+  if (!parsed.success) return { ok: false, error: parsed.error.issues.some((i) => i.path[0] === "waiver") ? "consumerBilling.errors.waiver" : "errors.validation" };
+  const orgId = ctx.membership.organizationId;
+  if (!rateLimit(`checkout:${orgId}`, 5, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const stripe = getStripe();
+  if (!stripe) return { ok: false, error: "billing.errors.notConfigured" };
+  const supabase = await createClient();
+  // Abo-Zeile des eigenen Bereichs (Kunden lesen subscriptions nicht per RLS; Bereich ist oben geprüft)
+  const [{ data: prices }, { data: sub }] = await Promise.all([
+    supabase.rpc("personal_checkout_price", { p_plan: parsed.data.plan, p_interval: parsed.data.interval }),
+    createServiceClient().from("subscriptions").select("status, stripe_subscription_id").eq("organization_id", orgId).maybeSingle(),
+  ]);
+  const price = prices?.[0];
+  if (!price?.stripe_price_id || price.amount_cents == null || !(await pricesVisible())) return { ok: false, error: "billing.errors.priceMissing" };
+  const check = await verifyStripePrice(price.stripe_price_id, { amountCents: price.amount_cents, currency: price.currency, interval: parsed.data.interval });
+  if (!check.ok) return { ok: false, error: check.issues.includes("unreachable") ? "billing.errors.stripe" : "billing.errors.priceMismatch" };
+  if (sub?.stripe_subscription_id && !["canceled", "incomplete_expired"].includes(sub.status)) return { ok: false, error: "billing.errors.alreadySubscribed" };
+  try {
+    const customer = await ensureCustomer(orgId, ctx.user.email);
+    if (await hasLiveSubscription(customer)) return { ok: false, error: "billing.errors.alreadySubscribed" };
+    await expireOpenCheckouts(customer);
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      customer,
+      client_reference_id: orgId,
+      line_items: [{ price: price.stripe_price_id, quantity: 1 }],
+      allow_promotion_codes: await promotionCodesEnabled(),
+      locale: await getLocale(),
+      // Nur Organisations-ID und der Nachweis des Verlangens (keine Gesundheits- oder Personendaten)
+      subscription_data: {
+        metadata: { organization_id: orgId, withdrawal_waiver: "accepted", withdrawal_waiver_at: new Date().toISOString() },
+        billing_mode: { type: "flexible" },
+      },
+      billing_address_collection: "auto",
+      customer_update: { address: "auto", name: "auto" },
+      success_url: `${base()}/kunde/abo?checkout=erfolg`,
+      cancel_url: `${base()}/kunde/abo?checkout=abgebrochen`,
+    });
+    return session.url ? { ok: true, url: session.url } : { ok: false, error: "errors.generic" };
+  } catch {
+    return { ok: false, error: "billing.errors.stripe" };
+  }
+}
+
+export async function openPersonalPortalAction(): Promise<UrlResult> {
+  const ctx = await requirePersonal();
+  if (!ctx) return { ok: false, error: "errors.forbidden" };
+  const orgId = ctx.membership.organizationId;
+  if (!rateLimit(`portal:${orgId}`, 10, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const stripe = getStripe();
+  if (!stripe) return { ok: false, error: "billing.errors.notConfigured" };
+  // Stripe-Kunde des eigenen Bereichs (Kunden lesen stripe_customers nicht per RLS; Bereich ist oben geprüft)
+  const { data } = await createServiceClient().from("stripe_customers").select("stripe_customer_id").eq("organization_id", orgId).maybeSingle();
+  if (!data) return { ok: false, error: "billing.errors.noCustomer" };
+  try {
+    const session = await stripe.billingPortal.sessions.create({
+      customer: data.stripe_customer_id,
+      return_url: `${base()}/kunde/abo`,
+      configuration: stripeConfig().consumerPortalConfiguration ?? stripeConfig().portalConfiguration,
+      locale: await getLocale(),
+    });
+    return { ok: true, url: session.url };
+  } catch {
+    return { ok: false, error: "billing.errors.stripe" };
+  }
 }

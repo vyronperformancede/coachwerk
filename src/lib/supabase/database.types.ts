@@ -3993,14 +3993,14 @@ isOneToOne: false
                   ]
                 },"subscription_plans": {
                   Row: {
-                    "ai_requests_month": number | null,"api_requests_day": number | null,"archived_at": string | null,"contact_sales": boolean,"created_at": string,"description": string | null,"features": (string)[],"id": string,"is_public": boolean,"key": string,"max_active_clients": number | null,"max_staff": number | null,"name": string,"sort": number,"storage_mb": number | null,"updated_at": string,"video_storage_mb": number | null
+                    "ai_requests_month": number | null,"api_requests_day": number | null,"archived_at": string | null,"audience": string,"contact_sales": boolean,"created_at": string,"description": string | null,"features": (string)[],"id": string,"is_public": boolean,"key": string,"max_active_clients": number | null,"max_staff": number | null,"name": string,"sort": number,"storage_mb": number | null,"updated_at": string,"video_storage_mb": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "ai_requests_month"?: number | null,"api_requests_day"?: number | null,"archived_at"?: string | null,"contact_sales"?: boolean,"created_at"?: string,"description"?: string | null,"features"?: (string)[],"id"?: string,"is_public"?: boolean,"key": string,"max_active_clients"?: number | null,"max_staff"?: number | null,"name": string,"sort"?: number,"storage_mb"?: number | null,"updated_at"?: string,"video_storage_mb"?: number | null
+                    "ai_requests_month"?: number | null,"api_requests_day"?: number | null,"archived_at"?: string | null,"audience"?: string,"contact_sales"?: boolean,"created_at"?: string,"description"?: string | null,"features"?: (string)[],"id"?: string,"is_public"?: boolean,"key": string,"max_active_clients"?: number | null,"max_staff"?: number | null,"name": string,"sort"?: number,"storage_mb"?: number | null,"updated_at"?: string,"video_storage_mb"?: number | null
                   }
                   Update: {
-                    "ai_requests_month"?: number | null,"api_requests_day"?: number | null,"archived_at"?: string | null,"contact_sales"?: boolean,"created_at"?: string,"description"?: string | null,"features"?: (string)[],"id"?: string,"is_public"?: boolean,"key"?: string,"max_active_clients"?: number | null,"max_staff"?: number | null,"name"?: string,"sort"?: number,"storage_mb"?: number | null,"updated_at"?: string,"video_storage_mb"?: number | null
+                    "ai_requests_month"?: number | null,"api_requests_day"?: number | null,"archived_at"?: string | null,"audience"?: string,"contact_sales"?: boolean,"created_at"?: string,"description"?: string | null,"features"?: (string)[],"id"?: string,"is_public"?: boolean,"key"?: string,"max_active_clients"?: number | null,"max_staff"?: number | null,"name"?: string,"sort"?: number,"storage_mb"?: number | null,"updated_at"?: string,"video_storage_mb"?: number | null
                   }
                   Relationships: [
                     
@@ -4876,6 +4876,9 @@ isOneToOne: false
 "my_permissions":
 { Args: { "p_org": string }; Returns: (string)[]
                            },
+"my_personal_entitlements":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "my_unread_counts":
 { Args: Record<PropertyKey, never>; Returns: {
               "conversation_id": string,"unread": number
@@ -4893,6 +4896,11 @@ isOneToOne: false
 "peek_invitation":
 { Args: { "p_token": string }; Returns: {
               "expired": boolean,"organization_name": string,"role": Database["public"]['Enums']["org_role"],"used": boolean
+            }[]
+                           },
+"personal_checkout_price":
+{ Args: { "p_interval": Database["public"]['Enums']["plan_interval"],"p_plan": string }; Returns: {
+              "amount_cents": number,"currency": string,"stripe_price_id": string
             }[]
                            },
 "poll_results":

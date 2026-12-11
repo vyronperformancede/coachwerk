@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { loadOrgFeatures } from "@/server/billing";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Settings, ShoppingCart } from "lucide-react";
@@ -23,7 +25,9 @@ const shift = (iso: string, days: number) => {
 };
 
 export default async function ClientNutritionPage({ searchParams }: PageProps<"/kunde/ernaehrung">) {
-  const { clientId, user } = await requireClient();
+  const { clientId, user, membership } = await requireClient();
+  // Persönlicher Bereich ohne Tariffunktion: Hinweis auf das Abo statt einer Seite, die nicht speichern kann
+  if (membership.kind === "personal" && !(await loadOrgFeatures(membership.organizationId)).has("nutrition")) redirect("/kunde/abo?funktion=nutrition");
   const { t, locale } = await getT();
   const today = isoDateInTz(new Date());
   const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).catch(today).parse((await searchParams).date);

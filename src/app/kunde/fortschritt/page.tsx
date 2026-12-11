@@ -18,7 +18,8 @@ export default async function MyProgressPage({ searchParams }: PageProps<"/kunde
       <PageHeader title={t("progress.title")} description={t("progress.subtitle")}
         actions={features.has("reports") && <ButtonLink href="/kunde/bericht" variant="secondary">{t("reports.client.ownTitle")}</ButtonLink>} />
       <ProgressView clientId={clientId} orgId={membership.organizationId} mode="client" basePath="/kunde/fortschritt" reportPath="/kunde/fortschritt/bericht"
-        params={{ metric: sp.metric as string | undefined, range: sp.range as string | undefined, gran: sp.gran as string | undefined }} canEdit canDefine={false} />
+        params={{ metric: sp.metric as string | undefined, range: sp.range as string | undefined, gran: sp.gran as string | undefined }} canEdit canDefine={false}
+        photosLocked={membership.kind === "personal" && !features.has("progress_photos")} />
     </>
   );
 }
