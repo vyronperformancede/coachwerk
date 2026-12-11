@@ -2,8 +2,8 @@ import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
 import { createServiceClient } from "@/lib/supabase/server";
 import { createTranslator, type MessageKey } from "@/i18n/translate";
-import { de } from "@/i18n/messages/de";
-import { en } from "@/i18n/messages/en";
+import { messagesFor } from "@/i18n/dictionaries";
+import { toLocale } from "@/i18n/config";
 import { publicEnv } from "@/lib/env";
 import { brand } from "@/config/brand";
 import { renderEmail, textToEmailHtml } from "@/lib/email-layout";
@@ -34,7 +34,7 @@ export async function sendOutbox(limit = 20) {
   if (error || !data) return { sent: 0, failed: 0, skipped: false };
   let sent = 0, failed = 0;
   for (const m of data) {
-    const t = createTranslator(m.locale === "en" ? en : de);
+    const t = createTranslator(messagesFor(m.locale));
     try {
       if (!m.email) throw new Error("no_recipient");
       const footer = t("emails.automation.footer");
@@ -42,7 +42,7 @@ export async function sendOutbox(limit = 20) {
       const site = publicEnv.NEXT_PUBLIC_SITE_URL;
       // HTML im Schwarz-Gold-Design (darkmode-fest), Klartext bleibt als Alternative erhalten
       const html = renderEmail({
-        lang: m.locale === "en" ? "en" : "de", title: subject, bodyHtml: textToEmailHtml(m.body, t("emails.openLink")),
+        lang: toLocale(m.locale), title: subject, bodyHtml: textToEmailHtml(m.body, t("emails.openLink")),
         product: brand.productName, claim: brand.claim, tagline: brand.tagline, footer, siteUrl: site,
       });
       await tx.sendMail({

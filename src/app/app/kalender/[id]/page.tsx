@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/feedback";
 import { AppointmentStatusControls } from "@/components/calendar/calendar-forms";
 import { timeRange } from "@/components/calendar/appointment-card";
 import { requestTime } from "@/lib/time";
+import { intlTag } from "@/i18n/config";
 
 export const metadata: Metadata = { title: "Termin" };
 
@@ -22,7 +23,7 @@ export default async function AppointmentPage({ params }: PageProps<"/app/kalend
   const a = await loadAppointment(id);
   if (!a) notFound();
   const [tz, hosts] = await Promise.all([loadOrgTz(membership.organizationId), loadHosts(membership.organizationId)]);
-  const tag = locale === "de" ? "de-DE" : "en-GB";
+  const tag = intlTag(locale);
   const date = new Intl.DateTimeFormat(tag, { dateStyle: "full", timeZone: tz }).format(new Date(a.starts_at));
   const host = hosts.find((h) => h.id === a.host_user_id)?.name ?? "";
   return (

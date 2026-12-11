@@ -34,6 +34,9 @@ export const de = {
     language: "Sprache",
     german: "Deutsch",
     english: "Englisch",
+    turkish: "Türkisch",
+    // Sprachnamen in der jeweiligen Sprache selbst (Endonyme) – bewusst in allen Sprachen gleich
+    localeNames: { de: "Deutsch", en: "English", tr: "Türkçe" },
     skipToContent: "Zum Inhalt springen",
     openMenu: "Menü öffnen",
     closeMenu: "Menü schließen",
@@ -2598,7 +2601,7 @@ export const de = {
         progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Benachrichtigungen in der App, per E-Mail und Push" },
         business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen und Zahlungsübersicht|Automatisierungen, Statistiken und Berichte" },
-        team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch und Englisch, metrisch und imperial" },
+        team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial" },
         privacy: { title: "Datenschutz und Sicherheit", items: "Mandantentrennung auf Datenbankebene|Zwei-Faktor-Anmeldung, private Dateiablage, kurze Download-Links|Datenexport und Löschanträge|Keine Gesundheitsdaten in Zahlungsdiensten, E-Mail-Betreffs oder Push-Nachrichten" },
       },
       inProgress: "In Arbeit: Online-Zahlung über das eigene Stripe-Konto des Coaches (nach rechtlicher Prüfung), KI-Assistent (erst nach Freigabe eines datenschutzkonformen Anbieters), Kalender-Synchronisierung mit Google und Outlook.",

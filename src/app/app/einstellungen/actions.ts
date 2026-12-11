@@ -5,7 +5,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { getMemberships, requirePermission, requireStaff, requireUser } from "@/server/auth";
 import { isNavPath, NAV_ORDER_MAX } from "@/lib/nav-order";
-import { LOCALE_COOKIE } from "@/i18n/config";
+import { LOCALE_COOKIE, locales } from "@/i18n/config";
 import type { ActionState } from "@/lib/action-state";
 
 const cookieOpts = { httpOnly: false, sameSite: "lax" as const, path: "/", maxAge: 60 * 60 * 24 * 365 };
@@ -14,7 +14,7 @@ export async function updateProfileAction(_prev: ActionState, form: FormData): P
   const user = await requireUser();
   const parsed = z.object({
     full_name: z.string().trim().min(1).max(120),
-    locale: z.enum(["de", "en"]),
+    locale: z.enum(locales),
     theme: z.enum(["dark", "light"]),
     unit_system: z.enum(["metric", "imperial"]),
   }).safeParse(Object.fromEntries(form));

@@ -1,6 +1,4 @@
-import type { Locale } from "./config";
-
-const tag = (l: Locale) => (l === "de" ? "de-DE" : "en-GB");
+import { intlTag as tag, type Locale } from "./config";
 
 export const formatDate = (d: Date | string, locale: Locale, tz = "Europe/Berlin") =>
   new Intl.DateTimeFormat(tag(locale), { dateStyle: "medium", timeZone: tz }).format(new Date(d));

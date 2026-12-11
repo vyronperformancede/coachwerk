@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { locales } from "@/i18n/config";
 
 export const emailSchema = z.string().trim().toLowerCase().email().max(254);
 export const passwordSchema = z.string().min(10).max(128);
@@ -23,5 +24,5 @@ export const orgSchema = z.object({
   slug: slugSchema,
   focus: z.array(z.enum(["online", "personal", "nutrition", "bodybuilding", "strength", "gym"])).max(6),
   timezone: z.string().min(3).max(64),
-  locale: z.enum(["de", "en"]),
+  locale: z.enum(locales),
 });

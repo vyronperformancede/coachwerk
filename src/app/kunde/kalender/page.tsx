@@ -10,6 +10,7 @@ import { ClientAppointmentActions } from "@/components/calendar/booking";
 import { timeRange } from "@/components/calendar/appointment-card";
 import { dayInTz } from "@/lib/calendar";
 import { requestTime } from "@/lib/time";
+import { intlTag } from "@/i18n/config";
 
 export const metadata: Metadata = { title: "Kalender" };
 
@@ -25,7 +26,7 @@ export default async function ClientCalendarPage({ searchParams }: PageProps<"/k
     loadAppointmentTypes(),
   ]);
   const notice = new Map(types.map((x) => [x.id, x.cancel_notice_hours]));
-  const tag = locale === "de" ? "de-DE" : "en-GB";
+  const tag = intlTag(locale);
   const date = (iso: string) => new Intl.DateTimeFormat(tag, { weekday: "long", day: "2-digit", month: "long", timeZone: tz }).format(new Date(iso));
   const today = dayInTz(new Date(now), tz);
   const cancelledUpcoming = (await loadAppointmentsBetween(new Date(now).toISOString(), new Date(now + 400 * 86400_000).toISOString(), { clientId, includeCancelled: true }))

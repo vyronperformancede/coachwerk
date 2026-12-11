@@ -1,5 +1,6 @@
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
+import { contentLocale } from "@/i18n/config";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile } from "@/server/auth";
@@ -76,7 +77,7 @@ export async function ProgressReport({ clientId, orgId, name, range: rangeParam 
           <ul className="space-y-1 text-sm">
             {records.map((r, i) => {
               const ex = r.exercises as { name_de: string; name_en: string | null } | null;
-              return <li key={i}>{(locale === "en" ? ex?.name_en : null) ?? ex?.name_de}: e1RM {new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(Number(r.value))} kg ({formatDate(r.achieved_at, locale)})</li>;
+              return <li key={i}>{(contentLocale(locale) === "en" ? ex?.name_en : null) ?? ex?.name_de}: e1RM {new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(Number(r.value))} kg ({formatDate(r.achieved_at, locale)})</li>;
             })}
           </ul>
         </section>

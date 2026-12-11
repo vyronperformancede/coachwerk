@@ -11,6 +11,7 @@ import { FormError, useFieldError } from "@/components/ui/form-message";
 import { SlotPicker } from "@/components/calendar/booking";
 import { initialState } from "@/lib/action-state";
 import { leadBookAction, leadSlotsAction, submitLeadAction } from "@/server/lead-actions";
+import { intlTag } from "@/i18n/config";
 
 interface Question { key: string; label: string; kind: string; required: boolean; options?: string[] }
 
@@ -108,7 +109,7 @@ function LeadBooking({ token, tz, today }: { token: string; tz: string; today: s
   const [booked, setBooked] = useState<string | null>(null);
   const [error, setError] = useState<string>();
   const [busy, start] = useTransition();
-  const full = (iso: string) => new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", { dateStyle: "full", timeStyle: "short", timeZone: tz }).format(new Date(iso));
+  const full = (iso: string) => new Intl.DateTimeFormat(intlTag(locale), { dateStyle: "full", timeStyle: "short", timeZone: tz }).format(new Date(iso));
   if (booked) return <p role="status" className="rounded-xl border border-line p-4 text-sm">{t("leads.public.booked", { time: full(booked) })}</p>;
   return (
     <section className="space-y-4 rounded-xl border border-line p-4" aria-labelledby="lead-book">

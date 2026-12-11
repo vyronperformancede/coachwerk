@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { formatDate, formatDateTime } from "@/i18n/format";
+import { contentLocale } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -72,7 +73,7 @@ export default async function TeamPage() {
                             <form action={setPermissionOverrideAction} className="flex items-center justify-between gap-2 text-sm">
                               <input type="hidden" name="memberId" value={m.id} />
                               <input type="hidden" name="key" value={p.key} />
-                              <span className={effective ? "text-fg" : "text-fg-3"}>{locale === "de" ? p.description_de : p.description_en}</span>
+                              <span className={effective ? "text-fg" : "text-fg-3"}>{contentLocale(locale) === "de" ? p.description_de : p.description_en}</span>
                               <span className="flex gap-1">
                                 <label className="sr-only" htmlFor={`${m.id}-${p.key}`}>{p.key}</label>
                                 <Select id={`${m.id}-${p.key}`} name="value" defaultValue={override === undefined ? "default" : override ? "grant" : "deny"} className="h-9 w-32 text-xs">

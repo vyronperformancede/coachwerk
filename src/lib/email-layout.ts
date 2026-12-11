@@ -37,7 +37,7 @@ export function button(label: string, href: string) {
 }
 
 export function renderEmail(opts: {
-  lang: "de" | "en"; title: string; bodyHtml: string; product: string; claim: string; tagline: string;
+  lang: "de" | "en" | "tr"; title: string; bodyHtml: string; product: string; claim: string; tagline: string;
   footer: string; siteUrl: string;
 }): string {
   const { lang, title, bodyHtml, product, claim, tagline, footer, siteUrl } = opts;

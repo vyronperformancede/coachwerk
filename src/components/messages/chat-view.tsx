@@ -11,6 +11,7 @@ import { cn } from "@/components/ui/cn";
 import { createClient } from "@/lib/supabase/client";
 import { uploadFile, type UploadScope } from "@/lib/files/upload-client";
 import { deleteMessageAction, editMessageAction, markReadAction, sendMessageAction, type SendInput } from "@/server/messaging-actions";
+import { intlTag } from "@/i18n/config";
 
 type LinkType = "workout_program" | "nutrition_plan" | "checkin";
 type Kind = "text" | "voice" | "image" | "video" | "file" | "system";
@@ -71,7 +72,7 @@ const kindForScope: Record<UploadScope, Exclude<Kind, "text" | "system">> = {
 export function ChatView(props: ChatViewProps) {
   const { t, locale } = useT();
   const router = useRouter();
-  const tag = locale === "de" ? "de-DE" : "en-GB";
+  const tag = useMemo(() => intlTag(locale), [locale]);
   const [pending, setPending] = useState<Pending[]>([]);
   const [replyTo, setReplyTo] = useState<ViewMessage | null>(null);
   const [editing, setEditing] = useState<ViewMessage | null>(null);

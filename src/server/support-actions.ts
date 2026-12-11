@@ -6,8 +6,7 @@ import { z } from "zod";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { requireStaff, requireSuperAdmin, requireUser } from "@/server/auth";
 import { createTranslator } from "@/i18n/translate";
-import { de } from "@/i18n/messages/de";
-import { en } from "@/i18n/messages/en";
+import { messagesFor } from "@/i18n/dictionaries";
 import { publicEnv } from "@/lib/env";
 import type { ActionState } from "@/lib/action-state";
 import { TICKET_CATEGORIES } from "@/lib/support";
@@ -64,7 +63,7 @@ export async function adminReplyTicketAction(_prev: ActionState, form: FormData)
       // Systemprozess nach Rechteprüfung (Super-Admin + RPC): E-Mail-Ausgang ist nur für service_role beschreibbar
       const service = createServiceClient();
       const { data: profile } = await service.from("profiles").select("locale").eq("id", ticket.created_by).maybeSingle();
-      const t = createTranslator(profile?.locale === "en" ? en : de);
+      const t = createTranslator(messagesFor(profile?.locale));
       const url = `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/app/support/${parsed.data.ticketId}`;
       await service.from("email_outbox").insert({
         organization_id: ticket.organization_id, to_user_id: ticket.created_by, subject_key: "emails.support.subject",

@@ -1,17 +1,15 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
-import { defaultLocale, isLocale, LOCALE_COOKIE, type Locale } from "./config";
+import { isLocale, LOCALE_COOKIE, localeFromAcceptLanguage, type Locale } from "./config";
 import { createTranslator } from "./translate";
-import { de, type Messages } from "./messages/de";
-import { en } from "./messages/en";
-
-const dictionaries: Record<Locale, Messages> = { de, en };
+import type { Messages } from "./messages/de";
+import { dictionaries } from "./dictionaries";
 
 export async function getLocale(): Promise<Locale> {
   const fromCookie = (await cookies()).get(LOCALE_COOKIE)?.value;
   if (isLocale(fromCookie)) return fromCookie;
   const accept = (await headers()).get("accept-language") ?? "";
-  return accept.toLowerCase().startsWith("en") ? "en" : defaultLocale;
+  return localeFromAcceptLanguage(accept);
 }
 
 export async function getMessages(locale?: Locale): Promise<Messages> {

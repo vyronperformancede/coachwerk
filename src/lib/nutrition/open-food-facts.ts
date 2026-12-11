@@ -21,12 +21,43 @@ const num = (v: unknown, max: number): number | null => {
 };
 const str = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
 
-export function mapOffProduct(raw: unknown, fallbackBarcode?: string): OffFood | null {
+/** Sprachen, für die Open Food Facts eigene Produktnamen (product_name_xx) liefert und die wir abfragen. */
+export const OFF_LANGS = ["de", "en", "tr"] as const;
+export type OffLang = (typeof OFF_LANGS)[number];
+
+/** Land, dessen Produkte bei der Suche in dieser Sprache zuerst angezeigt werden (Open-Food-Facts-Tag). */
+const PREFERRED_COUNTRY: Partial<Record<OffLang, string>> = { de: "en:germany", tr: "en:turkey" };
+
+/**
+ * Produktname in der gewünschten Sprache: zuerst product_name_<lang>, dann der Hauptname (product_name),
+ * dann die übrigen bekannten Sprachen, zuletzt der generische Name.
+ */
+function pickName(p: Record<string, unknown>, lang: OffLang): string | null {
+  const order = [`product_name_${lang}`, "product_name", ...OFF_LANGS.filter((l) => l !== lang).map((l) => `product_name_${l}`), "generic_name"];
+  for (const key of order) {
+    const v = str(p[key], 160);
+    if (v) return v;
+  }
+  return null;
+}
+
+/** Sortiert Suchtreffer stabil so, dass im Sprachraum verkaufte Produkte zuerst kommen. */
+export function rankByCountry<T>(items: { raw: unknown; item: T }[], lang: OffLang): T[] {
+  const country = PREFERRED_COUNTRY[lang];
+  if (!country) return items.map((x) => x.item);
+  const sold = (raw: unknown) => {
+    const tags = raw && typeof raw === "object" ? (raw as Record<string, unknown>).countries_tags : null;
+    return Array.isArray(tags) && tags.includes(country) ? 0 : 1;
+  };
+  return items.map((x, i) => ({ ...x, i, s: sold(x.raw) })).sort((a, b) => a.s - b.s || a.i - b.i).map((x) => x.item);
+}
+
+export function mapOffProduct(raw: unknown, fallbackBarcode?: string, lang: OffLang = "de"): OffFood | null {
   if (!raw || typeof raw !== "object") return null;
   const p = raw as Record<string, unknown>;
   const n = (p.nutriments ?? {}) as Record<string, unknown>;
   const barcode = str(p.code, 14) ?? fallbackBarcode ?? null;
-  const name = str(p.product_name_de, 160) ?? str(p.product_name, 160) ?? str(p.generic_name, 160);
+  const name = pickName(p, lang);
   if (!barcode || !/^[0-9]{6,14}$/.test(barcode) || !name) return null;
   const per = String(p.nutrition_data_per ?? "100g");
   const quantity = String(p.quantity ?? "").toLowerCase();

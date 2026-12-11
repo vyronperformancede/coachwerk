@@ -5,6 +5,7 @@ import { formatDate } from "@/i18n/format";
 import { addDays, position, progress, span, type RoadmapEntry } from "@/lib/roadmap";
 import { Card, CardBody } from "@/components/ui/card";
 import { cn } from "@/components/ui/cn";
+import { intlTag } from "@/i18n/config";
 
 const LANES: { key: string; kinds: RoadmapEntry["kind"][] }[] = [
   { key: "phases", kinds: ["phase", "training_block", "nutrition_phase"] },
@@ -47,7 +48,7 @@ export async function RoadmapTimeline({ entries, today }: { entries: RoadmapEntr
           <div className="relative mb-2 h-5 text-xs text-fg-3">
             {months.map((m) => {
               const l = position({ start: m < range.from ? range.from : m, end: null }, range).left;
-              return <span key={m} className="absolute" style={{ left: `${l}%` }}>{new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", { month: "short", year: "2-digit" }).format(new Date(`${m}T00:00:00Z`))}</span>;
+              return <span key={m} className="absolute" style={{ left: `${l}%` }}>{new Intl.DateTimeFormat(intlTag(locale), { month: "short", year: "2-digit" }).format(new Date(`${m}T00:00:00Z`))}</span>;
             })}
           </div>
           {LANES.map((lane) => {

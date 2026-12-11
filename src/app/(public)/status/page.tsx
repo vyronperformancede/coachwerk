@@ -3,6 +3,7 @@ import { getT, getLocale } from "@/i18n/server";
 import { PageIntro } from "@/components/marketing/sections";
 import { siteMetadata } from "@/lib/site-meta";
 import { checkHealth, type CheckState } from "@/server/health";
+import { intlTag } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 export const generateMetadata = () => siteMetadata("status", "/status");
@@ -44,7 +45,7 @@ export default async function StatusPage() {
           })}
         </ul>
         <p className="text-sm text-fg-2">
-          {t("site.status.checkedAt", { time: new Date(report.checkedAt).toLocaleString(locale === "de" ? "de-DE" : "en-GB", { timeZone: "Europe/Berlin" }) })}
+          {t("site.status.checkedAt", { time: new Date(report.checkedAt).toLocaleString(intlTag(locale), { timeZone: "Europe/Berlin" }) })}
         </p>
         <p className="text-sm text-fg-2">{t("site.status.note")}</p>
       </section>
