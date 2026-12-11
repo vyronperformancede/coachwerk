@@ -1079,6 +1079,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"coach_listings": {
+                  Row: {
+                    "bio": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"languages": (string)[],"location_text": string | null,"open_slots": number,"organization_id": string,"photo_path": string | null,"published": boolean,"review_note": string | null,"review_status": string,"reviewed_at": string | null,"reviewed_by": string | null,"submitted_at": string | null,"updated_at": string,"video_path": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bio"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"open_slots"?: number,"organization_id": string,"photo_path"?: string | null,"published"?: boolean,"review_note"?: string | null,"review_status"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"submitted_at"?: string | null,"updated_at"?: string,"video_path"?: string | null
+                  }
+                  Update: {
+                    "bio"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"open_slots"?: number,"organization_id"?: string,"photo_path"?: string | null,"published"?: boolean,"review_note"?: string | null,"review_status"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"submitted_at"?: string | null,"updated_at"?: string,"video_path"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "coach_listings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"coach_sites": {
                   Row: {
                     "about": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"imprint": string | null,"languages": (string)[],"location_text": string | null,"noindex": boolean,"organization_id": string,"package_ids": (string)[],"photo_path": string | null,"privacy": string | null,"published": boolean,"published_at": string | null,"qualifications": (string)[],"qualifications_confirmed_at": string | null,"seo_description": string | null,"seo_title": string | null,"show_application": boolean,"show_contact": boolean,"show_prices": boolean,"updated_at": string
@@ -4609,6 +4629,9 @@ isOneToOne: false
 "admin_grant_plan":
 { Args: { "p_org": string,"p_plan": string,"p_reason": string,"p_until": string }; Returns: undefined
                            },
+"admin_list_listings":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "admin_list_organizations":
 { Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string }; Returns: Json
                            },
@@ -4620,6 +4643,9 @@ isOneToOne: false
                            },
 "admin_platform_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_review_listing":
+{ Args: { "p_approve": boolean,"p_note": string,"p_org": string }; Returns: undefined
                            },
 "admin_set_organization_status":
 { Args: { "p_org": string,"p_reason": string,"p_status": Database["public"]['Enums']["org_status"] }; Returns: undefined
@@ -4726,6 +4752,15 @@ isOneToOne: false
                            },
 "coach_dashboard_stats":
 { Args: { "p_org": string }; Returns: Json
+                           },
+"coach_finder_list":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"coach_finder_profile":
+{ Args: { "p_org": string }; Returns: Json
+                           },
+"coach_finder_status":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "complete_course_lesson":
 { Args: { "p_lesson": string }; Returns: undefined

@@ -55,6 +55,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/automatisierungen", label: "nav.automations", icon: "Workflow", permission: "automations.manage", feature: "automations" },
   { href: "/app/integrationen", label: "nav.integrations", icon: "Webhook", permission: "organization.manage", feature: "integrations" },
   { href: "/app/website", label: "nav.website", icon: "Globe", permission: "organization.manage" },
+  { href: "/app/steckbrief", label: "nav.listing", icon: "IdCard", permission: "organization.manage", feature: "marketplace" },
   { href: "/app/team", label: "nav.team", icon: "UsersRound", permission: "team.view" },
   { href: "/app/datenschutz", label: "nav.privacyRequests", icon: "ShieldCheck", permission: "privacy.manage" },
   { href: "/app/support", label: "nav.support", icon: "LifeBuoy" },
@@ -87,6 +88,7 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/zyklus", label: "nav.cycle", icon: "CalendarHeart", feature: "cycle_tracking" },
   { href: "/kunde/vertrag", label: "nav.contract", icon: "FileSignature", feature: "crm" },
   { href: "/kunde/zahlungen", label: "nav.payments", icon: "Wallet", feature: "payments" },
+  { href: "/kunde/coach-finden", label: "nav.coachFinder", icon: "UserSearch", personal: true, personalOnly: true, feature: "coach_finder" },
   { href: "/kunde/abo", label: "nav.myPlan", icon: "CreditCard", personal: true, personalOnly: true },
   { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings", personal: true },
 ];

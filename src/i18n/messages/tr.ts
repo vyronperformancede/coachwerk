@@ -101,6 +101,8 @@ export const tr: Messages = {
   },
   nav: {
     myPlan: "Aboneliğim",
+    listing: "Profil kartı",
+    coachFinder: "Koç bul",
     videos: "Videolar",
     groups: "Gruplar",
     community: "Topluluk",
@@ -1515,6 +1517,7 @@ export const tr: Messages = {
       payments: "Ödeme entegrasyonu",
       custom_automations: "Özel otomasyonlar",
       integrations: "Gelişmiş entegrasyonlar",
+      marketplace: "„Koç bul“ listesinde profil kartı (komisyonsuz)",
       lab_values: "Laboratuvar değerleri kaydı (isteğe bağlı, inceleme sonrası)",
       cycle_tracking: "Gönüllü döngü takibi (isteğe bağlı, inceleme sonrası)",
     },
@@ -1591,7 +1594,7 @@ export const tr: Messages = {
       awaiting: "yanıt bekliyor",
       org: "Organizasyon: {org}",
     },
-    nav: { support: "Destek", contact: "İletişim talepleri", orgs: "Organizasyonlar", users: "Kullanıcılar", system: "Sistem", logs: "Günlükler", privacy: "Gizlilik" },
+    nav: { listings: "Profil kartları", support: "Destek", contact: "İletişim talepleri", orgs: "Organizasyonlar", users: "Kullanıcılar", system: "Sistem", logs: "Günlükler", privacy: "Gizlilik" },
     stats: {
       orgs: "Organizasyonlar", orgsHint: "{active} aktif · {suspended} askıda · {new} yeni (30 gün)",
       users: "Kullanıcı hesapları", usersHint: "{new} yeni (30 gün) · {locked} kilitli",
@@ -1827,6 +1830,8 @@ export const tr: Messages = {
         screen_recording: "Koçun sana bir açıklama videosu gönderdi.",
       },
       coach: {
+        listing_approved: "„Koç bul“ profil kartın onaylandı.",
+        listing_rejected: "Profil kartın onaylanmadı. Açıklamayı profil kartında bulabilirsin.",
         course_purchase: "“{course}” için satın alma talebi: lütfen ödemeyi kontrol et veya bir ödeme bağlantısı gönder.",
         checkin_due: "{name} kişisinin check-in'i bugün.",
         checkin_overdue: "{name} kişisinin check-in'i {date} tarihinden beri gecikmiş.",

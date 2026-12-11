@@ -167,6 +167,8 @@ export const de = {
   },
   nav: {
     myPlan: "Mein Abo",
+    listing: "Steckbrief",
+    coachFinder: "Coach finden",
     videos: "Videos",
     groups: "Gruppen",
     community: "Community",
@@ -1946,6 +1948,7 @@ export const de = {
       payments: "Zahlungsintegration",
       custom_automations: "Individuelle Automatisierungen",
       integrations: "Erweiterte Integrationen",
+      marketplace: "Steckbrief in „Coach finden“ (ohne Vermittlungsgebühr)",
       lab_values: "Laborwerte-Dokumentation (optional, nach Prüfung)",
       cycle_tracking: "Freiwilliger Zyklus-Tracker (optional, nach Prüfung)",
     },
@@ -2022,7 +2025,7 @@ export const de = {
       awaiting: "wartet auf Antwort",
       org: "Organisation: {org}",
     },
-    nav: { support: "Support", contact: "Kontaktanfragen", orgs: "Organisationen", users: "Benutzer", system: "System", logs: "Protokolle", privacy: "Datenschutz" },
+    nav: { listings: "Steckbriefe", support: "Support", contact: "Kontaktanfragen", orgs: "Organisationen", users: "Benutzer", system: "System", logs: "Protokolle", privacy: "Datenschutz" },
     stats: {
       orgs: "Organisationen", orgsHint: "{active} aktiv · {suspended} gesperrt · {new} neu (30 Tage)",
       users: "Benutzerkonten", usersHint: "{new} neu (30 Tage) · {locked} gesperrt",
@@ -2258,6 +2261,8 @@ export const de = {
         screen_recording: "Dein Coach hat dir ein Erklärvideo geschickt.",
       },
       coach: {
+        listing_approved: "Dein Steckbrief für „Coach finden“ wurde freigegeben.",
+        listing_rejected: "Dein Steckbrief wurde nicht freigegeben. Den Hinweis findest du im Steckbrief.",
         course_purchase: "Kaufanfrage für „{course}“: Bitte Zahlung prüfen oder Zahlungslink senden.",
         checkin_due: "Check-in von {name} ist heute fällig.",
         checkin_overdue: "Check-in von {name} ist seit {date} überfällig.",

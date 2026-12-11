@@ -97,6 +97,8 @@ export const en: Messages = {
   },
   nav: {
     myPlan: "My plan",
+    listing: "Profile listing",
+    coachFinder: "Find a coach",
     videos: "Videos",
     groups: "Groups",
     community: "Community",
@@ -1511,6 +1513,7 @@ export const en: Messages = {
       payments: "Payment integration",
       custom_automations: "Custom automations",
       integrations: "Advanced integrations",
+      marketplace: "Listing in “Find a coach” (no commission)",
       lab_values: "Lab value documentation (optional, after review)",
       cycle_tracking: "Voluntary cycle tracker (optional, after review)",
     },
@@ -1587,7 +1590,7 @@ export const en: Messages = {
       awaiting: "awaiting reply",
       org: "Organisation: {org}",
     },
-    nav: { support: "Support", contact: "Contact requests", orgs: "Organisations", users: "Users", system: "System", logs: "Logs", privacy: "Privacy" },
+    nav: { listings: "Coach listings", support: "Support", contact: "Contact requests", orgs: "Organisations", users: "Users", system: "System", logs: "Logs", privacy: "Privacy" },
     stats: {
       orgs: "Organisations", orgsHint: "{active} active · {suspended} suspended · {new} new (30 days)",
       users: "User accounts", usersHint: "{new} new (30 days) · {locked} locked",
@@ -1823,6 +1826,8 @@ export const en: Messages = {
         screen_recording: "Your coach sent you an explanation video.",
       },
       coach: {
+        listing_approved: "Your “Find a coach” listing has been approved.",
+        listing_rejected: "Your listing was not approved. See the note in your listing.",
         course_purchase: "Purchase request for “{course}”: please check the payment or send a payment link.",
         checkin_due: "Check-in from {name} is due today.",
         checkin_overdue: "Check-in from {name} overdue since {date}.",

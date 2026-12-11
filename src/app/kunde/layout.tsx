@@ -10,6 +10,7 @@ import { loadConsumerPlans, loadOrgFeatures } from "@/server/billing";
 import { requiredPlanFor } from "@/lib/plan-features";
 import type { NavItem } from "@/components/layout/nav-config";
 import { loadUnreadNotificationCount } from "@/server/notifications";
+import { loadCoachFinderStatus } from "@/server/marketplace";
 
 export default async function ClientLayout({ children }: LayoutProps<"/kunde">) {
   const user = await requireUser();
@@ -23,9 +24,11 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
     ? await Promise.all([loadUnreadTotal(), loadOrgFeatures(membership.organizationId), loadUnreadNotificationCount()])
     : [0, new Set<string>(), 0];
   // Persönlicher Bereich: nicht enthaltene Funktionen bleiben sichtbar, aber gesperrt (Hinweis auf den kleinsten Nutzer-Tarif)
-  const consumerPlans = personal ? await loadConsumerPlans() : [];
+  const [consumerPlans, finder] = personal ? await Promise.all([loadConsumerPlans(), loadCoachFinderStatus()]) : [[], null];
   const items = clientNav
     .filter((i) => (personal ? i.personal : !i.personalOnly))
+    // „Coach finden“ erst, wenn genug freigegebene Coaches sichtbar sind (Konzept: ab 5)
+    .filter((i) => i.href !== "/kunde/coach-finden" || Boolean(finder?.available))
     .map((i): NavItem | null => {
       if (!i.feature || features.has(i.feature)) return i.href === "/kunde/nachrichten" ? { ...i, badge: unread } : i;
       const plan = personal ? requiredPlanFor(i.feature, consumerPlans) : null;
