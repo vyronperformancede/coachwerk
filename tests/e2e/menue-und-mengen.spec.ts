@@ -39,6 +39,17 @@ test("Coach sortiert die Menüpunkte in den Einstellungen (inkl. gesperrter Modu
   await expect(section.getByText("Änderungen gespeichert.")).toBeVisible();
   await expect(page.getByText("Nicht gespeicherte Änderungen")).toHaveCount(0);
 
+  // Direkt nach dem Speichern (ohne Neuladen) lässt sich der Standard wiederherstellen
+  await section.getByRole("button", { name: "Standard wiederherstellen" }).click();
+  await expect(section.getByText("Standardreihenfolge wiederhergestellt.")).toBeVisible();
+  expect((await orderHrefs(card)).slice(0, 2)).toEqual(["/app", "/app/kunden"]);
+  await expect(section.getByRole("button", { name: "Standard wiederherstellen" })).toHaveCount(0);
+  // Erneut sortieren und speichern
+  while (await nutritionUp.isEnabled()) await nutritionUp.click();
+  await card.getByRole("button", { name: "Dashboard nach unten" }).click();
+  await section.getByRole("button", { name: "Speichern", exact: true }).click();
+  await expect(section.getByText("Änderungen gespeichert.")).toBeVisible();
+
   await page.goto("/app");
   let nav = await openNav(page, mobile);
   expect((await navLabels(nav)).slice(0, 3)).toEqual(["Ernährung", "Kunden", "Dashboard"]);

@@ -2625,7 +2625,7 @@ export const de = {
       billedYearly: "{price} / Jahr, einmal jährlich fällig",
       yearlySaving: "{count} Monate Preisvorteil",
       seatsHint: "Eingeladene Kunden, Kunden im Onboarding und aktive Kunden belegen je einen Platz. Archivierte Kunden zählen nicht.",
-      note: "Preise je Coaching-Organisation. Beim Jahresabo wird der Gesamtbetrag einmal jährlich fällig; er entspricht zehn Monatsraten. Die 14-tägige Business-Testphase bei der Registrierung läuft ohne Zahlungsdaten. Ein kostenpflichtiges Abo beginnt erst mit deinem ausdrücklichen Abschluss.",
+      note: "Preise je Coaching-Organisation. Beim Jahresabo wird der Gesamtbetrag einmal jährlich fällig; er entspricht zehn Monatsraten. Die 7-tägige Business-Testphase bei der Registrierung läuft ohne Zahlungsdaten. Ein kostenpflichtiges Abo beginnt erst mit deinem ausdrücklichen Abschluss.",
       plans: {
         starter: "Kundenverwaltung, Trainingsplanung, Workout-Tracking, Check-ins, Fortschritt und Nachrichten.",
         professional: "Alles aus Starter plus Ernährung, Vorlagen, Automatisierungen, PDF-Berichte, Terminbuchung, CRM und Statistiken.",
@@ -2644,7 +2644,7 @@ export const de = {
         q2: { q: "Brauche ich eine App aus dem App Store?", a: "Nein. Die Plattform läuft im Browser und lässt sich auf Smartphones als App auf dem Startbildschirm installieren – auf Android und iOS." },
         q3: { q: "Wo werden die Daten gespeichert?", a: "Die Architektur ist für den Betrieb in einer EU-Region ausgelegt. Jeder Coaching-Arbeitsbereich ist auf Datenbankebene von anderen getrennt; Dateien liegen in einem privaten Speicher und sind nur über kurzlebige Links abrufbar." },
         q4: { q: "Kann das Plattform-Team meine Kundendaten sehen?", a: "Nein, standardmäßig nicht. Die Plattformverwaltung sieht nur Zählwerte. Ausnahmezugriffe sind gesperrt, bis ein zweckgebundener, befristeter und protokollierter Freigabeprozess eingerichtet ist." },
-        q5: { q: "Was kostet die Nutzung?", a: "Die aktuellen Tarife und Preise findest du auf der Preisseite. Jede neue Organisation startet mit einer 14-tägigen Testphase im Tarif Business – ohne Zahlungsdaten. Ein kostenpflichtiges Abo beginnt erst, wenn du es ausdrücklich abschließt." },
+        q5: { q: "Was kostet die Nutzung?", a: "Die aktuellen Tarife und Preise findest du auf der Preisseite. Jede neue Organisation startet mit einer 7-tägigen Testphase im Tarif Business – ohne Zahlungsdaten. Ein kostenpflichtiges Abo beginnt erst, wenn du es ausdrücklich abschließt." },
         q6: { q: "Kann ich meine Kunden über die Plattform bezahlen lassen?", a: "Du kannst Forderungen, Rechnungen und Zahlungseingänge dokumentieren. Online-Zahlungen über dein eigenes Stripe-Konto sind vorbereitet und werden erst nach rechtlicher und steuerlicher Prüfung freigeschaltet." },
         q7: { q: "Gibt es einen KI-Assistenten?", a: "Noch nicht. Ein KI-Assistent wird erst aktiviert, wenn ein datenschutzkonformer Anbieter geprüft ist. Bis dahin werden keine Daten an KI-Dienste übertragen." },
         q8: { q: "Ersetzt die Plattform medizinische Beratung?", a: "Nein. Sie dient der Organisation und Dokumentation von Coaching. Es gibt keine Diagnosen, Therapie- oder Dosierungsempfehlungen." },

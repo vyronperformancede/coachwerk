@@ -2189,7 +2189,7 @@ export const en: Messages = {
       billedYearly: "{price} / year, billed once a year",
       yearlySaving: "{count} months free",
       seatsHint: "Invited clients, clients in onboarding and active clients each take one seat. Archived clients do not count.",
-      note: "Prices per coaching organisation. On the annual plan the total amount is charged once a year and equals ten monthly payments. The 14-day Business trial at sign-up runs without payment details. A paid subscription only starts when you explicitly subscribe.",
+      note: "Prices per coaching organisation. On the annual plan the total amount is charged once a year and equals ten monthly payments. The 7-day Business trial at sign-up runs without payment details. A paid subscription only starts when you explicitly subscribe.",
       plans: {
         starter: "Client management, training planning, workout tracking, check-ins, progress and messaging.",
         professional: "Everything in Starter plus nutrition, templates, automations, PDF reports, appointment booking, CRM and analytics.",
@@ -2208,7 +2208,7 @@ export const en: Messages = {
         q2: { q: "Do I need an app from the app store?", a: "No. The platform runs in the browser and can be installed on phones as an app on the home screen – on Android and iOS." },
         q3: { q: "Where is the data stored?", a: "The architecture is designed for operation in an EU region. Every coaching workspace is isolated from others at database level; files are kept in private storage and are only available via short-lived links." },
         q4: { q: "Can the platform team see my client data?", a: "No, not by default. Platform administration only sees counts. Exceptional access is blocked until a purpose-bound, time-limited and logged approval process is in place." },
-        q5: { q: "How much does it cost?", a: "You can find the current plans and prices on the pricing page. Every new organisation starts with a 14-day trial of the Business plan – without payment details. A paid subscription only starts when you explicitly subscribe." },
+        q5: { q: "How much does it cost?", a: "You can find the current plans and prices on the pricing page. Every new organisation starts with a 7-day trial of the Business plan – without payment details. A paid subscription only starts when you explicitly subscribe." },
         q6: { q: "Can my clients pay me through the platform?", a: "You can record charges, invoices and incoming payments. Online payments via your own Stripe account are prepared and will only be enabled after legal and tax review." },
         q7: { q: "Is there an AI assistant?", a: "Not yet. An AI assistant will only be enabled once a privacy-compliant provider has been reviewed. Until then no data is sent to AI services." },
         q8: { q: "Does the platform replace medical advice?", a: "No. It is for organising and documenting coaching. There are no diagnoses, therapy or dosage recommendations." },
