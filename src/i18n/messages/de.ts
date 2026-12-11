@@ -2239,6 +2239,8 @@ export const de = {
     open: "Benachrichtigungen öffnen",
     types: {
       client: {
+        finder_linked: "{coach} hat dich übernommen. Wähle jetzt, welche Daten du mitnimmst.",
+        finder_ended: "Die Betreuung durch {coach} wurde beendet.",
         finder_proposal: "{coach} schlägt einen Termin für ein Kennenlerngespräch vor.",
         finder_declined: "{coach} hat deine Anfrage abgelehnt.",
         finder_coach_agreed: "{coach} möchte mit dir arbeiten.",
@@ -2266,6 +2268,8 @@ export const de = {
         screen_recording: "Dein Coach hat dir ein Erklärvideo geschickt.",
       },
       coach: {
+        finder_imported: "Ein neuer Kunde hat Daten aus seinem persönlichen Bereich mitgebracht.",
+        finder_ended: "Eine Betreuung über „Coach finden“ wurde beendet.",
         finder_request: "Neue Anfrage aus „Coach finden“.",
         finder_withdrawn: "Eine Anfrage aus „Coach finden“ wurde zurückgezogen.",
         finder_scheduled: "Dein Terminvorschlag wurde angenommen.",

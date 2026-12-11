@@ -1804,6 +1804,8 @@ export const en: Messages = {
     open: "Open notifications",
     types: {
       client: {
+        finder_linked: "{coach} has taken you on. Now choose which data to bring.",
+        finder_ended: "The coaching by {coach} has ended.",
         finder_proposal: "{coach} proposes an appointment for an introductory call.",
         finder_declined: "{coach} declined your request.",
         finder_coach_agreed: "{coach} would like to work with you.",
@@ -1831,6 +1833,8 @@ export const en: Messages = {
         screen_recording: "Your coach sent you an explanation video.",
       },
       coach: {
+        finder_imported: "A new client brought data from their personal space.",
+        finder_ended: "A coaching via “Find a coach” has ended.",
         finder_request: "New request from “Find a coach”.",
         finder_withdrawn: "A request from “Find a coach” was withdrawn.",
         finder_scheduled: "Your proposed appointment was accepted.",

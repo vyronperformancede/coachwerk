@@ -1,32 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { ArrowLeft, Download, Video } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { requireClient } from "@/server/auth";
-import { ACTIVE_REQUEST, loadMyCoachRequest } from "@/server/marketplace";
-import { agreeRequestAction, declineRequestAction, respondSlotAction } from "@/server/marketplace-actions";
+import { ACTIVE_REQUEST, IMPORT_CATEGORIES, loadMyCoachRequest } from "@/server/marketplace";
+import { agreeRequestAction, cancelPausedSubscriptionAction, declineRequestAction, endCoachingAction, importDataAction, respondSlotAction } from "@/server/marketplace-actions";
 import { siteAssetUrl } from "@/lib/site";
 import { hasStarted } from "@/lib/marketplace";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { ActionForm } from "@/components/ui/action-form";
 import { buttonClasses } from "@/components/ui/button";
+import { Checkbox, Field, Textarea } from "@/components/ui/form";
 import { requestWhen } from "@/components/marketplace/request-time";
 
 export const metadata: Metadata = { title: "Coach-Anfrage" };
 
 /** Eigene Anfrage: Terminvorschlag annehmen, Kalendereintrag, Zustimmung, Rücknahme. */
 export default async function MyCoachRequestPage() {
-  const { membership } = await requireClient();
-  if (membership.kind !== "personal") redirect("/kunde");
+  await requireClient();
   const { t, locale } = await getT();
   const r = await loadMyCoachRequest();
   const back = <Link href="/kunde/coach-finden" className="inline-flex items-center gap-1 text-sm text-fg-2 hover:text-fg"><ArrowLeft className="size-4" aria-hidden />{t("marketplace.finder.back")}</Link>;
   if (!r) return <div className="mx-auto max-w-3xl space-y-4">{back}<EmptyState title={t("marketplace.request.none")} /></div>;
   const active = ACTIVE_REQUEST.includes(r.status);
+  const linked = r.status === "linked";
+  const catList = (r.importCategories ?? []).map((c) => t(`marketplace.request.categories.${c}` as MessageKey)).join(", ");
   const photo = siteAssetUrl(r.photoPath);
   const started = hasStarted(r.startsAt);
   return (
@@ -43,7 +44,7 @@ export default async function MyCoachRequestPage() {
               <p className="text-xs text-fg-3">{formatDate(r.createdAt, locale)}</p>
             </div>
           </div>
-          <Alert tone={active ? "info" : "warning"}>{t(`marketplace.request.status.${r.status}` as MessageKey)}</Alert>
+          <Alert tone={active || linked ? "info" : "warning"}>{t(`marketplace.request.status.${r.status}` as MessageKey)}</Alert>
           {r.closedReason && !active && <p className="text-sm text-fg-2">{t("marketplace.request.reason", { reason: r.closedReason })}</p>}
 
           {r.startsAt && r.endsAt && ["proposed", "scheduled"].includes(r.status) && (
@@ -78,13 +79,50 @@ export default async function MyCoachRequestPage() {
           )}
           {r.status === "agreed" && <Alert tone="success">{t("marketplace.request.agreedNext")}</Alert>}
 
+          {r.billingState !== "none" && (
+            <Alert tone={r.billingState === "failed" ? "danger" : "info"}><span data-testid="billing-state">{t(`marketplace.request.billing.${r.billingState}` as MessageKey)}</span></Alert>
+          )}
+
           <div>
             <p className="text-xs text-fg-3">{t("marketplace.request.yourMessage")}</p>
             <p className="whitespace-pre-line text-sm">{r.message}</p>
           </div>
         </CardBody>
       </Card>
-      {active ? (
+      {linked && (
+        <Card>
+          <CardHeader title={t("marketplace.request.importTitle")} description={r.importedAt ? undefined : t("marketplace.request.importHint")} />
+          <CardBody>
+            {r.importedAt ? <p className="text-sm" data-testid="imported">{catList ? t("marketplace.request.importedList", { list: catList }) : t("marketplace.request.importedNone")}</p> : (
+              <ActionForm action={importDataAction} submitLabel={t("marketplace.request.importButton")} hidden={{ id: r.id }}>
+                <fieldset className="space-y-1">
+                  {IMPORT_CATEGORIES.map((c) => <Checkbox key={c} name="categories" value={c} defaultChecked label={t(`marketplace.request.categories.${c}` as MessageKey)} />)}
+                </fieldset>
+              </ActionForm>
+            )}
+          </CardBody>
+        </Card>
+      )}
+      {["paused", "pause_pending"].includes(r.billingState) && (
+        <Card>
+          <CardHeader title={t("marketplace.request.cancelSub")} description={t("marketplace.request.cancelSubHint")} />
+          <CardBody>
+            <ActionForm action={cancelPausedSubscriptionAction} submitLabel={t("marketplace.request.cancelSub")} variant="secondary">
+              <Checkbox name="confirm" required label={t("marketplace.request.cancelSubConfirm")} />
+            </ActionForm>
+          </CardBody>
+        </Card>
+      )}
+      {linked ? (
+        <Card>
+          <CardHeader title={t("marketplace.request.endTitle")} description={t("marketplace.request.endHint")} />
+          <CardBody>
+            <ActionForm action={endCoachingAction} submitLabel={t("marketplace.request.endButton")} variant="secondary" hidden={{ id: r.id }}>
+              <Field label={t("marketplace.request.endReason")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="reason" rows={2} maxLength={500} />}</Field>
+            </ActionForm>
+          </CardBody>
+        </Card>
+      ) : active ? (
         <Card>
           <CardHeader title={t("marketplace.request.withdraw")} />
           <CardBody><ActionForm action={declineRequestAction} submitLabel={t("marketplace.request.withdraw")} variant="secondary" hidden={{ id: r.id, reason: "" }} /></CardBody>

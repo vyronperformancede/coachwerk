@@ -72,7 +72,9 @@ export const getMemberships = cache(async (): Promise<Membership[]> => {
 
 /** Aktive Organisation (Cookie-Auswahl, sonst erste passende Mitgliedschaft). */
 export async function getActiveMembership(kind: "staff" | "client"): Promise<Membership | null> {
-  const all = (await getMemberships()).filter((m) => (kind === "staff" ? STAFF_ROLES.includes(m.role) : m.role === "client"));
+  const all = (await getMemberships()).filter((m) => (kind === "staff" ? STAFF_ROLES.includes(m.role) : m.role === "client"))
+    // Selbst-Tracker mit Coach: die Betreuung beim Coach hat Vorrang vor dem persönlichen Bereich
+    .sort((a, b) => Number(a.kind === "personal") - Number(b.kind === "personal"));
   const preferred = (await cookies()).get(ACTIVE_ORG_COOKIE)?.value;
   return all.find((m) => m.organizationId === preferred) ?? all[0] ?? null;
 }

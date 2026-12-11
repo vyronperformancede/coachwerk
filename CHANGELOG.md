@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Übernahme und Datenimport, Stufe 5 (2026-12-11)
+
+### Neu
+- Nach beidseitiger Zustimmung übernimmt der Coach die Person mit ihrer Kennung
+- Die Person wählt, welche Daten aus ihrem persönlichen Bereich in die Betreuung kopiert werden
+- Ein laufendes Nutzer-Abo wird während der Betreuung pausiert; die bezahlte Restzeit wird gutgeschrieben
+- Betreuung beenden (Coach oder Person): das Abo läuft danach weiter oder kann mit anteiliger Erstattung gekündigt werden
+
 ## [Unreleased] – Coach anfragen, Stufe 4 (2026-12-11)
 
 ### Neu

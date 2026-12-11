@@ -1808,6 +1808,8 @@ export const tr: Messages = {
     open: "Bildirimleri aç",
     types: {
       client: {
+        finder_linked: "{coach} seni devraldı. Şimdi hangi verileri getireceğini seç.",
+        finder_ended: "{coach} ile koçluk sona erdi.",
         finder_proposal: "{coach} bir tanışma görüşmesi için randevu öneriyor.",
         finder_declined: "{coach} talebini reddetti.",
         finder_coach_agreed: "{coach} seninle çalışmak istiyor.",
@@ -1835,6 +1837,8 @@ export const tr: Messages = {
         screen_recording: "Koçun sana bir açıklama videosu gönderdi.",
       },
       coach: {
+        finder_imported: "Yeni bir danışan kişisel alanından veri getirdi.",
+        finder_ended: "„Koç bul“ üzerinden bir koçluk sona erdi.",
         finder_request: "„Koç bul“ üzerinden yeni talep.",
         finder_withdrawn: "„Koç bul“ üzerinden gelen bir talep geri çekildi.",
         finder_scheduled: "Randevu önerin kabul edildi.",

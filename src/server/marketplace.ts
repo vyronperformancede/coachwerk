@@ -47,7 +47,11 @@ export interface MyCoachRequest {
   id: string; status: CoachRequestStatus; organizationId: string; coachName: string; photoPath: string | null; message: string;
   createdAt: string; proposalNote: string | null; startsAt: string | null; endsAt: string | null; meetingUrl: string | null;
   userAgreedAt: string | null; coachAgreedAt: string | null; closedReason: string | null;
+  linkedAt: string | null; endedAt: string | null; importedAt: string | null; importCategories: string[] | null; billingState: CoachingBillingState;
 }
+
+export type CoachingBillingState = "none" | "pause_pending" | "paused" | "resume_pending" | "resumed" | "cancel_pending" | "cancelled" | "failed";
+export const IMPORT_CATEGORIES = ["measurements", "workouts", "nutrition", "habits", "activities", "goals"] as const;
 
 export const loadMyCoachRequest = cache(async (): Promise<MyCoachRequest | null> => {
   const supabase = await createClient();

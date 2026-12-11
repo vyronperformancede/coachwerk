@@ -25,10 +25,13 @@ export default async function ClientSettingsPage() {
       <Card><CardHeader title={t("settings.profile")} /><CardBody>
         <ProfileForm initial={{ full_name: profile?.full_name ?? "", locale: profile?.locale ?? "de", theme: profile?.theme ?? "dark", unit_system: profile?.unit_system ?? "metric" }} />
       </CardBody></Card>
-      {personal && profile?.public_code && (
+      {profile?.account_type === "self" && profile.public_code && (
         <Card><CardHeader title={t("settings.publicCode.title")} description={t("settings.publicCode.description")} /><CardBody>
           <code className="text-lg font-semibold tracking-wider text-gold" data-testid="public-code">{profile.public_code}</code>
         </CardBody></Card>
+      )}
+      {profile?.account_type === "self" && (
+        <Card><CardHeader title={t("marketplace.request.myCoaching")} action={<ButtonLink href="/kunde/coach-finden/anfrage" variant="secondary" size="sm">{t("anamnesis.open")}</ButtonLink>} /></Card>
       )}
       {referralUrl && (
         <Card><CardHeader title={t("leads.referrals.clientCardTitle")} description={t("leads.referrals.clientCardText")} /><CardBody className="flex flex-wrap items-center gap-2">
