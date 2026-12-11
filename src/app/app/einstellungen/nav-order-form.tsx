@@ -1,14 +1,13 @@
 "use client";
-import { useActionState, useState, type DragEvent } from "react";
+import { useState, useTransition, type DragEvent } from "react";
 import { ChevronDown, ChevronUp, GripVertical, LayoutDashboard, Lock } from "lucide-react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { navIcons } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
-import { Alert } from "@/components/ui/feedback";
 import { FormError } from "@/components/ui/form-message";
 import { cn } from "@/components/ui/cn";
-import { initialState } from "@/lib/action-state";
+import { initialState, type ActionState } from "@/lib/action-state";
 import { moveItem } from "@/lib/nav-order";
 import { saveNavOrderAction } from "./actions";
 
@@ -25,7 +24,9 @@ export function NavOrderForm({ items, defaults }: { items: NavOrderEntry[]; defa
   const [drag, setDrag] = useState<number | null>(null);
   const [over, setOver] = useState<number | null>(null);
   const [announce, setAnnounce] = useState("");
-  const [state, action, pending] = useActionState(saveNavOrderAction, initialState);
+  const [state, setState] = useState<ActionState>(initialState);
+  const [busy, setBusy] = useState<"save" | "reset" | null>(null);
+  const [, startTransition] = useTransition();
   const same = (a: NavOrderEntry[], b: NavOrderEntry[]) => a.length === b.length && a.every((x, i) => x.href === b[i].href);
   const dirty = !same(list, saved);
   const isDefault = same(list, defaults) && same(saved, defaults);
@@ -39,6 +40,24 @@ export function NavOrderForm({ items, defaults }: { items: NavOrderEntry[]; defa
     if (focus) setTimeout(() => document.getElementById(`nav-order-${focus}-${to}`)?.focus(), 0);
   };
 
+  // Speichern/Zurücksetzen explizit (ohne Formular-Submitter), Zustand erst nach Serverantwort übernehmen
+  const submit = (reset: boolean) => {
+    const order = reset ? defaults : list;
+    const fd = new FormData();
+    if (reset) fd.set("reset", "1");
+    else order.forEach((x) => fd.append("item", x.href));
+    setBusy(reset ? "reset" : "save");
+    setState(initialState);
+    startTransition(async () => {
+      const res = await saveNavOrderAction(initialState, fd);
+      startTransition(() => {
+        if (res.ok) { setList(order); setSaved(order); }
+        setState(res);
+        setBusy(null);
+      });
+    });
+  };
+
   const onDrop = (e: DragEvent, to: number) => {
     e.preventDefault();
     if (drag !== null) move(drag, to);
@@ -48,8 +67,6 @@ export function NavOrderForm({ items, defaults }: { items: NavOrderEntry[]; defa
 
   return (
     <div className="space-y-4">
-      <FormError error={state.error} />
-      {state.ok && !dirty && <Alert tone="success">{t((state.message ?? "common.savedSuccess") as MessageKey)}</Alert>}
       <p className="text-sm text-fg-2">{t("settings.navOrder.hint")}</p>
       <p className="sr-only" aria-live="polite">{announce}</p>
       <ol className="space-y-1" data-testid="nav-order">
@@ -91,20 +108,17 @@ export function NavOrderForm({ items, defaults }: { items: NavOrderEntry[]; defa
           );
         })}
       </ol>
-      <form className="flex flex-wrap items-center gap-3" action={(fd) => {
-        // Gespeicherten Stand sofort übernehmen; Fehler zeigt FormError an
-        if (fd.get("reset") === "1") { setList(defaults); setSaved(defaults); } else setSaved(list);
-        action(fd);
-      }}>
-        {list.map((x) => <input key={x.href} type="hidden" name="item" value={x.href} />)}
-        <Button type="submit" loading={pending} disabled={!dirty}>{t("common.save")}</Button>
+      <FormError error={state.error} />
+      <div className="flex flex-wrap items-center gap-3">
+        <Button onClick={() => submit(false)} loading={busy === "save"} disabled={!dirty || busy !== null}>{t("common.save")}</Button>
         {!isDefault && (
-          <Button type="submit" name="reset" value="1" variant="secondary" disabled={pending}>
+          <Button variant="secondary" onClick={() => submit(true)} loading={busy === "reset"} disabled={busy !== null}>
             {t("settings.navOrder.reset")}
           </Button>
         )}
-        {dirty && <span className="text-xs text-gold">{t("settings.navOrder.unsaved")}</span>}
-      </form>
+        {dirty ? <span className="text-xs text-gold">{t("settings.navOrder.unsaved")}</span>
+          : state.ok && <span role="status" className="text-sm text-success">✓ {t((state.message ?? "common.savedSuccess") as MessageKey)}</span>}
+      </div>
     </div>
   );
 }
