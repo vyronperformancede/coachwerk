@@ -447,8 +447,12 @@ test("Ernährungsplan erstellen, zuweisen und vom Kunden protokollieren", async 
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Lebensmittel suchen …").fill("Testflocken");
   await dialog.getByRole("button", { name: /Testflocken synthetisch/ }).click();
+  // Direkt nach dem Klick folgt die Mengeneingabe (Standard 100 g)
+  await expect(dialog.getByLabel("Menge", { exact: true })).toHaveValue("100");
+  await dialog.getByLabel("Menge", { exact: true }).fill("80");
+  await dialog.getByRole("button", { name: "Hinzufügen", exact: true }).click();
   await dialog.getByRole("button", { name: "Schließen" }).click();
-  await page.getByTestId("meal-0").getByLabel("Menge Testflocken synthetisch").fill("80");
+  await expect(page.getByTestId("meal-0").getByLabel("Menge Testflocken synthetisch")).toHaveValue("80");
   await expect(page.getByTestId("meal-0").getByText("320 kcal").first()).toBeVisible();
   await expect(page.getByText("Entwurf gespeichert")).toBeVisible({ timeout: 10_000 });
   await page.getByRole("button", { name: "Veröffentlichen" }).click();
@@ -1000,7 +1004,7 @@ test("Zahlungen: Forderung, Rechnung, Zahlungseingang, Kunde sieht Rechnung und 
   await page.goto("/app/einstellungen");
   await page.getByLabel("Straße und Hausnummer").fill("Coachweg 1");
   await page.getByLabel("PLZ").fill("10115");
-  await page.getByLabel("Ort").fill("Berlin");
+  await page.getByLabel("Ort", { exact: true }).fill("Berlin");
   await page.locator("#organisation").getByRole("button", { name: "Speichern" }).click();
   await expect(page.getByText("Änderungen gespeichert.")).toBeVisible();
   await page.goto("/app/zahlungen/einstellungen");

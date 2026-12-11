@@ -227,6 +227,18 @@ export const en: Messages = {
     defaultOn: "Default (on)", defaultOff: "Default (off)", grant: "Granted", deny: "Denied",
   },
   settings: {
+    navOrder: {
+      title: "Menu order",
+      description: "Choose the order in which menu items appear in the sidebar and the mobile menu. Applies only to you.",
+      hint: "Drag or use the arrows to move items, then save.",
+      moveUp: "Move {item} up",
+      moveDown: "Move {item} down",
+      locked: "not in plan",
+      moved: "{item} is now at position {pos} of {total}.",
+      reset: "Restore default",
+      resetDone: "Default order restored.",
+      unsaved: "Unsaved changes",
+    },
     ai: {
       title: "AI assistant",
       disabled: "The AI assistant is disabled. It will only be enabled once a privacy-compliant provider has been reviewed and contractually secured. Until then no data is sent to AI services.",
@@ -396,7 +408,7 @@ export const en: Messages = {
       addDay: "Add day type", dayName: "Label", dayKind: "Type", weekdays: "Applies on", targets: "Targets", water: "Water (ml)",
       duplicateDay: "Duplicate day type", removeDay: "Remove day type", addMeal: "Add meal", mealName: "Meal name", time: "Time",
       removeMeal: "Remove meal", addItem: "Add food/recipe", removeItem: "Remove", alternative: "Alternative to previous line",
-      alternativeShort: "or", planned: "Planned", target: "Target", pickerTitle: "Choose food or recipe", recipeBadge: "Recipe",
+      alternativeShort: "or", planned: "Planned", target: "Target", pickerTitle: "Choose food or recipe", unit: "Unit", portionOf: "Serving ({size} {unit})", servingsUnit: "Serving(s)", equals: "equals {amount}", invalidAmount: "Please enter an amount greater than 0 (max. 10,000).", backToSearch: "Back to search", confirmAdd: "Add", recipeBadge: "Recipe",
       shoppingList: "Shopping list (1 week)", noDays: "No day types yet. Create e.g. “Training day” and “Rest day”.", noMeals: "No meals yet.",
       weekdayConflict: "A weekday is assigned to several day types. Clients get the first matching day type.",
     },

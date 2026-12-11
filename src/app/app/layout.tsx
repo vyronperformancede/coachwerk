@@ -1,35 +1,25 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { coachNav } from "@/components/layout/nav-config";
 import { BrandStyle } from "@/components/brand/brand-style";
 import { SystemNoticeGate } from "@/components/layout/system-notice";
 import { SubscriptionBanner } from "@/components/billing/subscription-banner";
 import { getProfile, isSuperAdmin, requireStaff } from "@/server/auth";
 import { loadUnreadTotal } from "@/server/messaging";
-import { loadEntitlements, loadPlans } from "@/server/billing";
-import { requiredPlanFor } from "@/lib/plan-features";
+import { loadEntitlements } from "@/server/billing";
+import { loadCoachNav } from "@/server/coach-nav";
 import type { NavItem } from "@/components/layout/nav-config";
 import { loadUnreadNotificationCount } from "@/server/notifications";
 
 export default async function CoachLayout({ children }: LayoutProps<"/app">) {
   const { user, membership, permissions } = await requireStaff();
-  const [profile, unread, ent, notes, plans] = await Promise.all([
+  const [profile, unread, ent, notes, nav] = await Promise.all([
     getProfile(),
     permissions.has("messages.use") ? loadUnreadTotal() : Promise.resolve(0),
     loadEntitlements(membership.organizationId),
     loadUnreadNotificationCount(),
-    loadPlans(),
+    loadCoachNav(),
   ]);
-  const features = new Set(ent?.features ?? []);
-  const canUpgrade = permissions.has("billing.manage");
-  // Nicht enthaltene Module bleiben sichtbar (gesperrt, mit Tarifhinweis), sofern ein Tarif sie enthält.
-  // Ohne Berechtigung bleibt der Menüpunkt wie bisher ausgeblendet.
-  const items = coachNav
-    .filter((i) => !i.permission || permissions.has(i.permission))
-    .flatMap((i): NavItem[] => {
-      if (!i.feature || features.has(i.feature)) return [i.href === "/app/nachrichten" ? { ...i, badge: unread } : i];
-      const plan = requiredPlanFor(i.feature, plans);
-      return plan ? [{ ...i, locked: { feature: i.feature, planName: plan.name, canUpgrade } }] : [];
-    });
+  // Gesperrte Module (Tarif) und persönliche Reihenfolge kommen aus loadCoachNav.
+  const items: NavItem[] = nav.map((i) => (i.href === "/app/nachrichten" && !i.locked ? { ...i, badge: unread } : i));
   if (await isSuperAdmin()) items.push({ href: "/admin", label: "nav.admin", icon: "ShieldCheck" });
   return (
     <>
