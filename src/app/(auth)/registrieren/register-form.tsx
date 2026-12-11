@@ -47,6 +47,7 @@ export function RegisterForm({ next }: { next?: string }) {
         label={
           <>
             <Link href="/agb" className="text-gold underline underline-offset-2" target="_blank">{t("marketing.footer.terms")}</Link> ·{" "}
+            <Link href="/avv" className="text-gold underline underline-offset-2" target="_blank">{t("marketing.footer.dpa")}</Link> ·{" "}
             <Link href="/datenschutz" className="text-gold underline underline-offset-2" target="_blank">{t("marketing.footer.privacy")}</Link> – {t("auth.register.terms")}
           </>
         }

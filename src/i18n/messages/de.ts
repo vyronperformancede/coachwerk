@@ -85,7 +85,7 @@ export const de = {
       passwordHint: "Mindestens 10 Zeichen.",
       passwordConfirm: "Passwort wiederholen",
       adult: "Ich bestätige, dass ich volljährig bin.",
-      terms: "Ich habe die AGB und die Datenschutzerklärung gelesen.",
+      terms: "Ich akzeptiere die AGB einschließlich des Auftragsverarbeitungsvertrags (AVV) und habe die Datenschutzerklärung gelesen.",
       submit: "Konto erstellen",
       haveAccount: "Bereits registriert?",
       checkEmailTitle: "Bitte bestätige deine E-Mail-Adresse",
@@ -2761,7 +2761,7 @@ export const de = {
     priceTbd: "Preis folgt",
     upToClients: "Bis zu {count} aktive Kunden",
     customLimits: "Individuelle Limits",
-    footer: { legal: "Rechtliches", imprint: "Impressum", privacy: "Datenschutz", terms: "AGB", product: "Produkt", rights: "© {year} VYRON. Alle Rechte vorbehalten." },
+    footer: { legal: "Rechtliches", imprint: "Impressum", privacy: "Datenschutz", terms: "AGB", dpa: "AVV", product: "Produkt", rights: "© {year} VYRON. Alle Rechte vorbehalten." },
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
 } as const;

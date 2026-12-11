@@ -172,7 +172,7 @@ Technik
 - [ ] Web-Push mit echten VAPID-Schlüsseln auf iOS/Android/Desktop getestet (optional)
 
 Recht und Freigaben (vor Live-Zahlungen und öffentlichem Start)
-- [ ] Impressum, Datenschutzerklärung, AGB, AV-Vertrag, Einwilligungstexte rechtlich geprüft (derzeit Entwürfe)
+- [x] Impressum, Datenschutzerklärung, AGB, AV-Vertrag aktiv (11.12.2026; anwaltliche Prüfung empfohlen)
 - [ ] Rolle der Plattform, Haftung, Zahlungsflüsse, Steuern und Stripe-Zulässigkeit (insb. Connect) geprüft
 - [ ] Endgültige Preise freigegeben und im Super-Admin-Bereich gepflegt
 - [ ] AV-Verträge mit Supabase, Hosting und SMTP-Anbieter abgeschlossen; Verzeichnis der Verarbeitungstätigkeiten

@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
     "/impressum": ["./docs/legal/**/*"],
     "/agb": ["./docs/legal/**/*"],
     "/datenschutz": ["./docs/legal/**/*"],
+    "/avv": ["./docs/legal/**/*"],
     "/neuerungen": ["./CHANGELOG.md"],
     "/opengraph-image": ["./assets/brand/og-logo.png"],
   },

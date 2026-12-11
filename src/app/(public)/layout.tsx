@@ -23,7 +23,7 @@ export default async function PublicLayout({ children }: { children: React.React
     { title: t("site.nav.company"), links: [{ href: "/ueber-uns", label: t("site.nav.about") }, { href: "/kontakt", label: t("site.nav.contact") }] },
     { title: t("marketing.footer.legal"), links: [
       { href: "/impressum", label: t("marketing.footer.imprint") }, { href: "/datenschutz", label: t("marketing.footer.privacy") },
-      { href: "/agb", label: t("marketing.footer.terms") }, { href: "/widerruf", label: t("site.nav.withdrawal") }, { href: "/kuendigung", label: t("site.nav.cancel") },
+      { href: "/agb", label: t("marketing.footer.terms") }, { href: "/avv", label: t("marketing.footer.dpa") }, { href: "/widerruf", label: t("site.nav.withdrawal") }, { href: "/kuendigung", label: t("site.nav.cancel") },
     ] },
   ];
   return (

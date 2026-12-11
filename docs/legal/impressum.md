@@ -1,24 +1,35 @@
 # Impressum
 
 ## Angaben gemäß § 5 DDG
+{{name}}
+{{street}}
+{{postalCode}} {{city}}
+{{country}}
 
-[Name / Firma des Betreibers – bitte ergänzen]
-[Straße und Hausnummer – bitte ergänzen]
-[PLZ Ort – bitte ergänzen]
+## Vertreten durch
+{{representative}}
 
 ## Kontakt
+Telefon: {{phone}}
+E-Mail: {{email}}
 
-E-Mail: [bitte ergänzen]
-Telefon: [optional]
+## Registereintrag
+{{register}}
 
 ## Umsatzsteuer-ID
-
-[falls vorhanden – bitte ergänzen]
+Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {{vatId}}
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+{{contentResponsible}}
 
-[Name, Anschrift – bitte ergänzen]
+## Marke
+VYRON® ist eine eingetragene Marke. {{product}} ist ein Angebot von {{name}}.
 
-## Hinweis
+## Websites von Coaches
+Unter {{domain}}/coach/… veröffentlichen Coaches eigene Seiten. Für deren Inhalte ist der jeweilige Coach verantwortlich; das Impressum des Coaches ist auf dessen Seite verlinkt.
 
-Dieser Text ist ein Platzhalter. Es wurden bewusst keine Betreiberdaten erfunden.
+## Verbraucherstreitbeilegung
+Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Unser Angebot richtet sich ausschließlich an Unternehmer.
+
+## Haftung für Inhalte und Links
+Wir erstellen die Inhalte dieser Website mit Sorgfalt, übernehmen aber keine Gewähr für Vollständigkeit und Aktualität. Für Inhalte externer Websites, auf die wir verlinken, sind ausschließlich deren Betreiber verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir die betroffenen Inhalte oder Links unverzüglich.

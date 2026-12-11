@@ -1,0 +1,67 @@
+# Auftragsverarbeitungsvertrag (AVV)
+
+Stand: {{effectiveDate}}
+
+## Parteien
+Dieser Vertrag nach Art. 28 Abs. 3 DSGVO gilt zwischen dem Kunden, der {{product}} nutzt („Verantwortlicher“), und {{name}}, {{address}} („Auftragsverarbeiter“). Er wird mit Abschluss des Nutzungsvertrags nach den AGB ({{domain}}/agb) vereinbart und gilt für dessen Dauer sowie bis zur vollständigen Löschung der Daten.
+
+## 1. Gegenstand, Art und Zweck
+Der Auftragsverarbeiter stellt dem Verantwortlichen die Software {{product}} zur Verfügung und verarbeitet dabei personenbezogene Daten ausschließlich, um die Software zu betreiben: Speichern, Anzeigen, Übermitteln an berechtigte Nutzer, Sichern, Versenden von Benachrichtigungen, Erstellen von Exporten und Löschen.
+
+## 2. Art der Daten
+- Stammdaten der Endnutzer (Name, E-Mail-Adresse, Telefonnummer, Geburtsdatum, Anschrift)
+- Coaching-Daten (Ziele, Trainings- und Ernährungspläne, Trainings- und Ernährungseinträge, Gewohnheiten, Aufgaben, Check-ins, Notizen, Berichte)
+- Gesundheitsdaten nach Art. 9 DSGVO, soweit der Verantwortliche sie erhebt (z. B. Körpermaße, Beschwerden, Allergien, Verletzungen, Fortschrittsbilder, Videos)
+- Kommunikationsdaten (Nachrichten, Gruppen- und Community-Beiträge, Dateien)
+- Vertrags- und Abrechnungsdaten zwischen Verantwortlichem und Endnutzern (Verträge, Rechnungen, Zahlungsstatus)
+- Termin-, Kurs- und Check-in-Daten
+- Nutzungs- und Protokolldaten (Anmeldezeitpunkte, technische Protokolle ohne Inhalte)
+
+## 3. Betroffene Personen
+- Kundinnen und Kunden sowie Interessenten des Verantwortlichen
+- Teammitglieder des Verantwortlichen
+- Besucher der Website und Formulare des Verantwortlichen
+
+## 4. Weisungen
+Der Auftragsverarbeiter verarbeitet die Daten nur auf dokumentierte Weisung des Verantwortlichen, auch hinsichtlich Übermittlungen in Drittländer, sofern er nicht gesetzlich zu einer anderen Verarbeitung verpflichtet ist; in diesem Fall teilt er dem Verantwortlichen die rechtliche Anforderung vor der Verarbeitung mit, soweit das Gesetz dies nicht verbietet. Weisungen sind dieser Vertrag, die Einstellungen und Funktionen der Software sowie Weisungen in Textform an {{email}}. Hält der Auftragsverarbeiter eine Weisung für rechtswidrig, weist er den Verantwortlichen unverzüglich darauf hin.
+
+## 5. Vertraulichkeit
+Der Auftragsverarbeiter setzt nur Personen ein, die zur Vertraulichkeit verpflichtet sind oder einer gesetzlichen Verschwiegenheitspflicht unterliegen. Plattform-Administratoren haben keinen Zugriff auf Nachrichteninhalte; Zugriffe auf Kundendaten erfolgen nur, soweit dies zur Fehlerbehebung oder auf Weisung erforderlich ist.
+
+## 6. Technische und organisatorische Maßnahmen (Art. 32 DSGVO)
+- Verschlüsselte Übertragung (TLS) und verschlüsselte Speicherung bei den Unterauftragsverarbeitern
+- Strikte Mandantentrennung auf Datenbankebene (Row Level Security) und rollenbasiertes Rechtekonzept
+- Zwei-Faktor-Anmeldung, Passwort-Mindestlänge, Begrenzung von Anmeldeversuchen
+- Privater Dateispeicher, Abruf nur über kurzlebige signierte Links nach Rechteprüfung; Entfernen von Bild-Metadaten
+- Protokollierung sicherheitsrelevanter Vorgänge ohne Inhalte; keine sensiblen Daten in Protokollen, URLs oder Benachrichtigungstexten
+- Regelmäßige Datensicherung durch den Datenbankanbieter
+- Automatische Löschfristen für Betriebsdaten; Export- und Löschfunktionen für Betroffenenrechte
+- Hosting ausschließlich in Rechenzentren in der EU (Frankfurt am Main)
+Der Auftragsverarbeiter darf die Maßnahmen weiterentwickeln, sofern das Schutzniveau nicht unterschritten wird.
+
+## 7. Unterauftragsverarbeiter
+Der Verantwortliche genehmigt die folgenden Unterauftragsverarbeiter:
+- Supabase Inc., USA – Datenbank, Anmeldung, Dateispeicher; Speicherort Frankfurt am Main (EU)
+- Vercel Inc., USA – Hosting der Anwendung; Serverfunktionen in Frankfurt am Main (EU)
+- Stripe Payments Europe Ltd., Irland – Zahlungsabwicklung, soweit der Verantwortliche Zahlungsfunktionen nutzt
+- Alfahosting GmbH, Halle (Saale), Deutschland – Versand von E-Mails
+Für Push-Benachrichtigungen werden verschlüsselte, inhaltsneutrale Nachrichten über den Push-Dienst des jeweiligen Browser-Herstellers zugestellt.
+Der Auftragsverarbeiter informiert den Verantwortlichen mindestens vier Wochen vorher in Textform über die Hinzuziehung oder den Austausch eines Unterauftragsverarbeiters. Der Verantwortliche kann aus wichtigem datenschutzrechtlichem Grund widersprechen; kommt keine Einigung zustande, kann er den Vertrag zum Zeitpunkt der Änderung kündigen. Der Auftragsverarbeiter verpflichtet Unterauftragsverarbeiter vertraglich auf ein gleichwertiges Datenschutzniveau.
+
+## 8. Übermittlung in Drittländer
+Die Daten werden in der EU gespeichert. Soweit Unterauftragsverarbeiter mit Sitz in den USA auf Daten zugreifen können, erfolgt dies auf Grundlage des EU-US Data Privacy Framework, soweit der Anbieter zertifiziert ist, und im Übrigen auf Grundlage der Standardvertragsklauseln der EU-Kommission.
+
+## 9. Unterstützung des Verantwortlichen
+Der Auftragsverarbeiter unterstützt den Verantwortlichen mit geeigneten Maßnahmen bei der Erfüllung der Betroffenenrechte (insbesondere durch die Export- und Löschfunktionen der Software), bei der Sicherheit der Verarbeitung, bei Meldungen von Datenschutzverletzungen, bei Datenschutz-Folgenabschätzungen und bei vorherigen Konsultationen (Art. 32 bis 36 DSGVO). Wenden sich Betroffene direkt an den Auftragsverarbeiter, leitet er die Anfrage an den Verantwortlichen weiter.
+
+## 10. Datenschutzverletzungen
+Der Auftragsverarbeiter meldet dem Verantwortlichen eine Verletzung des Schutzes personenbezogener Daten unverzüglich nach Kenntnis, möglichst innerhalb von 24 Stunden, in Textform mit den Angaben nach Art. 33 Abs. 3 DSGVO, soweit sie vorliegen.
+
+## 11. Löschung und Rückgabe
+Der Verantwortliche kann seine Daten während der Vertragslaufzeit und bis 30 Tage nach Vertragsende über die Export-Funktionen abrufen. Danach löscht der Auftragsverarbeiter die Daten innerhalb von weiteren 60 Tagen, soweit keine gesetzliche Pflicht zur Speicherung besteht. Datensicherungen werden im Rahmen der regulären Rotation überschrieben.
+
+## 12. Nachweise und Kontrollen
+Der Auftragsverarbeiter stellt dem Verantwortlichen auf Anfrage die zum Nachweis der Pflichten erforderlichen Informationen zur Verfügung, insbesondere diese Vereinbarung, eine Beschreibung der Maßnahmen und Nachweise der Unterauftragsverarbeiter. Überprüfungen vor Ort sind nach rechtzeitiger Anmeldung (in der Regel vier Wochen), während der Geschäftszeiten und ohne Störung des Betriebs möglich; der Verantwortliche trägt die eigenen Kosten.
+
+## 13. Schlussbestimmungen
+Bei Widersprüchen geht dieser Vertrag den AGB vor, soweit es um den Schutz personenbezogener Daten geht. Für die Haftung gilt Art. 82 DSGVO; im Übrigen gelten die Haftungsregeln der AGB. Es gilt deutsches Recht.

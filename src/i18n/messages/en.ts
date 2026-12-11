@@ -46,7 +46,7 @@ export const en: Messages = {
       title: "Create coach account", subtitle: "Start with {product} and set up your workspace.",
       fullName: "Full name", email: "Email address", password: "Password", passwordHint: "At least 10 characters.",
       passwordConfirm: "Repeat password", adult: "I confirm that I am of legal age.",
-      terms: "I have read the terms and the privacy policy.", submit: "Create account",
+      terms: "I accept the terms including the data processing agreement (DPA) and have read the privacy policy.", submit: "Create account",
       haveAccount: "Already registered?", checkEmailTitle: "Please confirm your email address",
       checkEmailText: "We sent a confirmation link to {email}. The link is valid for a limited time.",
     },
@@ -2330,7 +2330,7 @@ export const en: Messages = {
     pricingTitle: "Plans", pricingNote: "Prices are being finalised and will be published here once approved.",
     perMonth: "per month", priceTbd: "Price to follow", upToClients: "Up to {count} active clients",
     customLimits: "Custom limits",
-    footer: { legal: "Legal", imprint: "Imprint", privacy: "Privacy", terms: "Terms", product: "Product", rights: "© {year} VYRON. All rights reserved." },
+    footer: { legal: "Legal", imprint: "Imprint", privacy: "Privacy", terms: "Terms", dpa: "Data processing agreement", product: "Product", rights: "© {year} VYRON. All rights reserved." },
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
 };
