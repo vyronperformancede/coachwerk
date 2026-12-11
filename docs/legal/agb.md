@@ -16,7 +16,7 @@ Die Software ist ein Organisationswerkzeug. Sie ersetzt keine ärztliche, therap
 Der Anbieter bemüht sich um eine möglichst unterbrechungsfreie Verfügbarkeit. Ausgenommen sind Zeiten der Wartung, die nach Möglichkeit angekündigt und in nutzungsarme Zeiten gelegt werden, sowie Störungen, die der Anbieter nicht zu vertreten hat (z. B. höhere Gewalt, Störungen von Netzen oder Diensten Dritter). Den aktuellen Betriebsstatus zeigt {{domain}}/status.
 
 ## 4. Vertragsschluss und Testphase
-Der Vertrag kommt mit Abschluss der Registrierung zustande. Neue Arbeitsbereiche erhalten zunächst eine kostenlose Testphase von 14 Tagen mit dem Funktionsumfang des Tarifs Business. Für die Testphase sind keine Zahlungsdaten erforderlich; sie endet automatisch und verlängert sich nicht kostenpflichtig.
+Der Vertrag kommt mit Abschluss der Registrierung zustande. Neue Arbeitsbereiche erhalten zunächst eine kostenlose Testphase von 7 Tagen mit dem Funktionsumfang des Tarifs Business. Für die Testphase sind keine Zahlungsdaten erforderlich; sie endet automatisch und verlängert sich nicht kostenpflichtig.
 Ein kostenpflichtiges Abonnement kommt erst zustande, wenn der Kunde in den Abo-Einstellungen einen Tarif auswählt und die Bestellung über den Zahlungsdienst abschließt. Der Tarif Enterprise wird individuell vereinbart.
 
 ## 5. Preise und Zahlung

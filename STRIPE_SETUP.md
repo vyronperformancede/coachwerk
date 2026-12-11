@@ -86,7 +86,7 @@ sind deaktiviert. In der Coachwerk-Sandbox angelegt:
 
 ### 5. Ablauf in der App
 
-- Neue Organisation → 14 Tage Testphase im Tarif „Business“ (konfigurierbar über `system_settings` `billing.trial`).
+- Neue Organisation → 7 Tage Testphase im Tarif „Business“ (konfigurierbar über `system_settings` `billing.trial`).
 - `/app/einstellungen/abo` (Recht `billing.manage`, standardmäßig nur Inhaber): Status, Nutzung, Tarife,
   Checkout, Portal, Rechnungen.
 - Zahlungsausfall (`past_due`): Kulanzzeit `billing.grace_days` (Standard 7 Tage), danach gesperrt.
