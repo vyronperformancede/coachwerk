@@ -1217,11 +1217,12 @@ test("Datenschutz: Einwilligungsnachweis, Kundendaten exportieren und Kunde endg
   await login(page, coachEmail);
   await expect(page).toHaveURL(/\/app$/);
 
-  // Einwilligungen aus der Registrierung (AGB + Datenschutz, als Entwurf gekennzeichnet)
+  // Einwilligungen aus der Registrierung: aktive Fassung (v2) von AGB + Datenschutz, nicht mehr als Entwurf gekennzeichnet
   await page.goto("/app/einstellungen");
   await expect(page.getByRole("heading", { name: "Einwilligungen" })).toBeVisible();
   await expect(page.getByText("Datenschutzerklärung", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("Entwurf – rechtlich zu prüfen").first()).toBeVisible();
+  await expect(page.getByText("v2", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Entwurf – rechtlich zu prüfen")).toHaveCount(0);
 
   // Datenschutzanfragen der Organisation
   await page.getByRole("link", { name: "Datenschutz" }).first().click();
