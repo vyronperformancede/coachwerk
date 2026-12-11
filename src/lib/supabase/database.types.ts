@@ -3485,14 +3485,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "account_locked_at": string | null,"avatar_path": string | null,"created_at": string,"dashboard_widgets": (string)[] | null,"display_name": string | null,"full_name": string,"id": string,"is_adult_confirmed": boolean,"locale": string,"theme": string,"timezone": string,"unit_system": string,"updated_at": string
+                    "account_locked_at": string | null,"avatar_path": string | null,"created_at": string,"dashboard_widgets": (string)[] | null,"display_name": string | null,"full_name": string,"id": string,"is_adult_confirmed": boolean,"locale": string,"nav_order": (string)[] | null,"theme": string,"timezone": string,"unit_system": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "account_locked_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id": string,"is_adult_confirmed"?: boolean,"locale"?: string,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
+                    "account_locked_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id": string,"is_adult_confirmed"?: boolean,"locale"?: string,"nav_order"?: (string)[] | null,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "account_locked_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id"?: string,"is_adult_confirmed"?: boolean,"locale"?: string,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
+                    "account_locked_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id"?: string,"is_adult_confirmed"?: boolean,"locale"?: string,"nav_order"?: (string)[] | null,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     

@@ -93,7 +93,7 @@ export function RecipeEditor({ initial }: { initial: RecipeValues }) {
         <Button className="w-full" onClick={save} loading={pending} disabled={!r.name.trim()}>{t("common.save")}</Button>
       </aside>
       <ItemPicker open={picker} onClose={() => setPicker(false)} search={search}
-        onPick={(item) => item.kind === "food" && setR((cur) => ({ ...cur, ingredients: [...cur.ingredients, { key: crypto.randomUUID(), food: item, amount: item.serving_size ?? 100, note: "" }].slice(0, 60) }))} />
+        onPick={(item, amount) => item.kind === "food" && setR((cur) => ({ ...cur, ingredients: [...cur.ingredients, { key: crypto.randomUUID(), food: item, amount, note: "" }].slice(0, 60) }))} />
     </div>
   );
 }
