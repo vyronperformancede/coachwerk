@@ -296,7 +296,7 @@ async function login(page: import("@playwright/test").Page, email: string) {
   }
 }
 
-test("Öffentliche Website: Seiten, SEO, Tarifvergleich ohne Preise, Kontaktformular", async ({ page }) => {
+test("Öffentliche Website: Seiten, SEO, Tarifvergleich mit freigegebenen Preisen, Kontaktformular", async ({ page }) => {
   const pages = ["/funktionen", "/preise", "/fuer-online-coaches", "/fuer-personal-trainer", "/fuer-ernaehrungscoaches", "/faq", "/hilfe", "/ueber-uns", "/kontakt", "/neuerungen", "/status", "/kuendigung", "/widerruf", "/impressum", "/datenschutz", "/agb"];
   for (const p of pages) {
     const res = await page.goto(p);
@@ -306,8 +306,19 @@ test("Öffentliche Website: Seiten, SEO, Tarifvergleich ohne Preise, Kontaktform
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), p).toBe(true);
   }
   await page.goto("/preise");
-  await expect(page.getByText("Die Preise werden derzeit festgelegt")).toBeVisible();
+  await expect(page.getByText("Die Preise werden derzeit festgelegt")).toHaveCount(0);
   await expect(page.getByRole("table")).toContainText("Starter");
+  // Monat und Jahr mit eindeutigem Abrechnungszeitraum; Jahresbetrag zusammen mit dem Preisvorteil
+  const starter = page.locator('[data-plan="starter"]');
+  await expect(starter.locator('[data-price="month"]')).toContainText("19,99 €");
+  await expect(starter.locator('[data-price="year"]')).toContainText("199,90 € / Jahr, einmal jährlich fällig");
+  await expect(starter.locator('[data-price="year"]')).toContainText("2 Monate Preisvorteil");
+  await expect(page.locator('[data-plan="professional"] [data-price="month"]')).toContainText("49,99 €");
+  await expect(page.locator('[data-plan="business"] [data-price="year"]')).toContainText("1.299,90 €");
+  const enterprise = page.locator('[data-plan="enterprise"]');
+  await expect(enterprise).toContainText("Auf Anfrage");
+  await expect(enterprise).toContainText("Kundenplätze: Individuell");
+  await expect(enterprise.getByRole("link", { name: "Angebot anfragen" })).toHaveAttribute("href", "/kontakt");
   await page.goto("/faq");
   expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain("FAQPage");
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
@@ -961,7 +972,7 @@ test("Verträge: Vorlage, Paket, Vertrag senden, Kunde bestätigt digital, Künd
   await expect(page.getByText(/Gekündigt am .* zum/)).toBeVisible();
 });
 
-test("Abo & Tarif: Testphase, Nutzung, Tarife ohne freigegebene Preise, Admin gesperrt", async ({ page }, info) => {
+test("Abo & Tarif: Testphase, Nutzung, freigegebene Tarife, Admin gesperrt", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop");
   await login(page, coachEmail);
   await expect(page).toHaveURL(/\/app$/);
@@ -971,8 +982,10 @@ test("Abo & Tarif: Testphase, Nutzung, Tarife ohne freigegebene Preise, Admin ge
   await expect(page.getByText("Testphase", { exact: true })).toBeVisible();
   await expect(page.getByText(/Testphase endet am/)).toBeVisible();
   await expect(page.getByRole("meter", { name: "Aktive Kundenplätze" })).toBeVisible();
-  await expect(page.getByText("Preis noch nicht festgelegt").first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Tarif wählen" })).toHaveCount(0);
+  await expect(page.getByText("19,99 € / Monat")).toBeVisible();
+  await expect(page.getByText("1.299,90 € / Jahr")).toBeVisible();
+  await expect(page.getByText("2 Monate Preisvorteil").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Angebot anfragen" })).toHaveAttribute("href", "/kontakt");
   await expect(page.getByRole("button", { name: "Zahlung & Abo verwalten" })).toBeDisabled();
   // Kein Super-Admin → kein Zugriff auf Tarifverwaltung
   await page.goto("/admin/tarife");

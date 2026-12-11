@@ -8,6 +8,10 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { PlanForm } from "@/components/admin/plan-form";
+import { savePricesPublishedAction } from "@/server/admin-actions";
+import { verifyStripePrice, type StripePriceCheck } from "@/server/plan-prices";
+import { stripeConfig } from "@/lib/stripe";
+import { formatMoney } from "@/i18n/format";
 import { archiveAddonAction, deletePriceVariantAction, saveAddonAction, savePriceVariantAction } from "@/server/plan-extras-actions";
 
 const euro = (c: number | null | undefined) => (c == null ? "" : (c / 100).toFixed(2).replace(".", ","));
@@ -25,16 +29,27 @@ type Variant = {
 
 export default async function AdminPlansPage() {
   await requireSuperAdmin();
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const supabase = await createClient();
-  const [{ data: plans }, { data: addons }, { data: variants }] = await Promise.all([
+  const [{ data: plans }, { data: addons }, { data: variants }, { data: published }] = await Promise.all([
     supabase.from("subscription_plans")
       .select("id, key, name, description, max_active_clients, max_staff, storage_mb, video_storage_mb, ai_requests_month, api_requests_day, features, sort, is_public, contact_sales, plan_prices(interval, amount_cents, stripe_price_id)")
       .is("archived_at", null).order("sort"),
     supabase.from("plan_addons").select("id, key, name, description, extra_active_clients, extra_staff, extra_storage_mb, extra_video_storage_mb, extra_ai_requests_month, extra_api_requests_day, features, amount_cents, interval")
       .is("archived_at", null).order("name"),
     supabase.from("plan_price_variants").select("id, plan_id, interval, kind, label, amount_cents, stripe_price_id, starts_at, ends_at, is_active, note").order("created_at"),
+    supabase.rpc("billing_prices_published"),
   ]);
+  // Stripe-Abgleich der Standardpreise (gleiche Prüfung wie im Checkout)
+  const stripeOn = stripeConfig().configured;
+  const checks = await Promise.all((plans ?? []).filter((p) => !p.contact_sales).flatMap((p) =>
+    (["month", "year"] as const).map(async (iv) => {
+      const row = p.plan_prices.find((x) => x.interval === iv);
+      const check: StripePriceCheck | null = row?.amount_cents != null && stripeOn
+        ? await verifyStripePrice(row.stripe_price_id, { amountCents: row.amount_cents, currency: "EUR", interval: iv })
+        : null;
+      return { plan: p.name, key: `${p.id}:${iv}`, iv, amount: row?.amount_cents ?? null, stripeId: row?.stripe_price_id ?? null, check };
+    })));
 
   const addonFields = (a?: Addon) => (
     <>
@@ -100,6 +115,47 @@ export default async function AdminPlansPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader title={t("admin.plans")} description={t("admin.plansText")} />
       <Alert tone="warning">{t("admin.pricesNotice")}</Alert>
+
+      <Card>
+        <CardHeader title={t("admin.pricing.checkTitle")} description={t("admin.pricing.checkText")} />
+        <CardBody>
+          <div tabIndex={0} className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="text-xs text-fg-3">
+                <tr>
+                  {(["plan", "interval", "amount", "stripeAmount", "stripeId", "result"] as const).map((h) => <th key={h} scope="col" className="p-2 font-medium">{t(`admin.pricing.${h}`)}</th>)}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {checks.map((c) => (
+                  <tr key={c.key} data-check={c.check?.ok ? "ok" : "fail"}>
+                    <td className="p-2 text-fg">{c.plan}</td>
+                    <td className="p-2">{t(c.iv === "month" ? "billing.monthly" : "billing.yearly")}</td>
+                    <td className="p-2 tabular-nums">{c.amount == null ? "–" : formatMoney(c.amount, locale)}</td>
+                    <td className="p-2 tabular-nums">{c.check?.stripe?.amountCents != null ? t("admin.pricing.stripeFacts", { price: formatMoney(c.check.stripe.amountCents, locale, c.check.stripe.currency), interval: c.check.stripe.interval === "year" ? t("billing.yearly") : c.check.stripe.interval === "month" ? t("billing.monthly") : "–", mode: t(c.check.stripe.livemode ? "admin.pricing.live" : "admin.pricing.test") }) : "–"}</td>
+                    <td className="p-2 font-mono text-xs">{c.stripeId ?? "–"}</td>
+                    <td className="p-2">
+                      {!stripeOn ? <Badge>{t("admin.pricing.notConfigured")}</Badge>
+                        : c.check?.ok ? <Badge tone="success">{t("admin.pricing.ok")}</Badge>
+                        : <Badge tone="danger">{(c.check && !c.check.ok ? c.check.issues : ["missing" as const]).map((i) => t(`admin.pricing.issues.${i}`)).join(", ")}</Badge>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardHeader title={t("admin.pricing.publishTitle")} description={t("admin.pricing.publishText")} />
+        <CardBody className="space-y-3">
+          <Badge tone={published ? "success" : "neutral"}>{t(published ? "admin.pricing.published" : "admin.pricing.unpublished")}</Badge>
+          <ActionForm action={savePricesPublishedAction} submitLabel={t("common.save")} variant="secondary">
+            <Checkbox name="published" defaultChecked={published === true} label={t("admin.pricing.publishLabel")} />
+          </ActionForm>
+        </CardBody>
+      </Card>
       {(plans ?? []).map((p) => {
         const price = (iv: "month" | "year") => p.plan_prices.find((x) => x.interval === iv);
         return (

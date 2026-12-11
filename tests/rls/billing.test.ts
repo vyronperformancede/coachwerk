@@ -21,13 +21,15 @@ beforeAll(async () => {
 });
 
 describe("Tarife", () => {
-  it("öffentlich lesbar, Preise ohne Freigabe leer, nur Super-Admin ändert", async () => {
+  it("öffentlich lesbar, freigegebene Standardpreise ohne Stripe-Zuordnung, nur Super-Admin ändert", async () => {
     const plans = await anon().from("subscription_plans").select("key, max_active_clients").order("sort");
     expect(plans.data?.map((p) => p.key)).toEqual(["starter", "professional", "business", "enterprise"]);
     expect(plans.data?.[0].max_active_clients).toBe(5);
     const prices = await anon().from("plan_prices").select("amount_cents, stripe_price_id");
     expect(prices.data!.length).toBe(6);
-    expect(prices.data!.every((p) => p.amount_cents === null && p.stripe_price_id === null)).toBe(true);
+    // Beträge aus der Migration 20261211001800; Stripe-IDs ordnet erst `pnpm billing:stripe-sync` zu
+    expect(prices.data!.map((p) => p.amount_cents).sort((x, y) => x! - y!)).toEqual([1999, 4999, 12999, 19990, 49990, 129990]);
+    expect(prices.data!.every((p) => p.stripe_price_id === null)).toBe(true);
     expect((await ownerA.client.from("subscription_plans").update({ max_active_clients: 999 }).eq("key", "starter").select("id")).data ?? []).toEqual([]);
     // Ohne Zwei-Faktor-Anmeldung keine Admin-Rechte (auch nicht direkt über die API)
     expect((await superNoMfa.client.from("subscription_plans").update({ description: "Ohne MFA" }).eq("key", "starter").select("id")).data ?? []).toEqual([]);
@@ -41,8 +43,8 @@ describe("Tarife", () => {
     expect(upd.data).toHaveLength(1);
     const log = await admin().from("audit_logs").select("actor_id, action, metadata").eq("entity_id", upd.data![0].id).order("id", { ascending: false }).limit(1).single();
     expect(log.data).toMatchObject({ actor_id: superAdmin.id, action: "plan_prices.update", metadata: { amount_cents: 1234 } });
-    // zurücksetzen (keine Preise ohne Freigabe)
-    await admin().from("plan_prices").update({ stripe_price_id: null, amount_cents: null }).eq("plan_id", plan!.id);
+    // zurücksetzen auf den freigegebenen Standardpreis
+    await admin().from("plan_prices").update({ stripe_price_id: null, amount_cents: 1999 }).eq("plan_id", plan!.id).eq("interval", "month");
   });
 });
 
