@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
+import { getSiteVisitor } from "@/server/site-visitor";
 
 export function PageIntro({ title, intro, children }: { title: string; intro?: string; children?: ReactNode }) {
   return (
@@ -23,7 +24,9 @@ export function CheckList({ items, className }: { items: string; className?: str
   );
 }
 
-export function CtaBand({ title, text, cta, href = "/registrieren" }: { title: string; text: string; cta: string; href?: string }) {
+/** Aufruf zur Registrierung; für angemeldete Nutzer ausgeblendet. */
+export async function CtaBand({ title, text, cta, href = "/registrieren" }: { title: string; text: string; cta: string; href?: string }) {
+  if (href === "/registrieren" && (await getSiteVisitor()).member) return null;
   return (
     <section className="border-t border-line bg-bg-2 py-14">
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 sm:flex-row sm:items-center sm:justify-between">

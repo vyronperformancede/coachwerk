@@ -983,7 +983,7 @@ test("Abo & Tarif: Testphase, Nutzung, freigegebene Tarife, Admin gesperrt", asy
   await page.goto("/app/einstellungen");
   await page.getByRole("link", { name: "Abo & Tarif verwalten" }).click();
   await expect(page).toHaveURL(/\/app\/einstellungen\/abo$/);
-  await expect(page.getByText("Testphase", { exact: true })).toBeVisible();
+  await expect(page.locator("#main").getByText("Testphase", { exact: true })).toBeVisible();
   await expect(page.getByText(/Testphase endet am/)).toBeVisible();
   await expect(page.getByRole("meter", { name: "Aktive Kundenplätze" })).toBeVisible();
   await expect(page.getByText("19,99 € / Monat")).toBeVisible();

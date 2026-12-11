@@ -10,17 +10,18 @@ import { Alert, Badge } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/button";
 import { PageIntro } from "@/components/marketing/sections";
 import { siteMetadata } from "@/lib/site-meta";
+import { getSiteVisitor } from "@/server/site-visitor";
 
 export const generateMetadata = () => siteMetadata("pricing", "/preise");
 
 const STANDARD_TEXTS = new Set(["starter", "professional", "business", "enterprise"]);
 
 export default async function PricingPage() {
-  const { t, locale } = await getT();
+  const [{ t, locale }, visitor] = await Promise.all([getT(), getSiteVisitor()]);
   const supabase = await createClient();
   // Nur öffentliche Tarife; Preise erscheinen erst, wenn sie im Super-Admin-Bereich freigegeben (eingetragen) sind
   const { data } = await supabase.from("subscription_plans")
-    .select("id, key, name, description, max_active_clients, max_staff, storage_mb, features, contact_sales, plan_prices(interval, amount_cents, is_active)")
+    .select("id, key, name, sort, description, max_active_clients, max_staff, storage_mb, features, contact_sales, plan_prices(interval, amount_cents, is_active)")
     .eq("is_public", true).is("archived_at", null).order("sort");
   const plans = data ?? [];
   const visible = await pricesVisible();
@@ -32,6 +33,11 @@ export default async function PricingPage() {
   const storage = (p: (typeof plans)[number]) => (p.contact_sales || p.storage_mb == null ? t("site.pricing.unlimited") : `${formatNumber(p.storage_mb / 1024, locale, 1)} GB`);
   const text = (p: (typeof plans)[number]) => (STANDARD_TEXTS.has(p.key) ? t(`site.pricing.plans.${p.key}` as MessageKey) : p.description);
   const featureKeys = FEATURES.filter((f) => f !== "core");
+  // Angemeldete Coaches: laufender Tarif wird markiert, höhere Tarife bieten ein Upgrade an
+  const mine = visitor.plan;
+  const running = mine && ["active", "past_due"].includes(mine.status) ? mine : null;
+  const currentSort = running ? plans.find((p) => p.key === running.key)?.sort ?? null : null;
+  const ABO = "/app/einstellungen/abo#tarife";
   return (
     <>
       <PageIntro title={t("site.pricing.title")} intro={t("site.pricing.intro")} />
@@ -44,9 +50,15 @@ export default async function PricingPage() {
                 const month = active(p, "month");
                 const year = active(p, "year");
                 const saving = yearlySavingMonths(month?.amount_cents, year?.amount_cents);
+                const isMine = mine?.key === p.key && ["active", "past_due", "trialing"].includes(mine.status);
+                const isActive = isMine && !!running;
+                const isUpgrade = currentSort != null && p.sort > currentSort;
                 return (
-                  <div key={p.id} className="flex flex-col rounded-[var(--radius-card)] border border-line bg-surface p-5" data-plan={p.key}>
-                    <h2 className="text-lg font-semibold">{p.name}</h2>
+                  <div key={p.id} className={`flex flex-col rounded-[var(--radius-card)] border bg-surface p-5 ${isActive ? "border-gold/60" : "border-line"}`} data-plan={p.key} data-current={isMine ? mine!.status : undefined}>
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="text-lg font-semibold">{p.name}</h2>
+                      {isMine && <Badge tone="gold">{t(isActive ? "site.pricing.active" : "site.pricing.trial")}</Badge>}
+                    </div>
                     {p.contact_sales ? (
                       <p className="mt-2 text-2xl font-semibold text-gold">{t("site.pricing.contactSales")}</p>
                     ) : month ? (
@@ -73,9 +85,19 @@ export default async function PricingPage() {
                       <li>{t("site.pricing.storage")}: <span className="text-fg">{storage(p)}</span></li>
                     </ul>
                     <div className="mt-auto pt-5">
-                      <ButtonLink href={p.contact_sales ? "/kontakt" : "/registrieren"} variant={p.contact_sales ? "secondary" : "primary"} className="w-full">
-                        {p.contact_sales ? t("site.pricing.contact") : t("site.pricing.start")}
-                      </ButtonLink>
+                      {!visitor.member ? (
+                        <ButtonLink href={p.contact_sales ? "/kontakt" : "/registrieren"} variant={p.contact_sales ? "secondary" : "primary"} className="w-full">
+                          {p.contact_sales ? t("site.pricing.contact") : t("site.pricing.start")}
+                        </ButtonLink>
+                      ) : !mine || isActive ? null : p.contact_sales ? (
+                        (!running || isUpgrade) && <ButtonLink href="/kontakt" variant="secondary" className="w-full">{t("site.pricing.contact")}</ButtonLink>
+                      ) : running && !isUpgrade ? null : !mine.canManage ? (
+                        <p className="text-xs text-fg-3">{t("site.pricing.manageHint")}</p>
+                      ) : (
+                        <ButtonLink href={ABO} className="w-full">
+                          {t(running ? "site.pricing.upgrade" : "site.pricing.choosePlan")}
+                        </ButtonLink>
+                      )}
                     </div>
                   </div>
                 );
