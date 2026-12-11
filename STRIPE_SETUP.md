@@ -20,10 +20,31 @@ Ohne Schlüssel zeigt die Abo-Seite einen Hinweis; Checkout und Portal sind deak
 
 ### 2. Produkte und Preise im Stripe-Dashboard (Testmodus)
 
-Je Tarif ein Produkt mit monatlichem und jährlichem wiederkehrendem Preis anlegen. **Beträge erst nach Freigabe
-durch den Betreiber.** Danach im Super-Admin-Bereich (`/admin/tarife`) je Tarif Betrag und Stripe-Preis-ID
-(`price_…`) eintragen. Ein Tarif ist nur buchbar, wenn beides gesetzt ist. Limits, Namen und Funktionen werden
-ebenfalls dort gepflegt; Änderungen werden im Audit-Log protokolliert.
+**Freigegebene Standardpreise (Tarifauftrag vom 11.12.2026, Vorschau und Testmodus):**
+
+| Tarif | Monat | Jahr (= 10 Monatsraten) | Kundenplätze | Teamzugänge inkl. Inhaber | Speicher |
+|---|---:|---:|---:|---:|---:|
+| Starter | 19,99 € (`1999`) | 199,90 € (`19990`) | 5 | 1 | 2 GB |
+| Professional | 49,99 € (`4999`) | 499,90 € (`49990`) | 25 | 2 | 10 GB |
+| Business | 129,99 € (`12999`) | 1.299,90 € (`129990`) | 100 | 10 | 50 GB |
+| Enterprise | Auf Anfrage | Auf Anfrage | Individuell | Individuell | Individuell |
+
+Die Beträge stehen an **einer** Stelle: `public.plan_prices` (gesetzt durch Migration `20261211001800_standard_prices.sql`,
+danach im Super-Admin-Bereich `/admin/tarife` pflegbar). Preisseite, Abo-Seite, Super-Admin und Checkout lesen von dort.
+
+Stripe-Preise ordnet `pnpm billing:stripe-sync` zu (nur Testschlüssel): je Tarif ein Produkt „A-I-1 <Tarif>“
+(Metadaten `app=coachwerk`, `plan_key`), je Betrag und Intervall ein wiederkehrender EUR-Preis mit `lookup_key`
+`coachwerk_<tarif>_<intervall>_eur_<cent>`. Vorhandene passende Objekte werden wiederverwendet; ein zweiter Lauf ändert nichts.
+`pnpm billing:stripe-sync --check` prüft nur. Ändert sich ein Betrag, wird ein neuer Stripe-Preis angelegt; die alte
+Preis-ID bleibt als inaktiver Bestandspreis (`plan_price_variants`, `legacy`) für Webhooks bestehender Testabos auflösbar.
+
+Vor jedem Checkout und auf der Abo-Seite wird der Stripe-Preis live geprüft (aktiv, wiederkehrend, Intervall, Anzahl 1,
+EUR, Betrag, Testmodus). Eine fehlende oder abweichende Preis-ID sperrt nur die betroffene Kombination. `/admin/tarife`
+zeigt diesen Abgleich je Tarif und Intervall.
+
+**Veröffentlichung:** Im Produktivbetrieb (`VERCEL_ENV=production`) erscheinen Preise auf `/preise` und in der
+Abo-Verwaltung erst, wenn der Super-Admin unter `/admin/tarife` „Preise im Produktivbetrieb veröffentlichen“ setzt
+(`system_settings` `billing.prices_published`, Standard aus). Vorschau-Deployments und lokale Umgebungen zeigen sie immer.
 
 ### 3. Webhook
 
@@ -54,9 +75,12 @@ sind deaktiviert. In der Coachwerk-Sandbox angelegt:
 
 | Objekt | ID | Hinweis |
 |---|---|---|
-| Produkt „Coachwerk TEST Starter“ | `prod_Vme90eQZVBO10E` | nur Test |
-| Preis monatlich | `price_1Ul4rdBftWMj7BAIOjBL1umn` | **Platzhalter 1 €, kein Endpreis** |
-| Preis jährlich | `price_1Ul4rdBftWMj7BAISW69VDrl` | **Platzhalter 10 €, kein Endpreis** |
+| Produkt „A-I-1 Starter“ (vorher „Coachwerk TEST Starter“) | `prod_Vme90eQZVBO10E` | nur Test |
+| Starter monatlich / jährlich | `price_1UlH7vBftWMj7BAIyh6igSvg` / `price_1UlH7vBftWMj7BAI3eUghwVG` | 19,99 € / 199,90 € |
+| Professional monatlich / jährlich | `price_1UlH7wBftWMj7BAIVafB7aKE` / `price_1UlH7wBftWMj7BAIw2nc9UNb` | 49,99 € / 499,90 € |
+| Business monatlich / jährlich | `price_1UlH7xBftWMj7BAIGY1Ioy3z` / `price_1UlH7xBftWMj7BAIG7zqYgW7` | 129,99 € / 1.299,90 € |
+| Historischer Starter-Preis monatlich | `price_1Ul4rdBftWMj7BAIOjBL1umn` | 1 € – nur für ältere Testabos (Bestandspreis), nicht buchbar |
+| Historischer Starter-Preis jährlich | `price_1Ul4rdBftWMj7BAISW69VDrl` | 10 € – nur für ältere Testabos (Bestandspreis), nicht buchbar |
 | Kundenportal „Coachwerk (Test)“ | `bpc_1Ul4rmBftWMj7BAI5q0p5itC` | Zahlungsmethode, Rechnungen, Name/E-Mail/Adresse/USt-ID, Kündigung zum Periodenende mit Grund; Links auf `/datenschutz` und `/agb` |
 | Webhook-Endpunkt | `we_1Ul4rmBftWMj7BAIb8zrXp4f` | `https://coachwerk.vyronshop.de/api/stripe/webhook`, API-Version `2026-11-18.endive`, alle Ereignisse aus Abschnitt 3. **Deaktiviert**, bis die App unter der Domain läuft (sonst laufen Zustellungen ins Leere); beim Go-live im Dashboard aktivieren und das Signing-Secret als `STRIPE_WEBHOOK_SECRET` setzen |
 
@@ -99,6 +123,18 @@ gesendet. Alle Ereignisse hatten die API-Version `2026-11-18.endive`.
 | Falsches Secret, Zeitstempel älter als 5 min, fehlende Signatur | ✅ HTTP 400 |
 
 **Nicht geprüft:** die Zustellung durch Stripe an die echte Domain (Endpunkt bis zum Go-live deaktiviert). Connect (Ebene B) bleibt gesperrt.
+
+#### Teststand Standardpreise (11.12.2026)
+
+`tests/e2e/tarife-stripe.spec.ts` gegen die Sandbox „Coachwerk“ (lokale App, lokaler Supabase-Stack):
+
+| Prüfung | Ergebnis |
+|---|---|
+| Je Tarif und Intervall „Tarif wählen“ → Checkout-Sitzung: angezeigter Betrag = `amount_total` = Stripe-Preis, EUR, Intervall, `livemode=false` | ✅ alle sechs Kombinationen |
+| Monatsabo Professional (Testkarte Visa) → echte Ereignisse signiert an den Webhook, zweite Zustellung | ✅ Abo aktiv, monatlich, Rechnung 49,99 € bezahlt; Wiederholung `duplicate`, genau ein Abo |
+| Jahresabo Professional, gleicher Ablauf | ✅ Abo aktiv, jährlich, Rechnung 499,90 € bezahlt; Wiederholung `duplicate`, genau ein Abo |
+| Abweichende Preis-ID (Jahrespreis am Monatspreis) | ✅ nur diese Kombination gesperrt, Hinweis „Derzeit nicht buchbar“ |
+| Ältere Preis-ID (1 €) im Webhook | ✅ als Bestandspreis dem Tarif Starter zugeordnet (`tests/rls/tarife.test.ts`) |
 
 ## Ebene B – Kunde zahlt an den Coach (Phase 21, vorbereitet, nicht freigeschaltet)
 

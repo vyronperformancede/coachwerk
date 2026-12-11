@@ -10,6 +10,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, PageHeader, type BadgeTone } from "@/components/ui/feedback";
 import { CheckoutButton, PortalButton } from "@/components/billing/billing-buttons";
 import { createClient } from "@/lib/supabase/server";
+import { ButtonLink } from "@/components/ui/button";
+import { pricesVisible, verifyStripePrice } from "@/server/plan-prices";
+import { yearlySavingMonths } from "@/lib/plan-pricing";
 
 export const metadata: Metadata = { title: "Abo & Tarif" };
 
@@ -45,13 +48,17 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
   const supabase = await createClient();
   const org = membership.organizationId;
   // Wirksame Preise (Bestandskunden-/Einführungspreis oder Standard) je Tarif und Intervall
-  const effective = new Map<string, { amount: number; currency: string; variant: string; label: string | null; endsAt: string | null }>();
+  // Nur Preise, deren Stripe-Preis exakt zu Betrag, Währung und Intervall passt, sind buchbar (gleiche Prüfung wie im Checkout)
+  const effective = new Map<string, { amount: number; currency: string; variant: string; label: string | null; endsAt: string | null; bookable: boolean }>();
+  const visible = await pricesVisible();
   const [{ data: myAddons }] = await Promise.all([
     supabase.from("organization_addons").select("id, quantity, ends_at, addon:plan_addons(name, description)").eq("organization_id", org).order("created_at"),
     ...plans.filter((p) => !p.contact_sales).flatMap((p) => (["month", "year"] as const).map(async (iv) => {
       const { data } = await supabase.rpc("checkout_price", { p_org: org, p_plan: p.key, p_interval: iv });
       const r = data?.[0];
-      if (r?.amount_cents != null && r.stripe_price_id) effective.set(`${p.key}:${iv}`, { amount: r.amount_cents, currency: r.currency, variant: r.variant, label: r.label, endsAt: r.ends_at });
+      if (!visible || r?.amount_cents == null || !r.stripe_price_id) return;
+      const check = cfg.configured ? await verifyStripePrice(r.stripe_price_id, { amountCents: r.amount_cents, currency: r.currency, interval: iv }) : { ok: false };
+      effective.set(`${p.key}:${iv}`, { amount: r.amount_cents, currency: r.currency, variant: r.variant, label: r.label, endsAt: r.ends_at, bookable: check.ok });
     })),
   ]);
   const hasLiveSubscription = !!ent?.hasStripe && !["canceled", "incomplete_expired", "expired"].includes(status);
@@ -121,9 +128,12 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((p) => {
             const isCurrent = ent?.plan === p.key && status !== "trialing";
-            const prices = (["month", "year"] as const).map((iv) => ({ iv, price: p.plan_prices.find((x) => x.interval === iv && x.is_active) }));
+            const prices = (["month", "year"] as const).map((iv) => ({ iv, price: visible ? p.plan_prices.find((x) => x.interval === iv && x.is_active) : undefined }));
+            const quota = (v: number | null, fmt: (n: number) => string) => (p.contact_sales ? t("billing.individual") : v == null ? t("billing.unlimited") : fmt(v));
+            const n = (v: number) => formatNumber(v, locale);
+            const saving = yearlySavingMonths(effective.get(`${p.key}:month`)?.amount ?? prices[0].price?.amount_cents, effective.get(`${p.key}:year`)?.amount ?? prices[1].price?.amount_cents);
             return (
-              <Card key={p.id} className={isCurrent ? "border-gold/60" : undefined}>
+              <Card key={p.id} className={isCurrent ? "border-gold/60" : undefined} data-plan={p.key}>
                 <CardBody className="flex h-full flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-base font-semibold text-fg">{p.name}</h3>
@@ -131,10 +141,10 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                   </div>
                   {p.description && <p className="text-sm text-fg-2">{p.description}</p>}
                   <ul className="space-y-1 text-sm text-fg-2">
-                    <li>{t("billing.clients")}: {p.max_active_clients == null ? t("billing.unlimited") : formatNumber(p.max_active_clients, locale)}</li>
-                    <li>{t("billing.staff")}: {p.max_staff == null ? t("billing.unlimited") : formatNumber(p.max_staff, locale)}</li>
-                    <li>{t("billing.storage")}: {p.storage_mb == null ? t("billing.unlimited") : mb(p.storage_mb)}</li>
-                    <li>{t("planExtras.fields.videoStorage")}: {p.video_storage_mb == null ? t("billing.unlimited") : mb(p.video_storage_mb)}</li>
+                    <li>{t("billing.clients")}: {quota(p.max_active_clients, n)}</li>
+                    <li>{t("billing.staff")}: {quota(p.max_staff, n)}</li>
+                    <li>{t("billing.storage")}: {quota(p.storage_mb, mb)}</li>
+                    <li>{t("planExtras.fields.videoStorage")}: {quota(p.video_storage_mb, mb)}</li>
                     {p.features.includes("integrations") && (
                       <li>{t("planExtras.fields.apiRequests")}: {p.api_requests_day == null ? t("billing.unlimited") : formatNumber(p.api_requests_day, locale)}</li>
                     )}
@@ -145,23 +155,31 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                     ))}
                   </ul>
                   <div className="mt-auto space-y-3 border-t border-line pt-3">
-                    {p.contact_sales ? <p className="text-sm text-fg-2">{t("billing.contactSales")}</p> : prices.map(({ iv, price }) => {
+                    {p.contact_sales ? (
+                      <>
+                        <p className="text-sm text-fg-2">{t("billing.contactSales")}</p>
+                        <ButtonLink href="/kontakt" variant="secondary" size="sm">{t("billing.requestOffer")}</ButtonLink>
+                      </>
+                    ) : prices.map(({ iv, price }) => {
                       const eff = effective.get(`${p.key}:${iv}`);
                       const shown = eff ? { amount: eff.amount, currency: eff.currency } : price?.amount_cents != null ? { amount: price.amount_cents, currency: price.currency } : null;
                       return (
-                      <div key={iv} className="space-y-1">
+                      <div key={iv} className="space-y-1" data-interval={iv}>
                         <p className="text-xs uppercase tracking-wide text-fg-2">{t(iv === "month" ? "billing.monthly" : "billing.yearly")}</p>
-                        <p className="text-sm text-fg">
+                        <p className="text-sm text-fg" data-amount={shown?.amount}>
                           {shown ? t(iv === "month" ? "billing.perMonth" : "billing.perYear", { price: formatMoney(shown.amount, locale, shown.currency) }) : t("billing.priceOpen")}
                         </p>
+                        {shown && <p className="text-xs text-fg-3">{t(iv === "month" ? "billing.billedMonthly" : "billing.billedYearly")}</p>}
+                        {shown && iv === "year" && saving && <Badge tone="gold">{t("billing.yearlySaving", { count: saving })}</Badge>}
                         {eff && eff.variant !== "standard" && (
                           <p className="text-xs text-gold">
                             {eff.label}{eff.endsAt ? ` · ${t("planExtras.until", { date: formatDate(eff.endsAt, locale) })}` : ""}
                           </p>
                         )}
-                        {eff && !hasLiveSubscription && (
+                        {eff && !hasLiveSubscription && eff.bookable && (
                           <CheckoutButton plan={p.key} interval={iv} disabled={!cfg.configured} label={t("billing.choose")} />
                         )}
+                        {eff && !hasLiveSubscription && !eff.bookable && cfg.configured && <p className="text-xs text-warning">{t("billing.priceBlocked")}</p>}
                       </div>
                       );
                     })}

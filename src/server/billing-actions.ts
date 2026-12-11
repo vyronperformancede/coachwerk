@@ -7,6 +7,7 @@ import { getStripe, stripeConfig } from "@/lib/stripe";
 import { getLocale } from "@/i18n/server";
 import { publicEnv } from "@/lib/env";
 import { rateLimit } from "@/lib/rate-limit";
+import { pricesVisible, verifyStripePrice } from "@/server/plan-prices";
 
 type UrlResult = { ok: true; url: string } | { ok: false; error: string };
 const base = () => publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
@@ -41,7 +42,10 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
     supabase.from("subscriptions").select("status, stripe_subscription_id").eq("organization_id", membership.organizationId).maybeSingle(),
   ]);
   const price = prices?.[0];
-  if (!price?.stripe_price_id || price.amount_cents == null) return { ok: false, error: "billing.errors.priceMissing" };
+  if (!price?.stripe_price_id || price.amount_cents == null || !(await pricesVisible())) return { ok: false, error: "billing.errors.priceMissing" };
+  // Angezeigter Betrag, Intervall und Stripe-Preis müssen übereinstimmen – sonst bleibt der Checkout gesperrt
+  const check = await verifyStripePrice(price.stripe_price_id, { amountCents: price.amount_cents, currency: price.currency, interval: parsed.data.interval });
+  if (!check.ok) return { ok: false, error: check.issues.includes("unreachable") ? "billing.errors.stripe" : "billing.errors.priceMismatch" };
   // Schutz vor doppelten Abos: bestehendes Abo nur über das Kundenportal ändern
   if (sub?.stripe_subscription_id && !["canceled", "incomplete_expired"].includes(sub.status)) return { ok: false, error: "billing.errors.alreadySubscribed" };
   try {

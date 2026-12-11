@@ -4643,6 +4643,9 @@ isOneToOne: false
               "ends_at": string,"starts_at": string
             }[]
                            },
+"billing_prices_published":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "book_appointment":
 { Args: { "p_host": string,"p_note"?: string,"p_start": string,"p_type": string }; Returns: string
                            },

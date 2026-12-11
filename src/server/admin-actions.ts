@@ -156,6 +156,19 @@ export async function saveSystemNoticeAction(_prev: ActionState, form: FormData)
   return { ok: true, message: "admin.system.saved" };
 }
 
+/** Veröffentlichung der Preise im Produktivbetrieb (eigene Entscheidung des Betreibers, im Audit-Log protokolliert). */
+export async function savePricesPublishedAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireSuperAdmin();
+  const enabled = form.get("published") === "on";
+  const supabase = await createClient();
+  const { error } = await supabase.from("system_settings").upsert({ key: "billing.prices_published", value: { enabled } });
+  if (error) return { error: adminError(error.message) };
+  revalidatePath("/admin/tarife");
+  revalidatePath("/preise");
+  revalidatePath("/app/einstellungen/abo");
+  return { ok: true, message: "admin.pricing.saved" };
+}
+
 export async function saveFeatureFlagAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   await requireSuperAdmin();
   const parsed = z.object({ key: z.string().regex(/^[a-z0-9_.]{2,60}$/), description: z.string().trim().max(300), enabled: z.boolean() })
