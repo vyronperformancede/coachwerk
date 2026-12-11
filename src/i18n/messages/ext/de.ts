@@ -1024,4 +1024,13 @@ export const deExt = {
       notLegacy: "Nur Bestandskundenpreise können einer Organisation zugewiesen werden.",
     },
   },
+  upgradeHint: {
+    locked: "Gesperrt, ab Tarif {plan} verfügbar",
+    title: "{feature} freischalten",
+    body: "Diese Funktion ist in deinem aktuellen Tarif nicht enthalten. Ab dem Tarif {plan} steht sie dir zur Verfügung.",
+    includes: "Enthalten in {plan}:",
+    cta: "Tarife vergleichen",
+    askOwner: "Bitte wende dich an die Person, die das Abo deiner Organisation verwaltet.",
+    availableFrom: "Verfügbar ab dem Tarif {plan}.",
+  },
 } as const;

@@ -1025,4 +1025,13 @@ export const enExt: ExtMessages = {
       notLegacy: "Only existing-customer prices can be assigned to an organisation.",
     },
   },
+  upgradeHint: {
+    locked: "Locked, available from the {plan} plan",
+    title: "Unlock {feature}",
+    body: "This feature is not included in your current plan. It is available from the {plan} plan.",
+    includes: "Included in {plan}:",
+    cta: "Compare plans",
+    askOwner: "Please contact the person who manages your organization's subscription.",
+    availableFrom: "Available from the {plan} plan.",
+  },
 };
