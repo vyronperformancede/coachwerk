@@ -3,6 +3,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 import { sendOutbox } from "@/server/email";
 import { sendPushOutbox } from "@/server/push";
 import { deliverWebhooks } from "@/server/webhooks";
+import { processCoachingBilling } from "@/server/coaching-billing";
 
 /**
  * Zentraler Systemjob (alle 5–15 Minuten per Cron aufrufen):
@@ -23,6 +24,7 @@ export async function runScheduledJobs() {
   await step("challenges", async () => { const r = await db.rpc("process_challenges"); return r.error ? "error" : r.data; });
   await step("importPurge", async () => { const r = await db.rpc("purge_import_jobs"); return r.error ? "error" : r.data; });
   await step("webhooks", () => deliverWebhooks(100));
+  await step("coachingBilling", () => processCoachingBilling(20));
   await step("apiPurge", async () => { const r = await db.rpc("purge_api_data"); return r.error ? "error" : r.data; });
   await step("courseExpiry", async () => { const r = await db.rpc("expire_course_enrollments"); return r.error ? "error" : r.data; });
   await step("emails", () => sendOutbox(50));

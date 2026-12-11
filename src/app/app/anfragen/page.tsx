@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
 import { requireFeature } from "@/server/billing";
 import { loadOrgTz } from "@/server/calendar";
-import { agreeRequestAction, declineRequestAction, proposeSlotAction } from "@/server/marketplace-actions";
+import { agreeRequestAction, declineRequestAction, endCoachingAction, linkRequestAction, proposeSlotAction } from "@/server/marketplace-actions";
 import { utcToZonedInput } from "@/lib/calendar";
 import { defaultProposalStart, hasStarted } from "@/lib/marketplace";
 import { Card, CardBody } from "@/components/ui/card";
@@ -18,9 +18,9 @@ import { requestWhen } from "@/components/marketplace/request-time";
 
 export const metadata: Metadata = { title: "Anfragen" };
 
-const ACTIVE = ["open", "proposed", "scheduled", "agreed"];
+const ACTIVE = ["open", "proposed", "scheduled", "agreed", "linked"];
 const TONE: Record<string, "gold" | "warning" | "success" | "neutral" | "danger"> = {
-  open: "gold", proposed: "warning", scheduled: "warning", agreed: "success", linked: "success", declined: "neutral", withdrawn: "neutral",
+  open: "gold", proposed: "warning", scheduled: "warning", agreed: "success", linked: "success", ended: "neutral", declined: "neutral", withdrawn: "neutral",
 };
 
 /** Anfragen aus „Coach finden“: Termin vorschlagen, ablehnen, nach dem Gespräch zustimmen. */
@@ -33,7 +33,7 @@ export default async function CoachRequestsPage() {
   const [tz, { data }] = await Promise.all([
     loadOrgTz(org),
     supabase.from("coach_requests")
-      .select("id, status, message, created_at, lead_id, proposal_note, user_agreed_at, coach_agreed_at, closed_reason, lead:leads(first_name, last_name, email), appointment:appointments(starts_at, ends_at, meeting_url)")
+      .select("id, status, message, created_at, lead_id, proposal_note, user_agreed_at, coach_agreed_at, closed_reason, client_id, imported_at, import_categories, lead:leads(first_name, last_name, email), appointment:appointments(starts_at, ends_at, meeting_url)")
       .eq("organization_id", org).order("created_at", { ascending: false }).limit(100),
   ]);
   const rows = data ?? [];
@@ -89,13 +89,41 @@ export default async function CoachRequestsPage() {
                       : <p className="text-xs text-fg-3">{t("marketplace.request.agreeAfter")}</p>}
                   </div>
                 )}
-                {r.status === "agreed" && <Alert tone="success">{t("marketplace.inbox.agreedNext")}</Alert>}
+                {r.status === "agreed" && (
+                  <div className="space-y-2 rounded-lg border border-gold/50 p-3">
+                    <Alert tone="success">{t("marketplace.inbox.agreedNext")}</Alert>
+                    <p className="text-sm font-medium">{t("marketplace.inbox.linkTitle")}</p>
+                    <p className="text-xs text-fg-3">{t("marketplace.inbox.linkHint")}</p>
+                    <ActionForm action={linkRequestAction} submitLabel={t("marketplace.inbox.link")} hidden={{ id: r.id }}>
+                      <Field label={t("marketplace.inbox.code")}>{(p) => <Input {...p} name="code" placeholder="A1-" autoComplete="off" required maxLength={20} />}</Field>
+                    </ActionForm>
+                  </div>
+                )}
+                {r.status === "linked" && (
+                  <div className="space-y-2 rounded-lg border border-line p-3" data-testid="linked-request">
+                    <p className="text-sm">{r.imported_at
+                      ? (r.import_categories?.length
+                        ? t("marketplace.inbox.importedList", { list: r.import_categories.map((c) => t(`marketplace.request.categories.${c}` as MessageKey)).join(", ") })
+                        : t("marketplace.request.importedNone"))
+                      : t("marketplace.inbox.importWaiting")}</p>
+                    {r.client_id && <Link href={`/app/kunden/${r.client_id}`} className="text-sm text-gold hover:underline">{t("marketplace.inbox.toClient")}</Link>}
+                  </div>
+                )}
+                {r.status === "linked" ? (
+                  <details className="text-sm">
+                    <summary className="cursor-pointer text-fg-3">{t("marketplace.inbox.end")}</summary>
+                    <ActionForm action={endCoachingAction} submitLabel={t("marketplace.inbox.end")} variant="secondary" hidden={{ id: r.id }} className="mt-2">
+                      <Field label={t("marketplace.inbox.endReason")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="reason" rows={2} maxLength={500} />}</Field>
+                    </ActionForm>
+                  </details>
+                ) : (
                 <details className="text-sm">
                   <summary className="cursor-pointer text-fg-3">{t("marketplace.inbox.decline")}</summary>
                   <ActionForm action={declineRequestAction} submitLabel={t("marketplace.inbox.decline")} variant="secondary" hidden={{ id: r.id }} className="mt-2">
                     <Field label={t("marketplace.inbox.reason")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="reason" rows={2} maxLength={500} />}</Field>
                   </ActionForm>
                 </details>
+                )}
               </CardBody>
             </Card>
           );

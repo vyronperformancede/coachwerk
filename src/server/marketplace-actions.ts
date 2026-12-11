@@ -9,18 +9,27 @@ import { loadOrgTz } from "@/server/calendar";
 import { zonedToUtc } from "@/lib/calendar";
 import { rateLimit } from "@/lib/rate-limit";
 import type { ActionState } from "@/lib/action-state";
+import { planLimitError } from "@/lib/plan-limits";
+import { processCoachingBilling } from "@/server/coaching-billing";
 
-const KNOWN = ["consent_required", "invalid_message", "request_active", "rate_limited", "not_found", "invalid_state", "invalid_time",
+const KNOWN = ["code_mismatch", "already_imported", "invalid_category", "consent_required", "invalid_message", "request_active", "rate_limited", "not_found", "invalid_state", "invalid_time",
   "invalid_duration", "invalid_url", "slot_taken", "slot_expired", "too_early"] as const;
 
 function requestError(message: string) {
+  const limit = planLimitError(message);
+  if (limit) return limit;
   const hit = KNOWN.find((k) => message.includes(k));
   return hit ? `marketplace.request.errors.${hit}` : "errors.generic";
 }
 
 function refresh() {
-  revalidatePath("/kunde/coach-finden", "layout");
+  revalidatePath("/kunde", "layout");
   revalidatePath("/app/anfragen");
+}
+
+/** Abo-Pause/-Fortsetzung/-Kündigung sofort anstoßen (sonst beim nächsten Systemjob). Fehler blockieren die Aktion nicht. */
+async function kickBilling(requestId: string) {
+  try { await processCoachingBilling(1, requestId); } catch { /* wird vom Systemjob erneut versucht bzw. als failed markiert */ }
 }
 
 async function requirePersonal() {
@@ -98,4 +107,60 @@ export async function proposeSlotAction(_prev: ActionState, form: FormData): Pro
   if (error) return { error: requestError(error.message) };
   refresh();
   return { ok: true, message: "marketplace.inbox.proposed" };
+}
+
+const CATEGORIES = ["measurements", "workouts", "nutrition", "habits", "activities", "goals"] as const;
+
+/** Coach-Team: Nutzer nach beidseitiger Zustimmung per Kennung übernehmen (legt die Kundenakte an). */
+export async function linkRequestAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireFeature("marketplace");
+  await requirePermission("clients.manage");
+  const parsed = idSchema.extend({ code: z.string().trim().min(6).max(20) }).safeParse({ id: form.get("id"), code: form.get("code") ?? "" });
+  if (!parsed.success) return { error: "marketplace.request.errors.code_mismatch" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("link_coach_request", { p_request: parsed.data.id, p_code: parsed.data.code });
+  if (error) return { error: requestError(error.message) };
+  await kickBilling(parsed.data.id);
+  refresh();
+  revalidatePath("/app/kunden");
+  return { ok: true, message: "marketplace.inbox.linked" };
+}
+
+/** Nutzer: ausgewählte Bereiche aus dem persönlichen Bereich in die Kundenakte beim Coach kopieren. */
+export async function importDataAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireClient();
+  const parsed = idSchema.extend({ categories: z.array(z.enum(CATEGORIES)) }).safeParse({ id: form.get("id"), categories: form.getAll("categories") });
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("import_personal_data", { p_request: parsed.data.id, p_categories: parsed.data.categories });
+  if (error) return { error: requestError(error.message) };
+  refresh();
+  return { ok: true, message: "marketplace.request.importDone" };
+}
+
+/** Nutzer oder Coach-Team: Betreuung beenden (Zugang beim Coach endet, pausiertes Nutzer-Abo wird fortgesetzt). */
+export async function endCoachingAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const parsed = idSchema.extend({ reason: z.string().trim().max(500) }).safeParse({ id: form.get("id"), reason: form.get("reason") ?? "" });
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("end_coaching", { p_request: parsed.data.id, p_reason: parsed.data.reason });
+  if (error) return { error: requestError(error.message) };
+  await kickBilling(parsed.data.id);
+  refresh();
+  revalidatePath("/app/kunden");
+  return { ok: true, message: "marketplace.request.ended" };
+}
+
+/** Nutzer: pausiertes Nutzer-Abo kündigen; das Restguthaben wird anteilig erstattet. */
+export async function cancelPausedSubscriptionAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireClient();
+  if (form.get("confirm") !== "on") return { error: "marketplace.request.errors.confirm" };
+  const supabase = await createClient();
+  const { data: mine } = await supabase.rpc("my_coach_request");
+  const { error } = await supabase.rpc("cancel_paused_consumer_subscription");
+  if (error) return { error: requestError(error.message) };
+  const id = (mine as { id?: string } | null)?.id;
+  if (id) await kickBilling(id);
+  refresh();
+  return { ok: true, message: "marketplace.request.cancelRequested" };
 }

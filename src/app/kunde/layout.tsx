@@ -1,4 +1,7 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { getT } from "@/i18n/server";
+import { Alert } from "@/components/ui/feedback";
 import { AppShell } from "@/components/layout/app-shell";
 import { clientNav } from "@/components/layout/nav-config";
 import { brand } from "@/config/brand";
@@ -24,7 +27,13 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
     ? await Promise.all([loadUnreadTotal(), loadOrgFeatures(membership.organizationId), loadUnreadNotificationCount()])
     : [0, new Set<string>(), 0];
   // Persönlicher Bereich: nicht enthaltene Funktionen bleiben sichtbar, aber gesperrt (Hinweis auf den kleinsten Nutzer-Tarif)
-  const [consumerPlans, finder, request] = personal ? await Promise.all([loadConsumerPlans(), loadCoachFinderStatus(), loadMyCoachRequest()]) : [[], null, null];
+  const selfAccount = profile?.account_type === "self";
+  const [consumerPlans, finder, request] = personal
+    ? await Promise.all([loadConsumerPlans(), loadCoachFinderStatus(), loadMyCoachRequest()])
+    : [[], null, selfAccount && membership ? await loadMyCoachRequest() : null];
+  // Über „Coach finden“ übernommen, Daten noch nicht ausgewählt: Hinweis im Coach-Bereich
+  const importPending = !personal && request?.status === "linked" && request.organizationId === membership?.organizationId && !request.importedAt;
+  const { t } = importPending ? await getT() : { t: null };
   const requestActive = Boolean(request && ACTIVE_REQUEST.includes(request.status));
   const items = clientNav
     .filter((i) => (personal ? i.personal : !i.personalOnly))
@@ -41,7 +50,15 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
     <>
       <BrandStyle accent={membership?.accentColor ?? null} />
       <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={personal ? brand.productName : (membership?.organizationName ?? brand.productName)} poweredBy notifications={membership ? { href: "/kunde/benachrichtigungen", count: notes } : undefined}>
-        <SystemNoticeGate>{children}</SystemNoticeGate>
+        <SystemNoticeGate>
+          {importPending && t && request && (
+            <Alert className="mb-4">
+              {t("marketplace.request.importBanner", { coach: request.coachName })}{" "}
+              <Link href="/kunde/coach-finden/anfrage" className="font-medium text-gold hover:underline">{t("marketplace.request.toImport")}</Link>
+            </Alert>
+          )}
+          {children}
+        </SystemNoticeGate>
       </AppShell>
     </>
   );

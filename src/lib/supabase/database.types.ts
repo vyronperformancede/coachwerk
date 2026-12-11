@@ -1101,14 +1101,14 @@ isOneToOne: true
                   ]
                 },"coach_requests": {
                   Row: {
-                    "appointment_id": string | null,"closed_at": string | null,"closed_reason": string | null,"coach_agreed_at": string | null,"consent_at": string,"created_at": string,"id": string,"lead_id": string | null,"message": string,"organization_id": string,"personal_org_id": string,"proposal_note": string | null,"proposed_by": string | null,"requester_id": string,"status": string,"updated_at": string,"user_agreed_at": string | null
+                    "appointment_id": string | null,"billing_error": string | null,"billing_state": string,"billing_updated_at": string | null,"client_id": string | null,"closed_at": string | null,"closed_reason": string | null,"coach_agreed_at": string | null,"consent_at": string,"created_at": string,"ended_at": string | null,"id": string,"import_categories": (string)[],"imported_at": string | null,"lead_id": string | null,"linked_at": string | null,"message": string,"organization_id": string,"personal_org_id": string,"proposal_note": string | null,"proposed_by": string | null,"requester_id": string,"status": string,"updated_at": string,"user_agreed_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "appointment_id"?: string | null,"closed_at"?: string | null,"closed_reason"?: string | null,"coach_agreed_at"?: string | null,"consent_at": string,"created_at"?: string,"id"?: string,"lead_id"?: string | null,"message": string,"organization_id": string,"personal_org_id": string,"proposal_note"?: string | null,"proposed_by"?: string | null,"requester_id": string,"status"?: string,"updated_at"?: string,"user_agreed_at"?: string | null
+                    "appointment_id"?: string | null,"billing_error"?: string | null,"billing_state"?: string,"billing_updated_at"?: string | null,"client_id"?: string | null,"closed_at"?: string | null,"closed_reason"?: string | null,"coach_agreed_at"?: string | null,"consent_at": string,"created_at"?: string,"ended_at"?: string | null,"id"?: string,"import_categories"?: (string)[],"imported_at"?: string | null,"lead_id"?: string | null,"linked_at"?: string | null,"message": string,"organization_id": string,"personal_org_id": string,"proposal_note"?: string | null,"proposed_by"?: string | null,"requester_id": string,"status"?: string,"updated_at"?: string,"user_agreed_at"?: string | null
                   }
                   Update: {
-                    "appointment_id"?: string | null,"closed_at"?: string | null,"closed_reason"?: string | null,"coach_agreed_at"?: string | null,"consent_at"?: string,"created_at"?: string,"id"?: string,"lead_id"?: string | null,"message"?: string,"organization_id"?: string,"personal_org_id"?: string,"proposal_note"?: string | null,"proposed_by"?: string | null,"requester_id"?: string,"status"?: string,"updated_at"?: string,"user_agreed_at"?: string | null
+                    "appointment_id"?: string | null,"billing_error"?: string | null,"billing_state"?: string,"billing_updated_at"?: string | null,"client_id"?: string | null,"closed_at"?: string | null,"closed_reason"?: string | null,"coach_agreed_at"?: string | null,"consent_at"?: string,"created_at"?: string,"ended_at"?: string | null,"id"?: string,"import_categories"?: (string)[],"imported_at"?: string | null,"lead_id"?: string | null,"linked_at"?: string | null,"message"?: string,"organization_id"?: string,"personal_org_id"?: string,"proposal_note"?: string | null,"proposed_by"?: string | null,"requester_id"?: string,"status"?: string,"updated_at"?: string,"user_agreed_at"?: string | null
                   }
                   Relationships: [
                     {
@@ -1116,6 +1116,12 @@ isOneToOne: true
       columns: ["appointment_id"]
 isOneToOne: false
       referencedRelation: "appointments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coach_requests_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "coach_requests_lead_id_fkey"
@@ -4739,6 +4745,9 @@ isOneToOne: false
 "cancel_contract":
 { Args: { "p_contract": string,"p_reason"?: string }; Returns: string
                            },
+"cancel_paused_consumer_subscription":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "challenge_leaderboard":
 { Args: { "p_challenge": string }; Returns: {
               "client_id": string,"is_me": boolean,"label": string,"rank": number,"value": number
@@ -4876,6 +4885,9 @@ isOneToOne: false
 "edit_message":
 { Args: { "p_body": string,"p_message": string }; Returns: undefined
                            },
+"end_coaching":
+{ Args: { "p_reason": string,"p_request": string }; Returns: undefined
+                           },
 "end_contract":
 { Args: { "p_contract": string }; Returns: undefined
                            },
@@ -4911,6 +4923,9 @@ isOneToOne: false
               "member_id": string,"name": string
             }[]
                            },
+"import_personal_data":
+{ Args: { "p_categories": (string)[],"p_request": string }; Returns: Json
+                           },
 "is_slug_available":
 { Args: { "p_slug": string }; Returns: boolean
                            },
@@ -4927,6 +4942,9 @@ isOneToOne: false
                            },
 "lead_stats":
 { Args: { "p_org": string,"p_since": string }; Returns: Json
+                           },
+"link_coach_request":
+{ Args: { "p_code": string,"p_request": string }; Returns: string
                            },
 "log_event":
 { Args: { "p_action": string,"p_entity_id"?: string,"p_entity_type": string,"p_metadata"?: Json,"p_org": string }; Returns: undefined
