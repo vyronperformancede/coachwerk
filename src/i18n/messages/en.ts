@@ -1842,6 +1842,7 @@ export const en: Messages = {
     },
   },
   emails: {
+    openLink: "Open link",
     support: {
       subject: "New reply to your support request",
       body: "Hello,\n\nthere is a new reply to your support request. You can read it here:\n{url}",

@@ -7,6 +7,7 @@
 - Freigegebene Logos auf Startseite, Anmeldung, Navigation, mobiler Ansicht, Druck-/PDF-Ansichten, App-Icons und Favicons
 - Android-App-Icon im runden Zuschnitt (maskable)
 - Gebrandete Anmelde-E-Mails (Bestätigung, Passwort, Einladung, Anmeldelink, E-Mail-Wechsel, Code) auf Deutsch
+- Alle E-Mails (Anmeldung und App) im dunklen Schwarz-Gold-Design, auch im Darkmode von Gmail (iOS) und Apple Mail
 
 ## [Unreleased] – Markenauftritt VYRON A-I-1 (2026-12-10)
 

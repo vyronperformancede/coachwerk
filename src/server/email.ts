@@ -5,6 +5,8 @@ import { createTranslator, type MessageKey } from "@/i18n/translate";
 import { de } from "@/i18n/messages/de";
 import { en } from "@/i18n/messages/en";
 import { publicEnv } from "@/lib/env";
+import { brand } from "@/config/brand";
+import { renderEmail, textToEmailHtml } from "@/lib/email-layout";
 
 /** SMTP-Konfiguration aus Umgebungsvariablen. Ohne SMTP_HOST ist der Versand deaktiviert (keine vorgetäuschte Zustellung). */
 export function smtpConfigured() {
@@ -36,12 +38,20 @@ export async function sendOutbox(limit = 20) {
     try {
       if (!m.email) throw new Error("no_recipient");
       const footer = t("emails.automation.footer");
+      const subject = t(m.subject_key as MessageKey, m.subject_params as Record<string, string>);
+      const site = publicEnv.NEXT_PUBLIC_SITE_URL;
+      // HTML im Schwarz-Gold-Design (darkmode-fest), Klartext bleibt als Alternative erhalten
+      const html = renderEmail({
+        lang: m.locale === "en" ? "en" : "de", title: subject, bodyHtml: textToEmailHtml(m.body, t("emails.openLink")),
+        product: brand.productName, claim: brand.claim, tagline: brand.tagline, footer, siteUrl: site,
+      });
       await tx.sendMail({
         from: process.env.MAIL_FROM || "no-reply@localhost",
         to: m.email,
         // Betreff generisch, ohne Gesundheits-/Coachinginhalte
-        subject: t(m.subject_key as MessageKey, m.subject_params as Record<string, string>),
-        text: `${m.body}\n\n—\n${footer}\n${publicEnv.NEXT_PUBLIC_SITE_URL}`,
+        subject,
+        text: `${m.body}\n\n—\n${footer}\n${site}`,
+        html,
       });
       await db.rpc("complete_email", { p_id: m.id, p_ok: true });
       sent++;
