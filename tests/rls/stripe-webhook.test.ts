@@ -62,6 +62,19 @@ describe("Stripe-Webhook (lokal signiert)", () => {
     expect(e.data).toMatchObject({ active: true, status: "active", plan: "professional", hasStripe: true, maxActiveClients: 25 });
   });
 
+  it("erkennt geplante Kündigung über cancel_at (Kundenportal)", async () => {
+    const end = now() + 10 * 86400;
+    const r = await send(subEvent(evt(), now(), "active", { cancel_at: end, canceled_at: now() }));
+    expect(await r.json()).toMatchObject({ status: "processed" });
+    const { data } = await admin().from("subscriptions").select("status, cancel_at_period_end, current_period_end").eq("organization_id", orgId).single();
+    expect(data).toMatchObject({ status: "active", cancel_at_period_end: true });
+    expect(new Date(data!.current_period_end!).getTime()).toBe(end * 1000);
+    const back = await send(subEvent(evt(), now() + 1, "active", { cancel_at: null, canceled_at: null }));
+    expect(await back.json()).toMatchObject({ status: "processed" });
+    const { data: d2 } = await admin().from("subscriptions").select("cancel_at_period_end").eq("organization_id", orgId).single();
+    expect(d2!.cancel_at_period_end).toBe(false);
+  });
+
   it("ignoriert veraltete Events (Reihenfolge nicht garantiert)", async () => {
     const r = await send(subEvent(evt(), now() - 3600, "canceled"));
     expect(await r.json()).toMatchObject({ status: "ignored" });

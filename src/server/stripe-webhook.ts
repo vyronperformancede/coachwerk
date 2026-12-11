@@ -14,6 +14,10 @@ const idOf = (v: string | { id: string } | null | undefined) => (typeof v === "s
 
 type Db = ReturnType<typeof createServiceClient>;
 
+/** Ende des Zugangs: Periodenende bzw. ein früher geplanter Kündigungszeitpunkt (`cancel_at`). */
+const endOf = (sub: Stripe.Subscription, periodEnd: number | undefined) =>
+  sub.cancel_at && (!periodEnd || sub.cancel_at < periodEnd) ? sub.cancel_at : periodEnd;
+
 async function orgForCustomer(db: Db, customerId: string | null, metadataOrg?: string | null): Promise<string | null> {
   if (customerId) {
     const { data } = await db.from("stripe_customers").select("organization_id").eq("stripe_customer_id", customerId).maybeSingle();
@@ -45,8 +49,9 @@ async function applySubscription(db: Db, sub: Stripe.Subscription, eventCreated:
   const status = SUB_STATUSES.has(sub.status) ? sub.status : "incomplete";
   const row = {
     organization_id: orgId, plan_id: planId, status: status as "active", interval: (price?.interval ?? null) as "month" | "year" | null,
-    stripe_subscription_id: sub.id, stripe_price_id: priceId, trial_end: ts(sub.trial_end), current_period_end: ts(item?.current_period_end),
-    cancel_at_period_end: Boolean(sub.cancel_at_period_end), canceled_at: ts(sub.canceled_at), stripe_event_created: new Date(eventCreated * 1000).toISOString(),
+    stripe_subscription_id: sub.id, stripe_price_id: priceId, trial_end: ts(sub.trial_end), current_period_end: ts(endOf(sub, item?.current_period_end)),
+    // Kundenportal und Dashboard planen Kündigungen inzwischen über `cancel_at` statt `cancel_at_period_end`
+    cancel_at_period_end: Boolean(sub.cancel_at_period_end || (sub.cancel_at && sub.status !== "canceled")), canceled_at: ts(sub.canceled_at), stripe_event_created: new Date(eventCreated * 1000).toISOString(),
   };
   const { error } = await db.from("subscriptions").upsert(row, { onConflict: "organization_id" });
   if (error) throw new Error(`subscription_upsert:${error.code}`);
