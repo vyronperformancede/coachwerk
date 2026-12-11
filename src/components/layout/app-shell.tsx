@@ -12,7 +12,7 @@ import type { NavItem } from "./nav-config";
 import type { MessageKey } from "@/i18n/translate";
 import { brand } from "@/config/brand";
 
-const icons = { ArrowLeft, BarChart3, Building2, Lock, ScrollText, BookOpen, CreditCard, Wallet, Workflow, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, LifeBuoy, UserPlus, Users, UsersRound, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart } as const;
+export const navIcons = { ArrowLeft, BarChart3, Building2, Lock, ScrollText, BookOpen, CreditCard, Wallet, Workflow, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, LifeBuoy, UserPlus, Users, UsersRound, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart } as const;
 
 /** Upgrade-Hinweis für gesperrte Menüpunkte (Tarif nicht enthalten). Gibt nichts frei – nur Information und Link. */
 function UpgradeDialog({ item, onClose, onNavigate }: { item: NavItem; onClose: () => void; onNavigate?: () => void }) {
@@ -65,7 +65,7 @@ function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => 
     <>
     <ul className="space-y-0.5">
       {items.map((item) => {
-        const Icon = icons[item.icon as keyof typeof icons] ?? LayoutDashboard;
+        const Icon = navIcons[item.icon as keyof typeof navIcons] ?? LayoutDashboard;
         if (item.locked) {
           return (
             <li key={item.href}>
@@ -121,7 +121,7 @@ function BottomBar({ items }: { items: NavItem[] }) {
     <nav aria-label={t("client.quick")} className="print:!hidden fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" data-testid="bottom-nav">
       <ul className="mx-auto flex max-w-2xl">
         {shown.map((item) => {
-          const Icon = icons[item.icon as keyof typeof icons] ?? LayoutDashboard;
+          const Icon = navIcons[item.icon as keyof typeof navIcons] ?? LayoutDashboard;
           const root = item.href === "/app" || item.href === "/kunde";
           const active = root ? pathname === item.href : pathname.startsWith(item.href);
           return (

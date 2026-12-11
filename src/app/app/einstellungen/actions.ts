@@ -3,7 +3,8 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { getMemberships, requirePermission, requireUser } from "@/server/auth";
+import { getMemberships, requirePermission, requireStaff, requireUser } from "@/server/auth";
+import { isNavPath, NAV_ORDER_MAX } from "@/lib/nav-order";
 import { LOCALE_COOKIE } from "@/i18n/config";
 import type { ActionState } from "@/lib/action-state";
 
@@ -88,4 +89,18 @@ export async function saveOnboardingFormAction(_prev: ActionState, form: FormDat
   if (error) return { error: "errors.generic" };
   revalidatePath("/app/einstellungen");
   return { ok: true, message: "common.savedSuccess" };
+}
+
+/** Persönliche Menü-Reihenfolge speichern (nur eigenes Profil, RLS). reset = Standardreihenfolge. */
+export async function saveNavOrderAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { user } = await requireStaff();
+  const reset = form.get("reset") === "1";
+  const parsed = z.array(z.string().refine(isNavPath)).max(NAV_ORDER_MAX).safeParse(form.getAll("item"));
+  if (!parsed.success) return { error: "errors.validation" };
+  const order = reset ? null : Array.from(new Set(parsed.data));
+  const supabase = await createClient();
+  const { error } = await supabase.from("profiles").update({ nav_order: order && order.length > 0 ? order : null }).eq("id", user.id);
+  if (error) return { error: "errors.generic" };
+  revalidatePath("/app", "layout");
+  return { ok: true, message: reset ? "settings.navOrder.resetDone" : "common.savedSuccess" };
 }

@@ -246,7 +246,7 @@ export function NutritionBuilder({ versionId, initial }: { versionId: string; in
         </>
       )}
       <ItemPicker open={picker !== null} onClose={() => setPicker(null)} search={search}
-        onPick={(ref) => picker && updateMeal(picker, (m) => ({ ...m, items: [...m.items, { key: key(), ref, amount: ref.kind === "recipe" ? 1 : (ref.serving_size ?? 100), alternative_group: null, notes: "" }].slice(0, 40) }))} />
+        onPick={(ref, amount) => picker && updateMeal(picker, (m) => ({ ...m, items: [...m.items, { key: key(), ref, amount, alternative_group: null, notes: "" }].slice(0, 40) }))} />
     </div>
   );
 }
