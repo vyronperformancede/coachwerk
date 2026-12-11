@@ -86,7 +86,9 @@ export async function requireStaff() {
   const membership = await getActiveMembership("staff");
   if (!membership) {
     const client = await getActiveMembership("client");
-    redirect(client ? "/kunde" : "/onboarding");
+    if (client) redirect("/kunde");
+    // Plattform-Admins ohne eigene Organisation landen im Super-Admin-Bereich statt im Onboarding
+    redirect((await isSuperAdmin()) ? "/admin" : "/onboarding");
   }
   const permissions = await getPermissions(membership.organizationId);
   return { user, membership, permissions };

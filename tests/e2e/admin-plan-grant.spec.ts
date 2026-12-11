@@ -15,7 +15,8 @@ test("Super-Admin vergibt Enterprise ohne Stripe, Coach sieht die Freischaltung"
   await page.getByRole("button", { name: "Anmelden" }).click();
   await page.getByLabel("Bestätigungscode").fill(sa.totp());
   await page.getByRole("button", { name: "Bestätigen" }).click();
-  await expect(page).not.toHaveURL(/\/login/);
+  // Plattform-Admin ohne eigene Organisation landet nach der Anmeldung im Super-Admin-Bereich, nicht im Onboarding
+  await expect(page).toHaveURL(/\/admin$/);
 
   await page.goto(`/admin/organisationen?q=${org!.slug}`);
   const section = page.locator('[data-section="grant"]');
