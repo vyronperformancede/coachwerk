@@ -9,7 +9,7 @@ export type Feature = (typeof FEATURES)[number];
 
 export interface Entitlements {
   active: boolean; status: string; plan?: string; planName?: string; trialEnd?: string | null; currentPeriodEnd?: string | null;
-  cancelAtPeriodEnd?: boolean; interval?: "month" | "year" | null; hasStripe?: boolean; features: string[];
+  cancelAtPeriodEnd?: boolean; interval?: "month" | "year" | null; hasStripe?: boolean; manualGrant?: boolean; manualUntil?: string | null; features: string[];
   maxActiveClients: number | null; unlimitedClients?: boolean; maxStaff: number | null; unlimitedStaff?: boolean; storageMb: number | null; unlimitedStorage?: boolean;
   videoStorageMb: number | null; unlimitedVideoStorage?: boolean; aiRequestsMonth: number | null; unlimitedAiRequests?: boolean;
   apiRequestsDay: number | null; unlimitedApiRequests?: boolean;

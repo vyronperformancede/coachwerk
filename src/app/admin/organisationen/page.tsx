@@ -12,6 +12,10 @@ import { createClient } from "@/lib/supabase/server";
 import { ActionForm } from "@/components/ui/action-form";
 import { Field, Input, Select } from "@/components/ui/form";
 import { assignAddonAction, assignLegacyPriceAction, removeOrgAddonAction } from "@/server/plan-extras-actions";
+import { endGrantAction, extendTrialAction, grantPlanAction } from "@/server/admin-actions";
+
+/** manual_until ist der Beginn des Folgetags (Europe/Berlin) – angezeigt wird der letzte gültige Tag. */
+const lastDay = (iso: string) => new Date(new Date(iso).getTime() - 1000).toISOString();
 
 export default async function AdminOrgsPage({ searchParams }: PageProps<"/admin/organisationen">) {
   await requireSuperAdmin(); // Layout und Seite rendern parallel – Prüfung auch hier
@@ -20,10 +24,11 @@ export default async function AdminOrgsPage({ searchParams }: PageProps<"/admin/
   const { rows, hasMore } = await loadAdminOrgs(q, page);
   const supabase = await createClient();
   const ids = rows.map((o) => o.id);
-  const [{ data: assigned }, { data: addons }, { data: legacy }, { data: priceAssignments }] = await Promise.all([
+  const [{ data: assigned }, { data: addons }, { data: legacy }, { data: plans }, { data: priceAssignments }] = await Promise.all([
     ids.length ? supabase.from("organization_addons").select("id, organization_id, quantity, ends_at, addon:plan_addons(name, archived_at)").in("organization_id", ids).order("created_at") : Promise.resolve({ data: [] }),
     supabase.from("plan_addons").select("id, name").is("archived_at", null).order("name"),
     supabase.from("plan_price_variants").select("id, label, interval, plan:subscription_plans(name)").eq("kind", "legacy").order("created_at"),
+    supabase.from("subscription_plans").select("key, name").is("archived_at", null).order("sort"),
     ids.length ? supabase.from("organization_price_assignments").select("organization_id, variant_id").in("organization_id", ids) : Promise.resolve({ data: [] }),
   ]);
   return (
@@ -57,6 +62,47 @@ export default async function AdminOrgsPage({ searchParams }: PageProps<"/admin/
                     <div><dt className="text-fg-3">{t("admin.orgs.plan")}</dt><dd>{o.trialEnd && o.subscriptionStatus === "trialing" ? t("admin.orgs.trialEnd", { date: formatDate(o.trialEnd, locale) }) : (o.plan ?? "–")}</dd></div>
                   </dl>
                   <div className="flex flex-wrap gap-2"><OrgStatusForm orgId={o.id} status={o.status} /></div>
+                  <details className="rounded-lg border border-line p-3" data-section="grant">
+                    <summary className="cursor-pointer text-sm font-medium text-fg">
+                      {t("admin.grants.section")}
+                      {o.manualGrant && o.subscriptionStatus === "active" && (
+                        <span className="ml-2 font-normal text-gold">
+                          {t("admin.grants.current", { plan: o.plan ?? "–" })} · {o.manualUntil ? t("admin.grants.until", { date: formatDate(lastDay(o.manualUntil), locale) }) : t("admin.grants.unlimited")}
+                        </span>
+                      )}
+                    </summary>
+                    <div className="mt-3 space-y-4">
+                      <p className="text-xs text-fg-3">{t("admin.grants.hint")}</p>
+                      {o.liveStripe ? <Alert tone="info">{t("admin.grants.stripeLocked")}</Alert> : (
+                        <>
+                          <ActionForm action={grantPlanAction} submitLabel={t("admin.grants.grant")} variant="secondary" hidden={{ org: o.id }}>
+                            <div className="grid gap-3 sm:grid-cols-2">
+                              <Field label={t("admin.grants.plan")}>{(p) => (
+                                <Select {...p} name="plan" required defaultValue={o.plan ?? "enterprise"}>
+                                  {(plans ?? []).map((pl) => <option key={pl.key} value={pl.key}>{pl.name}</option>)}
+                                </Select>
+                              )}</Field>
+                              <Field label={t("admin.grants.untilLabel")} hint={t("admin.grants.untilHint")}>{(p) => <Input {...p} name="until" type="date" />}</Field>
+                            </div>
+                            <Field label={t("admin.grants.reason")}>{(p) => <Input {...p} name="reason" required minLength={5} maxLength={500} />}</Field>
+                          </ActionForm>
+                          {o.subscriptionStatus === "trialing" && (
+                            <ActionForm action={extendTrialAction} submitLabel={t("admin.grants.extend")} variant="secondary" hidden={{ org: o.id }}>
+                              <div className="grid gap-3 sm:grid-cols-[120px_1fr]">
+                                <Field label={t("admin.grants.days")}>{(p) => <Input {...p} name="days" type="number" min={1} max={365} defaultValue={14} required />}</Field>
+                                <Field label={t("admin.grants.reason")}>{(p) => <Input {...p} name="reason" required minLength={5} maxLength={500} />}</Field>
+                              </div>
+                            </ActionForm>
+                          )}
+                          {o.manualGrant && o.subscriptionStatus === "active" && (
+                            <ActionForm action={endGrantAction} submitLabel={t("admin.grants.end")} variant="secondary" hidden={{ org: o.id }}>
+                              <Field label={t("admin.grants.reason")}>{(p) => <Input {...p} name="reason" required minLength={5} maxLength={500} />}</Field>
+                            </ActionForm>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </details>
                   <details className="rounded-lg border border-line p-3">
                     <summary className="cursor-pointer text-sm font-medium text-fg">{t("admin.orgs.overrides")}{o.overrides ? " ●" : ""}</summary>
                     <div className="mt-3"><OverridesForm orgId={o.id} values={o.overrides} /></div>

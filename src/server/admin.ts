@@ -18,7 +18,7 @@ export interface PlatformStats {
 
 export interface AdminOrg {
   id: string; name: string; slug: string; status: string; isDemo: boolean; createdAt: string;
-  plan: string | null; subscriptionStatus: string | null; trialEnd: string | null;
+  plan: string | null; subscriptionStatus: string | null; trialEnd: string | null; manualGrant?: boolean | null; manualUntil?: string | null; liveStripe?: boolean | null;
   activeClients: number; staff: number; storageBytes: number;
   owner: { name: string | null; email: string | null } | null;
   overrides: { max_active_clients: number | null; max_staff: number | null; storage_mb: number | null; video_storage_mb?: number | null; ai_requests_month?: number | null; api_requests_day?: number | null; extra_features: string[]; note: string | null } | null;

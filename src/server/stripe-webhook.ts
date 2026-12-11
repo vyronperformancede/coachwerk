@@ -52,6 +52,8 @@ async function applySubscription(db: Db, sub: Stripe.Subscription, eventCreated:
     stripe_subscription_id: sub.id, stripe_price_id: priceId, trial_end: ts(sub.trial_end), current_period_end: ts(endOf(sub, item?.current_period_end)),
     // Kundenportal und Dashboard planen Kündigungen inzwischen über `cancel_at` statt `cancel_at_period_end`
     cancel_at_period_end: Boolean(sub.cancel_at_period_end || (sub.cancel_at && sub.status !== "canceled")), canceled_at: ts(sub.canceled_at), stripe_event_created: new Date(eventCreated * 1000).toISOString(),
+    // Ein Stripe-Abo ersetzt eine manuelle Tarifvergabe durch den Super-Admin
+    manual_grant: false, manual_until: null, manual_note: null,
   };
   const { error } = await db.from("subscriptions").upsert(row, { onConflict: "organization_id" });
   if (error) throw new Error(`subscription_upsert:${error.code}`);
