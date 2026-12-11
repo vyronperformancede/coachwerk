@@ -1,4 +1,4 @@
-# Datenschutz (DSGVO) – Konzept und Rollenverteilung (Entwurf)
+# Datenschutz (DSGVO) – Konzept und Rollenverteilung
 
 > Entwurf zur fachkundigen Prüfung. Keine Rechtsberatung.
 
@@ -56,6 +56,7 @@ ihre Verarbeitung, unterstützt durch Plattform-Dokumentation).
 - Speicherobjekte gelöschter Unterhaltungen (Chat-Anhänge) beim Löschen ganzer Unterhaltungen entfernen
 
 - ⚖️ Open-Food-Facts-Lizenz (ODbL, Share-Alike für abgeleitete Datenbanken) vor Produktivbetrieb prüfen: übernommene Produkte werden organisationsintern gespeichert
-- Unterauftragnehmerliste (Hosting, Supabase, Stripe, E-Mail) nach Anbieterwahl
-- AVV-Vorlage, Datenschutzerklärung und AGB juristisch prüfen (`docs/legal/*` sind Entwürfe)
+- Unterauftragnehmerliste: Supabase, Vercel, Stripe, Alfahosting (in Datenschutzerklärung und AVV)
+- Impressum, Datenschutzerklärung, AGB und AVV (`docs/legal/*`) sind seit 11.12.2026 aktiv; anwaltliche Prüfung empfohlen ⚖️
+- Löschung eines Arbeitsbereichs 30 + 60 Tage nach Vertragsende (AGB § 8, AVV § 11) ist noch nicht automatisiert – bis dahin manuell durch den Betreiber
 - Verschlüsselung gespeicherter Daten: Supabase verschlüsselt at rest; zusätzliche Feldverschlüsselung für besonders sensible Freitexte prüfen

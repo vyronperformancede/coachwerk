@@ -4,7 +4,7 @@ import { brand } from "@/config/brand";
 const PAGES: [string, number][] = [
   ["", 1], ["/funktionen", 0.9], ["/preise", 0.9], ["/fuer-online-coaches", 0.8], ["/fuer-personal-trainer", 0.8], ["/fuer-ernaehrungscoaches", 0.8],
   ["/faq", 0.7], ["/hilfe", 0.6], ["/ueber-uns", 0.5], ["/kontakt", 0.5], ["/neuerungen", 0.4], ["/status", 0.2], ["/registrieren", 0.6], ["/login", 0.3],
-  ["/impressum", 0.2], ["/datenschutz", 0.2], ["/agb", 0.2], ["/widerruf", 0.1], ["/kuendigung", 0.1],
+  ["/impressum", 0.2], ["/datenschutz", 0.2], ["/agb", 0.2], ["/avv", 0.1], ["/widerruf", 0.1], ["/kuendigung", 0.1],
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

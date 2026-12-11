@@ -297,7 +297,7 @@ async function login(page: import("@playwright/test").Page, email: string) {
 }
 
 test("Öffentliche Website: Seiten, SEO, Tarifvergleich mit freigegebenen Preisen, Kontaktformular", async ({ page }) => {
-  const pages = ["/funktionen", "/preise", "/fuer-online-coaches", "/fuer-personal-trainer", "/fuer-ernaehrungscoaches", "/faq", "/hilfe", "/ueber-uns", "/kontakt", "/neuerungen", "/status", "/kuendigung", "/widerruf", "/impressum", "/datenschutz", "/agb"];
+  const pages = ["/funktionen", "/preise", "/fuer-online-coaches", "/fuer-personal-trainer", "/fuer-ernaehrungscoaches", "/faq", "/hilfe", "/ueber-uns", "/kontakt", "/neuerungen", "/status", "/kuendigung", "/widerruf", "/impressum", "/datenschutz", "/agb", "/avv"];
   for (const p of pages) {
     const res = await page.goto(p);
     expect(res?.status(), p).toBe(200);
