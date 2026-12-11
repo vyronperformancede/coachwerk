@@ -5,7 +5,11 @@ import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
-import { listingVideoUrl, loadCoachFinderProfile } from "@/server/marketplace";
+import { ACTIVE_REQUEST, listingVideoUrl, loadCoachFinderProfile, loadMyCoachRequest } from "@/server/marketplace";
+import { requestCoachAction } from "@/server/marketplace-actions";
+import { ActionForm } from "@/components/ui/action-form";
+import { Checkbox, Field, Textarea } from "@/components/ui/form";
+import { buttonClasses } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { ListingSummary } from "@/components/marketplace/listing-card";
@@ -19,7 +23,8 @@ export default async function CoachProfilePage({ params }: PageProps<"/kunde/coa
   const { t } = await getT();
   const id = z.string().uuid().safeParse(org);
   const listing = id.success ? await loadCoachFinderProfile(id.data) : null;
-  const video = listing ? await listingVideoUrl(listing.videoPath) : null;
+  const [video, mine] = await Promise.all([listing ? listingVideoUrl(listing.videoPath) : null, loadMyCoachRequest()]);
+  const active = mine && ACTIVE_REQUEST.includes(mine.status) ? mine : null;
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <Link href="/kunde/coach-finden" className="inline-flex items-center gap-1 text-sm text-fg-2 hover:text-fg"><ArrowLeft className="size-4" aria-hidden />{t("marketplace.finder.back")}</Link>
@@ -33,7 +38,20 @@ export default async function CoachProfilePage({ params }: PageProps<"/kunde/coa
                 <video src={video} controls preload="metadata" playsInline className="w-full rounded-lg bg-black" />
               </div>
             )}
-            <Alert tone="info">{t("marketplace.finder.requestSoon")}</Alert>
+            {active ? (
+              <div className="space-y-2">
+                <Alert tone="info">{active.organizationId === listing.organizationId ? t("marketplace.request.activeHere") : t("marketplace.request.activeOther")}</Alert>
+                <Link href="/kunde/coach-finden/anfrage" className={buttonClasses("secondary")}>{t("marketplace.request.toRequest")}</Link>
+              </div>
+            ) : (
+              <div className="space-y-2 border-t border-line pt-4">
+                <h2 className="font-semibold">{t("marketplace.request.formTitle")}</h2>
+                <ActionForm action={requestCoachAction} submitLabel={t("marketplace.request.send")} hidden={{ org: listing.organizationId }}>
+                  <Field label={t("marketplace.request.message")}>{(p) => <Textarea {...p} name="message" rows={5} maxLength={1000} required placeholder={t("marketplace.request.messagePlaceholder")} />}</Field>
+                  <Checkbox name="consent" required label={t("marketplace.request.consent")} />
+                </ActionForm>
+              </div>
+            )}
             <p className="text-xs text-fg-3">{t("marketplace.finder.privacy")}</p>
           </CardBody>
         </Card>

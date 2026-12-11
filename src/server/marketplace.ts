@@ -38,3 +38,19 @@ export async function listingVideoUrl(path: string | null): Promise<string | nul
   const { data } = await supabase.storage.from(LISTING_VIDEO_BUCKET).createSignedUrl(path, 60 * 30);
   return data?.signedUrl ?? null;
 }
+
+export type CoachRequestStatus = "open" | "proposed" | "scheduled" | "agreed" | "declined" | "withdrawn" | "linked";
+export const ACTIVE_REQUEST: CoachRequestStatus[] = ["open", "proposed", "scheduled", "agreed"];
+
+/** Eigene (zuletzt laufende) Anfrage des Selbst-Trackers inkl. Termin. */
+export interface MyCoachRequest {
+  id: string; status: CoachRequestStatus; organizationId: string; coachName: string; photoPath: string | null; message: string;
+  createdAt: string; proposalNote: string | null; startsAt: string | null; endsAt: string | null; meetingUrl: string | null;
+  userAgreedAt: string | null; coachAgreedAt: string | null; closedReason: string | null;
+}
+
+export const loadMyCoachRequest = cache(async (): Promise<MyCoachRequest | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("my_coach_request");
+  return (data ?? null) as unknown as MyCoachRequest | null;
+});

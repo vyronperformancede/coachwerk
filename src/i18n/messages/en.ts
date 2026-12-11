@@ -97,6 +97,7 @@ export const en: Messages = {
   },
   nav: {
     myPlan: "My plan",
+    coachRequests: "Requests",
     listing: "Profile listing",
     coachFinder: "Find a coach",
     videos: "Videos",
@@ -1803,6 +1804,10 @@ export const en: Messages = {
     open: "Open notifications",
     types: {
       client: {
+        finder_proposal: "{coach} proposes an appointment for an introductory call.",
+        finder_declined: "{coach} declined your request.",
+        finder_coach_agreed: "{coach} would like to work with you.",
+        finder_agreed: "You and {coach} have agreed to work together.",
         checkin_due: "Your check-in is due today.",
         checkin_overdue: "Your check-in from {date} is still open.",
         plan_assigned: "A new training plan has been assigned to you.",
@@ -1826,6 +1831,12 @@ export const en: Messages = {
         screen_recording: "Your coach sent you an explanation video.",
       },
       coach: {
+        finder_request: "New request from “Find a coach”.",
+        finder_withdrawn: "A request from “Find a coach” was withdrawn.",
+        finder_scheduled: "Your proposed appointment was accepted.",
+        finder_reschedule: "Please propose another time for a request.",
+        finder_user_agreed: "A user would like to work with you. Please agree or decline.",
+        finder_agreed: "You have both agreed to work together.",
         listing_approved: "Your “Find a coach” listing has been approved.",
         listing_rejected: "Your listing was not approved. See the note in your listing.",
         course_purchase: "Purchase request for “{course}”: please check the payment or send a payment link.",

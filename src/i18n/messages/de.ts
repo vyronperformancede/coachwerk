@@ -167,6 +167,7 @@ export const de = {
   },
   nav: {
     myPlan: "Mein Abo",
+    coachRequests: "Anfragen",
     listing: "Steckbrief",
     coachFinder: "Coach finden",
     videos: "Videos",
@@ -2238,6 +2239,10 @@ export const de = {
     open: "Benachrichtigungen öffnen",
     types: {
       client: {
+        finder_proposal: "{coach} schlägt einen Termin für ein Kennenlerngespräch vor.",
+        finder_declined: "{coach} hat deine Anfrage abgelehnt.",
+        finder_coach_agreed: "{coach} möchte mit dir arbeiten.",
+        finder_agreed: "Du und {coach} habt der Zusammenarbeit zugestimmt.",
         checkin_due: "Dein Check-in ist heute fällig.",
         checkin_overdue: "Dein Check-in vom {date} ist noch offen.",
         plan_assigned: "Dir wurde ein neuer Trainingsplan zugewiesen.",
@@ -2261,6 +2266,12 @@ export const de = {
         screen_recording: "Dein Coach hat dir ein Erklärvideo geschickt.",
       },
       coach: {
+        finder_request: "Neue Anfrage aus „Coach finden“.",
+        finder_withdrawn: "Eine Anfrage aus „Coach finden“ wurde zurückgezogen.",
+        finder_scheduled: "Dein Terminvorschlag wurde angenommen.",
+        finder_reschedule: "Bitte schlag für eine Anfrage einen anderen Termin vor.",
+        finder_user_agreed: "Ein Nutzer möchte mit dir arbeiten. Bitte stimme zu oder lehne ab.",
+        finder_agreed: "Ihr habt beide der Zusammenarbeit zugestimmt.",
         listing_approved: "Dein Steckbrief für „Coach finden“ wurde freigegeben.",
         listing_rejected: "Dein Steckbrief wurde nicht freigegeben. Den Hinweis findest du im Steckbrief.",
         course_purchase: "Kaufanfrage für „{course}“: Bitte Zahlung prüfen oder Zahlungslink senden.",

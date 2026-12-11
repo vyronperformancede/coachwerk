@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Coach anfragen, Stufe 4 (2026-12-11)
+
+### Neu
+- Premium-Nutzer fragen einen Coach direkt aus dem Steckbrief an
+- Coaches sehen Anfragen unter „Anfragen“ und schlagen einen Termin für ein Kennenlerngespräch per Videocall vor
+- Nutzer nehmen den Termin an (mit Kalendereintrag) oder wünschen einen anderen
+- Nach dem Gespräch stimmen beide der Zusammenarbeit zu
+
 ## [Unreleased] – Coach finden, Stufe 3 (2026-12-11)
 
 ### Neu

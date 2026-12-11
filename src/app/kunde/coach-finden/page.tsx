@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
-import { loadCoachFinderList, loadCoachFinderStatus } from "@/server/marketplace";
+import { ACTIVE_REQUEST, loadCoachFinderList, loadCoachFinderStatus, loadMyCoachRequest } from "@/server/marketplace";
 import { Card, CardBody } from "@/components/ui/card";
 import { Alert, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { buttonClasses } from "@/components/ui/button";
@@ -16,8 +16,9 @@ export default async function CoachFinderPage() {
   const { membership } = await requireClient();
   if (membership.kind !== "personal") redirect("/kunde");
   const { t } = await getT();
-  const status = await loadCoachFinderStatus();
-  if (!status.available) redirect("/kunde");
+  const [status, mine] = await Promise.all([loadCoachFinderStatus(), loadMyCoachRequest()]);
+  const active = mine && ACTIVE_REQUEST.includes(mine.status) ? mine : null;
+  if (!status.available) redirect(active ? "/kunde/coach-finden/anfrage" : "/kunde");
   if (!status.entitled) {
     return (
       <div className="mx-auto max-w-3xl space-y-4">
@@ -31,6 +32,12 @@ export default async function CoachFinderPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <PageHeader title={t("marketplace.finder.title")} description={t("marketplace.finder.subtitle")} />
+      {active && (
+        <Alert tone="info">
+          {t("marketplace.request.banner", { coach: active.coachName })}{" "}
+          <Link href="/kunde/coach-finden/anfrage" className="text-gold hover:underline">{t("marketplace.request.toRequest")}</Link>
+        </Alert>
+      )}
       <p className="text-sm text-fg-3">{t("marketplace.finder.privacy")}</p>
       {list.length === 0 ? <EmptyState title={t("marketplace.finder.empty")} /> : (
         <ul className="space-y-3">
