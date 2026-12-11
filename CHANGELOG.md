@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Coach finden, Stufe 3 (2026-12-11)
+
+### Neu
+- Coaches (ab Professional) legen einen Steckbrief mit Foto, optionalem 1-Minuten-Video und freien Plätzen an
+- Jeder Steckbrief wird vor der Veröffentlichung im Super-Admin geprüft
+- Nutzer mit Premium-Abo sehen unter „Coach finden“ alle freigegebenen Coaches mit freien Plätzen (sobald mindestens 5 sichtbar sind)
+
 ## [Unreleased] – Nutzer-Abos, Stufe 2 (2026-12-11)
 
 ### Neu
