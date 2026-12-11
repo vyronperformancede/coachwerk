@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Dumbbell, LineChart, Lock, Salad, Users } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, Dumbbell, LineChart, Lock, Salad, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -8,6 +8,10 @@ import { Alert } from "@/components/ui/feedback";
 import { CtaBand, JsonLd } from "@/components/marketing/sections";
 import { siteMetadata } from "@/lib/site-meta";
 import { getSiteVisitor } from "@/server/site-visitor";
+import { createClient } from "@/lib/supabase/server";
+import { loadConsumerPlans } from "@/server/billing";
+import { pricesVisible } from "@/server/plan-prices";
+import { intlTag } from "@/i18n/config";
 
 export const generateMetadata = () => siteMetadata("home", "/");
 
@@ -27,7 +31,10 @@ const AUDIENCES = [
 ] as const;
 
 export default async function HomePage() {
-  const [{ t }, visitor] = await Promise.all([getT(), getSiteVisitor()]);
+  const [{ t, locale }, visitor, supabase] = await Promise.all([getT(), getSiteVisitor(), createClient()]);
+  // Zwei Registrierungswege erst, wenn die Selbst-Tracker-Registrierung freigeschaltet ist
+  const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
+  const fromPrice = selfTracking ? await lowestConsumerPrice(locale) : null;
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
   return (
     <>
@@ -40,14 +47,19 @@ export default async function HomePage() {
       }} />
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-24">
         <div>
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-gold">{t("marketing.audiences")}</p>
+        <p className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-gold">{t(selfTracking ? "site.home.paths.eyebrow" : "marketing.audiences")}</p>
         <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{t("marketing.heroTitle")}</h1>
         <p className="mt-5 max-w-2xl text-lg text-fg-2">{t("marketing.heroSubtitle")}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           {visitor.member
             ? <ButtonLink href={visitor.home} size="lg">{t("marketing.nav.portal")}</ButtonLink>
-            : <ButtonLink href="/registrieren" size="lg">{t("marketing.ctaPrimary")}</ButtonLink>}
-          <ButtonLink href="/funktionen" size="lg" variant="secondary">{t("marketing.ctaSecondary")}</ButtonLink>
+            : selfTracking ? (
+              <>
+                <ButtonLink href="/registrieren?art=coach" size="lg">{t("marketing.ctaPrimary")}</ButtonLink>
+                <ButtonLink href="/registrieren?art=selbst" size="lg" variant="secondary">{t("site.home.paths.startSelf")}</ButtonLink>
+              </>
+            ) : <ButtonLink href="/registrieren" size="lg">{t("marketing.ctaPrimary")}</ButtonLink>}
+          {!selfTracking && <ButtonLink href="/funktionen" size="lg" variant="secondary">{t("marketing.ctaSecondary")}</ButtonLink>}
         </div>
         <Alert tone="info" className="mt-10 max-w-2xl">{t("marketing.statusNote")}</Alert>
         </div>
@@ -57,6 +69,34 @@ export default async function HomePage() {
           <p className="mt-1 text-center text-xs tracking-wider text-fg-3">{brand.tagline}</p>
         </div>
       </section>
+      {selfTracking && (
+        <section id="wege" className="border-t border-line py-16" data-testid="signup-paths">
+          <div className="mx-auto max-w-6xl px-4">
+            <h2 className="text-2xl font-semibold tracking-tight">{t("site.home.paths.title")}</h2>
+            <p className="mt-2 text-fg-2">{t("site.home.paths.subtitle")}</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {(["self", "coach"] as const).map((k) => (
+                <div key={k} className={`flex flex-col rounded-[var(--radius-card)] border bg-surface p-6 ${k === "coach" ? "border-gold/50" : "border-line"}`}>
+                  {k === "self" ? <Dumbbell className="size-6 text-gold" aria-hidden /> : <Users className="size-6 text-gold" aria-hidden />}
+                  <h3 className="mt-3 text-lg font-semibold">{t(`site.home.paths.${k}.title`)}</h3>
+                  <p className="mt-1 text-sm text-fg-2">{t(`site.home.paths.${k}.text`)}</p>
+                  <ul className="mt-4 space-y-2 text-sm">
+                    {(["p1", "p2", "p3"] as const).map((pt) => (
+                      <li key={pt} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />{t(`site.home.paths.${k}.${pt}`)}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-sm text-fg-2">{t(`site.home.paths.${k}.trial`)}</p>
+                  {k === "self" && fromPrice && <p className="mt-1 text-sm font-medium">{t("site.home.paths.self.from", { price: fromPrice })}</p>}
+                  <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                    <ButtonLink href={k === "self" ? "/registrieren?art=selbst" : "/registrieren?art=coach"} variant={k === "coach" ? "primary" : "secondary"}>{t(`site.home.paths.${k}.cta`)}</ButtonLink>
+                    {k === "coach" && <ButtonLink href="/preise" variant="secondary">{t("site.home.paths.coach.prices")}</ButtonLink>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <section id="funktionen" className="border-t border-line bg-bg-2 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-2xl font-semibold tracking-tight">{t("marketing.featuresTitle")}</h2>
@@ -103,4 +143,14 @@ export default async function HomePage() {
       <CtaBand title={t("site.home.ctaTitle")} text={t("site.home.ctaText")} cta={t("marketing.ctaPrimary")} />
     </>
   );
+}
+
+/** Günstigster freigegebener Monatspreis der Nutzer-Abos (nur wenn Preise veröffentlicht sind). */
+async function lowestConsumerPrice(locale: string): Promise<string | null> {
+  if (!(await pricesVisible())) return null;
+  const rows = (await loadConsumerPlans()).flatMap((p) => p.plan_prices)
+    .filter((r) => r.interval === "month" && r.is_active && r.amount_cents != null && r.stripe_price_id);
+  if (rows.length === 0) return null;
+  const min = rows.reduce((a, b) => (b.amount_cents! < a.amount_cents! ? b : a));
+  return new Intl.NumberFormat(intlTag(locale), { style: "currency", currency: min.currency }).format(min.amount_cents! / 100);
 }

@@ -9,11 +9,11 @@ import { FormError, useFieldError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { registerAction } from "../actions";
 
-export function RegisterForm({ next, offerSelfTracking = false }: { next?: string; offerSelfTracking?: boolean }) {
+export function RegisterForm({ next, offerSelfTracking = false, initialType = "coach" }: { next?: string; offerSelfTracking?: boolean; initialType?: "coach" | "self" }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(registerAction, initialState);
   const fe = useFieldError(state.fieldErrors);
-  const [accountType, setAccountType] = useState<"coach" | "self">("coach");
+  const [accountType, setAccountType] = useState<"coach" | "self">(initialType);
   const isSelf = offerSelfTracking && accountType === "self";
 
   if (state.ok) {

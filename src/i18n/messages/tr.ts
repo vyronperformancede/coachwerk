@@ -2223,6 +2223,22 @@ export const tr: Messages = {
       withdrawal: { title: "Cayma hakkı", description: "Cayma hakkı hakkında bilgiler." },
     },
     home: {
+      paths: {
+        eyebrow: "Koçlar ve antrenmanını kendi eline alan herkes için.",
+        title: "Yolunu seç",
+        subtitle: "Bir hesap ya kendin için ya da koçluk işin içindir.",
+        self: {
+          title: "Kendim için", text: "Antrenmanını, beslenmeni ve ilerlemeni koç olmadan kaydet. Premium ile istediğinde sana uygun bir koç bulursun.",
+          p1: "Antrenman, ölçüm, alışkanlık ve kardiyo takibi", p2: "Plus ile beslenme günlüğü", p3: "Premium ile “Koç bul”",
+          trial: "7 gün ücretsiz dene, ödeme bilgisi gerekmez.", from: "Aylık {price}'dan başlayan fiyatlarla", cta: "Ücretsiz başla",
+        },
+        coach: {
+          title: "Koç olarak", text: "Danışanlarını antrenman ve beslenme planları, check-in'ler, mesajlar ve randevularla tek sistemde yönet.",
+          p1: "Danışanlar, planlar ve check-in'ler tek yerde", p2: "Danışanların için uygulama dahil", p3: "Professional'dan itibaren “Koç bul” profili",
+          trial: "7 gün ücretsiz dene, ödeme bilgisi gerekmez.", cta: "Koç hesabı oluştur", prices: "Koç tarifelerini gör",
+        },
+        startSelf: "Kendim için başla",
+      },
       audiencesTitle: "Koçluk modeline göre",
       howTitle: "Nasıl başlanır",
       steps: {
