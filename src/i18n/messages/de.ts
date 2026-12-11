@@ -80,6 +80,14 @@ export const de = {
       register: "Jetzt registrieren",
     },
     register: {
+      titleChoice: "Konto erstellen",
+      subtitleChoice: "Wähle, wie du {product} nutzen möchtest.",
+      accountType: "Ich möchte …",
+      typeSelf: "Selbst tracken",
+      typeSelfText: "Training, Ernährung und Fortschritt für mich selbst festhalten.",
+      typeCoach: "Als Coach arbeiten",
+      typeCoachText: "Kunden betreuen und mein Coaching-Business verwalten.",
+      termsSelf: "Ich akzeptiere die AGB und habe die Datenschutzerklärung gelesen.",
       title: "Coach-Konto erstellen",
       subtitle: "Starte mit {product} und richte deinen Arbeitsbereich ein.",
       fullName: "Vor- und Nachname",
@@ -411,6 +419,10 @@ export const de = {
     deny: "Verweigert",
   },
   settings: {
+    publicCode: {
+      title: "Deine Kennung",
+      description: "Mit dieser Kennung kann dich ein Coach später nach deiner Zustimmung zuordnen. Gib sie nur weiter, wenn du mit einem Coach zusammenarbeiten möchtest.",
+    },
     navOrder: {
       title: "Menü-Reihenfolge",
       description: "Lege fest, in welcher Reihenfolge die Menüpunkte links und im mobilen Menü erscheinen. Gilt nur für dich.",
@@ -483,6 +495,7 @@ export const de = {
     todayTraining: "Heutiges Training",
     exercisesCount: "{count} Übungen",
     restDay: "Heute ist Ruhetag.",
+    noTrainingPlanSelf: "Starte ein freies Training, wann immer du möchtest.",
     noTrainingPlan: "Noch kein Trainingsplan zugewiesen.",
     trainedToday: "Heute bereits trainiert – stark!",
     todayNutrition: "Heutige Ernährung",
@@ -1148,9 +1161,11 @@ export const de = {
   },
   habits: {
     title: "Gewohnheiten",
+    subtitleSelf: "Kleine Schritte, die dich deinen Zielen näherbringen.",
     subtitle: "Kleine Schritte, die dein Coaching unterstützen.",
     panelTitle: "Gewohnheiten",
     empty: "Noch keine Gewohnheiten.",
+    selfEmpty: "Du hast noch keine Gewohnheiten angelegt.",
     clientEmpty: "Dein Coach hat noch keine Gewohnheiten für dich angelegt.",
     add: "Gewohnheit anlegen",
     titleLabel: "Bezeichnung",

@@ -14,6 +14,7 @@ export const registerSchema = z
     passwordConfirm: z.string(),
     adult: z.literal("on"),
     terms: z.literal("on"),
+    accountType: z.enum(["coach", "self"]).default("coach"),
   })
   .refine((d) => d.password === d.passwordConfirm, { path: ["passwordConfirm"], message: "passwordMismatch" });
 

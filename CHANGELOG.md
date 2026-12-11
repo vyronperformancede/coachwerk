@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Selbst-Tracker, Stufe 1 (2026-12-11)
+
+### Neu
+- Registrierung mit Auswahl „Selbst tracken“ oder „Als Coach arbeiten“ (zunächst ausgeschaltet, Freischaltung im Super-Admin)
+- Persönlicher Bereich für Selbst-Tracker: Training, Ernährung, Fortschritt, Gewohnheiten und Cardio ohne Coach
+- Eigene Kennung je Konto in den Einstellungen (für die spätere Zuordnung zu einem Coach)
+
 ## [Unreleased] – Muskelbilder für Übungen (2026-12-11)
 
 ### Neu

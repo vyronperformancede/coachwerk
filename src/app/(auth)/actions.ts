@@ -43,7 +43,7 @@ export async function loginAction(_prev: ActionState, form: FormData): Promise<A
 export async function registerAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const ip = await clientIp();
   if (!rateLimit(`register:${ip}`, 5, 10 * 60_000)) return { error: "errors.rateLimited" };
-  const raw = Object.fromEntries(["fullName", "email", "password", "passwordConfirm", "adult", "terms"].map((k) => [k, form.get(k) ?? undefined]));
+  const raw = Object.fromEntries(["fullName", "email", "password", "passwordConfirm", "adult", "terms", "accountType"].map((k) => [k, form.get(k) ?? undefined]));
   const parsed = registerSchema.safeParse(raw);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
@@ -61,11 +61,21 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
   }
   const next = safeNext(form.get("next"), "/onboarding");
   const supabase = await createClient();
+  // Kontoart: Einladungen (Kunden eines Coaches) bekommen keine; „self“ nur bei aktivem Schalter (DB prüft zusätzlich).
+  const invited = next.startsWith("/einladung");
+  let accountType: "coach" | "self" | undefined = invited ? undefined : parsed.data.accountType;
+  if (accountType === "self") {
+    const { data: enabled } = await supabase.rpc("self_tracking_signup_enabled");
+    if (enabled !== true) accountType = "coach";
+  }
   const { error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
-      data: { full_name: parsed.data.fullName, adult_confirmed: true, terms_accepted: true, locale: await getLocale() },
+      data: {
+        full_name: parsed.data.fullName, adult_confirmed: true, terms_accepted: true, locale: await getLocale(),
+        ...(accountType ? { account_type: accountType } : {}),
+      },
       emailRedirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}`,
     },
   });

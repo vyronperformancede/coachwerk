@@ -44,6 +44,8 @@ export interface Membership {
   organizationSlug: string;
   accentColor: string | null;
   role: OrgRole;
+  /** "personal" = persönlicher Bereich eines Selbst-Trackers (Nutzer ist dort Kunde von sich selbst). */
+  kind: "coach" | "personal";
 }
 
 export const getMemberships = cache(async (): Promise<Membership[]> => {
@@ -52,7 +54,7 @@ export const getMemberships = cache(async (): Promise<Membership[]> => {
   const supabase = await createClient();
   const { data } = await supabase
     .from("organization_members")
-    .select("id, role, organization_id, organizations!inner(name, slug, accent_color, status)")
+    .select("id, role, organization_id, organizations!inner(name, slug, accent_color, status, kind)")
     .eq("user_id", user.id)
     .eq("status", "active");
   return (data ?? [])
@@ -64,6 +66,7 @@ export const getMemberships = cache(async (): Promise<Membership[]> => {
       organizationSlug: m.organizations.slug,
       accentColor: m.organizations.accent_color,
       role: m.role,
+      kind: m.organizations.kind === "personal" ? "personal" : "coach",
     }));
 });
 

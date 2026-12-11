@@ -4,6 +4,9 @@ import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
+import { setHabitStateAction } from "@/server/daily-actions";
+import { HabitForm } from "@/components/daily/daily-forms";
+import { Button } from "@/components/ui/button";
 import { loadHabits } from "@/server/daily";
 import { isDueOn, streak, weekProgress } from "@/lib/habits";
 import { isoDateInTz } from "@/lib/training-schedule";
@@ -16,7 +19,9 @@ import { HabitToday } from "./habit-toggle";
 export const metadata: Metadata = { title: "Gewohnheiten" };
 
 export default async function HabitsPage() {
-  const { clientId } = await requireClient();
+  const { clientId, membership } = await requireClient();
+  // Im persönlichen Bereich (ohne Coach) legt der Nutzer seine Gewohnheiten selbst an
+  const selfManaged = membership.kind === "personal";
   const { t, locale } = await getT();
   const supabase = await createClient();
   const today = isoDateInTz(new Date(requestTime()));
@@ -25,8 +30,9 @@ export default async function HabitsPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader title={t("habits.title")} description={t("habits.subtitle")} />
-      {!active.length ? <EmptyState icon={<ListTodo className="size-6" aria-hidden />} title={t("habits.clientEmpty")} /> : (
+      <PageHeader title={t("habits.title")} description={t(selfManaged ? "habits.subtitleSelf" : "habits.subtitle")} />
+      {selfManaged && <div className="mb-4"><HabitForm clientId={clientId} today={today} /></div>}
+      {!active.length ? <EmptyState icon={<ListTodo className="size-6" aria-hidden />} title={t(selfManaged ? "habits.selfEmpty" : "habits.clientEmpty")} /> : (
         <>
           <p className="mb-4 text-sm text-fg-3">{t("habits.encouragement")}</p>
           <ul className="space-y-3" data-testid="client-habits">
@@ -53,6 +59,14 @@ export default async function HabitsPage() {
                       ) : <span className="text-xs text-fg-3">{t("habits.notDueToday")}</span>}
                     </div>
                     <WeekDots habit={h} logs={logs} today={today} t={t} />
+                    {selfManaged && (
+                      <form action={setHabitStateAction} className="flex justify-end">
+                        <input type="hidden" name="id" value={h.id} />
+                        <input type="hidden" name="clientId" value={clientId} />
+                        <input type="hidden" name="op" value="archive" />
+                        <Button type="submit" variant="ghost" size="sm">{t("habits.archive")}</Button>
+                      </form>
+                    )}
                     {hc.length > 0 && (
                       <div className="rounded-lg bg-surface-2 p-2 text-sm">
                         <p className="text-xs text-fg-3">{t("habits.comments")}</p>

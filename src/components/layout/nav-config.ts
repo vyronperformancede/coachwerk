@@ -10,6 +10,8 @@ export interface NavItem {
   feature?: string;
   /** Auf Smartphones zusätzlich in der unteren Navigationsleiste (max. 5). */
   bottom?: boolean;
+  /** Kunden-App: auch im persönlichen Bereich eines Selbst-Trackers (ohne Coach) sichtbar. */
+  personal?: boolean;
   /**
    * Im Tarif nicht enthalten: Menüpunkt bleibt sichtbar, ist aber gesperrt und öffnet einen Upgrade-Hinweis.
    * Die Durchsetzung bleibt serverseitig (requireFeature) und per RLS unverändert.
@@ -58,10 +60,10 @@ export const coachNav: NavItem[] = [
 ];
 
 export const clientNav: NavItem[] = [
-  { href: "/kunde", label: "nav.home", icon: "Home", bottom: true },
-  { href: "/kunde/training", label: "nav.workout", icon: "Dumbbell", bottom: true },
-  { href: "/kunde/ernaehrung", label: "nav.nutrition", icon: "Salad", feature: "nutrition", bottom: true },
-  { href: "/kunde/fortschritt", label: "nav.progress", icon: "TrendingUp", bottom: true },
+  { href: "/kunde", label: "nav.home", icon: "Home", bottom: true, personal: true },
+  { href: "/kunde/training", label: "nav.workout", icon: "Dumbbell", bottom: true, personal: true },
+  { href: "/kunde/ernaehrung", label: "nav.nutrition", icon: "Salad", feature: "nutrition", bottom: true, personal: true },
+  { href: "/kunde/fortschritt", label: "nav.progress", icon: "TrendingUp", bottom: true, personal: true },
   { href: "/kunde/nachrichten", label: "nav.messages", icon: "MessageCircle", bottom: true },
   { href: "/kunde/check-ins", label: "nav.checkins", icon: "ClipboardCheck" },
   { href: "/kunde/roadmap", label: "nav.roadmap", icon: "Route" },
@@ -73,8 +75,8 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/challenges", label: "nav.challenges", icon: "Trophy" },
   { href: "/kunde/feedback", label: "nav.feedback", icon: "MessageSquareHeart" },
   { href: "/kunde/aufgaben", label: "nav.tasks", icon: "ListChecks" },
-  { href: "/kunde/gewohnheiten", label: "nav.habits", icon: "ListTodo" },
-  { href: "/kunde/aktivitaeten", label: "nav.activities", icon: "Footprints" },
+  { href: "/kunde/gewohnheiten", label: "nav.habits", icon: "ListTodo", personal: true },
+  { href: "/kunde/aktivitaeten", label: "nav.activities", icon: "Footprints", personal: true },
   { href: "/kunde/kalender", label: "nav.calendar", icon: "CalendarDays", feature: "calendar" },
   { href: "/kunde/dokumente", label: "nav.documents", icon: "BookOpen" },
   { href: "/kunde/kurse", label: "nav.courses", icon: "GraduationCap" },
@@ -83,5 +85,5 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/zyklus", label: "nav.cycle", icon: "CalendarHeart", feature: "cycle_tracking" },
   { href: "/kunde/vertrag", label: "nav.contract", icon: "FileSignature", feature: "crm" },
   { href: "/kunde/zahlungen", label: "nav.payments", icon: "Wallet", feature: "payments" },
-  { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings" },
+  { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings", personal: true },
 ];
