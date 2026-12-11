@@ -27,6 +27,14 @@
   color-scheme: dark;
 }
 
+/* Logos sind für dunkle Flächen gestaltet: im hellen Design stehen sie auf einer schwarzen Fläche (Logo unverändert) */
+:root[data-theme="light"] .brand-plate:not(.brand-plate-none) {
+  background-color: #080808;
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+:root[data-theme="light"] .brand-plate-full { padding: 0; border-radius: 18px; }
+
 /* Optionaler, abgestimmter Light Mode */
 :root[data-theme="light"] {
   --cw-bg: #f7f6f3;
