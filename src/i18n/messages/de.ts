@@ -2269,6 +2269,7 @@ export const de = {
     },
   },
   emails: {
+    openLink: "Link öffnen",
     support: {
       subject: "Neue Antwort auf deine Support-Anfrage",
       body: "Hallo,\n\nes gibt eine neue Antwort auf deine Support-Anfrage. Du kannst sie hier lesen:\n{url}",
