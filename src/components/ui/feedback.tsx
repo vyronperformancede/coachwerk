@@ -82,7 +82,7 @@ export function Avatar({ name, size = 36, src }: { name: string; size?: number; 
   if (src) {
     // Signierte, kurzlebige URL aus dem privaten Speicher (kein next/image: keine Zwischenspeicherung auf dem Server)
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt="" width={size} height={size} loading={size > 40 ? "eager" : "lazy"} decoding="async" data-testid="avatar-image"
+    return <img src={src} alt="" width={size} height={size} decoding="async" data-testid="avatar-image"
       className="inline-block shrink-0 rounded-full border border-gold/30 bg-bg-2 object-cover" style={{ width: size, height: size }} aria-hidden />;
   }
   return (

@@ -1,5 +1,5 @@
 /** Browser-Helfer: lädt eine Datei über /api/files/upload hoch (Prüfung serverseitig). */
-export type UploadScope = "progress_photo" | "checkin_image" | "checkin_file" | "checkin_feedback_audio" | "checkin_feedback_video"
+export type UploadScope = "progress_photo" | "meal_photo" | "checkin_image" | "checkin_file" | "checkin_feedback_audio" | "checkin_feedback_video"
   | "message_image" | "message_file" | "message_audio" | "message_video" | "library_file"
   | "client_avatar" | "own_avatar";
 

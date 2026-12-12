@@ -15,6 +15,7 @@ import { Alert } from "@/components/ui/feedback";
 import { Diary, type DiaryLog } from "./diary";
 import type { DayGoals } from "./day-summary";
 import { WeekStrip } from "./week-strip";
+import type { MealPhoto } from "./meal-photos";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const generateMetadata = () => pageMetadata("nutrition");
@@ -37,7 +38,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   const weekEnd = shift(weekStart, 6);
   const yesterday = shift(date, -1);
 
-  const [{ data: settings }, { data: assignment }, { data: logs }, { data: water }, { data: feedback }, { data: saved }, { data: favs }, { data: week }, { data: yest }] = await Promise.all([
+  const [{ data: settings }, { data: assignment }, { data: logs }, { data: water }, { data: feedback }, { data: saved }, { data: favs }, { data: week }, { data: yest }, { data: photoRows }] = await Promise.all([
     supabase.from("client_nutrition_settings").select("hide_calories, kcal_goal, protein_goal_g, carbs_goal_g, fat_goal_g").eq("client_id", clientId).maybeSingle(),
     supabase.from("nutrition_assignments").select("plan_id, nutrition_plans(name)").eq("client_id", clientId).in("status", ["active", "scheduled"])
       .lte("start_date", date).or(`end_date.is.null,end_date.gte.${date}`).order("start_date", { ascending: false }).limit(1).maybeSingle(),
@@ -48,7 +49,14 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
     supabase.from("food_favorites").select("food_id").eq("user_id", user.id),
     supabase.from("nutrition_logs").select("log_date, kcal, protein_g").eq("client_id", clientId).gte("log_date", weekStart).lte("log_date", weekEnd),
     supabase.from("nutrition_logs").select("slot").eq("client_id", clientId).eq("log_date", yesterday).limit(200),
+    supabase.from("meal_photos").select("id, file_id, slot, note, created_at, meal_photo_comments(id, body, is_staff, author_id, created_at)")
+      .eq("client_id", clientId).eq("log_date", date).order("created_at").limit(60),
   ]);
+  const photos: MealPhoto[] = (photoRows ?? []).map((p) => ({
+    id: p.id, file_id: p.file_id, slot: p.slot, note: p.note, created_at: p.created_at,
+    comments: [...(p.meal_photo_comments ?? [])].sort((a, b) => a.created_at.localeCompare(b.created_at))
+      .map((c) => ({ id: c.id, body: c.body, is_staff: c.is_staff, mine: c.author_id === user.id, created_at: c.created_at })),
+  }));
 
   let planDay = null;
   if (assignment) {
@@ -106,6 +114,8 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
         savedMeals={saved ?? []}
         favoriteIds={(favs ?? []).map((f) => f.food_id)}
         week={weekDays}
+        photos={photos}
+        canChat={membership.kind !== "personal"}
       />
       {microList.length > 0 && <MicroTable items={microList} title={t("nutritionExt.micros.today")} />}
       <p className="text-xs text-fg-3">{t("nutrition.disclaimer")} {t("nutrition.offAttribution")}</p>

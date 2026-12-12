@@ -10,6 +10,8 @@ import type { FileKind } from "@/lib/files/sniff";
 const RULES: Record<string, { who: "client" | "staff" | "member"; permission?: string; allow: FileKind[] }> = {
   checkin_image: { who: "client", allow: ["image"] },
   progress_photo: { who: "client", allow: ["image"] },
+  // Mahlzeitenfoto im Ernährungstagebuch (Verknüpfung mit Tag/Mahlzeit danach per Server Action)
+  meal_photo: { who: "client", allow: ["image"] },
   checkin_file: { who: "client", allow: ["image", "pdf"] },
   checkin_feedback_audio: { who: "staff", permission: "checkins.manage", allow: ["audio"] },
   checkin_feedback_video: { who: "staff", permission: "checkins.manage", allow: ["video"] },
@@ -25,7 +27,7 @@ const RULES: Record<string, { who: "client" | "staff" | "member"; permission?: s
   own_avatar: { who: "client", allow: ["image"] },
 };
 const PURPOSE: Record<string, FilePurpose> = {
-  checkin_image: "checkin", progress_photo: "progress_photo", checkin_file: "checkin", checkin_feedback_audio: "checkin_feedback", checkin_feedback_video: "checkin_feedback",
+  checkin_image: "checkin", progress_photo: "progress_photo", meal_photo: "meal_photo", checkin_file: "checkin", checkin_feedback_audio: "checkin_feedback", checkin_feedback_video: "checkin_feedback",
   message_image: "message", message_file: "message", message_audio: "message", message_video: "message", library_file: "document",
   client_avatar: "avatar", own_avatar: "avatar",
 };

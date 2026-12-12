@@ -154,6 +154,23 @@ export const helpDe: HelpTexts = {
         "Kalorien und Gewicht kannst du in den Ernährungs-Einstellungen ausblenden.",
       ],
     },
+    mahlzeitenfotos: {
+      title: "Mahlzeitenfotos",
+      summary: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Betreute Kunden erhalten dazu Kommentare ihres Coaches.",
+      steps: [
+        "Öffne „Ernährung“ und wähle oben den Tag.",
+        "Tippe bei der Mahlzeit, zum Beispiel Mittagessen, auf das Kamera-Symbol neben dem Plus.",
+        "Nimm ein Foto auf oder wähle eines aus deiner Mediathek. Es wird automatisch verkleinert und gespeichert.",
+        "Das Foto erscheint als kleines Bild unter der Mahlzeit. Tippe darauf, um es groß zu sehen.",
+        "Im geöffneten Foto kannst du eine Notiz ergänzen, zum Beispiel „Restaurant, halbe Portion“, oder das Foto einer anderen Mahlzeit zuordnen.",
+        "Hast du einen Coach, siehst du seine Kommentare direkt am Foto und kannst unter „Nachricht zum Foto“ antworten. Neue Kommentare meldet dir die Glocke.",
+        "Über „Foto löschen“ und „Wirklich löschen“ entfernst du das Foto samt Kommentaren.",
+      ],
+      tips: [
+        "Fotos sind privat. Sichtbar sind sie nur für dich und dein betreuendes Team. Aufnahmeort und andere Metadaten werden entfernt.",
+        "Ein Foto ersetzt keinen Eintrag: Kalorien und Nährwerte zählen nur, wenn du das Essen auch einträgst.",
+      ],
+    },
     messwerte: {
       title: "Gewicht und Maße eintragen",
       summary: "So hältst du Gewicht, Umfänge, Schlaf oder Schritte fest und siehst deinen Verlauf.",
@@ -189,6 +206,21 @@ export const helpDe: HelpTexts = {
         "Tippe auf „Teilen“ oder „Herunterladen“.",
       ],
       tips: ["Das Bild entsteht nur auf deinem Gerät. Wir speichern es nicht."],
+    },
+    erfolge: {
+      title: "Erfolge und Abzeichen",
+      summary: "Sammle Abzeichen für Trainings, Serien, Bestleistungen, Gewohnheiten, Cardio, Check-ins und Ernährung.",
+      steps: [
+        "Öffne über das Menü „Erfolge“ oder unter „Fortschritt“ den Knopf „Erfolge“.",
+        "Jede Karte zeigt einen Bereich, zum Beispiel Trainings oder Trainingswochen in Folge.",
+        "Der goldene Balken zeigt, wie weit du bis zum nächsten Abzeichen bist.",
+        "Tippe auf ein Abzeichen, um zu sehen, wann du es erreicht hast.",
+        "Neue Abzeichen erscheinen auf deiner Startseite und als Benachrichtigung.",
+      ],
+      tips: [
+        "Abzeichen bleiben dir. Auch nach einer Pause verlierst du keines.",
+        "Körpergewicht und Gesundheitswerte zählen bewusst nicht, und es gibt keine Rangliste.",
+      ],
     },
     gewohnheiten: {
       title: "Gewohnheiten",
@@ -420,7 +452,7 @@ export const helpDe: HelpTexts = {
         "Lege Aufgaben und Wiedervorlagen an, damit du nichts vergisst.",
         "Über die Reiter öffnest du Fortschritt, Trainingsanalyse, Roadmap, Tests und Gesundheitsdaten.",
       ],
-      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an.", "Profilbilder werden quadratisch zugeschnitten, ohne Standortdaten gespeichert und sind nur für dein Team und den Kunden sichtbar."],
+      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an.", "Unter „Erfolge“ siehst du die zuletzt erreichten Abzeichen des Kunden. Sie schalten sich automatisch frei.", "Profilbilder werden quadratisch zugeschnitten, ohne Standortdaten gespeichert und sind nur für dein Team und den Kunden sichtbar."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruppen und Sammelaktionen",
@@ -469,6 +501,22 @@ export const helpDe: HelpTexts = {
         "Änderungen werden als neue Version gespeichert. Der Kunde sieht sie erst nach dem Veröffentlichen.",
       ],
     },
+    "vorlagen-bibliothek": {
+      title: "Vorlagen-Bibliothek: fertige Pläne nutzen",
+      summary: "Starte sofort mit einem fertigen Trainings- oder Ernährungsplan und passe ihn an.",
+      steps: [
+        "Öffne „Vorlagen-Bibliothek“ im Menü oder tippe bei „Training“ auf „Aus Bibliothek starten“.",
+        "Wähle oben „Trainingspläne“ oder „Ernährungspläne“.",
+        "Öffne einen Plan. Du siehst alle Tage mit Übungen, Sätzen und Pausen bzw. alle Mahlzeiten mit Mengen und Nährwerten.",
+        "Tippe auf „Als Vorlage übernehmen“. Der Plan liegt jetzt bei deinen Vorlagen und ist schon veröffentlicht.",
+        "Passe den Plan an oder weise ihn direkt in der Kundenakte zu.",
+      ],
+      tips: [
+        "Die Bibliothek ist ab dem Tarif Professional enthalten, Ernährungspläne brauchen zusätzlich Ernährung im Tarif.",
+        "Ernährungspläne sind allgemeine Beispiele. Passe Kalorien und Mengen immer an die Person an.",
+        "Du kannst eine Vorlage mehrmals übernehmen, zum Beispiel für verschiedene Varianten.",
+      ],
+    },
     uebungsbibliothek: {
       title: "Übungsbibliothek",
       summary: "Über 250 Übungen mit Anleitung und Muskelbild – und deine eigenen.",
@@ -512,6 +560,21 @@ export const helpDe: HelpTexts = {
         "Dein Kunde sieht den Plan, kann ihn ins Tagebuch übernehmen und bekommt eine Einkaufsliste.",
       ],
       tips: ["Du kannst auch nur Zielwerte vorgeben, ganz ohne Mahlzeiten."],
+    },
+    "mahlzeitenfotos-kommentieren": {
+      title: "Mahlzeitenfotos kommentieren",
+      summary: "Sieh dir die Tellerfotos deiner Kunden an und gib kurzes Feedback direkt am Foto.",
+      steps: [
+        "Lädt ein Kunde ein Mahlzeitenfoto hoch, meldet dir die Glocke das (höchstens einmal pro Kunde und Tag).",
+        "Öffne den Kunden. Im Bereich Ernährung siehst du die neuesten Fotos, ein goldener Punkt markiert Fotos ohne Kommentar.",
+        "Tippe auf „Alle Mahlzeitenfotos“. Die Fotos der letzten 60 Tage stehen nach Tagen sortiert, mit Mahlzeit und Notiz des Kunden.",
+        "Schreibe deinen Kommentar ins Feld unter dem Foto und tippe auf „Kommentieren“. Der Kunde wird benachrichtigt und sieht den Kommentar am Foto.",
+        "Antwortet der Kunde, erscheint die Antwort unter deinem Kommentar und du erhältst einen Hinweis.",
+      ],
+      tips: [
+        "Kommentieren können Teammitglieder mit dem Recht „Ernährung verwalten“. Wer den Kunden nur sehen darf, sieht die Fotos ohne Kommentarfeld.",
+        "Fotos löschen kann nur der Kunde selbst. Eigene Kommentare entfernst du über das Papierkorb-Symbol.",
+      ],
     },
     "lebensmittel-und-rezepte": {
       title: "Lebensmittel und Rezepte",

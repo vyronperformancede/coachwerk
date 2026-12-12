@@ -13,6 +13,9 @@ import { loadTodayPlan } from "@/server/training";
 import { loadNutritionStructure, dayForWeekday } from "@/server/nutrition";
 import { loadHabits } from "@/server/daily";
 import { countClientLibraryOpen } from "@/server/library";
+import { loadUnseenAchievements } from "@/server/achievements";
+import { BadgeIcon, badgeName } from "@/components/achievements/badge";
+import { ACHIEVEMENT_METRICS, type AchievementMetric } from "@/lib/achievements";
 import { isDone, isDueOn } from "@/lib/habits";
 import { nextDueDate } from "@/lib/checkins/questions";
 import { isoDateInTz, weekdayIndex } from "@/lib/training-schedule";
@@ -49,7 +52,7 @@ export default async function ClientHome() {
   const [
     { data: tasks }, { data: notes }, { data: openCheckins }, { data: pendingContract }, { data: schedules },
     { data: settings }, { data: weights }, { data: openSession }, { data: doneToday },
-    nextAppts, unread, plan, habits, docs, { data: anamnesisForm }, { data: anamnesis },
+    nextAppts, unread, plan, habits, docs, { data: anamnesisForm }, { data: anamnesis }, unseenAchievements,
   ] = await Promise.all([
     supabase.from("tasks").select("id, title, status, due_at").eq("client_id", me.id).eq("audience", "client").in("status", ["open", "in_progress"]).order("due_at", { nullsFirst: false }).limit(5),
     supabase.from("client_notes").select("id, body, created_at").eq("client_id", me.id).eq("visibility", "shared").order("created_at", { ascending: false }).limit(3),
@@ -67,7 +70,9 @@ export default async function ClientHome() {
     countClientLibraryOpen(membership.organizationId, me.id),
     supabase.from("onboarding_forms").select("enabled").eq("organization_id", membership.organizationId).maybeSingle(),
     supabase.from("onboarding_responses").select("id").eq("client_id", me.id).maybeSingle(),
+    loadUnseenAchievements(me.id),
   ]);
+  const newAchievements = unseenAchievements.filter((a): a is { metric: AchievementMetric; threshold: number; tier: number } => (ACHIEVEMENT_METRICS as readonly string[]).includes(a.metric));
   // Persönlicher Bereich eines Selbst-Trackers: keine Coach-Hinweise (Anamnese, Pläne, Aufgaben)
   const personal = membership.kind === "personal";
   const personalPlan = personal ? await loadPersonalEntitlements() : null;
@@ -130,6 +135,17 @@ export default async function ClientHome() {
       )}
       {personal && <OnboardingChecklist orgId={membership.organizationId} kind="personal" />}
 
+      {newAchievements.length > 0 && (
+        <Link href="/kunde/erfolge" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="achievement-banner">
+          <BadgeIcon metric={newAchievements[0].metric} badge={{ tier: newAchievements[0].tier, unlockedAt: "new" }} size="sm" />
+          <span className="min-w-0 flex-1 font-medium">
+            {newAchievements.length === 1
+              ? t("achievements.bannerOne", { name: badgeName(t, locale, newAchievements[0].metric, newAchievements[0].threshold) })
+              : t("achievements.bannerMany", { count: newAchievements.length })}
+          </span>
+          <span className="shrink-0 text-gold">{t("achievements.bannerCta")}</span>
+        </Link>
+      )}
       {anamnesisOpen && (
         <Link href="/kunde/anamnese" className="flex min-h-12 items-center rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold">
           {t("anamnesis.homeBanner")}

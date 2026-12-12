@@ -150,6 +150,23 @@ export const helpEn: HelpTexts = {
         "You can hide calories and body weight in the nutrition settings.",
       ],
     },
+    mahlzeitenfotos: {
+      title: "Meal photos",
+      summary: "Photograph your plate right in the food diary. Coached clients get comments from their coach.",
+      steps: [
+        "Open “Nutrition” and pick the day at the top.",
+        "At a meal, for example Lunch, tap the camera icon next to the plus.",
+        "Take a photo or choose one from your library. It is resized and saved automatically.",
+        "The photo appears as a small image below the meal. Tap it to see it large.",
+        "In the opened photo you can add a note, for example “restaurant, half portion”, or move the photo to another meal.",
+        "If you have a coach, you see their comments right on the photo and can reply under “Message about this photo”. The bell tells you about new comments.",
+        "Use “Delete photo” and “Really delete” to remove the photo together with its comments.",
+      ],
+      tips: [
+        "Photos are private. Only you and your coaching team can see them. Location and other metadata are removed.",
+        "A photo does not replace an entry: calories and nutrients only count if you also log the food.",
+      ],
+    },
     messwerte: {
       title: "Log weight and measurements",
       summary: "How to record weight, measurements, sleep or steps and see your trend.",
@@ -185,6 +202,21 @@ export const helpEn: HelpTexts = {
         "Tap “Share” or “Download”.",
       ],
       tips: ["The image is created only on your device. We don't store it."],
+    },
+    erfolge: {
+      title: "Achievements and badges",
+      summary: "Collect badges for workouts, streaks, personal bests, habits, cardio, check-ins and nutrition.",
+      steps: [
+        "Open “Achievements” from the menu, or tap “Achievements” on the “Progress” page.",
+        "Each card shows one area, for example workouts or training weeks in a row.",
+        "The gold bar shows how close you are to the next badge.",
+        "Tap a badge to see when you earned it.",
+        "New badges appear on your home screen and as a notification.",
+      ],
+      tips: [
+        "Badges stay yours. You don't lose any after a break.",
+        "Body weight and health values deliberately don't count, and there is no leaderboard.",
+      ],
     },
     gewohnheiten: {
       title: "Habits",
@@ -415,7 +447,7 @@ export const helpEn: HelpTexts = {
         "Create tasks and follow-ups so you don't forget anything.",
         "The tabs open progress, training analysis, roadmap, assessments and health data.",
       ],
-      tips: ["Create your own fields, for example “Injuries”, under Clients › Fields.", "Profile pictures are cropped to a square, stored without location data and only visible to your team and the client."],
+      tips: ["Create your own fields, for example “Injuries”, under Clients › Fields.", "Under “Achievements” you see the client's most recent badges. They unlock automatically.", "Profile pictures are cropped to a square, stored without location data and only visible to your team and the client."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Groups and bulk actions",
@@ -464,6 +496,22 @@ export const helpEn: HelpTexts = {
         "Changes are saved as a new version. The client sees them only after you publish.",
       ],
     },
+    "vorlagen-bibliothek": {
+      title: "Template library: use ready-made plans",
+      summary: "Start right away with a ready-made training or nutrition plan and adjust it.",
+      steps: [
+        "Open “Template library” in the menu or tap “Start from library” under “Training”.",
+        "Choose “Training plans” or “Nutrition plans” at the top.",
+        "Open a plan. You see every day with exercises, sets and rest, or every meal with amounts and nutrition values.",
+        "Tap “Use as template”. The plan is now in your templates and already published.",
+        "Adjust the plan or assign it directly in the client profile.",
+      ],
+      tips: [
+        "The library is included from the Professional plan; nutrition plans also need nutrition in your plan.",
+        "Nutrition plans are general examples. Always adjust calories and amounts to the person.",
+        "You can use a template several times, for example for different variations.",
+      ],
+    },
     uebungsbibliothek: {
       title: "Exercise library",
       summary: "Over 250 exercises with instructions and muscle images – plus your own.",
@@ -507,6 +555,21 @@ export const helpEn: HelpTexts = {
         "Your client sees the plan, can copy it into the diary and gets a shopping list.",
       ],
       tips: ["You can also set targets only, without any meals."],
+    },
+    "mahlzeitenfotos-kommentieren": {
+      title: "Comment on meal photos",
+      summary: "Look at your clients' plate photos and give short feedback right on the photo.",
+      steps: [
+        "When a client uploads a meal photo, the bell tells you (at most once per client and day).",
+        "Open the client. In the nutrition section you see the latest photos; a gold dot marks photos without a comment.",
+        "Tap “All meal photos”. Photos from the last 60 days are sorted by day, with the meal and the client's note.",
+        "Write your comment in the field below the photo and tap “Comment”. The client is notified and sees the comment on the photo.",
+        "If the client replies, the reply appears below your comment and you get a notification.",
+      ],
+      tips: [
+        "Team members with the “Manage nutrition” permission can comment. Anyone who may only view the client sees the photos without a comment field.",
+        "Only the client can delete photos. Remove your own comments with the trash icon.",
+      ],
     },
     "lebensmittel-und-rezepte": {
       title: "Foods and recipes",
