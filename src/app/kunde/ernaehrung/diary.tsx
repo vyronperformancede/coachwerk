@@ -85,7 +85,7 @@ export function Diary({ date, yesterday, hideCalories, planName, planDay, goals,
                 <h2 id={`slot-h-${slot}`} className="font-semibold">{slotName}</h2>
                 <p className="text-xs tabular-nums text-fg-3">
                   {entries.length === 0 && planned.length > 0 ? t("diary2.planSuggestion")
-                    : `${hideCalories ? "" : `${Math.round(st.values.kcal)}${st.incomplete.kcal ? "*" : ""} kcal · `}P ${Math.round(st.values.protein_g)} · KH ${Math.round(st.values.carbs_g)} · F ${Math.round(st.values.fat_g)}`}
+                    : `${hideCalories ? "" : `${Math.round(st.values.kcal)}${st.incomplete.kcal ? "*" : ""} kcal · `}${t("nutrition.abbr.protein")} ${Math.round(st.values.protein_g)} · ${t("nutrition.abbr.carbs")} ${Math.round(st.values.carbs_g)} · ${t("nutrition.abbr.fat")} ${Math.round(st.values.fat_g)}`}
                 </p>
               </div>
               <button type="button" onClick={() => setAddSlot(slot)} aria-label={t("diary.addTo", { slot: slotName })}
@@ -103,8 +103,8 @@ export function Diary({ date, yesterday, hideCalories, planName, planDay, goals,
                         <span className="block truncate text-sm">{l.name}</span>
                         <span className="block text-xs tabular-nums text-fg-3">
                           {editable
-                            ? `${unitText(l)}${l.portion_label ? ` · ${l.portion_label}` : ""} · P ${l.protein_g ?? "?"} · KH ${l.carbs_g ?? "?"} · F ${l.fat_g ?? "?"}`
-                            : [t("diary2.quickName"), l.protein_g != null && `P ${l.protein_g}`, l.carbs_g != null && `KH ${l.carbs_g}`, l.fat_g != null && `F ${l.fat_g}`].filter(Boolean).join(" · ")}
+                            ? `${unitText(l)}${l.portion_label ? ` · ${l.portion_label}` : ""} · ${t("nutrition.abbr.protein")} ${l.protein_g ?? "?"} · ${t("nutrition.abbr.carbs")} ${l.carbs_g ?? "?"} · ${t("nutrition.abbr.fat")} ${l.fat_g ?? "?"}`
+                            : [t("diary2.quickName"), l.protein_g != null && `${t("nutrition.abbr.protein")} ${l.protein_g}`, l.carbs_g != null && `${t("nutrition.abbr.carbs")} ${l.carbs_g}`, l.fat_g != null && `${t("nutrition.abbr.fat")} ${l.fat_g}`].filter(Boolean).join(" · ")}
                         </span>
                       </span>
                       {!hideCalories && <span className="shrink-0 text-sm tabular-nums">{l.kcal === null ? t("nutrition.unknown") : `${Math.round(Number(l.kcal))} kcal`}</span>}
