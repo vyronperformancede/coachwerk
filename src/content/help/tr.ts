@@ -66,7 +66,10 @@ export const helpTr: HelpTexts = {
         "Bundan sonra {product}'u ana ekranındaki yeni simgeyle aç.",
         "Antrenman ve mesajlar için hatırlatma istiyorsan bildirimlere izin ver.",
       ],
-      tips: ["Antrenmanın internet olmadan da kaydedilir. Tekrar çevrimiçi olduğunda her şey aktarılır."],
+      tips: [
+        "Antrenmanın internet olmadan da kaydedilir. Tekrar çevrimiçi olduğunda her şey aktarılır.",
+        "iPhone'daki simge hâlâ eski logoyu mu gösteriyor? Kısayolu kaldır ve yeniden ekle. iOS simgeyi yalnızca eklerken yükler.",
+      ],
     },
     startseite: {
       title: "Ana ekran",

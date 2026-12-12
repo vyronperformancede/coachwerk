@@ -70,7 +70,10 @@ export const helpDe: HelpTexts = {
         "Starte {product} ab jetzt über das neue Symbol auf deinem Startbildschirm.",
         "Erlaube Mitteilungen, wenn du an Training und Nachrichten erinnert werden möchtest.",
       ],
-      tips: ["Dein Training wird auch ohne Internet gespeichert. Sobald du wieder online bist, wird alles übertragen."],
+      tips: [
+        "Dein Training wird auch ohne Internet gespeichert. Sobald du wieder online bist, wird alles übertragen.",
+        "Zeigt das Symbol auf dem iPhone noch ein altes Logo? Entferne die Verknüpfung und lege sie neu an. iOS lädt das Symbol nur beim Hinzufügen.",
+      ],
     },
     startseite: {
       title: "Die Startseite",
