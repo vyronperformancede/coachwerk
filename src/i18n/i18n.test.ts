@@ -47,4 +47,22 @@ describe("Sprachen", () => {
     const mismatches = leaves(en).filter((key) => placeholders(at(tr, key)).join() !== placeholders(at(en, key)).join());
     expect(mismatches).toEqual([]);
   });
+
+  it("tr enthält keine englischen Platzhalter (gleicher Text wie en nur für Marken, Einheiten, Fachkürzel)", () => {
+    // Bewusst identische Texte: Marken/Eigennamen, Einheiten, international übliche Fach- und Lehnwörter.
+    // Neue Einträge nur, wenn der Begriff im Türkischen tatsächlich so verwendet wird.
+    const sameAllowed = new Set([
+      "AMRAP", "ARR", "BIC", "Check-in", "Demo", "Deutsch", "English", "Form", "Form: {}", "IBAN", "Kettlebell", "Logo",
+      "MRR", "No.", "Normal", "Online", "Online (Stripe)", "Open Food Facts", "PDF", "PayPal", "Platform", "Program",
+      "Protein", "Push", "RIR", "RPE", "Set", "Spam", "TRX", "Tempo", "Test", "Türkçe", "Video", "Webhook",
+      "cm", "kcal", "kg", "km", "m", "ml", "%", "+{} ml", "{} kg", "{} km",
+    ]);
+    const normalize = (s: string) => s.replace(/\{[a-z_]+\}/gi, "{}");
+    const onlySymbols = (s: string) => normalize(s).replace(/[{}\s\d%+–→()·,.:\-/]/g, "") === "";
+    const english = leaves(en).filter((key) => {
+      const value = at(en, key);
+      return at(tr, key) === value && !onlySymbols(value) && !sameAllowed.has(normalize(value));
+    });
+    expect(english).toEqual([]);
+  });
 });
