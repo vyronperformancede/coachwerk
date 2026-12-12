@@ -2308,7 +2308,7 @@ export const en: Messages = {
     appTitle: "App and device",
   },
   site: {
-    nav: { main: "Main navigation", product: "Product", company: "Company", features: "Features", pricing: "Pricing", faq: "FAQ", help: "Help", about: "About", contact: "Contact", changelog: "What's new", status: "System status", audiences: "Who it's for", menu: "Menu", cancel: "Cancel contracts", withdrawal: "Withdrawal" },
+    nav: { main: "Main navigation", product: "Product", company: "Company", features: "Features", pricing: "Pricing", faq: "FAQ", help: "Help", about: "About", contact: "Contact", changelog: "What's new", status: "System status", audiences: "Who it's for", menu: "Menu", cancel: "Cancel contracts", withdrawal: "Withdrawal", language: "Choose language" },
     meta: {
       home: { title: "Coaching software for online coaches and personal trainers", description: "Client management, training and nutrition plans, check-ins, progress, messages and appointments – the all-in-one coaching platform by VYRON." },
       features: { title: "Features", description: "All modules at a glance: CRM, training planning, workout tracker, nutrition, check-ins, progress, messaging, calendar, contracts, automations and more." },

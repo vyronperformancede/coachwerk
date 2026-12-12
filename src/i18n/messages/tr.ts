@@ -2312,7 +2312,7 @@ export const tr: Messages = {
     appTitle: "Uygulama ve cihaz",
   },
   site: {
-    nav: { main: "Ana gezinme", product: "Ürün", company: "Şirket", features: "Özellikler", pricing: "Fiyatlar", faq: "SSS", help: "Yardım", about: "Hakkımızda", contact: "İletişim", changelog: "Yenilikler", status: "Sistem durumu", audiences: "Kimler için", menu: "Menü", cancel: "Sözleşmeleri feshet", withdrawal: "Cayma hakkı" },
+    nav: { main: "Ana gezinme", product: "Ürün", company: "Şirket", features: "Özellikler", pricing: "Fiyatlar", faq: "SSS", help: "Yardım", about: "Hakkımızda", contact: "İletişim", changelog: "Yenilikler", status: "Sistem durumu", audiences: "Kimler için", menu: "Menü", cancel: "Sözleşmeleri feshet", withdrawal: "Cayma hakkı", language: "Dil seç" },
     meta: {
       home: { title: "Online koçlar ve kişisel antrenörler için koçluk yazılımı", description: "Danışan yönetimi, antrenman ve beslenme planları, check-in'ler, ilerleme, mesajlar ve randevular – VYRON'un hepsi bir arada koçluk platformu." },
       features: { title: "Özellikler", description: "Tüm modüller bir bakışta: CRM, antrenman planlama, antrenman takibi, beslenme, check-in'ler, ilerleme, mesajlaşma, takvim, sözleşmeler, otomasyonlar ve daha fazlası." },
