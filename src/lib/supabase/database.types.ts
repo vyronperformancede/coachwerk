@@ -3573,6 +3573,46 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"platform_referral_codes": {
+                  Row: {
+                    "code": string,"created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"platform_referrals": {
+                  Row: {
+                    "created_at": string,"id": string,"qualified_at": string | null,"referred_org_id": string | null,"referred_user_id": string,"referrer_user_id": string,"reward_cents": number | null,"reward_currency": string | null,"reward_org_id": string | null,"rewarded_at": string | null,"status": string,"stripe_balance_txn": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"qualified_at"?: string | null,"referred_org_id"?: string | null,"referred_user_id": string,"referrer_user_id": string,"reward_cents"?: number | null,"reward_currency"?: string | null,"reward_org_id"?: string | null,"rewarded_at"?: string | null,"status"?: string,"stripe_balance_txn"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"qualified_at"?: string | null,"referred_org_id"?: string | null,"referred_user_id"?: string,"referrer_user_id"?: string,"reward_cents"?: number | null,"reward_currency"?: string | null,"reward_org_id"?: string | null,"rewarded_at"?: string | null,"status"?: string,"stripe_balance_txn"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "platform_referrals_referred_org_id_fkey"
+      columns: ["referred_org_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "platform_referrals_reward_org_id_fkey"
+      columns: ["reward_org_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"privacy_requests": {
                   Row: {
                     "completed_at": string | null,"created_at": string,"id": string,"kind": string,"note": string | null,"organization_id": string | null,"status": string,"user_id": string
@@ -4317,6 +4357,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"trial_reminders": {
+                  Row: {
+                    "organization_id": string,"sent_at": string,"stage": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "organization_id": string,"sent_at"?: string,"stage": number
+                  }
+                  Update: {
+                    "organization_id"?: string,"sent_at"?: string,"stage"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "trial_reminders_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"video_analyses": {
                   Row: {
                     "client_id": string,"client_note": string | null,"compare_file_id": string | null,"created_at": string,"created_by": string | null,"id": string,"organization_id": string,"seen_at": string | null,"shared_at": string | null,"status": string,"summary": string | null,"title": string,"updated_at": string,"video_file_id": string
@@ -4740,6 +4800,9 @@ isOneToOne: false
 "admin_platform_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"admin_referral_stats":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "admin_review_listing":
 { Args: { "p_approve": boolean,"p_note": string,"p_org": string }; Returns: undefined
                            },
@@ -4825,6 +4888,11 @@ isOneToOne: false
               "bucket": string,"id": string,"path": string
             }[]
                            },
+"claim_trial_reminders":
+{ Args: { "p_limit"?: number }; Returns: {
+              "kind": string,"locale": string,"organization_id": string,"stage": number,"steps": Json,"trial_end": string,"user_id": string
+            }[]
+                           },
 "claim_webhook_deliveries":
 { Args: { "p_limit"?: number }; Returns: {
               "attempts": number,"event_type": string,"id": string,"payload": Json,"secret": string,"url": string
@@ -4878,6 +4946,9 @@ isOneToOne: false
                            },
 "complete_push":
 { Args: { "p_delivered"?: (string)[],"p_gone"?: (string)[],"p_id": string,"p_ok": boolean }; Returns: undefined
+                           },
+"complete_referral_reward":
+{ Args: { "p_cents": number,"p_currency": string,"p_id": string,"p_org": string,"p_txn": string }; Returns: undefined
                            },
 "contract_cancel_date":
 { Args: { "p_contract": string,"p_on"?: string }; Returns: string
@@ -5037,6 +5108,9 @@ isOneToOne: false
 "my_lab_ai_consent":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"my_onboarding":
+{ Args: { "p_org": string }; Returns: Json
+                           },
 "my_org_features":
 { Args: { "p_org": string }; Returns: (string)[]
                            },
@@ -5045,6 +5119,14 @@ isOneToOne: false
                            },
 "my_personal_entitlements":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"my_referral_code":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"my_referrals":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"id": string,"qualified_at": string,"reward_cents": number,"reward_currency": string,"rewarded_at": string,"status": string
+            }[]
                            },
 "my_unread_counts":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -5124,6 +5206,14 @@ isOneToOne: false
                            },
 "record_refund":
 { Args: { "p_amount_cents": number,"p_payment": string }; Returns: undefined
+                           },
+"referral_code_bonus":
+{ Args: { "p_code": string }; Returns: number
+                           },
+"referral_due_rewards":
+{ Args: { "p_limit"?: number }; Returns: {
+              "amount_cents": number,"currency": string,"referral_id": string,"referrer_user_id": string,"reward_org_id": string,"stripe_customer_id": string
+            }[]
                            },
 "register_push_subscription":
 { Args: { "p_auth": string,"p_endpoint": string,"p_label"?: string,"p_p256dh": string }; Returns: undefined

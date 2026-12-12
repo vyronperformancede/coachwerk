@@ -13,6 +13,7 @@ import { createClient } from "@/lib/supabase/server";
 import { loadConsumerPlans } from "@/server/billing";
 import { pricesVisible } from "@/server/plan-prices";
 import { intlTag } from "@/i18n/config";
+import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
 
 export const generateMetadata = () => siteMetadata("home", "/");
 
@@ -53,6 +54,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const fuer = typeof sp.fuer === "string" ? sp.fuer : null;
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
+  const referral = visitor.member ? null : await activeReferral();
   return (
     <>
       <JsonLd data={{
@@ -64,6 +66,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       }} />
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-24">
         <div>
+        <ReferralNotice referral={referral} className="mb-6 max-w-2xl" />
         <p className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-gold">{t(selfTracking ? "site.home.paths.eyebrow" : "marketing.audiences")}</p>
         <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{t("marketing.heroTitle")}</h1>
         <p className="mt-5 max-w-2xl text-lg text-fg-2">{t("marketing.heroSubtitle")}</p>

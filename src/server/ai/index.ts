@@ -14,7 +14,7 @@ import { LAB_OUTPUT_SCHEMA, labOutputSchema, type LabAiOutput } from "@/lib/ai/l
  */
 
 /** Standardmodell; per AI_MODEL änderbar (z. B. günstigeres Modell nach Kostenfreigabe). */
-export const DEFAULT_AI_MODEL = "claude-opus-5-5";
+export const DEFAULT_AI_MODEL = "claude-sonnet-5-5";
 
 export function aiStatus(): { available: boolean; reason?: "not_configured" } {
   return process.env.ANTHROPIC_API_KEY ? { available: true } : { available: false, reason: "not_configured" };

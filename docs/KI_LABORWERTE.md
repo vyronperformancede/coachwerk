@@ -53,7 +53,7 @@ Je Befund grob 2.000–6.000 Eingabe-Token (Text-PDF weniger, Foto/Scan-Seite me
 
 ## Technik
 
-- Migration `supabase/migrations/20261212000300_lab_ai_import.sql` (Flag, Filter in `private.org_entitlements`,
+- Migration `supabase/migrations/20261212000400_lab_ai_import.sql` (Flag, Filter in `private.org_entitlements`,
   `organization_ai_settings.lab_import_enabled`, Einwilligungsart + Text, `my_lab_ai_consent()`)
 - Anbieter `src/server/ai/index.ts` (`generateLabExtraction`) · Aktionen `src/server/lab-ai-actions.ts` · Status `src/server/lab-ai.ts`
 - Prompt/Schema/Prüfung `src/lib/ai/lab-prompt.ts` · Oberfläche `src/components/health/lab-import.tsx`, `lab-ai-forms.tsx`

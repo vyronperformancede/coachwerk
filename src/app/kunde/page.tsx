@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OnboardingChecklist } from "@/components/growth/onboarding-checklist";
 import { InstallHint } from "@/components/pwa/install-hint";
 import { ClipboardCheck, Dumbbell, ListTodo, Play, Salad, Scale } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -127,6 +128,7 @@ export default async function ClientHome() {
           {personalPlan.active && personalPlan.trialEnd ? t("consumerBilling.bannerTrial", { date: formatDate(personalPlan.trialEnd, locale) }) : t("consumerBilling.bannerInactive")}
         </Link>
       )}
+      {personal && <OnboardingChecklist orgId={membership.organizationId} kind="personal" />}
 
       {anamnesisOpen && (
         <Link href="/kunde/anamnese" className="flex min-h-12 items-center rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold">

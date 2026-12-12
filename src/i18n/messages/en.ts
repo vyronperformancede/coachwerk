@@ -96,6 +96,7 @@ export const en: Messages = {
     },
   },
   nav: {
+    referral: "Refer a friend",
     myPlan: "My plan",
     coachRequests: "Requests",
     listing: "Profile listing",
@@ -1805,6 +1806,7 @@ export const en: Messages = {
     unread: "{count} unread",
     open: "Open notifications",
     types: {
+      referral: { rewarded: "Someone you referred is now paying: you received a free month as credit." },
       client: {
         review_approved: "Your review of {coach} has been published.",
         review_rejected: "Your review of {coach} was not published. You can find the reason with your request.",
@@ -1961,6 +1963,21 @@ export const en: Messages = {
   },
   emails: {
     openLink: "Open link",
+    trial: {
+      subject: "Your {product} trial",
+      day3Intro: "Hello,\n\nyou have been trying {product} for three days. Your progress: {done} of {total} steps done.",
+      day6Intro: "Hello,\n\nyour {product} trial ends on {date}. Your progress: {done} of {total} steps done.",
+      openSteps: "Still open:",
+      continue: "Continue here: {link}",
+      allDone: "Great, you have completed all first steps.",
+      day3Plan: "Your trial runs until {date}. Then choose a plan and keep working without interruption: {planLink}",
+      day6Plan: "To avoid any interruption, choose your plan now: {planLink}\n\nYour data is kept in any case. Without a plan you can still view and export it, but not add new entries.",
+      referralTip: "Tip: Recommend {product}. For every referral that subscribes, you get one month free: {link}",
+    },
+    referral: {
+      subject: "Your free month at {product}",
+      body: "Hello,\n\nsomeone you invited now uses {product} with a paid subscription. Thank you for your referral!\n\nWe have added {amount} to your account as credit. It is automatically applied to your next invoices.\n\nYour referrals at a glance: {link}",
+    },
     order: {
       subject: "Your subscription confirmation",
       body: "Hello,\n\nthank you for your order. Your subscription for your personal area in {product} is now active. You will receive the invoice in a separate email.\n\nContract terms (terms of use): {terms}\nWithdrawal information with model withdrawal form: {withdrawal}\n\nYou expressly requested that we start the service before the withdrawal period ends. If you withdraw, you only pay the pro-rata amount up to that point.\n\nYou can manage or cancel your subscription at any time in the app under “My subscription”.",
@@ -1977,6 +1994,7 @@ export const en: Messages = {
     automation: {
       subject: "New message from {organization}",
       footer: "This email was sent automatically by your coaching team via {product}.",
+      platformFooter: "This email about your account was sent automatically by {product}.",
     },
   },
   library: {

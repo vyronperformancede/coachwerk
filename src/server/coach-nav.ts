@@ -5,6 +5,7 @@ import { requiredPlanFor } from "@/lib/plan-features";
 import { applyNavOrder } from "@/lib/nav-order";
 import { getProfile, requireStaff } from "@/server/auth";
 import { loadEntitlements, loadPlans } from "@/server/billing";
+import { loadEnabledFlags } from "@/server/flags";
 
 /**
  * Menüpunkte des Coach-Portals für die angemeldete Person: Berechtigungen filtern, nicht im Tarif enthaltene
@@ -19,12 +20,13 @@ export const loadCoachNav = cache(async (): Promise<NavItem[]> => {
 /** Wie loadCoachNav, aber in Standardreihenfolge (für „Standard wiederherstellen“). */
 export const loadDefaultCoachNav = cache(async (): Promise<NavItem[]> => {
   const { membership, permissions } = await requireStaff();
-  const [ent, plans] = await Promise.all([loadEntitlements(membership.organizationId), loadPlans()]);
+  const [ent, plans, flags] = await Promise.all([loadEntitlements(membership.organizationId), loadPlans(), loadEnabledFlags()]);
   const features = new Set(ent?.features ?? []);
   const canUpgrade = permissions.has("billing.manage");
   // Ohne Berechtigung bleibt der Menüpunkt ausgeblendet.
   const items = coachNav
     .filter((i) => !i.permission || permissions.has(i.permission))
+    .filter((i) => (!i.ownerOnly || membership.role === "owner") && (!i.flag || flags.has(i.flag)))
     .flatMap((i): NavItem[] => {
       if (!i.feature || features.has(i.feature)) return [i];
       const plan = requiredPlanFor(i.feature, plans);

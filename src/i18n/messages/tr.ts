@@ -100,6 +100,7 @@ export const tr: Messages = {
     },
   },
   nav: {
+    referral: "Tavsiye et",
     myPlan: "Aboneliğim",
     coachRequests: "Talepler",
     listing: "Profil kartı",
@@ -1809,6 +1810,7 @@ export const tr: Messages = {
     unread: "{count} okunmamış",
     open: "Bildirimleri aç",
     types: {
+      referral: { rewarded: "Tavsiye ettiğin biri artık ödeme yapıyor: bir aylık ücretsiz kullanım bakiye olarak eklendi." },
       client: {
         review_approved: "{coach} için yaptığın değerlendirme yayınlandı.",
         review_rejected: "{coach} için yaptığın değerlendirme yayınlanmadı. Gerekçeyi talebinde bulabilirsin.",
@@ -1965,6 +1967,21 @@ export const tr: Messages = {
   },
   emails: {
     openLink: "Bağlantıyı aç",
+    trial: {
+      subject: "{product} deneme süren",
+      day3Intro: "Merhaba,\n\nüç gündür {product} deniyorsun. Durumun: {total} adımdan {done} tanesi tamamlandı.",
+      day6Intro: "Merhaba,\n\n{product} deneme süren {date} tarihinde bitiyor. Durumun: {total} adımdan {done} tanesi tamamlandı.",
+      openSteps: "Açık adımlar:",
+      continue: "Buradan devam et: {link}",
+      allDone: "Harika, ilk adımların hepsini tamamladın.",
+      day3Plan: "Deneme süren {date} tarihine kadar sürüyor. Sonra bir paket seç ve kesintisiz devam et: {planLink}",
+      day6Plan: "Kesinti olmaması için paketini şimdi seç: {planLink}\n\nVerilerin her durumda korunur. Paket olmadan onları görüntüleyip dışa aktarabilirsin, ancak yeni kayıt ekleyemezsin.",
+      referralTip: "İpucu: {product} uygulamasını tavsiye et. Abone olan her tavsiye için bir ay ücretsiz kazanırsın: {link}",
+    },
+    referral: {
+      subject: "{product} ücretsiz ayın",
+      body: "Merhaba,\n\ndavet ettiğin biri artık {product} uygulamasını ücretli abonelikle kullanıyor. Tavsiyen için teşekkürler!\n\nHesabına {amount} bakiye ekledik. Bu tutar sonraki faturalarından otomatik olarak düşülür.\n\nTavsiyelerine genel bakış: {link}",
+    },
     order: {
       subject: "Abonelik onayın",
       body: "Merhaba,\n\nsiparişin için teşekkürler. {product} kişisel alanın için aboneliğin başladı. Faturayı ayrı bir e-postayla alacaksın.\n\nSözleşme metni (kullanım koşulları): {terms}\nÖrnek cayma formuyla birlikte cayma bilgilendirmesi: {withdrawal}\n\nHizmete cayma süresi dolmadan başlamamızı açıkça talep ettin. Cayman durumunda yalnızca o ana kadarki orantılı tutarı ödersin.\n\nAboneliğini uygulamada „Aboneliğim“ altında istediğin zaman yönetebilir veya iptal edebilirsin.",
@@ -1981,6 +1998,7 @@ export const tr: Messages = {
     automation: {
       subject: "{organization} kaynağından yeni mesaj",
       footer: "Bu e-posta koçluk ekibin tarafından {product} üzerinden otomatik olarak gönderildi.",
+      platformFooter: "Hesabınla ilgili bu e-posta {product} tarafından otomatik olarak gönderildi.",
     },
   },
   library: {

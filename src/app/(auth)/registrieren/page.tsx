@@ -4,6 +4,7 @@ import { brand } from "@/config/brand";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { RegisterForm } from "./register-form";
+import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
 
 export const metadata: Metadata = { title: "Registrieren", description: `Erstelle dein Konto bei ${brand.productName}.` };
 
@@ -16,11 +17,14 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registr
   const invited = Boolean(next?.startsWith("/einladung"));
   const supabase = await createClient();
   const offerSelfTracking = !invited && (await supabase.rpc("self_tracking_signup_enabled")).data === true;
+  // Empfehlung (Link /e/<code> oder ?ref=): nicht bei Einladungen von Kunden eines Coaches
+  const referral = invited ? null : await activeReferral(sp.ref);
   return (
     <>
       <h1 className="text-xl font-semibold">{t(offerSelfTracking ? "auth.register.titleChoice" : "auth.register.title")}</h1>
       <p className="mb-6 mt-1 text-sm text-fg-2">{t(offerSelfTracking ? "auth.register.subtitleChoice" : "auth.register.subtitle")}</p>
-      <RegisterForm next={next} offerSelfTracking={offerSelfTracking} initialType={sp.art === "selbst" ? "self" : "coach"} />
+      <ReferralNotice referral={referral} className="mb-5" />
+      <RegisterForm referralCode={referral?.code} next={next} offerSelfTracking={offerSelfTracking} initialType={sp.art === "selbst" ? "self" : "coach"} />
       <p className="mt-6 text-center text-sm text-fg-2">
         {t("auth.register.haveAccount")}{" "}
         <Link href="/login" className="text-gold underline underline-offset-2 hover:text-gold-light">{t("auth.login.submit")}</Link>

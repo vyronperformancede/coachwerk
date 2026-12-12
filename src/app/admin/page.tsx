@@ -5,11 +5,13 @@ import { Alert, PageHeader, StatCard } from "@/components/ui/feedback";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
 import { formatBytes, loadPlatformStats } from "@/server/admin";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function AdminHome() {
   await requireSuperAdmin(); // Layout und Seite rendern parallel – Prüfung auch hier
   const { t, locale } = await getT();
   const s = await loadPlatformStats();
+  const ref = ((await (await createClient()).rpc("admin_referral_stats")).data ?? null) as { registered: number; qualified: number; rewarded: number; rewardCents: number } | null;
   const n = (v: number) => formatNumber(v, locale);
   const byPlan = Object.entries(s.subscriptions.byPlan).sort((a, b) => b[1] - a[1]);
   return (
@@ -30,6 +32,10 @@ export default async function AdminHome() {
         <StatCard label={t("admin.stats.arr")} value={formatMoney(s.arrCents, locale)} />
         <StatCard label={t("admin.stats.storage")} value={formatBytes(s.storageBytes)} />
         <StatCard label={t("admin.stats.errors")} value={n(s.errors24h)} />
+        {ref && (
+          <StatCard label={t("growth.referral.adminStat")} value={n(ref.rewarded)}
+            hint={t("growth.referral.adminStatHint", { registered: ref.registered, qualified: ref.qualified, credit: formatMoney(ref.rewardCents, locale) })} />
+        )}
       </section>
       <div className="grid gap-4 md:grid-cols-2">
         <Card>

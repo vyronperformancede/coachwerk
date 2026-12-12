@@ -20,7 +20,7 @@ Nichts wird automatisch gesendet. Eingaben und Entwürfe werden **nicht gespeich
 
 Nicht übertragen: Fotos, Dateien, Sprach-/Videonachrichten, IDs. Vorname, Nachname, E-Mail, Telefon, URLs werden vorher durch Platzhalter (`[PERSON_1]` …) ersetzt und im Entwurf lokal zurückübersetzt (`src/lib/ai/guard.ts`). Enthält der Check-in Begriffe zu Medikamenten, Diagnosen, Therapie, Substanzen oder Dosierungen, wird **nichts** übertragen (`isProhibitedRequest`).
 
-Anbieter: Anthropic Claude API, Modell `claude-opus-5-5` (änderbar per `AI_MODEL`), strukturierte Ausgabe (JSON-Schema), serverseitiger Fallback bei Ablehnung (`fallbacks: "default"`).
+Anbieter: Anthropic Claude API, Modell `claude-sonnet-5-5` (vom Inhaber am 12.12.2026 gewählt; änderbar per `AI_MODEL`), strukturierte Ausgabe (JSON-Schema), serverseitiger Fallback bei Ablehnung (`fallbacks: "default"`).
 
 ## Sechs Schranken (alle nötig)
 
@@ -39,8 +39,8 @@ Annahme je Entwurf: ca. 2.500 Eingabe-Token, ca. 2.000 Ausgabe-Token (inkl. Denk
 
 | Modell | je Entwurf | 30 Kunden (≈170 Entwürfe/Monat) | Kontingent voll (300) |
 |---|---|---|---|
-| Claude Opus 5.5 (Standard) – 4 $/20 $ je Mio. Token | ≈ 0,05 $ | ≈ 8,50 $ | ≈ 15 $ |
-| Claude Sonnet 5.5 – 2 $/10 $ | ≈ 0,025 $ | ≈ 4,25 $ | ≈ 7,50 $ |
+| Claude Opus 5.5 – 4 $/20 $ je Mio. Token | ≈ 0,05 $ | ≈ 8,50 $ | ≈ 15 $ |
+| Claude Sonnet 5.5 (Standard) – 2 $/10 $ | ≈ 0,025 $ | ≈ 4,25 $ | ≈ 7,50 $ |
 | Claude Haiku 5.5 – 0,10 $/0,50 $ | ≈ 0,0013 $ | ≈ 0,22 $ | ≈ 0,40 $ |
 
 Annahme 30 Kunden: wöchentliche Check-ins (≈130/Monat), ≈1,3 Entwürfe je Check-in. Die tatsächlichen Werte zeigt die Anthropic-Konsole; vor dem Start mit 2–3 Pilot-Coaches messen. Modellwechsel ohne Codeänderung über `AI_MODEL`.
