@@ -3757,6 +3757,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"promo_code_redemptions": {
+                  Row: {
+                    "amount_discount_cents": number,"created_at": string,"id": string,"organization_id": string,"promo_code_id": string,"stripe_checkout_session_id": string,"stripe_subscription_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_discount_cents"?: number,"created_at"?: string,"id"?: string,"organization_id": string,"promo_code_id": string,"stripe_checkout_session_id": string,"stripe_subscription_id"?: string | null
+                  }
+                  Update: {
+                    "amount_discount_cents"?: number,"created_at"?: string,"id"?: string,"organization_id"?: string,"promo_code_id"?: string,"stripe_checkout_session_id"?: string,"stripe_subscription_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "promo_code_redemptions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "promo_code_redemptions_promo_code_id_fkey"
+      columns: ["promo_code_id"]
+isOneToOne: false
+      referencedRelation: "promo_codes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"promo_codes": {
+                  Row: {
+                    "active": boolean,"amount_off_cents": number | null,"audience": string,"campaign": string,"code": string,"created_at": string,"created_by": string | null,"currency": string,"deactivated_at": string | null,"duration": string,"duration_months": number | null,"expires_at": string | null,"first_time_only": boolean,"id": string,"livemode": boolean,"max_redemptions": number | null,"percent_off": number | null,"stripe_coupon_id": string,"stripe_promotion_code_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"amount_off_cents"?: number | null,"audience": string,"campaign": string,"code": string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"deactivated_at"?: string | null,"duration": string,"duration_months"?: number | null,"expires_at"?: string | null,"first_time_only"?: boolean,"id"?: string,"livemode": boolean,"max_redemptions"?: number | null,"percent_off"?: number | null,"stripe_coupon_id": string,"stripe_promotion_code_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"amount_off_cents"?: number | null,"audience"?: string,"campaign"?: string,"code"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"deactivated_at"?: string | null,"duration"?: string,"duration_months"?: number | null,"expires_at"?: string | null,"first_time_only"?: boolean,"id"?: string,"livemode"?: boolean,"max_redemptions"?: number | null,"percent_off"?: number | null,"stripe_coupon_id"?: string,"stripe_promotion_code_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"push_outbox": {
                   Row: {
                     "attempts": number,"created_at": string,"id": string,"next_attempt_at": string,"notification_id": string,"sent_at": string | null,"status": string,"user_id": string
@@ -4770,6 +4810,9 @@ isOneToOne: false
 "add_conversation_members":
 { Args: { "p_client_ids": (string)[],"p_conv": string,"p_staff_ids": (string)[] }; Returns: undefined
                            },
+"admin_create_promo_code":
+{ Args: { "p": Json }; Returns: string
+                           },
 "admin_end_grant":
 { Args: { "p_org": string,"p_reason": string }; Returns: undefined
                            },
@@ -4800,6 +4843,9 @@ isOneToOne: false
 "admin_platform_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"admin_promo_code_stats":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "admin_referral_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -4808,6 +4854,9 @@ isOneToOne: false
                            },
 "admin_set_organization_status":
 { Args: { "p_org": string,"p_reason": string,"p_status": Database["public"]['Enums']["org_status"] }; Returns: undefined
+                           },
+"admin_set_promo_code_active":
+{ Args: { "p_active": boolean,"p_id": string }; Returns: string
                            },
 "admin_set_user_lock":
 { Args: { "p_locked": boolean,"p_reason": string,"p_user": string }; Returns: undefined
@@ -5168,6 +5217,9 @@ isOneToOne: false
                            },
 "program_version_on":
 { Args: { "p_date": string,"p_program": string }; Returns: string
+                           },
+"promo_code_preview":
+{ Args: { "p_code": string,"p_livemode": boolean }; Returns: Json
                            },
 "propose_request_slot":
 { Args: { "p_meeting_url": string,"p_minutes": number,"p_note": string,"p_request": string,"p_starts": string }; Returns: undefined

@@ -32,7 +32,29 @@ function buildCsp(nonce: string) {
  * - leitet nicht angemeldete Nutzer von geschützten Bereichen um
  * Die eigentliche Autorisierung erfolgt serverseitig (requireStaff/…) und per RLS.
  */
+const PROMO_PARAM_RE = /^[A-Za-z0-9][A-Za-z0-9-]{2,29}$/;
+
+/**
+ * Gutscheinlink (?code=AI1LAUNCH bzw. ?gutschein=…): Code 30 Tage im Cookie merken und auf dieselbe Seite ohne
+ * Parameter weiterleiten. Nicht unter /auth (dort ist ?code= der Supabase-Anmeldecode) und nicht unter /api.
+ */
+function promoRedirect(request: NextRequest): NextResponse | null {
+  const path = request.nextUrl.pathname;
+  if (request.method !== "GET" || path.startsWith("/auth") || path.startsWith("/api")) return null;
+  const raw = request.nextUrl.searchParams.get("code") ?? request.nextUrl.searchParams.get("gutschein");
+  if (!raw || !PROMO_PARAM_RE.test(raw.trim())) return null;
+  const url = request.nextUrl.clone();
+  url.searchParams.delete("code");
+  url.searchParams.delete("gutschein");
+  const res = NextResponse.redirect(url);
+  res.cookies.set("cw_promo", raw.trim().toUpperCase(), { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 30 * 24 * 3600 });
+  res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return res;
+}
+
 export async function proxy(request: NextRequest) {
+  const promo = promoRedirect(request);
+  if (promo) return promo;
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = buildCsp(nonce);
   const requestHeaders = new Headers(request.headers);

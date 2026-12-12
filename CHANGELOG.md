@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Gutscheincodes (2026-12-12)
+
+### Neu
+- Gutscheincodes für Aktionen und Influencer: Super-Admin legt Rabattcodes an und sieht je Code Einlösungen, laufende Abos und Umsatz
+- Einlösen per Link (z. B. `/?code=AI1LAUNCH` oder `/g/AI1LAUNCH`) oder im Feld auf der Abo-Seite; der Rabatt wird beim Abschluss automatisch angewendet
+
 ## [Unreleased] – Empfehlungsprogramm und Onboarding (2026-12-12)
 
 ### Neu

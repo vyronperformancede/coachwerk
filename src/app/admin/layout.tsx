@@ -11,6 +11,7 @@ const adminNav: NavItem[] = [
   { href: "/admin/organisationen", label: "admin.nav.orgs", icon: "Building2" },
   { href: "/admin/benutzer", label: "admin.nav.users", icon: "UsersRound" },
   { href: "/admin/tarife", label: "nav.adminPlans", icon: "CreditCard" },
+  { href: "/admin/gutscheine", label: "promo.admin.nav", icon: "TicketPercent" },
   { href: "/admin/steckbriefe", label: "admin.nav.listings", icon: "IdCard" },
   { href: "/admin/bewertungen", label: "admin.nav.reviews", icon: "Star" },
   { href: "/admin/system", label: "admin.nav.system", icon: "Settings" },

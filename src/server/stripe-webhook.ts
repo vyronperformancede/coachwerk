@@ -4,6 +4,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 import { createTranslator } from "@/i18n/translate";
 import { messagesFor } from "@/i18n/dictionaries";
 import { publicEnv } from "@/lib/env";
+import { recordPromoRedemption } from "@/server/promo";
 
 /**
  * Verarbeitung verifizierter Stripe-Events (Zahlungsebene A). Idempotent über `stripe_events`,
@@ -111,6 +112,8 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<{ status: 
         if (orgId && s.customer) {
           await orgForCustomer(db, idOf(s.customer), orgId);
           if (s.mode === "subscription") await confirmConsumerOrder(db, orgId);
+          // Gutschein-Auswertung (nur eigene, im Admin-Bereich angelegte Codes)
+          await recordPromoRedemption(db, s, orgId);
           result = "processed";
         }
         break;
