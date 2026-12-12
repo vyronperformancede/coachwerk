@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { requirePermission } from "@/server/auth";
 import { loadOrgTz } from "@/server/calendar";
 import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Scanner } from "./scanner";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Check-in" };
+export const generateMetadata = () => pageMetadata("checkin");
 
 export default async function ScannerPage({ searchParams }: PageProps<"/app/studio/scanner">) {
   const { membership } = await requirePermission("studio.checkin");

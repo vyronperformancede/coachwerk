@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { Alert, PageHeader } from "@/components/ui/feedback";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Input, Textarea } from "@/components/ui/form";
 import { importRecipeAction } from "../../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Rezept importieren" };
+export const generateMetadata = () => pageMetadata("importRecipe");
 
 export default async function RecipeImportPage() {
   await requirePermission("nutrition.manage");

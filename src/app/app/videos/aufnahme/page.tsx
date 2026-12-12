@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
@@ -7,8 +6,9 @@ import { requireStaff } from "@/server/auth";
 import { Card, CardBody } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { ScreenRecorder } from "@/components/video/screen-recorder";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Bildschirmaufnahme" };
+export const generateMetadata = () => pageMetadata("screenRecording");
 
 export default async function RecorderPage({ searchParams }: PageProps<"/app/videos/aufnahme">) {
   await requireStaff();

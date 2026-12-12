@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { requireClient } from "@/server/auth";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDuration } from "@/lib/workout/tracker-model";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Trainingshistorie" };
+export const generateMetadata = () => pageMetadata("trainingHistory");
 
 export default async function HistoryPage() {
   const { clientId } = await requireClient();

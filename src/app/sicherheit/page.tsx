@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { getActiveMembership, requireUser } from "@/server/auth";
 import { Logo } from "@/components/brand/logo";
 import { Alert } from "@/components/ui/feedback";
 import { MfaPanel } from "@/app/app/einstellungen/forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Sicherheit", robots: { index: false } };
+export const generateMetadata = () => pageMetadata("security", { robots: { index: false } });
 
 /** Zwei-Faktor-Einrichtung unabhängig von einer Organisation (z. B. für Plattform-Admins ohne Arbeitsbereich). */
 export default async function SecurityPage({ searchParams }: PageProps<"/sicherheit">) {

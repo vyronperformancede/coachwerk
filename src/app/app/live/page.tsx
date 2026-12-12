@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
@@ -11,8 +10,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { startLiveSessionAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Live-Training" };
+export const generateMetadata = () => pageMetadata("liveTraining");
 
 const TONE = { in_progress: "gold", completed: "success", abandoned: "neutral" } as const;
 

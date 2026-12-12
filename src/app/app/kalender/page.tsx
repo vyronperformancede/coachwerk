@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarPlus, ChevronLeft, ChevronRight, Download, Settings2 } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -12,8 +11,9 @@ import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { addDaysIso, dayInTz, mondayOf, zonedToUtc } from "@/lib/calendar";
 import { requestTime } from "@/lib/time";
 import { intlTag } from "@/i18n/config";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kalender" };
+export const generateMetadata = () => pageMetadata("calendar");
 
 export default async function CalendarPage({ searchParams }: PageProps<"/app/kalender">) {
   const { user, membership, permissions } = await requirePermission("calendar.manage");

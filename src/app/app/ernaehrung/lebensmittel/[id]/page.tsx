@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
@@ -10,8 +9,9 @@ import { PageHeader } from "@/components/ui/feedback";
 import { FoodForm } from "../food-form";
 import { cleanMicros } from "@/lib/nutrition/micros";
 import { archiveFoodAction } from "../../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Lebensmittel" };
+export const generateMetadata = () => pageMetadata("foods");
 
 export default async function EditFoodPage({ params }: PageProps<"/app/ernaehrung/lebensmittel/[id]">) {
   const { id } = await params;

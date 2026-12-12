@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requireUser } from "@/server/auth";
 import { ResetForm } from "./reset-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Neues Passwort", robots: { index: false } };
+export const generateMetadata = () => pageMetadata("newPassword", { robots: { index: false } });
 
 export default async function ResetPage() {
   await requireUser(); // Recovery-Link erzeugt eine temporäre Sitzung

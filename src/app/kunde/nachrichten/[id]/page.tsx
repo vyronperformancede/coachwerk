@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireClient } from "@/server/auth";
 import { loadConversation, loadOrgTimezone } from "@/server/messaging";
 import { ChatPage } from "@/components/messages/chat-page";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Nachrichten" };
+export const generateMetadata = () => pageMetadata("messages");
 
 export default async function ClientConversationPage({ params, searchParams }: PageProps<"/kunde/nachrichten/[id]">) {
   const { user, membership } = await requireClient();

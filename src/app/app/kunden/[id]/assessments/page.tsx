@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -17,8 +16,9 @@ import { cn } from "@/components/ui/cn";
 import { AssessmentComparison } from "@/components/assessments/comparison";
 import { AssessmentMetaForm, CreateAssessmentForm, ResultsForm } from "./forms";
 import { PrintLogo } from "@/components/brand/logo";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Tests" };
+export const generateMetadata = () => pageMetadata("assessments");
 
 export default async function ClientAssessmentsPage({ params, searchParams }: PageProps<"/app/kunden/[id]/assessments">) {
   const { membership, permissions } = await requireStaff();

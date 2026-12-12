@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requirePermission } from "@/server/auth";
 import { loadConversation, loadGroupCandidates, loadOrgTimezone } from "@/server/messaging";
 import { ChatPage } from "@/components/messages/chat-page";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Nachrichten" };
+export const generateMetadata = () => pageMetadata("messages");
 
 export default async function CoachConversationPage({ params, searchParams }: PageProps<"/app/nachrichten/[id]">) {
   const { user, membership } = await requirePermission("messages.use");

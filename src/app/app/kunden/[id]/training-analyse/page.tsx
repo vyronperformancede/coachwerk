@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -20,8 +19,9 @@ import { PeriodPicker } from "@/components/reports/period-picker";
 import { AdjustmentForm, RuleForm } from "./forms";
 import { resetClientRuleAction } from "./actions";
 import { PrintLogo } from "@/components/brand/logo";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Trainingsanalyse" };
+export const generateMetadata = () => pageMetadata("trainingAnalysis");
 
 const TABS = ["statistik", "bloecke", "autoregulation", "uebung"] as const;
 type Tab = (typeof TABS)[number];

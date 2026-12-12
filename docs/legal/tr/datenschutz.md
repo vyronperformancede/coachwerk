@@ -1,0 +1,97 @@
+# Gizlilik politikası
+
+Sürüm: {{effectiveDate}}
+
+## 1. Veri sorumlusu
+{{domain}} üzerinde ve {{product}} yazılımında veri işlemeden sorumlu olan:
+{{name}}
+{{address}}
+Telefon: {{phone}}
+E-posta: {{privacyEmail}}
+
+## Veri koruma görevlisi
+{{dataProtectionOfficer}}
+
+## 2. Kim neden sorumlu?
+{{product}}, koçlar, kişisel antrenörler ve stüdyolar için bir yazılımdır ve ayrıca kendi kendini takip edenler için kişisel bir alan sunar. Burada iki rol vardır:
+
+- Web sitesi, koçların hesapları ve sözleşmeleri, aboneliklerin faturalandırılması ve kendi kendini takip edenlerin kişisel alanı („Koç bul“ dahil) için GDPR (DSGVO) anlamında veri sorumlusu biziz.
+- Koçların kendi çalışma alanlarında danışanları hakkında işlediği veriler (ör. profiller, antrenman ve beslenme planları, check-in'ler, ilerleme fotoğrafları, mesajlar) için veri sorumlusu ilgili koçtur. Bu verileri yalnızca koç adına ve koçun talimatlarına göre işleriz (veri işleme, GDPR Md. 28; bkz. {{domain}}/avv). Bir koçun danışanıysan, koçluk verilerinle ilgili sorular için lütfen önce koçuna başvur. Koçun gizlilik bilgilendirmesini koçun sayfasında bulabilirsin.
+
+## 3. Web sitesinin ziyaret edilmesi
+Web sitesini ziyaret ettiğinde barındırma sağlayıcımız teknik olarak gerekli verileri işler: IP adresi, tarih ve saat, çağrılan adres, yönlendiren sayfa, tarayıcı ve işletim sistemi. Bu, web sitesini sunmak ve saldırılara karşı korumak için gereklidir (GDPR Md. 6 f. 1 b. f; meşru menfaatimiz güvenli ve istikrarlı bir işletimdir). Sunucu kayıtları, bir güvenlik olayının aydınlatılması için gerekmedikçe en geç 30 gün sonra silinir. Hiçbir analiz veya izleme aracı kullanmayız; harici yazı tipleri, videolar veya sosyal medya eklentileri yerleştirmeyiz.
+
+## 4. Çerezler ve yerel depolama
+Yalnızca teknik olarak gerekli çerezleri ve depolamayı kullanırız (TDDDG § 25 f. 2 no. 2). Bunun için rıza gerekmez.
+
+- Giriş çerezleri (sb-…): oturumunun açık kalmasını sağlar; çıkış yaptığında veya oturum sona erdiğinde biter.
+- cw_org: seçilen çalışma alanını hatırlar.
+- cw_theme: seçilen görünümü (açık/koyu) hatırlar.
+- cw_locale: seçilen dili (Almanca, İngilizce, Türkçe) hatırlar.
+- Uygulamanın çevrimdışı depolaması (IndexedDB, service worker): antrenman girişlerini senkronizasyona kadar saklar ve uygulamanın çevrimdışı kullanılabilmesini sağlar; çıkış yaptığında silinir.
+
+## 5. Kayıt ve kullanıcı hesabı
+Bir hesap için ad, e-posta adresi, şifre (yalnızca güvenli bir özet değeri olarak), dil ve bildirim ayarları ile etkinleştirilmişse iki adımlı girişe ilişkin verileri işleriz. Koçlar için kuruluş verileri (şirket adı, adres, fatura bilgileri) eklenir. Hukuki dayanak sözleşmenin ifasıdır (GDPR Md. 6 f. 1 b. b). Hesap verilerini hesap var olduğu sürece saklarız. Kötüye kullanımı önlemek için güvenlikle ilgili olayları (ör. başarısız girişler) içerik olmadan kaydederiz (GDPR Md. 6 f. 1 b. f).
+
+## 6. Koçluk verileri ve sağlık verileri
+Uygulamada koçlar ve danışanlar hedefleri, planları, antrenman ve beslenme girişlerini, ölçümleri, ilerleme fotoğraflarını, check-in'leri, dosyaları, videoları ve mesajları saklayabilir. Sağlıkla ilgili bilgiler (ör. şikâyetler, alerjiler, yaralanmalar) isteğe bağlıdır ve yalnızca açık rızanla saklanır (GDPR Md. 9 f. 2 b. a). Rızanı istediğin zaman uygulamada ilgili bilgiyi silerek geri alabilirsin; o zamana kadar yapılan işlemenin hukuka uygunluğu etkilenmez. Dosyalar özel bir depolama alanında tutulur ve yalnızca yetki kontrolünden sonra kısa ömürlü bağlantılar üzerinden erişilebilir; görsellerden konum ve kamera verileri (EXIF) kaldırılır. Yazılım otomatik kararlar vermez ve teşhis koymaz.
+
+## 6a. Check-in'ler için yapay zekâ asistanı
+Business veya daha üst paketteki koçlar, bir check-in için kendilerine öneri hazırlayan bir yapay zekâ asistanı kullanabilir: bir özet, bir yanıt önerisi ve olası plan değişikliklerine ilişkin notlar. Asistan varsayılan olarak kapalıdır. Yalnızca koç onu kendi çalışma alanı için etkinleştirdiyse ve sen danışan olarak ayarlarında açıkça rıza verdiysen kullanılır (GDPR Md. 6 f. 1 b. a ve Md. 9 f. 2 b. a).
+
+Bir öneri için check-in yanıtlarını (kilo, uyku, enerji veya şikâyetler gibi sağlık bilgileri dahil) ve son haftalara ait özetlenmiş antrenman, beslenme ve alışkanlık verilerini Anthropic'e (Anthropic Ireland, Limited, İrlanda, Anthropic PBC, ABD ile birlikte) iletiriz. Adları, e-posta adreslerini, telefon numaralarını ve bağlantıları önceden yer tutucularla değiştiririz; fotoğraflar, videolar ve dosyalar iletilmez. İşleme ABD'de gerçekleşebilir (bkz. 12. bölüm). Anthropic verileri modellerini eğitmek için kullanmaz ve kendi açıklamasına göre girdileri ve çıktıları genellikle 30 gün içinde siler; kullanım politikalarının ihlal edildiğinden şüphelenilmesi halinde Anthropic bunları daha uzun süre saklayabilir.
+
+Öneri yalnızca koçun tarafından görülebilir. Koçun öneriyi kendisi inceler ve düzenler; sana otomatik olarak hiçbir şey gönderilmez ve otomatik bir karar verilmez (GDPR Md. 22). Kullanımdan koçun sorumludur; verileri koçun adına işleriz (bkz. 2. bölüm). Rızanı ayarlarda istediğin zaman ileriye dönük olarak geri alabilirsin; bundan sonra Anthropic'e başka veri iletilmez.
+
+## 7. Abonelik ve ödemeler
+Koçlar ve kendi kendini takip edenler aboneliklerini ödeme hizmeti Stripe üzerinden öder. Ödeme verilerini (ör. kart numarası) doğrudan Stripe'a girersin; biz bunları almayız. Stripe'a yalnızca kuruluş adını, fatura bilgilerini ve hesap sahibinin e-posta adresini iletiriz ve Stripe'tan ödeme ve abonelik durumunu ve faturaları alırız. Kendi kendini takip eden olarak bir koç tarafından devralınırsan aboneliğini Stripe'ta duraklatır ve koçluktan sonra devam ettiririz; bu sırada yalnızca abonelik kimlikleri ve tutarlar işlenir, sağlık veya antrenman verileri işlenmez. Hukuki dayanaklar GDPR Md. 6 f. 1 b. b ve c'dir. Fatura ve muhasebe belgelerini yasal sürelere göre (AO § 147, HGB § 257: on yıla kadar) saklarız.
+
+## 8. İletişim formu, destek ve e-posta
+Bize iletişim formu, bir destek talebi veya e-posta yoluyla yazarsan, talebini işlemek için adını, e-posta adresini ve mesajını işleriz (GDPR Md. 6 f. 1 b. b veya f). Lütfen bu yolla bize sağlık verisi gönderme. Tamamlanan iletişim taleplerini 180 gün sonra, kapatılan destek taleplerini 365 gün sonra sileriz.
+Sistem mesajlarını (ör. şifre sıfırlama, davetler, bildirimler) e-posta sunucumuz üzerinden göndeririz. Konu satırları ad veya sağlık bilgisi içermez.
+
+## 9. Anlık bildirimler
+Tarayıcıda anlık bildirimlere izin verirsen cihazının anlık bildirim adresini saklarız. Mesajlar şifreli olarak tarayıcı üreticinin anlık bildirim hizmeti (ör. Google, Apple, Mozilla, Microsoft) üzerinden iletilir ve yalnızca ad veya içerik barındırmayan genel bilgiler içerir. Hukuki dayanak, tarayıcı veya uygulama ayarlarından istediğin zaman geri alabileceğin rızandır (GDPR Md. 6 f. 1 b. a, TDDDG § 25 f. 1).
+
+## 10. Başvurular ve koç web siteleri
+Bir koçun herkese açık sayfaları (ör. başvuru veya kurs formları) üzerinden iletilen bilgiler, bunlardan sorumlu olan ilgili koça gider. Bunları veri işleyen olarak işleriz. İletim, gizlilik bilgilendirmesine rıza vermeni gerektirir.
+
+## 10a. Kendi kendini takip edenler için kişisel alan
+Kendi kendini takip eden olarak kayıt olursan, uygulamayı sana sunmak için kişisel alanındaki girişleri (antrenman, beslenme, ölçümler, alışkanlıklar, kardiyo, hedefler, fotoğraflar) işleriz (GDPR Md. 6 f. 1 b. b). Sağlıkla ilgili bilgileri isteğe bağlı olarak verirsin; bunlar yalnızca açık rızanla saklanır (GDPR Md. 9 f. 2 b. a). Verilerini kendin bir koça devretmediğin sürece senden başka kimse göremez. Her hesap, bir koça bildirebileceğin kısa bir kimlik (A1-…) alır; bu kimlik kişisel bilgi içermez.
+
+## 10b. Koç bul
+Premium abonelikle koçların profil kartlarını görüntüleyebilirsin. Profil kartlarını (ad, fotoğraf, tanıtım videosu, açıklama, boş kontenjan) koçlar gönüllü olarak yayınlar; bunları yayınlanmadan önce inceleriz ve yalnızca Premium aboneliği olan, giriş yapmış kendi kendini takip edenlere gösteririz (koça karşı GDPR Md. 6 f. 1 b. b).
+Bir koça talep gönderirsen, rızanla (GDPR Md. 6 f. 1 b. a) adını, e-posta adresini ve mesajını koça iletiriz. Tanışma görüşmesine ilişkin randevular koçun takviminde saklanır. Görüşme, koçun belirttiği video hizmeti üzerinden yapılır; bundan ilgili sağlayıcı veya koç sorumludur.
+Koç seni ancak ikiniz de birlikte çalışmayı kabul ettiğinizde ve sen koça kimliğini bildirdiğinde devralabilir. Ardından verilerinin hangi bölümlerinin koçun çalışma alanına kopyalanacağını seçersin (GDPR Md. 6 f. 1 b. a ve Md. 9 f. 2 b. a). Bu kopyadan ve koçluktan doğan tüm verilerden o andan itibaren koç sorumludur; bunları koçun adına işleriz (bkz. 2. bölüm). Rızanı koçluğu sonlandırarak istediğin zaman ileriye dönük olarak geri alabilirsin; önceden kopyalanmış verileri koç kendi kurallarına göre siler. Talepler ve geçmişleri hesabın silindiğinde silinir.
+
+## 11. Besin veritabanı
+Besin ararken sunucumuz Open Food Facts'e (Open Food Facts, Fransa) yalnızca arama terimini veya barkodu iletir. Bu sırada kişisel veri aktarılmaz.
+
+## 12. Alıcılar ve veri işleyenler
+Veri işleme sözleşmeleri yaptığımız aşağıdaki hizmet sağlayıcıları kullanırız:
+
+- Supabase Inc. (ABD) – veritabanı, giriş ve dosya depolama. Depolama yeri: Frankfurt am Main'daki veri merkezi (AB, eu-central-1 bölgesi).
+- Vercel Inc. (ABD) – web sitesinin ve uygulamanın barındırılması, Frankfurt am Main'da sunucu işlevleri (fra1 bölgesi), statik içerikler için dünya çapında dağıtım ağı.
+- Stripe Payments Europe Ltd. (İrlanda), Stripe Inc. (ABD) ile birlikte – ödeme işlemleri ve faturalar.
+- Alfahosting GmbH (Halle (Saale), Almanya) – sistem e-postalarının gönderilmesi.
+- Anthropic Ireland, Limited (İrlanda), Anthropic PBC (ABD) ile birlikte – yapay zekâ asistanı tarafından önerilerin hazırlanması; yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6a. bölüm). İşleme ABD'de gerçekleşebilir.
+
+Merkezi ABD'de bulunan sağlayıcılarda ABD'den erişim olasılığı dışlanamaz. ABD'ye aktarımlar, sağlayıcı bu çerçeve kapsamında sertifikalı olduğu ölçüde AB Komisyonu'nun AB-ABD Veri Gizliliği Çerçevesi'ne ilişkin yeterlilik kararına, aksi halde AB Komisyonu'nun standart sözleşme hükümlerine (GDPR Md. 46 f. 2 b. c) dayanır. Diğer üçüncü kişilere aktarım yalnızca yasal olarak yükümlü olduğumuzda yapılır.
+
+## 13. Saklama süresi
+Kişisel verileri, amaç için artık gerekli olmadıkları ve yasal bir saklama yükümlülüğü bulunmadığı anda sileriz. Ayrıca otomatik süreler geçerlidir: okunmuş bildirimler 180 gün, okunmamış bildirimler 365 gün, e-posta ve anlık bildirim giden kutusu 30 gün, hata kayıtları 90 gün, otomasyon çalıştırmaları 180 gün, tamamlanmamış yüklemeler 24 saat. Bir koç aboneliğinin feshinden sonra çalışma alanının verileri Genel İşlem Koşulları ve veri işleme sözleşmesinin kurallarına göre silinir.
+
+## 14. Hakların
+Bilgi edinme (GDPR Md. 15), düzeltme (Md. 16), silme (Md. 17), işlemenin kısıtlanması (Md. 18), veri taşınabilirliği (Md. 20) ve verilmiş rızaları ileriye dönük olarak geri alma (Md. 7 f. 3) hakkına sahipsin.
+İtiraz hakkı (GDPR Md. 21): Verileri meşru menfaatlere dayanarak işlediğimiz ölçüde, özel durumundan kaynaklanan nedenlerle istediğin zaman itiraz edebilirsin.
+Veri dışa aktarmayı ve silme talebini doğrudan uygulamada Ayarlar → Gizlilik bölümünden başlatabilir veya {{privacyEmail}} adresine e-posta gönderebilirsin.
+Ayrıca bir veri koruma denetim makamına, örneğin bizden sorumlu makama şikâyette bulunma hakkına sahipsin: {{supervisoryAuthority}}.
+
+## 15. Veri sağlama yükümlülüğü
+Bir hesap için ad, e-posta adresi ve şifre gereklidir; bunlar olmadan erişim oluşturamayız. Tüm sağlık bilgileri isteğe bağlıdır.
+
+## 16. Güvenlik
+İletim yalnızca şifreli olarak (TLS) yapılır. Veriler şifreli olarak saklanır, kiracılar veritabanı düzeyinde ayrılmıştır ve erişimler rol bazında kısıtlanmıştır. İki adımlı giriş tüm hesaplar için kullanılabilir.
+
+## 17. Değişiklikler
+Yazılım veya hukuki durum değiştiğinde bu gizlilik politikasını güncelleriz. Burada yayınlanan güncel sürüm geçerlidir.

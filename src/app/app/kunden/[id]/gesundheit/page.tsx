@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -9,8 +8,9 @@ import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Freigegebene Gesundheitsdaten" };
+export const generateMetadata = () => pageMetadata("sharedHealthData");
 
 /** Nur lesend: Daten, die der Kunde diesem Teammitglied ausdrücklich freigegeben hat (RLS erzwingt die Freigabe). */
 export default async function SharedHealthPage({ params }: PageProps<"/app/kunden/[id]/gesundheit">) {

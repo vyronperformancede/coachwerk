@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { formatNumber } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
@@ -9,8 +8,9 @@ import { PageHeader } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/button";
 import { SHARE_PERIODS, SHARE_STATS, formatSigned, type SharePeriod } from "@/lib/progress/share-card";
 import { ShareCardBuilder } from "./share-card-builder";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Fortschritt teilen" };
+export const generateMetadata = () => pageMetadata("shareProgress");
 
 /** Fortschrittskarte für Instagram & Co. erstellen (Selbst-Tracker und betreute Kunden). */
 export default async function ShareProgressPage({ searchParams }: PageProps<"/kunde/fortschritt/teilen">) {

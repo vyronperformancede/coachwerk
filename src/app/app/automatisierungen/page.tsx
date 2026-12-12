@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { History, Plus } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -11,8 +10,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge, PageHeader } from "@/components/ui/feedback";
 import { AutomationToggle, QuietHoursForm } from "@/components/automations/automation-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Automatisierungen" };
+export const generateMetadata = () => pageMetadata("automations");
 
 export default async function AutomationsPage() {
   const { membership } = await requirePermission("automations.manage");

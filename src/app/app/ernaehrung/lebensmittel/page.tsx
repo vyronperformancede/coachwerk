@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Plus } from "lucide-react";
 import { z } from "zod";
@@ -10,8 +9,9 @@ import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Alert, Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Input } from "@/components/ui/form";
 import { OffImport } from "./off-import";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Lebensmittel" };
+export const generateMetadata = () => pageMetadata("foods");
 const PAGE_SIZE = 50;
 
 export default async function FoodsPage({ searchParams }: PageProps<"/app/ernaehrung/lebensmittel">) {

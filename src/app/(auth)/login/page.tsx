@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { LoginForm } from "./login-form";
 import { Alert } from "@/components/ui/feedback";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Anmelden", robots: { index: false } };
+export const generateMetadata = () => pageMetadata("login", { robots: { index: false } });
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const { t } = await getT();

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -10,8 +9,9 @@ import { loadOrgSlug, loadReferralCodes } from "@/server/leads";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, PageHeader } from "@/components/ui/feedback";
 import { CopyLinkButton, ReferralCodeForm, ToggleReferralButton } from "@/components/leads/lead-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Empfehlungscodes" };
+export const generateMetadata = () => pageMetadata("referralCodes");
 
 export default async function ReferralsPage() {
   const { membership } = await requirePermission("leads.manage");

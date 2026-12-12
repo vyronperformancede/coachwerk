@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { MessagesSquare } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -13,8 +12,9 @@ import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Community" };
+export const generateMetadata = () => pageMetadata("community");
 
 export default async function CommunityAdminPage() {
   const { membership, permissions } = await requireStaff();

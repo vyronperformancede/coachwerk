@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
@@ -15,8 +14,9 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { SecretResultForm } from "@/components/integrations/secret-form";
 import { createApiKeyAction, createWebhookAction, revokeApiKeyAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "API & Webhooks" };
+export const generateMetadata = () => pageMetadata("integrations");
 
 export default async function IntegrationsPage() {
   await requireFeature("integrations");

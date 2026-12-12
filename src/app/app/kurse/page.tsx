@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -12,8 +11,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Field, Input, Select } from "@/components/ui/form";
 import { COURSE_KINDS } from "@/lib/courses";
 import { createCourseAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kurse & Programme" };
+export const generateMetadata = () => pageMetadata("coursesPrograms");
 
 export default async function CoursesPage() {
   const { membership } = await requirePermission("library.manage");

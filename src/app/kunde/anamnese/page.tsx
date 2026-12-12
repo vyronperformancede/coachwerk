@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -7,8 +6,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { AnamnesisView } from "@/components/clients/anamnesis-view";
 import { AnamnesisForm } from "./form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Anamnesebogen" };
+export const generateMetadata = () => pageMetadata("intakeForm");
 
 export default async function AnamnesisPage({ searchParams }: PageProps<"/kunde/anamnese">) {
   const { clientId, membership } = await requireClient();

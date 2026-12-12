@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { loadHosts } from "@/server/calendar";
 import { Card, CardBody } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { LeadForm } from "@/components/leads/lead-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Interessent anlegen" };
+export const generateMetadata = () => pageMetadata("newLead");
 
 export default async function NewLeadPage() {
   const { user, membership } = await requirePermission("leads.manage");

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { loadNutritionStructure } from "@/server/nutrition";
 import { isoDateInTz } from "@/server/training";
 import { EmptyState } from "@/components/ui/feedback";
 import { ShoppingList } from "@/app/app/ernaehrung/[planId]/shopping-list";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Einkaufsliste" };
+export const generateMetadata = () => pageMetadata("shoppingList");
 
 export default async function ClientShoppingListPage() {
   const { clientId } = await requireClient();

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { OnboardingChecklist } from "@/components/growth/onboarding-checklist";
 import { InstallHint } from "@/components/pwa/install-hint";
@@ -24,8 +23,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { ClientTaskList } from "./task-list";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Start" };
+export const generateMetadata = () => pageMetadata("home");
 
 const shift = (iso: string, days: number) => {
   const d = new Date(`${iso}T00:00:00Z`);

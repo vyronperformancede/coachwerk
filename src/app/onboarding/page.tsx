@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { getActiveMembership, getProfile, requireUser } from "@/server/auth";
 import { Logo } from "@/components/brand/logo";
 import { OrgForm } from "./org-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Einrichtung", robots: { index: false } };
+export const generateMetadata = () => pageMetadata("onboarding", { robots: { index: false } });
 
 export default async function OnboardingPage() {
   await requireUser();

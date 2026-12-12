@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { loadPaymentAccount, loadPaymentSettings } from "@/server/payments";
@@ -6,8 +5,9 @@ import { connectConfig } from "@/lib/stripe";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
 import { ConnectPanel, PaymentSettingsForm } from "@/components/payments/payment-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Zahlungseinstellungen" };
+export const generateMetadata = () => pageMetadata("paymentSettings");
 
 export default async function PaymentSettingsPage() {
   const { membership } = await requirePermission("payments.manage");

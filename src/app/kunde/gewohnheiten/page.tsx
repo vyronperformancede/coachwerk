@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { ListTodo } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
@@ -15,8 +14,9 @@ import { Card } from "@/components/ui/card";
 import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { WeekDots } from "@/components/daily/week-dots";
 import { HabitToday } from "./habit-toggle";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Gewohnheiten" };
+export const generateMetadata = () => pageMetadata("habits");
 
 export default async function HabitsPage() {
   const { clientId, membership } = await requireClient();

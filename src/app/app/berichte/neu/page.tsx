@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -7,8 +6,9 @@ import { periodFor } from "@/server/reporting";
 import { Card, CardBody } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { CreateReportForm } from "../forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Bericht erstellen" };
+export const generateMetadata = () => pageMetadata("createReport");
 
 export default async function NewReportPage({ searchParams }: PageProps<"/app/berichte/neu">) {
   const { membership } = await requirePermission("progress.view");

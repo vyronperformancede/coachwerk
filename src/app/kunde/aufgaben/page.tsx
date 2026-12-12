@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { ClientTaskList } from "../task-list";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Aufgaben" };
+export const generateMetadata = () => pageMetadata("tasks");
 
 export default async function ClientTasksPage() {
   const { clientId } = await requireClient();

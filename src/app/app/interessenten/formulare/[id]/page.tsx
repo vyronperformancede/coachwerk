@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -10,8 +9,9 @@ import { Card, CardBody } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { CopyLinkButton, DeleteLeadFormButton, LeadFormEditor } from "@/components/leads/lead-forms";
 import { loadBookingOptions } from "../booking-options";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Formular bearbeiten" };
+export const generateMetadata = () => pageMetadata("editForm");
 
 export default async function EditLeadFormPage({ params }: PageProps<"/app/interessenten/formulare/[id]">) {
   const { id } = await params;

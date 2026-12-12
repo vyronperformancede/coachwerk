@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -8,8 +7,9 @@ import { PageHeader } from "@/components/ui/feedback";
 import { AppointmentForm } from "@/components/calendar/calendar-forms";
 import { utcToZonedInput } from "@/lib/calendar";
 import { requestTime } from "@/lib/time";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Neuer Termin" };
+export const generateMetadata = () => pageMetadata("newAppointment");
 
 export default async function NewAppointmentPage({ searchParams }: PageProps<"/app/kalender/neu">) {
   const { user, membership, permissions } = await requirePermission("calendar.manage");

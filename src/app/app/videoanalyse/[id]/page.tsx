@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -14,8 +13,9 @@ import { VideoAnalyzer } from "@/components/video/analyzer";
 import { CompareVideoForm } from "@/components/video/upload-forms";
 import { AnalysisMetaForm, DeleteAnalysisButton } from "./forms";
 import { setAnalysisStatusAction } from "@/app/app/videos/actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Videoanalyse" };
+export const generateMetadata = () => pageMetadata("videoAnalysis");
 
 export default async function AnalysisPage({ params }: PageProps<"/app/videoanalyse/[id]">) {
   await requirePermission("training.manage");

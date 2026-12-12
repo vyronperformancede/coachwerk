@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMemberships, requirePermission, requireStaff, requireUser } from "@/server/auth";
 import { isNavPath, NAV_ORDER_MAX } from "@/lib/nav-order";
 import { LOCALE_COOKIE, locales } from "@/i18n/config";
+import { syncAuthLocale } from "@/server/auth-locale";
 import type { ActionState } from "@/lib/action-state";
 
 const cookieOpts = { httpOnly: false, sameSite: "lax" as const, path: "/", maxAge: 60 * 60 * 24 * 365 };
@@ -22,6 +23,7 @@ export async function updateProfileAction(_prev: ActionState, form: FormData): P
   const supabase = await createClient();
   const { error } = await supabase.from("profiles").update(parsed.data).eq("id", user.id);
   if (error) return { error: "errors.generic" };
+  await syncAuthLocale(supabase, parsed.data.locale, user.user_metadata?.locale);
   const jar = await cookies();
   jar.set(LOCALE_COOKIE, parsed.data.locale, cookieOpts);
   jar.set("cw_theme", parsed.data.theme, cookieOpts);

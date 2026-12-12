@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
@@ -13,8 +12,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/form";
 import { MicroTable } from "@/components/nutrition/micro-table";
 import { cleanMicros, scaleAmount } from "@/lib/nutrition/micros";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Rezept" };
+export const generateMetadata = () => pageMetadata("recipe");
 
 export default async function RecipePage({ params, searchParams }: PageProps<"/app/ernaehrung/rezepte/[id]">) {
   const { id } = await params;

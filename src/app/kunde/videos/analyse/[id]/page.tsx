@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { loadAnnotations, signedMediaUrl } from "@/server/media";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { VideoAnalyzer } from "@/components/video/analyzer";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Videoanalyse" };
+export const generateMetadata = () => pageMetadata("videoAnalysis");
 
 export default async function ClientAnalysisPage({ params }: PageProps<"/kunde/videos/analyse/[id]">) {
   const { clientId } = await requireClient();

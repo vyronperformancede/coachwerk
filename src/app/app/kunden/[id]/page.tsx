@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
@@ -28,8 +27,9 @@ import { ClientDailyPanel } from "@/components/daily/client-daily-panel";
 import { ClientContractPanel } from "@/components/contracts/client-contract-panel";
 import { ClientPaymentsPanel } from "@/components/payments/client-payments-panel";
 import { loadOrgFeatures } from "@/server/billing";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kunde" };
+export const generateMetadata = () => pageMetadata("client");
 
 export default async function ClientDetailPage({ params, searchParams }: PageProps<"/app/kunden/[id]">) {
   const { id } = await params;

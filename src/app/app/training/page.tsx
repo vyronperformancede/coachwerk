@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Dumbbell, Library } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -10,8 +9,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
 import { NewProgramForm } from "./new-program-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Training" };
+export const generateMetadata = () => pageMetadata("training");
 
 const TABS = ["programs", "templates", "clients"] as const;
 

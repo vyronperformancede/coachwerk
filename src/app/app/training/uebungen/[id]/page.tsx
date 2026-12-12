@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Download, ExternalLink } from "lucide-react";
@@ -13,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
 import { ExerciseForm } from "../exercise-form";
 import { archiveExerciseAction } from "../../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Übung" };
+export const generateMetadata = () => pageMetadata("exercise");
 
 export default async function ExercisePage({ params, searchParams }: PageProps<"/app/training/uebungen/[id]">) {
   const { id } = await params;

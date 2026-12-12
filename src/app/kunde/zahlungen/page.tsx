@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { formatDate, formatMoney } from "@/i18n/format";
@@ -9,8 +8,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { buttonClasses } from "@/components/ui/button";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { PaymentStatusBadge } from "@/components/payments/payment-status";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Zahlungen" };
+export const generateMetadata = () => pageMetadata("payments");
 
 export default async function ClientPaymentsPage({ searchParams }: PageProps<"/kunde/zahlungen">) {
   const { clientId, membership } = await requireClient();

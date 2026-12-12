@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { MessagesSquare } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -10,8 +9,9 @@ import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Input } from "@/components/ui/form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Community" };
+export const generateMetadata = () => pageMetadata("community");
 
 export default async function ClientCommunityPage() {
   const { user, membership } = await requireClient();

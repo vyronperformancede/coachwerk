@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -6,8 +5,9 @@ import { requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { DeleteGroupButton, NewGroupForm } from "@/components/clients/crm-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kundengruppen" };
+export const generateMetadata = () => pageMetadata("clientGroups");
 
 export default async function GroupsPage() {
   const { membership, permissions } = await requireStaff();

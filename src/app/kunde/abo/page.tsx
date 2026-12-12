@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Check, Lock } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -14,8 +13,9 @@ import { ConsumerCheckout, ConsumerPortalButton } from "@/components/billing/con
 import { PromoCodeBox } from "@/components/billing/promo-code";
 import { activePromo } from "@/server/promo";
 import { describePromo } from "@/lib/promo";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Mein Abo" };
+export const generateMetadata = () => pageMetadata("myPlan");
 
 /** Abo des persönlichen Bereichs (Selbst-Tracker): Status, Nutzer-Tarife, Checkout, Kundenportal. */
 export default async function PersonalPlanPage({ searchParams }: PageProps<"/kunde/abo">) {

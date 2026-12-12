@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Printer } from "lucide-react";
@@ -17,8 +16,9 @@ import { PlanView } from "./plan-view";
 import { ShoppingList } from "./shopping-list";
 import { PlanMetaForm } from "./meta-form";
 import { PublishForm } from "./publish-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Ernährungsplan" };
+export const generateMetadata = () => pageMetadata("nutritionPlan");
 
 export default async function NutritionPlanPage({ params, searchParams }: PageProps<"/app/ernaehrung/[planId]">) {
   const { planId } = await params;

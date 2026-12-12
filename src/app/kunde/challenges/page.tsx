@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Award, Trophy } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import { Card, CardBody } from "@/components/ui/card";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Challenges" };
+export const generateMetadata = () => pageMetadata("challenges");
 
 export default async function ClientChallengesPage() {
   const { clientId } = await requireClient();

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { HeartHandshake, MessageSquareHeart } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -17,8 +16,9 @@ import { Input } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { CreateSurveyForm } from "./forms";
 import { createRetentionTaskAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kundenbindung" };
+export const generateMetadata = () => pageMetadata("retention");
 const TABS = ["overview", "surveys"] as const;
 type Tab = (typeof TABS)[number];
 const INACTIVE_DAYS = [7, 14, 30] as const;

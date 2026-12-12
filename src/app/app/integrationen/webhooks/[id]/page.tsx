@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -15,8 +14,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/form";
 import { deleteWebhookAction, sendWebhookTestAction, updateWebhookAction } from "../../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Webhook" };
+export const generateMetadata = () => pageMetadata("webhook");
 
 const TONE = { pending: "neutral", sending: "info", success: "success", failed: "danger" } as const;
 

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -13,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import { formatTime } from "@/lib/video";
 import { DeleteRecordingButton } from "./delete-button";
 import { sendRecordingAction } from "@/app/app/videos/actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Bildschirmaufnahme" };
+export const generateMetadata = () => pageMetadata("screenRecording");
 
 const contextHref = (type: string | null, id: string | null, clientId: string) =>
   type === "checkin" ? `/app/check-ins/${id}` : type === "program" ? `/app/training/${id}` : type === "nutrition_plan" ? `/app/ernaehrung/${id}` : `/app/kunden/${clientId}`;

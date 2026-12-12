@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -13,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/feedback";
 import { ActivityHistory, activityName } from "@/components/daily/activity-list";
 import { LogActivityForm } from "@/components/daily/daily-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Cardio" };
+export const generateMetadata = () => pageMetadata("cardio");
 
 export default async function ActivitiesPage() {
   const { clientId } = await requireClient();

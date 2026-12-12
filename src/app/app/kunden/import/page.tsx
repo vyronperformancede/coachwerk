@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { Card, CardBody } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { ImportForm } from "./import-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kunden importieren" };
+export const generateMetadata = () => pageMetadata("importClients");
 
 export default async function ImportPage() {
   await requirePermission("clients.manage");

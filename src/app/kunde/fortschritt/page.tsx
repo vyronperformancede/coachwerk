@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Share2 } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
@@ -6,8 +5,9 @@ import { PageHeader } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/button";
 import { loadOrgFeatures } from "@/server/billing";
 import { ProgressView } from "@/components/progress/progress-view";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Fortschritt" };
+export const generateMetadata = () => pageMetadata("progress");
 
 export default async function MyProgressPage({ searchParams }: PageProps<"/kunde/fortschritt">) {
   const { clientId, membership } = await requireClient();

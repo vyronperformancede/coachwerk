@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { PageHeader } from "@/components/ui/feedback";
 import { ExerciseForm } from "../exercise-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Neue Übung" };
+export const generateMetadata = () => pageMetadata("newExercise");
 
 export default async function NewExercisePage() {
   await requirePermission("exercises.manage");

@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { PageHeader } from "@/components/ui/feedback";
 import { FoodForm } from "../food-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Lebensmittel anlegen" };
+export const generateMetadata = () => pageMetadata("newFood");
 
 export default async function NewFoodPage() {
   await requirePermission("nutrition.manage");

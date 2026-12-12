@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -14,8 +13,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Field, Select } from "@/components/ui/form";
 import { cancelClassAction, setBookingAction } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Gruppenstunde" };
+export const generateMetadata = () => pageMetadata("groupClass");
 
 const tone = { booked: "neutral", waitlist: "warning", attended: "success", no_show: "danger", cancelled: "neutral" } as const;
 

@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { loadOrgFeatures } from "@/server/billing";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Settings, ShoppingCart } from "lucide-react";
 import { z } from "zod";
@@ -15,8 +14,9 @@ import { isoDateInTz, weekdayIndex } from "@/server/training";
 import { buttonClasses } from "@/components/ui/button";
 import { Alert } from "@/components/ui/feedback";
 import { Diary, type DiaryLog } from "./diary";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Ernährung" };
+export const generateMetadata = () => pageMetadata("nutrition");
 
 const shift = (iso: string, days: number) => {
   const d = new Date(`${iso}T12:00:00Z`);

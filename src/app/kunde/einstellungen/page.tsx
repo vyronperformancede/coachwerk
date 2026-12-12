@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { getProfile, requireClient } from "@/server/auth";
@@ -14,8 +13,9 @@ import { loadOrgFeatures } from "@/server/billing";
 import { aiStatus } from "@/server/ai";
 import { AiConsentForm } from "@/components/ai/ai-settings-forms";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Einstellungen" };
+export const generateMetadata = () => pageMetadata("settings");
 
 export default async function ClientSettingsPage() {
   const [profile, { clientId, membership }] = await Promise.all([getProfile(), requireClient()]);

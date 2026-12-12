@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
@@ -7,8 +6,9 @@ import type { TemplateItem } from "@/lib/roadmap";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { deleteRoadmapTemplateAction } from "../kunden/[id]/roadmap/actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Roadmap-Vorlagen" };
+export const generateMetadata = () => pageMetadata("roadmapTemplates");
 
 export default async function RoadmapTemplatesPage() {
   await requireStaff();

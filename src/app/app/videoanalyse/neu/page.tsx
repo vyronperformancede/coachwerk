@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -6,8 +5,9 @@ import { requirePermission } from "@/server/auth";
 import { Card, CardBody } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { NewAnalysisForm } from "@/components/video/upload-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Neue Videoanalyse" };
+export const generateMetadata = () => pageMetadata("newVideoAnalysis");
 
 export default async function NewAnalysisPage({ searchParams }: PageProps<"/app/videoanalyse/neu">) {
   await requirePermission("training.manage");

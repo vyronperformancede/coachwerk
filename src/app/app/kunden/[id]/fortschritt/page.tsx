@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -6,8 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
 import { PageHeader } from "@/components/ui/feedback";
 import { ProgressView } from "@/components/progress/progress-view";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Fortschritt" };
+export const generateMetadata = () => pageMetadata("progress");
 
 export default async function ClientProgressPage({ params, searchParams }: PageProps<"/app/kunden/[id]/fortschritt">) {
   const { permissions } = await requirePermission("progress.view");

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/feedback";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Rekorde" };
+export const generateMetadata = () => pageMetadata("records");
 
 export default async function RecordsPage() {
   const { clientId } = await requireClient();

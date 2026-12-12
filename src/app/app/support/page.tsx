@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
@@ -9,8 +8,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { NewTicketForm } from "@/components/support/support-forms";
 import { statusTone } from "@/components/support/ticket-thread";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Support" };
+export const generateMetadata = () => pageMetadata("support");
 
 export default async function SupportPage() {
   const { user } = await requireStaff();

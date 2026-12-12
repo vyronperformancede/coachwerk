@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
@@ -16,8 +15,9 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Textarea } from "@/components/ui/form";
 import { ListingVideoUpload } from "@/components/marketplace/listing-video-upload";
 import { removeListingVideoAction, saveListingAction, uploadListingPhotoAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Steckbrief" };
+export const generateMetadata = () => pageMetadata("listing");
 
 const TONE = { draft: "neutral", pending: "warning", approved: "success", rejected: "danger" } as const;
 

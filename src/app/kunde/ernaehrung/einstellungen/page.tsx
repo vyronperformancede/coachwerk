@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import { SettingsForm } from "./settings-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Ernährungseinstellungen" };
+export const generateMetadata = () => pageMetadata("nutritionSettings");
 
 export default async function NutritionSettingsPage() {
   const { clientId } = await requireClient();
