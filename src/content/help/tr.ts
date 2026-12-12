@@ -149,6 +149,23 @@ export const helpTr: HelpTexts = {
         "Kalorileri ve vücut ağırlığını beslenme ayarlarında gizleyebilirsin.",
       ],
     },
+    mahlzeitenfotos: {
+      title: "Öğün fotoğrafları",
+      summary: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Koçla çalışan danışanlar koçlarından yorum alır.",
+      steps: [
+        "„Beslenme“yi aç ve üstte günü seç.",
+        "Bir öğünde, örneğin Öğle yemeğinde, artı işaretinin yanındaki kamera simgesine dokun.",
+        "Fotoğraf çek veya galeriden seç. Fotoğraf otomatik olarak küçültülür ve kaydedilir.",
+        "Fotoğraf öğünün altında küçük bir resim olarak görünür. Büyük görmek için üzerine dokun.",
+        "Açılan fotoğrafta not ekleyebilir, örneğin „restoran, yarım porsiyon“, veya fotoğrafı başka bir öğüne taşıyabilirsin.",
+        "Bir koçun varsa yorumlarını doğrudan fotoğrafta görür ve „Fotoğrafla ilgili mesaj“ alanından yanıt verebilirsin. Yeni yorumları zil simgesi bildirir.",
+        "„Fotoğrafı sil“ ve „Gerçekten sil“ ile fotoğrafı yorumlarıyla birlikte kaldırırsın.",
+      ],
+      tips: [
+        "Fotoğraflar gizlidir. Yalnızca sen ve seni takip eden ekip görebilir. Konum ve diğer meta veriler kaldırılır.",
+        "Fotoğraf bir kaydın yerini tutmaz: Kalori ve besin değerleri yalnızca yemeği de girersen sayılır.",
+      ],
+    },
     messwerte: {
       title: "Kilo ve ölçüleri kaydet",
       summary: "Kilo, çevre ölçüleri, uyku veya adımları nasıl kaydedersin ve gidişatını nasıl görürsün.",
@@ -519,6 +536,21 @@ export const helpTr: HelpTexts = {
         "Danışanın planı görür, günlüğüne aktarabilir ve bir alışveriş listesi alır.",
       ],
       tips: ["Öğün olmadan yalnızca hedef değerler de verebilirsin."],
+    },
+    "mahlzeitenfotos-kommentieren": {
+      title: "Öğün fotoğraflarına yorum yap",
+      summary: "Danışanlarının tabak fotoğraflarına bak ve doğrudan fotoğrafa kısa geri bildirim ver.",
+      steps: [
+        "Bir danışan öğün fotoğrafı yüklediğinde zil simgesi seni bilgilendirir (danışan ve gün başına en fazla bir kez).",
+        "Danışanı aç. Beslenme bölümünde en yeni fotoğrafları görürsün; altın nokta yorumsuz fotoğrafları gösterir.",
+        "„Tüm öğün fotoğrafları“na dokun. Son 60 günün fotoğrafları öğün ve danışan notuyla birlikte güne göre sıralanır.",
+        "Yorumunu fotoğrafın altındaki alana yaz ve „Yorum yap“a dokun. Danışan bilgilendirilir ve yorumu fotoğrafta görür.",
+        "Danışan yanıt verirse yanıt yorumunun altında görünür ve sana bildirim gelir.",
+      ],
+      tips: [
+        "„Beslenmeyi yönet“ yetkisine sahip ekip üyeleri yorum yapabilir. Danışanı yalnızca görebilenler fotoğrafları yorum alanı olmadan görür.",
+        "Fotoğrafları yalnızca danışan silebilir. Kendi yorumlarını çöp kutusu simgesiyle kaldırırsın.",
+      ],
     },
     "lebensmittel-und-rezepte": {
       title: "Besinler ve tarifler",

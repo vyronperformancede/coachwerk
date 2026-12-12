@@ -4,7 +4,8 @@
 //   - Selbst-Trackerin „Jana Beispiel“ (persönlicher Bereich, Premium ohne Stripe) mit Trainings, Messwerten,
 //     Gewohnheiten und Cardio,
 //   - Super-Admin mit TOTP-2FA (für die Admin-Screenshots),
-//   - Business-Tarif und freigegebenen Steckbrief für „Demo Coaching“.
+//   - Business-Tarif und freigegebenen Steckbrief für „Demo Coaching“,
+//   - Mahlzeitenfotos (gezeichnete Teller) für Jana und – mit DEMO_PASSWORD – für Lena inkl. Coach-Kommentar.
 // Zugangsdaten landen nur in .help-shots.json (git-ignoriert). Nie gegen Produktion ausführen.
 import { existsSync, writeFileSync } from "node:fs";
 import { createHmac, randomBytes, randomUUID } from "node:crypto";
@@ -48,6 +49,27 @@ async function user(label, name, password, extra = {}) {
   const client = createClient(URL_, ANON, opts);
   must(await client.auth.signInWithPassword({ email, password }), `Anmeldung ${label}`);
   return { id, email, client };
+}
+
+// Kalendertag in der App-Zeitzone (Tagebuch zeigt den Tag in Europe/Berlin)
+const localDay = (o) => { const d = new Date(Date.now() + o * 86_400_000); return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(d); };
+
+// Gezeichneter Teller (kein echtes Foto) als Mahlzeitenfoto des angemeldeten Kunden
+async function mealPhoto(session, orgId, clientId, uploader, date, slot, note, colors) {
+  const [a, b, c] = colors;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="100%" height="100%" fill="#2f2622"/>
+    <circle cx="600" cy="450" r="390" fill="#efebe3"/><circle cx="600" cy="450" r="315" fill="#fff"/>
+    <ellipse cx="500" cy="400" rx="130" ry="90" fill="${a}"/><circle cx="700" cy="370" r="80" fill="${b}"/><circle cx="745" cy="450" r="70" fill="${b}"/>
+    <ellipse cx="610" cy="570" rx="150" ry="70" fill="${c}"/></svg>`;
+  const jpg = await sharp(Buffer.from(svg)).jpeg({ quality: 85 }).toBuffer();
+  const id = randomUUID();
+  const path = `${orgId}/${clientId}/meal_photo/${id}.jpg`;
+  must(await session.from("files").insert({ id, organization_id: orgId, client_id: clientId, uploaded_by: uploader, purpose: "meal_photo", path, mime_type: "image/jpeg", size_bytes: jpg.length, width: 1200, height: 900 }), "Fotodatei");
+  must(await session.storage.from("client-files").upload(path, jpg, { contentType: "image/jpeg" }), "Foto hochladen");
+  must(await session.from("files").update({ status: "ready" }).eq("id", id), "Foto bereit");
+  const photoId = randomUUID();
+  must(await session.from("meal_photos").insert({ id: photoId, organization_id: orgId, client_id: clientId, file_id: id, log_date: date, slot, note }), "Mahlzeitenfoto");
+  return photoId;
 }
 
 await removeOld();
@@ -191,6 +213,23 @@ must(await admin.from("habit_logs").insert(logs), "Gewohnheitseinträge");
 const acts = [["running", 32, 5.2], ["cycling", 55, 18.4], ["walking", 45, 4.1], ["running", 28, 4.8], ["swimming", 35, 1.2]];
 must(await admin.from("activities").insert(acts.map(([type, min, km], i) => ({ id: randomUUID(), organization_id: org, client_id: me.id, activity_type: type, status: "completed", performed_on: day(-2 - i * 3), duration_min: min, distance_km: km, rpe: 6, created_by: jana.id }))), "Cardio");
 must(await admin.from("activities").insert({ id: randomUUID(), organization_id: org, client_id: me.id, activity_type: "running", status: "planned", planned_date: day(2), target_duration_min: 30, target_distance_km: 5, created_by: jana.id }), "Geplante Aktivität");
+
+await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "lunch", "Bowl aus der Kantine", ["#c58b4a", "#3f8f3a", "#efe3c2"]);
+await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "breakfast", null, ["#e8c77a", "#b23a48", "#f3ead2"]);
+
+// Lena (Demo-Kundin) mit Coach-Kommentar – nur, wenn die Demo-Zugänge bekannt sind
+if (process.env.DEMO_PASSWORD) {
+  const signIn = async (email) => { const c = createClient(URL_, ANON, opts); must(await c.auth.signInWithPassword({ email, password: process.env.DEMO_PASSWORD }), `Anmeldung ${email}`); return c; };
+  const lenaC = await signIn("kundin1@demo.coachwerk.invalid");
+  const coachC = await signIn("coach@demo.coachwerk.invalid");
+  const lenaUser = must(await lenaC.auth.getUser(), "Lena").user;
+  const lena = must(await admin.from("clients").select("id").eq("organization_id", demo.id).eq("user_id", lenaUser.id).single(), "Lena-Akte");
+  await admin.from("files").delete().eq("client_id", lena.id).eq("purpose", "meal_photo");
+  const p1 = await mealPhoto(lenaC, demo.id, lena.id, lenaUser.id, localDay(0), "lunch", "Kantine, halbe Portion Reis", ["#c58b4a", "#3f8f3a", "#efe3c2"]);
+  await mealPhoto(lenaC, demo.id, lena.id, lenaUser.id, localDay(-1), "dinner", null, ["#d9534f", "#5cb85c", "#f0e6c8"]);
+  must(await coachC.from("meal_photo_comments").insert({ photo_id: p1, organization_id: demo.id, client_id: lena.id, body: "Super Proteinquelle! Nimm beim nächsten Mal noch eine Handvoll Gemüse dazu." }), "Coach-Kommentar");
+  must(await lenaC.from("meal_photo_comments").insert({ photo_id: p1, organization_id: demo.id, client_id: lena.id, body: "Danke, mache ich!" }), "Antwort");
+}
 
 writeFileSync(".help-shots.json", JSON.stringify({ password, admin: { email: sa.email, secret: factor.totp.secret }, self: { email: jana.email }, demoOrg: demo.id }, null, 2));
 console.log("Hilfe-Screenshot-Daten angelegt (lokal, fiktiv). Zugang in .help-shots.json (nicht einchecken).");
