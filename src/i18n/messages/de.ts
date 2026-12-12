@@ -1952,6 +1952,7 @@ export const de = {
       marketplace: "Steckbrief in „Coach finden“ (ohne Vermittlungsgebühr)",
       lab_values: "Laborwerte-Dokumentation (optional, nach Prüfung)",
       cycle_tracking: "Freiwilliger Zyklus-Tracker (optional, nach Prüfung)",
+      ai_assistant: "KI-Assistent für Check-ins (Entwürfe)",
     },
     banner: {
       trial: "Deine Testphase endet am {date}.",

@@ -9,6 +9,10 @@ import { ConsentList } from "@/components/privacy/consent-list";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
+import { createClient } from "@/lib/supabase/server";
+import { loadOrgFeatures } from "@/server/billing";
+import { aiStatus } from "@/server/ai";
+import { AiConsentForm } from "@/components/ai/ai-settings-forms";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 
 export const metadata: Metadata = { title: "Einstellungen" };
@@ -18,6 +22,12 @@ export default async function ClientSettingsPage() {
   const { t } = await getT();
   const [code, orgSlug] = await Promise.all([loadMyReferral(clientId), loadOrgSlug(membership.organizationId)]);
   const personal = membership.kind === "personal";
+  // KI-Einwilligung nur anbieten, wenn der Coach den Assistenten nutzt (Tarif + Aktivierung)
+  const supabase = await createClient();
+  const aiOffered = !personal && aiStatus().available && (await loadOrgFeatures(membership.organizationId)).has("ai_assistant")
+    && Boolean((await supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle()).data?.enabled);
+  const aiConsented = aiOffered && profile ? Boolean((await supabase.from("consent_records").select("id, consent_documents!inner(kind)")
+    .eq("user_id", profile.id).eq("consent_documents.kind", "ai_processing").eq("granted", true).is("withdrawn_at", null).limit(1)).data?.length) : false;
   const referralUrl = code && orgSlug ? `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/bewerbung/${orgSlug}?ref=${code}` : null;
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -39,6 +49,11 @@ export default async function ClientSettingsPage() {
         </CardBody></Card>
       )}
       {!personal && <Card><CardHeader title={t("anamnesis.title")} description={t("anamnesis.settingsText")} action={<ButtonLink href="/kunde/anamnese" variant="secondary" size="sm">{t("anamnesis.open")}</ButtonLink>} /></Card>}
+      {aiOffered && (
+        <Card id="ki-einwilligung"><CardHeader title={t("ai.consent.title")} description={t("ai.consent.text")} /><CardBody>
+          {aiConsented ? <p className="text-sm text-fg-2">{t("ai.consent.granted")}</p> : <AiConsentForm />}
+        </CardBody></Card>
+      )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><MfaPanel /></CardBody></Card>
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
