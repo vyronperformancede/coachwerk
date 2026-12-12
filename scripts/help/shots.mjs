@@ -96,8 +96,13 @@ if (!pdfOnly) {
       await setLocale(ctx, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
+        // Gleiche URL mit Anker würde sonst nicht neu laden (Sprache bliebe alt)
+        if (a.shot.path.includes("#")) await page.goto("about:blank");
         await page.goto(fill(a.shot.path));
         await settle(page);
+        // Anker (#abschnitt): Abschnitt unter die Kopfzeile scrollen
+        const hash = a.shot.path.split("#")[1];
+        if (hash) { await page.evaluate((id) => { const el = document.getElementById(id); if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - 80); }, hash); await page.waitForTimeout(300); }
         const png = await page.screenshot({ animations: "disabled", caret: "hide" });
         const out = `public/hilfe/${locale}/${a.slug}.webp`;
         writeFileSync(out, await sharp(png).webp({ quality: device === "mobile" ? 72 : 78 }).toBuffer());

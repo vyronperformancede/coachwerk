@@ -2735,6 +2735,7 @@ export const en: Messages = {
       photos: { title: "Progress photos and reports", text: "Store photos privately, compare them side by side and sum up your progress in a report." },
       coachFinder: { title: "Find a coach", text: "Discover suitable coaches, send a request and book an intro call – your data comes with you if you agree." },
     },
+    featurePasskey: { title: "Sign in with Face ID", text: "Set it up once, then sign in without a password: with Face ID, fingerprint or Windows Hello. Biometrics stay on your device." },
     featuresFrom: { basic: "From Basic", plus: "From Plus", premium: "With Premium" },
     featuresComparePlans: "Compare plans and prices",
     featureVideo: { play: "Watch video", note: "Short silent video, recorded with sample data." },

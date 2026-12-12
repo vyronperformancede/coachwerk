@@ -6,7 +6,7 @@ import { tr } from "../../src/i18n/messages/tr";
 
 const out = Object.fromEntries(Object.entries({ de, en, tr }).map(([k, m]) => [k, {
   coach: m.marketing.features,
-  self: m.marketing.featuresSelf,
+  self: { ...m.marketing.featuresSelf, passkey: m.marketing.featurePasskey },
   paths: m.marketing.featuresPaths,
   trialSelf: m.site.home.paths.self.trial,
   trialCoach: m.site.home.paths.coach.trial,

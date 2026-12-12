@@ -15,6 +15,29 @@ async function resetHabits() {
   await sb.from("habit_logs").delete().eq("client_id", client.id).eq("log_date", new Date().toISOString().slice(0, 10));
 }
 
+/** Passkeys des Selbst-Trackers entfernen, damit jede Sprache mit leerer Liste beginnt (nur lokal). */
+async function resetPasskeys() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const uid = (await sb.auth.admin.listUsers()).data.users.find((u) => u.email === cfg.self.email)?.id;
+  const { data } = await sb.auth.admin.passkey.listPasskeys({ userId: uid });
+  for (const p of data ?? []) await sb.auth.admin.passkey.deletePasskey({ userId: uid, passkeyId: p.id });
+}
+
+/** Virtueller Authenticator (bestätigt wie Face ID sofort); Autofill aus, damit der Tipp auf die Schaltfläche zu sehen ist. */
+async function passkeyDevice(page) {
+  const cdp = await page.context().newCDPSession(page);
+  // Gerätename in der Liste wie auf einem iPhone („iPhone · Safari“)
+  await cdp.send("Emulation.setUserAgentOverride", { userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" });
+  await cdp.send("WebAuthn.enable");
+  await cdp.send("WebAuthn.addVirtualAuthenticator", { options: { protocol: "ctap2", transport: "internal", hasResidentKey: true,
+    hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } });
+  await page.addInitScript(() => {
+    Object.defineProperty(window.PublicKeyCredential, "isConditionalMediationAvailable", { value: async () => false });
+    localStorage.setItem("cw_install_dismissed", "1"); // kein Installationshinweis wegen iPhone-Kennung
+  });
+}
+
 export const CLIPS = [
   // ---- Coaches (Desktop) ----
   { id: "coach-clients", feature: "clients", as: "coach", device: "desktop", start: "/app/kunden", steps: [
@@ -68,6 +91,14 @@ export const CLIPS = [
     { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
     { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
     { scroll: -420, ms: 1800 },
+  ] },
+  { id: "self-passkey", feature: "passkey", as: "self", device: "mobile", start: "/kunde/einstellungen", prepare: resetPasskeys, setup: passkeyDevice, steps: [
+    { run: async (page) => { await page.evaluate(() => { const el = document.getElementById("passkeys"); scrollTo({ top: el.getBoundingClientRect().top + scrollY - 80, behavior: "smooth" }); }); await new Promise((r) => setTimeout(r, 1400)); } },
+    { wait: 500 },
+    { tap: true, target: '[data-testid="passkey-add"]' }, { wait: 2200 },
+    // Abmelden (nur Cookies dieser Aufnahme) und mit Face ID wieder anmelden
+    { run: async (page) => { await page.context().clearCookies({ name: /^sb-/ }); await page.goto("/login"); } }, { wait: 900 },
+    { tap: true, nav: true, from: "/login", target: '[data-testid="passkey-login-button"]' }, { wait: 1000 },
   ] },
   { id: "self-coachFinder", feature: "coachFinder", as: "self", device: "mobile", start: "/kunde/coach-finden", steps: [
     { wait: 600 },

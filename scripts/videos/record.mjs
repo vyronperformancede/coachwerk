@@ -100,6 +100,7 @@ async function runStep(page, step, mobile) {
   if (step.wait) return sleep(step.wait);
   if (step.scroll) return smoothScroll(page, step.scroll, step.ms ?? 1600);
   if (step.go) { await page.goto(fill(step.go)); await settle(page); return; }
+  if (step.run) { await step.run(page); await settle(page); return; }
   const loc = typeof step.target === "string" ? page.locator(fill(step.target)).first() : page.getByRole(step.target.role, { name: step.target.name, exact: false }).first();
   if (step.tap || step.hover) {
     await pointAt(page, loc, mobile);
@@ -174,6 +175,7 @@ for (const [k, list] of groups) {
     for (const clip of list) {
       if (clip.prepare) await clip.prepare();
       const page = await ctx.newPage();
+      if (clip.setup) await clip.setup(page);
       await page.goto(fill(clip.start));
       await settle(page);
       const out = `.tmp/videos/rec/${locale}/${clip.id}.mp4`;

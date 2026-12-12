@@ -3178,6 +3178,7 @@ export const de = {
       photos: { title: "Fortschrittsfotos und Berichte", text: "Fotos privat speichern, im Vergleich ansehen und deinen Fortschritt als Bericht zusammenfassen." },
       coachFinder: { title: "Coach finden", text: "Passende Coaches entdecken, anfragen und einen Kennenlerntermin vereinbaren – deine Daten nimmst du mit, wenn du zustimmst." },
     },
+    featurePasskey: { title: "Anmelden mit Face ID", text: "Einmal einrichten, dann ohne Passwort anmelden: mit Face ID, Fingerabdruck oder Windows Hello. Biometrie bleibt auf deinem Gerät." },
     featuresFrom: { basic: "Ab Basic", plus: "Ab Plus", premium: "Mit Premium" },
     featuresComparePlans: "Abos und Preise vergleichen",
     featureVideo: { play: "Video ansehen", note: "Kurzvideo ohne Ton, aufgenommen mit Beispieldaten." },

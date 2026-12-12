@@ -2739,6 +2739,7 @@ export const tr: Messages = {
       photos: { title: "İlerleme fotoğrafları ve raporlar", text: "Fotoğrafları gizli sakla, yan yana karşılaştır ve ilerlemeni bir raporda özetle." },
       coachFinder: { title: "Koç bul", text: "Uygun koçları keşfet, talep gönder ve tanışma görüşmesi ayarla – onay verirsen verilerini yanında götürürsün." },
     },
+    featurePasskey: { title: "Face ID ile giriş", text: "Bir kez ayarla, sonra şifresiz giriş yap: Face ID, parmak izi veya Windows Hello ile. Biyometrik veriler cihazında kalır." },
     featuresFrom: { basic: "Basic'ten itibaren", plus: "Plus'tan itibaren", premium: "Premium ile" },
     featuresComparePlans: "Paketleri ve fiyatları karşılaştır",
     featureVideo: { play: "Videoyu izle", note: "Sessiz kısa video, örnek verilerle kaydedildi." },
