@@ -686,7 +686,7 @@ export const tr: Messages = {
       subtitle: "Hikâyen veya akışın için {product} görünümünde bir görsel oluştur. Neyin görüneceğine sen karar verirsin.",
       period: "Dönem",
       periodWeeks: "Son {count} hafta",
-      format: "Format",
+      format: "Biçim",
       formatStory: "Hikâye (9:16)",
       formatSquare: "Gönderi (1:1)",
       statsLabel: "Neler görünsün?",
