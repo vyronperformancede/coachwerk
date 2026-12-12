@@ -57,6 +57,20 @@ export const helpEn: HelpTexts = {
         "Did someone invite you? Open their referral link first. Then your trial is longer.",
       ],
     },
+    "fitness-rechner": {
+      title: "Free fitness calculators",
+      summary: "Calculate calorie needs, macros and body fat, even without an account.",
+      steps: [
+        "On the website, open “Free calculators” at the bottom or go to /rechner.",
+        "Choose the calorie, macro or body fat calculator.",
+        "Enter your values. The result appears instantly.",
+        "In the calorie calculator, tap “Calculate macros for this goal” next to a goal. Calories and weight are carried over.",
+      ],
+      tips: [
+        "The calculators run only in your browser. We don't store your data.",
+        "Results are estimates and do not replace medical advice.",
+      ],
+    },
     "app-installieren": {
       title: "Install the app on your phone",
       summary: "{product} runs in your browser. You can add it to your home screen like an app.",

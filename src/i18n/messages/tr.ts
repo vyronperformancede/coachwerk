@@ -1,6 +1,7 @@
 import type { Messages } from "./de";
 
 import { trExt } from "./ext/tr";
+import { trCalculators } from "./calculators/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -8,6 +9,7 @@ import { trExt } from "./ext/tr";
  */
 export const tr: Messages = {
   ...trExt,
+  calculators: trCalculators,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",

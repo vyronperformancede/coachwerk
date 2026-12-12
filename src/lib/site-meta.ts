@@ -7,12 +7,15 @@ import { brand } from "@/config/brand";
 export type SiteMetaKey = "home" | "features" | "onlineCoaches" | "personalTrainers" | "nutritionCoaches" | "pricing" | "faq" | "about" | "contact" | "help" | "changelog" | "status" | "cancel" | "withdrawal";
 
 /** Titel, Beschreibung, Canonical und Open-Graph-Daten einer öffentlichen Seite (übersetzt). */
-export async function siteMetadata(key: SiteMetaKey, path: string): Promise<Metadata> {
+export const siteMetadata = (key: SiteMetaKey, path: string) => pageMetadataFrom(`site.meta.${key}`, path, key === "home");
+
+/** Wie siteMetadata, aber mit beliebigem Schlüsselpräfix (`<prefix>.title`, `<prefix>.description`). */
+export async function pageMetadataFrom(prefix: string, path: string, absoluteTitle = false): Promise<Metadata> {
   const { t, locale } = await getT();
-  const title = t(`site.meta.${key}.title` as MessageKey);
-  const description = t(`site.meta.${key}.description` as MessageKey);
+  const title = t(`${prefix}.title` as MessageKey);
+  const description = t(`${prefix}.description` as MessageKey);
   return {
-    title: key === "home" ? { absolute: `${brand.productName} – ${title}` } : title,
+    title: absoluteTitle ? { absolute: `${brand.productName} – ${title}` } : title,
     description,
     alternates: { canonical: path },
     openGraph: { title: `${title} · ${brand.productName}`, description, url: path, siteName: brand.productName, type: "website", locale: ogLocale(locale) },
