@@ -15,6 +15,7 @@ import { OrgLabImportForm } from "@/components/health/lab-ai-forms";
 import { Badge } from "@/components/ui/feedback";
 import { MfaPanel, OnboardingFormSettings, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { PasskeyPanel } from "@/components/auth/passkey";
 
 export const generateMetadata = () => pageMetadata("settings");
 
@@ -26,6 +27,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
   const [nav, navDefaults] = await Promise.all([loadCoachNav(), loadDefaultCoachNav()]);
   const toEntry = (i: (typeof nav)[number]): NavOrderEntry => ({ href: i.href, label: i.label, icon: i.icon, locked: Boolean(i.locked) });
   const supabase = await createClient();
+  const passkeyEnabled = (await supabase.rpc("passkey_login_enabled")).data === true;
   const { data: org } = permissions.has("organization.manage")
     ? await supabase.from("organizations").select("name, legal_name, address_line1, postal_code, city, vat_id, accent_color").eq("id", membership.organizationId).single()
     : { data: null };
@@ -112,6 +114,12 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
         <CardHeader title={t("auth.mfa.title")} />
         <CardBody><MfaPanel /></CardBody>
       </Card>
+      {passkeyEnabled && (
+        <Card id="passkeys">
+          <CardHeader title={t("auth.passkey.title")} />
+          <CardBody><PasskeyPanel /></CardBody>
+        </Card>
+      )}
       <Card>
         <CardHeader title={t("settings.privacy")} />
         <CardBody><PrivacyPanel /></CardBody>

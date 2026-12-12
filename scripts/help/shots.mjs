@@ -63,7 +63,7 @@ async function context(as, device, extraCookies = []) {
     await page.goto("/login");
     await page.getByLabel("E-Mail-Adresse").fill(acc.email);
     await page.getByLabel("Passwort").fill(acc.password);
-    await page.getByRole("button", { name: "Anmelden" }).click();
+    await page.getByRole("button", { name: "Anmelden", exact: true }).click();
     if (acc.secret) {
       await page.getByLabel("Bestätigungscode").fill(totp(acc.secret));
       await page.getByRole("button", { name: "Bestätigen" }).click();

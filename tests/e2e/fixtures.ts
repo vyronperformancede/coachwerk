@@ -98,7 +98,7 @@ export async function login(page: Page, email: string, password: string) {
     await page.goto("/login");
     await page.getByLabel("E-Mail-Adresse").fill(email);
     await page.getByLabel("Passwort").fill(password);
-    await page.getByRole("button", { name: "Anmelden" }).click();
+    await page.getByRole("button", { name: "Anmelden", exact: true }).click();
     const limited = page.getByText("Zu viele Versuche. Bitte warte einen Moment.");
     const outcome = await Promise.race([
       page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 10_000 }).then(() => "ok"),

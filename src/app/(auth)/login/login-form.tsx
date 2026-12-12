@@ -8,7 +8,7 @@ import { FormError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { loginAction } from "../actions";
 
-export function LoginForm({ next }: { next?: string }) {
+export function LoginForm({ next, passkeyAutofill = false }: { next?: string; passkeyAutofill?: boolean }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(loginAction, initialState);
   return (
@@ -16,7 +16,7 @@ export function LoginForm({ next }: { next?: string }) {
       <input type="hidden" name="next" value={next ?? ""} />
       <FormError error={state.error} />
       <Field label={t("auth.login.email")}>
-        {(p) => <Input {...p} name="email" type="email" autoComplete="email" required defaultValue={state.data?.email} />}
+        {(p) => <Input {...p} name="email" type="email" autoComplete={passkeyAutofill ? "username webauthn" : "email"} required defaultValue={state.data?.email} />}
       </Field>
       <Field label={t("auth.login.password")}>
         {(p) => <Input {...p} name="password" type="password" autoComplete="current-password" required />}

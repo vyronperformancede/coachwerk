@@ -14,6 +14,7 @@ import { aiStatus } from "@/server/ai";
 import { AiConsentForm } from "@/components/ai/ai-settings-forms";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { PasskeyPanel } from "@/components/auth/passkey";
 
 export const generateMetadata = () => pageMetadata("settings");
 
@@ -24,6 +25,7 @@ export default async function ClientSettingsPage() {
   const personal = membership.kind === "personal";
   // KI-Einwilligung nur anbieten, wenn der Coach den Assistenten nutzt (Tarif + Aktivierung)
   const supabase = await createClient();
+  const passkeyEnabled = (await supabase.rpc("passkey_login_enabled")).data === true;
   const aiOffered = !personal && aiStatus().available && (await loadOrgFeatures(membership.organizationId)).has("ai_assistant")
     && Boolean((await supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle()).data?.enabled);
   const aiConsented = aiOffered && profile ? Boolean((await supabase.from("consent_records").select("id, consent_documents!inner(kind)")
@@ -56,6 +58,7 @@ export default async function ClientSettingsPage() {
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><MfaPanel /></CardBody></Card>
+      {passkeyEnabled && <Card id="passkeys"><CardHeader title={t("auth.passkey.title")} /><CardBody><PasskeyPanel /></CardBody></Card>}
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
       {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}
     </div>

@@ -63,7 +63,7 @@ async function login(ctx, as) {
   await page.goto("/login");
   await page.getByLabel("E-Mail-Adresse").fill(ACCOUNTS[as].email);
   await page.getByLabel("Passwort").fill(ACCOUNTS[as].password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByRole("button", { name: "Anmelden", exact: true }).click();
   await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 20_000 });
   await page.close();
 }

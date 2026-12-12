@@ -312,8 +312,23 @@ export const helpEn: HelpTexts = {
         "Open “Settings” from the menu.",
         "Change your name, language (Deutsch, English, Türkçe), light or dark design and units. Tap “Save”.",
         "Under “Notifications” you choose what you hear about by email or push. Quiet hours are possible too.",
-        "Under “Security” you turn on sign-in with a second factor (app code).",
+        "Under “Security” you turn on sign-in with a second factor (app code). Under “Passkeys” you set up sign-in with Face ID or fingerprint.",
         "Here you also find your ID (A1-…), which a coach needs to add you.",
+      ],
+    },
+    "face-id-anmeldung": {
+      title: "Sign in with Face ID or fingerprint",
+      summary: "Sign in without a password: with a passkey via Face ID, Touch ID, fingerprint or Windows Hello.",
+      steps: [
+        "Sign in once as usual with email and password.",
+        "Open “Settings” and under “Passkeys (Face ID / fingerprint)” tap “Add a passkey on this device”.",
+        "Confirm with Face ID, your fingerprint or the device PIN. The passkey appears in the list.",
+        "Next time, tap “Sign in with Face ID / passkey” on the sign-in page. On iPhone the email field also suggests the passkey.",
+      ],
+      tips: [
+        "Set up a separate passkey on each device. With iCloud Keychain or Google sync it is often available on your other devices too.",
+        "If you have 2FA enabled, we still ask for the code afterwards.",
+        "Lost your device? Remove the passkey in your settings. Your password keeps working.",
       ],
     },
     "daten-und-datenschutz": {
@@ -359,7 +374,21 @@ export const helpEn: HelpTexts = {
         "Under organisation, enter company name, address and tax number. They appear on invoices and contracts.",
         "Choose an accent colour for your client app.",
         "Under “Menu order” you sort the menu the way you need it.",
-        "Under “Security”, turn on sign-in with a second factor. This protects your clients' data.",
+        "Under “Security”, turn on sign-in with a second factor. This protects your clients' data. Under “Passkeys” you can sign in with Face ID or fingerprint from now on.",
+      ],
+    },
+    "face-id-anmeldung-coach": {
+      title: "Sign in with Face ID or fingerprint",
+      summary: "Passkeys replace the password, for you and for your clients.",
+      steps: [
+        "Open “Settings” and under “Passkeys (Face ID / fingerprint)” tap “Add a passkey on this device”.",
+        "Confirm with Face ID, your fingerprint, Windows Hello or the device PIN.",
+        "From then on, use “Sign in with Face ID / passkey” on the sign-in page.",
+        "Your clients set up their passkey the same way in the settings of their app.",
+      ],
+      tips: [
+        "A passkey only replaces the password. With 2FA enabled, the code is still required.",
+        "Fingerprints and faces never leave the device. Only a public key is stored.",
       ],
     },
     "team-und-rechte": {

@@ -316,8 +316,23 @@ export const helpDe: HelpTexts = {
         "Öffne über das Menü „Einstellungen“.",
         "Ändere Name, Sprache (Deutsch, English, Türkçe), helles oder dunkles Design und Einheiten. Tippe auf „Speichern“.",
         "Unter „Benachrichtigungen“ legst du fest, worüber du per E-Mail oder Push informiert wirst. Auch Ruhezeiten sind möglich.",
-        "Unter „Sicherheit“ schaltest du die Anmeldung mit zweitem Faktor (App-Code) ein.",
+        "Unter „Sicherheit“ schaltest du die Anmeldung mit zweitem Faktor (App-Code) ein. Unter „Passkeys“ richtest du die Anmeldung mit Face ID oder Fingerabdruck ein.",
         "Hier findest du auch deine Kennung (A1-…), die ein Coach zur Übernahme braucht.",
+      ],
+    },
+    "face-id-anmeldung": {
+      title: "Mit Face ID oder Fingerabdruck anmelden",
+      summary: "Melde dich ohne Passwort an: mit einem Passkey über Face ID, Touch ID, Fingerabdruck oder Windows Hello.",
+      steps: [
+        "Melde dich einmal wie gewohnt mit E-Mail und Passwort an.",
+        "Öffne „Einstellungen“ und tippe unter „Passkeys (Face ID / Fingerabdruck)“ auf „Passkey auf diesem Gerät hinzufügen“.",
+        "Bestätige mit Face ID, Fingerabdruck oder der Geräte-PIN. Der Passkey erscheint in der Liste.",
+        "Beim nächsten Mal tippst du auf der Anmeldeseite auf „Mit Face ID / Passkey anmelden“. Auf dem iPhone schlägt dir auch das E-Mail-Feld den Passkey vor.",
+      ],
+      tips: [
+        "Richte auf jedem Gerät einen eigenen Passkey ein. Über die iCloud-Schlüsselbund- oder Google-Synchronisierung steht er oft auch auf deinen anderen Geräten bereit.",
+        "Hast du 2FA eingeschaltet, fragen wir danach weiterhin den Code ab.",
+        "Gerät verloren? Entferne den Passkey in den Einstellungen. Dein Passwort funktioniert weiterhin.",
       ],
     },
     "daten-und-datenschutz": {
@@ -364,7 +379,21 @@ export const helpDe: HelpTexts = {
         "Trage unter Organisation Firmenname, Adresse und Steuernummer ein. Sie erscheinen auf Rechnungen und Verträgen.",
         "Wähle eine Akzentfarbe für deine Kunden-App.",
         "Unter „Menü-Reihenfolge“ sortierst du das Menü so, wie du es brauchst.",
-        "Schalte unter „Sicherheit“ die Anmeldung mit zweitem Faktor ein. Das schützt die Daten deiner Kunden.",
+        "Schalte unter „Sicherheit“ die Anmeldung mit zweitem Faktor ein. Das schützt die Daten deiner Kunden. Unter „Passkeys“ meldest du dich künftig mit Face ID oder Fingerabdruck an.",
+      ],
+    },
+    "face-id-anmeldung-coach": {
+      title: "Mit Face ID oder Fingerabdruck anmelden",
+      summary: "Passkeys ersetzen das Passwort, für dich und für deine Kunden.",
+      steps: [
+        "Öffne „Einstellungen“ und tippe unter „Passkeys (Face ID / Fingerabdruck)“ auf „Passkey auf diesem Gerät hinzufügen“.",
+        "Bestätige mit Face ID, Fingerabdruck, Windows Hello oder der Geräte-PIN.",
+        "Melde dich danach auf der Anmeldeseite mit „Mit Face ID / Passkey anmelden“ an.",
+        "Deine Kunden richten ihren Passkey genauso in den Einstellungen ihrer App ein.",
+      ],
+      tips: [
+        "Ein Passkey ersetzt nur das Passwort. Mit eingeschalteter 2FA wird der Code weiterhin abgefragt.",
+        "Fingerabdruck und Gesicht verlassen nie das Gerät. Gespeichert wird nur ein öffentlicher Schlüssel.",
       ],
     },
     "team-und-rechte": {

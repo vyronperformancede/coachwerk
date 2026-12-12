@@ -12,7 +12,7 @@ test("Super-Admin vergibt Enterprise ohne Stripe, Coach sieht die Freischaltung"
   await page.goto("/login");
   await page.getByLabel("E-Mail-Adresse").fill(sa.email);
   await page.getByLabel("Passwort").fill(sa.password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByRole("button", { name: "Anmelden", exact: true }).click();
   await page.getByLabel("Bestätigungscode").fill(sa.totp());
   await page.getByRole("button", { name: "Bestätigen" }).click();
   // Plattform-Admin ohne eigene Organisation landet nach der Anmeldung im Super-Admin-Bereich, nicht im Onboarding

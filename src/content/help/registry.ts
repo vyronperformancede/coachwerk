@@ -54,12 +54,14 @@ export const helpArticles = [
   { slug: "abo-verwalten", area: "selbst-tracker", group: "self-account", shot: desktop("self", "/kunde/abo"), appPaths: ["/kunde/abo"] },
   { slug: "freunde-empfehlen", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/empfehlen"), appPaths: ["/kunde/empfehlen"] },
   { slug: "einstellungen-kunde", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen"), appPaths: ["/kunde/einstellungen", "/kunde/benachrichtigungen"] },
+  { slug: "face-id-anmeldung", area: "selbst-tracker", group: "self-account", shot: mobile("guest", "/login") },
   { slug: "daten-und-datenschutz", area: "selbst-tracker", group: "self-account" },
 
   // ── Coaches ────────────────────────────────────────────────────
   { slug: "coach-loslegen", area: "coach", group: "coach-start", shot: desktop("coach", "/app"), appPaths: ["/app"] },
   { slug: "tarif-und-abo", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen/abo"), appPaths: ["/app/einstellungen/abo"] },
   { slug: "einstellungen-coach", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen"), appPaths: ["/app/einstellungen", "/app/benachrichtigungen"] },
+  { slug: "face-id-anmeldung-coach", area: "coach", group: "coach-start", shot: mobile("guest", "/login") },
   { slug: "team-und-rechte", area: "coach", group: "coach-start", shot: desktop("coach", "/app/team"), appPaths: ["/app/team"] },
   { slug: "kunde-anlegen", area: "coach", group: "coach-clients", shot: desktop("coach", "/app/kunden/neu"), appPaths: ["/app/kunden/neu"] },
   { slug: "kundenakte", area: "coach", group: "coach-clients", shot: desktop("coach", "/app/kunden/{client}"), appPaths: ["/app/kunden", "/app/kunden/felder"] },

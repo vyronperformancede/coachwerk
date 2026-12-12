@@ -5228,6 +5228,9 @@ isOneToOne: false
 "org_report":
 { Args: { "p_from": string,"p_org": string,"p_to": string }; Returns: Json
                            },
+"passkey_login_enabled":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "payment_stats":
 { Args: { "p_from": string,"p_org": string,"p_to": string }; Returns: Json
                            },
