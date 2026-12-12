@@ -130,6 +130,7 @@ export const helpEn: HelpTexts = {
         "Tap “Nutrition” at the bottom.",
         "Choose a meal, for example breakfast, and tap “Add”.",
         "Search for the food or tap “Scan barcode” and point the camera at the barcode.",
+        "If it is not in your foods yet, tap “Search the food database for …” (or press Enter) and pick a product.",
         "Enter the amount, for example in grams or as a portion.",
         "At the top you see how many calories and nutrients you have today.",
         "Log your water too. One tap on “+250 ml” is enough.",
