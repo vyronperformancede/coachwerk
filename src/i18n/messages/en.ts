@@ -2616,6 +2616,7 @@ export const en: Messages = {
     },
     featuresFrom: { basic: "From Basic", plus: "From Plus", premium: "With Premium" },
     featuresComparePlans: "Compare plans and prices",
+    featureVideo: { play: "Watch video", note: "Short silent video, recorded with sample data." },
     statusNote: "{product} is in development. Modules are being released step by step.",
     pricingTitle: "Plans", pricingNote: "Prices are being finalised and will be published here once approved.",
     perMonth: "per month", priceTbd: "Price to follow", upToClients: "Up to {count} active clients",

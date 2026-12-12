@@ -1,0 +1,77 @@
+// Abläufe der Funktionsvideos. Ziele werden über href/Attribute gewählt, damit dieselben Schritte in jeder Sprache laufen.
+// id = <weg>-<funktion>; die Funktion entspricht den Karten der Startseite (marketing.features / marketing.featuresSelf).
+import { existsSync, readFileSync } from "node:fs";
+import { createClient } from "@supabase/supabase-js";
+
+if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
+
+/** Heutige Gewohnheits-Einträge des Selbst-Trackers löschen, damit jede Sprache denselben Ablauf zeigt (nur lokal). */
+async function resetHabits() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const users = (await sb.auth.admin.listUsers()).data.users;
+  const uid = users.find((u) => u.email === cfg.self.email)?.id;
+  const client = (await sb.from("clients").select("id").eq("user_id", uid).single()).data;
+  await sb.from("habit_logs").delete().eq("client_id", client.id).eq("log_date", new Date().toISOString().slice(0, 10));
+}
+
+export const CLIPS = [
+  // ---- Coaches (Desktop) ----
+  { id: "coach-clients", feature: "clients", as: "coach", device: "desktop", start: "/app/kunden", steps: [
+    { hover: true, target: 'main a[href="/app/kunden/neu"]' }, { wait: 500 },
+    { tap: true, nav: true, from: "/app/kunden", target: 'main a[href="/app/kunden/{client}"]' }, { wait: 900 },
+    { scroll: 520, ms: 2200 }, { wait: 900 }, { scroll: -260, ms: 1400 },
+  ] },
+  { id: "coach-training", feature: "training", as: "coach", device: "desktop", start: "/app/training", steps: [
+    { tap: true, nav: true, from: "/app/training", target: 'main a[href^="/app/training/"][href*="-"]' }, { wait: 900 },
+    { scroll: 560, ms: 2400 }, { wait: 800 }, { scroll: 560, ms: 2400 },
+  ] },
+  { id: "coach-checkins", feature: "checkins", as: "coach", device: "desktop", start: "/app/check-ins", steps: [
+    { hover: true, target: 'main a[href="/app/check-ins?f=submitted"]' }, { wait: 300 },
+    { tap: true, nav: true, from: "/app/check-ins", target: 'main a[href^="/app/check-ins/"][href*="-"]' }, { wait: 900 },
+    { scroll: 520, ms: 2200 }, { wait: 800 }, { scroll: 520, ms: 2200 },
+  ] },
+  { id: "coach-progress", feature: "progress", as: "coach", device: "desktop", start: "/app/kunden/{client}/fortschritt", steps: [
+    { scroll: 260, ms: 1400 }, { wait: 400 },
+    { tap: true, target: 'main a[href*="metric=waist"]' }, { wait: 1600 },
+    { tap: true, target: 'main a[href*="metric=steps"]' }, { wait: 1400 },
+    { scroll: 400, ms: 1800 },
+  ] },
+  { id: "coach-nutrition", feature: "nutrition", as: "coach", device: "desktop", start: "/app/ernaehrung", steps: [
+    { tap: true, nav: true, from: "/app/ernaehrung", target: 'main a[href^="/app/ernaehrung/"][href*="-"]' }, { wait: 900 },
+    { scroll: 520, ms: 2200 }, { wait: 800 }, { scroll: 520, ms: 2200 },
+  ] },
+  { id: "coach-privacy", feature: "privacy", as: "coach", device: "desktop", start: "/app/datenschutz", steps: [
+    { scroll: 400, ms: 2000 }, { wait: 600 },
+    { tap: true, nav: true, from: "/app/datenschutz", target: 'aside a[href="/app/team"]' }, { wait: 900 },
+    { scroll: 400, ms: 2000 },
+  ] },
+  // ---- Selbst-Tracker (Smartphone) ----
+  { id: "self-training", feature: "training", as: "self", device: "mobile", start: "/kunde/training", steps: [
+    { scroll: 240, ms: 1400 }, { wait: 300 },
+    { tap: true, nav: true, from: "/kunde/training", target: 'main a[href^="/kunde/training/verlauf/"]' }, { wait: 900 },
+    { scroll: 500, ms: 2200 }, { wait: 600 }, { scroll: 500, ms: 2200 },
+  ] },
+  { id: "self-progress", feature: "progress", as: "self", device: "mobile", start: "/kunde/fortschritt", steps: [
+    { scroll: 330, ms: 1600 }, { wait: 400 },
+    { tap: true, target: 'main a[href*="metric=waist"]' }, { wait: 1500 },
+    { tap: true, target: 'main a[href*="metric=steps"]' }, { wait: 1500 },
+    { scroll: 500, ms: 2000 },
+  ] },
+  { id: "self-habits", feature: "habits", as: "self", device: "mobile", start: "/kunde/gewohnheiten", prepare: resetHabits, steps: [
+    { tap: true, target: 'main button[aria-pressed="false"]' }, { wait: 1200 },
+    { tap: true, target: 'main button[aria-pressed="false"]' }, { wait: 1200 },
+    { scroll: 300, ms: 1600 },
+  ] },
+  { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", steps: [
+    { scroll: 420, ms: 1800 }, { wait: 400 },
+    { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
+    { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
+    { scroll: -420, ms: 1800 },
+  ] },
+  { id: "self-coachFinder", feature: "coachFinder", as: "self", device: "mobile", start: "/kunde/coach-finden", steps: [
+    { wait: 600 },
+    { tap: true, nav: true, from: "/kunde/coach-finden", target: 'main a[href^="/kunde/coach-finden/"]' }, { wait: 900 },
+    { scroll: 520, ms: 2200 }, { wait: 600 }, { scroll: 520, ms: 2200 },
+  ] },
+];

@@ -2620,6 +2620,7 @@ export const tr: Messages = {
     },
     featuresFrom: { basic: "Basic'ten itibaren", plus: "Plus'tan itibaren", premium: "Premium ile" },
     featuresComparePlans: "Paketleri ve fiyatları karşılaştır",
+    featureVideo: { play: "Videoyu izle", note: "Sessiz kısa video, örnek verilerle kaydedildi." },
     statusNote: "{product} geliştirilme aşamasında. Modüller adım adım yayınlanıyor.",
     pricingTitle: "Paketler", pricingNote: "Fiyatlar kesinleştiriliyor ve onaylandıktan sonra burada yayınlanacak.",
     perMonth: "aylık", priceTbd: "Fiyat yakında", upToClients: "{count} aktif danışana kadar",
