@@ -9,7 +9,8 @@ function buildCsp(nonce: string) {
   const supabaseWs = supabase.replace(/^http/, "ws");
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
+    // 'wasm-unsafe-eval': Barcode-Scanner (ZXing-WebAssembly, selbst gehostet) – erlaubt nur WASM-Kompilierung, kein eval()
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""}`,
     // Inline-Style-Attribute (dynamische Breiten, Markenfarbe) erfordern 'unsafe-inline' für Styles
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' blob: data: ${supabase}`,

@@ -141,8 +141,11 @@ export const helpDe: HelpTexts = {
         "Wähle eine Portion wie „1 EL (10 g)“ oder „Gramm“, stell die Anzahl mit Minus und Plus ein und tippe auf „Zu Frühstück hinzufügen“.",
         "Einen Eintrag änderst du, indem du ihn antippst. So kannst du Menge, Portion oder Mahlzeit anpassen.",
         "Trage auch dein Wasser ein. Ein Tipp auf „+250 ml“ genügt.",
+        "Barcode scannen: Tippe im Hinzufügen-Fenster auf das Barcode-Symbol und erlaube die Kamera. Das klappt auch auf dem iPhone. Halte den Strichcode in den goldenen Rahmen, er wird automatisch erkannt.",
+        "Wochenauswertung: Tippe oben auf das Diagramm-Symbol. Du siehst deine Kalorien je Tag, den Durchschnitt, die Verteilung von Protein, Kohlenhydraten und Fett, Ballaststoffe, Zucker, Salz, Wasser und deine häufigsten Lebensmittel.",
       ],
       tips: [
+        "Erlaubst du die Kamera nicht, kannst du die Ziffern unter dem Strichcode auch von Hand eingeben.",
         "Unter „Zuletzt“, „Favoriten“, „Meine“ und „Vorlagen“ findest du schnell, was du oft isst.",
         "„Nur Kalorien eintragen“ hilft, wenn du zum Beispiel im Restaurant isst und nur die Kalorien kennst.",
         "Mit „Frühstück von gestern“ übernimmst du eine ganze Mahlzeit vom Vortag.",

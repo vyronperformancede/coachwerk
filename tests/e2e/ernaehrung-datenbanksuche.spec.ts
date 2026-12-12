@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import { clientFor, coachWithOrg, login, service } from "./fixtures";
 
 /**
@@ -168,4 +169,88 @@ test("Markenprodukte aus dem lokalen Auszug erscheinen beim Tippen und per Barco
   await page.getByRole("dialog").getByLabel("Lebensmittel suchen …").fill("40000000801");
   await page.getByRole("dialog").getByRole("button", { name: "Barcode suchen" }).click();
   await expect(page.getByRole("dialog").getByText("Prüfmüsli Beere")).toBeVisible();
+});
+
+/** EAN-13 mit Prüfziffer aus 12 Ziffern. */
+function ean13(base12: string) {
+  const sum = [...base12].reduce((s, d, i) => s + Number(d) * (i % 2 ? 3 : 1), 0);
+  return base12 + ((10 - (sum % 10)) % 10);
+}
+
+test("Barcode-Scanner erkennt EAN-13 per Kamera ohne nativen BarcodeDetector (wie auf dem iPhone)", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile");
+  const code = ean13("400000000802");
+  const { error } = await service().from("brand_foods").upsert([
+    { barcode: code, name: "Scanmüsli Nuss", brand: "Prüfhof", unit: "g", kcal: 400, protein_g: 10, carbs_g: 60, fat_g: 12, fiber_g: 7, serving_size: 50, serving_label: "1 Schale (50 g)", sold_de: true, sold_tr: false, scans: 5 },
+  ]);
+  expect(error).toBeNull();
+  // Kamera simulieren: Canvas mit gezeichnetem EAN-13 als Videostream; nativen BarcodeDetector entfernen (Safari hat keinen)
+  await page.addInitScript((digits: string) => {
+    delete (window as unknown as { BarcodeDetector?: unknown }).BarcodeDetector;
+    const L = ["0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011", "0110111", "0001011"];
+    const G = ["0100111", "0110011", "0011011", "0100001", "0011101", "0111001", "0000101", "0010001", "0001001", "0010111"];
+    const R = L.map((p) => [...p].map((b) => (b === "0" ? "1" : "0")).join(""));
+    const PAR = ["LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL", "LGGLGL"];
+    const d = [...digits].map(Number);
+    let bits = "101";
+    for (let i = 1; i <= 6; i++) bits += (PAR[d[0]][i - 1] === "L" ? L : G)[d[i]];
+    bits += "01010";
+    for (let i = 7; i <= 12; i++) bits += R[d[i]];
+    bits += "101";
+    navigator.mediaDevices.getUserMedia = async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 640; canvas.height = 360;
+      const ctx = canvas.getContext("2d")!;
+      const draw = () => {
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 640, 360);
+        ctx.fillStyle = "#000";
+        const w = 4, x0 = (640 - bits.length * w) / 2;
+        [...bits].forEach((b, i) => { if (b === "1") ctx.fillRect(x0 + i * w, 80, w, 200); });
+      };
+      draw();
+      setInterval(draw, 100);
+      return canvas.captureStream(10);
+    };
+  }, code);
+  const { orgId, memberId } = await coachWithOrg("scan-zxing");
+  const { user } = await clientFor(orgId, memberId, "Sina", "Scan");
+  await login(page, user.email, user.password);
+  await page.goto("/kunde/ernaehrung");
+  await page.getByTestId("slot-breakfast").getByRole("button", { name: /Zu Frühstück hinzufügen/ }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Barcode scannen" }).click();
+  await expect(dialog.getByTestId("scanner-video")).toBeVisible();
+  if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/scanner.png` });
+  // ZXing-WebAssembly erkennt den Code, das Produkt öffnet sich in der Portionsauswahl
+  await expect(dialog.getByText("Scanmüsli Nuss")).toBeVisible({ timeout: 20_000 });
+  await dialog.getByRole("button", { name: "Zu Frühstück hinzufügen" }).click();
+  await expect(page.getByTestId("slot-breakfast").getByText("Scanmüsli Nuss")).toBeVisible();
+});
+
+test("Wochenauswertung zeigt Durchschnitt, Makros, Nährstoffe und häufigste Lebensmittel", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile");
+  const { orgId, memberId } = await coachWithOrg("week-analysis");
+  const { user, id: clientId } = await clientFor(orgId, memberId, "Wanda", "Woche");
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+  const rows = [1, 2].map(() => ({
+    id: crypto.randomUUID(), organization_id: orgId, client_id: clientId, log_date: today, slot: "breakfast", name: "Wochenhafer",
+    amount: 100, unit: "g", kcal: 400, protein_g: 20, carbs_g: 60, fat_g: 8, fiber_g: 10,
+  }));
+  expect((await service().from("nutrition_logs").insert(rows)).error).toBeNull();
+  expect((await service().from("water_logs").upsert({ client_id: clientId, organization_id: orgId, log_date: today, ml: 2500 })).error).toBeNull();
+  await login(page, user.email, user.password);
+  await page.goto("/kunde/ernaehrung");
+  await page.getByRole("link", { name: "Wochenauswertung" }).first().click();
+  await expect(page.getByRole("heading", { name: "Diese Woche" })).toBeVisible();
+  await expect(page.getByTestId("week-summary")).toContainText("Ø 800 kcal/Tag");
+  await expect(page.getByTestId("week-summary")).toContainText("1 von 7 Tagen eingetragen");
+  await expect(page.getByTestId("week-fiber")).toHaveText("20 g");
+  await expect(page.getByTestId("week-water")).toHaveText("2,5 l");
+  await expect(page.getByTestId("week-macros")).toContainText("%");
+  await expect(page.getByTestId("week-top")).toContainText("Wochenhafer 2×");
+  if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/woche.png`, fullPage: true });
+  // Barrierefreiheit und kein seitliches Scrollen auf dem Handy
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(result.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 });

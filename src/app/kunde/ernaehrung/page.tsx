@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { loadOrgFeatures } from "@/server/billing";
 import Link from "next/link";
-import { Settings, ShoppingCart } from "lucide-react";
+import { BarChart3, Settings, ShoppingCart } from "lucide-react";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -85,6 +85,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold tracking-tight">{t("diary.title")}</h1>
         <div className="flex gap-1">
+          <Link href={`/kunde/ernaehrung/woche?date=${date}`} className={buttonClasses("ghost", "sm")} aria-label={t("diary2.weekLink")}><BarChart3 className="size-4" aria-hidden /></Link>
           <Link href="/kunde/ernaehrung/einkaufsliste" className={buttonClasses("ghost", "sm")} aria-label={t("diary.shoppingList")}><ShoppingCart className="size-4" aria-hidden /></Link>
           <Link href="/kunde/ernaehrung/einstellungen" className={buttonClasses("ghost", "sm")} aria-label={t("diary.settings")}><Settings className="size-4" aria-hidden /></Link>
         </div>
