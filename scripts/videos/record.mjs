@@ -25,7 +25,8 @@ const LOCALES = arg("locales") ?? ["de", "en", "tr"];
 
 const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const lena = (await admin.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
-const fill = (p) => p.replaceAll("{client}", lena.id);
+const space = (await admin.from("community_spaces").select("id").eq("organization_id", cfg.demoOrg).eq("name", "Alle Kunden").maybeSingle()).data;
+const fill = (p) => p.replaceAll("{client}", lena.id).replace("{space}", space?.id ?? "");
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },

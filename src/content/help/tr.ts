@@ -329,7 +329,7 @@ export const helpTr: HelpTexts = {
         "Haftalık raporlar ve değerlendirmeler: koçundan özetler ve testler.",
         "Takvim: randevuları gör ve sunuluyorsa kendin ayırt.",
         "Belgeler ve kurslar: kılavuzlar, videolar ve öğrenme programları.",
-        "Gruplar, topluluk ve meydan okumalar: diğer danışanlarla birlikte.",
+        "Gruplar, topluluk ve meydan okumalar: diğer danışanlarla birlikte. Toplulukta fotoğraf ve video da paylaşabilirsin.",
         "Sözleşme ve ödemeler: anlaşman ve faturaların.",
       ],
       tips: ["Yalnızca koçunun kullandığı alanları görürsün."],
@@ -661,6 +661,21 @@ export const helpTr: HelpTexts = {
         "„Ayarlar ve hazır metinler“ altında sık yazdığın metinleri kaydedersin.",
       ],
     },
+    "rundnachrichten": {
+      title: "Toplu mesajlar",
+      summary: "Tüm danışanlara veya bir gruba tek mesaj, hemen ya da planlı.",
+      steps: [
+        "„Mesajlar“ı aç ve „Toplu mesaj“a dokun.",
+        "Mesajını yaz. İlk ad yer tutucusuyla (alanın altındaki ipucuna bak) her danışana kişisel olarak hitap edersin.",
+        "Alıcıları seç: tüm danışanların veya bir grup.",
+        "„Hemen gönder“ veya tarih ve saatle „Zamanlanmış“ seç.",
+        "Geçmişte mesajın kaç danışana ulaştığını görürsün. Planlanmış mesajları iptal edebilirsin.",
+      ],
+      tips: [
+        "Her danışan mesajı kendi sohbetinde kişisel mesaj olarak alır ve diğer alıcıları görmez.",
+        "Yalnızca uygulama erişimi olan ve senin çalıştığın danışanlar alır.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videolar ve video analizi",
       summary: "Tekniği çizimler, açılar ve sesli yorumlarla kontrol et.",
@@ -678,10 +693,11 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Topluluk“u aç ve kurallarıyla alanlar oluştur.",
         "Danışanlar paylaşır, yorum yapar ve anketlerde oy verir. Sen yönetebilirsin.",
+        "„Fotoğraf veya video ekle“ ile bir gönderiye en fazla 4 görsel veya video eklersin. Danışanlar da bunu yapabilir.",
         "„Meydan okumalar“ı aç ve „Yeni meydan okuma“ya dokun, örneğin adım veya antrenman.",
         "Danışanlar anonim bir sıralama görür ve rozet kazanır.",
       ],
-      tips: ["Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir."],
+      tips: ["Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir.", "Bir gönderiyi gizlersen fotoğrafları ve videoları da başkalarına görünmez olur."],
     },
     "aufgaben-und-bibliothek": {
       title: "Görevler ve kütüphane",
