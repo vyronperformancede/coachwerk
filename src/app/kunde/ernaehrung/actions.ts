@@ -6,7 +6,8 @@ import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import { loadRecipeRefs, toFoodRef, type ItemRef } from "@/server/nutrition";
 import { getLocale } from "@/i18n/server";
-import { offProductByBarcode } from "@/server/open-food-facts";
+import { offProductByBarcode, offSearch } from "@/server/open-food-facts";
+import type { OffFood } from "@/lib/nutrition/open-food-facts";
 import { nutrientsFor } from "@/lib/nutrition/calc";
 import { rateLimit } from "@/lib/rate-limit";
 import { foodFormSchema, logEntrySchema, MEAL_SLOTS } from "@/lib/validation/nutrition";
@@ -48,6 +49,19 @@ export async function searchClientItemsAction(query: string): Promise<ItemRef[]>
     supabase.from("recipes").select("id").eq("organization_id", membership.organizationId).is("archived_at", null).ilike("name", `%${q}%`).limit(10),
   ]);
   return [...(await loadRecipeRefs((r ?? []).map((x) => x.id))).values(), ...(f ?? []).map(toFoodRef)];
+}
+
+/**
+ * Suche in Open Food Facts für Kunden und Selbst-Tracker (deren Organisation hat oft keine eigenen Lebensmittel).
+ * Nur auf ausdrücklichen Wunsch (Button/Enter), nicht beim Tippen: Open Food Facts erlaubt nur ca. 10 Suchen pro Minute
+ * und IP. Übertragen wird nur der Suchbegriff. Die Nährwerte werden bei der Auswahl per Barcode erneut serverseitig geladen.
+ */
+export async function searchOffClientAction(query: string): Promise<{ ok: true; items: OffFood[] } | { ok: false; error: string }> {
+  const { user } = await requireClient();
+  if (!rateLimit(`offsearch:${user.id}`, 6, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const res = await offSearch(query, await getLocale());
+  if (!res.ok) return { ok: false, error: res.error === "disabled" ? "nutrition.offDisabled" : "nutrition.offUnreachable" };
+  return { ok: true, items: res.data.filter((f) => f.kcal !== null).slice(0, 20) };
 }
 
 /** Nährwerte werden serverseitig aus der Quelle berechnet – nie vom Browser übernommen. */

@@ -134,6 +134,7 @@ export const helpDe: HelpTexts = {
         "Tippe unten auf „Ernährung“.",
         "Wähle eine Mahlzeit, zum Beispiel Frühstück, und tippe auf „Hinzufügen“.",
         "Suche das Lebensmittel oder tippe auf „Barcode scannen“ und halte die Kamera auf den Strichcode.",
+        "Steht es noch nicht in deinen Lebensmitteln, tippe auf „… in der Lebensmitteldatenbank suchen“ (oder Enter) und wähle ein Produkt.",
         "Gib die Menge ein, zum Beispiel in Gramm oder als Portion.",
         "Oben siehst du, wie viele Kalorien und Nährwerte du heute schon hast.",
         "Trage auch dein Wasser ein. Ein Tipp auf „+250 ml“ genügt.",

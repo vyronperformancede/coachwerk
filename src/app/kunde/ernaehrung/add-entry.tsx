@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
-import { ScanBarcode, Star, X } from "lucide-react";
+import { Globe, ScanBarcode, Star, X } from "lucide-react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,8 @@ import { cn } from "@/components/ui/cn";
 import { initialState } from "@/lib/action-state";
 import { itemNutrients, type ItemRef } from "@/lib/nutrition/plan";
 import type { MealSlot } from "@/lib/validation/nutrition";
-import { createOwnFoodAction, lookupBarcodeAction, searchClientItemsAction } from "./actions";
+import type { OffFood } from "@/lib/nutrition/open-food-facts";
+import { createOwnFoodAction, lookupBarcodeAction, searchClientItemsAction, searchOffClientAction } from "./actions";
 
 type Mode = "search" | "scan" | "own";
 
@@ -29,6 +30,7 @@ export function AddEntryDialog({ open, slot, onClose, onAdd, hideCalories, favor
   const [mode, setMode] = useState<Mode>("search");
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<ItemRef[]>([]);
+  const [offHits, setOffHits] = useState<OffFood[] | null>(null);
   const [selected, setSelected] = useState<ItemRef | null>(null);
   const [amount, setAmount] = useState("100");
   const [unit, setUnit] = useState<"g" | "ml" | "serving">("g");
@@ -55,13 +57,27 @@ export function AddEntryDialog({ open, slot, onClose, onAdd, hideCalories, favor
     else { setUnit(item.unit); setAmount(String(item.serving_size ?? 100)); }
   };
 
-  const reset = () => { setSelected(null); setMode("search"); setQ(""); setMsg(null); };
+  const reset = () => { setSelected(null); setMode("search"); setQ(""); setMsg(null); setOffHits(null); };
   const close = () => { reset(); onClose(); };
   const lookup = (code: string) => start(async () => {
     setMsg(null);
     const r = await lookupBarcodeAction(code);
     if (r.ok) choose(r.item); else setMsg(r.error);
   });
+
+  const term = q.trim();
+  const isBarcode = /^[0-9]{6,14}$/.test(term);
+  const searchDb = () => {
+    if (isBarcode) { lookup(term); return; }
+    if (term.length < 2) return;
+    start(async () => {
+      setMsg(null);
+      try {
+        const r = await searchOffClientAction(term);
+        if (r.ok) setOffHits(r.items); else { setOffHits(null); setMsg(r.error); }
+      } catch { setMsg("diary.offline"); }
+    });
+  };
 
   const amountNum = Number(amount.replace(",", "."));
   const grams = selected?.kind === "food" ? (unit === "serving" ? (selected.serving_size ?? 0) * amountNum : amountNum) : amountNum;
@@ -124,11 +140,14 @@ export function AddEntryDialog({ open, slot, onClose, onAdd, hideCalories, favor
           {msg && <Alert tone="warning">{t(msg as MessageKey)}</Alert>}
           {mode === "search" && (
             <>
-              <label className="sr-only" htmlFor="diary-q">{t("diary.search")}</label>
-              <Input id="diary-q" type="search" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("diary.search")} />
+              <form role="search" onSubmit={(e) => { e.preventDefault(); searchDb(); }}>
+                <label className="sr-only" htmlFor="diary-q">{t("diary.search")}</label>
+                <Input id="diary-q" type="search" enterKeyHint="search" autoFocus value={q} onChange={(e) => { setQ(e.target.value); setOffHits(null); }} placeholder={t("diary.search")} />
+              </form>
               {!q && <p className="text-xs text-fg-3">{t("diary.favorites")} · {t("diary.recent")}</p>}
               <ul className="max-h-[50vh] overflow-y-auto" aria-busy={pending}>
-                {!pending && hits.length === 0 && <li className="p-3 text-sm text-fg-3">{t("nutrition.noFoods")}</li>}
+                {!pending && hits.length === 0 && !term && <li className="p-3 text-sm text-fg-3">{t("diary.emptyStart")}</li>}
+                {!pending && hits.length === 0 && term && offHits === null && <li className="p-3 text-sm text-fg-3">{t("diary.noOwnFoods")}</li>}
                 {hits.map((h) => (
                   <li key={`${h.kind}-${h.id}`}>
                     <button type="button" onClick={() => choose(h)} className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg px-3 text-left hover:bg-surface-2">
@@ -143,7 +162,28 @@ export function AddEntryDialog({ open, slot, onClose, onAdd, hideCalories, favor
                     </button>
                   </li>
                 ))}
+                {offHits !== null && (
+                  <li className="px-3 pb-1 pt-3 text-xs font-medium uppercase tracking-wide text-fg-3">{t("diary.dbResults")}</li>
+                )}
+                {offHits !== null && offHits.length === 0 && <li className="p-3 text-sm text-fg-3">{t("diary.dbNoResults")}</li>}
+                {offHits?.map((f) => (
+                  <li key={`off-${f.barcode}`}>
+                    <button type="button" disabled={pending} onClick={() => lookup(f.barcode)} className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg px-3 text-left hover:bg-surface-2 disabled:opacity-60">
+                      <span>
+                        <span className="block text-sm">{f.name}</span>
+                        <span className="block text-xs text-fg-3">{`${f.brand ? `${f.brand} · ` : ""}${f.kcal ?? "?"} kcal / 100 ${f.unit}`}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
               </ul>
+              {(isBarcode || term.length >= 2) && offHits === null && (
+                <Button type="button" variant={hits.length === 0 ? "primary" : "secondary"} className="w-full" loading={pending} onClick={searchDb}>
+                  {isBarcode ? <ScanBarcode className="size-4" aria-hidden /> : <Globe className="size-4" aria-hidden />}
+                  {isBarcode ? t("diary.barcodeLookup") : t("diary.searchDb", { q: term })}
+                </Button>
+              )}
+              {offHits !== null && <p className="text-xs text-fg-3">{t("nutrition.offAttribution")}</p>}
             </>
           )}
           {mode === "scan" && open && <Scanner onCode={lookup} pending={pending} />}
