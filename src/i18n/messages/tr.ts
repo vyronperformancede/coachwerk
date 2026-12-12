@@ -280,7 +280,7 @@ export const tr: Messages = {
       withdraw: "Geri çek",
       required: "Hizmeti kullanmak için gerekli – sonlandırmak için hesabının silinmesini talep et",
       draft: "Taslak – hukuki inceleme gerekli",
-      kind: { terms: "Kullanım koşulları", consumer_terms: "Bireysel kullanım koşulları", privacy: "Gizlilik politikası", health_data: "Sağlık verilerinin işlenmesi", progress_photos: "İlerleme fotoğrafları", marketing_photos: "Fotoğrafların pazarlamada kullanımı", ai_processing: "Yapay zekâ ile işleme", vialwerk_link: "Vialwerk bağlantısı", other: "Diğer onay" },
+      kind: { terms: "Kullanım koşulları", consumer_terms: "Bireysel kullanım koşulları", privacy: "Gizlilik politikası", health_data: "Sağlık verilerinin işlenmesi", progress_photos: "İlerleme fotoğrafları", marketing_photos: "Fotoğrafların pazarlamada kullanımı", ai_processing: "Yapay zekâ ile işleme", ai_lab_import: "Laboratuvar raporlarının yapay zekâ ile okunması", vialwerk_link: "Vialwerk bağlantısı", other: "Diğer onay" },
     },
     fullName: "Ad", orgName: "İşletme adı", legalName: "Resmî unvan", address: "Sokak ve numara", postalCode: "Posta kodu",
     city: "Şehir", vatId: "KDV numarası", accentColor: "Vurgu rengi (beyaz etiket)",
@@ -1522,6 +1522,7 @@ export const tr: Messages = {
       marketplace: "„Koç bul“ listesinde profil kartı (komisyonsuz)",
       lab_values: "Laboratuvar değerleri kaydı (isteğe bağlı, inceleme sonrası)",
       cycle_tracking: "Gönüllü döngü takibi (isteğe bağlı, inceleme sonrası)",
+      lab_ai: "Laboratuvar raporlarını yapay zekâ ile okuma (isteğe bağlı, inceleme sonrası)",
       ai_assistant: "Check-in'ler için yapay zekâ asistanı (taslaklar)",
     },
     banner: {

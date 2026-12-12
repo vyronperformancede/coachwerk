@@ -70,7 +70,7 @@ async function CoachPlans({ t, locale, visitor }: { t: T; locale: Locale; visito
   const storage = (p: (typeof plans)[number]) => (p.contact_sales || p.storage_mb == null ? t("site.pricing.unlimited") : `${formatNumber(p.storage_mb / 1024, locale, 1)} GB`);
   const text = (p: (typeof plans)[number]) => (STANDARD_TEXTS.has(p.key) ? t(`site.pricing.plans.${p.key}` as MessageKey) : p.description);
   // KI-Assistent erst zeigen, wenn ein öffentlicher Tarif ihn enthält (bis zur Freigabe kein Werbeversprechen)
-  const featureKeys = FEATURES.filter((f) => f !== "core" && (f !== "ai_assistant" || plans.some((p) => p.features.includes(f))));
+  const featureKeys = FEATURES.filter((f) => f !== "core" && ((f !== "ai_assistant" && f !== "lab_ai") || plans.some((p) => p.features.includes(f))));
   // Angemeldete Coaches: laufender Tarif wird markiert, höhere Tarife bieten ein Upgrade an
   const mine = visitor.plan;
   const running = mine && ["active", "past_due"].includes(mine.status) ? mine : null;

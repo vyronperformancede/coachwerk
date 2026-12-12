@@ -6,7 +6,7 @@
 
 export const AI_FEATURES = [
   "training_draft", "exercise_alternatives", "structure_notes", "summarize_checkins",
-  "summarize_training", "feedback_draft", "message_draft", "create_tasks", "info_material",
+  "summarize_training", "feedback_draft", "message_draft", "create_tasks", "info_material", "lab_import",
 ] as const;
 export type AiFeature = (typeof AI_FEATURES)[number];
 

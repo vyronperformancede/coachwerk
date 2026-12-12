@@ -469,7 +469,7 @@ export const de = {
       withdraw: "Widerrufen",
       required: "Für die Nutzung erforderlich – zum Beenden Kontolöschung beantragen",
       draft: "Entwurf – rechtlich zu prüfen",
-      kind: { terms: "AGB", consumer_terms: "Nutzungsbedingungen", privacy: "Datenschutzerklärung", health_data: "Verarbeitung von Gesundheitsdaten", progress_photos: "Fortschrittsfotos", marketing_photos: "Nutzung von Fotos für Marketing", ai_processing: "KI-Verarbeitung", vialwerk_link: "Verknüpfung mit Vialwerk", other: "Sonstige Einwilligung" },
+      kind: { terms: "AGB", consumer_terms: "Nutzungsbedingungen", privacy: "Datenschutzerklärung", health_data: "Verarbeitung von Gesundheitsdaten", progress_photos: "Fortschrittsfotos", marketing_photos: "Nutzung von Fotos für Marketing", ai_processing: "KI-Verarbeitung", ai_lab_import: "KI-Auslesen von Laborbefunden", vialwerk_link: "Verknüpfung mit Vialwerk", other: "Sonstige Einwilligung" },
     },
     fullName: "Name",
     orgName: "Unternehmensname",
@@ -1953,6 +1953,7 @@ export const de = {
       marketplace: "Steckbrief in „Coach finden“ (ohne Vermittlungsgebühr)",
       lab_values: "Laborwerte-Dokumentation (optional, nach Prüfung)",
       cycle_tracking: "Freiwilliger Zyklus-Tracker (optional, nach Prüfung)",
+      lab_ai: "Laborbefunde per KI auslesen (optional, nach Prüfung)",
       ai_assistant: "KI-Assistent für Check-ins (Entwürfe)",
     },
     banner: {
