@@ -172,7 +172,7 @@ for (const [k, list] of groups) {
     await ctx.addCookies([{ name: "cw_locale", value: locale, domain: host, path: "/" }]);
     mkdirSync(`.tmp/videos/rec/${locale}`, { recursive: true });
     for (const clip of list) {
-      if (clip.prepare) await clip.prepare();
+      if (clip.prepare) await clip.prepare(locale);
       const page = await ctx.newPage();
       await page.goto(fill(clip.start));
       await settle(page);

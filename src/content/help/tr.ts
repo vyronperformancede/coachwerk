@@ -679,6 +679,14 @@ export const helpTr: HelpTexts = {
         "Künyeni ve gizlilik politikanı ekle.",
         "Önizlemeye bak ve sayfayı yayınla.",
         "İletişim formundan gelen talepler doğrudan „Potansiyel danışanlar“a düşer.",
+        "Paketleri doğrudan sat: „Sözleşmeler“ → „Paketler“i aç, sabit fiyatlı bir paket seç ve „Web sitesinde çevrimiçi rezerve edilebilir“ kutusunu işaretle.",
+        "Önce „Ödemeler“ → „Ödeme ayarları“ altında kendi Stripe hesabını bağla. Para doğrudan sana gelir.",
+        "Ardından web sitende „Hemen rezervasyon yap“ görünür. Adaylar sözleşme metnini görür, öder ve hemen hesaplarına bir bağlantı alır.",
+        "Danışan, aktif sözleşme, ödeme ve davet otomatik oluşur. Bir bildirim alırsın; rezervasyon „Ödemeler“ → „Çevrimiçi rezervasyonlar“ altında görünür.",
+      ],
+      tips: [
+        "Aylık, üç aylık veya yıllık paketlerde Stripe otomatik olarak tahsil etmeye devam eder. Sözleşmeyi feshedersen veya sonlandırırsan tahsilat da durur.",
+        "Sözleşme metnini ve cayma bildirimini hukuken kontrol ettir. Bunları pakete sözleşme şablonu olarak ekle.",
       ],
     },
     "steckbrief-und-anfragen": {

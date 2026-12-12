@@ -679,6 +679,14 @@ export const helpEn: HelpTexts = {
         "Add your legal notice and privacy policy.",
         "Look at the preview and publish the page.",
         "Enquiries from the contact form go straight to “Leads”.",
+        "Sell packages directly: open “Contracts” → “Packages”, choose a package with a fixed price and tick “Bookable online on the website”.",
+        "First connect your own Stripe account under “Payments” → “Payment settings”. The money goes straight to you.",
+        "“Book now” then appears on your website. Prospects see the contract text, pay and get a link to their account right away.",
+        "Client, active contract, payment and invitation are created automatically. You get a notification, and the booking is listed under “Payments” → “Online bookings”.",
+      ],
+      tips: [
+        "For monthly, quarterly or yearly packages Stripe keeps charging automatically. If you cancel or end the contract, the charges stop too.",
+        "Have your contract text and withdrawal notice checked legally. Store them as the contract template of the package.",
       ],
     },
     "steckbrief-und-anfragen": {

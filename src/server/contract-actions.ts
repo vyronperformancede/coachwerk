@@ -11,6 +11,7 @@ import { buildContractText, loadOrgForContract } from "@/server/contracts";
 import { requestTime } from "@/lib/time";
 import type { ActionState } from "@/lib/action-state";
 import { parseMoney } from "@/lib/money";
+import { syncContractSubscription } from "@/server/package-booking";
 
 const uuid = z.string().uuid();
 const dateRe = /^\d{4}-\d{2}-\d{2}$/;
@@ -60,19 +61,23 @@ export async function savePackageAction(_prev: ActionState, form: FormData): Pro
     maxClients: optInt(1, 100000),
     templateId: z.union([z.literal(""), uuid]),
     isActive: z.boolean(),
+    onlineBooking: z.boolean(),
   }).safeParse({
     id: form.get("id") ?? "", name: form.get("name"), description: form.get("description") ?? "", billing: form.get("billing"), currency: form.get("currency") || "EUR",
     duration: form.get("duration") ?? "", minTerm: form.get("minTerm") || 0, notice: form.get("notice") || 0, trial: form.get("trial") || 0,
     autoRenew: form.get("autoRenew") === "on", renewal: form.get("renewal") ?? "", maxClients: form.get("maxClients") ?? "", templateId: form.get("templateId") ?? "",
-    isActive: form.get("isActive") === "on",
+    isActive: form.get("isActive") === "on", onlineBooking: form.get("onlineBooking") === "on",
   });
   if (!parsed.success) return { error: "errors.validation", fieldErrors: Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), "errors.validation"])) };
   const p = parsed.data;
   if (p.autoRenew && !p.renewal) return { error: "errors.validation", fieldErrors: { renewal: "errors.validation" } };
+  // Online buchbar nur mit festem Preis (Stripe: mindestens 0,50)
+  if (p.onlineBooking && (price == null || price < 50)) return { error: "packageBooking.errors.priceRequired", fieldErrors: { price: "packageBooking.errors.priceRequired" } };
   const row = {
     name: p.name, description: p.description || null, billing: p.billing, price_cents: price, currency: p.currency, duration_months: p.duration,
     min_term_months: p.minTerm, notice_days: p.notice, trial_days: p.trial, auto_renew: p.autoRenew, renewal_months: p.autoRenew ? p.renewal : null,
     services: lines(form.get("services")), max_clients: p.maxClients, template_id: p.templateId || null, is_active: p.isActive,
+    online_booking: p.onlineBooking,
   };
   const supabase = await createClient();
   const { error } = p.id
@@ -232,6 +237,8 @@ async function simpleRpc(name: "withdraw_contract" | "end_contract", id: string)
   const supabase = await createClient();
   const { error } = await supabase.rpc(name, { p_contract: id });
   if (error) return { ok: false, error: mapError(error.message) };
+  // Online gebuchte Abos beim Coach in Stripe mitbeenden (nach erfolgreicher, per RLS geprüfter Änderung)
+  await syncContractSubscription(id);
   revalidateContracts(id);
   return { ok: true };
 }
@@ -245,6 +252,7 @@ export async function renewContractAction(id: string, months: number): Promise<R
   const supabase = await createClient();
   const { error } = await supabase.rpc("renew_contract", { p_contract: id, p_months: months });
   if (error) return { ok: false, error: mapError(error.message) };
+  await syncContractSubscription(id);
   revalidateContracts(id);
   return { ok: true };
 }
@@ -267,6 +275,7 @@ export async function cancelContractAction(id: string, reason: string, as: "staf
   const supabase = await createClient();
   const { error } = await supabase.rpc("cancel_contract", { p_contract: id, p_reason: parsed.data.reason || undefined });
   if (error) return { ok: false, error: mapError(error.message) };
+  await syncContractSubscription(id);
   revalidateContracts(id);
   revalidatePath(`/kunde/vertrag/${id}`);
   return { ok: true };

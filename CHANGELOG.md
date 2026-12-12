@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Pakete direkt auf der Coach-Website buchen (2026-12-12)
+
+### Neu
+- „Jetzt buchen“ auf der Coach-Website: Interessenten wählen ein Paket, lesen den Vertragstext, geben ihre Daten ein und zahlen direkt über das eigene Stripe-Konto des Coaches – als Einmalzahlung oder Abo (monatlich, vierteljährlich, jährlich)
+- Nach der Zahlung entstehen Kunde, aktiver Vertrag, Zahlung und Einladung automatisch; die buchende Person richtet sofort ihr Konto ein und startet ins Onboarding, eine Bestätigungs-E-Mail enthält denselben Link
+- Coaches schalten die Online-Buchung je Paket frei („Auf der Website online buchbar“) und sehen alle Buchungen unter „Zahlungen“ → „Online-Buchungen“
+- Folgezahlungen von Abo-Paketen erscheinen automatisch unter Zahlungen; fehlgeschlagene Abbuchungen melden sich beim Team
+- Kündigen, Beenden oder Verlängern eines online gebuchten Vertrags stellt die Abbuchung in Stripe automatisch passend ein
+- Vor der Zahlung geprüft: freie Plätze im Paket, Kundenlimit des Tarifs, keine Doppelbuchung derselben Adresse
+
 ## [Unreleased] – Trainings-Tracking verbessert (2026-12-12)
 
 ### Behoben

@@ -1219,14 +1219,14 @@ isOneToOne: true
                   ]
                 },"coaching_contracts": {
                   Row: {
-                    "accepted_at": string | null,"accepted_by": string | null,"auto_renew": boolean,"billing": Database["public"]['Enums']["billing_interval"],"body": string | null,"body_sha256": string | null,"cancel_effective_date": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string,"created_at": string,"created_by": string | null,"currency": string,"end_date": string | null,"ended_at": string | null,"id": string,"individual_terms": string | null,"lead_id": string | null,"min_term_end": string | null,"notice_days": number,"organization_id": string,"package_id": string | null,"price_cents": number | null,"renewal_months": number | null,"sent_at": string | null,"services": (string)[],"start_date": string,"status": Database["public"]['Enums']["contract_status"],"template_id": string | null,"template_version": number | null,"title": string,"trial_days": number,"updated_at": string
+                    "accepted_at": string | null,"accepted_by": string | null,"auto_renew": boolean,"billing": Database["public"]['Enums']["billing_interval"],"body": string | null,"body_sha256": string | null,"cancel_effective_date": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string,"created_at": string,"created_by": string | null,"currency": string,"end_date": string | null,"ended_at": string | null,"id": string,"individual_terms": string | null,"lead_id": string | null,"min_term_end": string | null,"notice_days": number,"organization_id": string,"package_id": string | null,"price_cents": number | null,"renewal_months": number | null,"sent_at": string | null,"services": (string)[],"start_date": string,"status": Database["public"]['Enums']["contract_status"],"stripe_subscription_id": string | null,"template_id": string | null,"template_version": number | null,"title": string,"trial_days": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "accepted_at"?: string | null,"accepted_by"?: string | null,"auto_renew"?: boolean,"billing": Database["public"]['Enums']["billing_interval"],"body"?: string | null,"body_sha256"?: string | null,"cancel_effective_date"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id": string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"end_date"?: string | null,"ended_at"?: string | null,"id"?: string,"individual_terms"?: string | null,"lead_id"?: string | null,"min_term_end"?: string | null,"notice_days"?: number,"organization_id": string,"package_id"?: string | null,"price_cents"?: number | null,"renewal_months"?: number | null,"sent_at"?: string | null,"services"?: (string)[],"start_date": string,"status"?: Database["public"]['Enums']["contract_status"],"template_id"?: string | null,"template_version"?: number | null,"title": string,"trial_days"?: number,"updated_at"?: string
+                    "accepted_at"?: string | null,"accepted_by"?: string | null,"auto_renew"?: boolean,"billing": Database["public"]['Enums']["billing_interval"],"body"?: string | null,"body_sha256"?: string | null,"cancel_effective_date"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id": string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"end_date"?: string | null,"ended_at"?: string | null,"id"?: string,"individual_terms"?: string | null,"lead_id"?: string | null,"min_term_end"?: string | null,"notice_days"?: number,"organization_id": string,"package_id"?: string | null,"price_cents"?: number | null,"renewal_months"?: number | null,"sent_at"?: string | null,"services"?: (string)[],"start_date": string,"status"?: Database["public"]['Enums']["contract_status"],"stripe_subscription_id"?: string | null,"template_id"?: string | null,"template_version"?: number | null,"title": string,"trial_days"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "accepted_at"?: string | null,"accepted_by"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"body"?: string | null,"body_sha256"?: string | null,"cancel_effective_date"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"end_date"?: string | null,"ended_at"?: string | null,"id"?: string,"individual_terms"?: string | null,"lead_id"?: string | null,"min_term_end"?: string | null,"notice_days"?: number,"organization_id"?: string,"package_id"?: string | null,"price_cents"?: number | null,"renewal_months"?: number | null,"sent_at"?: string | null,"services"?: (string)[],"start_date"?: string,"status"?: Database["public"]['Enums']["contract_status"],"template_id"?: string | null,"template_version"?: number | null,"title"?: string,"trial_days"?: number,"updated_at"?: string
+                    "accepted_at"?: string | null,"accepted_by"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"body"?: string | null,"body_sha256"?: string | null,"cancel_effective_date"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"end_date"?: string | null,"ended_at"?: string | null,"id"?: string,"individual_terms"?: string | null,"lead_id"?: string | null,"min_term_end"?: string | null,"notice_days"?: number,"organization_id"?: string,"package_id"?: string | null,"price_cents"?: number | null,"renewal_months"?: number | null,"sent_at"?: string | null,"services"?: (string)[],"start_date"?: string,"status"?: Database["public"]['Enums']["contract_status"],"stripe_subscription_id"?: string | null,"template_id"?: string | null,"template_version"?: number | null,"title"?: string,"trial_days"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1263,14 +1263,14 @@ isOneToOne: false
                   ]
                 },"coaching_packages": {
                   Row: {
-                    "archived_at": string | null,"auto_renew": boolean,"billing": Database["public"]['Enums']["billing_interval"],"created_at": string,"currency": string,"description": string | null,"duration_months": number | null,"id": string,"is_active": boolean,"max_clients": number | null,"min_term_months": number,"name": string,"notice_days": number,"organization_id": string,"price_cents": number | null,"renewal_months": number | null,"services": (string)[],"template_id": string | null,"trial_days": number,"updated_at": string
+                    "archived_at": string | null,"auto_renew": boolean,"billing": Database["public"]['Enums']["billing_interval"],"created_at": string,"currency": string,"description": string | null,"duration_months": number | null,"id": string,"is_active": boolean,"max_clients": number | null,"min_term_months": number,"name": string,"notice_days": number,"online_booking": boolean,"organization_id": string,"price_cents": number | null,"renewal_months": number | null,"services": (string)[],"template_id": string | null,"trial_days": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_months"?: number | null,"id"?: string,"is_active"?: boolean,"max_clients"?: number | null,"min_term_months"?: number,"name": string,"notice_days"?: number,"organization_id": string,"price_cents"?: number | null,"renewal_months"?: number | null,"services"?: (string)[],"template_id"?: string | null,"trial_days"?: number,"updated_at"?: string
+                    "archived_at"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_months"?: number | null,"id"?: string,"is_active"?: boolean,"max_clients"?: number | null,"min_term_months"?: number,"name": string,"notice_days"?: number,"online_booking"?: boolean,"organization_id": string,"price_cents"?: number | null,"renewal_months"?: number | null,"services"?: (string)[],"template_id"?: string | null,"trial_days"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "archived_at"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_months"?: number | null,"id"?: string,"is_active"?: boolean,"max_clients"?: number | null,"min_term_months"?: number,"name"?: string,"notice_days"?: number,"organization_id"?: string,"price_cents"?: number | null,"renewal_months"?: number | null,"services"?: (string)[],"template_id"?: string | null,"trial_days"?: number,"updated_at"?: string
+                    "archived_at"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_months"?: number | null,"id"?: string,"is_active"?: boolean,"max_clients"?: number | null,"min_term_months"?: number,"name"?: string,"notice_days"?: number,"online_booking"?: boolean,"organization_id"?: string,"price_cents"?: number | null,"renewal_months"?: number | null,"services"?: (string)[],"template_id"?: string | null,"trial_days"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1289,14 +1289,14 @@ isOneToOne: false
                   ]
                 },"coaching_payments": {
                   Row: {
-                    "amount_cents": number,"checkout_expires_at": string | null,"checkout_url": string | null,"client_id": string,"contract_id": string | null,"course_id": string | null,"created_at": string,"created_by": string | null,"currency": string,"description": string,"due_date": string | null,"failure_count": number,"id": string,"invoice": Json | null,"invoice_issued_at": string | null,"invoice_number": string | null,"method": Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at": string | null,"reference": string | null,"refunded_cents": number,"service_period_end": string | null,"service_period_start": string | null,"status": Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id": string | null,"stripe_payment_intent_id": string | null,"updated_at": string
+                    "amount_cents": number,"checkout_expires_at": string | null,"checkout_url": string | null,"client_id": string,"contract_id": string | null,"course_id": string | null,"created_at": string,"created_by": string | null,"currency": string,"description": string,"due_date": string | null,"failure_count": number,"id": string,"invoice": Json | null,"invoice_issued_at": string | null,"invoice_number": string | null,"method": Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at": string | null,"reference": string | null,"refunded_cents": number,"service_period_end": string | null,"service_period_start": string | null,"status": Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id": string | null,"stripe_invoice_id": string | null,"stripe_payment_intent_id": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_cents": number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id": string,"contract_id"?: string | null,"course_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description": string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
+                    "amount_cents": number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id": string,"contract_id"?: string | null,"course_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description": string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_invoice_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "amount_cents"?: number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id"?: string,"contract_id"?: string | null,"course_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id"?: string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
+                    "amount_cents"?: number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id"?: string,"contract_id"?: string | null,"course_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id"?: string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_invoice_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -3441,6 +3441,50 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"package_bookings": {
+                  Row: {
+                    "adult_confirmed": boolean,"amount_cents": number,"billing": Database["public"]['Enums']["billing_interval"],"browser_secret_hash": string,"client_id": string | null,"contract_body": string,"contract_id": string | null,"contract_sha256": string,"created_at": string,"currency": string,"early_start_requested": boolean,"email": string,"error": string | null,"first_name": string,"id": string,"invitation_sent": boolean,"last_name": string,"locale": string,"organization_id": string,"package_id": string | null,"package_name": string,"paid_at": string | null,"payment_id": string | null,"phone": string | null,"privacy_consent_at": string,"provisioned_at": string | null,"status": string,"stripe_checkout_session_id": string | null,"stripe_subscription_id": string | null,"terms_accepted_at": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "adult_confirmed": boolean,"amount_cents": number,"billing": Database["public"]['Enums']["billing_interval"],"browser_secret_hash": string,"client_id"?: string | null,"contract_body": string,"contract_id"?: string | null,"contract_sha256": string,"created_at"?: string,"currency": string,"early_start_requested"?: boolean,"email": string,"error"?: string | null,"first_name": string,"id"?: string,"invitation_sent"?: boolean,"last_name"?: string,"locale"?: string,"organization_id": string,"package_id"?: string | null,"package_name": string,"paid_at"?: string | null,"payment_id"?: string | null,"phone"?: string | null,"privacy_consent_at": string,"provisioned_at"?: string | null,"status"?: string,"stripe_checkout_session_id"?: string | null,"stripe_subscription_id"?: string | null,"terms_accepted_at": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "adult_confirmed"?: boolean,"amount_cents"?: number,"billing"?: Database["public"]['Enums']["billing_interval"],"browser_secret_hash"?: string,"client_id"?: string | null,"contract_body"?: string,"contract_id"?: string | null,"contract_sha256"?: string,"created_at"?: string,"currency"?: string,"early_start_requested"?: boolean,"email"?: string,"error"?: string | null,"first_name"?: string,"id"?: string,"invitation_sent"?: boolean,"last_name"?: string,"locale"?: string,"organization_id"?: string,"package_id"?: string | null,"package_name"?: string,"paid_at"?: string | null,"payment_id"?: string | null,"phone"?: string | null,"privacy_consent_at"?: string,"provisioned_at"?: string | null,"status"?: string,"stripe_checkout_session_id"?: string | null,"stripe_subscription_id"?: string | null,"terms_accepted_at"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "package_bookings_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "package_bookings_contract_id_fkey"
+      columns: ["contract_id"]
+isOneToOne: false
+      referencedRelation: "coaching_contracts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "package_bookings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "package_bookings_package_id_fkey"
+      columns: ["package_id"]
+isOneToOne: false
+      referencedRelation: "coaching_packages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "package_bookings_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: false
+      referencedRelation: "coaching_payments"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"payment_accounts": {
                   Row: {
                     "charges_enabled": boolean,"created_at": string,"details_submitted": boolean,"livemode": boolean,"organization_id": string,"payouts_enabled": boolean,"stripe_account_id": string,"updated_at": string
@@ -4931,6 +4975,9 @@ isOneToOne: false
               "display_name": string,"user_id": string
             }[]
                            },
+"bookable_package":
+{ Args: { "p_package": string,"p_slug": string }; Returns: Json
+                           },
 "cancel_class_booking":
 { Args: { "p_class": string }; Returns: undefined
                            },
@@ -5216,6 +5263,9 @@ isOneToOne: false
               "conversation_id": string,"unread": number
             }[]
                            },
+"notify_payment_failed":
+{ Args: { "p_contract": string }; Returns: undefined
+                           },
 "nutrition_version_on":
 { Args: { "p_date": string,"p_plan": string }; Returns: string
                            },
@@ -5263,6 +5313,9 @@ isOneToOne: false
                            },
 "propose_request_slot":
 { Args: { "p_meeting_url": string,"p_minutes": number,"p_note": string,"p_request": string,"p_starts": string }; Returns: undefined
+                           },
+"provision_package_booking":
+{ Args: { "p_amount_cents": number,"p_booking": string,"p_invite_hash": string,"p_invoice"?: string,"p_payment_intent"?: string,"p_session": string,"p_subscription"?: string }; Returns: Json
                            },
 "public_coach_site":
 { Args: { "p_slug": string }; Returns: Json
@@ -5376,6 +5429,9 @@ isOneToOne: false
                            },
 "staff_set_booking":
 { Args: { "p_class": string,"p_client": string,"p_status": string }; Returns: undefined
+                           },
+"start_package_booking":
+{ Args: { "p_adult": boolean,"p_contract_body": string,"p_early_start": boolean,"p_email": string,"p_first_name": string,"p_last_name": string,"p_locale": string,"p_package": string,"p_phone": string,"p_privacy": boolean,"p_secret_hash": string,"p_slug": string,"p_terms": boolean }; Returns: string
                            },
 "studio_check_in":
 { Args: { "p_class"?: string,"p_hash": string,"p_location": string }; Returns: Json

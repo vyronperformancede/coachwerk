@@ -10,6 +10,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { loadSite } from "@/server/site";
 import { siteAssetUrl } from "@/lib/site";
 import type { MessageKey } from "@/i18n/translate";
+import { connectConfig } from "@/lib/stripe";
 import { submitSiteContactAction } from "./actions";
 
 export async function generateMetadata({ params }: PageProps<"/coach/[slug]">): Promise<Metadata> {
@@ -33,6 +34,7 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
   if (!site) notFound();
   const { t, locale } = await getT();
   const photo = siteAssetUrl(site.photo_path);
+  const canBook = connectConfig().enabled && !site.draft;
   const list = (items: string[]) => <ul className="flex flex-wrap gap-2">{items.map((x) => <li key={x} className="rounded-full border border-line px-3 py-1 text-sm text-fg-2">{x}</li>)}</ul>;
   return (
     <div className="space-y-10">
@@ -84,6 +86,9 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
                       : <span className="text-fg-3">{t("coachSite.priceOnRequest")}</span>}
                   </p>
                   {p.duration_months != null && <p className="text-xs text-fg-3">{t("coachSite.duration", { months: p.duration_months })}</p>}
+                  {canBook && p.bookable && (
+                    <Link href={`/coach/${slug}/buchen/${p.id}`} className={buttonClasses("primary", "sm")}>{t("packageBooking.bookNow")}</Link>
+                  )}
                 </CardBody>
               </Card>
             ))}
