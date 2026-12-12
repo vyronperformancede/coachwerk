@@ -88,7 +88,7 @@ test("Coach erstellt geprüften KI-Entwurf zu einem Check-in", async ({ browser,
   expect(payload).not.toMatch(/Lena|Berg|lena\.berg@example\.invalid/);
   expect(payload).toContain("[PERSON_");
   expect(payload).toContain("Körpergewicht: 72.4 kg | 73.1 kg");
-  expect(sent.body.model).toBe("claude-opus-5-5");
+  expect(sent.body.model).toBe("claude-sonnet-5-5");
   expect(sent.headers["anthropic-beta"]).toContain("server-side-fallback");
   if (shots) {
     await page.setViewportSize({ width: 1440, height: 1500 });
