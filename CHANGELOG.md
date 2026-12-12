@@ -8,6 +8,15 @@
 - Hilfe-Center: neue Anleitungen „Barcode scannen“ und „Wochenauswertung Ernährung“, aktualisierte Screenshots und PDF-Anleitungen
 - Alle öffentlichen Hilfe-Anleitungen stehen jetzt in der Sitemap
 
+## [Unreleased] – Mahlzeitenfotos im Ernährungstagebuch (2026-12-12)
+
+### Neu
+- Kunden und Selbst-Tracker fotografieren ihren Teller direkt im Ernährungstagebuch (Kamera-Symbol an jeder Mahlzeit) oder wählen ein Bild aus der Mediathek; Notiz und Mahlzeit lassen sich nachträglich ändern
+- Coaches sehen die Fotos in der Kundenakte (Bereich Ernährung, eigene Seite „Mahlzeitenfotos“ mit den letzten 60 Tagen), kommentieren direkt am Foto, Kunden antworten; Fotos ohne Kommentar sind markiert
+- Benachrichtigungen ohne Inhalte: Coach höchstens einmal pro Kunde und Tag bei neuen Fotos, Kunde bei neuem Kommentar
+- Datenschutz: Fotos liegen privat (Abruf nur über kurzlebige Links), werden im Browser verkleinert und auf dem Server ohne Metadaten wie Aufnahmeort neu gespeichert; nur der Kunde selbst kann Fotos löschen
+- Hilfe-Center: zwei neue Anleitungen (Selbst-Tracker/Kunden und Coach) in Deutsch, Englisch und Türkisch
+
 ## [Unreleased] – Vorlagen-Bibliothek für Coaches (2026-12-12)
 
 ### Neu

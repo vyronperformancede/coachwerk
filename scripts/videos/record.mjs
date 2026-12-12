@@ -25,7 +25,7 @@ const LOCALES = arg("locales") ?? ["de", "en", "tr"];
 
 const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const lena = (await admin.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
-const fill = (p) => p.replace("{client}", lena.id);
+const fill = (p) => p.replaceAll("{client}", lena.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -108,7 +108,7 @@ async function runStep(page, step, mobile, locale) {
     await sleep(180);
     await loc.click();
     if (mobile) setTimeout(() => page.evaluate(() => window.__curShow(false)).catch(() => {}), 500);
-    if (step.nav) { await page.waitForURL((u) => u.pathname !== step.from, { timeout: 15_000 }).catch(() => {}); await settle(page); }
+    if (step.nav) { await page.waitForURL((u) => u.pathname !== fill(step.from), { timeout: 15_000 }).catch(() => {}); await settle(page); }
     return;
   }
   if (step.type) {

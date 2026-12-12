@@ -8,7 +8,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  */
 const CLIENT_TABLES = [
   "client_status_events", "coach_client_assignments", "tasks", "program_assignments", "workout_sessions", "workout_sets", "personal_records",
-  "nutrition_assignments", "nutrition_logs", "water_logs", "nutrition_feedback", "client_nutrition_settings", "saved_meals", "foods",
+  "nutrition_assignments", "nutrition_logs", "water_logs", "nutrition_feedback", "client_nutrition_settings", "saved_meals", "foods", "meal_photos", "meal_photo_comments",
   "checkin_schedules", "checkins", "checkin_answers", "checkin_attachments", "checkin_feedback",
   "body_measurements", "goals", "progress_photos", "habits", "habit_logs", "habit_comments", "activities", "client_achievements",
   "appointments", "coaching_contracts", "coaching_payments", "library_reads", "course_enrollments", "course_progress", "class_bookings", "studio_visits", "lab_results", "cycle_entries", "cycle_settings", "health_shares", "onboarding_responses",
