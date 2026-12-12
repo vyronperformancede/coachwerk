@@ -54,3 +54,15 @@ export async function pendingSessions(): Promise<TrackerState[]> {
     return all.filter((x) => x.syncedAt === null || x.updatedAt > x.syncedAt);
   } catch { return []; }
 }
+
+/** Neueste lokal laufende (nicht abgeschlossene) Session der letzten 12 Stunden – Fallback für „Training fortsetzen“. */
+export async function latestOpenLocalSession(): Promise<TrackerState | undefined> {
+  if (!available()) return undefined;
+  try {
+    const all = await tx<TrackerState[]>("readonly", (s) => s.getAll());
+    const cutoff = Date.now() - 12 * 3600_000;
+    return all
+      .filter((x) => (x.status === "in_progress" || x.status === "paused") && Date.parse(x.started_at) >= cutoff)
+      .sort((a, b) => Date.parse(b.started_at) - Date.parse(a.started_at))[0];
+  } catch { return undefined; }
+}

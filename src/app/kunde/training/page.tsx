@@ -12,6 +12,7 @@ import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Alert, Badge, EmptyState } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
 import { PendingSync } from "./pending-sync";
+import { LocalOpenSession } from "./local-open-session";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const generateMetadata = () => pageMetadata("training");
@@ -40,6 +41,8 @@ export default async function ClientTrainingPage() {
       </div>
 
       <PendingSync />
+
+      <LocalOpenSession serverOpenId={open?.id ?? null} />
 
       {open && (
         <Alert tone="info">

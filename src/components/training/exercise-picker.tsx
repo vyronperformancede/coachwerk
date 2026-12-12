@@ -4,14 +4,21 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { X } from "lucide-react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/feedback";
 import { Input, Select } from "@/components/ui/form";
 import { MUSCLES } from "@/lib/validation/training";
 
 export interface PickerHit { id: string; name: string; measure: string; primary_muscle: string; equipment: string; custom: boolean; slug?: string | null }
 
-export function ExercisePicker({ open, onClose, onPick, search }: {
+/**
+ * Übungsauswahl. Jeder Tipp fügt die Übung sofort hinzu; das Fenster bleibt für weitere Übungen offen.
+ * Mit `inWorkout` (Übungs-ID → Anzahl) zeigt die Liste dauerhaft, was bereits im Training ist,
+ * damit niemand versehentlich dieselbe Übung mehrfach hinzufügt.
+ */
+export function ExercisePicker({ open, onClose, onPick, search, inWorkout }: {
   open: boolean; onClose: () => void; onPick: (hit: PickerHit) => void; search: (q: string, muscle: string | null) => Promise<PickerHit[]>;
+  inWorkout?: Record<string, number>;
 }) {
   const { t } = useT();
   const ref = useRef<HTMLDialogElement>(null);
@@ -20,11 +27,12 @@ export function ExercisePicker({ open, onClose, onPick, search }: {
   const [hits, setHits] = useState<PickerHit[]>([]);
   const [pending, start] = useTransition();
   const [added, setAdded] = useState<string | null>(null);
+  const [lastAdded, setLastAdded] = useState<{ name: string; n: number } | null>(null);
 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) { setLastAdded(null); d.showModal(); }
     if (!open && d.open) d.close();
   }, [open]);
 
@@ -56,17 +64,33 @@ export function ExercisePicker({ open, onClose, onPick, search }: {
         {!pending && hits.length === 0 && <li className="p-4 text-sm text-fg-3">{t("training.noExercises")}</li>}
         {hits.map((h) => (
           <li key={h.id}>
-            <button type="button" onClick={() => { onPick(h); setAdded(h.id); setTimeout(() => setAdded(null), 1200); }}
+            <button type="button" onClick={() => {
+              onPick(h); setAdded(h.id); setTimeout(() => setAdded(null), 1200);
+              setLastAdded((l) => ({ name: h.name, n: (l?.n ?? 0) + 1 }));
+            }}
               className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg px-3 text-left hover:bg-surface-2 focus-visible:bg-surface-2">
               <span>
                 <span className="block text-sm text-fg">{h.name}</span>
                 <span className="block text-xs text-fg-3">{t(`training.muscles.${h.primary_muscle}` as MessageKey)} · {t(`training.equipments.${h.equipment}` as MessageKey)}</span>
               </span>
-              {added === h.id ? <Badge tone="success">✓</Badge> : h.custom ? <Badge tone="gold">{t("training.customBadge")}</Badge> : null}
+              <span className="flex shrink-0 items-center gap-1">
+                {inWorkout?.[h.id] ? (
+                  <Badge tone="success">{inWorkout[h.id] > 1 ? t("training.pickerInWorkoutCount", { count: inWorkout[h.id] }) : t("training.pickerInWorkout")}</Badge>
+                ) : added === h.id ? <Badge tone="success">✓</Badge> : null}
+                {h.custom && <Badge tone="gold">{t("training.customBadge")}</Badge>}
+              </span>
             </button>
           </li>
         ))}
       </ul>
+      {inWorkout && (
+        <div className="flex items-center justify-between gap-3 border-t border-line p-3">
+          <p className="min-w-0 truncate text-sm text-fg-2" role="status">
+            {lastAdded ? t("training.pickerAdded", { name: lastAdded.name, count: lastAdded.n }) : t("training.pickerHint")}
+          </p>
+          <Button size="sm" onClick={onClose}>{t("training.pickerDone")}</Button>
+        </div>
+      )}
     </dialog>
   );
 }

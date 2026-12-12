@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Trainings-Tracking verbessert (2026-12-12)
+
+### Behoben
+- Versehentlich hinzugefügte Übungen lassen sich im laufenden Training wieder entfernen (Mülleimer oben rechts an der Übung; mit Rückfrage, sobald Werte eingetragen sind). Bereits gespeicherte Sätze werden dabei auch auf dem Server gelöscht.
+- Übungsauswahl im Training: „Im Training“ bzw. „2× im Training“ an jeder Übung, Hinweis „… hinzugefügt“ und Knopf „Fertig“ – so landet dieselbe Übung nicht mehr unbemerkt mehrfach im Training
+- Trainingsseite zeigt ein auf dem Gerät laufendes Training auch dann mit „Training fortsetzen“, wenn der Server es noch nicht kennt (z. B. nach „Zurück“ im Browser oder bei schlechtem Empfang); so wird nicht aus Versehen ein zweites, leeres Training gestartet
+
 ## [Unreleased] – Kostenlose Fitness-Rechner (2026-12-12)
 
 ### Neu

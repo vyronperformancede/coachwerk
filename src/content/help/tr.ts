@@ -103,7 +103,7 @@ export const helpTr: HelpTexts = {
       steps: [
         "Alttaki „Antrenman“a dokun.",
         "„Serbest antrenman“a ya da planın varsa „Antrenmanı başlat“a dokun.",
-        "„Egzersiz ekle“ ile egzersizlerini ekle. Arama sana yardımcı olur.",
+        "„Egzersiz ekle“ ile egzersizlerini ekle. Her dokunuş bir egzersiz ekler. „Antrenmanda“ zaten ekli olanları gösterir. Hepsini eklediğinde „Tamam“a dokun.",
         "Ağırlığı ve tekrarı gir, seti işaretle. Ardından dinlenme sayacı başlar.",
         "„Geçen sefer“ altında son seferde ne yaptığını görürsün.",
         "Bitirdiğinde „Antrenmanı bitir“e dokun. Ne kadar zorlandığını belirt.",
@@ -111,6 +111,8 @@ export const helpTr: HelpTexts = {
       tips: [
         "Her egzersizde hangi kasların çalıştığını gösteren bir görsel vardır.",
         "Antrenmanı duraklatıp sonra devam edebilirsin.",
+        "Yanlışlıkla egzersiz mi ekledin? Egzersizin sağ üstündeki çöp kutusuna dokun.",
+        "Devam eden antrenmandan çıkarsan „Antrenman“ altında „Antrenmana devam et“ ile geri dönersin.",
       ],
     },
     "verlauf-und-rekorde": {

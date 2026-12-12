@@ -107,7 +107,7 @@ export const helpDe: HelpTexts = {
       steps: [
         "Tippe unten auf „Training“.",
         "Tippe auf „Freies Training“ oder auf „Training starten“, wenn du einen Plan hast.",
-        "Füge mit „Übung hinzufügen“ deine Übungen hinzu. Die Suche hilft dir dabei.",
+        "Füge mit „Übung hinzufügen“ deine Übungen hinzu. Jeder Tipp fügt eine Übung hinzu. „Im Training“ zeigt, was schon drin ist. Tippe auf „Fertig“, wenn du alles hast.",
         "Trage Gewicht und Wiederholungen ein und hake den Satz ab. Danach startet der Pausen-Timer.",
         "Unter „Zuletzt“ siehst du, was du beim letzten Mal geschafft hast.",
         "Bist du fertig, tippe auf „Training abschließen“. Gib an, wie anstrengend es war.",
@@ -115,6 +115,8 @@ export const helpDe: HelpTexts = {
       tips: [
         "Bei jeder Übung zeigt ein Bild, welche Muskeln arbeiten.",
         "Du kannst ein Training pausieren und später fortsetzen.",
+        "Übung aus Versehen hinzugefügt? Tippe bei der Übung auf den Mülleimer oben rechts.",
+        "Verlässt du ein laufendes Training, holst du es unter „Training“ mit „Training fortsetzen“ zurück.",
       ],
     },
     "verlauf-und-rekorde": {
