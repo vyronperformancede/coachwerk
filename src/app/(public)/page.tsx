@@ -89,7 +89,7 @@ export default async function HomePage() {
                   {k === "self" && fromPrice && <p className="mt-1 text-sm font-medium">{t("site.home.paths.self.from", { price: fromPrice })}</p>}
                   <div className="mt-auto flex flex-wrap gap-3 pt-6">
                     <ButtonLink href={k === "self" ? "/registrieren?art=selbst" : "/registrieren?art=coach"} variant={k === "coach" ? "primary" : "secondary"}>{t(`site.home.paths.${k}.cta`)}</ButtonLink>
-                    {k === "coach" && <ButtonLink href="/preise" variant="secondary">{t("site.home.paths.coach.prices")}</ButtonLink>}
+                    <ButtonLink href={k === "self" ? "/preise?fuer=selbst" : "/preise?fuer=coach"} variant="secondary">{t(`site.home.paths.${k}.prices`)}</ButtonLink>
                   </div>
                 </div>
               ))}
