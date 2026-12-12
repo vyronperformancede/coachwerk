@@ -34,7 +34,9 @@ export type Database = {
                   Update: {
                     "key"?: string,"metric"?: string,"sort_order"?: number,"threshold"?: number,"tier"?: number
                   }
-                  Relationships: []
+                  Relationships: [
+                    
+                  ]
                 },"activities": {
                   Row: {
                     "activity_type": string,"avg_heart_rate": number | null,"client_id": string,"coach_note": string | null,"created_at": string,"created_by": string | null,"custom_type": string | null,"distance_km": number | null,"duration_min": number | null,"id": string,"notes": string | null,"organization_id": string,"performed_on": string | null,"planned_by": string | null,"planned_date": string | null,"rpe": number | null,"status": string,"steps": number | null,"target_distance_km": number | null,"target_duration_min": number | null,"updated_at": string
@@ -4937,16 +4939,16 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-"achievement_progress":
-{ Args: { "p_client": string }; Returns: {
-              "metric": string,"value": number
-            }[]
-                           },
             "accept_contract":
 { Args: { "p_contract": string,"p_sha256": string }; Returns: undefined
                            },
 "accept_invitation":
 { Args: { "p_confirm_adult"?: boolean,"p_token": string }; Returns: string
+                           },
+"achievement_progress":
+{ Args: { "p_client": string }; Returns: {
+              "metric": string,"value": number
+            }[]
                            },
 "add_conversation_members":
 { Args: { "p_client_ids": (string)[],"p_conv": string,"p_staff_ids": (string)[] }; Returns: undefined
@@ -5288,6 +5290,9 @@ isOneToOne: false
 "log_event":
 { Args: { "p_action": string,"p_entity_id"?: string,"p_entity_type": string,"p_metadata"?: Json,"p_org": string }; Returns: undefined
                            },
+"mark_achievements_seen":
+{ Args: { "p_client": string }; Returns: undefined
+                           },
 "mark_all_notifications_read":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
@@ -5326,9 +5331,6 @@ isOneToOne: false
                            },
 "my_personal_entitlements":
 { Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"mark_achievements_seen":
-{ Args: { "p_client": string }; Returns: undefined
                            },
 "my_referral_code":
 { Args: Record<PropertyKey, never>; Returns: string
