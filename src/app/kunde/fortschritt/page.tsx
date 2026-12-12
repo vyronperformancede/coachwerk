@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Share2 } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
 import { PageHeader } from "@/components/ui/feedback";
@@ -16,7 +17,12 @@ export default async function MyProgressPage({ searchParams }: PageProps<"/kunde
   return (
     <>
       <PageHeader title={t("progress.title")} description={t("progress.subtitle")}
-        actions={features.has("reports") && <ButtonLink href="/kunde/bericht" variant="secondary">{t("reports.client.ownTitle")}</ButtonLink>} />
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <ButtonLink href="/kunde/fortschritt/teilen"><Share2 className="size-4" aria-hidden /> {t("progress.share.action")}</ButtonLink>
+            {features.has("reports") && <ButtonLink href="/kunde/bericht" variant="secondary">{t("reports.client.ownTitle")}</ButtonLink>}
+          </div>
+        } />
       <ProgressView clientId={clientId} orgId={membership.organizationId} mode="client" basePath="/kunde/fortschritt" reportPath="/kunde/fortschritt/bericht"
         params={{ metric: sp.metric as string | undefined, range: sp.range as string | undefined, gran: sp.gran as string | undefined }} canEdit canDefine={false}
         photosLocked={membership.kind === "personal" && !features.has("progress_photos")} />
