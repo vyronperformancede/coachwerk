@@ -121,8 +121,9 @@ export async function upgradeSubscriptionAction(planKey: string, interval: strin
   ]);
   const target = plans?.[0];
   const price = prices?.[0];
-  // Nur echte Upgrades eines laufenden Abos; Herabstufungen und Kündigungen laufen über das Kundenportal
-  if (!sub?.stripe_subscription_id || !customer || !target || target.contact_sales || !sub.plan || target.sort <= sub.plan.sort) return { ok: false, error: "billing.errors.noUpgrade" };
+  // Nur echte Upgrades oder ein Wechsel des Abrechnungszeitraums im selben Tarif; Herabstufungen und Kündigungen laufen über das Kundenportal
+  const samePlan = !!sub?.plan && target?.key === sub.plan.key;
+  if (!sub?.stripe_subscription_id || !customer || !target || target.contact_sales || !sub.plan || (target.sort <= sub.plan.sort && !samePlan)) return { ok: false, error: "billing.errors.noUpgrade" };
   if (["canceled", "incomplete_expired", "expired"].includes(sub.status)) return { ok: false, error: "billing.errors.noUpgrade" };
   if (!price?.stripe_price_id || price.amount_cents == null || !(await pricesVisible())) return { ok: false, error: "billing.errors.priceMissing" };
   const check = await verifyStripePrice(price.stripe_price_id, { amountCents: price.amount_cents, currency: price.currency, interval: parsed.data.interval });
@@ -131,6 +132,7 @@ export async function upgradeSubscriptionAction(planKey: string, interval: strin
     const live = await stripe.subscriptions.retrieve(sub.stripe_subscription_id);
     const item = live.items.data[0];
     if (live.customer !== customer.stripe_customer_id || !item || ["canceled", "incomplete_expired"].includes(live.status)) return { ok: false, error: "billing.errors.noUpgrade" };
+    if (samePlan && (item.price.recurring?.interval ?? null) === parsed.data.interval) return { ok: false, error: "billing.errors.noUpgrade" };
     const session = await stripe.billingPortal.sessions.create({
       customer: customer.stripe_customer_id,
       configuration: stripeConfig().portalConfiguration,

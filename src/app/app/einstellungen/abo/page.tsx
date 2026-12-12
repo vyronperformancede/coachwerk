@@ -17,6 +17,7 @@ import { requiredPlanFor } from "@/lib/plan-features";
 import { activePromo } from "@/server/promo";
 import { describePromo } from "@/lib/promo";
 import { PromoCodeBox } from "@/components/billing/promo-code";
+import { CurrentPlanMarker } from "@/components/billing/current-plan-marker";
 
 export const metadata: Metadata = { title: "Abo & Tarif" };
 
@@ -67,7 +68,9 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
   ]);
   const hasLiveSubscription = !!ent?.hasStripe && !ent?.manualGrant && !["canceled", "incomplete_expired", "expired"].includes(status);
   const currentSort = plans.find((p) => p.key === ent?.plan)?.sort ?? null;
-  const promo = !hasLiveSubscription && visible ? await activePromo("coach") : null;
+  // Vom Plattform-Team freigeschaltet: keine Buchung anderer Tarife anbieten (würde ein bezahltes Abo zusätzlich starten)
+  const granted = !hasLiveSubscription && !!ent?.manualGrant && ["active", "past_due"].includes(status);
+  const promo = !hasLiveSubscription && !granted && visible ? await activePromo("coach") : null;
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -143,17 +146,21 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
       <section id="tarife" aria-labelledby="plans-h" className="scroll-mt-20 space-y-3">
         <h2 id="plans-h" className="text-lg font-semibold text-fg">{t("billing.plans")}</h2>
         {hasLiveSubscription && <p className="text-sm text-fg-2">{t("billing.upgradeHint")}</p>}
-        {!hasLiveSubscription && visible && cfg.configured && <PromoCodeBox kind="coach" active={promo ? { code: promo.code, text: describePromo(promo, t, locale) } : null} />}
+        {!hasLiveSubscription && !granted && visible && cfg.configured && <PromoCodeBox kind="coach" active={promo ? { code: promo.code, text: describePromo(promo, t, locale) } : null} />}
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((p) => {
             const isCurrent = ent?.plan === p.key && status !== "trialing";
             const isUpgrade = hasLiveSubscription && currentSort != null && p.sort > currentSort;
+            const isDowngrade = hasLiveSubscription && currentSort != null && p.sort < currentSort && !p.contact_sales;
+            // Gebuchter Tarif (bezahlt oder vom Plattform-Team freigeschaltet): kein „Tarif wählen“ mehr
+            const owned = isCurrent && ["active", "past_due"].includes(status);
+            const ownedInterval = owned && hasLiveSubscription ? ent?.interval ?? null : null;
             const prices = (["month", "year"] as const).map((iv) => ({ iv, price: visible ? p.plan_prices.find((x) => x.interval === iv && x.is_active) : undefined }));
             const quota = (v: number | null, fmt: (n: number) => string) => (p.contact_sales ? t("billing.individual") : v == null ? t("billing.unlimited") : fmt(v));
             const n = (v: number) => formatNumber(v, locale);
             const saving = yearlySavingMonths(effective.get(`${p.key}:month`)?.amount ?? prices[0].price?.amount_cents, effective.get(`${p.key}:year`)?.amount ?? prices[1].price?.amount_cents);
             return (
-              <Card key={p.id} className={isCurrent ? "border-gold/60" : undefined} data-plan={p.key}>
+              <Card key={p.id} className={owned ? "border-gold ring-1 ring-gold/40" : isCurrent ? "border-gold/60" : undefined} data-plan={p.key}>
                 <CardBody className="flex h-full flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-base font-semibold text-fg">{p.name}</h3>
@@ -196,14 +203,22 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                             {eff.label}{eff.endsAt ? ` · ${t("planExtras.until", { date: formatDate(eff.endsAt, locale) })}` : ""}
                           </p>
                         )}
-                        {eff && !hasLiveSubscription && eff.bookable && (
+                        {owned && ownedInterval === iv && <CurrentPlanMarker label={t("billing.currentMarker")} />}
+                        {owned && ownedInterval && ownedInterval !== iv && eff?.bookable && (
+                          <UpgradeButton plan={p.key} interval={iv} variant="secondary" label={t(iv === "year" ? "billing.switchToYearly" : "billing.switchToMonthly")} />
+                        )}
+                        {!owned && !granted && eff && !hasLiveSubscription && eff.bookable && (
                           <CheckoutButton plan={p.key} interval={iv} disabled={!cfg.configured} label={t("billing.choose")} />
                         )}
                         {eff && isUpgrade && eff.bookable && <UpgradeButton plan={p.key} interval={iv} label={t("billing.upgrade")} />}
-                        {eff && (!hasLiveSubscription || isUpgrade) && !eff.bookable && cfg.configured && <p className="text-xs text-warning">{t("billing.priceBlocked")}</p>}
+                        {eff && !owned && !granted && (!hasLiveSubscription || isUpgrade) && !eff.bookable && cfg.configured && <p className="text-xs text-warning">{t("billing.priceBlocked")}</p>}
                       </div>
                       );
                     })}
+                    {isDowngrade && <PortalButton size="sm" label={t("billing.downgrade")} disabled={!cfg.configured} testId={`downgrade-${p.key}`} />}
+                    {owned && ent?.hasStripe && <PortalButton size="sm" variant="ghost" label={t("billing.manage")} disabled={!cfg.configured} testId="plan-card-portal" />}
+                    {owned && !ownedInterval && <CurrentPlanMarker label={t("billing.currentMarker")} />}
+                    {owned && ent?.manualGrant && <p className="text-xs text-fg-2">{t("billing.grantedHint")}</p>}
                   </div>
                 </CardBody>
               </Card>

@@ -31,22 +31,22 @@ export function CheckoutButton({ plan, interval, disabled, label }: { plan: stri
   );
 }
 
-export function PortalButton({ disabled }: { disabled?: boolean }) {
+export function PortalButton({ disabled, label, variant = "secondary", size = "md", testId }: { disabled?: boolean; label?: string; variant?: "secondary" | "ghost"; size?: "sm" | "md"; testId?: string }) {
   const { t } = useT();
   const { busy, error, run } = useRedirectAction();
   return (
     <div className="space-y-1">
-      <Button variant="secondary" disabled={disabled} loading={busy} onClick={() => run(openPortalAction)}>{t("billing.portal")}</Button>
+      <Button variant={variant} size={size} disabled={disabled} loading={busy} onClick={() => run(openPortalAction)} data-testid={testId}>{label ?? t("billing.portal")}</Button>
       {error && <p role="alert" className="text-xs text-danger">{error}</p>}
     </div>
   );
 }
 
-export function UpgradeButton({ plan, interval, label }: { plan: string; interval: "month" | "year"; label: string }) {
+export function UpgradeButton({ plan, interval, label, variant = "primary" }: { plan: string; interval: "month" | "year"; label: string; variant?: "primary" | "secondary" }) {
   const { busy, error, run } = useRedirectAction();
   return (
     <div className="space-y-1">
-      <Button size="sm" loading={busy} onClick={() => run(() => upgradeSubscriptionAction(plan, interval))} data-upgrade={`${plan}:${interval}`}>{label}</Button>
+      <Button size="sm" variant={variant} loading={busy} onClick={() => run(() => upgradeSubscriptionAction(plan, interval))} data-upgrade={`${plan}:${interval}`}>{label}</Button>
       {error && <p role="alert" className="text-xs text-danger">{error}</p>}
     </div>
   );
