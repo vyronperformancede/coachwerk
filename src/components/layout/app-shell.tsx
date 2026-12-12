@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { unsubscribePushBeforeLogout } from "@/components/pwa/push-toggle";
-import { ArrowLeft, BarChart3, Building2, Lock, ScrollText, Bell, BookOpen, Workflow, CreditCard, Wallet, FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, LifeBuoy, TrendingUp, UserPlus, Users, UsersRound, X, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox, Star, Gift, TicketPercent } from "lucide-react";
+import { ArrowLeft, BarChart3, Building2, Lock, ScrollText, Bell, BookOpen, Workflow, CreditCard, Wallet, FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, LifeBuoy, TrendingUp, UserPlus, Users, UsersRound, X, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox, Star, Gift, TicketPercent, CircleHelp } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/feedback";
@@ -11,6 +11,7 @@ import { cn } from "@/components/ui/cn";
 import type { NavItem } from "./nav-config";
 import type { MessageKey } from "@/i18n/translate";
 import { brand } from "@/config/brand";
+import { helpHrefFor } from "@/content/help/registry";
 
 export const navIcons = { ArrowLeft, BarChart3, Building2, Lock, ScrollText, BookOpen, CreditCard, Wallet, Workflow, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, LifeBuoy, UserPlus, Users, UsersRound, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox, Star, Gift, TicketPercent } as const;
 
@@ -156,6 +157,18 @@ function NotificationBell({ href, count }: { href: string; count: number }) {
   );
 }
 
+/** „?“: führt zur passenden Anleitung im Hilfe-Center (neuer Tab, damit die Eingaben auf der Seite erhalten bleiben). */
+function HelpLink({ pathname }: { pathname: string }) {
+  const { t } = useT();
+  return (
+    <a href={helpHrefFor(pathname)} target="_blank" rel="noopener" data-testid="page-help"
+      className="flex size-11 items-center justify-center rounded-lg text-fg-2 hover:bg-surface hover:text-fg" title={t("site.help.pageHelp")}>
+      <CircleHelp className="size-5" aria-hidden />
+      <span className="sr-only">{t("site.help.pageHelp")}</span>
+    </a>
+  );
+}
+
 /** Laufender Tarif im Coach-Menü, mit Upgrade-Link, wenn ein höherer Tarif existiert. */
 export interface ShellPlan { name: string; status: string; href?: string; upgrade?: boolean }
 
@@ -215,6 +228,7 @@ export function AppShell({
         <div className="flex items-center gap-3 px-2 py-2">
           <Avatar name={userName} size={32} />
           <span className="min-w-0 flex-1 truncate text-sm">{userName}</span>
+          <span className="hidden lg:block"><HelpLink pathname={pathname} /></span>
           <form action="/auth/signout" method="post" onSubmit={async (e) => {
             // Push-Abo dieses Geräts serverseitig entfernen, danach regulär abmelden (Clear-Site-Data leert den Browser-Speicher)
             const form = e.currentTarget;
@@ -245,6 +259,7 @@ export function AppShell({
       <header className="print:!hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-bg/95 px-4 backdrop-blur lg:hidden">
         <Logo compact />
         <span className="flex items-center gap-1">
+        <HelpLink pathname={pathname} />
         {notifications && <NotificationBell {...notifications} />}
         <button type="button" onClick={() => setOpen(true)} className="flex size-11 items-center justify-center rounded-lg text-fg-2 hover:text-fg" aria-expanded={open} aria-controls="mobile-nav">
           <Menu className="size-5" aria-hidden />

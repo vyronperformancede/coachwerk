@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
     "/widerruf": ["./docs/legal/**/*"],
     "/neuerungen": ["./CHANGELOG.md"],
     "/opengraph-image": ["./assets/brand/og-logo.png"],
+    "/hilfe/[bereich]/pdf": ["./assets/help-pdf/*.pdf"],
     "/kunde/fortschritt/teilen/bild": ["./assets/brand/ai1/header-horizontal.png", "./assets/fonts/*.woff"],
   },
   turbopack: {

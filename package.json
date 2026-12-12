@@ -18,6 +18,8 @@
     "muscle-images": "node scripts/muscle-images/render.mjs",
     "env:check": "node scripts/check-env.mjs",
     "demo:seed": "node scripts/demo-seed.mjs",
+    "help:seed": "node scripts/help/seed-help.mjs",
+    "help:shots": "node scripts/help/shots.mjs",
     "billing:stripe-sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/stripe-sync-prices.mjs"
   },
   "dependencies": {

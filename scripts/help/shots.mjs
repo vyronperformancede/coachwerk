@@ -1,0 +1,127 @@
+#!/usr/bin/env node
+// Screenshots und PDFs für das Hilfe-Center (lokal, fiktive Daten).
+//
+//   pnpm demo:seed && node scripts/help/seed-help.mjs     Daten anlegen (nur lokal)
+//   pnpm build && pnpm start                               App lokal starten
+//   DEMO_PASSWORD=… node scripts/help/shots.mjs            Screenshots (public/hilfe/<sprache>/<slug>.webp) + PDFs
+//   DEMO_PASSWORD=… node scripts/help/shots.mjs --pdf      nur PDFs (assets/help-pdf/<bereich>-<sprache>.pdf)
+//   … --only=<slug,slug>                                   nur bestimmte Screenshots
+//
+// Die Artikel und ihre Screenshot-Seiten stehen in src/content/help/registry.ts.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHmac } from "node:crypto";
+import { chromium } from "@playwright/test";
+import sharp from "sharp";
+import { createClient } from "@supabase/supabase-js";
+
+if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
+const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
+if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASE)) { console.error("Nur gegen eine lokale App."); process.exit(1); }
+const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD;
+if (!DEMO_PASSWORD) { console.error("DEMO_PASSWORD (Ausgabe von pnpm demo:seed) fehlt."); process.exit(1); }
+const pdfOnly = process.argv.includes("--pdf");
+const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
+const LOCALES = ["de", "en", "tr"];
+
+// Registry ohne TypeScript-Build lesen: Einträge per Regex aus der Quelldatei
+const src = readFileSync("src/content/help/registry.ts", "utf8");
+const articles = [...src.matchAll(/\{ slug: "([^"]+)", area: "([^"]+)", group: "[^"]+"(?:, shot: (mobile|desktop)\("([^"]+)", "([^"]+)"\))?/g)]
+  .map(([, slug, area, device, as, path]) => ({ slug, area, shot: device ? { device, as, path } : null }));
+
+function base32(s) { const a = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; let bits = ""; for (const c of s.replace(/=+$/, "").toUpperCase()) bits += a.indexOf(c).toString(2).padStart(5, "0"); const out = []; for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2)); return Buffer.from(out); }
+function totp(secret) { const ctr = Buffer.alloc(8); ctr.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000))); const h = createHmac("sha1", base32(secret)).update(ctr).digest(); const o = h[h.length - 1] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1_000_000).padStart(6, "0"); }
+
+// Platzhalter in Pfaden (IDs aus der lokalen Demo)
+const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const demoOrg = cfg.demoOrg;
+const lena = (await admin.from("clients").select("id").eq("organization_id", demoOrg).eq("first_name", "Lena").single()).data;
+const program = (await admin.from("workout_programs").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
+const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.id).eq("status", "submitted").limit(1).single()).data;
+const nplan = (await admin.from("nutrition_plans").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
+const fill = (p) => p.replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+
+const ACCOUNTS = {
+  coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
+  client: { email: "kundin1@demo.coachwerk.invalid", password: DEMO_PASSWORD },
+  self: { email: cfg.self.email, password: cfg.password },
+  admin: { email: cfg.admin.email, password: cfg.password, secret: cfg.admin.secret },
+};
+const DEVICES = {
+  mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+  desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
+};
+
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+const host = new URL(BASE).hostname;
+async function context(as, device, extraCookies = []) {
+  const ctx = await browser.newContext({ ...DEVICES[device], baseURL: BASE, reducedMotion: "reduce" });
+  await ctx.addCookies([{ name: "cw_locale", value: "de", domain: host, path: "/" }, ...extraCookies.map((c) => ({ ...c, domain: host, path: "/" }))]);
+  if (as !== "guest") {
+    const acc = ACCOUNTS[as];
+    const page = await ctx.newPage();
+    await page.goto("/login");
+    await page.getByLabel("E-Mail-Adresse").fill(acc.email);
+    await page.getByLabel("Passwort").fill(acc.password);
+    await page.getByRole("button", { name: "Anmelden" }).click();
+    if (acc.secret) {
+      await page.getByLabel("Bestätigungscode").fill(totp(acc.secret));
+      await page.getByRole("button", { name: "Bestätigen" }).click();
+    }
+    await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 20_000 });
+    await page.close();
+  }
+  return ctx;
+}
+const setLocale = (ctx, locale, theme = "dark") => ctx.addCookies([{ name: "cw_locale", value: locale, domain: host, path: "/" }, { name: "cw_theme", value: theme, domain: host, path: "/" }]);
+
+async function settle(page) {
+  await page.waitForLoadState("networkidle").catch(() => {});
+  await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))); });
+  await page.waitForTimeout(400);
+}
+
+if (!pdfOnly) {
+  const groups = new Map();
+  for (const a of articles) if (a.shot && (!only || only.includes(a.slug))) {
+    const k = `${a.shot.as}|${a.shot.device}`;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(a);
+  }
+  for (const [k, list] of groups) {
+    const [as, device] = k.split("|");
+    const ctx = await context(as, device);
+    const page = await ctx.newPage();
+    for (const locale of LOCALES) {
+      await setLocale(ctx, locale);
+      mkdirSync(`public/hilfe/${locale}`, { recursive: true });
+      for (const a of list) {
+        await page.goto(fill(a.shot.path));
+        await settle(page);
+        const png = await page.screenshot({ animations: "disabled", caret: "hide" });
+        const out = `public/hilfe/${locale}/${a.slug}.webp`;
+        writeFileSync(out, await sharp(png).webp({ quality: device === "mobile" ? 72 : 78 }).toBuffer());
+        console.log(`✓ ${out}`);
+      }
+    }
+    await ctx.close();
+  }
+}
+
+// PDFs: Druckvorlage /hilfe-druck/<bereich> im hellen Design
+mkdirSync("assets/help-pdf", { recursive: true });
+for (const area of ["selbst-tracker", "coach", "admin"]) {
+  const ctx = await context(area === "admin" ? "admin" : "guest", "desktop");
+  const page = await ctx.newPage();
+  for (const locale of LOCALES) {
+    await setLocale(ctx, locale, "light");
+    await page.goto(`/hilfe-druck/${area}`);
+    await settle(page);
+    await page.emulateMedia({ media: "print" });
+    const out = `assets/help-pdf/${area}-${locale}.pdf`;
+    await page.pdf({ path: out, format: "A4", printBackground: true, preferCSSPageSize: true });
+    console.log(`✓ ${out}`);
+  }
+  await ctx.close();
+}
+await browser.close();

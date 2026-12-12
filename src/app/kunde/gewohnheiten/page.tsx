@@ -44,8 +44,8 @@ export default async function HabitsPage() {
               return (
                 <li key={h.id}>
                   <Card className="space-y-3 p-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1 basis-40">
                         <p className="font-medium">{h.title}</p>
                         {h.description && <p className="text-sm text-fg-2">{h.description}</p>}
                         <p className="mt-1 text-xs text-fg-3">
