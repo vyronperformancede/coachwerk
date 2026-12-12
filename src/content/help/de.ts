@@ -189,6 +189,21 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Das Bild entsteht nur auf deinem Gerät. Wir speichern es nicht."],
     },
+    erfolge: {
+      title: "Erfolge und Abzeichen",
+      summary: "Sammle Abzeichen für Trainings, Serien, Bestleistungen, Gewohnheiten, Cardio, Check-ins und Ernährung.",
+      steps: [
+        "Öffne über das Menü „Erfolge“ oder unter „Fortschritt“ den Knopf „Erfolge“.",
+        "Jede Karte zeigt einen Bereich, zum Beispiel Trainings oder Trainingswochen in Folge.",
+        "Der goldene Balken zeigt, wie weit du bis zum nächsten Abzeichen bist.",
+        "Tippe auf ein Abzeichen, um zu sehen, wann du es erreicht hast.",
+        "Neue Abzeichen erscheinen auf deiner Startseite und als Benachrichtigung.",
+      ],
+      tips: [
+        "Abzeichen bleiben dir. Auch nach einer Pause verlierst du keines.",
+        "Körpergewicht und Gesundheitswerte zählen bewusst nicht, und es gibt keine Rangliste.",
+      ],
+    },
     gewohnheiten: {
       title: "Gewohnheiten",
       summary: "Kleine tägliche Schritte, zum Beispiel 2 Liter trinken oder 10.000 Schritte.",
@@ -401,7 +416,7 @@ export const helpDe: HelpTexts = {
         "Lege Aufgaben und Wiedervorlagen an, damit du nichts vergisst.",
         "Über die Reiter öffnest du Fortschritt, Trainingsanalyse, Roadmap, Tests und Gesundheitsdaten.",
       ],
-      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an."],
+      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an.", "Unter „Erfolge“ siehst du die zuletzt erreichten Abzeichen des Kunden. Sie schalten sich automatisch frei."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruppen und Sammelaktionen",

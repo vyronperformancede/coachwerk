@@ -4,10 +4,12 @@
  */
 import { deExt } from "./ext/de";
 import { deCalculators } from "./calculators/de";
+import { deAchievements } from "./achievements/de";
 
 export const de = {
   ...deExt,
   calculators: deCalculators,
+  achievements: deAchievements,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -180,6 +182,7 @@ export const de = {
     },
   },
   nav: {
+    achievements: "Erfolge",
     referral: "Empfehlen",
     myPlan: "Mein Abo",
     coachRequests: "Anfragen",
@@ -2129,7 +2132,7 @@ export const de = {
       self_tracking: "Training, Messwerte, Gewohnheiten und Cardio",
       progress_photos: "Fortschrittsfotos mit Vergleich",
       coach_finder: "Coach finden und anfragen",
-      core: "Kunden, Training, Workout-Tracker, Check-ins, Fortschritt, Nachrichten",
+      core: "Kunden, Training, Workout-Tracker, Check-ins, Fortschritt, Erfolge, Nachrichten",
       nutrition: "Ernährungsplanung",
       templates: "Erweiterte Vorlagen",
       automations: "Automatisierungen",
@@ -2434,6 +2437,7 @@ export const de = {
     unread: "{count} ungelesen",
     open: "Benachrichtigungen öffnen",
     types: {
+      achievements: { unlocked: "Glückwunsch! Neue Abzeichen freigeschaltet: {count}" },
       referral: { rewarded: "Eine Empfehlung von dir zahlt jetzt: Du hast einen Gratismonat als Guthaben erhalten." },
       client: {
         review_approved: "Deine Bewertung für {coach} ist veröffentlicht.",
@@ -2910,7 +2914,7 @@ export const de = {
         tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Offline-Erfassung mit späterer Synchronisierung|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte" },
         nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|Eigene Lebensmittel und Rezepte mit Nährwertberechnung|Ernährungsprotokoll, Wasser, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar" },
         checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback" },
-        progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen" },
+        progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Benachrichtigungen in der App, per E-Mail und Push" },
         business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen und Zahlungsübersicht|Automatisierungen, Statistiken und Berichte" },
         team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial" },
@@ -2957,7 +2961,7 @@ export const de = {
         yearly: "entspricht {price} im Monat, einmal jährlich fällig",
         coachBadge: "Mit „Coach finden“",
         plans: {
-          consumer_basic: "Für dein Training: Workouts mit Rekorden und Muskelbildern, Messwerte, Fortschrittsdiagramme, Gewohnheiten und Cardio.",
+          consumer_basic: "Für dein Training: Workouts mit Rekorden und Muskelbildern, Messwerte, Fortschrittsdiagramme, Gewohnheiten, Cardio sowie Erfolge und Abzeichen.",
           consumer_plus: "Alles aus Basic, dazu Ernährung komplett mit Barcode, Rezepten und Mahlzeiten, Fortschrittsfotos mit Vergleich und Berichte.",
           consumer_premium: "Alles aus Plus, dazu „Coach finden“: passende Coaches entdecken, anfragen und Kennenlerntermin vereinbaren.",
         },
@@ -3159,6 +3163,7 @@ export const de = {
       habits: { title: "Gewohnheiten und Cardio", text: "Tägliche Gewohnheiten abhaken sowie Cardio und Aktivitäten erfassen – ohne Druck." },
       nutrition: { title: "Ernährung", text: "Ernährungstagebuch mit Barcode-Suche, eigenen Rezepten und Mahlzeiten, Makros und Wasser." },
       photos: { title: "Fortschrittsfotos und Berichte", text: "Fotos privat speichern, im Vergleich ansehen und deinen Fortschritt als Bericht zusammenfassen." },
+      achievements: { title: "Erfolge und Abzeichen", text: "Abzeichen für Trainings, Trainingswochen in Folge, Bestleistungen, Gewohnheiten, Cardio und Ernährung – mit Fortschritt zum nächsten Ziel." },
       coachFinder: { title: "Coach finden", text: "Passende Coaches entdecken, anfragen und einen Kennenlerntermin vereinbaren – deine Daten nimmst du mit, wenn du zustimmst." },
     },
     featuresFrom: { basic: "Ab Basic", plus: "Ab Plus", premium: "Mit Premium" },
@@ -3176,6 +3181,7 @@ export const de = {
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
   pageTitles: {
+    achievements: "Erfolge",
     nutritionWeek: "Ernährungswoche",
     signupComplete: "Registrierung abschließen",
     training: "Training",

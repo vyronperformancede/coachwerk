@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] – Erfolge und Abzeichen (2026-12-12)
+
+### Neu
+- „Erfolge“ in der Kunden-App für Selbst-Tracker und betreute Kunden: 55 Abzeichen in 10 Bereichen – Trainings, Trainingswochen in Folge, Bestleistungen, bewegtes Gewicht, Gewohnheiten, Cardio-Einheiten und -Strecke, Check-ins, Tage im Ernährungstagebuch und Tagebuch-Serie
+- Fortschrittsbalken zum nächsten Abzeichen, Datum je erreichtem Abzeichen, „Neu“-Markierung
+- Hinweis auf der Startseite und eine Benachrichtigung, sobald neue Abzeichen erreicht sind
+- Kundenakte: Coaches sehen die zuletzt erreichten Abzeichen ihrer Kunden
+- Abzeichen bleiben dauerhaft; kein Körpergewicht, keine Gesundheitswerte, keine Rangliste
+- Hilfe-Artikel, Startseite, Funktionen und Funktionsvideo in Deutsch, Englisch und Türkisch
+- Sicherheit: Freischalten nur in der Datenbank aus den eigenen Einträgen, Migration `20261212006000_achievements.sql`, RLS-Tests
+
 ## [Unreleased] – Trainings-Tracking verbessert (2026-12-12)
 
 ### Behoben
