@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { formatDate, formatMoney, formatNumber } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
@@ -15,8 +14,9 @@ import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { CopyLink } from "@/components/billing/promo-code";
 import { createPromoCodeAction, setPromoCodeActiveAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Gutscheine" };
+export const generateMetadata = () => pageMetadata("promoCodes");
 
 interface Row {
   id: string; code: string; campaign: string; audience: PromoAudience; percentOff: number | null; amountOffCents: number | null; currency: string;

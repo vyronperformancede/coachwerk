@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { formatDate, formatDateTime } from "@/i18n/format";
 import { contentLocale } from "@/i18n/config";
@@ -11,8 +10,9 @@ import { Select } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { changeRoleAction, revokeInvitationAction, setPermissionOverrideAction } from "./actions";
 import { InviteMemberForm } from "./invite-member-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Team" };
+export const generateMetadata = () => pageMetadata("team");
 const TEAM_ROLES = ["coach", "assistant_coach", "staff", "nutrition_coach"] as const;
 
 export default async function TeamPage() {

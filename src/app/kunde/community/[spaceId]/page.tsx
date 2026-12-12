@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { loadOrgTz } from "@/server/calendar";
 import { loadFeed } from "@/server/community";
 import { CommunityFeed } from "@/components/community/feed";
 import { PageHeader } from "@/components/ui/feedback";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Community" };
+export const generateMetadata = () => pageMetadata("community");
 
 export default async function ClientSpacePage({ params }: PageProps<"/kunde/community/[spaceId]">) {
   const { spaceId } = await params;

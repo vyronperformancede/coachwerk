@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus, Settings, Wallet } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -12,8 +11,9 @@ import { Card } from "@/components/ui/card";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { EmptyState, PageHeader, StatCard } from "@/components/ui/feedback";
 import { PaymentStatusBadge } from "@/components/payments/payment-status";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Zahlungen" };
+export const generateMetadata = () => pageMetadata("payments");
 
 const FILTERS: Record<string, { statuses?: PaymentStatus[]; overdue?: boolean }> = {
   offen: { statuses: ["open", "failed"] }, ueberfaellig: { statuses: ["open"], overdue: true }, bezahlt: { statuses: ["paid", "partially_refunded", "refunded"] }, alle: {},

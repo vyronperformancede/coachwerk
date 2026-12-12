@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -13,8 +12,9 @@ import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
 import { LibraryFileUpload, LibraryItemForm } from "@/components/library/library-forms";
 import { LibraryContent } from "@/components/library/library-content";
 import { LibraryStatusBadge } from "@/components/library/library-badges";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Bibliothekseintrag" };
+export const generateMetadata = () => pageMetadata("libraryItem");
 
 const ACCEPT = {
   file: "application/pdf,image/jpeg,image/png,image/webp,audio/mpeg,audio/mp4,audio/ogg,audio/webm,video/mp4,video/webm,video/quicktime",

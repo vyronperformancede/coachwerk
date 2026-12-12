@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -13,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import { WeeklyReportView } from "@/components/reports/weekly-report";
 import { ReportCommentForm } from "../forms";
 import { deleteReportAction, refreshReportDataAction, setReportStatusAction } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Bericht" };
+export const generateMetadata = () => pageMetadata("report");
 
 export default async function ReportDetailPage({ params }: PageProps<"/app/berichte/[id]">) {
   await requirePermission("progress.view");

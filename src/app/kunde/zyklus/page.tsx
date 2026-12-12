@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
@@ -13,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { HealthShareForm } from "@/components/health/share-form";
 import { deleteCycleDataAction, deleteCycleEntryAction, enableCycleAction, saveCycleEntryAction } from "@/server/health-actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Zyklus" };
+export const generateMetadata = () => pageMetadata("cycle");
 const FLOWS = ["none", "spotting", "light", "medium", "heavy"] as const;
 
 export default async function CyclePage({ searchParams }: PageProps<"/kunde/zyklus">) {

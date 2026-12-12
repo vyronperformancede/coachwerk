@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -11,8 +10,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { deleteChallengeAction, setChallengeStatusAction, setLeaderboardAction } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Challenge" };
+export const generateMetadata = () => pageMetadata("challenge");
 
 const TONE = { draft: "neutral", active: "gold", ended: "info" } as const;
 

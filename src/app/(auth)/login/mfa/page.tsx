@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { MfaForm } from "./mfa-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "2FA", robots: { index: false } };
+export const generateMetadata = () => pageMetadata("twoFactor", { robots: { index: false } });
 
 export default async function MfaPage({ searchParams }: PageProps<"/login/mfa">) {
   const { t } = await getT();

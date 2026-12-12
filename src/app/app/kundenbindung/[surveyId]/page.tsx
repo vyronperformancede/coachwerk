@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
@@ -12,8 +11,9 @@ import { Badge, PageHeader, StatCard } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { SendSurveyForm } from "../forms";
 import { setSurveyStatusAction } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Befragung" };
+export const generateMetadata = () => pageMetadata("survey");
 
 export default async function SurveyPage({ params }: PageProps<"/app/kundenbindung/[surveyId]">) {
   await requirePermission("clients.manage");

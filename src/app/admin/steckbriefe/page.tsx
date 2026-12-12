@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
@@ -11,8 +10,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Field, Select, Textarea } from "@/components/ui/form";
 import { ListingSummary } from "@/components/marketplace/listing-card";
 import { reviewListingAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Steckbriefe" };
+export const generateMetadata = () => pageMetadata("listings");
 
 type Row = CoachListingCard & { slug: string; submittedAt?: string; status?: string; reviewedAt?: string; note?: string | null };
 

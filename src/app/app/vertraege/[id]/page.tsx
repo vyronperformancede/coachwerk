@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Printer } from "lucide-react";
@@ -17,8 +16,9 @@ import { Alert, PageHeader } from "@/components/ui/feedback";
 import { buttonClasses } from "@/components/ui/button";
 import { ContractStatusBadge } from "@/components/contracts/contract-status";
 import { ContractForm, ContractStaffActions } from "@/components/contracts/contract-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Vertrag" };
+export const generateMetadata = () => pageMetadata("contract");
 
 export default async function ContractPage({ params }: PageProps<"/app/vertraege/[id]">) {
   const { id } = await params;

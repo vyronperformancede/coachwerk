@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
 import { ProgressReport } from "@/components/progress/progress-report";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Fortschrittsbericht" };
+export const generateMetadata = () => pageMetadata("progressReport");
 
 export default async function ClientProgressReportPage({ params, searchParams }: PageProps<"/app/kunden/[id]/fortschritt/bericht">) {
   await requirePermission("progress.view");

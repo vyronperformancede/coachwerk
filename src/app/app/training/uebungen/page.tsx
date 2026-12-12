@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { z } from "zod";
@@ -11,8 +10,9 @@ import { Card } from "@/components/ui/card";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Input, Select } from "@/components/ui/form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Übungen" };
+export const generateMetadata = () => pageMetadata("exercises");
 const PAGE_SIZE = 48;
 
 const querySchema = z.object({

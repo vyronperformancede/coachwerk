@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ClipboardCheck, MessageSquareText } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -12,8 +11,9 @@ import { CheckinStatusBadge } from "@/components/checkins/status-badge";
 import { nextDueDate } from "@/lib/checkins/questions";
 import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Check-ins" };
+export const generateMetadata = () => pageMetadata("checkins");
 
 export default async function ClientCheckinsPage({ searchParams }: PageProps<"/kunde/check-ins">) {
   const { clientId } = await requireClient();

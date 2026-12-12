@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Plus } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -9,8 +8,9 @@ import { Card } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { CopyLinkButton } from "@/components/leads/lead-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Bewerbungsformulare" };
+export const generateMetadata = () => pageMetadata("applicationForms");
 
 export default async function LeadFormsPage() {
   const { membership } = await requirePermission("leads.manage");

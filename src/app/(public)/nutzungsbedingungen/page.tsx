@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Nutzungsbedingungen für Selbst-Tracker", alternates: { canonical: "/nutzungsbedingungen" } };
+export const generateMetadata = () => pageMetadata("termsOfUse", { alternates: { canonical: "/nutzungsbedingungen" } });
 
 export default function Page() {
   return <LegalPage doc="nutzungsbedingungen" titleKey="marketing.footer.consumerTerms" />;

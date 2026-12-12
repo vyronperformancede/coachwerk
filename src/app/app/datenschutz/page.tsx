@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
@@ -8,8 +7,9 @@ import { requirePermission } from "@/server/auth";
 import { Alert, Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Card, CardBody } from "@/components/ui/card";
 import { OrgPrivacyStatusForm } from "./status-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Datenschutzanfragen" };
+export const generateMetadata = () => pageMetadata("privacyRequests");
 
 export default async function OrgPrivacyPage() {
   const { membership } = await requirePermission("privacy.manage");

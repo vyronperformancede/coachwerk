@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -14,8 +13,9 @@ import { buttonClasses } from "@/components/ui/button";
 import { RoadmapList, RoadmapTimeline } from "@/components/roadmap/timeline";
 import { AddRoadmapItemForm, ApplyTemplateForm, SaveTemplateForm } from "./forms";
 import { deleteRoadmapItemAction, setRoadmapStatusAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Roadmap" };
+export const generateMetadata = () => pageMetadata("roadmap");
 
 export default async function ClientRoadmapPage({ params }: PageProps<"/app/kunden/[id]/roadmap">) {
   const { membership, permissions } = await requireStaff();

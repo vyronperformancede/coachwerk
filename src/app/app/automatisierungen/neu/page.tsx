@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
@@ -7,8 +6,9 @@ import { createClient } from "@/lib/supabase/server";
 import { Card, CardBody } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { AutomationForm } from "@/components/automations/automation-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Neue Automatisierung" };
+export const generateMetadata = () => pageMetadata("newAutomation");
 
 export default async function NewAutomationPage() {
   const { membership } = await requirePermission("automations.manage");

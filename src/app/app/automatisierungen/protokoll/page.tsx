@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { requirePermission } from "@/server/auth";
 import { smtpConfigured } from "@/server/email";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, PageHeader, type BadgeTone } from "@/components/ui/feedback";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Automatisierungen – Protokoll" };
+export const generateMetadata = () => pageMetadata("automationLog");
 const tone: Record<string, BadgeTone> = { pending: "info", running: "info", done: "success", sent: "success", skipped: "neutral", failed: "danger", sending: "info", cancelled: "neutral" };
 
 export default async function AutomationLogPage() {

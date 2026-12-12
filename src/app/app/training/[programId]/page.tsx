@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Printer } from "lucide-react";
@@ -16,8 +15,9 @@ import { ProgramBuilder } from "./builder";
 import { ProgramView } from "./program-view";
 import { ProgramMetaForm } from "./meta-form";
 import { PublishForm } from "./publish-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Trainingsprogramm" };
+export const generateMetadata = () => pageMetadata("trainingProgram");
 
 export default async function ProgramPage({ params, searchParams }: PageProps<"/app/training/[programId]">) {
   const { programId } = await params;

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
 import { loadRoadmap } from "@/server/roadmap";
@@ -8,8 +7,9 @@ import { requestTime } from "@/lib/time";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { RoadmapList, RoadmapTimeline } from "@/components/roadmap/timeline";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Roadmap" };
+export const generateMetadata = () => pageMetadata("roadmap");
 
 export default async function ClientRoadmap() {
   const { clientId, membership } = await requireClient();

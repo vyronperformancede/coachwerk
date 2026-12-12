@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { CalendarPlus, Download, Video } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
@@ -11,8 +10,9 @@ import { timeRange } from "@/components/calendar/appointment-card";
 import { dayInTz } from "@/lib/calendar";
 import { requestTime } from "@/lib/time";
 import { intlTag } from "@/i18n/config";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kalender" };
+export const generateMetadata = () => pageMetadata("calendar");
 
 export default async function ClientCalendarPage({ searchParams }: PageProps<"/kunde/kalender">) {
   const { clientId, membership } = await requireClient();

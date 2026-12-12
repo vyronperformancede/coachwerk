@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -8,8 +7,9 @@ import { loadOrgForContract, loadPackage, loadTemplates } from "@/server/contrac
 import { Card, CardBody } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { ArchivePackageButton, PackageForm } from "@/components/contracts/contract-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Paket bearbeiten" };
+export const generateMetadata = () => pageMetadata("editPackage");
 
 export default async function PackagePage({ params }: PageProps<"/app/vertraege/pakete/[id]">) {
   const { id } = await params;

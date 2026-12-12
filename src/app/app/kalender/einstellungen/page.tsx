@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
 import { requirePermission } from "@/server/auth";
@@ -6,8 +5,9 @@ import { loadAppointmentTypes, loadAvailability, loadOrgTz } from "@/server/cale
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { AppointmentTypeForm, ArchiveTypeButton, AvailabilityForm, ExceptionForm, RemoveExceptionButton } from "@/components/calendar/calendar-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kalender-Einstellungen" };
+export const generateMetadata = () => pageMetadata("calendarSettings");
 
 export default async function CalendarSettingsPage() {
   const { user, membership } = await requirePermission("calendar.manage");

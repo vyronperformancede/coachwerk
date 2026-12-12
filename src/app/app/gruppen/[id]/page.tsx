@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarPlus, MessagesSquare, Users } from "lucide-react";
@@ -16,8 +15,9 @@ import {
   assignGroupProgramAction, cancelGroupEventAction, createGroupChatAction, createGroupEventAction, createGroupSpaceAction,
   groupCheckinScheduleAction, groupTaskAction, saveGroupSettingsAction, setGroupMembersAction,
 } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Gruppe" };
+export const generateMetadata = () => pageMetadata("group");
 
 const INACTIVE = ["archived", "cancelled", "prospect"];
 

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Gauge } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
@@ -7,8 +6,9 @@ import { loadAssessments, toSessions } from "@/server/assessments";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { AssessmentComparison } from "@/components/assessments/comparison";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Tests" };
+export const generateMetadata = () => pageMetadata("assessments");
 
 export default async function ClientTestsPage() {
   const { clientId } = await requireClient();

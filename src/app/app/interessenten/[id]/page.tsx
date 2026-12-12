@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarPlus } from "lucide-react";
@@ -16,8 +15,9 @@ import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import {
   ConvertLeadButton, DeleteActivityButton, DeleteLeadButton, LeadActivityForm, LeadEmailComposer, LeadForm, LeadStatusSelect,
 } from "@/components/leads/lead-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Interessent" };
+export const generateMetadata = () => pageMetadata("lead");
 
 function answerText(v: unknown, t: (k: MessageKey) => string): string {
   if (Array.isArray(v)) return v.join(", ");

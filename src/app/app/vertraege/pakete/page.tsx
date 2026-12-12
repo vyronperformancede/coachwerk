@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -7,8 +6,9 @@ import { loadOrgForContract, loadPackageUsage, loadPackages, loadTemplates, pric
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, PageHeader } from "@/components/ui/feedback";
 import { PackageForm } from "@/components/contracts/contract-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Coaching-Pakete" };
+export const generateMetadata = () => pageMetadata("coachingPackages");
 
 export default async function PackagesPage() {
   const { membership } = await requirePermission("contracts.manage");

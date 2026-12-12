@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -14,8 +13,9 @@ import { Button, buttonClasses } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Select } from "@/components/ui/form";
 import { deleteImportJobAction, executeImportAction, saveMappingAction, undoImportAction } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Datenimport" };
+export const generateMetadata = () => pageMetadata("dataImport");
 
 const TONE = { draft: "neutral", imported: "success", undone: "warning" } as const;
 

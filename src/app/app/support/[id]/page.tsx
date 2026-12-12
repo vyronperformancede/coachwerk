@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { Card, CardBody } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { ReplyForm } from "@/components/support/support-forms";
 import { TicketHeaderInfo, TicketThread } from "@/components/support/ticket-thread";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Support" };
+export const generateMetadata = () => pageMetadata("support");
 
 export default async function TicketPage({ params }: PageProps<"/app/support/[id]">) {
   const { id } = await params;

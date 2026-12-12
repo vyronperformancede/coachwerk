@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -12,8 +11,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
 import { ReportTemplateForm } from "./forms";
 import { archiveReportTemplateAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Berichte" };
+export const generateMetadata = () => pageMetadata("reports");
 const TABS = ["draft", "approved", "sent", "templates"] as const;
 type Tab = (typeof TABS)[number];
 

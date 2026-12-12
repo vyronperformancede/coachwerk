@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flag, Phone, Trash2 } from "lucide-react";
@@ -23,8 +22,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { loadEntitlements } from "@/server/billing";
 import { aiStatus } from "@/server/ai";
 import { CheckinAssistant } from "@/components/ai/checkin-assistant";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Check-in" };
+export const generateMetadata = () => pageMetadata("checkin");
 
 export default async function CheckinReviewPage({ params, searchParams }: PageProps<"/app/check-ins/[id]">) {
   const { permissions, membership } = await requirePermission("checkins.manage");

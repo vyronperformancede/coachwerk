@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { History, Play } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -13,8 +12,9 @@ import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Alert, Badge, EmptyState } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
 import { PendingSync } from "./pending-sync";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Training" };
+export const generateMetadata = () => pageMetadata("training");
 
 export default async function ClientTrainingPage() {
   const { clientId } = await requireClient();

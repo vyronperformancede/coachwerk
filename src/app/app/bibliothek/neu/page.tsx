@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { loadLibraryFacets, loadTargetOptions } from "@/server/library";
 import { Card, CardBody } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { LibraryItemForm } from "@/components/library/library-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Neuer Bibliothekseintrag" };
+export const generateMetadata = () => pageMetadata("newLibraryItem");
 
 export default async function NewLibraryItemPage() {
   const { membership } = await requirePermission("library.manage");

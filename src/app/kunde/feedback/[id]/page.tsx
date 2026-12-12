@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
@@ -10,8 +9,9 @@ import { Alert, PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { AnswerSurveyForm } from "../forms";
 import { declineSurveyAction } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Feedback" };
+export const generateMetadata = () => pageMetadata("feedback");
 
 export default async function ClientSurveyPage({ params }: PageProps<"/kunde/feedback/[id]">) {
   const { clientId } = await requireClient();

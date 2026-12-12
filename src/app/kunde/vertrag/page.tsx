@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
@@ -7,8 +6,9 @@ import { loadContracts, priceLabel } from "@/server/contracts";
 import { Card } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { ContractStatusBadge } from "@/components/contracts/contract-status";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Coaching-Vertrag" };
+export const generateMetadata = () => pageMetadata("coachingContract");
 
 export default async function ClientContractsPage() {
   const { clientId } = await requireClient();

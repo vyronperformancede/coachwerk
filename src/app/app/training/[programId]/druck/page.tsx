@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
@@ -9,8 +8,9 @@ import { loadVersionStructure } from "@/server/training";
 import { PrintLogo } from "@/components/brand/logo";
 import { ProgramView } from "../program-view";
 import { PrintButton } from "./print-button";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Trainingsplan drucken" };
+export const generateMetadata = () => pageMetadata("printTrainingPlan");
 
 export default async function PrintProgramPage({ params, searchParams }: PageProps<"/app/training/[programId]/druck">) {
   const { programId } = await params;

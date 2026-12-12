@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { createClient } from "@/lib/supabase/server";
@@ -15,8 +14,9 @@ import { OrgAiSettingsForm } from "@/components/ai/ai-settings-forms";
 import { OrgLabImportForm } from "@/components/health/lab-ai-forms";
 import { Badge } from "@/components/ui/feedback";
 import { MfaPanel, OnboardingFormSettings, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Einstellungen" };
+export const generateMetadata = () => pageMetadata("settings");
 
 export default async function SettingsPage({ searchParams }: PageProps<"/app/einstellungen">) {
   const sp = await searchParams;

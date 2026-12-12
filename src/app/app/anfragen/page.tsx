@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
@@ -15,8 +14,9 @@ import { Alert, Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { ActionForm } from "@/components/ui/action-form";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { requestWhen } from "@/components/marketplace/request-time";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Anfragen" };
+export const generateMetadata = () => pageMetadata("requests");
 
 const ACTIVE = ["open", "proposed", "scheduled", "agreed", "linked"];
 const TONE: Record<string, "gold" | "warning" | "success" | "neutral" | "danger"> = {

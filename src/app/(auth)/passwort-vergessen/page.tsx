@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { ForgotForm } from "./forgot-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Passwort vergessen", robots: { index: false } };
+export const generateMetadata = () => pageMetadata("forgotPassword", { robots: { index: false } });
 
 export default async function ForgotPage() {
   const { t } = await getT();

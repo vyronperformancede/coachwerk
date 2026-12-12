@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/server/auth";
@@ -6,8 +5,9 @@ import { Card, CardBody } from "@/components/ui/card";
 import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { TaskList } from "@/components/tasks/task-list";
 import { NewTaskForm } from "@/components/tasks/new-task-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Aufgaben" };
+export const generateMetadata = () => pageMetadata("tasks");
 
 export default async function TasksPage() {
   const { membership } = await requireStaff();

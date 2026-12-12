@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { GraduationCap, Search } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -9,8 +8,9 @@ import { requireClient } from "@/server/auth";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kurse" };
+export const generateMetadata = () => pageMetadata("courses");
 
 export default async function ClientCoursesPage({ searchParams }: PageProps<"/kunde/kurse">) {
   const { clientId } = await requireClient();

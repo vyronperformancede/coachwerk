@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -7,8 +6,9 @@ import { loadEmailTemplates } from "@/server/leads";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { EmailTemplateForm } from "@/components/leads/lead-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "E-Mail-Vorlagen" };
+export const generateMetadata = () => pageMetadata("emailTemplates");
 
 export default async function TemplatesPage() {
   await requirePermission("leads.manage");

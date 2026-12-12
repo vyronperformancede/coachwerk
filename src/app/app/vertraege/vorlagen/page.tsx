@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Plus } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { loadTemplates } from "@/server/contracts";
 import { Card } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
 import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Vertragsvorlagen" };
+export const generateMetadata = () => pageMetadata("contractTemplates");
 
 export default async function TemplatesPage() {
   await requirePermission("contracts.manage");

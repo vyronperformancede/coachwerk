@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Apple, BookOpen, Salad } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -10,8 +9,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { Alert, Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
 import { NewNutritionPlanForm } from "./new-plan-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Ernährung" };
+export const generateMetadata = () => pageMetadata("nutrition");
 const TABS = ["plans", "templates", "clients"] as const;
 
 export default async function NutritionPage({ searchParams }: PageProps<"/app/ernaehrung">) {

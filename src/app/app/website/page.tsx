@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -14,8 +13,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Checkbox, Field, Input, Textarea } from "@/components/ui/form";
 import { removeSiteImageAction, saveSiteAction, uploadSiteImageAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Website" };
+export const generateMetadata = () => pageMetadata("website");
 
 export default async function WebsiteSettingsPage() {
   const { membership } = await requirePermission("organization.manage");

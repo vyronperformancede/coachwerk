@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -13,8 +12,9 @@ import { PageHeader } from "@/components/ui/feedback";
 import { PrintButton } from "@/components/ui/print-button";
 import { ContractStatusBadge } from "@/components/contracts/contract-status";
 import { ClientContractActions } from "@/components/contracts/contract-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Coaching-Vertrag" };
+export const generateMetadata = () => pageMetadata("coachingContract");
 
 export default async function ClientContractPage({ params }: PageProps<"/kunde/vertrag/[id]">) {
   const { id } = await params;

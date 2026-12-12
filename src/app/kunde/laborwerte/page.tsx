@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
@@ -16,8 +15,9 @@ import { labAiState } from "@/server/lab-ai";
 import { LabImport } from "@/components/health/lab-import";
 import { LabInfo } from "@/components/health/lab-info";
 import { LabAiConsentForm } from "@/components/health/lab-ai-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Laborwerte" };
+export const generateMetadata = () => pageMetadata("labValues");
 
 export default async function LabValuesPage() {
   const { clientId, membership } = await requireClient();

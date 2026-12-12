@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { getSessionUser } from "@/server/auth";
 import { Alert } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/button";
 import { AcceptForm } from "./accept-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Einladung", robots: { index: false } };
+export const generateMetadata = () => pageMetadata("invitation", { robots: { index: false } });
 
 export default async function InvitationPage({ params }: PageProps<"/einladung/[token]">) {
   const { token } = await params;

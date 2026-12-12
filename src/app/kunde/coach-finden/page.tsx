@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { Card, CardBody } from "@/components/ui/card";
 import { Alert, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { buttonClasses } from "@/components/ui/button";
 import { ListingSummary } from "@/components/marketplace/listing-card";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Coach finden" };
+export const generateMetadata = () => pageMetadata("findCoach");
 
 /** „Coach finden“ (Premium): freigegebene Coaches mit freien Plätzen. Nur im persönlichen Bereich. */
 export default async function CoachFinderPage() {

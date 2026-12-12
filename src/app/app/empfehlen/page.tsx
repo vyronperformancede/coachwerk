@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { requireStaff } from "@/server/auth";
 import { loadEntitlements } from "@/server/billing";
 import { ReferralPage } from "@/components/growth/referral-page";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Empfehlen" };
+export const generateMetadata = () => pageMetadata("referral");
 
 /** Empfehlungsprogramm für Coaches: Gutschrift geht an die eigene Organisation, daher nur für Inhaber. */
 export default async function CoachReferralPage() {

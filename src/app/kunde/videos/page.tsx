@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
@@ -9,8 +8,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, PageHeader } from "@/components/ui/feedback";
 import { RequestAnalysisForm } from "@/components/video/upload-forms";
 import { withdrawRequestAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Videos" };
+export const generateMetadata = () => pageMetadata("videos");
 
 export default async function ClientVideosPage() {
   const { clientId } = await requireClient();

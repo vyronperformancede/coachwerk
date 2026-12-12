@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
@@ -7,8 +6,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { AssessmentTemplateForm } from "./forms";
 import { archiveAssessmentTemplateAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Tests" };
+export const generateMetadata = () => pageMetadata("assessments");
 
 export default async function AssessmentTemplatesPage() {
   await requirePermission("training.manage");
