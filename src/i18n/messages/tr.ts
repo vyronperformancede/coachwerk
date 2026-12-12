@@ -2615,6 +2615,7 @@ export const tr: Messages = {
     perMonth: "aylık", priceTbd: "Fiyat yakında", upToClients: "{count} aktif danışana kadar",
     customLimits: "Bireysel sınırlar",
     footer: { legal: "Yasal", consumerTerms: "Bireysel kullanım koşulları", imprint: "Künye", privacy: "Gizlilik", terms: "Kullanım koşulları", dpa: "Veri işleme sözleşmesi", product: "Ürün", rights: "© {year} VYRON. Tüm hakları saklıdır." },
+    legalTranslation: { notice: "Bu çeviri yalnızca bilgilendirme amaçlıdır. Yalnızca Almanca metin hukuken bağlayıcıdır.", showGerman: "Almanca metni göster", germanShown: "Hukuken bağlayıcı olan Almanca metni görüntülüyorsun.", showTranslation: "Türkçe çeviriye dön" },
     legalDraft: "Taslak – bu metin hukuki olarak incelenmedi ve yayınlanmadan önce yetkili bir kişi tarafından onaylanmalıdır.",
   },
   pageTitles: {

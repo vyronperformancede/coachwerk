@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { brand } from "@/config/brand";
 import { legalPlaceholders } from "@/config/legal";
+import type { Locale } from "@/i18n/config";
 
 export type LegalDoc = "impressum" | "datenschutz" | "agb" | "avv" | "nutzungsbedingungen" | "widerruf";
 
@@ -9,12 +10,26 @@ type Line = { text: string; dropped: boolean };
 
 /**
  * Rendert Rechtstexte aus docs/legal/*.md (einfaches, sicheres Markdown-Subset: #, ##, ###, "- "-Listen, Absätze).
+ * Übersetzungen liegen in docs/legal/en|tr/*.md (nur zur Information, maßgeblich ist die deutsche Fassung);
+ * fehlt eine Übersetzung, wird die deutsche Fassung angezeigt.
  * Platzhalter {{key}} werden aus src/config/legal.ts gefüllt. Zeilen mit leerer optionaler Angabe entfallen;
  * steht eine Überschrift im selben Block und entfällt ihr gesamter Inhalt, entfällt auch die Überschrift.
  */
-export async function LegalBody({ doc }: { doc: LegalDoc }) {
-  const md = await readFile(path.join(process.cwd(), "docs", "legal", `${doc}.md`), "utf8");
-  const values = legalPlaceholders({ product: brand.productName, domain: new URL(brand.defaultUrl).host });
+export async function readLegalDoc(doc: LegalDoc, locale: Locale): Promise<{ md: string; locale: Locale }> {
+  const base = path.join(process.cwd(), "docs", "legal");
+  if (locale !== "de") {
+    try {
+      return { md: await readFile(path.join(base, locale, `${doc}.md`), "utf8"), locale };
+    } catch {
+      // Keine Übersetzung vorhanden → deutsche Fassung
+    }
+  }
+  return { md: await readFile(path.join(base, `${doc}.md`), "utf8"), locale: "de" };
+}
+
+export async function LegalBody({ doc, locale = "de" }: { doc: LegalDoc; locale?: Locale }) {
+  const { md, locale: shown } = await readLegalDoc(doc, locale);
+  const values = legalPlaceholders({ product: brand.productName, domain: new URL(brand.defaultUrl).host }, shown);
   const fill = (raw: string): Line => {
     let dropped = false;
     const text = raw.replace(/\{\{(\w+)\}\}/g, (token, key: string) => {

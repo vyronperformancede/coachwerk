@@ -3050,6 +3050,7 @@ export const de = {
     upToClients: "Bis zu {count} aktive Kunden",
     customLimits: "Individuelle Limits",
     footer: { legal: "Rechtliches", consumerTerms: "Nutzungsbedingungen", imprint: "Impressum", privacy: "Datenschutz", terms: "AGB", dpa: "AVV", product: "Produkt", rights: "© {year} VYRON. Alle Rechte vorbehalten." },
+    legalTranslation: { notice: "Dies ist eine Übersetzung zur Information. Rechtlich verbindlich ist ausschließlich die deutsche Fassung.", showGerman: "Deutsche Fassung anzeigen", germanShown: "Du siehst die deutsche Fassung. Sie ist rechtlich verbindlich.", showTranslation: "Zurück zur Übersetzung" },
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
   pageTitles: {

@@ -27,6 +27,7 @@ Wir verwenden ausschließlich technisch notwendige Cookies und Speicher (§ 25 A
 - Anmelde-Cookies (sb-…): halten dich angemeldet; sie enden mit der Abmeldung bzw. dem Ablauf der Sitzung.
 - cw_org: merkt sich den gewählten Arbeitsbereich.
 - cw_theme: merkt sich die gewählte Darstellung (hell/dunkel).
+- cw_locale: merkt sich die gewählte Sprache (Deutsch, Englisch, Türkisch).
 - Offline-Speicher der App (IndexedDB, Service Worker): speichert Trainingseinträge bis zur Synchronisierung und hält die App offline nutzbar; er wird beim Abmelden gelöscht.
 
 ## 5. Registrierung und Nutzerkonto

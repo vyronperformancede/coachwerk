@@ -2611,6 +2611,7 @@ export const en: Messages = {
     perMonth: "per month", priceTbd: "Price to follow", upToClients: "Up to {count} active clients",
     customLimits: "Custom limits",
     footer: { legal: "Legal", consumerTerms: "Terms of use", imprint: "Imprint", privacy: "Privacy", terms: "Terms", dpa: "Data processing agreement", product: "Product", rights: "© {year} VYRON. All rights reserved." },
+    legalTranslation: { notice: "This translation is provided for your convenience only. Only the German version is legally binding.", showGerman: "Show German version", germanShown: "You are viewing the German version, which is the legally binding version.", showTranslation: "Back to the English translation" },
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
   pageTitles: {

@@ -59,9 +59,12 @@ export function legalTextsActive(): boolean {
   return missingLegalFields().length === 0;
 }
 
+/** Ländername in den Übersetzungen der Rechtstexte (docs/legal/en|tr) */
+const countryNames: Record<string, Record<string, string>> = { Deutschland: { en: "Germany", tr: "Almanya" } };
+
 /** Werte für die Platzhalter in docs/legal/*.md; `null` = optional und leer (Zeile entfällt) */
-export function legalPlaceholders(extra: Record<string, string>): Record<string, string | null> {
-  const o = legalOperator;
+export function legalPlaceholders(extra: Record<string, string>, locale: "de" | "en" | "tr" = "de"): Record<string, string | null> {
+  const o = { ...legalOperator, country: countryNames[legalOperator.country]?.[locale] ?? legalOperator.country };
   const values: Record<string, string | null> = { ...extra, effectiveDate: legalEffectiveDate };
   for (const k of Object.keys(o) as LegalKey[]) {
     const v = o[k].trim();
