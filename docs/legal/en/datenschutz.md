@@ -67,7 +67,9 @@ If you contact a coach, we transmit your name, your email address and your messa
 Only when you have both agreed to work together and you give the coach your ID can the coach take you over. You then choose which areas of your data are copied into the coach's workspace (Art. 6 (1) (a) and Art. 9 (2) (a) GDPR). From then on, the coach is responsible for this copy and all data from the coaching; we process it on the coach's behalf (see Section 2). You can withdraw your consent at any time with effect for the future by ending the coaching; the coach deletes data already copied according to their own rules. Requests and their history are deleted when your account is deleted.
 
 ## 11. Food database
-When searching for foods, our server only transmits the search term or barcode to Open Food Facts (Open Food Facts, France). No personal data is transmitted.
+Food search primarily uses data stored with us: basic foods from the German Nutrient Database (Bundeslebensmittelschlüssel, BLS) 4.0 of the Max Rubner Institute and an extract of branded products from Open Food Facts. No data is transmitted to third parties in the process. Only if you explicitly choose “Search more branded products online” or a barcode is not contained in our extract does our server transmit the search term or barcode to Open Food Facts (Open Food Facts, France). No personal data is transmitted.
+
+Sources and licences: Open Food Facts (openfoodfacts.org), © Open Food Facts contributors, licensed under the Open Database License (ODbL) 1.0. Our extract is a derivative database and is also licensed under the ODbL; we provide it on request to {{email}}. Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0. Karlsruhe. Nutritional information without guarantee.
 
 ## 12. Recipients and processors
 We use the following service providers, with whom data processing agreements are in place:
