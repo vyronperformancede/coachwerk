@@ -1,31 +1,56 @@
 import "server-only";
+import Anthropic from "@anthropic-ai/sdk";
 import type { AiFeature } from "@/lib/ai/guard";
+import { CHECKIN_OUTPUT_SCHEMA, checkinOutputSchema, type CheckinAiOutput } from "@/lib/ai/checkin-prompt";
 
 /**
- * KI-Assistent – Integrationspunkt (Phase 28).
+ * KI-Assistent – Anbieter-Anbindung (Anthropic Claude).
  *
- * Der Assistent bleibt deaktiviert, solange kein datenschutzkonformer Anbieter ausgewählt, vertraglich (AVV, EU-Verarbeitung,
- * kein Training mit Kundendaten) abgesichert und ausdrücklich freigegeben ist. Es gibt daher bewusst noch keinen
- * Anbieter-Adapter und keine Oberfläche, die eine Funktion vortäuscht.
- *
- * Vorgaben für die spätere Umsetzung:
- * - Aktivierung nur, wenn AI_PROVIDER gesetzt ist, der Super-Admin das Feature Flag `ai.assistant` einschaltet und die
- *   Organisation es aktiviert (Tariffunktion); vollständig abschaltbar.
- * - Vor jeder Übertragung `isProhibitedRequest` prüfen und Inhalte mit `pseudonymize` pseudonymisieren (src/lib/ai/guard.ts);
- *   Gesundheitsdaten (Check-in-Freitexte, Allergien, Bilder) nur nach gesonderter Prüfung und Einwilligung.
- * - Ergebnisse sind immer Entwürfe: Veröffentlichung/Versand erst nach Prüfung und Freigabe durch den Coach.
- * - Protokoll nur mit Funktion, Zeitpunkt und Organisation – keine Eingaben oder Ausgaben.
+ * Aktiv nur, wenn ANTHROPIC_API_KEY gesetzt ist. Zusätzlich prüfen die Aufrufer: globaler Schalter
+ * `module.ai_assistant` + Tariffunktion `ai_assistant` (beides in den Ansprüchen der Organisation), Aktivierung durch die
+ * Organisation, Einwilligung des Kunden, Kontingent (`ai_consume_quota`) und `isProhibitedRequest`.
+ * Eingaben werden vorher pseudonymisiert (src/lib/ai/guard.ts). Ein- und Ausgaben werden weder gespeichert noch geloggt.
  */
-export interface AiProvider {
-  readonly name: string;
-  generate(feature: AiFeature, pseudonymizedInput: string): Promise<{ draft: string }>;
+
+/** Standardmodell; per AI_MODEL änderbar (z. B. günstigeres Modell nach Kostenfreigabe). */
+export const DEFAULT_AI_MODEL = "claude-opus-5-5";
+
+export function aiStatus(): { available: boolean; reason?: "not_configured" } {
+  return process.env.ANTHROPIC_API_KEY ? { available: true } : { available: false, reason: "not_configured" };
 }
 
-export function aiStatus(): { available: false; reason: "not_configured" } {
-  return { available: false, reason: "not_configured" };
+let client: Anthropic | null = null;
+function getClient() {
+  if (!client) client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 90_000, maxRetries: 1 });
+  return client;
 }
 
-/** Liefert derzeit immer null – kein Anbieter freigegeben. */
-export function getAiProvider(): AiProvider | null {
-  return null;
+export type AiResult<T> = { ok: true; data: T } | { ok: false; error: "not_configured" | "refused" | "invalid_output" | "provider_error" };
+
+/** Strukturierter Entwurf zu einem Check-in. `system` ist stabil (gecacht), `context` ist bereits pseudonymisiert. */
+export async function generateCheckinDraft(system: string, context: string, feature: AiFeature = "summarize_checkins"): Promise<AiResult<CheckinAiOutput>> {
+  void feature;
+  if (!aiStatus().available) return { ok: false, error: "not_configured" };
+  try {
+    const res = await getClient().beta.messages.create({
+      model: process.env.AI_MODEL || DEFAULT_AI_MODEL,
+      max_tokens: 8000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: context }],
+      output_config: { effort: "medium", format: { type: "json_schema", schema: CHECKIN_OUTPUT_SCHEMA as unknown as Record<string, unknown> } },
+    });
+    if (res.stop_reason === "refusal") return { ok: false, error: "refused" };
+    if (res.stop_reason === "max_tokens") return { ok: false, error: "invalid_output" };
+    const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+    let json: unknown;
+    try { json = JSON.parse(text); } catch { return { ok: false, error: "invalid_output" }; }
+    const parsed = checkinOutputSchema.safeParse(json);
+    return parsed.success ? { ok: true, data: parsed.data } : { ok: false, error: "invalid_output" };
+  } catch (e) {
+    // Nur den Fehlertyp protokollieren – nie Inhalte
+    console.error("ai_provider_error", e instanceof Anthropic.APIError ? e.status : "network");
+    return { ok: false, error: "provider_error" };
+  }
 }

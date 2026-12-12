@@ -1517,6 +1517,7 @@ export const en: Messages = {
       marketplace: "Listing in “Find a coach” (no commission)",
       lab_values: "Lab value documentation (optional, after review)",
       cycle_tracking: "Voluntary cycle tracker (optional, after review)",
+      ai_assistant: "AI assistant for check-ins (drafts)",
     },
     banner: {
       trial: "Your trial ends on {date}.",

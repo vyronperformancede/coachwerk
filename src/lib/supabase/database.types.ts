@@ -3307,6 +3307,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"organization_ai_settings": {
+                  Row: {
+                    "changed_at": string,"changed_by": string | null,"enabled": boolean,"organization_id": string,"terms_version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"organization_id": string,"terms_version"?: number
+                  }
+                  Update: {
+                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"organization_id"?: string,"terms_version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "organization_ai_settings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"organization_entitlement_overrides": {
                   Row: {
                     "ai_requests_month": number | null,"api_requests_day": number | null,"extra_features": (string)[],"max_active_clients": number | null,"max_staff": number | null,"note": string | null,"organization_id": string,"storage_mb": number | null,"updated_at": string,"video_storage_mb": number | null
@@ -4814,6 +4834,9 @@ isOneToOne: false
 { Args: { "p_classes": (string)[] }; Returns: {
               "class_id": string,"taken": number
             }[]
+                           },
+"client_ai_consent":
+{ Args: { "p_client": string }; Returns: boolean
                            },
 "client_cancel_appointment":
 { Args: { "p_id": string,"p_reason"?: string }; Returns: undefined

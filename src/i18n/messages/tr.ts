@@ -1521,6 +1521,7 @@ export const tr: Messages = {
       marketplace: "„Koç bul“ listesinde profil kartı (komisyonsuz)",
       lab_values: "Laboratuvar değerleri kaydı (isteğe bağlı, inceleme sonrası)",
       cycle_tracking: "Gönüllü döngü takibi (isteğe bağlı, inceleme sonrası)",
+      ai_assistant: "Check-in'ler için yapay zekâ asistanı (taslaklar)",
     },
     banner: {
       trial: "Deneme süren {date} tarihinde bitiyor.",

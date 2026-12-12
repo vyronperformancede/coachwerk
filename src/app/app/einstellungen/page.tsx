@@ -9,6 +9,10 @@ import { Alert, PageHeader } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/button";
 import { loadCoachNav, loadDefaultCoachNav } from "@/server/coach-nav";
 import { NavOrderForm, type NavOrderEntry } from "./nav-order-form";
+import { loadEntitlements } from "@/server/billing";
+import { aiStatus } from "@/server/ai";
+import { OrgAiSettingsForm } from "@/components/ai/ai-settings-forms";
+import { Badge } from "@/components/ui/feedback";
 import { MfaPanel, OnboardingFormSettings, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
 
 export const metadata: Metadata = { title: "Einstellungen" };
@@ -27,6 +31,13 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
   const { data: onboardingForm } = org
     ? await supabase.from("onboarding_forms").select("enabled, ask_restrictions, intro").eq("organization_id", membership.organizationId).maybeSingle()
     : { data: null };
+  // KI-Assistent: Aktivierung nur, wenn Anbieter eingerichtet und Funktion im Tarif (inkl. globalem Schalter) enthalten ist
+  const ent = aiStatus().available ? await loadEntitlements(membership.organizationId) : null;
+  const aiIncluded = Boolean(ent?.features.includes("ai_assistant"));
+  const { data: aiSettings } = aiIncluded
+    ? await supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle()
+    : { data: null };
+  const aiEnabled = Boolean(aiSettings?.enabled);
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <PageHeader title={t("settings.title")} />
@@ -59,10 +70,27 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
         </Card>
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
-      <Card>
-        <CardHeader title={t("settings.ai.title")} description={t("settings.ai.disabled")} />
-        <CardBody><p className="text-xs text-fg-3">{t("settings.ai.scope")}</p></CardBody>
-      </Card>
+      {aiIncluded ? (
+        <Card id="ki-assistent">
+          <CardHeader title={t("settings.ai.title")} description={t("ai.settings.description")}
+            action={<Badge tone={aiEnabled ? "success" : undefined}>{aiEnabled ? t("ai.settings.statusOn") : t("ai.settings.statusOff")}</Badge>} />
+          <CardBody className="space-y-3">
+            <p className="text-sm text-fg-2">{t("ai.settings.notes")}</p>
+            {ent && (
+              <p className="text-xs text-fg-3">
+                {ent.unlimitedAiRequests ? t("ai.settings.usageUnlimited", { used: ent.usage.aiRequestsMonth })
+                  : t("ai.settings.usage", { used: ent.usage.aiRequestsMonth, limit: ent.aiRequestsMonth ?? 0 })}
+              </p>
+            )}
+            {permissions.has("organization.manage") && <OrgAiSettingsForm enabled={aiEnabled} />}
+          </CardBody>
+        </Card>
+      ) : (
+        <Card>
+          <CardHeader title={t("settings.ai.title")} description={t("settings.ai.disabled")} />
+          <CardBody><p className="text-xs text-fg-3">{t("settings.ai.scope")}</p></CardBody>
+        </Card>
+      )}
       <Card>
         <CardHeader title={t("auth.mfa.title")} />
         <CardBody><MfaPanel /></CardBody>
