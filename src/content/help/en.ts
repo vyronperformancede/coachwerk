@@ -55,6 +55,7 @@ export const helpEn: HelpTexts = {
       tips: [
         "No email? Check your spam folder.",
         "Did someone invite you? Open their referral link first. Then your trial is longer.",
+        "Faster: use “Continue with Google” or “Continue with Apple” (if shown). No password, no confirmation email. Afterwards you just confirm the terms of use.",
       ],
     },
     "fitness-rechner": {
@@ -326,7 +327,7 @@ export const helpEn: HelpTexts = {
         "Every day the dashboard shows what needs doing: open check-ins, messages, tasks and appointments.",
         "With “Customise dashboard” you choose which tiles you want to see.",
       ],
-      tips: ["Your trial lasts 7 days, without payment details, with all features."],
+      tips: ["Your trial lasts 7 days, without payment details, with all features.", "You can also sign up with “Continue with Google” or “Continue with Apple” (if shown). Then you don't need a password."],
     },
     "tarif-und-abo": {
       title: "Choose a plan and manage your subscription",
@@ -807,7 +808,7 @@ export const helpEn: HelpTexts = {
         "Write an announcement that all logged-in users see.",
         "Under “Feature flags” you switch features on or off, for example self-tracker sign-up or the referral program.",
       ],
-      tips: ["Only turn on features that cost money (for example AI) once they are approved."],
+      tips: ["Only turn on features that cost money (for example AI) once they are approved.", "“auth.oauth_google” and “auth.oauth_apple” show sign-in with Google or Apple. Only turn them on once the provider is set up in Supabase."],
     },
     protokolle: {
       title: "Logs",

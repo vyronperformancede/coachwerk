@@ -1,15 +1,17 @@
 "use client";
-import Link from "next/link";
 import { useActionState, useState } from "react";
-import { Dumbbell, MailCheck, Users } from "lucide-react";
+import { MailCheck } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/form";
 import { FormError, useFieldError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { registerAction } from "../actions";
+import { AccountTypeChoice, TermsLabel } from "@/components/auth/account-type-choice";
+import { OAuthButtons } from "@/components/auth/oauth-buttons";
+import type { OAuthProvider } from "@/lib/oauth";
 
-export function RegisterForm({ next, offerSelfTracking = false, initialType = "coach", referralCode }: { next?: string; offerSelfTracking?: boolean; initialType?: "coach" | "self"; referralCode?: string }) {
+export function RegisterForm({ next, offerSelfTracking = false, initialType = "coach", referralCode, oauthProviders = [] }: { next?: string; offerSelfTracking?: boolean; initialType?: "coach" | "self"; referralCode?: string; oauthProviders?: OAuthProvider[] }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(registerAction, initialState);
   const fe = useFieldError(state.fieldErrors);
@@ -30,37 +32,11 @@ export function RegisterForm({ next, offerSelfTracking = false, initialType = "c
       <input type="hidden" name="next" value={next ?? ""} />
       {referralCode && <input type="hidden" name="ref" value={referralCode} />}
       {offerSelfTracking ? (
-        <fieldset>
-          <legend className="mb-2 text-sm font-medium">{t("auth.register.accountType")}</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {([
-              { value: "self", icon: Dumbbell, title: t("auth.register.typeSelf"), text: t("auth.register.typeSelfText") },
-              { value: "coach", icon: Users, title: t("auth.register.typeCoach"), text: t("auth.register.typeCoachText") },
-            ] as const).map((o) => (
-              <label
-                key={o.value}
-                className="flex cursor-pointer gap-3 rounded-[var(--radius-card)] border border-line bg-surface-2 p-3 text-sm has-[:checked]:border-gold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold"
-              >
-                <input
-                  type="radio"
-                  name="accountType"
-                  value={o.value}
-                  checked={accountType === o.value}
-                  onChange={() => setAccountType(o.value)}
-                  className="sr-only"
-                />
-                <o.icon className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
-                <span>
-                  <span className="block font-semibold">{o.title}</span>
-                  <span className="mt-0.5 block text-fg-2">{o.text}</span>
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <AccountTypeChoice value={accountType} onChange={setAccountType} />
       ) : (
         <input type="hidden" name="accountType" value="coach" />
       )}
+      <OAuthButtons providers={oauthProviders} next={next} accountType={offerSelfTracking ? accountType : undefined} className={offerSelfTracking ? "pt-2" : ""} />
       {state.error && !state.fieldErrors && <FormError error={state.error} />}
       <Field label={t("auth.register.fullName")} error={fe("fullName")}>
         {(p) => <Input {...p} name="fullName" autoComplete="name" required defaultValue={state.data?.fullName} />}
@@ -79,17 +55,7 @@ export function RegisterForm({ next, offerSelfTracking = false, initialType = "c
         name="terms"
         required
         error={fe("terms")}
-        label={
-          <>
-            <Link href={isSelf ? "/nutzungsbedingungen" : "/agb"} className="text-gold underline underline-offset-2" target="_blank">{t(isSelf ? "marketing.footer.consumerTerms" : "marketing.footer.terms")}</Link> ·{" "}
-            {!isSelf && (
-              <>
-                <Link href="/avv" className="text-gold underline underline-offset-2" target="_blank">{t("marketing.footer.dpa")}</Link> ·{" "}
-              </>
-            )}
-            <Link href="/datenschutz" className="text-gold underline underline-offset-2" target="_blank">{t("marketing.footer.privacy")}</Link> – {t(isSelf ? "auth.register.termsSelf" : "auth.register.terms")}
-          </>
-        }
+        label={<TermsLabel isSelf={isSelf} />}
       />
       <Button type="submit" className="w-full" loading={pending}>{t("auth.register.submit")}</Button>
     </form>

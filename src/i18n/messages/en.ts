@@ -18,6 +18,7 @@ export const en: Messages = {
     savedSuccess: "Changes saved.",
   },
   errors: {
+    signupNotCompleted: "Please complete your sign-up first.",
     versionNotDraft: "This version has already been published and can no longer be changed.",
     generic: "Something went wrong. Please try again.",
     notFound: "This page does not exist or you do not have access.",
@@ -68,6 +69,16 @@ export const en: Messages = {
     },
     reset: { title: "Set a new password", submit: "Save password", done: "Your password has been changed." },
     logout: "Sign out",
+    social: {
+      google: "Continue with Google",
+      apple: "Continue with Apple",
+      divider: "or with email",
+      error: "Sign-in was cancelled or failed. Please try again.",
+      linkError: "This link has expired or is invalid. Please request a new one.",
+      completeTitle: "Almost done",
+      completeSubtitle: "You are signed in as {email}. Please confirm the following.",
+      completeSubmit: "Complete sign-up",
+    },
     mfa: {
       title: "Two-factor authentication", intro: "Protect your account with an authenticator app.",
       enable: "Set up 2FA", scan: "Scan the QR code with your authenticator app and enter the 6-digit code.",
@@ -2628,6 +2639,7 @@ export const en: Messages = {
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
   pageTitles: {
+    signupComplete: "Complete sign-up",
     training: "Training",
     messages: "Messages",
     community: "Community",

@@ -22,6 +22,7 @@ export const tr: Messages = {
     savedSuccess: "Değişiklikler kaydedildi.",
   },
   errors: {
+    signupNotCompleted: "Lütfen önce kaydını tamamla.",
     versionNotDraft: "Bu sürüm zaten yayınlandı ve artık değiştirilemez.",
     generic: "Bir şeyler ters gitti. Lütfen tekrar dene.",
     notFound: "Bu sayfa mevcut değil veya erişim iznin yok.",
@@ -72,6 +73,16 @@ export const tr: Messages = {
     },
     reset: { title: "Yeni şifre belirle", submit: "Şifreyi kaydet", done: "Şifren değiştirildi." },
     logout: "Çıkış yap",
+    social: {
+      google: "Google ile devam et",
+      apple: "Apple ile devam et",
+      divider: "veya e-posta ile",
+      error: "Giriş iptal edildi veya başarısız oldu. Lütfen tekrar dene.",
+      linkError: "Bu bağlantının süresi dolmuş veya geçersiz. Lütfen yenisini iste.",
+      completeTitle: "Neredeyse bitti",
+      completeSubtitle: "{email} olarak giriş yaptın. Lütfen aşağıdaki noktaları onayla.",
+      completeSubmit: "Kaydı tamamla",
+    },
     mfa: {
       title: "İki adımlı doğrulama", intro: "Hesabını bir doğrulayıcı uygulamayla koru.",
       enable: "2FA'yı kur", scan: "QR kodu doğrulayıcı uygulamanla tara ve 6 haneli kodu gir.",
@@ -2632,6 +2643,7 @@ export const tr: Messages = {
     legalDraft: "Taslak – bu metin hukuki olarak incelenmedi ve yayınlanmadan önce yetkili bir kişi tarafından onaylanmalıdır.",
   },
   pageTitles: {
+    signupComplete: "Kaydı tamamla",
     training: "Antrenman",
     messages: "Mesajlar",
     community: "Topluluk",

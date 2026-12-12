@@ -11,6 +11,7 @@ const errorMap: Record<string, string> = {
   invitation_expired: "errors.invitationExpired",
   invitation_email_mismatch: "errors.invitationEmailMismatch",
   adult_confirmation_required: "errors.adultRequired",
+  signup_not_completed: "errors.signupNotCompleted",
 };
 
 export async function acceptInvitationAction(_prev: ActionState, form: FormData): Promise<ActionState> {

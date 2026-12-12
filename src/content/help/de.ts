@@ -59,6 +59,7 @@ export const helpDe: HelpTexts = {
       tips: [
         "Keine E-Mail bekommen? Schau im Spam-Ordner nach.",
         "Hat dich jemand eingeladen? Dann öffne zuerst den Empfehlungslink. So testest du länger.",
+        "Schneller geht es mit „Weiter mit Google“ oder „Weiter mit Apple“ (wenn angezeigt): kein Passwort, keine Bestätigungs-E-Mail. Danach bestätigst du nur noch kurz die Nutzungsbedingungen.",
       ],
     },
     "fitness-rechner": {
@@ -331,7 +332,7 @@ export const helpDe: HelpTexts = {
         "Das Dashboard zeigt dir jeden Tag, was zu tun ist: offene Check-ins, Nachrichten, Aufgaben und Termine.",
         "Mit „Dashboard anpassen“ wählst du aus, welche Kacheln du sehen willst.",
       ],
-      tips: ["Deine Testphase dauert 7 Tage, ohne Zahlungsdaten, mit allen Funktionen."],
+      tips: ["Deine Testphase dauert 7 Tage, ohne Zahlungsdaten, mit allen Funktionen.", "Du kannst dich auch mit „Weiter mit Google“ oder „Weiter mit Apple“ registrieren (wenn angezeigt). Dann brauchst du kein Passwort."],
     },
     "tarif-und-abo": {
       title: "Tarif wählen und Abo verwalten",
@@ -813,7 +814,7 @@ export const helpDe: HelpTexts = {
         "Schreibe eine Ankündigung, die alle angemeldeten Nutzer sehen.",
         "Unter „Feature Flags“ schaltest du Funktionen ein oder aus, zum Beispiel die Registrierung als Selbst-Tracker oder das Empfehlungsprogramm.",
       ],
-      tips: ["Schalte Funktionen mit Kosten (zum Beispiel KI) nur ein, wenn sie freigegeben sind."],
+      tips: ["Schalte Funktionen mit Kosten (zum Beispiel KI) nur ein, wenn sie freigegeben sind.", "„auth.oauth_google“ und „auth.oauth_apple“ zeigen die Anmeldung mit Google bzw. Apple. Schalte sie erst ein, wenn der Anbieter in Supabase eingerichtet ist."],
     },
     protokolle: {
       title: "Protokolle",

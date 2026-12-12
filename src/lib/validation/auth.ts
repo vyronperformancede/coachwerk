@@ -27,3 +27,11 @@ export const orgSchema = z.object({
   timezone: z.string().min(3).max(64),
   locale: z.enum(locales),
 });
+
+/** Abschluss der Registrierung nach Google/Apple (kein Passwort, keine E-Mail-Eingabe). */
+export const completeSignupSchema = z.object({
+  fullName: z.string().trim().min(2).max(120),
+  adult: z.literal("on"),
+  terms: z.literal("on"),
+  accountType: z.enum(["coach", "self"]).default("coach"),
+});
