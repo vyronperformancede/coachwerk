@@ -16,3 +16,11 @@ export function defaultProposalStart(now: number = Date.now()): Date {
   d.setUTCMinutes(0, 0, 0);
   return d;
 }
+
+/** Anzeigename einer Bewertung wie in der Datenbank (submit_coach_review): „Vorname N.“, sonst null. */
+export function reviewDisplayName(fullName: string | null | undefined): string | null {
+  const parts = (fullName ?? "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return null;
+  const initial = parts.length > 1 ? ` ${parts[1][0]}.` : "";
+  return `${parts[0]}${initial}`.slice(0, 60);
+}

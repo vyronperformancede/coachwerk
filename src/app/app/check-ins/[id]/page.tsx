@@ -20,11 +20,14 @@ import { FeedbackComposer, TaskFromCheckinForm } from "./review-forms";
 import { CheckinCockpit } from "@/components/checkins/cockpit";
 import { sortByUrgency } from "@/lib/checkins/urgency";
 import { ButtonLink } from "@/components/ui/button";
+import { loadEntitlements } from "@/server/billing";
+import { aiStatus } from "@/server/ai";
+import { CheckinAssistant } from "@/components/ai/checkin-assistant";
 
 export const metadata: Metadata = { title: "Check-in" };
 
 export default async function CheckinReviewPage({ params, searchParams }: PageProps<"/app/check-ins/[id]">) {
-  const { permissions } = await requirePermission("checkins.manage");
+  const { permissions, membership } = await requirePermission("checkins.manage");
   const { id } = await params;
   const sp = await searchParams;
   const { t, locale } = await getT();
@@ -48,6 +51,13 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
   const client = checkin.clients as { first_name: string; last_name: string } | null;
   const clientName = client ? `${client.first_name} ${client.last_name}`.trim() : "";
   const hasSubmission = checkin.status !== "open" || Object.keys(answers).length > 0;
+  // KI-Assistent: nur mit Anbieter, Tariffunktion (inkl. globalem Schalter) und für eingereichte Check-ins
+  const aiIncluded = aiStatus().available && checkin.status !== "open"
+    && Boolean((await loadEntitlements(membership.organizationId))?.features.includes("ai_assistant"));
+  const [aiSettings, aiConsent] = aiIncluded ? await Promise.all([
+    supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle().then((r) => Boolean(r.data?.enabled)),
+    supabase.rpc("client_ai_consent", { p_client: checkin.client_id }).then((r) => Boolean(r.data)),
+  ]) : [false, false];
 
   return (
     <>
@@ -138,6 +148,21 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
         </div>
 
         <div className="space-y-6">
+          {aiIncluded && (
+            <Card>
+              <CardHeader title={t("ai.panel.title")} />
+              <CardBody>
+                {!aiSettings ? (
+                  <Alert tone="info">
+                    {t("ai.panel.orgDisabled")}
+                    {permissions.has("organization.manage") && <> <Link href="/app/einstellungen#ki-assistent" className="text-gold underline underline-offset-2">{t("ai.panel.orgDisabledAdmin")}</Link></>}
+                  </Alert>
+                ) : !aiConsent ? (
+                  <Alert tone="info">{t("ai.panel.noConsent", { name: client?.first_name ?? "" })}</Alert>
+                ) : <CheckinAssistant checkinId={id} />}
+              </CardBody>
+            </Card>
+          )}
           <Card>
             <CardHeader title={t("checkins.review.feedback")} />
             <CardBody className="space-y-4">

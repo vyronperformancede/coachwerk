@@ -31,3 +31,20 @@ test("mit Schalter: zwei Wege, Registrierung mit vorgewählter Kontoart", async 
   await page.goto("/registrieren?art=coach");
   await expect(page.locator('input[name="accountType"][value="coach"]')).toBeChecked();
 });
+
+test("Funktionen: Umschalter Coaches / Selbst-Tracker", async ({ page }) => {
+  await setFlag(true);
+  await page.goto("/?fuer=coach");
+  const features = page.getByTestId("home-features");
+  await expect(features).toHaveAttribute("data-path", "coach");
+  await expect(features.locator('[data-feature="clients"]')).toBeVisible();
+  await page.getByTestId("features-paths").getByRole("link", { name: "Für Selbst-Tracker" }).click();
+  await expect(page).toHaveURL(/\?fuer=selbst#funktionen$/);
+  await expect(features).toHaveAttribute("data-path", "selbst");
+  await expect(features.locator('[data-feature="coachFinder"]')).toContainText("Mit Premium");
+  await expect(features.getByRole("link", { name: "Abos und Preise vergleichen" })).toHaveAttribute("href", "/preise?fuer=selbst");
+  await setFlag(false);
+  await page.goto("/?fuer=selbst");
+  await expect(page.getByTestId("features-paths")).toHaveCount(0);
+  await expect(features).toHaveAttribute("data-path", "coach");
+});

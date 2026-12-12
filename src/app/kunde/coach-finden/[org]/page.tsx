@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
-import { ACTIVE_REQUEST, listingVideoUrl, loadCoachFinderProfile, loadMyCoachRequest } from "@/server/marketplace";
+import { ACTIVE_REQUEST, listingVideoUrl, loadCoachFinderProfile, loadCoachFinderReviews, loadMyCoachRequest } from "@/server/marketplace";
 import { requestCoachAction } from "@/server/marketplace-actions";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Textarea } from "@/components/ui/form";
@@ -13,6 +13,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { ListingSummary } from "@/components/marketplace/listing-card";
+import { RatingSummary, ReviewItem, ReviewPolicy } from "@/components/marketplace/reviews";
 
 export const metadata: Metadata = { title: "Coach finden" };
 
@@ -20,10 +21,12 @@ export default async function CoachProfilePage({ params }: PageProps<"/kunde/coa
   const { membership } = await requireClient();
   if (membership.kind !== "personal") redirect("/kunde");
   const { org } = await params;
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const id = z.string().uuid().safeParse(org);
   const listing = id.success ? await loadCoachFinderProfile(id.data) : null;
-  const [video, mine] = await Promise.all([listing ? listingVideoUrl(listing.videoPath) : null, loadMyCoachRequest()]);
+  const [video, mine, reviews] = await Promise.all([
+    listing ? listingVideoUrl(listing.videoPath) : null, loadMyCoachRequest(), listing ? loadCoachFinderReviews(listing.organizationId) : [],
+  ]);
   const active = mine && ACTIVE_REQUEST.includes(mine.status) ? mine : null;
   return (
     <div className="mx-auto max-w-3xl space-y-4">
@@ -31,7 +34,7 @@ export default async function CoachProfilePage({ params }: PageProps<"/kunde/coa
       {!listing ? <EmptyState title={t("marketplace.finder.notFound")} /> : (
         <Card>
           <CardBody className="space-y-4" data-testid="coach-profile">
-            <ListingSummary listing={listing} t={t} full />
+            <ListingSummary listing={listing} t={t} locale={locale} full />
             {video && (
               <div className="space-y-1">
                 <p className="text-sm font-medium">{t("marketplace.finder.video")}</p>
@@ -53,6 +56,22 @@ export default async function CoachProfilePage({ params }: PageProps<"/kunde/coa
               </div>
             )}
             <p className="text-xs text-fg-3">{t("marketplace.finder.privacy")}</p>
+          </CardBody>
+        </Card>
+      )}
+      {listing && (
+        <Card>
+          <CardBody className="space-y-4" data-testid="coach-reviews">
+            <div className="space-y-1">
+              <h2 className="text-lg font-semibold">{t("marketplace.reviews.title")}</h2>
+              <RatingSummary avg={listing.ratingAvg} count={listing.ratingCount} t={t} locale={locale} />
+            </div>
+            <ReviewPolicy t={t} />
+            {reviews.length > 0 && (
+              <div className="space-y-3">
+                {reviews.map((r) => <ReviewItem key={r.id} review={r} coachName={listing.name} t={t} locale={locale} />)}
+              </div>
+            )}
           </CardBody>
         </Card>
       )}

@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Coach finden" };
 export default async function CoachFinderPage() {
   const { membership } = await requireClient();
   if (membership.kind !== "personal") redirect("/kunde");
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const [status, mine] = await Promise.all([loadCoachFinderStatus(), loadMyCoachRequest()]);
   const active = mine && ACTIVE_REQUEST.includes(mine.status) ? mine : null;
   if (!status.available) redirect(active ? "/kunde/coach-finden/anfrage" : "/kunde");
@@ -45,7 +45,7 @@ export default async function CoachFinderPage() {
             <li key={l.organizationId}>
               <Card>
                 <CardBody data-testid="coach-card">
-                  <ListingSummary listing={l} t={t}>
+                  <ListingSummary listing={l} t={t} locale={locale}>
                     <Link href={`/kunde/coach-finden/${l.organizationId}`} className={buttonClasses("secondary")}>{t("marketplace.finder.details")}</Link>
                   </ListingSummary>
                 </CardBody>

@@ -1143,6 +1143,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"coach_reviews": {
+                  Row: {
+                    "author_id": string,"body": string | null,"coaching_from": string | null,"coaching_until": string | null,"created_at": string,"display_name": string | null,"id": string,"moderated_at": string | null,"moderated_by": string | null,"moderation_note": string | null,"organization_id": string,"published_at": string | null,"rating": number,"reply": string | null,"reply_at": string | null,"reply_by": string | null,"report_reason": string | null,"reported_at": string | null,"request_id": string,"show_name": boolean,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"body"?: string | null,"coaching_from"?: string | null,"coaching_until"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"moderated_at"?: string | null,"moderated_by"?: string | null,"moderation_note"?: string | null,"organization_id": string,"published_at"?: string | null,"rating": number,"reply"?: string | null,"reply_at"?: string | null,"reply_by"?: string | null,"report_reason"?: string | null,"reported_at"?: string | null,"request_id": string,"show_name"?: boolean,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string | null,"coaching_from"?: string | null,"coaching_until"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"moderated_at"?: string | null,"moderated_by"?: string | null,"moderation_note"?: string | null,"organization_id"?: string,"published_at"?: string | null,"rating"?: number,"reply"?: string | null,"reply_at"?: string | null,"reply_by"?: string | null,"report_reason"?: string | null,"reported_at"?: string | null,"request_id"?: string,"show_name"?: boolean,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "coach_reviews_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coach_reviews_request_id_fkey"
+      columns: ["request_id"]
+isOneToOne: true
+      referencedRelation: "coach_requests"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"coach_sites": {
                   Row: {
                     "about": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"imprint": string | null,"languages": (string)[],"location_text": string | null,"noindex": boolean,"organization_id": string,"package_ids": (string)[],"photo_path": string | null,"privacy": string | null,"published": boolean,"published_at": string | null,"qualifications": (string)[],"qualifications_confirmed_at": string | null,"seo_description": string | null,"seo_title": string | null,"show_application": boolean,"show_contact": boolean,"show_prices": boolean,"updated_at": string
@@ -3281,6 +3307,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"organization_ai_settings": {
+                  Row: {
+                    "changed_at": string,"changed_by": string | null,"enabled": boolean,"organization_id": string,"terms_version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"organization_id": string,"terms_version"?: number
+                  }
+                  Update: {
+                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"organization_id"?: string,"terms_version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "organization_ai_settings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"organization_entitlement_overrides": {
                   Row: {
                     "ai_requests_month": number | null,"api_requests_day": number | null,"extra_features": (string)[],"max_active_clients": number | null,"max_staff": number | null,"note": string | null,"organization_id": string,"storage_mb": number | null,"updated_at": string,"video_storage_mb": number | null
@@ -4739,8 +4785,14 @@ isOneToOne: false
 "admin_list_organizations":
 { Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string }; Returns: Json
                            },
+"admin_list_reviews":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "admin_list_users":
 { Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string }; Returns: Json
+                           },
+"admin_moderate_review":
+{ Args: { "p_action": string,"p_note": string,"p_review": string }; Returns: undefined
                            },
 "admin_open_contact_requests":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -4851,6 +4903,9 @@ isOneToOne: false
               "class_id": string,"taken": number
             }[]
                            },
+"client_ai_consent":
+{ Args: { "p_client": string }; Returns: boolean
+                           },
 "client_cancel_appointment":
 { Args: { "p_id": string,"p_reason"?: string }; Returns: undefined
                            },
@@ -4875,6 +4930,9 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "coach_finder_profile":
+{ Args: { "p_org": string }; Returns: Json
+                           },
+"coach_finder_reviews":
 { Args: { "p_org": string }; Returns: Json
                            },
 "coach_finder_status":
@@ -4946,6 +5004,9 @@ isOneToOne: false
                            },
 "delete_message":
 { Args: { "p_message": string }; Returns: string
+                           },
+"delete_my_coach_review":
+{ Args: { "p_review": string }; Returns: undefined
                            },
 "duplicate_nutrition_plan":
 { Args: { "p_client"?: string,"p_is_template"?: boolean,"p_name": string,"p_plan": string }; Returns: string
@@ -5038,6 +5099,9 @@ isOneToOne: false
 "my_coach_request":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"my_coach_review":
+{ Args: { "p_request": string }; Returns: Json
+                           },
 "my_entitlements":
 { Args: { "p_org": string }; Returns: Json
                            },
@@ -5068,6 +5132,9 @@ isOneToOne: false
                            },
 "nutrition_version_on":
 { Args: { "p_date": string,"p_plan": string }; Returns: string
+                           },
+"org_coach_reviews":
+{ Args: { "p_org": string }; Returns: Json
                            },
 "org_report":
 { Args: { "p_from": string,"p_org": string,"p_to": string }; Returns: Json
@@ -5157,8 +5224,14 @@ isOneToOne: false
 "reopen_payment":
 { Args: { "p_payment": string }; Returns: undefined
                            },
+"reply_coach_review":
+{ Args: { "p_reply": string,"p_review": string }; Returns: undefined
+                           },
 "reply_support_ticket":
 { Args: { "p_body": string,"p_ticket": string }; Returns: boolean
+                           },
+"report_coach_review":
+{ Args: { "p_reason": string,"p_review": string }; Returns: undefined
                            },
 "request_checkin":
 { Args: { "p_client": string,"p_due": string,"p_template": string }; Returns: string
@@ -5212,6 +5285,9 @@ isOneToOne: false
                            },
 "submit_checkin":
 { Args: { "p_answers": Json,"p_call_requested": boolean,"p_checkin": string,"p_final": boolean,"p_note": string }; Returns: undefined
+                           },
+"submit_coach_review":
+{ Args: { "p_body": string,"p_rating": number,"p_request": string,"p_show_name": boolean }; Returns: string
                            },
 "submit_contact_request":
 { Args: { "p_consent": boolean,"p_email": string,"p_message": string,"p_name": string,"p_topic": string }; Returns: undefined

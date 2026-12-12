@@ -12,6 +12,7 @@ const adminNav: NavItem[] = [
   { href: "/admin/benutzer", label: "admin.nav.users", icon: "UsersRound" },
   { href: "/admin/tarife", label: "nav.adminPlans", icon: "CreditCard" },
   { href: "/admin/steckbriefe", label: "admin.nav.listings", icon: "IdCard" },
+  { href: "/admin/bewertungen", label: "admin.nav.reviews", icon: "Star" },
   { href: "/admin/system", label: "admin.nav.system", icon: "Settings" },
   { href: "/admin/protokoll", label: "admin.nav.logs", icon: "ScrollText" },
   { href: "/admin/datenschutz", label: "admin.nav.privacy", icon: "Lock" },

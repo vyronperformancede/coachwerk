@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Check, Dumbbell, LineChart, Lock, Salad, Users } from "lucide-react";
+import { ArrowRight, Camera, CalendarCheck, Check, Dumbbell, LineChart, ListTodo, Lock, Salad, UserSearch, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
-import { Alert } from "@/components/ui/feedback";
+import { Alert, Badge } from "@/components/ui/feedback";
+import { cn } from "@/components/ui/cn";
 import { CtaBand, JsonLd } from "@/components/marketing/sections";
 import { siteMetadata } from "@/lib/site-meta";
 import { getSiteVisitor } from "@/server/site-visitor";
@@ -25,17 +26,33 @@ const FEATURES = [
   { key: "privacy", Icon: Lock },
 ] as const;
 
+/** Funktionen für Selbst-Tracker, jeweils mit dem kleinsten Nutzer-Abo, das sie enthält (siehe Preisseite). */
+const SELF_FEATURES = [
+  { key: "training", Icon: Dumbbell, from: "basic" },
+  { key: "progress", Icon: LineChart, from: "basic" },
+  { key: "habits", Icon: ListTodo, from: "basic" },
+  { key: "nutrition", Icon: Salad, from: "plus" },
+  { key: "photos", Icon: Camera, from: "plus" },
+  { key: "coachFinder", Icon: UserSearch, from: "premium" },
+] as const;
+
 const AUDIENCES = [
   { key: "onlineCoaches", href: "/fuer-online-coaches" },
   { key: "personalTrainers", href: "/fuer-personal-trainer" },
   { key: "nutritionCoaches", href: "/fuer-ernaehrungscoaches" },
 ] as const;
 
-export default async function HomePage() {
-  const [{ t, locale }, visitor, supabase] = await Promise.all([getT(), getSiteVisitor(), createClient()]);
+/**
+ * Startseite. Der Funktionsbereich hat – wie die Preisseite – zwei Wege (`?fuer=coach` / `?fuer=selbst`), sichtbar
+ * nur, solange die Selbst-Tracker-Registrierung freigeschaltet ist.
+ */
+export default async function HomePage({ searchParams }: PageProps<"/">) {
+  const [{ t, locale }, visitor, supabase, sp] = await Promise.all([getT(), getSiteVisitor(), createClient(), searchParams]);
   // Zwei Registrierungswege erst, wenn die Selbst-Tracker-Registrierung freigeschaltet ist
   const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
   const fromPrice = selfTracking ? await lowestConsumerPrice(locale) : null;
+  const fuer = typeof sp.fuer === "string" ? sp.fuer : null;
+  const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
   const referral = visitor.member ? null : await activeReferral();
   return (
@@ -100,19 +117,55 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-      <section id="funktionen" className="border-t border-line bg-bg-2 py-16">
+      <section id="funktionen" className="scroll-mt-20 border-t border-line bg-bg-2 py-16" data-testid="home-features" data-path={path}>
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-2xl font-semibold tracking-tight">{t("marketing.featuresTitle")}</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ key, Icon }) => (
-              <div key={key} className="rounded-[var(--radius-card)] border border-line bg-surface p-5">
-                <Icon className="size-5 text-gold" aria-hidden />
-                <h3 className="mt-3 font-semibold">{t(`marketing.features.${key}.title`)}</h3>
-                <p className="mt-1 text-sm text-fg-2">{t(`marketing.features.${key}.text`)}</p>
+          {selfTracking && (
+            <nav aria-label={t("marketing.featuresPaths.label")} className="mb-8 inline-flex rounded-full border border-line bg-surface p-1" data-testid="features-paths">
+              {(["coach", "selbst"] as const).map((k) => (
+                <Link key={k} href={`/?fuer=${k}#funktionen`} scroll={false} aria-current={path === k ? "page" : undefined}
+                  className={cn("rounded-full px-4 py-2 text-sm font-medium transition-colors sm:px-6",
+                    path === k ? "bg-gold text-on-gold" : "text-fg-2 hover:text-fg")}>
+                  {t(`marketing.featuresPaths.${k}`)}
+                </Link>
+              ))}
+            </nav>
+          )}
+          {path === "selbst" ? (
+            <>
+              <h2 className="text-2xl font-semibold tracking-tight">{t("marketing.featuresTitleSelf")}</h2>
+              <p className="mt-2 max-w-2xl text-fg-2">{t("marketing.featuresIntroSelf")}</p>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {SELF_FEATURES.map(({ key, Icon, from }) => (
+                  <div key={key} className="rounded-[var(--radius-card)] border border-line bg-surface p-5" data-feature={key}>
+                    <div className="flex items-start justify-between gap-2">
+                      <Icon className="size-5 text-gold" aria-hidden />
+                      <Badge tone={from === "basic" ? "neutral" : "gold"}>{t(`marketing.featuresFrom.${from}`)}</Badge>
+                    </div>
+                    <h3 className="mt-3 font-semibold">{t(`marketing.featuresSelf.${key}.title`)}</h3>
+                    <p className="mt-1 text-sm text-fg-2">{t(`marketing.featuresSelf.${key}.text`)}</p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <Link href="/funktionen" className="mt-6 inline-flex items-center gap-1 text-sm text-gold underline underline-offset-2">{t("site.home.allFeatures")} <ArrowRight className="size-4" aria-hidden /></Link>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                {!visitor.member && <ButtonLink href="/registrieren?art=selbst">{t("site.home.paths.self.cta")}</ButtonLink>}
+                <Link href="/preise?fuer=selbst" className="inline-flex items-center gap-1 text-sm text-gold underline underline-offset-2">{t("marketing.featuresComparePlans")} <ArrowRight className="size-4" aria-hidden /></Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <h2 className="text-2xl font-semibold tracking-tight">{t("marketing.featuresTitle")}</h2>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {FEATURES.map(({ key, Icon }) => (
+                  <div key={key} className="rounded-[var(--radius-card)] border border-line bg-surface p-5" data-feature={key}>
+                    <Icon className="size-5 text-gold" aria-hidden />
+                    <h3 className="mt-3 font-semibold">{t(`marketing.features.${key}.title`)}</h3>
+                    <p className="mt-1 text-sm text-fg-2">{t(`marketing.features.${key}.text`)}</p>
+                  </div>
+                ))}
+              </div>
+              <Link href="/funktionen" className="mt-6 inline-flex items-center gap-1 text-sm text-gold underline underline-offset-2">{t("site.home.allFeatures")} <ArrowRight className="size-4" aria-hidden /></Link>
+            </>
+          )}
         </div>
       </section>
       <section className="py-16">

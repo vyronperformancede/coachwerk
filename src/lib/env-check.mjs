@@ -73,8 +73,9 @@ export function checkEnv(env, opts = {}) {
   else if (vapid[0] || vapid[1]) err("VAPID_PRIVATE_KEY", "VAPID-Schlüssel nur paarweise setzen");
   else warn("VAPID_PUBLIC_KEY", "fehlt – Web-Push deaktiviert");
 
-  // KI bleibt aus, solange nicht freigegeben
-  if (set(env.AI_PROVIDER)) warn("AI_PROVIDER", "gesetzt – KI nur nach Datenschutzprüfung und Feature-Flag aktiv");
+  // KI-Assistent: Schlüssel allein schaltet nichts frei (Feature Flag, Tarif, Organisation, Einwilligung)
+  if (set(env.ANTHROPIC_API_KEY)) ok("ANTHROPIC_API_KEY", "gesetzt – KI-Assistent zusätzlich über Feature Flag module.ai_assistant und Tarif gesteuert");
+  else warn("ANTHROPIC_API_KEY", "fehlt – KI-Assistent deaktiviert");
 
   const hops = env.TRUSTED_PROXY_HOPS;
   if (set(hops) && !/^\d+$/.test(hops)) err("TRUSTED_PROXY_HOPS", "muss eine ganze Zahl sein");
