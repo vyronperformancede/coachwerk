@@ -95,6 +95,7 @@ export const helpEn: HelpTexts = {
         "Below you find your habits and your latest values.",
         "At the bottom of the screen is the bar with Home, Training, Nutrition and Progress.",
         "You reach all other areas through the menu at the top right.",
+        "The first time you open the app, a short tour shows you where everything is. You can skip it and restart it later in the settings.",
       ],
     },
     "training-aufzeichnen": {
@@ -255,7 +256,7 @@ export const helpEn: HelpTexts = {
         "Write a message or send a picture, video, PDF or voice message.",
         "A number on the icon shows new messages.",
       ],
-      tips: ["You can edit your own text messages for 24 hours."],
+      tips: ["You can edit your own text messages for 24 hours.", "Use the magnifier at the top to find older messages quickly."],
     },
     "weitere-bereiche-kunde": {
       title: "More areas with a coach",
@@ -310,11 +311,13 @@ export const helpEn: HelpTexts = {
       summary: "Language, look, units, notifications and security.",
       steps: [
         "Open “Settings” from the menu.",
+        "At the very top, upload a photo of yourself under “Profile picture”. Only you and your coach can see it.",
         "Change your name, language (Deutsch, English, Türkçe), light or dark design and units. Tap “Save”.",
         "Under “Notifications” you choose what you hear about by email or push. Quiet hours are possible too.",
         "Under “Security” you turn on sign-in with a second factor (app code).",
         "Here you also find your ID (A1-…), which a coach needs to add you.",
       ],
+      tips: ["Under “Introductory tour” you can have the most important areas shown to you again at any time."],
     },
     "daten-und-datenschutz": {
       title: "Export or delete your data",
@@ -333,11 +336,25 @@ export const helpEn: HelpTexts = {
       steps: [
         "Sign up with “Work as a coach” and confirm your email.",
         "Enter the name of your coaching business. This is your workspace.",
+        "On your first login, a short tour guides you through the menu, search, notifications, help and your getting-started list.",
         "On the dashboard, the list “Your first steps” guides you: company details, first client, first plan, check-ins, plan.",
         "Every day the dashboard shows what needs doing: open check-ins, messages, tasks and appointments.",
         "With “Customise dashboard” you choose which tiles you want to see.",
       ],
       tips: ["Your trial lasts 7 days, without payment details, with all features.", "You can also sign up with “Continue with Google” or “Continue with Apple” (if shown). Then you don't need a password."],
+    },
+    "suche-und-tour": {
+      title: "Search and introductory tour",
+      summary: "Find clients, plans, exercises, recipes and messages with one search.",
+      steps: [
+        "Click “Search …” in the menu, or tap the magnifier at the top on your smartphone.",
+        "On a computer you can also open search with Ctrl + K (Mac: ⌘ + K).",
+        "Type at least two characters, for example a name, an exercise or a word from a message.",
+        "Results are grouped by area: pages, clients, leads, training plans, exercises, nutrition plans, recipes and messages.",
+        "Select with the arrow keys and open with Enter, or tap the result.",
+        "You can restart the introductory tour at any time under Settings › Introductory tour.",
+      ],
+      tips: ["Search only shows what you are allowed to see anyway. Assistants with access to assigned clients only find those clients.", "A client number (e.g. 1001) finds exactly that client."],
     },
     "tarif-und-abo": {
       title: "Choose a plan and manage your subscription",
@@ -360,6 +377,7 @@ export const helpEn: HelpTexts = {
         "Choose an accent colour for your client app.",
         "Under “Menu order” you sort the menu the way you need it.",
         "Under “Security”, turn on sign-in with a second factor. This protects your clients' data.",
+        "Under “Introductory tour” you can restart the tour at any time.",
       ],
     },
     "team-und-rechte": {
@@ -391,12 +409,13 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Clients” and tap a name. The search finds anyone quickly.",
         "At the top you see status, coach, goals and coaching period.",
+        "Tap the round avatar at the top (camera icon) to upload a profile picture. The small X removes it again.",
         "Assign training and nutrition plans and check-ins here.",
         "Write notes. Internal notes are only for your team, shared notes are seen by the client too.",
         "Create tasks and follow-ups so you don't forget anything.",
         "The tabs open progress, training analysis, roadmap, assessments and health data.",
       ],
-      tips: ["Create your own fields, for example “Injuries”, under Clients › Fields."],
+      tips: ["Create your own fields, for example “Injuries”, under Clients › Fields.", "Profile pictures are cropped to a square, stored without location data and only visible to your team and the client."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Groups and bulk actions",

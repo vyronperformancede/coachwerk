@@ -24,6 +24,8 @@ export interface StoreInput {
   file: File;
   /** erlaubte Dateiarten; bei "audio" werden WebM/MP4-Container als Audio behandelt */
   allow: FileKind[];
+  /** Profilbild: quadratisch zuschneiden (Kantenlänge in px) statt nur zu verkleinern */
+  square?: number;
 }
 export type StoreResult = { ok: true; id: string; mime: string } | { ok: false; error: string };
 
@@ -52,7 +54,9 @@ export async function storeClientFile(input: StoreInput): Promise<StoreResult> {
     try {
       const { data, info } = await sharp(bytes, { failOn: "error", limitInputPixels: 80_000_000 })
         .rotate()
-        .resize({ width: MAX_IMAGE_EDGE, height: MAX_IMAGE_EDGE, fit: "inside", withoutEnlargement: true })
+        .resize(input.square
+          ? { width: input.square, height: input.square, fit: "cover", position: "attention" }
+          : { width: MAX_IMAGE_EDGE, height: MAX_IMAGE_EDGE, fit: "inside", withoutEnlargement: true })
         .flatten({ background: "#ffffff" })
         .jpeg({ quality: 85, mozjpeg: true })
         .toBuffer({ resolveWithObject: true });

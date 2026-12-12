@@ -28,6 +28,8 @@ import { ClientContractPanel } from "@/components/contracts/client-contract-pane
 import { ClientPaymentsPanel } from "@/components/payments/client-payments-panel";
 import { loadOrgFeatures } from "@/server/billing";
 import { pageMetadata } from "@/lib/page-meta";
+import { AvatarEditor } from "@/components/clients/avatar-editor";
+import { signAvatar } from "@/server/avatars";
 
 export const generateMetadata = () => pageMetadata("client");
 
@@ -70,6 +72,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
     .map((a) => (a.organization_members as unknown as { profiles: { full_name: string } | null } | null)?.profiles?.full_name)
     .filter(Boolean);
 
+  const avatarSrc = await signAvatar(client.avatar_file_id);
   const { count: healthShares } = await supabase.from("health_shares").select("id", { count: "exact", head: true }).eq("client_id", client.id);
   return (
     <div className="space-y-6">
@@ -77,7 +80,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
       {limitHit && <Alert tone="warning">{t("billing.errors.limitClients")}</Alert>}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
-          <Avatar name={`${client.first_name} ${client.last_name}`} size={56} />
+          {canManage
+            ? <AvatarEditor clientId={client.id} name={`${client.first_name} ${client.last_name}`} src={avatarSrc} compact />
+            : <Avatar name={`${client.first_name} ${client.last_name}`} src={avatarSrc} size={56} />}
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">{client.first_name} {client.last_name}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-fg-2">

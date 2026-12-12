@@ -2,6 +2,7 @@ import type { Messages } from "./de";
 
 import { trExt } from "./ext/tr";
 import { trCalculators } from "./calculators/tr";
+import { trWorkspace } from "./workspace/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -10,6 +11,7 @@ import { trCalculators } from "./calculators/tr";
 export const tr: Messages = {
   ...trExt,
   calculators: trCalculators,
+  workspace: trWorkspace,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -2467,7 +2469,7 @@ export const tr: Messages = {
       title: "Özellikler",
       intro: "Burada açıklanan tüm modüller hayata geçirildi. Hâlâ geliştirilmekte olan her şey açıkça belirtilmiştir.",
       groups: {
-        clients: { title: "Danışanlar ve CRM", items: "Durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler" },
+        clients: { title: "Danışanlar ve CRM", items: "Profil fotoğrafı, durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler|Danışanlar, planlar, egzersizler, tarifler ve mesajlar genelinde arama (Ctrl + K)|İlk girişte kısa tanıtım turu" },
         training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi" },
         tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Sonradan senkronizasyonla çevrimdışı kayıt|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok" },
         nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Besin değeri hesaplamalı kendi besinlerin ve tariflerin|Besin günlüğü, su, alışveriş listesi|Kalori ve kilo gösterimi danışanlar için kapatılabilir" },
@@ -2704,7 +2706,7 @@ export const tr: Messages = {
     audiences: "Online koçlar, kişisel antrenörler, beslenme koçları ve koçluk ekipleri için.",
     featuresTitle: "Koçluğunun ihtiyaç duyduğu her şey",
     features: {
-      clients: { title: "Danışan yönetimi", text: "Profiller, durum, hedefler, notlar ve görevler – dahili ve danışanın görebileceği şekilde net ayrılmış." },
+      clients: { title: "Danışan yönetimi", text: "Fotoğraflı profiller, durum, hedefler, notlar ve görevler. Tek bir arama danışanları, planları ve mesajları anında bulur." },
       training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, şablonlar ve sürümleme." },
       checkins: { title: "Check-in'ler", text: "Özel formlar, hatırlatmalar ve yapılandırılmış geri bildirim." },
       progress: { title: "İlerleme", text: "Ölçümler, ilerleme fotoğrafları ve eğilimler – gizli saklanır." },

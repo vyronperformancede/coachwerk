@@ -4,10 +4,12 @@
  */
 import { deExt } from "./ext/de";
 import { deCalculators } from "./calculators/de";
+import { deWorkspace } from "./workspace/de";
 
 export const de = {
   ...deExt,
   calculators: deCalculators,
+  workspace: deWorkspace,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -2905,7 +2907,7 @@ export const de = {
       title: "Funktionen",
       intro: "Alle hier beschriebenen Module sind umgesetzt. Was noch in Arbeit ist, kennzeichnen wir offen.",
       groups: {
-        clients: { title: "Kunden und CRM", items: "Kundenprofile mit Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen" },
+        clients: { title: "Kunden und CRM", items: "Kundenprofile mit Profilbild, Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen|Globale Suche über Kunden, Pläne, Übungen, Rezepte und Nachrichten (Strg + K)|Kurze Einführungstour beim ersten Login" },
         training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Übungsbibliothek mit über 250 Übungen und eigenen Übungen" },
         tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Offline-Erfassung mit späterer Synchronisierung|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte" },
         nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|Eigene Lebensmittel und Rezepte mit Nährwertberechnung|Ernährungsprotokoll, Wasser, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar" },
@@ -3143,7 +3145,7 @@ export const de = {
     audiences: "Für Online-Coaches, Personal Trainer, Ernährungscoaches und Coaching-Teams.",
     featuresTitle: "Alles, was dein Coaching braucht",
     features: {
-      clients: { title: "Kundenverwaltung", text: "Profile, Status, Ziele, Notizen und Aufgaben – klar getrennt zwischen intern und kundensichtbar." },
+      clients: { title: "Kundenverwaltung", text: "Profile mit Foto, Status, Ziele, Notizen und Aufgaben. Eine Suche findet Kunden, Pläne und Nachrichten sofort." },
       training: { title: "Trainingsplanung", text: "Programme mit Wochen, Tagen und Übungen, Vorlagen und Versionierung." },
       checkins: { title: "Check-ins", text: "Eigene Formulare, Erinnerungen und strukturiertes Feedback." },
       progress: { title: "Fortschritt", text: "Messwerte, Fortschrittsbilder und Verläufe – privat gespeichert." },

@@ -20,7 +20,7 @@ export async function OnboardingChecklist({ orgId, kind, trialEnd }: { orgId: st
   if (steps.length === 0 || done === steps.length) return null;
   const planHref = kind === "personal" ? "/kunde/abo" : "/app/einstellungen/abo";
   return (
-    <Card data-testid="onboarding-checklist">
+    <Card data-testid="onboarding-checklist" data-tour="checklist">
       <CardBody>
         <div className="mb-1 flex items-center justify-between gap-3">
           <h2 className="font-semibold">{t(kind === "personal" ? "growth.onboarding.titleSelf" : "growth.onboarding.titleCoach")}</h2>

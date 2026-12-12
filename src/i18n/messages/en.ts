@@ -2,10 +2,12 @@ import type { Messages } from "./de";
 
 import { enExt } from "./ext/en";
 import { enCalculators } from "./calculators/en";
+import { enWorkspace } from "./workspace/en";
 
 export const en: Messages = {
   ...enExt,
   calculators: enCalculators,
+  workspace: enWorkspace,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -2463,7 +2465,7 @@ export const en: Messages = {
       title: "Features",
       intro: "All modules described here are implemented. Anything still in progress is clearly marked.",
       groups: {
-        clients: { title: "Clients and CRM", items: "Client profiles with status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups" },
+        clients: { title: "Clients and CRM", items: "Client profiles with profile picture, status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups|Global search across clients, plans, exercises, recipes and messages (Ctrl + K)|Short introductory tour on first login" },
         training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Exercise library with more than 250 exercises plus your own" },
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Offline logging with later synchronisation|Volume, sets and estimated 1RM (Epley) – no invented metrics" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|Own foods and recipes with nutrient calculation|Food log, water, shopping list|Calorie and weight display can be turned off for clients" },
@@ -2700,7 +2702,7 @@ export const en: Messages = {
     audiences: "For online coaches, personal trainers, nutrition coaches and coaching teams.",
     featuresTitle: "Everything your coaching needs",
     features: {
-      clients: { title: "Client management", text: "Profiles, status, goals, notes and tasks – clearly separated into internal and client-visible." },
+      clients: { title: "Client management", text: "Profiles with photo, status, goals, notes and tasks. One search finds clients, plans and messages instantly." },
       training: { title: "Training plans", text: "Programs with weeks, days and exercises, templates and versioning." },
       checkins: { title: "Check-ins", text: "Custom forms, reminders and structured feedback." },
       progress: { title: "Progress", text: "Measurements, progress photos and trends – stored privately." },

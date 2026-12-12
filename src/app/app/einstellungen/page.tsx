@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getProfile, requireStaff } from "@/server/auth";
 import { ConsentList } from "@/components/privacy/consent-list";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
+import { TourRestartButton } from "@/components/layout/tour-restart";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/button";
 import { loadCoachNav, loadDefaultCoachNav } from "@/server/coach-nav";
@@ -54,6 +55,9 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
         <CardBody>
           <ProfileForm initial={{ full_name: profile?.full_name ?? "", locale: profile?.locale ?? "de", theme: profile?.theme ?? "dark", unit_system: profile?.unit_system ?? "metric" }} />
         </CardBody>
+      </Card>
+      <Card id="tour">
+        <CardHeader title={t("workspace.tour.restartTitle")} description={t("workspace.tour.restartText")} action={<TourRestartButton home="/app" />} />
       </Card>
       <Card id="menue">
         <CardHeader title={t("settings.navOrder.title")} description={t("settings.navOrder.description")} />

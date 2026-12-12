@@ -32,7 +32,8 @@ export default async function CoachLayout({ children }: LayoutProps<"/app">) {
   return (
     <>
       <BrandStyle accent={membership.accentColor} />
-      <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={membership.organizationName} notifications={{ href: "/app/benachrichtigungen", count: notes }} plan={plan}>
+      <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={membership.organizationName} notifications={{ href: "/app/benachrichtigungen", count: notes }} plan={plan}
+        search="coach" tour={{ kind: "coach", auto: !(profile?.tours_seen ?? []).includes("coach") }}>
         <SystemNoticeGate>
           {ent && <SubscriptionBanner ent={ent} canManage={permissions.has("billing.manage")} />}
           {children}

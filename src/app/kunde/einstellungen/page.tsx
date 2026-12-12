@@ -14,11 +14,14 @@ import { aiStatus } from "@/server/ai";
 import { AiConsentForm } from "@/components/ai/ai-settings-forms";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { AvatarEditor } from "@/components/clients/avatar-editor";
+import { signAvatar } from "@/server/avatars";
+import { TourRestartButton } from "@/components/layout/tour-restart";
 
 export const generateMetadata = () => pageMetadata("settings");
 
 export default async function ClientSettingsPage() {
-  const [profile, { clientId, membership }] = await Promise.all([getProfile(), requireClient()]);
+  const [profile, { clientId, membership, firstName, lastName, avatarFileId }] = await Promise.all([getProfile(), requireClient()]);
   const { t } = await getT();
   const [code, orgSlug] = await Promise.all([loadMyReferral(clientId), loadOrgSlug(membership.organizationId)]);
   const personal = membership.kind === "personal";
@@ -28,10 +31,14 @@ export default async function ClientSettingsPage() {
     && Boolean((await supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle()).data?.enabled);
   const aiConsented = aiOffered && profile ? Boolean((await supabase.from("consent_records").select("id, consent_documents!inner(kind)")
     .eq("user_id", profile.id).eq("consent_documents.kind", "ai_processing").eq("granted", true).is("withdrawn_at", null).limit(1)).data?.length) : false;
+  const avatarSrc = await signAvatar(avatarFileId);
   const referralUrl = code && orgSlug ? `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/bewerbung/${orgSlug}?ref=${code}` : null;
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader title={t("settings.title")} />
+      <Card><CardHeader title={t("workspace.avatar.title")} /><CardBody>
+        <AvatarEditor clientId={clientId} name={profile?.full_name || `${firstName} ${lastName ?? ""}`.trim()} src={avatarSrc} self />
+      </CardBody></Card>
       <Card><CardHeader title={t("settings.profile")} /><CardBody>
         <ProfileForm initial={{ full_name: profile?.full_name ?? "", locale: profile?.locale ?? "de", theme: profile?.theme ?? "dark", unit_system: profile?.unit_system ?? "metric" }} />
       </CardBody></Card>
@@ -55,6 +62,7 @@ export default async function ClientSettingsPage() {
         </CardBody></Card>
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
+      <Card><CardHeader title={t("workspace.tour.restartTitle")} description={t("workspace.tour.restartText")} action={<TourRestartButton home="/kunde" />} /></Card>
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><MfaPanel /></CardBody></Card>
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
       {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}
