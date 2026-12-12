@@ -18,7 +18,7 @@ import { parseRecipeJsonLd } from "@/lib/nutrition/recipe-import";
 
 const uuid = z.string().uuid();
 const sanitize = (q: string) => q.replace(/[,()*%\\:"']/g, " ").trim().slice(0, 60);
-const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, source";
+const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, serving_label, portions, source";
 
 function dbError(message: string | undefined): string {
   if (!message) return "errors.generic";

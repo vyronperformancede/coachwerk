@@ -2,12 +2,12 @@ import "server-only";
 import { cleanMicros } from "@/lib/nutrition/micros";
 import { createClient } from "@/lib/supabase/server";
 import { recipeNutrients, type NutrientValues } from "@/lib/nutrition/calc";
-import type { EditorDay, EditorItem, FoodRef, ItemRef, RecipeRef } from "@/lib/nutrition/plan";
+import type { EditorDay, EditorItem, FoodPortion, FoodRef, ItemRef, RecipeRef } from "@/lib/nutrition/plan";
 export * from "@/lib/nutrition/plan";
 
-const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, source, micros";
+const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, serving_label, portions, source, micros";
 
-type FoodRow = { id: string; name: string; brand: string | null; unit: "g" | "ml"; kcal: number | null; protein_g: number | null; carbs_g: number | null; fat_g: number | null; fiber_g: number | null; serving_size: number | null; source: string; micros?: unknown };
+type FoodRow = { id: string; name: string; brand: string | null; unit: "g" | "ml"; kcal: number | null; protein_g: number | null; carbs_g: number | null; fat_g: number | null; fiber_g: number | null; serving_size: number | null; serving_label?: string | null; portions?: unknown; source: string; micros?: unknown };
 
 export function toFoodRef(f: FoodRow): FoodRef {
   return {
@@ -15,7 +15,18 @@ export function toFoodRef(f: FoodRow): FoodRef {
     serving_size: f.serving_size === null ? null : Number(f.serving_size),
     per100: { kcal: f.kcal, protein_g: f.protein_g, carbs_g: f.carbs_g, fat_g: f.fat_g, fiber_g: f.fiber_g },
     micros: cleanMicros(f.micros),
+    portions: foodPortions(f),
   };
+}
+
+/** Haushaltsmaße eines Lebensmittels; ohne eigene Liste wird die Portionsgröße (falls vorhanden) zum einzigen Maß. */
+export function foodPortions(f: Pick<FoodRow, "serving_size" | "serving_label" | "portions">): FoodPortion[] {
+  const list = Array.isArray(f.portions)
+    ? f.portions.flatMap((p) => (p && typeof p === "object" && typeof (p as FoodPortion).label === "string" && Number((p as FoodPortion).g) > 0
+      ? [{ label: (p as FoodPortion).label.slice(0, 60), g: Number((p as FoodPortion).g) }] : []))
+    : [];
+  if (list.length) return list.slice(0, 12);
+  return f.serving_size ? [{ label: f.serving_label?.trim() || "", g: Number(f.serving_size) }] : [];
 }
 
 /** Rezepte inkl. Zutaten und berechneten Nährwerten pro Portion laden. */

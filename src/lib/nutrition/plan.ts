@@ -18,7 +18,10 @@ export interface FoodRef {
    * Server Action übernommen werden; `id` ist dann nur ein Platzhalter.
    */
   base_id?: string;
+  /** Haushaltsmaße (z. B. „1 EL“ = 10 g); leer, wenn nur Gramm/Milliliter sinnvoll sind */
+  portions?: FoodPortion[];
 }
+export interface FoodPortion { label: string; g: number }
 export interface RecipeRef {
   kind: "recipe";
   id: string;

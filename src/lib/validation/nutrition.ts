@@ -90,4 +90,5 @@ export const logEntrySchema = z.object({
   amount: z.number().positive().max(10000),
   unit: z.enum(["g", "ml", "serving"]),
   note: z.string().max(500).nullable().optional(),
+  portion_label: z.string().trim().max(80).nullable().optional(),
 }).refine((e) => Boolean(e.food_id) !== Boolean(e.recipe_id));

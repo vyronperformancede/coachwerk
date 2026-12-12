@@ -16,7 +16,7 @@ import type { ActionState } from "@/lib/action-state";
 
 const uuid = z.string().uuid();
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, source";
+const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, serving_label, portions, source";
 type Result = { ok: true } | { ok: false; error: string };
 
 function done(): Result {
@@ -107,7 +107,8 @@ export async function addLogAction(payload: unknown): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.from("nutrition_logs").upsert({
     id: parsed.data.id, organization_id: membership.organizationId, client_id: clientId, log_date: parsed.data.log_date, slot: parsed.data.slot,
-    food_id: parsed.data.food_id, recipe_id: parsed.data.recipe_id, amount: parsed.data.amount, note: parsed.data.note ?? null, ...built,
+    food_id: parsed.data.food_id, recipe_id: parsed.data.recipe_id, amount: parsed.data.amount, note: parsed.data.note ?? null,
+    portion_label: parsed.data.portion_label ?? null, ...built,
   }, { onConflict: "id" });
   return error ? { ok: false, error: "errors.generic" } : done();
 }
@@ -248,6 +249,103 @@ export async function saveNutritionSettingsAction(_prev: ActionState, form: Form
     updated_at: new Date().toISOString(),
   });
   if (error) return { error: "errors.generic" };
+  revalidatePath("/kunde/ernaehrung");
+  return { ok: true, message: "common.savedSuccess" };
+}
+
+export interface QuickItem { item: ItemRef; amount: number; unit: "g" | "ml" | "serving"; portion_label: string | null }
+
+/** Listen für das Hinzufügen-Fenster: zuletzt verwendet (mit zuletzt gewählter Menge), Favoriten, eigene Lebensmittel. */
+export async function loadQuickListsAction(): Promise<{ recent: QuickItem[]; favorites: ItemRef[]; own: ItemRef[] }> {
+  const { clientId, user } = await requireClient();
+  const supabase = await createClient();
+  const [{ data: fav }, { data: recent }, { data: own }] = await Promise.all([
+    supabase.from("food_favorites").select(`foods(${FOOD_COLS})`).eq("user_id", user.id).limit(40),
+    supabase.from("nutrition_logs").select(`food_id, recipe_id, amount, unit, portion_label, foods(${FOOD_COLS})`).eq("client_id", clientId)
+      .order("created_at", { ascending: false }).limit(150),
+    supabase.from("foods").select(FOOD_COLS).eq("owner_client_id", clientId).is("archived_at", null).order("name").limit(60),
+  ]);
+  const seen = new Set<string>();
+  const recentRows = (recent ?? []).filter((r) => {
+    const key = r.food_id ? `f:${r.food_id}` : r.recipe_id ? `r:${r.recipe_id}` : null;
+    if (!key || seen.has(key) || (r.food_id && !r.foods)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 30);
+  const recipes = await loadRecipeRefs(recentRows.map((r) => r.recipe_id).filter((x): x is string => !!x));
+  const out: QuickItem[] = recentRows.flatMap((r) => {
+    const item: ItemRef | undefined = r.foods ? toFoodRef(r.foods) : r.recipe_id ? recipes.get(r.recipe_id) : undefined;
+    if (!item) return [];
+    const unit = r.unit === "serving" || r.unit === "ml" ? r.unit : "g";
+    return [{ item, amount: Number(r.amount), unit, portion_label: r.portion_label ?? null }];
+  });
+  return {
+    recent: out,
+    favorites: (fav ?? []).flatMap((x) => (x.foods ? [toFoodRef(x.foods)] : [])),
+    own: (own ?? []).map(toFoodRef),
+  };
+}
+
+/** Lebensmittel bzw. Rezept eines Eintrags laden, um Menge, Portion oder Mahlzeit zu ändern. */
+export async function loadLogItemAction(logId: string): Promise<{ ok: true; item: ItemRef } | { ok: false; error: string }> {
+  const { clientId } = await requireClient();
+  if (!uuid.safeParse(logId).success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { data: log } = await supabase.from("nutrition_logs").select(`food_id, recipe_id, foods(${FOOD_COLS})`).eq("id", logId).eq("client_id", clientId).maybeSingle();
+  if (log?.foods) return { ok: true, item: toFoodRef(log.foods) };
+  const recipe = log?.recipe_id ? (await loadRecipeRefs([log.recipe_id])).get(log.recipe_id) : undefined;
+  return recipe ? { ok: true, item: recipe } : { ok: false, error: "errors.forbidden" };
+}
+
+const quickSchema = z.object({
+  id: uuid, log_date: isoDate, slot: z.enum(MEAL_SLOTS), name: z.string().trim().min(1).max(160),
+  kcal: z.number().min(0).max(20000),
+  protein_g: z.number().min(0).max(2000).nullable(), carbs_g: z.number().min(0).max(2000).nullable(), fat_g: z.number().min(0).max(2000).nullable(),
+});
+
+/** Schnelleintrag ohne Lebensmittel: nur Kalorien (Makros optional), z. B. für Restaurantbesuche. */
+export async function addQuickLogAction(payload: unknown): Promise<Result> {
+  const { membership, clientId, user } = await requireClient();
+  if (!rateLimit(`nlog:${user.id}`, 120, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const p = quickSchema.safeParse(payload);
+  if (!p.success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const r1 = (v: number | null) => (v === null ? null : Math.round(v * 10) / 10);
+  const { error } = await supabase.from("nutrition_logs").insert({
+    id: p.data.id, organization_id: membership.organizationId, client_id: clientId, log_date: p.data.log_date, slot: p.data.slot,
+    food_id: null, recipe_id: null, name: p.data.name, amount: 1, unit: "serving",
+    kcal: r1(p.data.kcal), protein_g: r1(p.data.protein_g), carbs_g: r1(p.data.carbs_g), fat_g: r1(p.data.fat_g), fiber_g: null,
+  });
+  return error ? { ok: false, error: "errors.generic" } : done();
+}
+
+/** Mahlzeit eines anderen Tages (z. B. gestern) kopieren – mit den damals gespeicherten Nährwerten. */
+export async function copyDayMealAction(fromDate: string, toDate: string, fromSlot: string, toSlot: string): Promise<Result> {
+  const { membership, clientId, user } = await requireClient();
+  const p = z.object({ fromDate: isoDate, toDate: isoDate, fromSlot: z.enum(MEAL_SLOTS), toSlot: z.enum(MEAL_SLOTS) }).safeParse({ fromDate, toDate, fromSlot, toSlot });
+  if (!p.success) return { ok: false, error: "errors.validation" };
+  if (!rateLimit(`nlog:${user.id}`, 120, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const supabase = await createClient();
+  const { data: rows } = await supabase.from("nutrition_logs")
+    .select("food_id, recipe_id, name, amount, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, portion_label")
+    .eq("client_id", clientId).eq("log_date", p.data.fromDate).eq("slot", p.data.fromSlot).order("created_at");
+  if (!rows?.length) return { ok: false, error: "diary2.nothingToCopy" };
+  const { error } = await supabase.from("nutrition_logs").insert(rows.map((r) => ({
+    ...r, id: crypto.randomUUID(), organization_id: membership.organizationId, client_id: clientId, log_date: p.data.toDate, slot: p.data.toSlot,
+  })));
+  return error ? { ok: false, error: "errors.generic" } : done();
+}
+
+const goalNum = (max: number) => z.preprocess((v) => (v === "" || v == null ? null : Number(String(v).replace(",", "."))), z.number().int().min(0).max(max).nullable());
+
+export async function saveNutritionGoalsAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { membership, clientId } = await requireClient();
+  const raw = Object.fromEntries(["kcal_goal", "protein_goal_g", "carbs_goal_g", "fat_goal_g"].map((k) => [k, (form.get(k) as string | null) ?? ""]));
+  const p = z.object({ kcal_goal: goalNum(10000).refine((v) => v === null || v >= 500), protein_goal_g: goalNum(1000), carbs_goal_g: goalNum(2000), fat_goal_g: goalNum(1000) }).safeParse(raw);
+  if (!p.success) return { error: "errors.validation", data: raw };
+  const supabase = await createClient();
+  const { error } = await supabase.from("client_nutrition_settings").upsert({ client_id: clientId, organization_id: membership.organizationId, ...p.data, updated_at: new Date().toISOString() });
+  if (error) return { error: "errors.generic", data: raw };
   revalidatePath("/kunde/ernaehrung");
   return { ok: true, message: "common.savedSuccess" };
 }
