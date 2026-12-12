@@ -114,6 +114,7 @@ export const tr: Messages = {
     },
   },
   nav: {
+    templateLibrary: "Şablon kütüphanesi",
     referral: "Tavsiye et",
     myPlan: "Aboneliğim",
     coachRequests: "Talepler",
@@ -1693,7 +1694,7 @@ export const tr: Messages = {
       coach_finder: "Koç bul ve iletişime geç",
       core: "Danışanlar, antrenman, antrenman takibi, check-in'ler, ilerleme, mesajlar",
       nutrition: "Beslenme planlaması",
-      templates: "Gelişmiş şablonlar",
+      templates: "Hazır planlarla şablon kütüphanesi",
       automations: "Otomasyonlar",
       reports: "PDF raporlar",
       calendar: "Randevu rezervasyonu",
@@ -2468,9 +2469,9 @@ export const tr: Messages = {
       intro: "Burada açıklanan tüm modüller hayata geçirildi. Hâlâ geliştirilmekte olan her şey açıkça belirtilmiştir.",
       groups: {
         clients: { title: "Danışanlar ve CRM", items: "Durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler" },
-        training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi" },
+        training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 8 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi" },
         tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Sonradan senkronizasyonla çevrimdışı kayıt|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok" },
-        nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Besin değeri hesaplamalı kendi besinlerin ve tariflerin|Besin günlüğü, su, alışveriş listesi|Kalori ve kilo gösterimi danışanlar için kapatılabilir" },
+        nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Şablon kütüphanesinden 4 hazır beslenme planı (ör. yağ kaybı, kas gelişimi, vejetaryen)|Besin değeri hesaplamalı kendi besinlerin ve tariflerin|Besin günlüğü, su, alışveriş listesi|Kalori ve kilo gösterimi danışanlar için kapatılabilir" },
         checkins: { title: "Check-in'ler", items: "Ölçekler, sorular, fotoğraflar ve eklerle özel formlar|Sabit aralıklar, hatırlatmalar ve gecikme bildirimleri|Önceki check-in'lerle karşılaştırma|Yazılı, sesli ve video geri bildirim" },
         progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet" },
         communication: { title: "İletişim ve randevular", items: "Görseller, sesli mesajlar ve dosyalarla birebir ve grup sohbetleri|Hazır metinler, hoş geldin ve uzakta mesajları|Müsaitlik, online rezervasyon ve ICS dışa aktarma|Uygulamada, e-postayla ve push ile bildirimler" },
@@ -2502,7 +2503,7 @@ export const tr: Messages = {
       note: "Fiyatlar koçluk organizasyonu başınadır. Yıllık pakette toplam tutar yılda bir kez tahsil edilir ve on aylık ödemeye eşittir. Kayıtta 7 günlük Business denemesi ödeme bilgisi olmadan çalışır. Ücretli abonelik yalnızca açıkça abone olduğunda başlar.",
       plans: {
         starter: "Danışan yönetimi, antrenman planlama, antrenman takibi, check-in'ler, ilerleme ve mesajlaşma.",
-        professional: "Starter'daki her şey artı beslenme, şablonlar, otomasyonlar, PDF raporlar, randevu rezervasyonu, CRM ve analiz.",
+        professional: "Starter'daki her şey artı beslenme, şablon kütüphanesi, otomasyonlar, PDF raporlar, randevu rezervasyonu, CRM ve analiz.",
         business: "Professional'daki her şey artı ekip yönetimi, portalda kendi markan, finansal genel bakışlar, ödeme entegrasyonu ve özel otomasyonlar.",
         enterprise: "Business'taki her şey artı API ve webhook gibi entegrasyonlar. Yerler, depolama ve koşullar bir teklifle belirlenir.",
       },
@@ -2705,7 +2706,7 @@ export const tr: Messages = {
     featuresTitle: "Koçluğunun ihtiyaç duyduğu her şey",
     features: {
       clients: { title: "Danışan yönetimi", text: "Profiller, durum, hedefler, notlar ve görevler – dahili ve danışanın görebileceği şekilde net ayrılmış." },
-      training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, şablonlar ve sürümleme." },
+      training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, sürümleme ve hemen başlamak için hazır planlar içeren şablon kütüphanesi." },
       checkins: { title: "Check-in'ler", text: "Özel formlar, hatırlatmalar ve yapılandırılmış geri bildirim." },
       progress: { title: "İlerleme", text: "Ölçümler, ilerleme fotoğrafları ve eğilimler – gizli saklanır." },
       nutrition: { title: "Beslenme", text: "Makro hedefler, beslenme planları ve veri kaynakları belirtilmiş takip." },
@@ -2734,6 +2735,7 @@ export const tr: Messages = {
     legalDraft: "Taslak – bu metin hukuki olarak incelenmedi ve yayınlanmadan önce yetkili bir kişi tarafından onaylanmalıdır.",
   },
   pageTitles: {
+    templateLibrary: "Şablon kütüphanesi",
     nutritionWeek: "Beslenme haftası",
     signupComplete: "Kaydı tamamla",
     training: "Antrenman",

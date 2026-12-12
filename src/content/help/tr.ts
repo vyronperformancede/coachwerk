@@ -445,6 +445,22 @@ export const helpTr: HelpTexts = {
         "Değişiklikler yeni bir sürüm olarak kaydedilir. Danışan onları ancak yayınladıktan sonra görür.",
       ],
     },
+    "vorlagen-bibliothek": {
+      title: "Şablon kütüphanesi: hazır planları kullan",
+      summary: "Hazır bir antrenman veya beslenme planıyla hemen başla ve onu uyarla.",
+      steps: [
+        "Menüde „Şablon kütüphanesi“ni aç veya „Antrenman“ bölümünde „Kütüphaneden başla“ya dokun.",
+        "Üstte „Antrenman planları“ veya „Beslenme planları“nı seç.",
+        "Bir plan aç. Egzersizler, setler ve dinlenmelerle tüm günleri ya da miktar ve besin değerleriyle tüm öğünleri görürsün.",
+        "„Şablon olarak kullan“a dokun. Plan artık şablonlarında ve zaten yayınlanmış durumda.",
+        "Planı uyarla veya doğrudan danışan profilinde ata.",
+      ],
+      tips: [
+        "Kütüphane Professional tarifinden itibaren dahildir; beslenme planları için tarifinde beslenme de olmalı.",
+        "Beslenme planları genel örneklerdir. Kalori ve miktarları her zaman kişiye göre ayarla.",
+        "Bir şablonu birden çok kez kullanabilirsin, örneğin farklı varyasyonlar için.",
+      ],
+    },
     uebungsbibliothek: {
       title: "Egzersiz kütüphanesi",
       summary: "Açıklamalı ve kas görselli 250'den fazla egzersiz – ve kendi egzersizlerin.",

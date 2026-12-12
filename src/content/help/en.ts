@@ -445,6 +445,22 @@ export const helpEn: HelpTexts = {
         "Changes are saved as a new version. The client sees them only after you publish.",
       ],
     },
+    "vorlagen-bibliothek": {
+      title: "Template library: use ready-made plans",
+      summary: "Start right away with a ready-made training or nutrition plan and adjust it.",
+      steps: [
+        "Open “Template library” in the menu or tap “Start from library” under “Training”.",
+        "Choose “Training plans” or “Nutrition plans” at the top.",
+        "Open a plan. You see every day with exercises, sets and rest, or every meal with amounts and nutrition values.",
+        "Tap “Use as template”. The plan is now in your templates and already published.",
+        "Adjust the plan or assign it directly in the client profile.",
+      ],
+      tips: [
+        "The library is included from the Professional plan; nutrition plans also need nutrition in your plan.",
+        "Nutrition plans are general examples. Always adjust calories and amounts to the person.",
+        "You can use a template several times, for example for different variations.",
+      ],
+    },
     uebungsbibliothek: {
       title: "Exercise library",
       summary: "Over 250 exercises with instructions and muscle images – plus your own.",

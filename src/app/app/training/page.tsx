@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Dumbbell, Library } from "lucide-react";
+import { Dumbbell, Library, LibraryBig } from "lucide-react";
+import { loadEntitlements } from "@/server/billing";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -16,7 +17,7 @@ export const generateMetadata = () => pageMetadata("training");
 const TABS = ["programs", "templates", "clients"] as const;
 
 export default async function TrainingPage({ searchParams }: PageProps<"/app/training">) {
-  const { permissions } = await requireStaff();
+  const { permissions, membership } = await requireStaff();
   const { t, locale } = await getT();
   const sp = await searchParams;
   const tab = TABS.includes(sp.tab as (typeof TABS)[number]) ? (sp.tab as (typeof TABS)[number]) : "programs";
@@ -31,6 +32,7 @@ export default async function TrainingPage({ searchParams }: PageProps<"/app/tra
   else req = req.eq("is_template", false).is("client_id", null);
   const { data: programs } = await req.order("updated_at", { ascending: false }).limit(200);
   const canManage = permissions.has("training.manage");
+  const hasLibrary = canManage && Boolean((await loadEntitlements(membership.organizationId))?.features.includes("templates"));
 
   const tabLabel = { programs: t("training.programs"), templates: t("training.templates"), clients: t("training.clientPrograms") };
 
@@ -39,7 +41,12 @@ export default async function TrainingPage({ searchParams }: PageProps<"/app/tra
       <PageHeader
         title={t("training.title")}
         description={t("training.subtitle")}
-        actions={<ButtonLink href="/app/training/uebungen" variant="secondary"><Library className="size-4" aria-hidden />{t("training.library")}</ButtonLink>}
+        actions={
+          <>
+            {hasLibrary && <ButtonLink href="/app/vorlagen" variant="secondary"><LibraryBig className="size-4" aria-hidden />{t("templateLibrary.startFromLibrary")}</ButtonLink>}
+            <ButtonLink href="/app/training/uebungen" variant="secondary"><Library className="size-4" aria-hidden />{t("training.library")}</ButtonLink>
+          </>
+        }
       />
 
       <nav aria-label={t("training.title")} className="mb-4 flex gap-1 overflow-x-auto border-b border-line">
@@ -54,7 +61,8 @@ export default async function TrainingPage({ searchParams }: PageProps<"/app/tra
       {canManage && tab !== "clients" && <NewProgramForm template={tab === "templates"} />}
 
       {!programs?.length ? (
-        <EmptyState icon={<Dumbbell className="size-6" aria-hidden />} title={t("training.emptyPrograms")} text={t("training.emptyProgramsText")} />
+        <EmptyState icon={<Dumbbell className="size-6" aria-hidden />} title={t("training.emptyPrograms")} text={t("training.emptyProgramsText")}
+          action={hasLibrary && tab !== "clients" ? <ButtonLink href="/app/vorlagen"><LibraryBig className="size-4" aria-hidden />{t("templateLibrary.startFromLibrary")}</ButtonLink> : undefined} />
       ) : (
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {programs.map((p) => {

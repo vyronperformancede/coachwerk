@@ -67,6 +67,7 @@ export const helpArticles = [
   { slug: "datenimport", area: "coach", group: "coach-clients", shot: desktop("coach", "/app/import"), appPaths: ["/app/import", "/app/kunden/import"] },
   { slug: "interessenten", area: "coach", group: "coach-clients", shot: desktop("coach", "/app/interessenten"), appPaths: ["/app/interessenten"] },
   { slug: "trainingsplan-erstellen", area: "coach", group: "coach-training", shot: desktop("coach", "/app/training/{program}"), appPaths: ["/app/training"] },
+  { slug: "vorlagen-bibliothek", area: "coach", group: "coach-training", shot: desktop("coach", "/app/vorlagen/ganzkoerper-einsteiger-studio"), appPaths: ["/app/vorlagen", "/app/vorlagen/[slug]"] },
   { slug: "uebungsbibliothek", area: "coach", group: "coach-training", shot: desktop("coach", "/app/training/uebungen"), appPaths: ["/app/training/uebungen"] },
   { slug: "trainingsanalyse", area: "coach", group: "coach-training", shot: desktop("coach", "/app/kunden/{client}/training-analyse"), appPaths: ["/app/kunden/[id]/training-analyse"] },
   { slug: "live-training", area: "coach", group: "coach-training", shot: desktop("coach", "/app/live"), appPaths: ["/app/live"] },

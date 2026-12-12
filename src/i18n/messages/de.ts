@@ -180,6 +180,7 @@ export const de = {
     },
   },
   nav: {
+    templateLibrary: "Vorlagen-Bibliothek",
     referral: "Empfehlen",
     myPlan: "Mein Abo",
     coachRequests: "Anfragen",
@@ -2131,7 +2132,7 @@ export const de = {
       coach_finder: "Coach finden und anfragen",
       core: "Kunden, Training, Workout-Tracker, Check-ins, Fortschritt, Nachrichten",
       nutrition: "Ernährungsplanung",
-      templates: "Erweiterte Vorlagen",
+      templates: "Vorlagen-Bibliothek mit fertigen Plänen",
       automations: "Automatisierungen",
       reports: "PDF-Berichte",
       calendar: "Terminbuchung",
@@ -2906,9 +2907,9 @@ export const de = {
       intro: "Alle hier beschriebenen Module sind umgesetzt. Was noch in Arbeit ist, kennzeichnen wir offen.",
       groups: {
         clients: { title: "Kunden und CRM", items: "Kundenprofile mit Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen" },
-        training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Übungsbibliothek mit über 250 Übungen und eigenen Übungen" },
+        training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 8 fertige Trainingspläne zum Sofortstarten (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen" },
         tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Offline-Erfassung mit späterer Synchronisierung|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte" },
-        nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|Eigene Lebensmittel und Rezepte mit Nährwertberechnung|Ernährungsprotokoll, Wasser, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar" },
+        nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|4 fertige Ernährungspläne aus der Vorlagen-Bibliothek (z. B. Fettabbau, Muskelaufbau, vegetarisch)|Eigene Lebensmittel und Rezepte mit Nährwertberechnung|Ernährungsprotokoll, Wasser, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar" },
         checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback" },
         progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Benachrichtigungen in der App, per E-Mail und Push" },
@@ -2940,7 +2941,7 @@ export const de = {
       note: "Preise je Coaching-Organisation. Beim Jahresabo wird der Gesamtbetrag einmal jährlich fällig; er entspricht zehn Monatsraten. Die 7-tägige Business-Testphase bei der Registrierung läuft ohne Zahlungsdaten. Ein kostenpflichtiges Abo beginnt erst mit deinem ausdrücklichen Abschluss.",
       plans: {
         starter: "Kundenverwaltung, Trainingsplanung, Workout-Tracking, Check-ins, Fortschritt und Nachrichten.",
-        professional: "Alles aus Starter plus Ernährung, Vorlagen, Automatisierungen, PDF-Berichte, Terminbuchung, CRM und Statistiken.",
+        professional: "Alles aus Starter plus Ernährung, Vorlagen-Bibliothek, Automatisierungen, PDF-Berichte, Terminbuchung, CRM und Statistiken.",
         business: "Alles aus Professional plus Teamverwaltung, eigenes Branding im Portal, Finanzübersichten, Zahlungsintegration und individuelle Automatisierungen.",
         enterprise: "Alles aus Business plus Integrationen wie API und Webhooks. Plätze, Speicher und Konditionen werden im Angebot vereinbart.",
       },
@@ -3144,7 +3145,7 @@ export const de = {
     featuresTitle: "Alles, was dein Coaching braucht",
     features: {
       clients: { title: "Kundenverwaltung", text: "Profile, Status, Ziele, Notizen und Aufgaben – klar getrennt zwischen intern und kundensichtbar." },
-      training: { title: "Trainingsplanung", text: "Programme mit Wochen, Tagen und Übungen, Vorlagen und Versionierung." },
+      training: { title: "Trainingsplanung", text: "Programme mit Wochen, Tagen und Übungen, Versionierung und eine Vorlagen-Bibliothek mit fertigen Plänen zum Sofortstarten." },
       checkins: { title: "Check-ins", text: "Eigene Formulare, Erinnerungen und strukturiertes Feedback." },
       progress: { title: "Fortschritt", text: "Messwerte, Fortschrittsbilder und Verläufe – privat gespeichert." },
       nutrition: { title: "Ernährung", text: "Makro-Ziele, Mahlzeitenpläne und Tracking mit gekennzeichneten Datenquellen." },
@@ -3176,6 +3177,7 @@ export const de = {
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
   pageTitles: {
+    templateLibrary: "Vorlagen-Bibliothek",
     nutritionWeek: "Ernährungswoche",
     signupComplete: "Registrierung abschließen",
     training: "Training",
