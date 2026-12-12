@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Funktionsvideos auf der Startseite (2026-12-12)
+
+### Neu
+- Kurze, stumme Videos zu den Funktionen der Startseite (6 für Coaches, 5 für Selbst-Tracker) in Deutsch, Englisch und Türkisch: Vorschaubild auf der Karte, Video im Dialog, auf dem Smartphone im Hochformat
+- Aufgenommen mit Beispieldaten in der lokalen App (`scripts/videos`)
+- iPhone-App vom Home-Bildschirm: Kopfzeile und Menü liegen nicht mehr unter der Statusleiste
+
 ## [Unreleased] – Hilfe-Center und Sprachauswahl (2026-12-12)
 
 ### Neu

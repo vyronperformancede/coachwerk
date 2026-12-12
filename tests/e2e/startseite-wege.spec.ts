@@ -48,3 +48,16 @@ test("Funktionen: Umschalter Coaches / Selbst-Tracker", async ({ page }) => {
   await expect(page.getByTestId("features-paths")).toHaveCount(0);
   await expect(features).toHaveAttribute("data-path", "coach");
 });
+
+test("Funktionen: Kurzvideo öffnet im Dialog", async ({ page }) => {
+  await page.goto("/?fuer=coach");
+  const card = page.getByTestId("home-features").locator('[data-feature="clients"]');
+  await card.getByTestId("feature-video").click();
+  const video = page.locator("dialog[open] video");
+  // Desktop 16:9, schmale Bildschirme Hochformat
+  await expect(video).toHaveAttribute("src", /^\/videos\/funktionen\/de\/coach-clients(-hoch)?\.mp4$/);
+  await page.getByRole("dialog").getByRole("button", { name: "Schließen" }).click();
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  const res = await page.request.get("/videos/funktionen/de/coach-clients.webp");
+  expect(res.ok()).toBe(true);
+});

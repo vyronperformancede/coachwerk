@@ -14,6 +14,7 @@ import { loadConsumerPlans } from "@/server/billing";
 import { pricesVisible } from "@/server/plan-prices";
 import { intlTag } from "@/i18n/config";
 import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
+import { FeatureVideo } from "@/components/marketing/feature-video";
 
 export const generateMetadata = () => siteMetadata("home", "/");
 
@@ -36,6 +37,10 @@ const SELF_FEATURES = [
   { key: "coachFinder", Icon: UserSearch, from: "premium" },
 ] as const;
 
+/** Funktionen mit Kurzvideo (public/videos/funktionen/<sprache>/<weg>-<funktion>.mp4, erzeugt mit scripts/videos). */
+const VIDEOS = new Set(["coach-clients", "coach-training", "coach-checkins", "coach-progress", "coach-nutrition", "coach-privacy",
+  "self-training", "self-progress", "self-habits", "self-nutrition", "self-coachFinder"]);
+
 const AUDIENCES = [
   { key: "onlineCoaches", href: "/fuer-online-coaches" },
   { key: "personalTrainers", href: "/fuer-personal-trainer" },
@@ -55,6 +60,10 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
   const referral = visitor.member ? null : await activeReferral();
+  const video = (id: string, title: string) => VIDEOS.has(id) ? (
+    <FeatureVideo src={`/videos/funktionen/${locale}/${id}.mp4`} poster={`/videos/funktionen/${locale}/${id}.webp`} title={title}
+      playLabel={t("marketing.featureVideo.play")} closeLabel={t("common.close")} note={t("marketing.featureVideo.note")} />
+  ) : null;
   return (
     <>
       <JsonLd data={{
@@ -137,6 +146,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
               <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {SELF_FEATURES.map(({ key, Icon, from }) => (
                   <div key={key} className="rounded-[var(--radius-card)] border border-line bg-surface p-5" data-feature={key}>
+                    {video(`self-${key}`, t(`marketing.featuresSelf.${key}.title`))}
                     <div className="flex items-start justify-between gap-2">
                       <Icon className="size-5 text-gold" aria-hidden />
                       <Badge tone={from === "basic" ? "neutral" : "gold"}>{t(`marketing.featuresFrom.${from}`)}</Badge>
@@ -157,6 +167,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
               <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {FEATURES.map(({ key, Icon }) => (
                   <div key={key} className="rounded-[var(--radius-card)] border border-line bg-surface p-5" data-feature={key}>
+                    {video(`coach-${key}`, t(`marketing.features.${key}.title`))}
                     <Icon className="size-5 text-gold" aria-hidden />
                     <h3 className="mt-3 font-semibold">{t(`marketing.features.${key}.title`)}</h3>
                     <p className="mt-1 text-sm text-fg-2">{t(`marketing.features.${key}.text`)}</p>

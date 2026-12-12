@@ -3053,6 +3053,7 @@ export const de = {
     },
     featuresFrom: { basic: "Ab Basic", plus: "Ab Plus", premium: "Mit Premium" },
     featuresComparePlans: "Abos und Preise vergleichen",
+    featureVideo: { play: "Video ansehen", note: "Kurzvideo ohne Ton, aufgenommen mit Beispieldaten." },
     statusNote: "{product} befindet sich in Entwicklung. Einzelne Module werden schrittweise freigeschaltet.",
     pricingTitle: "Tarife",
     pricingNote: "Die Preise werden derzeit festgelegt und hier veröffentlicht, sobald sie freigegeben sind.",
