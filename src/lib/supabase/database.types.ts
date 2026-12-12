@@ -429,6 +429,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"base_foods": {
+                  Row: {
+                    "aliases": string,"carbs_g": number | null,"created_at": string,"curated": boolean,"fat_g": number | null,"fiber_g": number | null,"id": string,"kcal": number | null,"micros": NonNullable<Json>,"name_de": string,"name_en": string | null,"name_tr": string | null,"norm_de": string | null,"norm_en": string | null,"norm_tr": string | null,"portions": NonNullable<Json>,"protein_g": number | null,"salt_g": number | null,"search_norm": string | null,"source": string,"source_code": string,"source_name_de": string,"sugar_g": number | null,"unit": Database["public"]['Enums']["food_unit"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aliases"?: string,"carbs_g"?: number | null,"created_at"?: string,"curated"?: boolean,"fat_g"?: number | null,"fiber_g"?: number | null,"id"?: string,"kcal"?: number | null,"micros"?: NonNullable<Json>,"name_de": string,"name_en"?: string | null,"name_tr"?: string | null,"norm_de"?: never,"norm_en"?: never,"norm_tr"?: never,"portions"?: NonNullable<Json>,"protein_g"?: number | null,"salt_g"?: number | null,"search_norm"?: never,"source"?: string,"source_code": string,"source_name_de": string,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"]
+                  }
+                  Update: {
+                    "aliases"?: string,"carbs_g"?: number | null,"created_at"?: string,"curated"?: boolean,"fat_g"?: number | null,"fiber_g"?: number | null,"id"?: string,"kcal"?: number | null,"micros"?: NonNullable<Json>,"name_de"?: string,"name_en"?: string | null,"name_tr"?: string | null,"norm_de"?: never,"norm_en"?: never,"norm_tr"?: never,"portions"?: NonNullable<Json>,"protein_g"?: number | null,"salt_g"?: number | null,"search_norm"?: never,"source"?: string,"source_code"?: string,"source_name_de"?: string,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"]
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"billing_invoices": {
                   Row: {
                     "amount_due": number,"amount_paid": number,"attempted_at": string | null,"created_at": string,"currency": string,"hosted_invoice_url": string | null,"id": string,"invoice_pdf": string | null,"number": string | null,"organization_id": string,"period_end": string | null,"period_start": string | null,"status": string,"stripe_invoice_id": string,"updated_at": string
@@ -5323,6 +5337,11 @@ isOneToOne: false
                            },
 "save_program_structure":
 { Args: { "p_structure": Json,"p_version": string }; Returns: undefined
+                           },
+"search_base_foods":
+{ Args: { "p_lang"?: string,"p_limit"?: number,"p_q": string }; Returns: {
+              "carbs_g": number,"curated": boolean,"fat_g": number,"fiber_g": number,"id": string,"kcal": number,"micros": Json,"name": string,"portions": Json,"protein_g": number,"source_code": string,"unit": Database["public"]['Enums']["food_unit"]
+            }[]
                            },
 "self_tracking_signup_enabled":
 { Args: Record<PropertyKey, never>; Returns: boolean

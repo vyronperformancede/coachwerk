@@ -132,7 +132,7 @@ export const helpTr: HelpTexts = {
         "Alttaki „Beslenme“ye dokun.",
         "Bir öğün seç, örneğin kahvaltı, ve „Ekle“ye dokun.",
         "Besini ara ya da „Barkod tara“ya dokun ve kamerayı barkoda tut.",
-        "Besin henüz kayıtlı besinlerinde yoksa „Besin veritabanında … ara“ya dokun (veya Enter) ve bir ürün seç.",
+        "Yulaf veya muz gibi temel besinler yazarken görünür. Markalı ürünler için „Markalı ürünleri ara“ya dokun (veya Enter).",
         "Miktarı gir, örneğin gram ya da porsiyon olarak.",
         "En üstte bugün kaç kalori ve besin değeri aldığını görürsün.",
         "Suyunu da kaydet. „+250 ml“ye bir dokunuş yeter.",

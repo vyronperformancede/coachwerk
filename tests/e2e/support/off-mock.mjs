@@ -8,7 +8,7 @@ const prods = [
 http.createServer((req, res) => {
   const u = new URL(req.url, "http://x");
   res.setHeader("content-type", "application/json");
-  if (u.pathname === "/cgi/search.pl") { const q = (u.searchParams.get("search_terms") || "").toLowerCase(); return res.end(JSON.stringify({ products: prods.filter(p => p.product_name_de.toLowerCase().includes(q.split(" ")[0])) })); }
+  if (u.pathname === "/cgi/search.pl") { const q = (u.searchParams.get("search_terms") || "").toLowerCase(); return res.end(JSON.stringify({ products: prods.filter(p => (p.product_name_de + " " + p.brands).toLowerCase().includes(q.split(" ")[0])) })); }
   const m = u.pathname.match(/\/api\/v2\/product\/(\d+)\.json/);
   if (m) { const p = prods.find(x => x.code === m[1]); if (!p) { res.statusCode = 404; return res.end("{}"); } return res.end(JSON.stringify({ status: 1, product: p })); }
   res.statusCode = 404; res.end("{}");

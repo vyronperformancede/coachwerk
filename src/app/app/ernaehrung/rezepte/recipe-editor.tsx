@@ -13,7 +13,7 @@ import { ItemPicker } from "@/components/nutrition/item-picker";
 import { MacroSummary } from "@/components/nutrition/macro-summary";
 import { recipeNutrients } from "@/lib/nutrition/calc";
 import type { FoodRef } from "@/lib/nutrition/plan";
-import { saveRecipeAction, searchItemsAction } from "../actions";
+import { saveRecipeAction, searchItemsAction, resolveBaseFoodAction } from "../actions";
 
 export interface RecipeValues {
   id: string | null; name: string; description: string; instructions: string; servings: number; prep_minutes: number | null;
@@ -92,7 +92,7 @@ export function RecipeEditor({ initial }: { initial: RecipeValues }) {
         </Card>
         <Button className="w-full" onClick={save} loading={pending} disabled={!r.name.trim()}>{t("common.save")}</Button>
       </aside>
-      <ItemPicker open={picker} onClose={() => setPicker(false)} search={search}
+      <ItemPicker resolve={resolveBaseFoodAction} open={picker} onClose={() => setPicker(false)} search={search}
         onPick={(item, amount) => item.kind === "food" && setR((cur) => ({ ...cur, ingredients: [...cur.ingredients, { key: crypto.randomUUID(), food: item, amount, note: "" }].slice(0, 60) }))} />
     </div>
   );

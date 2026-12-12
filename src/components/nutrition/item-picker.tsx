@@ -14,8 +14,10 @@ import { defaultQuantity, parseAmount, quantityToAmount, type QuantityMode } fro
  * (Menge + Einheit); erst „Hinzufügen“ übergibt den Eintrag. `onPick` erhält die Menge in g/ml (Lebensmittel)
  * bzw. Portionen (Rezept).
  */
-export function ItemPicker({ open, onClose, onPick, search, title }: {
+export function ItemPicker({ open, onClose, onPick, search, resolve, title }: {
   open: boolean; onClose: () => void; onPick: (item: ItemRef, amount: number) => void; search: (q: string) => Promise<ItemRef[]>; title?: string;
+  /** Übernimmt einen Treffer aus der Grunddatenbank als echtes Lebensmittel (vor der Mengeneingabe). */
+  resolve?: (baseId: string) => Promise<ItemRef | null>;
 }) {
   const { t } = useT();
   const ref = useRef<HTMLDialogElement>(null);
@@ -46,7 +48,18 @@ export function ItemPicker({ open, onClose, onPick, search, title }: {
     return `${h.brand ? `${h.brand} · ` : ""}${k === null || k === undefined ? t("nutrition.unknown") : `${Number(k)} kcal`} / 100 ${h.unit}`;
   };
 
+  const [failed, setFailed] = useState(false);
   const choose = (h: ItemRef) => {
+    if (h.kind === "food" && h.base_id) {
+      if (!resolve) return;
+      const baseId = h.base_id;
+      start(async () => {
+        const real = await resolve(baseId).catch(() => null);
+        setFailed(!real);
+        if (real) choose(real);
+      });
+      return;
+    }
     const d = defaultQuantity(h);
     setSel(h);
     setMode(d.mode);
@@ -130,13 +143,15 @@ export function ItemPicker({ open, onClose, onPick, search, title }: {
             <Input id="item-picker-q" type="search" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("nutrition.searchFoods")} />
           </div>
           <ul className="max-h-[55vh] overflow-y-auto px-2 pb-4" aria-busy={pending}>
+            {failed && <li className="p-4 text-sm text-danger">{t("errors.generic")}</li>}
             {!pending && hits.length === 0 && <li className="p-4 text-sm text-fg-3">{t("nutrition.noFoods")}</li>}
             {hits.map((h) => (
               <li key={`${h.kind}-${h.id}`}>
                 <button type="button" onClick={() => choose(h)}
                   className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg px-3 text-left hover:bg-surface-2 focus-visible:bg-surface-2">
                   <span><span className="block text-sm">{h.name}</span><span className="block text-xs text-fg-3">{describe(h)}</span></span>
-                  {added === h.id ? <Badge tone="success">✓</Badge> : h.kind === "recipe" ? <Badge tone="gold">{t("nutrition.editor.recipeBadge")}</Badge> : null}
+                  {added === h.id ? <Badge tone="success">✓</Badge> : h.kind === "recipe" ? <Badge tone="gold">{t("nutrition.editor.recipeBadge")}</Badge>
+                    : h.kind === "food" && (h.base_id || h.source === "bls") ? <Badge>{t("nutrition.baseBadge")}</Badge> : null}
                 </button>
               </li>
             ))}

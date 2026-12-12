@@ -15,7 +15,7 @@ import { sumNutrients } from "@/lib/nutrition/calc";
 import { itemNutrients, type EditorDay, type EditorMeal } from "@/lib/nutrition/plan";
 import { setSaveStatus, useSaveStatus } from "@/lib/save-status";
 import { DAY_KINDS, MEAL_SLOTS, type MealSlot, type NutritionStructure } from "@/lib/validation/nutrition";
-import { saveNutritionStructureAction, searchItemsAction } from "../actions";
+import { saveNutritionStructureAction, searchItemsAction, resolveBaseFoodAction } from "../actions";
 
 const AUTOSAVE_MS = 1200;
 const key = () => crypto.randomUUID();
@@ -245,7 +245,7 @@ export function NutritionBuilder({ versionId, initial }: { versionId: string; in
           </Button>
         </>
       )}
-      <ItemPicker open={picker !== null} onClose={() => setPicker(null)} search={search}
+      <ItemPicker resolve={resolveBaseFoodAction} open={picker !== null} onClose={() => setPicker(null)} search={search}
         onPick={(ref, amount) => picker && updateMeal(picker, (m) => ({ ...m, items: [...m.items, { key: key(), ref, amount, alternative_group: null, notes: "" }].slice(0, 40) }))} />
     </div>
   );
