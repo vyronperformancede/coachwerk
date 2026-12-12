@@ -11,7 +11,7 @@ import { Field, Input, Select } from "@/components/ui/form";
 import { FormError } from "@/components/ui/form-message";
 import { cn } from "@/components/ui/cn";
 import { initialState } from "@/lib/action-state";
-import { itemNutrients, type ItemRef } from "@/lib/nutrition/plan";
+import { isVirtualFood, itemNutrients, type ItemRef } from "@/lib/nutrition/plan";
 import type { MealSlot } from "@/lib/validation/nutrition";
 import type { OffFood } from "@/lib/nutrition/open-food-facts";
 import { createOwnFoodAction, loadLogItemAction, loadQuickListsAction, lookupBarcodeAction, resolveBaseFoodClientAction, searchClientItemsAction, searchOffClientAction, type QuickItem } from "./actions";
@@ -29,6 +29,11 @@ declare global { interface Window { BarcodeDetector?: new (opts?: { formats?: st
 const num = (v: string) => Number(v.replace(",", "."));
 const fmt = (v: number) => String(Math.round(v * 100) / 100).replace(".", ",");
 const itemKey = (i: ItemRef) => `${i.kind}:${i.id}`;
+/** „1 EL (10 g)“; Bezeichnungen aus Open Food Facts enthalten die Menge oft schon („1 Schale (50 g)“). */
+const portionText = (p: { label: string; g: number }, unit: string, fallback: string) => {
+  const label = p.label || fallback;
+  return new RegExp(`\\b${fmt(p.g).replace(",", "[.,]")}\\s*${unit}\\b`, "i").test(label) ? label : `${label} (${fmt(p.g)} ${unit})`;
+};
 
 /** Gewählte Menge eines Eintrags: Portion (Index) × Anzahl, Gramm/Milliliter oder Rezeptportionen. */
 interface Choice { portion: number; count: string }
@@ -116,12 +121,12 @@ export function AddEntryDialog({ open, slot, yesterdaySlots, editLog, onClose, o
 
   /** Grunddatenbank-Treffer vor der Verwendung übernehmen. */
   const withResolved = (item: ItemRef, then: (item: ItemRef) => void) => {
-    if (item.kind === "food" && item.base_id) {
-      const baseId = item.base_id;
+    if (isVirtualFood(item)) {
+      const key = item.id;
       start(async () => {
         setMsg(null);
         try {
-          const r = await resolveBaseFoodClientAction(baseId);
+          const r = await resolveBaseFoodClientAction(key);
           if (r.ok) then(r.item); else setMsg(r.error);
         } catch { setMsg("diary.offline"); }
       });
@@ -189,7 +194,7 @@ export function AddEntryDialog({ open, slot, yesterdaySlots, editLog, onClose, o
     const base = `${h.brand ? `${h.brand} · ` : ""}${h.per100.kcal ?? "?"} kcal / 100 ${h.unit}`;
     if (last) return `${base} · ${last.portion_label ?? `${fmt(last.amount)} ${last.unit === "serving" ? t("nutrition.serving") : last.unit}`}`;
     const p = h.portions?.[0];
-    return p ? `${base} · ${p.label || t("diary2.portion")} (${fmt(p.g)} ${h.unit})` : base;
+    return p ? `${base} · ${portionText(p, h.unit, t("diary2.portion"))}` : base;
   };
 
   return (
@@ -253,6 +258,9 @@ export function AddEntryDialog({ open, slot, yesterdaySlots, editLog, onClose, o
                 <li key={itemKey(h)}>
                   {term && h.kind === "food" && h.base_id && !(items[i - 1]?.kind === "food" && (items[i - 1] as typeof h).base_id) && (
                     <p className="px-3 pb-1 pt-3 text-xs font-medium uppercase tracking-wide text-fg-3">{t("nutrition.baseSection")}</p>
+                  )}
+                  {term && h.kind === "food" && h.brand_barcode && !(items[i - 1]?.kind === "food" && (items[i - 1] as typeof h).brand_barcode) && (
+                    <p className="px-3 pb-1 pt-3 text-xs font-medium uppercase tracking-wide text-fg-3">{t("nutrition.brandSection")}</p>
                   )}
                   <div className="flex items-center gap-1 rounded-lg hover:bg-surface-2">
                     <button type="button" onClick={() => choose(h)} disabled={pending} className="flex min-h-12 min-w-0 flex-1 items-center gap-2 px-3 py-1 text-left">
@@ -356,7 +364,7 @@ function PortionView({ item, choice, setChoice, mealSlot, setMealSlot, hideCalor
             {portions.map((p, i) => (
               <Chip key={i} active={choice.portion === i} aria-pressed={choice.portion === i}
                 onClick={() => setChoice({ portion: i, count: choice.portion >= 0 ? choice.count : "1" })}>
-                {(p.label || t("diary2.portion"))} ({fmt(p.g)} {item.unit})
+                {portionText(p, item.unit, t("diary2.portion"))}
               </Chip>
             ))}
             <Chip active={choice.portion < 0} aria-pressed={choice.portion < 0}

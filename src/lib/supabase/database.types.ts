@@ -495,6 +495,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"brand_foods": {
+                  Row: {
+                    "barcode": string,"brand": string | null,"carbs_g": number | null,"fat_g": number | null,"fiber_g": number | null,"imported_at": string,"kcal": number,"name": string,"protein_g": number | null,"salt_g": number | null,"scans": number,"search_norm": string | null,"serving_label": string | null,"serving_size": number | null,"sold_de": boolean,"sold_tr": boolean,"sugar_g": number | null,"unit": Database["public"]['Enums']["food_unit"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "barcode": string,"brand"?: string | null,"carbs_g"?: number | null,"fat_g"?: number | null,"fiber_g"?: number | null,"imported_at"?: string,"kcal": number,"name": string,"protein_g"?: number | null,"salt_g"?: number | null,"scans"?: number,"search_norm"?: never,"serving_label"?: string | null,"serving_size"?: number | null,"sold_de"?: boolean,"sold_tr"?: boolean,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"]
+                  }
+                  Update: {
+                    "barcode"?: string,"brand"?: string | null,"carbs_g"?: number | null,"fat_g"?: number | null,"fiber_g"?: number | null,"imported_at"?: string,"kcal"?: number,"name"?: string,"protein_g"?: number | null,"salt_g"?: number | null,"scans"?: number,"search_norm"?: never,"serving_label"?: string | null,"serving_size"?: number | null,"sold_de"?: boolean,"sold_tr"?: boolean,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"]
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"challenge_entries": {
                   Row: {
                     "challenge_id": string,"client_id": string,"created_at": string,"entry_date": string,"id": string,"organization_id": string,"value": number
@@ -5341,6 +5355,11 @@ isOneToOne: false
 "search_base_foods":
 { Args: { "p_lang"?: string,"p_limit"?: number,"p_q": string }; Returns: {
               "carbs_g": number,"curated": boolean,"fat_g": number,"fiber_g": number,"id": string,"kcal": number,"micros": Json,"name": string,"portions": Json,"protein_g": number,"source_code": string,"unit": Database["public"]['Enums']["food_unit"]
+            }[]
+                           },
+"search_brand_foods":
+{ Args: { "p_lang"?: string,"p_limit"?: number,"p_q": string }; Returns: {
+              "barcode": string,"brand": string,"carbs_g": number,"fat_g": number,"fiber_g": number,"kcal": number,"name": string,"protein_g": number,"serving_label": string,"serving_size": number,"unit": Database["public"]['Enums']["food_unit"]
             }[]
                            },
 "self_tracking_signup_enabled":

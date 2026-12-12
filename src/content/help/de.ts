@@ -136,7 +136,7 @@ export const helpDe: HelpTexts = {
         "Tippe unten auf „Ernährung“. Oben wählst du den Tag in der Wochenleiste, ein Punkt zeigt Tage mit Einträgen.",
         "Der Ring zeigt, wie viele Kalorien du heute noch übrig hast, darunter Protein, Kohlenhydrate und Fett.",
         "Tippe bei einer Mahlzeit, zum Beispiel Frühstück, auf das runde Plus.",
-        "Suche das Lebensmittel. Grundnahrungsmittel wie Haferflocken oder Banane erscheinen schon beim Tippen. Für Markenprodukte tippe auf „Markenprodukte suchen“ oder auf das Barcode-Symbol.",
+        "Suche das Lebensmittel. Grundnahrungsmittel wie Haferflocken oder Banane und viele Markenprodukte aus Deutschland und der Türkei erscheinen schon beim Tippen. Findest du ein Produkt nicht, tippe auf „Weitere Markenprodukte online suchen“ oder scanne den Barcode.",
         "Tipp auf das goldene Plus neben einem Treffer trägt die übliche Menge sofort ein. Tipp auf den Namen öffnet die Portionsauswahl.",
         "Wähle eine Portion wie „1 EL (10 g)“ oder „Gramm“, stell die Anzahl mit Minus und Plus ein und tippe auf „Zu Frühstück hinzufügen“.",
         "Einen Eintrag änderst du, indem du ihn antippst. So kannst du Menge, Portion oder Mahlzeit anpassen.",

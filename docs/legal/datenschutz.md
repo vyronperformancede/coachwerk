@@ -67,7 +67,9 @@ Wenn du einen Coach anfragst, übermitteln wir mit deiner Einwilligung (Art. 6 A
 Erst wenn ihr beide der Zusammenarbeit zugestimmt habt und du dem Coach deine Kennung nennst, kann er dich übernehmen. Danach wählst du, welche Bereiche deiner Daten in den Arbeitsbereich des Coaches kopiert werden (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Für diese Kopie und alle Daten aus der Betreuung ist ab dann der Coach verantwortlich; wir verarbeiten sie in seinem Auftrag (siehe Abschnitt 2). Deine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen, indem du die Betreuung beendest; bereits kopierte Daten löscht der Coach nach seinen eigenen Regeln. Anfragen und ihr Verlauf werden gelöscht, wenn dein Konto gelöscht wird.
 
 ## 11. Lebensmitteldatenbank
-Bei der Suche nach Lebensmitteln übermittelt unser Server nur den Suchbegriff bzw. Barcode an Open Food Facts (Open Food Facts, Frankreich). Personenbezogene Daten werden dabei nicht übertragen.
+Die Lebensmittelsuche nutzt in erster Linie Daten, die bei uns gespeichert sind: Grundnahrungsmittel aus dem Bundeslebensmittelschlüssel (BLS) 4.0 des Max Rubner-Instituts und einen Auszug aus Open Food Facts mit Markenprodukten. Dabei werden keine Daten an Dritte übertragen. Nur wenn du ausdrücklich „Weitere Markenprodukte online suchen“ wählst oder ein Barcode nicht in unserem Auszug enthalten ist, übermittelt unser Server den Suchbegriff bzw. Barcode an Open Food Facts (Open Food Facts, Frankreich). Personenbezogene Daten werden dabei nicht übertragen.
+
+Quellen und Lizenzen: Open Food Facts (openfoodfacts.org), © Open-Food-Facts-Mitwirkende, Lizenz Open Database License (ODbL) 1.0. Unser Auszug ist eine abgeleitete Datenbank und steht ebenfalls unter der ODbL; wir stellen ihn auf Anfrage an {{email}} zur Verfügung. Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0. Karlsruhe. Nährwertangaben ohne Gewähr.
 
 ## 12. Empfänger und Auftragsverarbeiter
 Wir setzen folgende Dienstleister ein, mit denen Verträge zur Auftragsverarbeitung bestehen:

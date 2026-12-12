@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { clientFor, coachWithOrg, login } from "./fixtures";
+import { clientFor, coachWithOrg, login, service } from "./fixtures";
 
 /**
  * Kunden/Selbst-Tracker ohne Lebensmittel in der Organisation finden Produkte über die Lebensmitteldatenbank.
@@ -45,7 +45,7 @@ test("Leere Organisation: Markenprodukt über die Lebensmitteldatenbank finden u
   await dialog.getByLabel("Lebensmittel suchen …").fill("Testmühle");
   await expect(dialog.getByText("Nichts gefunden.", { exact: false })).toBeVisible();
   if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/1-suche-leer.png` });
-  await dialog.getByRole("button", { name: /Markenprodukte suchen/ }).click();
+  await dialog.getByRole("button", { name: /Markenprodukte online suchen/ }).click();
   await expect(dialog.getByText("Markenprodukte (Open Food Facts)")).toBeVisible();
   if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/2-datenbank-treffer.png` });
   await dialog.getByRole("button", { name: /^Haferflocken zart/ }).first().click();
@@ -141,4 +141,31 @@ test("Tagebuch: Tagesziel, Ein-Tipp-Plus, Portion ändern, Schnelleintrag, Zulet
   await dialog.getByRole("button", { name: "Haferflocken direkt hinzufügen" }).click();
   await expect(page.getByTestId("slot-lunch").getByText("3 × 1 EL", { exact: false })).toBeVisible();
   if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/t2-tagebuch.png`, fullPage: true });
+});
+
+test("Markenprodukte aus dem lokalen Auszug erscheinen beim Tippen und per Barcode", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile");
+  const { error } = await service().from("brand_foods").upsert([
+    { barcode: "40000000801", name: "Prüfmüsli Beere", brand: "Prüfhof", unit: "g", kcal: 380, protein_g: 9, carbs_g: 62, fat_g: 8, fiber_g: 8, serving_size: 50, serving_label: "1 Schale (50 g)", sold_de: true, sold_tr: false, scans: 30 },
+  ]);
+  expect(error).toBeNull();
+  const { orgId, memberId } = await coachWithOrg("brand-local");
+  const { user } = await clientFor(orgId, memberId, "Mara", "Marke");
+  await login(page, user.email, user.password);
+  await page.goto("/kunde/ernaehrung");
+  await page.getByTestId("slot-breakfast").getByRole("button", { name: /Zu Frühstück hinzufügen/ }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Lebensmittel suchen …").fill("prüfhof beere");
+  await expect(dialog.getByText("Markenprodukte", { exact: true })).toBeVisible();
+  if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/off-1-suche.png` });
+  await dialog.getByRole("button", { name: /^Prüfmüsli Beere Prüfhof/ }).click();
+  await expect(dialog.getByRole("button", { name: "1 Schale (50 g)" })).toHaveAttribute("aria-pressed", "true");
+  await dialog.getByRole("button", { name: "Zu Frühstück hinzufügen" }).click();
+  await expect(page.getByTestId("slot-breakfast").getByText("190 kcal").first()).toBeVisible();
+
+  // Barcode wird zuerst im lokalen Auszug gesucht (kein Aufruf bei Open Food Facts nötig)
+  await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack hinzufügen/ }).click();
+  await page.getByRole("dialog").getByLabel("Lebensmittel suchen …").fill("40000000801");
+  await page.getByRole("dialog").getByRole("button", { name: "Barcode suchen" }).click();
+  await expect(page.getByRole("dialog").getByText("Prüfmüsli Beere")).toBeVisible();
 });

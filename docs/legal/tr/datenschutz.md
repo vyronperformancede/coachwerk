@@ -67,7 +67,9 @@ Bir koça talep gönderirsen, rızanla (GDPR Md. 6 f. 1 b. a) adını, e-posta a
 Koç seni ancak ikiniz de birlikte çalışmayı kabul ettiğinizde ve sen koça kimliğini bildirdiğinde devralabilir. Ardından verilerinin hangi bölümlerinin koçun çalışma alanına kopyalanacağını seçersin (GDPR Md. 6 f. 1 b. a ve Md. 9 f. 2 b. a). Bu kopyadan ve koçluktan doğan tüm verilerden o andan itibaren koç sorumludur; bunları koçun adına işleriz (bkz. 2. bölüm). Rızanı koçluğu sonlandırarak istediğin zaman ileriye dönük olarak geri alabilirsin; önceden kopyalanmış verileri koç kendi kurallarına göre siler. Talepler ve geçmişleri hesabın silindiğinde silinir.
 
 ## 11. Besin veritabanı
-Besin ararken sunucumuz Open Food Facts'e (Open Food Facts, Fransa) yalnızca arama terimini veya barkodu iletir. Bu sırada kişisel veri aktarılmaz.
+Besin araması öncelikle bizde saklanan verileri kullanır: Max Rubner Enstitüsü'nün Alman Besin Anahtarı (Bundeslebensmittelschlüssel, BLS) 4.0'dan temel besinler ve Open Food Facts'ten markalı ürünler içeren bir alıntı. Bu sırada üçüncü kişilere veri aktarılmaz. Yalnızca “Daha fazla markalı ürünü çevrimiçi ara”yı açıkça seçersen veya bir barkod alıntımızda yoksa sunucumuz arama terimini veya barkodu Open Food Facts'e (Open Food Facts, Fransa) iletir. Bu sırada kişisel veri aktarılmaz.
+
+Kaynaklar ve lisanslar: Open Food Facts (openfoodfacts.org), © Open Food Facts katkıda bulunanları, Open Database License (ODbL) 1.0 lisansı. Alıntımız türetilmiş bir veritabanıdır ve aynı şekilde ODbL lisansı altındadır; talep üzerine {{email}} adresinden sağlarız. Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0. Karlsruhe. Besin değerleri garanti edilmez.
 
 ## 12. Alıcılar ve veri işleyenler
 Veri işleme sözleşmeleri yaptığımız aşağıdaki hizmet sağlayıcıları kullanırız:
