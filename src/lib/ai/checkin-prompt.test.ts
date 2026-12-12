@@ -41,6 +41,20 @@ describe("Check-in-Kontext für die KI", () => {
     expect(out.reply_draft).toBe("Hallo Anna!");
   });
 
+  it("Anrede: Vorname geht nur als Platzhalter raus und wird lokal wieder eingesetzt", () => {
+    const p = pseudonymize(buildCheckinContext({ ...base, addressName: "Anna" }), ["Anna", "Anna Muster"]);
+    const line = p.text.split("\n").find((l) => l.startsWith("Anrede der Person:"));
+    expect(line).toMatch(/^Anrede der Person: \[PERSON_\d+\]$/);
+    const key = line!.split(": ")[1];
+    expect(restore(`Hi ${key}, stark!`, p.map, "Anna")).toBe("Hi Anna, stark!");
+  });
+
+  it("vom Modell erfundene Platzhalter werden nie angezeigt", () => {
+    expect(restore("Hi [PERSON_7], stark!", {}, "Lena")).toBe("Hi Lena, stark!");
+    expect(restore("Hi [PERSON_7], stark!", {})).toBe("Hi, stark!");
+    expect(restore("Schreib an [EMAIL_3] oder [KONTAKT].", {})).toBe("Schreib an oder.");
+  });
+
   it("medizinische Themen werden erkannt (nicht übertragen)", () => {
     expect(isProhibitedRequest(buildCheckinContext({ ...base, clientNote: "Arzt hat mir ein Medikament verschrieben" }))).toBe(true);
     expect(isProhibitedRequest(buildCheckinContext(base))).toBe(false);
