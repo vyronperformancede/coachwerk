@@ -61,12 +61,12 @@ export function ConsumerCheckout({ plan, prices }: { plan: string; prices: { mon
   );
 }
 
-export function ConsumerPortalButton() {
+export function ConsumerPortalButton({ label, variant = "secondary", full }: { label?: string; variant?: "primary" | "secondary" | "ghost"; full?: boolean } = {}) {
   const { t } = useT();
   const { busy, error, run } = useRedirect();
   return (
     <div className="space-y-1">
-      <Button variant="secondary" loading={busy} onClick={() => run(openPersonalPortalAction)}>{t("billing.portal")}</Button>
+      <Button variant={variant} className={full ? "w-full" : undefined} loading={busy} onClick={() => run(openPersonalPortalAction)}>{label ?? t("billing.portal")}</Button>
       {error && <p role="alert" className="text-xs text-danger">{error}</p>}
     </div>
   );

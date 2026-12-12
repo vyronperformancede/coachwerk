@@ -8,7 +8,8 @@ import { requireClient } from "@/server/auth";
 import { CONSUMER_FEATURES, loadConsumerPlans, loadPersonalEntitlements } from "@/server/billing";
 import { pricesVisible } from "@/server/plan-prices";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { Alert, PageHeader } from "@/components/ui/feedback";
+import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
+import { CurrentPlanMarker } from "@/components/billing/current-plan-marker";
 import { ConsumerCheckout, ConsumerPortalButton } from "@/components/billing/consumer-billing";
 import { PromoCodeBox } from "@/components/billing/promo-code";
 import { activePromo } from "@/server/promo";
@@ -30,6 +31,7 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
     return row ? money(row.amount_cents!, row.currency) : null;
   };
   const running = ent && ["active", "past_due"].includes(ent.status) && ent.hasStripe;
+  const currentSort = plans.find((p) => p.key === ent?.plan)?.sort ?? null;
   const promo = !running && visible ? await activePromo("self") : null;
 
   return (
@@ -62,8 +64,8 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
         {plans.map((p) => {
           const current = ent?.active && ent.plan === p.key && ent.status !== "trialing";
           return (
-            <Card key={p.id} className={current ? "border-gold" : undefined}>
-              <CardHeader title={p.name} description={current ? t("consumerBilling.current") : undefined} />
+            <Card key={p.id} className={current ? "border-gold ring-1 ring-gold/40" : undefined} data-plan={p.key}>
+              <CardHeader title={p.name} description={current ? t("consumerBilling.current") : undefined} action={current ? <Badge tone="gold">{t("billing.activeBadge")}</Badge> : undefined} />
               <CardBody className="space-y-4 text-sm">
                 <ul className="space-y-1.5">
                   {CONSUMER_FEATURES.map((f) => {
@@ -76,7 +78,15 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
                     );
                   })}
                 </ul>
-                {current || running ? null : <ConsumerCheckout plan={p.key} prices={{ month: price(p, "month"), year: price(p, "year") }} />}
+                {current ? (
+                  <div className="space-y-2">
+                    <CurrentPlanMarker className="w-full justify-center" label={t("billing.currentMarker")} />
+                    {ent?.interval && <p className="text-center text-xs text-fg-2">{t(ent.interval === "year" ? "consumerBilling.currentYearly" : "consumerBilling.currentMonthly")}</p>}
+                    {ent?.hasCustomer && <ConsumerPortalButton label={t("billing.manage")} variant="ghost" full />}
+                  </div>
+                ) : running ? (
+                  currentSort != null && <ConsumerPortalButton label={t(p.sort > currentSort ? "billing.upgrade" : "billing.downgrade")} variant={p.sort > currentSort ? "primary" : "secondary"} full />
+                ) : <ConsumerCheckout plan={p.key} prices={{ month: price(p, "month"), year: price(p, "year") }} />}
               </CardBody>
             </Card>
           );
