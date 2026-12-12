@@ -59,3 +59,11 @@ Je Befund grob 2.000–6.000 Eingabe-Token (Text-PDF weniger, Foto/Scan-Seite me
 - Prompt/Schema/Prüfung `src/lib/ai/lab-prompt.ts` · Oberfläche `src/components/health/lab-import.tsx`, `lab-ai-forms.tsx`
 - Tests: `src/lib/ai/lab-prompt.test.ts`, `tests/rls/lab-ai.test.ts`, `tests/e2e/ki-laborwerte.spec.ts` (gegen `tests/e2e/support/fake-anthropic.mjs`;
   prüft u. a., dass Name, E-Mail und Geburtsdatum nicht übertragen werden und nichts vor der Bestätigung gespeichert wird)
+
+## Erklärungen zu Blutwerten (Fragezeichen)
+
+Neben bekannten Messwerten (Liste in der Laborwerte-Übersicht und im Prüfschritt) zeigt ein Fragezeichen eine kurze,
+allgemeine Erklärung, was der Wert misst – ohne Bewertung des eigenen Werts. Funktioniert unabhängig von der KI
+(sichtbar, sobald das Laborwerte-Modul aktiv ist). Zuordnung per Bezeichnung/Abkürzung in `src/lib/health/lab-glossary.ts`
+(51 gängige Werte, z. B. Ferritin, Hämoglobin, TSH, HbA1c, LDL, CRP, Vitamin D, CK); Texte de/en/tr unter `health.glossary.*`.
+Die Texte sollten vor dem Start einmal fachlich gegengelesen werden.

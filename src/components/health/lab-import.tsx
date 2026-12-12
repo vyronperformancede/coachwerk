@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/form";
 import { Alert } from "@/components/ui/feedback";
 import { directUpload } from "@/lib/files/direct-upload";
+import { LabInfo } from "./lab-info";
 import { formatLabRange, formatNum, parseLabRange, parseLabValue, type LabDraft } from "@/lib/ai/lab-prompt";
 import { discardLabReportAction, extractLabReportAction, saveExtractedLabResultsAction } from "@/server/lab-ai-actions";
 
@@ -134,8 +135,11 @@ export function LabImport({ locale, today }: { locale: string; today: string }) 
                 <div className="row-span-3 pt-6 sm:row-span-1 sm:pt-0">
                   <Checkbox label={<span className="sr-only">{t("health.ai.include", { marker: r.marker })}</span>} checked={r.include} onChange={(e) => update(r.id, { include: e.target.checked })} />
                 </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <Field label={t("health.fields.marker")}>{(p) => <Input {...p} maxLength={80} value={r.marker} onChange={(e) => update(r.id, { marker: e.target.value })} disabled={!r.include} />}</Field>
+                <div className="col-span-2 flex items-end gap-1 sm:col-span-1">
+                  <div className="min-w-0 flex-1">
+                    <Field label={t("health.fields.marker")}>{(p) => <Input {...p} maxLength={80} value={r.marker} onChange={(e) => update(r.id, { marker: e.target.value })} disabled={!r.include} />}</Field>
+                  </div>
+                  <span className="pb-1.5"><LabInfo marker={r.marker} /></span>
                 </div>
                 <Field label={t("health.fields.value")}>{(p) => <Input {...p} maxLength={80} value={r.value} onChange={(e) => update(r.id, { value: e.target.value })} disabled={!r.include} />}</Field>
                 <Field label={t("health.fields.unit")}>{(p) => <Input {...p} maxLength={20} value={r.unit} onChange={(e) => update(r.id, { unit: e.target.value })} disabled={!r.include} />}</Field>

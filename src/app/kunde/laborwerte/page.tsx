@@ -14,6 +14,7 @@ import { HealthShareForm } from "@/components/health/share-form";
 import { deleteLabResultAction, saveLabResultAction } from "@/server/health-actions";
 import { labAiState } from "@/server/lab-ai";
 import { LabImport } from "@/components/health/lab-import";
+import { LabInfo } from "@/components/health/lab-info";
 import { LabAiConsentForm } from "@/components/health/lab-ai-forms";
 
 export const metadata: Metadata = { title: "Laborwerte" };
@@ -68,7 +69,7 @@ export default async function LabValuesPage() {
 
         {[...markers.entries()].map(([marker, rows]) => (
           <Card key={marker}>
-            <CardHeader title={marker} description={rows[0].unit ?? undefined} />
+            <CardHeader title={<span className="inline-flex items-center gap-1">{marker}<LabInfo marker={marker} /></span>} description={rows[0].unit ?? undefined} />
             <CardBody className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="text-fg-3"><tr><th className="py-1 pr-3 font-medium">{t("health.fields.date")}</th><th className="pr-3 font-medium">{t("health.fields.value")}</th><th className="pr-3 font-medium">{t("health.reference")}</th><th className="pr-3 font-medium">{t("health.fields.source")}</th><th><span className="sr-only">{t("health.actions")}</span></th></tr></thead>

@@ -102,6 +102,15 @@ test("Kunde lässt Laborbefund auslesen, prüft und speichert die Werte", async 
   expect(rows!.every((r) => r.file_id)).toBe(true);
   await expect(cp.getByRole("heading", { name: "Ferritin" })).toBeVisible();
   if (shots) { await cp.getByRole("heading", { name: "Ferritin" }).scrollIntoViewIfNeeded(); await cp.screenshot({ path: `${shots}/4-kunde-gespeichert.png` }); }
+  // Fragezeichen mit kurzer Erklärung je bekanntem Blutwert
+  await cp.getByRole("button", { name: "Was bedeutet Ferritin?" }).click();
+  await expect(cp.getByRole("note")).toContainText("Speichereiweiß für Eisen");
+  if (shots) {
+    await cp.getByRole("heading", { name: "Ferritin" }).evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await cp.screenshot({ path: `${shots}/5-kunde-erklaerung.png` });
+  }
+  await cp.keyboard.press("Escape");
+  await expect(cp.getByRole("note")).toHaveCount(0);
 
   // 5. Foto: wird verkleinert als Bild übertragen; Verwerfen löscht den Befund wieder
   const photo = await sharp({ create: { width: 1600, height: 1200, channels: 3, background: "#ffffff" } }).jpeg().toBuffer();
