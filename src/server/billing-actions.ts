@@ -8,6 +8,7 @@ import { getLocale } from "@/i18n/server";
 import { publicEnv } from "@/lib/env";
 import { rateLimit } from "@/lib/rate-limit";
 import { pricesVisible, verifyStripePrice } from "@/server/plan-prices";
+import { checkoutDiscountParams, isPromoRejection } from "@/server/promo";
 
 type UrlResult = { ok: true; url: string } | { ok: false; error: string };
 const base = () => publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
@@ -62,8 +63,8 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
       customer,
       client_reference_id: membership.organizationId,
       line_items: [{ price: price.stripe_price_id, quantity: 1 }],
-      // Rabattcodes werden in Stripe verwaltet; Freischaltung im Super-Admin-Bereich
-      allow_promotion_codes: await promotionCodesEnabled(),
+      // Gutschein aus Link/Abo-Seite fest hinterlegt, sonst ggf. Codefeld der Stripe-Bezahlseite (Super-Admin-Schalter)
+      ...(await checkoutDiscountParams("coach")),
       locale: await getLocale(),
       subscription_data: { metadata: { organization_id: membership.organizationId } },
       // Rechnungen an Unternehmen brauchen Name und Anschrift des Empfängers (§ 14 UStG); USt-IdNr. optional
@@ -74,8 +75,8 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
       cancel_url: `${base()}/app/einstellungen/abo?checkout=abgebrochen`,
     });
     return session.url ? { ok: true, url: session.url } : { ok: false, error: "errors.generic" };
-  } catch {
-    return { ok: false, error: "billing.errors.stripe" };
+  } catch (e) {
+    return { ok: false, error: isPromoRejection(e) ? "promo.errors.rejected" : "billing.errors.stripe" };
   }
 }
 
@@ -161,12 +162,6 @@ async function expireOpenCheckouts(customer: string) {
   }
 }
 
-async function promotionCodesEnabled() {
-  const db = createServiceClient();
-  const { data } = await db.from("system_settings").select("value").eq("key", "billing.promotion_codes").maybeSingle();
-  return (data?.value as { enabled?: boolean } | null)?.enabled === true;
-}
-
 // ---------------------------------------------------------------------------
 // Nutzer-Abos (Selbst-Tracker, persönlicher Bereich)
 // ---------------------------------------------------------------------------
@@ -211,7 +206,7 @@ export async function startPersonalCheckoutAction(planKey: string, interval: str
       customer,
       client_reference_id: orgId,
       line_items: [{ price: price.stripe_price_id, quantity: 1 }],
-      allow_promotion_codes: await promotionCodesEnabled(),
+      ...(await checkoutDiscountParams("self")),
       locale: await getLocale(),
       // Nur Organisations-ID und der Nachweis des Verlangens (keine Gesundheits- oder Personendaten)
       subscription_data: {
@@ -224,8 +219,8 @@ export async function startPersonalCheckoutAction(planKey: string, interval: str
       cancel_url: `${base()}/kunde/abo?checkout=abgebrochen`,
     });
     return session.url ? { ok: true, url: session.url } : { ok: false, error: "errors.generic" };
-  } catch {
-    return { ok: false, error: "billing.errors.stripe" };
+  } catch (e) {
+    return { ok: false, error: isPromoRejection(e) ? "promo.errors.rejected" : "billing.errors.stripe" };
   }
 }
 

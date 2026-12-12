@@ -5,6 +5,7 @@ import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { RegisterForm } from "./register-form";
 import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
+import { PromoBanner } from "@/components/billing/promo-banner";
 
 export const metadata: Metadata = { title: "Registrieren", description: `Erstelle dein Konto bei ${brand.productName}.` };
 
@@ -24,6 +25,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registr
       <h1 className="text-xl font-semibold">{t(offerSelfTracking ? "auth.register.titleChoice" : "auth.register.title")}</h1>
       <p className="mb-6 mt-1 text-sm text-fg-2">{t(offerSelfTracking ? "auth.register.subtitleChoice" : "auth.register.subtitle")}</p>
       <ReferralNotice referral={referral} className="mb-5" />
+      {!invited && <PromoBanner compact className="mb-5" />}
       <RegisterForm referralCode={referral?.code} next={next} offerSelfTracking={offerSelfTracking} initialType={sp.art === "selbst" ? "self" : "coach"} />
       <p className="mt-6 text-center text-sm text-fg-2">
         {t("auth.register.haveAccount")}{" "}

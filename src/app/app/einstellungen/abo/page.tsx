@@ -14,6 +14,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { pricesVisible, verifyStripePrice } from "@/server/plan-prices";
 import { yearlySavingMonths } from "@/lib/plan-pricing";
 import { requiredPlanFor } from "@/lib/plan-features";
+import { activePromo } from "@/server/promo";
+import { describePromo } from "@/lib/promo";
+import { PromoCodeBox } from "@/components/billing/promo-code";
 
 export const metadata: Metadata = { title: "Abo & Tarif" };
 
@@ -64,6 +67,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
   ]);
   const hasLiveSubscription = !!ent?.hasStripe && !ent?.manualGrant && !["canceled", "incomplete_expired", "expired"].includes(status);
   const currentSort = plans.find((p) => p.key === ent?.plan)?.sort ?? null;
+  const promo = !hasLiveSubscription && visible ? await activePromo("coach") : null;
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -139,6 +143,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
       <section id="tarife" aria-labelledby="plans-h" className="scroll-mt-20 space-y-3">
         <h2 id="plans-h" className="text-lg font-semibold text-fg">{t("billing.plans")}</h2>
         {hasLiveSubscription && <p className="text-sm text-fg-2">{t("billing.upgradeHint")}</p>}
+        {!hasLiveSubscription && visible && cfg.configured && <PromoCodeBox kind="coach" active={promo ? { code: promo.code, text: describePromo(promo, t, locale) } : null} />}
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((p) => {
             const isCurrent = ent?.plan === p.key && status !== "trialing";

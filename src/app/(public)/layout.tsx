@@ -5,6 +5,7 @@ import { Logo } from "@/components/brand/logo";
 import { brand } from "@/config/brand";
 import { ButtonLink } from "@/components/ui/button";
 import { getSiteVisitor } from "@/server/site-visitor";
+import { PromoBanner } from "@/components/billing/promo-banner";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const [{ t }, visitor] = await Promise.all([getT(), getSiteVisitor()]);
@@ -55,6 +56,7 @@ export default async function PublicLayout({ children }: { children: React.React
           </nav>
         </div>
       </header>
+      <PromoBanner />
       <div className="flex-1">{children}</div>
       <footer className="border-t border-line bg-bg-2">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-fg-2 sm:grid-cols-2 lg:grid-cols-5">

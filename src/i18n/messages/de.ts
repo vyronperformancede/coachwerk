@@ -2154,7 +2154,7 @@ export const de = {
       maintenance: "Wartungsmodus aktiv", maintenanceHint: "Sperrt App- und Kundenbereich für alle außer Plattform-Admins.", maintenanceMessage: "Hinweistext im Wartungsmodus",
       announcement: "Ankündigung anzeigen", announcementMessage: "Ankündigungstext (für alle angemeldeten Nutzer)", tone: "Darstellung", tones: { info: "Information", warning: "Warnung", success: "Erfolg" },
       announcementEmpty: "Bitte einen Ankündigungstext eingeben.",
-      promotionCodes: "Rabattcodes im Checkout erlauben", promotionCodesHint: "Codes werden im Stripe-Dashboard (Testmodus) angelegt.",
+      promotionCodes: "Rabattcodes im Checkout erlauben", promotionCodesHint: "Zusätzliches Codefeld auf der Stripe-Bezahlseite. Eigene Gutscheine (Admin › Gutscheine) funktionieren auch ohne diesen Schalter per Link und auf der Abo-Seite.",
       saved: "Einstellungen gespeichert.", changelog: "Änderungsprotokoll",
     },
     flags: { title: "Feature Flags", key: "Schlüssel", description: "Beschreibung", enabled: "Aktiv", add: "Flag speichern", saved: "Feature Flag gespeichert.", invalidKey: "Schlüssel: 2–60 Zeichen, nur a–z, 0–9, Punkt und Unterstrich.", empty: "Noch keine Feature Flags." },

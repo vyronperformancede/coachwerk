@@ -10,6 +10,9 @@ import { pricesVisible } from "@/server/plan-prices";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { ConsumerCheckout, ConsumerPortalButton } from "@/components/billing/consumer-billing";
+import { PromoCodeBox } from "@/components/billing/promo-code";
+import { activePromo } from "@/server/promo";
+import { describePromo } from "@/lib/promo";
 
 export const metadata: Metadata = { title: "Mein Abo" };
 
@@ -27,6 +30,7 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
     return row ? money(row.amount_cents!, row.currency) : null;
   };
   const running = ent && ["active", "past_due"].includes(ent.status) && ent.hasStripe;
+  const promo = !running && visible ? await activePromo("self") : null;
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
@@ -51,6 +55,8 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
           {ent?.hasCustomer && <ConsumerPortalButton />}
         </CardBody>
       </Card>
+
+      {!running && visible && <PromoCodeBox kind="self" active={promo ? { code: promo.code, text: describePromo(promo, t, locale) } : null} />}
 
       <div className="grid gap-4 md:grid-cols-3" id="tarife">
         {plans.map((p) => {

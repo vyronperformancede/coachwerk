@@ -1719,7 +1719,7 @@ export const en: Messages = {
       maintenance: "Maintenance mode active", maintenanceHint: "Locks the app and client area for everyone except platform admins.", maintenanceMessage: "Message during maintenance",
       announcement: "Show announcement", announcementMessage: "Announcement text (for all signed-in users)", tone: "Style", tones: { info: "Information", warning: "Warning", success: "Success" },
       announcementEmpty: "Please enter an announcement text.",
-      promotionCodes: "Allow promotion codes at checkout", promotionCodesHint: "Codes are created in the Stripe dashboard (test mode).",
+      promotionCodes: "Allow promotion codes at checkout", promotionCodesHint: "Adds a code field to the Stripe payment page. Your own promo codes (Admin › Promo codes) also work without this switch via link and on the plan page.",
       saved: "Settings saved.", changelog: "Changelog",
     },
     flags: { title: "Feature flags", key: "Key", description: "Description", enabled: "Enabled", add: "Save flag", saved: "Feature flag saved.", invalidKey: "Key: 2–60 characters, only a–z, 0–9, dot and underscore.", empty: "No feature flags yet." },

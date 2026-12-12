@@ -1723,7 +1723,7 @@ export const tr: Messages = {
       maintenance: "Bakım modu aktif", maintenanceHint: "Uygulamayı ve danışan alanını platform yöneticileri dışında herkes için kilitler.", maintenanceMessage: "Bakım sırasında gösterilecek mesaj",
       announcement: "Duyuru göster", announcementMessage: "Duyuru metni (giriş yapmış tüm kullanıcılar için)", tone: "Stil", tones: { info: "Bilgi", warning: "Uyarı", success: "Başarı" },
       announcementEmpty: "Lütfen bir duyuru metni gir.",
-      promotionCodes: "Ödemede promosyon kodlarına izin ver", promotionCodesHint: "Kodlar Stripe panelinde (test modu) oluşturulur.",
+      promotionCodes: "Ödemede promosyon kodlarına izin ver", promotionCodesHint: "Stripe ödeme sayfasına kod alanı ekler. Kendi kuponlarınız (Admin › Kuponlar) bu anahtar olmadan da bağlantı ve abonelik sayfası üzerinden çalışır.",
       saved: "Ayarlar kaydedildi.", changelog: "Değişiklik günlüğü",
     },
     flags: { title: "Özellik bayrakları", key: "Anahtar", description: "Açıklama", enabled: "Etkin", add: "Bayrağı kaydet", saved: "Özellik bayrağı kaydedildi.", invalidKey: "Anahtar: 2–60 karakter, yalnızca a–z, 0–9, nokta ve alt çizgi.", empty: "Henüz özellik bayrağı yok." },
