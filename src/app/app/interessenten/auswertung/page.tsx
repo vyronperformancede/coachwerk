@@ -28,7 +28,7 @@ export default async function LeadStatsPage({ searchParams }: PageProps<"/app/in
     <div className="mx-auto max-w-4xl space-y-6">
       <Link href="/app/interessenten" className="inline-flex items-center gap-1 text-sm text-fg-2 hover:text-fg"><ArrowLeft className="size-4" aria-hidden />{t("leads.title")}</Link>
       <PageHeader title={t("leads.stats.title")} actions={
-        <div className="flex gap-1" role="group">
+        <div className="flex flex-wrap gap-1" role="group">
           {RANGES.map((d) => <Link key={d} href={`?tage=${d}`} aria-current={d === days ? "page" : undefined} className={buttonClasses(d === days ? "secondary" : "ghost", "sm")}>{t("leads.stats.range", { days: d })}</Link>)}
         </div>
       } />

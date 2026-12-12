@@ -51,6 +51,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   const [prFlash, setPrFlash] = useState<string | null>(null);
   const [picker, setPicker] = useState<{ mode: "add" } | { mode: "replace"; key: string } | null>(null);
   const [confirm, setConfirm] = useState<"finish" | "abandon" | null>(null);
+  const [removeKey, setRemoveKey] = useState<string | null>(null);
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const immediateRef = useRef(false);
   const lastPersisted = useRef(0);
@@ -154,6 +155,21 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
       }
       if (set.set_type !== "warmup") setRestEnd(Date.now() + (ex.rest_seconds ?? DEFAULT_REST) * 1000);
     }
+  };
+
+  /** Übung samt Sätzen entfernen; bereits übertragene Sätze werden beim nächsten Sync serverseitig gelöscht. */
+  const removeExercise = (key: string) => {
+    mutate((st) => {
+      const target = st.exercises.find((e) => e.key === key);
+      if (!target) return st;
+      return {
+        ...st,
+        deletedSetIds: [...st.deletedSetIds, ...target.sets.map((x) => x.id)],
+        exercises: st.exercises.filter((e) => e.key !== key),
+      };
+    });
+    setRemoveKey(null);
+    setMusclesOpen((k) => (k === key ? null : k));
   };
 
   if (missing) {
@@ -284,8 +300,23 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                       onClick={() => setPicker({ mode: "replace", key: ex.key })}><Repeat className="size-4" aria-hidden /></Button>
                     <Button size="sm" variant="ghost" aria-label={t("workout.skip")} aria-pressed={ex.skipped}
                       onClick={() => updateEx(ex.key, (e) => ({ ...e, skipped: !e.skipped }))}><SkipForward className="size-4" aria-hidden /></Button>
+                    <Button size="sm" variant="ghost" aria-label={t("workout.removeExercise")}
+                      onClick={() => {
+                        // Leere Übung ohne Eingaben direkt entfernen, sonst erst nachfragen
+                        const hasData = ex.sets.some((x) => x.completed || x.weight_kg != null || x.reps != null || x.duration_seconds != null || x.distance_m != null);
+                        if (hasData) setRemoveKey(ex.key); else removeExercise(ex.key);
+                      }}><Trash2 className="size-4" aria-hidden /></Button>
                   </div>
                 </div>
+                {removeKey === ex.key && (
+                  <div className="mt-3 space-y-2 rounded-lg border border-danger/50 p-3" role="alertdialog" aria-labelledby={`rm-${ex.key}`}>
+                    <p id={`rm-${ex.key}`} className="text-sm">{t("workout.removeExerciseConfirm", { name: ex.name })}</p>
+                    <div className="flex justify-end gap-2">
+                      <Button size="sm" variant="secondary" onClick={() => setRemoveKey(null)}>{t("common.cancel")}</Button>
+                      <Button size="sm" variant="danger" onClick={() => removeExercise(ex.key)}>{t("workout.removeExerciseYes")}</Button>
+                    </div>
+                  </div>
+                )}
                 {musclesOpen === ex.key && muscleImageUrl(ex.slug, locale) && (
                   // eslint-disable-next-line @next/next/no-img-element -- statisches, bereits optimiertes WebP
                   <img src={muscleImageUrl(ex.slug, locale)!} alt={t("training.muscleImageAlt", { name: ex.name })} width={720} height={900}
@@ -384,6 +415,10 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
         open={picker !== null}
         onClose={() => setPicker(null)}
         search={searchExercisesForClientAction}
+        inWorkout={picker?.mode === "add" ? state.exercises.reduce<Record<string, number>>((acc, e) => {
+          if (e.exercise_id) acc[e.exercise_id] = (acc[e.exercise_id] ?? 0) + 1;
+          return acc;
+        }, {}) : undefined}
         onPick={(hit: PickerHit) => {
           if (picker?.mode === "replace") {
             updateEx(picker.key, (e) => ({ ...e, exercise_id: hit.id, name: hit.name, measure: hit.measure, slug: hit.slug ?? null, planned_exercise_id: e.planned_exercise_id }));
@@ -396,6 +431,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                 rest_seconds: null, target: "", notes: "", skipped: false, sets: [emptySet(), emptySet(), emptySet()],
               }].slice(0, 60),
             }));
+            setPicker(null);
           }
         }}
       />

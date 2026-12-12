@@ -88,6 +88,28 @@ body {
   font-feature-settings: "cv11", "ss01";
 }
 
+/* Kein seitliches Verschieben der Seite auf dem Smartphone: Überstände werden abgeschnitten
+   ("clip" statt "hidden", damit position: sticky weiter funktioniert). */
+html, body {
+  overflow-x: clip;
+}
+
+/* iOS zoomt beim Antippen eines Eingabefelds mit Schrift < 16 px hinein; danach lässt sich die
+   Seite (auch Dialoge) nach links und rechts schieben. Auf Touch-Geräten daher mind. 16 px. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* Dialoge: Inhalt nie breiter als das Fenster, kein seitliches Nachschwingen */
+dialog {
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
 :focus-visible {
   outline: 2px solid var(--cw-focus);
   outline-offset: 2px;

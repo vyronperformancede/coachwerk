@@ -392,7 +392,7 @@ export const tr: Messages = {
     muscleImageShow: "Kasları göster",
     muscleImageDownload: "Görseli indir",
     muscleImageLangs: { de: "Almanca", en: "İngilizce", tr: "Türkçe" },
-    libraryBadge: "Kütüphane", customBadge: "Kendi", archive: "Arşivle",
+    libraryBadge: "Kütüphane", customBadge: "Kendi", pickerInWorkout: "Antrenmanda", pickerInWorkoutCount: "Antrenmanda {count}×", archive: "Arşivle",
     noExercises: "Egzersiz bulunamadı.", exerciseSaved: "Egzersiz kaydedildi.",
     difficulties: { "1": "Başlangıç", "2": "Orta seviye", "3": "İleri seviye" },
     muscles: {
@@ -445,7 +445,7 @@ export const tr: Messages = {
     freeWorkout: "Serbest antrenman", finish: "Antrenmanı bitir",
     finishConfirm: "Antrenman bitirilsin mi? İşaretlenmemiş setler sayılmaz.", pause: "Duraklat", resume: "Devam et", abandon: "Vazgeç",
     abandonConfirm: "Bu antrenmandan vazgeçilsin mi?", skip: "Egzersizi atla", skipped: "Atlandı", addSet: "Set ekle",
-    removeSet: "Seti kaldır", replace: "Egzersizi değiştir", addExercise: "Egzersiz ekle", set: "Set", warmup: "I",
+    removeSet: "Seti kaldır", removeExercise: "Egzersizi kaldır", removeExerciseConfirm: "“{name}” tüm setleriyle antrenmandan kaldırılsın mı?", removeExerciseYes: "Kaldır", openLocal: "Devam eden bir antrenmanın var: {title}", replace: "Egzersizi değiştir", addExercise: "Egzersiz ekle", set: "Set", warmup: "I",
     weight: "kg", reps: "Tekrar", rpe: "RPE", rir: "RIR", time: "Sn", distance: "m", done: "Tamam", target: "Hedef",
     previous: "Geçen sefer", pr: "Rekor", newPr: "Yeni rekor!", restTimer: "Dinlenme", restSkip: "Dinlenmeyi bitir", restAdd: "+15 sn",
     autoRest: "Otomatik dinlenme sayacı", duration: "Süre", volume: "Hacim", totalSets: "Setler", totalReps: "Tekrarlar",

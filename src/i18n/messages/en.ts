@@ -388,7 +388,7 @@ export const en: Messages = {
     muscleImageShow: "Show muscles",
     muscleImageDownload: "Download image",
     muscleImageLangs: { de: "German", en: "English", tr: "Turkish" },
-    libraryBadge: "Library", customBadge: "Custom", archive: "Archive",
+    libraryBadge: "Library", customBadge: "Custom", pickerInWorkout: "In workout", pickerInWorkoutCount: "{count}× in workout", archive: "Archive",
     noExercises: "No exercises found.", exerciseSaved: "Exercise saved.",
     difficulties: { "1": "Beginner", "2": "Intermediate", "3": "Advanced" },
     muscles: {
@@ -441,7 +441,7 @@ export const en: Messages = {
     freeWorkout: "Free workout", finish: "Finish workout",
     finishConfirm: "Finish workout? Unchecked sets will not count.", pause: "Pause", resume: "Resume", abandon: "Discard",
     abandonConfirm: "Discard this workout?", skip: "Skip exercise", skipped: "Skipped", addSet: "Add set",
-    removeSet: "Remove set", replace: "Replace exercise", addExercise: "Add exercise", set: "Set", warmup: "W",
+    removeSet: "Remove set", removeExercise: "Remove exercise", removeExerciseConfirm: "Remove “{name}” and all its sets from the workout?", removeExerciseYes: "Remove", openLocal: "You have a workout in progress: {title}", replace: "Replace exercise", addExercise: "Add exercise", set: "Set", warmup: "W",
     weight: "kg", reps: "Reps", rpe: "RPE", rir: "RIR", time: "Sec", distance: "m", done: "Done", target: "Target",
     previous: "Last time", pr: "Record", newPr: "New record!", restTimer: "Rest", restSkip: "End rest", restAdd: "+15 s",
     autoRest: "Automatic rest timer", duration: "Duration", volume: "Volume", totalSets: "Sets", totalReps: "Reps",

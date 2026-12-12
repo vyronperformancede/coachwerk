@@ -10,8 +10,14 @@ import { MUSCLES } from "@/lib/validation/training";
 
 export interface PickerHit { id: string; name: string; measure: string; primary_muscle: string; equipment: string; custom: boolean; slug?: string | null }
 
-export function ExercisePicker({ open, onClose, onPick, search }: {
+/**
+ * Übungsauswahl. Jeder Tipp ruft `onPick` auf; ob das Fenster danach schließt, entscheidet der Aufrufer
+ * (Workout-Tracker: schließen; Planer: offen für mehrere Übungen). Mit `inWorkout` (Übungs-ID → Anzahl) zeigt die Liste dauerhaft, was bereits im Training ist,
+ * damit niemand versehentlich dieselbe Übung mehrfach hinzufügt.
+ */
+export function ExercisePicker({ open, onClose, onPick, search, inWorkout }: {
   open: boolean; onClose: () => void; onPick: (hit: PickerHit) => void; search: (q: string, muscle: string | null) => Promise<PickerHit[]>;
+  inWorkout?: Record<string, number>;
 }) {
   const { t } = useT();
   const ref = useRef<HTMLDialogElement>(null);
@@ -56,13 +62,20 @@ export function ExercisePicker({ open, onClose, onPick, search }: {
         {!pending && hits.length === 0 && <li className="p-4 text-sm text-fg-3">{t("training.noExercises")}</li>}
         {hits.map((h) => (
           <li key={h.id}>
-            <button type="button" onClick={() => { onPick(h); setAdded(h.id); setTimeout(() => setAdded(null), 1200); }}
+            <button type="button" onClick={() => {
+              onPick(h); setAdded(h.id); setTimeout(() => setAdded(null), 1200);
+            }}
               className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg px-3 text-left hover:bg-surface-2 focus-visible:bg-surface-2">
               <span>
                 <span className="block text-sm text-fg">{h.name}</span>
                 <span className="block text-xs text-fg-3">{t(`training.muscles.${h.primary_muscle}` as MessageKey)} · {t(`training.equipments.${h.equipment}` as MessageKey)}</span>
               </span>
-              {added === h.id ? <Badge tone="success">✓</Badge> : h.custom ? <Badge tone="gold">{t("training.customBadge")}</Badge> : null}
+              <span className="flex shrink-0 items-center gap-1">
+                {inWorkout?.[h.id] ? (
+                  <Badge tone="success">{inWorkout[h.id] > 1 ? t("training.pickerInWorkoutCount", { count: inWorkout[h.id] }) : t("training.pickerInWorkout")}</Badge>
+                ) : added === h.id ? <Badge tone="success">✓</Badge> : null}
+                {h.custom && <Badge tone="gold">{t("training.customBadge")}</Badge>}
+              </span>
             </button>
           </li>
         ))}
