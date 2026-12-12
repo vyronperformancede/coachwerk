@@ -6,9 +6,11 @@ import { ButtonLink } from "@/components/ui/button";
 import { getSiteVisitor } from "@/server/site-visitor";
 import { PublicMobileMenu } from "@/components/site/public-mobile-menu";
 import { PromoBanner } from "@/components/billing/promo-banner";
+import { LocaleSwitcher } from "@/components/site/locale-switcher";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const [{ t }, visitor] = await Promise.all([getT(), getSiteVisitor()]);
+  const [{ t, locale }, visitor] = await Promise.all([getT(), getSiteVisitor()]);
+  const localeNames = { de: t("common.localeNames.de"), en: t("common.localeNames.en"), tr: t("common.localeNames.tr") };
   const main = [
     { href: "/funktionen", label: t("site.nav.features") },
     { href: "/preise", label: t("site.nav.pricing") },
@@ -35,6 +37,7 @@ export default async function PublicLayout({ children }: { children: React.React
           <Link href="/" className="shrink-0"><span className="sm:hidden"><Logo compact /></span><span className="hidden sm:inline-flex"><Logo /></span></Link>
           <nav className="flex items-center gap-1" aria-label={t("site.nav.main")}>
             {main.map((l) => <Link key={l.href} href={l.href} className="hidden px-3 py-2 text-sm text-fg-2 hover:text-fg md:block">{l.label}</Link>)}
+            <LocaleSwitcher current={locale} label={t("common.language")} names={localeNames} />
             {/* Angemeldete Coaches und Kunden sehen statt Anmeldung/Testphase den Weg zurück ins Portal */}
             {visitor.member ? (
               <ButtonLink href={visitor.home} size="sm">{t("marketing.nav.portal")}</ButtonLink>

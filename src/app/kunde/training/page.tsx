@@ -17,7 +17,7 @@ import { PendingSync } from "./pending-sync";
 export const metadata: Metadata = { title: "Training" };
 
 export default async function ClientTrainingPage() {
-  const { clientId } = await requireClient();
+  const { clientId, membership } = await requireClient();
   const { t, locale } = await getT();
   const supabase = await createClient();
   const today = isoDateInTz(new Date());
@@ -54,7 +54,7 @@ export default async function ClientTrainingPage() {
         <CardHeader title={t("workout.today")} description={assignment ? `${assignment.workout_programs?.name} · ${plan?.weekLabel ?? ""}` : undefined} />
         <CardBody>
           {!assignment || !plan ? (
-            <EmptyState title={t("workout.noPlan")} />
+            <EmptyState title={t(membership.kind === "personal" ? "workout.noPlanSelf" : "workout.noPlan")} />
           ) : !todayDay || todayDay.is_rest || todayDay.exercises.length === 0 ? (
             <p className="text-fg-2">{t("workout.restDay")}</p>
           ) : (

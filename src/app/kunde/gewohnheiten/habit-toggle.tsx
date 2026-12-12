@@ -36,10 +36,13 @@ export function HabitToday({ habitId, title, kind, target, unit, date, value }: 
   }
   const done = optimistic !== null && target !== null && optimistic >= target;
   return (
-    <form className="flex shrink-0 items-center gap-2" onSubmit={(e) => { e.preventDefault(); save(input === "" ? null : Number(input)); }}>
+    <form className="flex shrink-0 flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); save(input === "" ? null : Number(input)); }}>
       <label htmlFor={`hv-${habitId}`} className="sr-only">{title}: {t("habits.value")}</label>
-      <Input id={`hv-${habitId}`} type="number" inputMode="decimal" min={0} step="any" value={input} onChange={(e) => setInput(e.target.value)}
-        className={cn("h-11 w-24", done && "border-gold")} />
+      {/* Feste Breite über den Wrapper: das Eingabefeld selbst ist w-full */}
+      <span className="w-28">
+        <Input id={`hv-${habitId}`} type="number" inputMode="decimal" min={0} step="any" value={input} onChange={(e) => setInput(e.target.value)}
+          className={cn("h-11", done && "border-gold")} />
+      </span>
       {unit && <span className="text-sm text-fg-2">{unit}</span>}
       <Button type="submit" size="sm" variant={done ? "secondary" : "primary"} loading={pending}>{t("common.save")}</Button>
       {error && <span role="alert" className="text-xs text-danger">{t("errors.generic")}</span>}

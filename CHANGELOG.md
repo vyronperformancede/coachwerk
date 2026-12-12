@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] – Hilfe-Center und Sprachauswahl (2026-12-12)
+
+### Neu
+- Hilfe-Center unter „Hilfe“: 70 einfache Schritt-für-Schritt-Anleitungen mit Screenshots für Selbst-Tracker und Kunden, Coaches und (nur für Super-Admins mit 2FA) den Admin-Bereich, in Deutsch, Englisch und Türkisch
+- Suche über alle Anleitungen (findet auch ohne Umlaute), Vor/Zurück und verwandte Anleitungen
+- Jeder Bereich als PDF-Bedienungsanleitung zum Herunterladen (in der gewählten Sprache)
+- „?“ in der App führt direkt zur passenden Anleitung der aktuellen Seite
+- Sprachauswahl (Deutsch, English, Türkçe) in der Kopfzeile der Website und auf Anmelde-/Registrierungsseiten
+
+### Behoben
+- Gewohnheiten mit Zielwert liefen auf dem Smartphone aus der Karte heraus
+- Selbst-Tracker sahen beim Training den Hinweis „Dein Coach hat dir noch keinen Trainingsplan freigegeben“
+
 ## [Unreleased] – Gutscheincodes (2026-12-12)
 
 ### Neu

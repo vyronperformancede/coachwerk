@@ -18,3 +18,4 @@
 - Stripe nur Testmodus; keine kostenpflichtigen Dienste ohne Freigabe; Vialwerk niemals verändern.
 - Navigation zeigt nur fertige Module (`src/components/layout/nav-config.ts`) – keine funktionslosen Buttons.
 - `IMPLEMENTATION_STATUS.md` nach jedem Modul ehrlich aktualisieren.
+- Neue oder geänderte Funktionen auch im Hilfe-Center nachziehen (`src/content/help/`, Screenshots/PDFs per `pnpm help:shots`, siehe scripts/help/README.md).
