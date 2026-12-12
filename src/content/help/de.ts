@@ -62,6 +62,20 @@ export const helpDe: HelpTexts = {
         "Schneller geht es mit „Weiter mit Google“ oder „Weiter mit Apple“ (wenn angezeigt): kein Passwort, keine Bestätigungs-E-Mail. Danach bestätigst du nur noch kurz die Nutzungsbedingungen.",
       ],
     },
+    "fitness-rechner": {
+      title: "Kostenlose Fitness-Rechner",
+      summary: "Berechne Kalorienbedarf, Makros und Körperfett, auch ohne Konto.",
+      steps: [
+        "Öffne auf der Website unten „Kostenlose Rechner“ oder die Seite /rechner.",
+        "Wähle den Kalorien-, Makro- oder Körperfettrechner.",
+        "Trage deine Werte ein. Das Ergebnis erscheint sofort.",
+        "Im Kalorienrechner tippst du bei einem Ziel auf „Makros für dieses Ziel berechnen“. Kalorien und Gewicht werden übernommen.",
+      ],
+      tips: [
+        "Die Rechner laufen nur in deinem Browser. Wir speichern deine Angaben nicht.",
+        "Die Ergebnisse sind Schätzwerte und ersetzen keine ärztliche Beratung.",
+      ],
+    },
     "app-installieren": {
       title: "App auf dem Handy installieren",
       summary: "{product} läuft im Browser. Du kannst es wie eine App auf den Startbildschirm legen.",

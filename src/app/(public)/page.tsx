@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CalculatorCards } from "@/components/calculators/calculator-page";
 import { ArrowRight, Camera, CalendarCheck, Check, Dumbbell, LineChart, ListTodo, Lock, Salad, UserSearch, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
@@ -191,6 +192,14 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="border-t border-line py-16" data-testid="home-calculators">
+        <div className="mx-auto max-w-6xl px-4">
+          <p className="mb-2 text-xs font-medium uppercase tracking-[0.25em] text-gold">{t("calculators.overline")}</p>
+          <h2 className="text-2xl font-semibold tracking-tight">{t("calculators.hub.title")}</h2>
+          <p className="mt-2 max-w-2xl text-fg-2">{t("calculators.hub.intro")}</p>
+          <div className="mt-8"><CalculatorCards /></div>
         </div>
       </section>
       <section className="border-t border-line bg-bg-2 py-16">
