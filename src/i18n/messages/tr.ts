@@ -2705,6 +2705,7 @@ export const tr: Messages = {
     audiences: "Online koçlar, kişisel antrenörler, beslenme koçları ve koçluk ekipleri için.",
     featuresTitle: "Koçluğunun ihtiyaç duyduğu her şey",
     features: {
+      templates: { title: "Şablon kütüphanesi", text: "Hazır antrenman ve beslenme planlarını tek tıkla kopyala ve ilk danışanınla hemen başla." },
       clients: { title: "Danışan yönetimi", text: "Profiller, durum, hedefler, notlar ve görevler – dahili ve danışanın görebileceği şekilde net ayrılmış." },
       training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, sürümleme ve hemen başlamak için hazır planlar içeren şablon kütüphanesi." },
       checkins: { title: "Check-in'ler", text: "Özel formlar, hatırlatmalar ve yapılandırılmış geri bildirim." },

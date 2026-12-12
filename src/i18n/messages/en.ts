@@ -2701,6 +2701,7 @@ export const en: Messages = {
     audiences: "For online coaches, personal trainers, nutrition coaches and coaching teams.",
     featuresTitle: "Everything your coaching needs",
     features: {
+      templates: { title: "Template library", text: "Copy ready-made training and nutrition plans with one click and start with your first client right away." },
       clients: { title: "Client management", text: "Profiles, status, goals, notes and tasks – clearly separated into internal and client-visible." },
       training: { title: "Training plans", text: "Programs with weeks, days and exercises, versioning and a template library with ready-made plans to start right away." },
       checkins: { title: "Check-ins", text: "Custom forms, reminders and structured feedback." },

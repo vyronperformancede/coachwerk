@@ -26,6 +26,13 @@ export const CLIPS = [
     { tap: true, nav: true, from: "/app/training", target: 'main a[href^="/app/training/"][href*="-"]' }, { wait: 900 },
     { scroll: 560, ms: 2400 }, { wait: 800 }, { scroll: 560, ms: 2400 },
   ] },
+  { id: "coach-templates", feature: "templates", as: "coach", device: "desktop", start: "/app/vorlagen", steps: [
+    { hover: true, target: 'main a[href="/app/vorlagen/push-pull-beine-6-tage"]' }, { wait: 500 },
+    { tap: true, nav: true, from: "/app/vorlagen", target: 'main a[href="/app/vorlagen/oberkoerper-unterkoerper-4-tage"]' }, { wait: 900 },
+    { scroll: 480, ms: 2200 }, { wait: 600 }, { scroll: -480, ms: 1600 },
+    { tap: true, nav: true, from: "/app/vorlagen/oberkoerper-unterkoerper-4-tage", target: 'main button[type="submit"]' }, { wait: 1200 },
+    { scroll: 420, ms: 2000 },
+  ] },
   { id: "coach-checkins", feature: "checkins", as: "coach", device: "desktop", start: "/app/check-ins", steps: [
     { hover: true, target: 'main a[href="/app/check-ins?f=submitted"]' }, { wait: 300 },
     { tap: true, nav: true, from: "/app/check-ins", target: 'main a[href^="/app/check-ins/"][href*="-"]' }, { wait: 900 },

@@ -3146,6 +3146,7 @@ export const de = {
     features: {
       clients: { title: "Kundenverwaltung", text: "Profile, Status, Ziele, Notizen und Aufgaben – klar getrennt zwischen intern und kundensichtbar." },
       training: { title: "Trainingsplanung", text: "Programme mit Wochen, Tagen und Übungen, Versionierung und eine Vorlagen-Bibliothek mit fertigen Plänen zum Sofortstarten." },
+      templates: { title: "Vorlagen-Bibliothek", text: "Fertige Trainings- und Ernährungspläne mit einem Klick übernehmen und sofort mit dem ersten Kunden starten." },
       checkins: { title: "Check-ins", text: "Eigene Formulare, Erinnerungen und strukturiertes Feedback." },
       progress: { title: "Fortschritt", text: "Messwerte, Fortschrittsbilder und Verläufe – privat gespeichert." },
       nutrition: { title: "Ernährung", text: "Makro-Ziele, Mahlzeitenpläne und Tracking mit gekennzeichneten Datenquellen." },
