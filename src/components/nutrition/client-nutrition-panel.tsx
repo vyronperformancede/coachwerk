@@ -81,7 +81,7 @@ export async function ClientNutritionPanel({ clientId, canManage }: { clientId: 
                   <tr key={d}>
                     <td className="py-1.5 text-fg-2">{formatDate(d, locale)}</td>
                     <td className="py-1.5 text-right">{v ? `${Math.round(v.kcal)}${v.incomplete ? "*" : ""} kcal` : "–"}</td>
-                    <td className="py-1.5 text-right text-fg-3">{v ? `P ${Math.round(v.p)} · KH ${Math.round(v.c)} · F ${Math.round(v.f)}` : ""}</td>
+                    <td className="py-1.5 text-right text-fg-3">{v ? `${t("nutrition.abbr.protein")} ${Math.round(v.p)} · ${t("nutrition.abbr.carbs")} ${Math.round(v.c)} · ${t("nutrition.abbr.fat")} ${Math.round(v.f)}` : ""}</td>
                     <td className="py-1.5 text-right text-fg-3">{w ? `${w} ml` : ""}</td>
                   </tr>
                 );

@@ -23,7 +23,7 @@ export function stepHref(key: OnboardingStepKey): string {
   switch (key) {
     case "profile": return "/app/einstellungen#organisation";
     case "firstClient": return "/app/kunden/neu";
-    case "firstProgram": return "/app/training";
+    case "firstProgram": return "/app/vorlagen";
     case "checkins": return "/app/check-ins";
     case "workout": return "/kunde/training";
     case "measurement": return "/kunde/fortschritt";

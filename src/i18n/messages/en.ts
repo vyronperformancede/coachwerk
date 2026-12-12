@@ -112,6 +112,7 @@ export const en: Messages = {
     },
   },
   nav: {
+    templateLibrary: "Template library",
     achievements: "Achievements",
     referral: "Refer a friend",
     myPlan: "My plan",
@@ -460,6 +461,7 @@ export const en: Messages = {
     video: "Record technique video", videoSoon: "Video upload arrives with the file module.",
   },
   nutrition: {
+    abbr: { protein: "P", carbs: "C", fat: "F" },
     title: "Nutrition", subtitle: "Nutrition plans, foods and recipes.", plans: "Plans", templates: "Templates",
     clientPlans: "Individual client plans", newPlan: "New nutrition plan", newTemplate: "New template", emptyPlans: "No nutrition plans yet",
     emptyPlansText: "Create a plan with day types, meals and targets.", foods: "Foods", recipes: "Recipes",
@@ -1692,7 +1694,7 @@ export const en: Messages = {
       coach_finder: "Find and contact a coach",
       core: "Clients, training, workout tracker, check-ins, progress, achievements, messages",
       nutrition: "Nutrition plans and food diary",
-      templates: "Advanced templates",
+      templates: "Template library with ready-made plans",
       automations: "Automations",
       reports: "PDF reports",
       calendar: "Appointment booking",
@@ -2468,9 +2470,9 @@ export const en: Messages = {
       intro: "All modules described here are implemented. Anything still in progress is clearly marked.",
       groups: {
         clients: { title: "Clients and CRM", items: "Client profiles with status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups" },
-        training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Exercise library with more than 250 exercises plus your own" },
+        training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 8 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own" },
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics" },
-        nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients" },
+        nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)" },
         progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Snippets, welcome and away messages|Availability, online booking and ICS export|Notifications in the app, by email and push" },
@@ -2503,7 +2505,7 @@ export const en: Messages = {
       note: "Prices per coaching organisation. On the annual plan the total amount is charged once a year and equals ten monthly payments. The 7-day Business trial at sign-up runs without payment details. A paid subscription only starts when you explicitly subscribe.",
       plans: {
         starter: "Client management, training planning, workout tracking, check-ins, progress and messaging.",
-        professional: "Everything in Starter plus nutrition, templates, automations, PDF reports, appointment booking, CRM and analytics.",
+        professional: "Everything in Starter plus nutrition, template library, automations, PDF reports, appointment booking, CRM and analytics.",
         business: "Everything in Professional plus team management, your own branding in the portal, finance overviews, payment integration and custom automations.",
         enterprise: "Everything in Business plus integrations such as API and webhooks. Seats, storage and terms are agreed in a quote.",
       },
@@ -2705,8 +2707,9 @@ export const en: Messages = {
     audiences: "For online coaches, personal trainers, nutrition coaches and coaching teams.",
     featuresTitle: "Everything your coaching needs",
     features: {
+      templates: { title: "Template library", text: "Copy ready-made training and nutrition plans with one click and start with your first client right away." },
       clients: { title: "Client management", text: "Profiles, status, goals, notes and tasks – clearly separated into internal and client-visible." },
-      training: { title: "Training plans", text: "Programs with weeks, days and exercises, templates and versioning." },
+      training: { title: "Training plans", text: "Programs with weeks, days and exercises, versioning and a template library with ready-made plans to start right away." },
       checkins: { title: "Check-ins", text: "Custom forms, reminders and structured feedback." },
       progress: { title: "Progress", text: "Measurements, progress photos and trends – stored privately." },
       nutrition: { title: "Nutrition", text: "Macro targets, meal plans and a diary with food database, barcode scanner and weekly report." },
@@ -2736,6 +2739,7 @@ export const en: Messages = {
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
   pageTitles: {
+    templateLibrary: "Template library",
     achievements: "Achievements",
     nutritionWeek: "Nutrition week",
     signupComplete: "Complete sign-up",

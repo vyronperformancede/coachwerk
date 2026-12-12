@@ -66,7 +66,7 @@ export async function seedNutrition(admin, { org, clientId, userId, day = berlin
 
 /** Selbst-Trackerin der Hilfe-Daten (aus .help-shots.json). */
 export async function selfClient(admin, email) {
-  const uid = (await admin.auth.admin.listUsers()).data.users.find((u) => u.email === email)?.id;
+  const uid = (await admin.auth.admin.listUsers({ perPage: 1000 })).data.users.find((u) => u.email === email)?.id;
   const { data } = await admin.from("clients").select("id, organization_id").eq("user_id", uid).single();
   return data;
 }
