@@ -18,6 +18,8 @@ export interface FoodRef {
    * Server Action übernommen werden; `id` ist dann nur ein Platzhalter.
    */
   base_id?: string;
+  /** Treffer aus dem lokalen Open-Food-Facts-Auszug, noch nicht gespeichert (wie base_id per Server Action übernehmen) */
+  brand_barcode?: string;
   /** Haushaltsmaße (z. B. „1 EL“ = 10 g); leer, wenn nur Gramm/Milliliter sinnvoll sind */
   portions?: FoodPortion[];
 }
@@ -71,3 +73,6 @@ export function microItems(items: { ref: ItemRef; amount: number }[]): { micros:
     ? [{ micros: ref.micros ?? {}, grams: amount }]
     : ref.ingredients.map((i) => ({ micros: i.food.micros ?? {}, grams: (i.amount * amount) / Math.max(ref.servings, 0.01) })));
 }
+
+/** Treffer, die erst übernommen werden müssen (Grunddatenbank oder Markenauszug). */
+export const isVirtualFood = (i: ItemRef): boolean => i.kind === "food" && Boolean(i.base_id || i.brand_barcode);

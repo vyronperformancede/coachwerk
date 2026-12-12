@@ -132,7 +132,7 @@ export const helpTr: HelpTexts = {
         "Alttaki “Beslenme”ye dokun. Üstteki hafta çubuğundan günü seç; nokta, giriş olan günleri gösterir.",
         "Halka bugün kaç kalorin kaldığını, altında protein, karbonhidrat ve yağı gösterir.",
         "Bir öğünün, örneğin kahvaltının yanındaki yuvarlak artıya dokun.",
-        "Besini ara. Yulaf ezmesi veya muz gibi temel besinler yazarken görünür. Markalı ürünler için “Markalı ürünleri ara”ya ya da barkod simgesine dokun.",
+        "Besini ara. Yulaf ezmesi veya muz gibi temel besinler ile Almanya ve Türkiye'den birçok markalı ürün yazarken görünür. Bir ürünü bulamazsan “Daha fazla markalı ürünü çevrimiçi ara”ya dokun ya da barkodu tara.",
         "Bir sonucun yanındaki altın artıya dokunursan alışık olduğun miktar hemen eklenir. Ada dokununca porsiyon seçimi açılır.",
         "“1 yemek kaşığı (10 g)” veya “Gram” gibi bir porsiyon seç, sayıyı eksi ve artıyla ayarla ve “Kahvaltı öğününe ekle”ye dokun.",
         "Bir girişi değiştirmek için ona dokun. Miktarı, porsiyonu veya öğünü değiştirebilirsin.",

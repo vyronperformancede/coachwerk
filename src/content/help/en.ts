@@ -132,7 +132,7 @@ export const helpEn: HelpTexts = {
         "Tap “Nutrition” at the bottom. Pick the day in the week bar at the top; a dot marks days with entries.",
         "The ring shows how many calories you have left today, with protein, carbs and fat below it.",
         "Tap the round plus next to a meal, for example breakfast.",
-        "Search for the food. Basic foods like oats or bananas appear while you type. For branded products tap “Search branded products” or the barcode icon.",
+        "Search for the food. Basic foods like oats or bananas and many branded products from Germany and Turkey appear while you type. If a product is missing, tap “Search more branded products online” or scan the barcode.",
         "Tapping the gold plus next to a result logs your usual amount right away. Tapping the name opens the portion picker.",
         "Choose a portion such as “1 tbsp (10 g)” or “Grams”, set the number with minus and plus and tap “Add to Breakfast”.",
         "To change an entry, tap it. You can adjust the amount, portion or meal.",

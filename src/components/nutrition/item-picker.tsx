@@ -6,7 +6,7 @@ import { useT } from "@/i18n/client";
 import { Badge } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/form";
-import { itemNutrients, type ItemRef } from "@/lib/nutrition/plan";
+import { isVirtualFood, itemNutrients, type ItemRef } from "@/lib/nutrition/plan";
 import { defaultQuantity, parseAmount, quantityToAmount, type QuantityMode } from "@/lib/nutrition/quantity";
 
 /**
@@ -17,7 +17,7 @@ import { defaultQuantity, parseAmount, quantityToAmount, type QuantityMode } fro
 export function ItemPicker({ open, onClose, onPick, search, resolve, title }: {
   open: boolean; onClose: () => void; onPick: (item: ItemRef, amount: number) => void; search: (q: string) => Promise<ItemRef[]>; title?: string;
   /** Übernimmt einen Treffer aus der Grunddatenbank als echtes Lebensmittel (vor der Mengeneingabe). */
-  resolve?: (baseId: string) => Promise<ItemRef | null>;
+  resolve?: (key: string) => Promise<ItemRef | null>;
 }) {
   const { t } = useT();
   const ref = useRef<HTMLDialogElement>(null);
@@ -50,11 +50,11 @@ export function ItemPicker({ open, onClose, onPick, search, resolve, title }: {
 
   const [failed, setFailed] = useState(false);
   const choose = (h: ItemRef) => {
-    if (h.kind === "food" && h.base_id) {
+    if (isVirtualFood(h)) {
       if (!resolve) return;
-      const baseId = h.base_id;
+      const key = h.id;
       start(async () => {
-        const real = await resolve(baseId).catch(() => null);
+        const real = await resolve(key).catch(() => null);
         setFailed(!real);
         if (real) choose(real);
       });

@@ -7,7 +7,8 @@ import { requireClient } from "@/server/auth";
 import { loadRecipeRefs, toFoodRef, type ItemRef } from "@/server/nutrition";
 import { getLocale } from "@/i18n/server";
 import { offProductByBarcode, offSearch } from "@/server/open-food-facts";
-import { importBaseFood, searchBaseFoods } from "@/server/base-foods";
+import { searchBaseFoods } from "@/server/base-foods";
+import { importBrandFood, importVirtualFood, searchBrandFoods } from "@/server/brand-foods";
 import type { OffFood } from "@/lib/nutrition/open-food-facts";
 import { nutrientsFor } from "@/lib/nutrition/calc";
 import { rateLimit } from "@/lib/rate-limit";
@@ -16,7 +17,7 @@ import type { ActionState } from "@/lib/action-state";
 
 const uuid = z.string().uuid();
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, serving_label, portions, source";
+const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, serving_label, portions, source, source_ref";
 type Result = { ok: true } | { ok: false; error: string };
 
 function done(): Result {
@@ -45,21 +46,28 @@ export async function searchClientItemsAction(query: string): Promise<ItemRef[]>
   let foods = supabase.from("foods").select(FOOD_COLS).eq("organization_id", membership.organizationId).is("archived_at", null)
     .or(`owner_client_id.is.null,owner_client_id.eq.${clientId}`);
   foods = /^[0-9]{6,14}$/.test(q) ? foods.eq("barcode", q) : foods.or(`name.ilike.%${q}%,brand.ilike.%${q}%`);
-  const [{ data: f }, { data: r }, base] = await Promise.all([
+  const locale = await getLocale();
+  const [{ data: f }, { data: r }, base, brands] = await Promise.all([
     foods.order("name").limit(30),
     supabase.from("recipes").select("id").eq("organization_id", membership.organizationId).is("archived_at", null).ilike("name", `%${q}%`).limit(10),
-    searchBaseFoods(q, await getLocale()),
+    searchBaseFoods(q, locale),
+    searchBrandFoods(q, locale),
   ]);
   const own = (f ?? []).map(toFoodRef);
   const ownNames = new Set(own.map((o) => o.name.toLowerCase()));
-  return [...(await loadRecipeRefs((r ?? []).map((x) => x.id))).values(), ...own, ...base.filter((b) => !ownNames.has(b.name.toLowerCase()))];
+  const ownCodes = new Set((f ?? []).map((x) => x.source_ref).filter(Boolean));
+  return [
+    ...(await loadRecipeRefs((r ?? []).map((x) => x.id))).values(), ...own,
+    ...base.filter((b) => !ownNames.has(b.name.toLowerCase())),
+    ...brands.filter((b) => !ownCodes.has(b.brand_barcode ?? null)),
+  ];
 }
 
-/** Grunddatenbank-Treffer als eigenes Lebensmittel übernehmen (bzw. vorhandene Übernahme nutzen). */
-export async function resolveBaseFoodClientAction(baseId: string): Promise<{ ok: true; item: ItemRef } | { ok: false; error: string }> {
+/** Treffer aus Grunddatenbank oder Markenauszug als eigenes Lebensmittel übernehmen (bzw. vorhandene Übernahme nutzen). */
+export async function resolveBaseFoodClientAction(key: string): Promise<{ ok: true; item: ItemRef } | { ok: false; error: string }> {
   const { membership, clientId, user } = await requireClient();
   if (!rateLimit(`basefood:${user.id}`, 60, 60_000)) return { ok: false, error: "errors.rateLimited" };
-  const id = await importBaseFood(baseId, { organizationId: membership.organizationId, ownerClientId: clientId, userId: user.id, locale: await getLocale() });
+  const id = await importVirtualFood(key, { organizationId: membership.organizationId, ownerClientId: clientId, userId: user.id, locale: await getLocale() });
   if (!id) return { ok: false, error: "errors.generic" };
   const supabase = await createClient();
   const { data: food } = await supabase.from("foods").select(FOOD_COLS).eq("id", id).single();
@@ -181,6 +189,11 @@ export async function lookupBarcodeAction(code: string): Promise<{ ok: true; ite
   const { data: local } = await supabase.from("foods").select(FOOD_COLS).eq("organization_id", membership.organizationId).eq("barcode", code)
     .is("archived_at", null).or(`owner_client_id.is.null,owner_client_id.eq.${clientId}`).limit(1).maybeSingle();
   if (local) return { ok: true, item: toFoodRef(local) };
+  const fromExtract = await importBrandFood(code, { organizationId: membership.organizationId, ownerClientId: clientId, userId: user.id, locale: await getLocale() });
+  if (fromExtract) {
+    const { data: f } = await supabase.from("foods").select(FOOD_COLS).eq("id", fromExtract).single();
+    if (f) return { ok: true, item: toFoodRef(f) };
+  }
   const res = await offProductByBarcode(code, await getLocale());
   if (!res.ok) return { ok: false, error: res.error === "not_found" ? "nutrition.offNotFound" : res.error === "disabled" ? "nutrition.offDisabled" : "nutrition.offUnreachable" };
   const id = crypto.randomUUID();
