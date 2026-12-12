@@ -19,6 +19,10 @@ export interface NavItem {
    * Die Durchsetzung bleibt serverseitig (requireFeature) und per RLS unverändert.
    */
   locked?: { feature: string; planName: string; canUpgrade: boolean; href?: string };
+  /** Nur bei aktivem globalem Schalter (feature_flags), z. B. Empfehlungsprogramm. */
+  flag?: string;
+  /** Coach-Portal: nur für Inhaber der Organisation. */
+  ownerOnly?: boolean;
   /** Zähler-Badge (z. B. ungelesene Nachrichten), wird im Layout gesetzt. */
   badge?: number;
 }
@@ -59,6 +63,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/steckbrief", label: "nav.listing", icon: "IdCard", permission: "organization.manage", feature: "marketplace" },
   { href: "/app/team", label: "nav.team", icon: "UsersRound", permission: "team.view" },
   { href: "/app/datenschutz", label: "nav.privacyRequests", icon: "ShieldCheck", permission: "privacy.manage" },
+  { href: "/app/empfehlen", label: "nav.referral", icon: "Gift", ownerOnly: true, flag: "referral.program" },
   { href: "/app/support", label: "nav.support", icon: "LifeBuoy" },
   { href: "/app/einstellungen", label: "nav.settings", icon: "Settings" },
 ];
@@ -91,5 +96,6 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/zahlungen", label: "nav.payments", icon: "Wallet", feature: "payments" },
   { href: "/kunde/coach-finden", label: "nav.coachFinder", icon: "UserSearch", personal: true, personalOnly: true, feature: "coach_finder" },
   { href: "/kunde/abo", label: "nav.myPlan", icon: "CreditCard", personal: true, personalOnly: true },
+  { href: "/kunde/empfehlen", label: "nav.referral", icon: "Gift", personal: true, personalOnly: true, flag: "referral.program" },
   { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings", personal: true },
 ];

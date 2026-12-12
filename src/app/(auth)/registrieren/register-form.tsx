@@ -9,7 +9,7 @@ import { FormError, useFieldError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { registerAction } from "../actions";
 
-export function RegisterForm({ next, offerSelfTracking = false, initialType = "coach" }: { next?: string; offerSelfTracking?: boolean; initialType?: "coach" | "self" }) {
+export function RegisterForm({ next, offerSelfTracking = false, initialType = "coach", referralCode }: { next?: string; offerSelfTracking?: boolean; initialType?: "coach" | "self"; referralCode?: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(registerAction, initialState);
   const fe = useFieldError(state.fieldErrors);
@@ -28,6 +28,7 @@ export function RegisterForm({ next, offerSelfTracking = false, initialType = "c
   return (
     <form action={action} className="space-y-4" noValidate>
       <input type="hidden" name="next" value={next ?? ""} />
+      {referralCode && <input type="hidden" name="ref" value={referralCode} />}
       {offerSelfTracking ? (
         <fieldset>
           <legend className="mb-2 text-sm font-medium">{t("auth.register.accountType")}</legend>

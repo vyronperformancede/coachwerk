@@ -8,6 +8,7 @@ import { clientIp, safeNext } from "@/lib/request";
 import { getLocale } from "@/i18n/server";
 import { emailSchema, loginSchema, passwordSchema, registerSchema } from "@/lib/validation/auth";
 import type { ActionState } from "@/lib/action-state";
+import { normalizeReferralCode } from "@/lib/growth";
 
 export async function loginAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const ip = await clientIp();
@@ -68,6 +69,8 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
     const { data: enabled } = await supabase.rpc("self_tracking_signup_enabled");
     if (enabled !== true) accountType = "coach";
   }
+  // Empfehlungscode: Format hier, Gültigkeit/Selbstempfehlung prüft die Datenbank (private.handle_new_user)
+  const referralCode = invited ? null : normalizeReferralCode(form.get("ref"));
   const { error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
@@ -75,6 +78,7 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
       data: {
         full_name: parsed.data.fullName, adult_confirmed: true, terms_accepted: true, locale: await getLocale(),
         ...(accountType ? { account_type: accountType } : {}),
+        ...(referralCode ? { referral_code: referralCode } : {}),
       },
       emailRedirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}`,
     },

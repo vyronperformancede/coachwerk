@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Empfehlungsprogramm und Onboarding (2026-12-12)
+
+### Neu
+- Empfehlen: eigener Link mit QR-Code; Geworbene testen 14 statt 7 Tage, Werbende erhalten pro Empfehlung mit Abo einen Gratismonat als Guthaben
+- Checkliste „Deine ersten Schritte“ für neue Coaches und Selbst-Tracker
+- Erinnerungs-E-Mails an Tag 3 und kurz vor Ende der Testphase
+
 ## [Unreleased] – Rechtstexte für Selbst-Tracker, Stufe 6 (2026-12-11)
 
 ### Neu

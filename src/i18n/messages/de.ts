@@ -166,6 +166,7 @@ export const de = {
     },
   },
   nav: {
+    referral: "Empfehlen",
     myPlan: "Mein Abo",
     coachRequests: "Anfragen",
     listing: "Steckbrief",
@@ -2239,6 +2240,7 @@ export const de = {
     unread: "{count} ungelesen",
     open: "Benachrichtigungen öffnen",
     types: {
+      referral: { rewarded: "Eine Empfehlung von dir zahlt jetzt: Du hast einen Gratismonat als Guthaben erhalten." },
       client: {
         review_approved: "Deine Bewertung für {coach} ist veröffentlicht.",
         review_rejected: "Deine Bewertung für {coach} wurde nicht veröffentlicht. Den Grund findest du bei deiner Anfrage.",
@@ -2395,6 +2397,21 @@ export const de = {
   },
   emails: {
     openLink: "Link öffnen",
+    trial: {
+      subject: "Deine Testphase bei {product}",
+      day3Intro: "Hallo,\n\nseit drei Tagen testest du {product}. Dein Stand: {done} von {total} Schritten erledigt.",
+      day6Intro: "Hallo,\n\ndeine Testphase bei {product} endet am {date}. Dein Stand: {done} von {total} Schritten erledigt.",
+      openSteps: "Noch offen:",
+      continue: "Hier geht es weiter: {link}",
+      allDone: "Stark, du hast alle ersten Schritte erledigt.",
+      day3Plan: "Deine Testphase läuft bis {date}. Danach wählst du einen Tarif und arbeitest ohne Unterbrechung weiter: {planLink}",
+      day6Plan: "Damit nichts unterbrochen wird, wähle jetzt deinen Tarif: {planLink}\n\nDeine Daten bleiben in jedem Fall erhalten. Ohne Tarif kannst du sie weiter ansehen und exportieren, aber keine neuen Einträge anlegen.",
+      referralTip: "Tipp: Empfiehl {product} weiter. Für jede Empfehlung, die ein Abo abschließt, bekommst du einen Monat gratis: {link}",
+    },
+    referral: {
+      subject: "Dein Gratismonat bei {product}",
+      body: "Hallo,\n\neine Person, die du eingeladen hast, nutzt {product} jetzt mit einem bezahlten Abo. Danke für deine Empfehlung!\n\nWir haben dir {amount} als Guthaben gutgeschrieben. Es wird automatisch mit deinen nächsten Rechnungen verrechnet.\n\nDeine Empfehlungen im Überblick: {link}",
+    },
     order: {
       subject: "Bestätigung deines Abos",
       body: "Hallo,\n\nvielen Dank für deine Bestellung. Dein Abo für den persönlichen Bereich von {product} ist abgeschlossen. Die Rechnung erhältst du in einer separaten E-Mail.\n\nVertragstext (Nutzungsbedingungen): {terms}\nWiderrufsbelehrung mit Muster-Widerrufsformular: {withdrawal}\n\nDu hast ausdrücklich verlangt, dass wir vor Ablauf der Widerrufsfrist mit der Leistung beginnen. Bei einem Widerruf zahlst du nur den anteiligen Betrag bis dahin.\n\nVerwalten oder kündigen kannst du dein Abo jederzeit in der App unter „Mein Abo“.",
@@ -2411,6 +2428,7 @@ export const de = {
     automation: {
       subject: "Neue Nachricht von {organization}",
       footer: "Diese E-Mail wurde automatisch von deinem Coaching-Team über {product} versendet.",
+      platformFooter: "Diese E-Mail wurde automatisch von {product} zu deinem Konto versendet.",
     },
   },
   library: {

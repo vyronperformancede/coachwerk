@@ -4,6 +4,7 @@ import { getT } from "@/i18n/server";
 import { Alert } from "@/components/ui/feedback";
 import { AppShell } from "@/components/layout/app-shell";
 import { clientNav } from "@/components/layout/nav-config";
+import { loadEnabledFlags } from "@/server/flags";
 import { brand } from "@/config/brand";
 import { SystemNoticeGate } from "@/components/layout/system-notice";
 import { BrandStyle } from "@/components/brand/brand-style";
@@ -31,12 +32,14 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
   const [consumerPlans, finder, request] = personal
     ? await Promise.all([loadConsumerPlans(), loadCoachFinderStatus(), loadMyCoachRequest()])
     : [[], null, selfAccount && membership ? await loadMyCoachRequest() : null];
+  const flags = await loadEnabledFlags();
   // Über „Coach finden“ übernommen, Daten noch nicht ausgewählt: Hinweis im Coach-Bereich
   const importPending = !personal && request?.status === "linked" && request.organizationId === membership?.organizationId && !request.importedAt;
   const { t } = importPending ? await getT() : { t: null };
   const requestActive = Boolean(request && ACTIVE_REQUEST.includes(request.status));
   const items = clientNav
     .filter((i) => (personal ? i.personal : !i.personalOnly))
+    .filter((i) => !i.flag || flags.has(i.flag))
     // „Coach finden“ erst, wenn genug freigegebene Coaches sichtbar sind (Konzept: ab 5)
     // (bei laufender Anfrage bleibt er erreichbar)
     .filter((i) => i.href !== "/kunde/coach-finden" || Boolean(finder?.available) || requestActive)
