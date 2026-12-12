@@ -56,7 +56,7 @@ Annahme 30 Kunden: wöchentliche Check-ins (≈130/Monat), ≈1,3 Entwürfe je C
 
 ## Technik
 
-- Migration `supabase/migrations/20261212000100_ai_assistant.sql` (Flag, Filter in `private.org_entitlements`, `organization_ai_settings`, Einwilligungsdokument, `client_ai_consent()`, Kontingente)
+- Migration `supabase/migrations/20261212000200_ai_assistant.sql` (Flag, Filter in `private.org_entitlements`, `organization_ai_settings`, Einwilligungsdokument, `client_ai_consent()`, Kontingente)
 - Anbieter: `src/server/ai/index.ts` · Aktionen: `src/server/ai-actions.ts` · Prompt/Schema: `src/lib/ai/checkin-prompt.ts`
 - Oberfläche: `src/components/ai/*`, Check-in-Seite, Coach- und Kunden-Einstellungen
 - Tests: `src/lib/ai/*.test.ts`, `tests/rls/ai-assistant.test.ts`, `tests/e2e/ki-assistent.spec.ts` (gegen lokalen API-Ersatz `tests/e2e/support/fake-anthropic.mjs`; prüft u. a., dass keine Namen/E-Mails übertragen werden)
