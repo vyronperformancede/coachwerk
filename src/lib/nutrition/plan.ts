@@ -13,6 +13,11 @@ export interface FoodRef {
   source: string;
   /** Mikronährstoffe je 100 g/ml (nur vorhandene Angaben) */
   micros?: Micros;
+  /**
+   * Treffer aus der Grunddatenbank (BLS), noch nicht in der Organisation gespeichert. Vor der Verwendung muss er per
+   * Server Action übernommen werden; `id` ist dann nur ein Platzhalter.
+   */
+  base_id?: string;
 }
 export interface RecipeRef {
   kind: "recipe";

@@ -1,0 +1,156 @@
+# Kuratierte Grundnahrungsmittel: BLS-Code, Anzeigename DE | EN | TR, Suchbegriffe (Komma), Portionen (Semikolon: DE|EN|TR|Gramm)
+# Portionsgrößen sind übliche Haushaltsmaße (Richtwerte), keine BLS-Angaben.
+code	de	en	tr	aliases	portions
+C133000	Haferflocken	Oat flakes	Yulaf ezmesi	haferflocken,hafer,oats,oatmeal,porridge,yulaf	1 Portion|1 serving|1 porsiyon|40;1 EL|1 tbsp|1 yemek kaşığı|10;1 Tasse|1 cup|1 su bardağı|90
+C133032	Haferbrei mit Wasser (gekocht)	Porridge with water (cooked)	Suyla pişmiş yulaf lapası	porridge,haferbrei,yulaf lapası	1 Schale|1 bowl|1 kase|250
+F503100	Banane	Banana	Muz	banane,banana,muz	1 Stück (mittel)|1 piece (medium)|1 adet (orta)|120;1 Stück (groß)|1 piece (large)|1 adet (büyük)|150
+F110100	Apfel	Apple	Elma	apfel,apple,elma	1 Stück (mittel)|1 piece (medium)|1 adet (orta)|150
+F130100	Birne	Pear	Armut	birne,pear,armut	1 Stück|1 piece|1 adet|160
+F603100	Orange	Orange	Portakal	orange,apfelsine,portakal	1 Stück|1 piece|1 adet|180
+F606100	Mandarine	Mandarin	Mandalina	mandarine,clementine,mandarin,mandalina	1 Stück|1 piece|1 adet|70
+F301100	Erdbeeren	Strawberries	Çilek	erdbeere,erdbeeren,strawberry,çilek,cilek	1 Handvoll|1 handful|1 avuç|80;1 Schale|1 bowl|1 kase|250
+F302100	Himbeeren	Raspberries	Ahududu	himbeere,himbeeren,raspberry,ahududu	1 Handvoll|1 handful|1 avuç|60
+F304100	Heidelbeeren	Blueberries	Yaban mersini	heidelbeere,blaubeere,blueberry,yaban mersini	1 Handvoll|1 handful|1 avuç|60
+F310100	Weintrauben	Grapes	Üzüm	weintraube,trauben,grapes,üzüm,uzum	1 Handvoll|1 handful|1 avuç|80
+F514100	Kiwi	Kiwi	Kivi	kiwi,kivi	1 Stück|1 piece|1 adet|75
+F516100	Mango	Mango	Mango	mango	1 Stück|1 piece|1 adet|300
+F501100	Ananas	Pineapple	Ananas	ananas,pineapple	1 Scheibe|1 slice|1 dilim|80
+F203100	Pfirsich	Peach	Şeftali	pfirsich,peach,şeftali,seftali	1 Stück|1 piece|1 adet|150
+F211100	Kirschen	Cherries	Kiraz	kirsche,kirschen,cherry,kiraz	1 Handvoll|1 handful|1 avuç|80
+F220100	Pflaumen	Plums	Erik	pflaume,zwetschge,plum,erik	1 Stück|1 piece|1 adet|40
+F535100	Wassermelone	Watermelon	Karpuz	wassermelone,melone,watermelon,karpuz	1 Scheibe|1 slice|1 dilim|300
+F533100	Honigmelone	Honeydew melon	Kavun	honigmelone,melone,melon,kavun	1 Scheibe|1 slice|1 dilim|200
+F506100	Granatapfel	Pomegranate	Nar	granatapfel,pomegranate,nar	1 Stück|1 piece|1 adet|250
+F504400	Datteln getrocknet	Dates, dried	Hurma (kuru)	dattel,datteln,dates,hurma	1 Stück|1 piece|1 adet|8
+F840100	Rosinen	Raisins	Kuru üzüm	rosinen,sultaninen,raisins,kuru üzüm	1 EL|1 tbsp|1 yemek kaşığı|15
+F502100	Avocado	Avocado	Avokado	avocado,avokado	1 Stück|1 piece|1 adet|150;½ Stück|½ piece|½ adet|75
+F601600	Zitronensaft	Lemon juice	Limon suyu	zitronensaft,lemon juice,limon suyu	1 EL|1 tbsp|1 yemek kaşığı|10
+G561100	Tomate	Tomato	Domates	tomate,tomaten,tomato,domates	1 Stück|1 piece|1 adet|100
+G520100	Gurke	Cucumber	Salatalık	gurke,salatgurke,cucumber,salatalık,salatalik	1 Stück|1 piece|1 adet|400;1 Scheibe|1 slice|1 dilim|10
+G543100	Paprika rot	Bell pepper, red	Kırmızı biber	paprika,paprika rot,bell pepper,biber,kırmızı biber	1 Stück|1 piece|1 adet|150
+G541100	Paprika grün	Bell pepper, green	Yeşil biber	paprika grün,green pepper,yeşil biber,sivri biber	1 Stück|1 piece|1 adet|120
+G312100	Brokkoli	Broccoli	Brokoli	brokkoli,broccoli,brokoli	1 Portion|1 serving|1 porsiyon|150
+G311100	Blumenkohl	Cauliflower	Karnabahar	blumenkohl,cauliflower,karnabahar	1 Portion|1 serving|1 porsiyon|150
+G620100	Karotte	Carrot	Havuç	karotte,möhre,mohrrübe,carrot,havuç,havuc	1 Stück|1 piece|1 adet|80
+G480100	Zwiebel	Onion	Soğan	zwiebel,onion,soğan,sogan	1 Stück|1 piece|1 adet|80
+G490100	Knoblauch	Garlic	Sarımsak	knoblauch,garlic,sarımsak,sarimsak	1 Zehe|1 clove|1 diş|4
+G211100	Spinat	Spinach	Ispanak	spinat,spinach,ıspanak,ispanak	1 Portion|1 serving|1 porsiyon|150
+G105100	Kopfsalat	Lettuce	Marul	salat,kopfsalat,blattsalat,lettuce,marul	1 Portion|1 serving|1 porsiyon|50
+G130100	Rucola	Rocket	Roka	rucola,rocket,arugula,roka	1 Handvoll|1 handful|1 avuç|20
+G582100	Zucchini	Zucchini	Kabak	zucchini,courgette,kabak	1 Stück|1 piece|1 adet|250
+G510100	Aubergine	Aubergine	Patlıcan	aubergine,eggplant,patlıcan,patlican	1 Stück|1 piece|1 adet|300
+K701100	Champignons	Mushrooms	Mantar	champignon,champignons,pilze,mushroom,mantar	1 Portion|1 serving|1 porsiyon|100
+G570902	Mais (Dose, abgetropft)	Sweet corn (canned, drained)	Mısır (konserve)	mais,maiskörner,corn,mısır,misir	1 kleine Dose|1 small can|1 küçük kutu|140;1 EL|1 tbsp|1 yemek kaşığı|20
+G760200	Erbsen (tiefgefroren)	Peas (frozen)	Bezelye (dondurulmuş)	erbsen,peas,bezelye	1 Portion|1 serving|1 porsiyon|100
+G710100	Grüne Bohnen	Green beans	Taze fasulye	bohnen grün,grüne bohnen,green beans,taze fasulye	1 Portion|1 serving|1 porsiyon|150
+K110132	Kartoffeln gekocht (geschält)	Potatoes, boiled (peeled)	Haşlanmış patates	kartoffel,kartoffeln,salzkartoffeln,potato,patates	1 Stück (mittel)|1 piece (medium)|1 adet (orta)|100
+K110100	Kartoffeln roh (geschält)	Potatoes, raw (peeled)	Çiğ patates	kartoffel roh,potato raw,çiğ patates	1 Stück (mittel)|1 piece (medium)|1 adet (orta)|100
+K420100	Süßkartoffel	Sweet potato	Tatlı patates	süßkartoffel,batate,sweet potato,tatlı patates	1 Stück|1 piece|1 adet|200
+K130262	Pommes frites (Ofen)	French fries (oven-baked)	Fırın patates kızartması	pommes,pommes frites,fries,patates kızartması	1 Portion|1 serving|1 porsiyon|150
+C352000	Reis (roh)	Rice (raw)	Pirinç (çiğ)	reis,rice,pirinç,pirinc	1 Portion|1 serving|1 porsiyon|70;1 Tasse|1 cup|1 su bardağı|180
+C352032	Reis gekocht	Rice, cooked	Pişmiş pirinç	reis gekocht,cooked rice,pilav,pirinç pilavı	1 Portion|1 serving|1 porsiyon|200
+C351000	Naturreis (roh)	Brown rice (raw)	Esmer pirinç (çiğ)	naturreis,vollkornreis,brown rice,esmer pirinç	1 Portion|1 serving|1 porsiyon|70
+E401000	Nudeln (roh)	Pasta (dry)	Makarna (çiğ)	nudeln,pasta,spaghetti,penne,makarna	1 Portion|1 serving|1 porsiyon|100
+E401032	Nudeln gekocht	Pasta, cooked	Pişmiş makarna	nudeln gekocht,cooked pasta,makarna pişmiş	1 Portion|1 serving|1 porsiyon|250
+E510000	Vollkornnudeln (roh)	Wholegrain pasta (dry)	Tam buğday makarna (çiğ)	vollkornnudeln,wholegrain pasta,tam buğday makarna	1 Portion|1 serving|1 porsiyon|100
+C119100	Bulgur (roh)	Bulgur (raw)	Bulgur (çiğ)	bulgur	1 Portion|1 serving|1 porsiyon|70
+C119200	Couscous (roh)	Couscous (raw)	Kuskus (çiğ)	couscous,kuskus	1 Portion|1 serving|1 porsiyon|70
+C118000	Quinoa (roh)	Quinoa (raw)	Kinoa (çiğ)	quinoa,kinoa	1 Portion|1 serving|1 porsiyon|70
+B101000	Vollkornbrot	Wholegrain bread	Tam buğday ekmeği	vollkornbrot,brot,wholegrain bread,tam buğday ekmeği,ekmek	1 Scheibe|1 slice|1 dilim|50
+B271000	Roggenmischbrot	Rye mixed bread	Çavdarlı ekmek	mischbrot,graubrot,brot,rye bread,çavdar ekmeği,ekmek	1 Scheibe|1 slice|1 dilim|45
+B254000	Toastbrot	Toast bread	Tost ekmeği	toast,toastbrot,toast bread,tost ekmeği	1 Scheibe|1 slice|1 dilim|25
+B511000	Brötchen (Weizen)	Bread roll (wheat)	Sandviç ekmeği	brötchen,semmel,schrippe,bread roll,sandviç ekmeği	1 Stück|1 piece|1 adet|55
+B782100	Fladenbrot	Flatbread	Pide ekmeği	fladenbrot,pide,flatbread,pide ekmeği,lavaş	1 Viertel|1 quarter|1 çeyrek|100
+B783012	Weizentortilla (Wrap)	Wheat tortilla (wrap)	Tortilla (dürüm)	tortilla,wrap,dürüm,lavaş	1 Stück|1 piece|1 adet|60
+B6A2100	Knäckebrot (Roggenvollkorn)	Crispbread (wholegrain rye)	Çavdar gevreği	knäckebrot,crispbread,gevrek	1 Scheibe|1 slice|1 dilim|10
+C532700	Reiswaffeln	Rice cakes	Pirinç patlağı	reiswaffel,reiswaffeln,rice cake,pirinç patlağı	1 Stück|1 piece|1 adet|8
+C515000	Cornflakes	Cornflakes	Mısır gevreği	cornflakes,mısır gevreği	1 Portion|1 serving|1 porsiyon|30
+C538000	Müsli mit Trockenfrüchten	Muesli with dried fruit	Kuru meyveli müsli	müsli,muesli,granola	1 Portion|1 serving|1 porsiyon|50
+D771600	Croissant	Croissant	Kruvasan	croissant,kruvasan	1 Stück|1 piece|1 adet|60
+C214100	Weizenmehl Type 405	Wheat flour type 405	Buğday unu	mehl,weizenmehl,flour,un,buğday unu	1 EL|1 tbsp|1 yemek kaşığı|10
+E111100	Ei (Hühnerei)	Egg (chicken)	Yumurta	ei,eier,hühnerei,egg,eggs,yumurta	1 Stück (M)|1 piece (M)|1 adet (M)|55;1 Stück (L)|1 piece (L)|1 adet (L)|65
+E111132	Ei gekocht	Egg, boiled	Haşlanmış yumurta	ei gekocht,gekochtes ei,boiled egg,haşlanmış yumurta	1 Stück|1 piece|1 adet|55
+Y710142	Spiegelei	Fried egg	Sahanda yumurta	spiegelei,fried egg,sahanda yumurta	1 Stück|1 piece|1 adet|55
+Y720143	Rührei	Scrambled eggs	Çırpılmış yumurta	rührei,scrambled eggs,omlet,menemen	1 Portion (2 Eier)|1 serving (2 eggs)|1 porsiyon (2 yumurta)|120
+M111300	Vollmilch 3,5 %	Whole milk 3.5 %	Tam yağlı süt %3,5	milch,vollmilch,milk,whole milk,süt	1 Glas|1 glass|1 bardak|200;1 Schuss|1 splash|1 dash|30
+M111200	Milch fettarm 1,5 %	Semi-skimmed milk 1.5 %	Yarım yağlı süt %1,5	milch fettarm,fettarme milch,semi-skimmed milk,yarım yağlı süt,süt	1 Glas|1 glass|1 bardak|200;1 Schuss|1 splash|1 dash|30
+C660000	Haferdrink ungesüßt	Oat drink, unsweetened	Yulaf sütü (şekersiz)	haferdrink,hafermilch,oat milk,oat drink,yulaf sütü	1 Glas|1 glass|1 bardak|200
+H841100	Sojadrink ungesüßt	Soy drink, unsweetened	Soya sütü (şekersiz)	sojadrink,sojamilch,soy milk,soya sütü	1 Glas|1 glass|1 bardak|200
+H800000	Mandeldrink ungesüßt	Almond drink, unsweetened	Badem sütü (şekersiz)	mandeldrink,mandelmilch,almond milk,badem sütü	1 Glas|1 glass|1 bardak|200
+M141300	Joghurt 3,5 %	Yogurt 3.5 %	Yoğurt %3,5	joghurt,naturjoghurt,yogurt,yoghurt,yoğurt,yogurt	1 Becher|1 pot|1 kase|150;1 EL|1 tbsp|1 yemek kaşığı|20
+M141200	Joghurt 1,5 %	Yogurt 1.5 %	Yoğurt %1,5	joghurt fettarm,joghurt 1,5,low-fat yogurt,yağsız yoğurt	1 Becher|1 pot|1 kase|150;1 EL|1 tbsp|1 yemek kaşığı|20
+M2S8300	Ayran	Ayran	Ayran	ayran,joghurtgetränk	1 Glas|1 glass|1 bardak|250
+M710100	Skyr	Skyr	Skyr	skyr	1 Becher|1 pot|1 kase|150;1 großer Becher|1 large pot|1 büyük kase|450
+M713100	Magerquark	Low-fat quark	Yağsız lor peyniri (quark)	quark,magerquark,quark,lor	1 Becher|1 pot|1 kase|250;1 EL|1 tbsp|1 yemek kaşığı|30
+M711100	Körniger Frischkäse (Hüttenkäse)	Cottage cheese	Süzme lor peyniri	hüttenkäse,körniger frischkäse,cottage cheese,lor peyniri	1 Becher|1 pot|1 kase|200
+M820100	Frischkäse (leicht)	Cream cheese (light)	Krem peynir (light)	frischkäse,cream cheese,krem peynir	1 EL|1 tbsp|1 yemek kaşığı|20
+M402600	Gouda	Gouda	Gouda peyniri	gouda,käse,cheese,kaşar,peynir	1 Scheibe|1 slice|1 dilim|20
+M401600	Edamer	Edam	Edam peyniri	edamer,edam,käse,kaşar	1 Scheibe|1 slice|1 dilim|20
+M032100	Mozzarella	Mozzarella	Mozzarella	mozzarella	1 Kugel|1 ball|1 top|125
+M012200	Feta / Schafskäse	Feta	Beyaz peynir (feta)	feta,schafskäse,hirtenkäse,weißkäse,beyaz peynir,feta	1 Portion|1 serving|1 porsiyon|50
+M306400	Parmesan	Parmesan	Parmesan	parmesan	1 EL gerieben|1 tbsp grated|1 yemek kaşığı rendelenmiş|6
+Q630000	Butter	Butter	Tereyağı	butter,tereyağı,tereyagi	1 TL|1 tsp|1 çay kaşığı|5;1 EL|1 tbsp|1 yemek kaşığı|12
+Q120000	Olivenöl	Olive oil	Zeytinyağı	olivenöl,öl,olive oil,oil,zeytinyağı	1 TL|1 tsp|1 çay kaşığı|5;1 EL|1 tbsp|1 yemek kaşığı|10
+Q180000	Rapsöl	Rapeseed oil	Kanola yağı	rapsöl,öl,canola oil,rapeseed oil,kanola yağı	1 TL|1 tsp|1 çay kaşığı|5;1 EL|1 tbsp|1 yemek kaşığı|10
+Q320000	Sonnenblumenöl	Sunflower oil	Ayçiçek yağı	sonnenblumenöl,sunflower oil,ayçiçek yağı	1 EL|1 tbsp|1 yemek kaşığı|10
+M173800	Schlagsahne 30 %	Whipping cream 30 %	Krema %30	sahne,schlagsahne,cream,krema	1 EL|1 tbsp|1 yemek kaşığı|15
+V416100	Hähnchenbrust (roh)	Chicken breast (raw)	Tavuk göğsü (çiğ)	hähnchenbrust,hühnerbrust,hähnchen,huhn,chicken breast,chicken,tavuk göğsü,tavuk	1 Filet|1 fillet|1 fileto|150
+V416172	Hähnchenbrust gegrillt	Chicken breast, grilled	Izgara tavuk göğsü	hähnchenbrust gebraten,chicken grilled,ızgara tavuk	1 Filet|1 fillet|1 fileto|130
+V486100	Putenbrust (roh)	Turkey breast (raw)	Hindi göğsü (çiğ)	putenbrust,pute,truthahn,turkey breast,hindi	1 Schnitzel|1 escalope|1 şinitzel|150
+U010100	Rinderhackfleisch (roh)	Minced beef (raw)	Dana kıyma (çiğ)	hackfleisch,rinderhack,hack,minced beef,ground beef,kıyma,kiyma	1 Portion|1 serving|1 porsiyon|125
+U131100	Rindersteak (roh)	Beef steak (raw)	Dana biftek (çiğ)	steak,rindersteak,rumpsteak,beef steak,biftek	1 Steak|1 steak|1 biftek|200
+U541100	Schweineschnitzel (roh)	Pork escalope (raw)	Domuz şinitzel (çiğ)	schnitzel,schweineschnitzel,pork escalope	1 Schnitzel|1 escalope|1 şinitzel|150
+T410100	Lachs (roh)	Salmon (raw)	Somon (çiğ)	lachs,salmon,somon	1 Filet|1 fillet|1 fileto|125
+T121100	Thunfisch (roh)	Tuna (raw)	Ton balığı (çiğ)	thunfisch,tuna,ton balığı	1 Portion|1 serving|1 porsiyon|125
+T204100	Kabeljau (roh)	Cod (raw)	Morina (çiğ)	kabeljau,dorsch,cod,morina	1 Filet|1 fillet|1 fileto|150
+T753100	Garnelen (roh)	Prawns (raw)	Karides (çiğ)	garnelen,shrimps,crevetten,prawns,shrimp,karides	1 Portion|1 serving|1 porsiyon|100
+W441000	Parmaschinken	Parma ham	Parma jambonu	schinken,parmaschinken,ham,jambon	1 Scheibe|1 slice|1 dilim|15
+W140000	Salami	Salami	Salam	salami,salam	1 Scheibe|1 slice|1 dilim|10
+W211200	Wiener Würstchen	Frankfurter sausage	Sosis	würstchen,wiener,frankfurter,sausage,sosis	1 Stück|1 piece|1 adet|50
+H861000	Tofu	Tofu	Tofu	tofu	1 Portion|1 serving|1 porsiyon|125
+H730132	Linsen gekocht	Lentils, cooked	Haşlanmış mercimek	linsen,lentils,mercimek	1 Portion|1 serving|1 porsiyon|150
+H720902	Kichererbsen (Dose, abgetropft)	Chickpeas (canned, drained)	Nohut (konserve)	kichererbsen,chickpeas,nohut	1 Portion|1 serving|1 porsiyon|130
+H742902	Kidneybohnen (Dose, abgetropft)	Kidney beans (canned, drained)	Barbunya (konserve)	kidneybohnen,bohnen,kidney beans,barbunya,fasulye	1 Portion|1 serving|1 porsiyon|130
+H960000	Hummus	Hummus	Humus	hummus,humus	1 EL|1 tbsp|1 yemek kaşığı|20
+H210100	Mandeln	Almonds	Badem	mandeln,mandel,almonds,badem	1 Handvoll|1 handful|1 avuç|25
+H120100	Walnüsse	Walnuts	Ceviz	walnuss,walnüsse,walnuts,ceviz	1 Handvoll|1 handful|1 avuç|25
+H130100	Haselnüsse	Hazelnuts	Fındık	haselnuss,haselnüsse,hazelnuts,fındık,findik	1 Handvoll|1 handful|1 avuç|25
+H170100	Cashewkerne	Cashews	Kaju	cashew,cashews,kaju	1 Handvoll|1 handful|1 avuç|25
+H110600	Erdnüsse geröstet	Peanuts, roasted	Kavrulmuş yer fıstığı	erdnüsse,erdnuss,peanuts,yer fıstığı	1 Handvoll|1 handful|1 avuç|25
+H880200	Erdnussbutter	Peanut butter	Fıstık ezmesi	erdnussbutter,erdnussmus,peanut butter,fıstık ezmesi	1 TL|1 tsp|1 çay kaşığı|8;1 EL|1 tbsp|1 yemek kaşığı|15
+H480100	Chiasamen	Chia seeds	Chia tohumu	chia,chiasamen,chia seeds,chia tohumu	1 EL|1 tbsp|1 yemek kaşığı|12
+H410100	Leinsamen	Linseeds	Keten tohumu	leinsamen,flaxseed,linseed,keten tohumu	1 EL|1 tbsp|1 yemek kaşığı|10
+H430100	Sonnenblumenkerne	Sunflower seeds	Ayçiçek çekirdeği	sonnenblumenkerne,sunflower seeds,ay çekirdeği	1 EL|1 tbsp|1 yemek kaşığı|10
+H310100	Kürbiskerne	Pumpkin seeds	Kabak çekirdeği	kürbiskerne,pumpkin seeds,kabak çekirdeği	1 EL|1 tbsp|1 yemek kaşığı|10
+H510802	Oliven grün	Green olives	Yeşil zeytin	oliven,olive,olives,zeytin	1 Stück|1 piece|1 adet|4
+H520800	Oliven schwarz	Black olives	Siyah zeytin	oliven schwarz,black olives,siyah zeytin,zeytin	1 Stück|1 piece|1 adet|4
+S120000	Honig	Honey	Bal	honig,honey,bal	1 TL|1 tsp|1 çay kaşığı|8;1 EL|1 tbsp|1 yemek kaşığı|20
+S111000	Zucker	Sugar	Şeker	zucker,sugar,şeker,seker	1 TL|1 tsp|1 çay kaşığı|5;1 Stück (Würfel)|1 cube|1 küp|3
+S132000	Konfitüre	Jam	Reçel	marmelade,konfitüre,jam,reçel	1 TL|1 tsp|1 çay kaşığı|10;1 EL|1 tbsp|1 yemek kaşığı|20
+S145000	Nuss-Nougat-Creme	Hazelnut cocoa spread	Fındık kremalı çikolata	nuss-nougat-creme,nougatcreme,schokocreme,hazelnut spread,fındık kreması	1 TL|1 tsp|1 çay kaşığı|10
+S530000	Milchschokolade	Milk chocolate	Sütlü çikolata	schokolade,milchschokolade,chocolate,çikolata	1 Riegel (Stück)|1 square|1 kare|5;1 Tafel|1 bar|1 tablet|100
+S570000	Zartbitterschokolade	Dark chocolate	Bitter çikolata	zartbitter,bitterschokolade,dark chocolate,bitter çikolata	1 Riegel (Stück)|1 square|1 kare|5
+S361000	Fruchtgummi	Fruit gums	Meyveli jelibon	gummibärchen,fruchtgummi,gummy bears,jelibon	1 Handvoll|1 handful|1 avuç|25
+K280100	Kartoffelchips	Potato crisps	Patates cipsi	chips,kartoffelchips,crisps,cips	1 Handvoll|1 handful|1 avuç|25
+D702000	Baklava	Baklava	Baklava	baklava	1 Stück|1 piece|1 dilim|40
+R141100	Tomatenketchup	Tomato ketchup	Ketçap	ketchup,ketçap	1 EL|1 tbsp|1 yemek kaşığı|15
+Q991000	Mayonnaise	Mayonnaise	Mayonez	mayonnaise,mayo,mayonez	1 EL|1 tbsp|1 yemek kaşığı|15
+R132000	Senf mittelscharf	Mustard, medium hot	Hardal	senf,mustard,hardal	1 TL|1 tsp|1 çay kaşığı|5
+N410100	Kaffee (schwarz)	Coffee (black)	Sade kahve	kaffee,coffee,kahve,filterkaffee	1 Tasse|1 cup|1 fincan|150
+N414000	Cappuccino	Cappuccino	Kapuçino	cappuccino,kapuçino	1 Tasse|1 cup|1 fincan|200
+N418000	Latte macchiato	Latte macchiato	Latte	latte,latte macchiato	1 Glas|1 glass|1 bardak|300
+N630000	Schwarztee	Black tea	Siyah çay	tee,schwarztee,tea,çay,cay	1 Tasse|1 cup|1 bardak|200
+N610100	Grüntee	Green tea	Yeşil çay	grüntee,grüner tee,green tea,yeşil çay	1 Tasse|1 cup|1 bardak|200
+N110000	Wasser	Water	Su	wasser,water,su	1 Glas|1 glass|1 bardak|250
+F603600	Orangensaft	Orange juice	Portakal suyu	orangensaft,o-saft,orange juice,portakal suyu	1 Glas|1 glass|1 bardak|200
+F110600	Apfelsaft	Apple juice	Elma suyu	apfelsaft,apple juice,elma suyu	1 Glas|1 glass|1 bardak|200
+N330000	Cola	Cola	Kola	cola,coke,kola	1 Glas|1 glass|1 bardak|250;1 Dose|1 can|1 kutu|330
+N311000	Limonade zuckerfrei	Lemonade, sugar-free	Şekersiz gazoz	cola zero,light,zuckerfrei,diet soda,şekersiz	1 Dose|1 can|1 kutu|330
+P163000	Bier (Pils)	Beer (pilsner)	Bira (pilsner)	bier,pils,beer,bira	1 Flasche|1 bottle|1 şişe|330;1 Glas (0,5 l)|1 pint (0.5 l)|1 bardak (0,5 l)|500
+Y9A1070	Lahmacun	Lahmacun	Lahmacun	lahmacun,türkische pizza	1 Stück|1 piece|1 adet|150
+Y921062	Döner Kebab (Rind/Kalb)	Doner kebab (beef/veal)	Döner (dana)	döner,döner kebab,doner,kebab	1 Stück|1 piece|1 adet|400
+Y921162	Döner Kebab (Hähnchen)	Doner kebab (chicken)	Tavuk döner	döner hähnchen,chicken doner,tavuk döner	1 Stück|1 piece|1 adet|400
+Y9A1050	Falafel	Falafel	Falafel	falafel	1 Stück|1 piece|1 adet|20
+Y911060	Hamburger	Hamburger	Hamburger	burger,hamburger	1 Stück|1 piece|1 adet|200
+X912233	Pizza (Käse)	Pizza (cheese)	Peynirli pizza	pizza	1 Stück (Achtel)|1 slice (eighth)|1 dilim|90;1 ganze Pizza|1 whole pizza|1 bütün pizza|450
+Y943032	Currywurst	Currywurst	Currywurst	currywurst	1 Portion|1 serving|1 porsiyon|180

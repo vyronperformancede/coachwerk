@@ -7,6 +7,7 @@ import { requireClient } from "@/server/auth";
 import { loadRecipeRefs, toFoodRef, type ItemRef } from "@/server/nutrition";
 import { getLocale } from "@/i18n/server";
 import { offProductByBarcode, offSearch } from "@/server/open-food-facts";
+import { importBaseFood, searchBaseFoods } from "@/server/base-foods";
 import type { OffFood } from "@/lib/nutrition/open-food-facts";
 import { nutrientsFor } from "@/lib/nutrition/calc";
 import { rateLimit } from "@/lib/rate-limit";
@@ -44,11 +45,25 @@ export async function searchClientItemsAction(query: string): Promise<ItemRef[]>
   let foods = supabase.from("foods").select(FOOD_COLS).eq("organization_id", membership.organizationId).is("archived_at", null)
     .or(`owner_client_id.is.null,owner_client_id.eq.${clientId}`);
   foods = /^[0-9]{6,14}$/.test(q) ? foods.eq("barcode", q) : foods.or(`name.ilike.%${q}%,brand.ilike.%${q}%`);
-  const [{ data: f }, { data: r }] = await Promise.all([
+  const [{ data: f }, { data: r }, base] = await Promise.all([
     foods.order("name").limit(30),
     supabase.from("recipes").select("id").eq("organization_id", membership.organizationId).is("archived_at", null).ilike("name", `%${q}%`).limit(10),
+    searchBaseFoods(q, await getLocale()),
   ]);
-  return [...(await loadRecipeRefs((r ?? []).map((x) => x.id))).values(), ...(f ?? []).map(toFoodRef)];
+  const own = (f ?? []).map(toFoodRef);
+  const ownNames = new Set(own.map((o) => o.name.toLowerCase()));
+  return [...(await loadRecipeRefs((r ?? []).map((x) => x.id))).values(), ...own, ...base.filter((b) => !ownNames.has(b.name.toLowerCase()))];
+}
+
+/** Grunddatenbank-Treffer als eigenes Lebensmittel übernehmen (bzw. vorhandene Übernahme nutzen). */
+export async function resolveBaseFoodClientAction(baseId: string): Promise<{ ok: true; item: ItemRef } | { ok: false; error: string }> {
+  const { membership, clientId, user } = await requireClient();
+  if (!rateLimit(`basefood:${user.id}`, 60, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const id = await importBaseFood(baseId, { organizationId: membership.organizationId, ownerClientId: clientId, userId: user.id, locale: await getLocale() });
+  if (!id) return { ok: false, error: "errors.generic" };
+  const supabase = await createClient();
+  const { data: food } = await supabase.from("foods").select(FOOD_COLS).eq("id", id).single();
+  return food ? { ok: true, item: toFoodRef(food) } : { ok: false, error: "errors.generic" };
 }
 
 /**

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
-import { Globe, ScanBarcode, Star, X } from "lucide-react";
+import { Globe, Plus, ScanBarcode, Star, X } from "lucide-react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,7 @@ import { initialState } from "@/lib/action-state";
 import { itemNutrients, type ItemRef } from "@/lib/nutrition/plan";
 import type { MealSlot } from "@/lib/validation/nutrition";
 import type { OffFood } from "@/lib/nutrition/open-food-facts";
-import { createOwnFoodAction, lookupBarcodeAction, searchClientItemsAction, searchOffClientAction } from "./actions";
+import { createOwnFoodAction, lookupBarcodeAction, resolveBaseFoodClientAction, searchClientItemsAction, searchOffClientAction } from "./actions";
 
 type Mode = "search" | "scan" | "own";
 
@@ -51,6 +51,17 @@ export function AddEntryDialog({ open, slot, onClose, onAdd, hideCalories, favor
   }, [q, open, mode, selected]);
 
   const choose = (item: ItemRef) => {
+    if (item.kind === "food" && item.base_id) {
+      const baseId = item.base_id;
+      start(async () => {
+        setMsg(null);
+        try {
+          const r = await resolveBaseFoodClientAction(baseId);
+          if (r.ok) choose(r.item); else setMsg(r.error);
+        } catch { setMsg("diary.offline"); }
+      });
+      return;
+    }
     setSelected(item);
     setMsg(null);
     if (item.kind === "recipe") { setUnit("serving"); setAmount("1"); }
@@ -121,7 +132,7 @@ export function AddEntryDialog({ open, slot, onClose, onAdd, hideCalories, favor
               {!hideCalories && `${preview.kcal ?? t("nutrition.unknown")} kcal · `}P {preview.protein_g ?? "?"} g · KH {preview.carbs_g ?? "?"} g · F {preview.fat_g ?? "?"} g
             </p>
           )}
-          {selected.kind === "food" && selected.source === "open_food_facts" && <p className="text-xs text-fg-3">{t("nutrition.offAttribution")}</p>}
+          {selected.kind === "food" && (selected.source === "open_food_facts" || selected.source === "bls") && <p className="text-xs text-fg-3">{t("nutrition.offAttribution")}</p>}
           <div className="flex justify-between gap-2">
             <Button variant="ghost" onClick={() => setSelected(null)}>{t("common.back")}</Button>
             <Button type="submit" disabled={!(amountNum > 0)}>{t("diary.add")}</Button>
@@ -148,8 +159,11 @@ export function AddEntryDialog({ open, slot, onClose, onAdd, hideCalories, favor
               <ul className="max-h-[50vh] overflow-y-auto" aria-busy={pending}>
                 {!pending && hits.length === 0 && !term && <li className="p-3 text-sm text-fg-3">{t("diary.emptyStart")}</li>}
                 {!pending && hits.length === 0 && term && offHits === null && <li className="p-3 text-sm text-fg-3">{t("diary.noOwnFoods")}</li>}
-                {hits.map((h) => (
+                {hits.map((h, i) => (
                   <li key={`${h.kind}-${h.id}`}>
+                    {h.kind === "food" && h.base_id && !(hits[i - 1]?.kind === "food" && (hits[i - 1] as typeof h).base_id) && (
+                      <p className="px-3 pb-1 pt-3 text-xs font-medium uppercase tracking-wide text-fg-3">{t("nutrition.baseSection")}</p>
+                    )}
                     <button type="button" onClick={() => choose(h)} className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg px-3 text-left hover:bg-surface-2">
                       <span>
                         <span className="block text-sm">{h.name}</span>
@@ -159,6 +173,9 @@ export function AddEntryDialog({ open, slot, onClose, onAdd, hideCalories, favor
                         </span>
                       </span>
                       {h.kind === "food" && favorites.has(h.id) && <Star className="size-4 fill-gold text-gold" aria-label={t("diary.favorites")} />}
+                      {h.kind === "food" && h.base_id && (
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold text-on-gold" aria-hidden><Plus className="size-4" /></span>
+                      )}
                     </button>
                   </li>
                 ))}
@@ -180,7 +197,7 @@ export function AddEntryDialog({ open, slot, onClose, onAdd, hideCalories, favor
               {(isBarcode || term.length >= 2) && offHits === null && (
                 <Button type="button" variant={hits.length === 0 ? "primary" : "secondary"} className="w-full" loading={pending} onClick={searchDb}>
                   {isBarcode ? <ScanBarcode className="size-4" aria-hidden /> : <Globe className="size-4" aria-hidden />}
-                  {isBarcode ? t("diary.barcodeLookup") : t("diary.searchDb", { q: term })}
+                  {isBarcode ? t("diary.barcodeLookup") : t("diary.searchDb")}
                 </Button>
               )}
               {offHits !== null && <p className="text-xs text-fg-3">{t("nutrition.offAttribution")}</p>}
