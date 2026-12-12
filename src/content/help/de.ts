@@ -269,7 +269,7 @@ export const helpDe: HelpTexts = {
         "Wochenberichte und Leistungstests: Rückblicke und Tests von deinem Coach.",
         "Kalender: Termine ansehen und, wenn angeboten, selbst buchen.",
         "Dokumente und Kurse: Anleitungen, Videos und Lernprogramme.",
-        "Gruppen, Community und Challenges: gemeinsam mit anderen Kunden.",
+        "Gruppen, Community und Challenges: gemeinsam mit anderen Kunden. In der Community kannst du auch Fotos und Videos teilen.",
         "Vertrag und Zahlungen: deine Vereinbarung und deine Rechnungen.",
       ],
       tips: ["Du siehst nur Bereiche, die dein Coach nutzt."],
@@ -569,6 +569,21 @@ export const helpDe: HelpTexts = {
         "Unter „Einstellungen & Bausteine“ speicherst du Texte, die du oft schreibst.",
       ],
     },
+    "rundnachrichten": {
+      title: "Rundnachrichten",
+      summary: "Eine Nachricht an alle Kunden oder eine Gruppe, sofort oder geplant.",
+      steps: [
+        "Öffne „Nachrichten“ und tippe auf „Rundnachricht“.",
+        "Schreib deine Nachricht. Mit dem Platzhalter für den Vornamen (Hinweis unter dem Feld) sprichst du jeden Kunden persönlich an.",
+        "Wähle die Empfänger: alle deine Kunden oder eine Gruppe.",
+        "Wähle „Sofort senden“ oder „Zeitgesteuert“ mit Datum und Uhrzeit.",
+        "Im Verlauf siehst du, wie viele Kunden die Nachricht bekommen haben. Geplante Nachrichten kannst du abbrechen.",
+      ],
+      tips: [
+        "Jeder Kunde bekommt die Nachricht als Einzelnachricht in seinem Chat und sieht keine anderen Empfänger.",
+        "Es erhalten nur Kunden mit App-Zugang, die du betreust.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videos und Videoanalyse",
       summary: "Technik prüfen mit Zeichnungen, Winkeln und Sprachkommentar.",
@@ -586,10 +601,11 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Community“ und lege Bereiche mit Regeln an.",
         "Kunden posten, kommentieren und stimmen in Umfragen ab. Du kannst moderieren.",
+        "Mit „Fotos oder Videos hinzufügen“ hängst du bis zu 4 Bilder oder Videos an einen Beitrag. Kunden können das auch.",
         "Öffne „Challenges“ und tippe auf „Neue Challenge“, zum Beispiel Schritte oder Trainings.",
         "Kunden sehen eine anonyme Rangliste und bekommen Abzeichen.",
       ],
-      tips: ["Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich."],
+      tips: ["Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich.", "Blendest du einen Beitrag aus, sind auch seine Fotos und Videos für andere unsichtbar."],
     },
     "aufgaben-und-bibliothek": {
       title: "Aufgaben und Bibliothek",

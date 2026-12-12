@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { ArrowRight, Camera, CalendarCheck, Check, Dumbbell, LineChart, ListTodo, Lock, Salad, UserSearch, Users } from "lucide-react";
+import { ArrowRight, Camera, CalendarCheck, Check, Dumbbell, LineChart, ListTodo, Lock, Megaphone, Salad, UserSearch, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -26,6 +26,7 @@ const FEATURES = [
   { key: "progress", Icon: LineChart },
   { key: "nutrition", Icon: Salad },
   { key: "privacy", Icon: Lock },
+  { key: "communication", Icon: Megaphone },
 ] as const;
 
 /** Funktionen für Selbst-Tracker, jeweils mit dem kleinsten Nutzer-Abo, das sie enthält (siehe Preisseite). */
@@ -39,7 +40,7 @@ const SELF_FEATURES = [
 ] as const;
 
 /** Funktionen mit Kurzvideo (public/videos/funktionen/<sprache>/<weg>-<funktion>.mp4, erzeugt mit scripts/videos). */
-const VIDEOS = new Set(["coach-clients", "coach-training", "coach-checkins", "coach-progress", "coach-nutrition", "coach-privacy",
+const VIDEOS = new Set(["coach-clients", "coach-training", "coach-checkins", "coach-progress", "coach-nutrition", "coach-privacy", "coach-communication",
   "self-training", "self-progress", "self-habits", "self-nutrition", "self-coachFinder"]);
 
 const AUDIENCES = [

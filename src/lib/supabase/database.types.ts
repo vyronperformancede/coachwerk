@@ -1371,6 +1371,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"community_media": {
+                  Row: {
+                    "created_at": string,"detached_at": string | null,"height": number | null,"id": string,"kind": string,"mime_type": string,"organization_id": string,"path": string,"position": number,"post_id": string | null,"size_bytes": number,"space_id": string,"status": string,"uploaded_by": string | null,"width": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"detached_at"?: string | null,"height"?: number | null,"id": string,"kind": string,"mime_type": string,"organization_id": string,"path": string,"position"?: number,"post_id"?: string | null,"size_bytes": number,"space_id": string,"status"?: string,"uploaded_by"?: string | null,"width"?: number | null
+                  }
+                  Update: {
+                    "created_at"?: string,"detached_at"?: string | null,"height"?: number | null,"id"?: string,"kind"?: string,"mime_type"?: string,"organization_id"?: string,"path"?: string,"position"?: number,"post_id"?: string | null,"size_bytes"?: number,"space_id"?: string,"status"?: string,"uploaded_by"?: string | null,"width"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_media_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_media_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "community_posts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_media_space_id_fkey"
+      columns: ["space_id"]
+isOneToOne: false
+      referencedRelation: "community_spaces"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"community_poll_votes": {
                   Row: {
                     "created_at": string,"option_idx": number,"organization_id": string,"poll_id": string,"user_id": string
@@ -2971,6 +3003,32 @@ isOneToOne: false
       referencedColumns: ["key"]
     }
                   ]
+                },"message_broadcasts": {
+                  Row: {
+                    "audience": string,"body": string,"created_at": string,"created_by": string,"group_id": string | null,"id": string,"organization_id": string,"recipient_count": number,"scheduled_at": string,"sent_at": string | null,"skipped_count": number,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "audience": string,"body": string,"created_at"?: string,"created_by": string,"group_id"?: string | null,"id"?: string,"organization_id": string,"recipient_count"?: number,"scheduled_at"?: string,"sent_at"?: string | null,"skipped_count"?: number,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "audience"?: string,"body"?: string,"created_at"?: string,"created_by"?: string,"group_id"?: string | null,"id"?: string,"organization_id"?: string,"recipient_count"?: number,"scheduled_at"?: string,"sent_at"?: string | null,"skipped_count"?: number,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "message_broadcasts_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "client_groups"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "message_broadcasts_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"message_snippets": {
                   Row: {
                     "body": string,"created_at": string,"id": string,"organization_id": string,"owner_id": string | null,"title": string,"updated_at": string
@@ -2993,17 +3051,23 @@ isOneToOne: false
                   ]
                 },"messages": {
                   Row: {
-                    "body": string | null,"conversation_id": string,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"file_id": string | null,"id": string,"kind": Database["public"]['Enums']["message_kind"],"link_id": string | null,"link_type": Database["public"]['Enums']["message_link_type"] | null,"organization_id": string,"reply_to_id": string | null,"sender_id": string | null,"system_key": string | null
+                    "body": string | null,"broadcast_id": string | null,"conversation_id": string,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"file_id": string | null,"id": string,"kind": Database["public"]['Enums']["message_kind"],"link_id": string | null,"link_type": Database["public"]['Enums']["message_link_type"] | null,"organization_id": string,"reply_to_id": string | null,"sender_id": string | null,"system_key": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "body"?: string | null,"conversation_id": string,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"file_id"?: string | null,"id": string,"kind"?: Database["public"]['Enums']["message_kind"],"link_id"?: string | null,"link_type"?: Database["public"]['Enums']["message_link_type"] | null,"organization_id": string,"reply_to_id"?: string | null,"sender_id"?: string | null,"system_key"?: string | null
+                    "body"?: string | null,"broadcast_id"?: string | null,"conversation_id": string,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"file_id"?: string | null,"id": string,"kind"?: Database["public"]['Enums']["message_kind"],"link_id"?: string | null,"link_type"?: Database["public"]['Enums']["message_link_type"] | null,"organization_id": string,"reply_to_id"?: string | null,"sender_id"?: string | null,"system_key"?: string | null
                   }
                   Update: {
-                    "body"?: string | null,"conversation_id"?: string,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"file_id"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["message_kind"],"link_id"?: string | null,"link_type"?: Database["public"]['Enums']["message_link_type"] | null,"organization_id"?: string,"reply_to_id"?: string | null,"sender_id"?: string | null,"system_key"?: string | null
+                    "body"?: string | null,"broadcast_id"?: string | null,"conversation_id"?: string,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"file_id"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["message_kind"],"link_id"?: string | null,"link_type"?: Database["public"]['Enums']["message_link_type"] | null,"organization_id"?: string,"reply_to_id"?: string | null,"sender_id"?: string | null,"system_key"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "messages_broadcast_id_fkey"
+      columns: ["broadcast_id"]
+isOneToOne: false
+      referencedRelation: "message_broadcasts"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "messages_conversation_id_fkey"
       columns: ["conversation_id"]
 isOneToOne: false
@@ -4931,6 +4995,12 @@ isOneToOne: false
               "display_name": string,"user_id": string
             }[]
                            },
+"broadcast_recipient_count":
+{ Args: { "p_audience": string,"p_group": string,"p_org": string }; Returns: number
+                           },
+"cancel_broadcast":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "cancel_class_booking":
 { Args: { "p_class": string }; Returns: undefined
                            },
@@ -4958,6 +5028,11 @@ isOneToOne: false
 "claim_push_outbox":
 { Args: { "p_limit"?: number }; Returns: {
               "category": string,"id": string,"link": string,"locale": string,"subscriptions": Json,"user_id": string
+            }[]
+                           },
+"claim_stale_community_media":
+{ Args: { "p_limit"?: number }; Returns: {
+              "path": string
             }[]
                            },
 "claim_stale_pending_files":
@@ -5040,6 +5115,9 @@ isOneToOne: false
 { Args: { "p_course": string }; Returns: {
               "completed": boolean,"is_quiz": boolean,"lesson_id": string,"lesson_position": number,"lesson_title": string,"module_id": string,"module_position": number,"module_title": string,"unlock_at": string,"unlocked": boolean
             }[]
+                           },
+"create_broadcast":
+{ Args: { "p_audience": string,"p_body": string,"p_group": string,"p_org": string,"p_scheduled_at": string }; Returns: string
                            },
 "create_checkin_token":
 { Args: { "p_hash": string,"p_org": string }; Returns: string
@@ -5254,6 +5332,9 @@ isOneToOne: false
                            },
 "process_contract_lifecycle":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"process_due_broadcasts":
+{ Args: { "p_limit"?: number }; Returns: number
                            },
 "program_version_on":
 { Args: { "p_date": string,"p_program": string }; Returns: string

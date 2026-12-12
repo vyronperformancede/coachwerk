@@ -46,6 +46,14 @@ export const CLIPS = [
     { tap: true, nav: true, from: "/app/datenschutz", target: 'aside a[href="/app/team"]' }, { wait: 900 },
     { scroll: 400, ms: 2000 },
   ] },
+  { id: "coach-communication", feature: "communication", as: "coach", device: "desktop", start: "/app/nachrichten", steps: [
+    { hover: true, target: 'a[href="/app/nachrichten/rundnachrichten"]' }, { wait: 300 },
+    { tap: true, nav: true, from: "/app/nachrichten", target: 'a[href="/app/nachrichten/rundnachrichten"]' }, { wait: 800 },
+    { hover: true, target: 'main select[name="audience"]' }, { wait: 500 },
+    { scroll: 480, ms: 2000 }, { wait: 700 },
+    { go: "/app/community/{space}" }, { wait: 500 },
+    { scroll: 620, ms: 2600 }, { wait: 900 }, { scroll: 560, ms: 2200 },
+  ] },
   // ---- Selbst-Tracker (Smartphone) ----
   { id: "self-training", feature: "training", as: "self", device: "mobile", start: "/kunde/training", steps: [
     { scroll: 240, ms: 1400 }, { wait: 300 },

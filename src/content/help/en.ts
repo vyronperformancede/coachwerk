@@ -265,7 +265,7 @@ export const helpEn: HelpTexts = {
         "Weekly reports and assessments: reviews and tests from your coach.",
         "Calendar: see appointments and, if offered, book them yourself.",
         "Documents and courses: guides, videos and learning programs.",
-        "Groups, community and challenges: together with other clients.",
+        "Groups, community and challenges: together with other clients. In the community you can also share photos and videos.",
         "Contract and payments: your agreement and your invoices.",
       ],
       tips: ["You only see areas your coach uses."],
@@ -564,6 +564,21 @@ export const helpEn: HelpTexts = {
         "Under “Settings & snippets” you save texts you write often.",
       ],
     },
+    "rundnachrichten": {
+      title: "Broadcasts",
+      summary: "One message to all clients or a group, right away or scheduled.",
+      steps: [
+        "Open “Messages” and tap “Broadcast”.",
+        "Write your message. With the first-name placeholder (see the hint below the field) you address every client personally.",
+        "Choose the recipients: all your clients or one group.",
+        "Choose “Send now” or “Scheduled” with date and time.",
+        "The history shows how many clients received the message. You can cancel scheduled messages.",
+      ],
+      tips: [
+        "Every client receives the message as a private message in their chat and never sees other recipients.",
+        "Only clients with app access that you coach receive it.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videos and video analysis",
       summary: "Check technique with drawings, angles and voice comments.",
@@ -581,10 +596,11 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Community” and create spaces with rules.",
         "Clients post, comment and vote in polls. You can moderate.",
+        "With “Add photos or videos” you attach up to 4 images or videos to a post. Clients can do this too.",
         "Open “Challenges” and tap “New challenge”, for example steps or workouts.",
         "Clients see an anonymous leaderboard and earn badges.",
       ],
-      tips: ["Challenges about weight loss or calories are not possible on purpose."],
+      tips: ["Challenges about weight loss or calories are not possible on purpose.", "If you hide a post, its photos and videos are hidden from others too."],
     },
     "aufgaben-und-bibliothek": {
       title: "Tasks and library",
