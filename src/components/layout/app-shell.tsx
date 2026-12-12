@@ -256,7 +256,7 @@ export function AppShell({
       </a>
       <aside className="hidden print:!hidden border-r border-line bg-bg-2 lg:sticky lg:top-0 lg:block lg:h-dvh">{sidebar}</aside>
 
-      <header className="print:!hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-bg/95 px-4 backdrop-blur lg:hidden">
+      <header className="print:!hidden sticky top-0 z-30 box-content flex h-14 items-center justify-between border-b border-line bg-bg/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
         <Logo compact />
         <span className="flex items-center gap-1">
         <HelpLink pathname={pathname} />
@@ -271,8 +271,8 @@ export function AppShell({
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" id="mobile-nav">
           <button type="button" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} aria-label={t("common.closeMenu")} />
-          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-line bg-bg-2">
-            <button type="button" onClick={() => setOpen(false)} className="absolute right-2 top-3 flex size-11 items-center justify-center text-fg-2">
+          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto border-r border-line bg-bg-2 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+            <button type="button" onClick={() => setOpen(false)} className="absolute right-2 top-[calc(0.75rem+env(safe-area-inset-top))] flex size-11 items-center justify-center text-fg-2">
               <X className="size-5" aria-hidden />
               <span className="sr-only">{t("common.closeMenu")}</span>
             </button>
