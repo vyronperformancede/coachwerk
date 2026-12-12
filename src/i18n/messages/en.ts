@@ -457,6 +457,7 @@ export const en: Messages = {
     video: "Record technique video", videoSoon: "Video upload arrives with the file module.",
   },
   nutrition: {
+    abbr: { protein: "P", carbs: "C", fat: "F" },
     title: "Nutrition", subtitle: "Nutrition plans, foods and recipes.", plans: "Plans", templates: "Templates",
     clientPlans: "Individual client plans", newPlan: "New nutrition plan", newTemplate: "New template", emptyPlans: "No nutrition plans yet",
     emptyPlansText: "Create a plan with day types, meals and targets.", foods: "Foods", recipes: "Recipes",

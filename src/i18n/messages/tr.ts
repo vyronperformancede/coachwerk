@@ -461,6 +461,7 @@ export const tr: Messages = {
     video: "Teknik videosu kaydet", videoSoon: "Video yükleme dosya modülüyle gelecek.",
   },
   nutrition: {
+    abbr: { protein: "P", carbs: "K", fat: "Y" },
     title: "Beslenme", subtitle: "Beslenme planları, besinler ve tarifler.", plans: "Planlar", templates: "Şablonlar",
     clientPlans: "Bireysel danışan planları", newPlan: "Yeni beslenme planı", newTemplate: "Yeni şablon", emptyPlans: "Henüz beslenme planı yok",
     emptyPlansText: "Gün türleri, öğünler ve hedeflerle bir plan oluştur.", foods: "Besinler", recipes: "Tarifler",

@@ -795,6 +795,7 @@ export const de = {
     videoSoon: "Video-Upload folgt mit dem Datei-Modul.",
   },
   nutrition: {
+    abbr: { protein: "P", carbs: "KH", fat: "F" },
     title: "Ernährung",
     subtitle: "Ernährungspläne, Lebensmittel und Rezepte.",
     plans: "Pläne",

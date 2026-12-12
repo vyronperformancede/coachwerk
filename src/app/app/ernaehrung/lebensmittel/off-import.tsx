@@ -46,7 +46,7 @@ export function OffImport() {
             <li key={f.barcode} className="flex items-center justify-between gap-3 py-2 text-sm">
               <span>
                 <span className="block font-medium">{f.name}{f.brand ? ` · ${f.brand}` : ""}</span>
-                <span className="block text-xs text-fg-3">{t("nutrition.per100", { unit: f.unit })}: {fmt(f.kcal)} kcal · P {fmt(f.protein_g)} · KH {fmt(f.carbs_g)} · F {fmt(f.fat_g)}</span>
+                <span className="block text-xs text-fg-3">{t("nutrition.per100", { unit: f.unit })}: {fmt(f.kcal)} kcal · {t("nutrition.abbr.protein")} {fmt(f.protein_g)} · {t("nutrition.abbr.carbs")} {fmt(f.carbs_g)} · {t("nutrition.abbr.fat")} {fmt(f.fat_g)}</span>
               </span>
               <Button size="sm" variant="secondary" disabled={pending} onClick={() => start(async () => {
                 const r = await importOffFoodAction(f.barcode);
