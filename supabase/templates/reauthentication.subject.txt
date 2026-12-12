@@ -1,0 +1,1 @@
+{{ $l := printf "%v" .Data.locale }}{{ if eq $l "en" }}Your verification code – A-I-1 by VYRON{{ else if eq $l "tr" }}Doğrulama kodun – A-I-1 by VYRON{{ else }}Dein Bestätigungscode – A-I-1 by VYRON{{ end }}

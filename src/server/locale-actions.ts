@@ -5,6 +5,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { getSessionUser } from "@/server/auth";
 import { LOCALE_COOKIE, locales } from "@/i18n/config";
+import { syncAuthLocale } from "@/server/auth-locale";
 
 const cookieOpts = { httpOnly: false, sameSite: "lax" as const, path: "/", maxAge: 60 * 60 * 24 * 365 };
 
@@ -21,6 +22,7 @@ export async function setLocaleAction(locale: string): Promise<{ ok: boolean }> 
   if (user) {
     const supabase = await createClient();
     await supabase.from("profiles").update({ locale: parsed.data }).eq("id", user.id);
+    await syncAuthLocale(supabase, parsed.data, user.user_metadata?.locale);
   }
   revalidatePath("/", "layout");
   return { ok: true };

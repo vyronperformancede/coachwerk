@@ -1,0 +1,1 @@
+{{ $l := printf "%v" .Data.locale }}{{ if eq $l "en" }}Confirm your email address – A-I-1 by VYRON{{ else if eq $l "tr" }}E-posta adresini onayla – A-I-1 by VYRON{{ else }}Bestätige deine E-Mail-Adresse – A-I-1 by VYRON{{ end }}
