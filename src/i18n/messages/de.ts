@@ -2743,7 +2743,7 @@ export const de = {
     appTitle: "App und Gerät",
   },
   site: {
-    nav: { main: "Hauptnavigation", product: "Produkt", company: "Unternehmen", features: "Funktionen", pricing: "Preise", faq: "FAQ", help: "Hilfe", about: "Über uns", contact: "Kontakt", changelog: "Neuerungen", status: "Systemstatus", audiences: "Für wen", menu: "Menü", cancel: "Verträge kündigen", withdrawal: "Widerruf" },
+    nav: { main: "Hauptnavigation", product: "Produkt", company: "Unternehmen", features: "Funktionen", pricing: "Preise", faq: "FAQ", help: "Hilfe", about: "Über uns", contact: "Kontakt", changelog: "Neuerungen", status: "Systemstatus", audiences: "Für wen", menu: "Menü", cancel: "Verträge kündigen", withdrawal: "Widerruf", language: "Sprache wählen" },
     meta: {
       home: { title: "Coaching-Software für Online-Coaches und Personal Trainer", description: "Kundenverwaltung, Trainings- und Ernährungspläne, Check-ins, Fortschritt, Nachrichten und Termine – die All-in-One-Coaching-Plattform von VYRON." },
       features: { title: "Funktionen", description: "Alle Module im Überblick: CRM, Trainingsplanung, Workout-Tracker, Ernährung, Check-ins, Fortschritt, Nachrichten, Kalender, Verträge, Automatisierungen und mehr." },
