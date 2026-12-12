@@ -6,7 +6,7 @@ Stand: {{effectiveDate}}
 Dieser Vertrag nach Art. 28 Abs. 3 DSGVO gilt zwischen dem Kunden, der {{product}} nutzt („Verantwortlicher“), und {{name}}, {{address}} („Auftragsverarbeiter“). Er wird mit Abschluss des Nutzungsvertrags nach den AGB ({{domain}}/agb) vereinbart und gilt für dessen Dauer sowie bis zur vollständigen Löschung der Daten.
 
 ## 1. Gegenstand, Art und Zweck
-Der Auftragsverarbeiter stellt dem Verantwortlichen die Software {{product}} zur Verfügung und verarbeitet dabei personenbezogene Daten ausschließlich, um die Software zu betreiben: Speichern, Anzeigen, Übermitteln an berechtigte Nutzer, Sichern, Versenden von Benachrichtigungen, Erstellen von Exporten und Löschen. Hat der Verantwortliche den optionalen KI-Assistenten aktiviert, gehört dazu auch das Erstellen von Entwürfen (Zusammenfassungen und Antwortvorschläge zu Check-ins), die der Verantwortliche vor jeder Verwendung selbst prüft.
+Der Auftragsverarbeiter stellt dem Verantwortlichen die Software {{product}} zur Verfügung und verarbeitet dabei personenbezogene Daten ausschließlich, um die Software zu betreiben: Speichern, Anzeigen, Übermitteln an berechtigte Nutzer, Sichern, Versenden von Benachrichtigungen, Erstellen von Exporten und Löschen. Hat der Verantwortliche den optionalen KI-Assistenten aktiviert, gehört dazu auch das Erstellen von Vorschlägen (Zusammenfassungen und Antwortvorschläge zu Check-ins), die der Verantwortliche vor jeder Verwendung selbst prüft.
 
 ## 2. Art der Daten
 - Stammdaten der Endnutzer (Name, E-Mail-Adresse, Telefonnummer, Geburtsdatum, Anschrift)
@@ -36,7 +36,7 @@ Der Auftragsverarbeiter setzt nur Personen ein, die zur Vertraulichkeit verpflic
 - Protokollierung sicherheitsrelevanter Vorgänge ohne Inhalte; keine sensiblen Daten in Protokollen, URLs oder Benachrichtigungstexten
 - Regelmäßige Datensicherung durch den Datenbankanbieter
 - Automatische Löschfristen für Betriebsdaten; Export- und Löschfunktionen für Betroffenenrechte
-- Hosting ausschließlich in Rechenzentren in der EU (Frankfurt am Main); ausgenommen ist die Erstellung von Entwürfen durch den optionalen KI-Assistenten (siehe Ziffern 7 und 8)
+- Hosting ausschließlich in Rechenzentren in der EU (Frankfurt am Main); ausgenommen ist die Erstellung von Vorschlägen durch den optionalen KI-Assistenten (siehe Ziffern 7 und 8)
 - KI-Assistent: standardmäßig ausgeschaltet; Nutzung nur nach Aktivierung durch den Verantwortlichen und ausdrücklicher Einwilligung der jeweiligen Kundin bzw. des jeweiligen Kunden; Namen, E-Mail-Adressen, Telefonnummern und Links werden vor der Übermittlung durch Platzhalter ersetzt; Fotos, Videos und Dateien werden nicht übermittelt; keine automatische Versendung von Inhalten; monatliches Nutzungskontingent
 Der Auftragsverarbeiter darf die Maßnahmen weiterentwickeln, sofern das Schutzniveau nicht unterschritten wird.
 
@@ -46,12 +46,12 @@ Der Verantwortliche genehmigt die folgenden Unterauftragsverarbeiter:
 - Vercel Inc., USA – Hosting der Anwendung; Serverfunktionen in Frankfurt am Main (EU)
 - Stripe Payments Europe Ltd., Irland – Zahlungsabwicklung, soweit der Verantwortliche Zahlungsfunktionen nutzt
 - Alfahosting GmbH, Halle (Saale), Deutschland – Versand von E-Mails
-- Anthropic Ireland, Limited, Dublin, Irland, mit Anthropic PBC, USA – Erstellung von Entwürfen durch den KI-Assistenten (Sprachmodell Claude), nur soweit der Verantwortliche den KI-Assistenten aktiviert und die jeweilige Kundin bzw. der jeweilige Kunde eingewilligt hat; Verarbeitung auch in den USA; keine Verwendung der Daten zum Training; Löschung der Ein- und Ausgaben beim Anbieter in der Regel innerhalb von 30 Tagen
+- Anthropic Ireland, Limited, Dublin, Irland, mit Anthropic PBC, USA – Erstellung von Vorschlägen durch den KI-Assistenten (Sprachmodell Claude), nur soweit der Verantwortliche den KI-Assistenten aktiviert und die jeweilige Kundin bzw. der jeweilige Kunde eingewilligt hat; Verarbeitung auch in den USA; keine Verwendung der Daten zum Training; Löschung der Ein- und Ausgaben beim Anbieter in der Regel innerhalb von 30 Tagen
 Für Push-Benachrichtigungen werden verschlüsselte, inhaltsneutrale Nachrichten über den Push-Dienst des jeweiligen Browser-Herstellers zugestellt.
 Der Auftragsverarbeiter informiert den Verantwortlichen mindestens vier Wochen vorher in Textform über die Hinzuziehung oder den Austausch eines Unterauftragsverarbeiters. Der Verantwortliche kann aus wichtigem datenschutzrechtlichem Grund widersprechen; kommt keine Einigung zustande, kann er den Vertrag zum Zeitpunkt der Änderung kündigen. Der Auftragsverarbeiter verpflichtet Unterauftragsverarbeiter vertraglich auf ein gleichwertiges Datenschutzniveau.
 
 ## 8. Übermittlung in Drittländer
-Die Daten werden in der EU gespeichert. Bei Nutzung des optionalen KI-Assistenten werden die für einen Entwurf nötigen, um Namen und Kontaktdaten bereinigten Check-in- und Verlaufsdaten zur Verarbeitung an Anthropic übermittelt; die Verarbeitung kann in den USA stattfinden, weil der Anbieter keine Verarbeitung ausschließlich in der EU anbietet. Soweit Unterauftragsverarbeiter mit Sitz in den USA auf Daten zugreifen können, erfolgt dies auf Grundlage des EU-US Data Privacy Framework, soweit der Anbieter zertifiziert ist, und im Übrigen auf Grundlage der Standardvertragsklauseln der EU-Kommission.
+Die Daten werden in der EU gespeichert. Bei Nutzung des optionalen KI-Assistenten werden die für einen Vorschlag nötigen, um Namen und Kontaktdaten bereinigten Check-in- und Verlaufsdaten zur Verarbeitung an Anthropic übermittelt; die Verarbeitung kann in den USA stattfinden, weil der Anbieter keine Verarbeitung ausschließlich in der EU anbietet. Soweit Unterauftragsverarbeiter mit Sitz in den USA auf Daten zugreifen können, erfolgt dies auf Grundlage des EU-US Data Privacy Framework, soweit der Anbieter zertifiziert ist, und im Übrigen auf Grundlage der Standardvertragsklauseln der EU-Kommission.
 
 ## 9. Unterstützung des Verantwortlichen
 Der Auftragsverarbeiter unterstützt den Verantwortlichen mit geeigneten Maßnahmen bei der Erfüllung der Betroffenenrechte (insbesondere durch die Export- und Löschfunktionen der Software), bei der Sicherheit der Verarbeitung, bei Meldungen von Datenschutzverletzungen, bei Datenschutz-Folgenabschätzungen und bei vorherigen Konsultationen (Art. 32 bis 36 DSGVO). Wenden sich Betroffene direkt an den Auftragsverarbeiter, leitet er die Anfrage an den Verantwortlichen weiter.
