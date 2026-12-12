@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { unsubscribePushBeforeLogout } from "@/components/pwa/push-toggle";
-import { ArrowLeft, BarChart3, Building2, Lock, ScrollText, Bell, BookOpen, Workflow, CreditCard, Wallet, FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, LifeBuoy, TrendingUp, UserPlus, Users, UsersRound, X, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox } from "lucide-react";
+import { ArrowLeft, BarChart3, Building2, Lock, ScrollText, Bell, BookOpen, Workflow, CreditCard, Wallet, FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, LifeBuoy, TrendingUp, UserPlus, Users, UsersRound, X, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox, Gift } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/feedback";
@@ -12,7 +12,7 @@ import type { NavItem } from "./nav-config";
 import type { MessageKey } from "@/i18n/translate";
 import { brand } from "@/config/brand";
 
-export const navIcons = { ArrowLeft, BarChart3, Building2, Lock, ScrollText, BookOpen, CreditCard, Wallet, Workflow, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, LifeBuoy, UserPlus, Users, UsersRound, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox } as const;
+export const navIcons = { ArrowLeft, BarChart3, Building2, Lock, ScrollText, BookOpen, CreditCard, Wallet, Workflow, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, LifeBuoy, UserPlus, Users, UsersRound, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox, Gift } as const;
 
 /** Upgrade-Hinweis für gesperrte Menüpunkte (Tarif nicht enthalten). Gibt nichts frei – nur Information und Link. */
 function UpgradeDialog({ item, onClose, onNavigate }: { item: NavItem; onClose: () => void; onNavigate?: () => void }) {
