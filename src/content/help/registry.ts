@@ -40,6 +40,8 @@ export const helpArticles = [
   { slug: "training-aufzeichnen", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training"), appPaths: ["/kunde/training"] },
   { slug: "verlauf-und-rekorde", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/rekorde"), appPaths: ["/kunde/training/verlauf", "/kunde/training/rekorde"] },
   { slug: "ernaehrung-eintragen", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung"), appPaths: ["/kunde/ernaehrung"] },
+  { slug: "barcode-scannen", area: "selbst-tracker", group: "self-nutrition" },
+  { slug: "ernaehrungswoche", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/woche"), appPaths: ["/kunde/ernaehrung/woche"] },
   { slug: "mahlzeitenfotos", area: "selbst-tracker", group: "self-nutrition", shot: mobile("client", "/kunde/ernaehrung") },
   { slug: "messwerte", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt"), appPaths: ["/kunde/fortschritt"] },
   { slug: "fortschrittsfotos", area: "selbst-tracker", group: "self-progress" },

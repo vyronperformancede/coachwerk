@@ -97,7 +97,7 @@ async function pointAt(page, loc, mobile) {
   return { x, y };
 }
 
-async function runStep(page, step, mobile) {
+async function runStep(page, step, mobile, locale) {
   if (step.wait) return sleep(step.wait);
   if (step.scroll) return smoothScroll(page, step.scroll, step.ms ?? 1600);
   if (step.go) { await page.goto(fill(step.go)); await settle(page); return; }
@@ -115,11 +115,12 @@ async function runStep(page, step, mobile) {
   if (step.type) {
     await pointAt(page, loc, mobile);
     await loc.click();
-    await loc.pressSequentially(step.type, { delay: 90 });
+    // Suchbegriff je Sprache: { de: "Hafer", en: "oat", tr: "yulaf" }
+    await loc.pressSequentially(typeof step.type === "string" ? step.type : step.type[locale] ?? step.type.de, { delay: 110 });
   }
 }
 
-async function record(page, clip, out) {
+async function record(page, clip, out, locale) {
   const mobile = clip.device === "mobile";
   const cdp = await page.context().newCDPSession(page);
   const dir = `${out}.frames`; rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
@@ -134,7 +135,7 @@ async function record(page, clip, out) {
   await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: Math.round(vp.viewport.width * vp.deviceScaleFactor), maxHeight: Math.round(vp.viewport.height * vp.deviceScaleFactor) });
   const t0 = Date.now() / 1000;
   await sleep(700);
-  for (const step of clip.steps) await runStep(page, step, mobile);
+  for (const step of clip.steps) await runStep(page, step, mobile, locale);
   await sleep(1200);
   const t1 = Date.now() / 1000;
   await cdp.send("Page.stopScreencast");
@@ -173,12 +174,12 @@ for (const [k, list] of groups) {
     await ctx.addCookies([{ name: "cw_locale", value: locale, domain: host, path: "/" }]);
     mkdirSync(`.tmp/videos/rec/${locale}`, { recursive: true });
     for (const clip of list) {
-      if (clip.prepare) await clip.prepare();
+      if (clip.prepare) await clip.prepare(locale);
       const page = await ctx.newPage();
       await page.goto(fill(clip.start));
       await settle(page);
       const out = `.tmp/videos/rec/${locale}/${clip.id}.mp4`;
-      try { await record(page, clip, out); console.log(`✓ ${out}`); }
+      try { await record(page, clip, out, locale); console.log(`✓ ${out}`); }
       catch (e) { console.error(`✗ ${out}: ${e.message}`); }
       await page.close();
     }

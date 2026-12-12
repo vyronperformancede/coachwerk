@@ -149,6 +149,38 @@ export const helpTr: HelpTexts = {
         "Kalorileri ve vücut ağırlığını beslenme ayarlarında gizleyebilirsin.",
       ],
     },
+    "barcode-scannen": {
+      title: "Barkod tara",
+      summary: "Paketli besinleri kamerayla kaydet. Plus paketinden itibaren dahildir.",
+      steps: [
+        "„Beslenme“yi aç ve bir öğünün yanındaki yuvarlak artıya dokun.",
+        "Arama alanının yanındaki barkod simgesine dokun.",
+        "İlk seferde kamera erişimine izin ver. iPhone’da da çalışır.",
+        "Barkodu altın renkli çerçevenin içinde tut. Otomatik olarak tanınır.",
+        "Porsiyonu seç ve öğüne ekle.",
+      ],
+      tips: [
+        "Ürün bulunamazsa, ambalajdaki bilgilerle kendin oluşturabilirsin.",
+        "Kamera olmadan barkodun altındaki rakamları elle girersin.",
+        "Kamera görüntüsü yalnızca cihazında değerlendirilir ve kaydedilmez.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Haftalık beslenme değerlendirmesi",
+      summary: "Haftanın nasıl geçtiğini bir bakışta gör.",
+      steps: [
+        "„Beslenme“yi aç ve üstteki grafik simgesine ya da aşağıdaki „Haftalık analiz“e dokun.",
+        "En üstte günlük kalorilerini görürsün. Kesikli çizgi günlük hedefindir.",
+        "Altındaki halka, enerjinin protein, karbonhidrat ve yağa nasıl dağıldığını gösterir.",
+        "Tabloda lif, şeker, tuz, su ve kilogram vücut ağırlığı başına protein günlük ortalama olarak yer alır.",
+        "„En sık yenen besinler“ altında bu hafta en çok ne yediğini görürsün.",
+        "Başlığın yanındaki oklarla önceki haftaya geçersin.",
+      ],
+      tips: [
+        "Ortalama yalnızca bir şey kaydettiğin günleri sayar.",
+        "Bir besinde şeker veya tuz bilgisi yoksa altta bir not görünür.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Öğün fotoğrafları",
       summary: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Koçla çalışan danışanlar koçlarından yorum alır.",
@@ -560,6 +592,8 @@ export const helpTr: HelpTexts = {
         "100 g başına besin değerleriyle bir besin oluştur.",
         "Birkaç malzemeden bir tarif oluştur. Besin değerleri hesaplanır.",
         "Tarif içe aktarma ile, hakların varsa, bir web sitesinden tarif alırsın.",
+        "Plan ve tarif oluştururken temel besinler (Alman besin veritabanı BLS) ve markalı ürünler sen yazarken görünür. „Temel“ olarak işaretlidir ve seçtiğinde besinlerine eklenir.",
+        "Bir ürün eksik mi? „Besinler“ altında „Open Food Facts’te ara“ ile ad veya barkodla ara ve „İçe aktar“a dokun.",
       ],
     },
     "check-ins-einrichten": {
