@@ -12,7 +12,7 @@ import type { ActionState } from "@/lib/action-state";
 import { planLimitError } from "@/lib/plan-limits";
 import { processCoachingBilling } from "@/server/coaching-billing";
 
-const KNOWN = ["code_mismatch", "already_imported", "invalid_category", "consent_required", "invalid_message", "request_active", "rate_limited", "not_found", "invalid_state", "invalid_time",
+const KNOWN = ["not_eligible", "invalid_rating", "invalid_body", "review_removed", "reason_required", "already_reported", "code_mismatch", "already_imported", "invalid_category", "consent_required", "invalid_message", "request_active", "rate_limited", "not_found", "invalid_state", "invalid_time",
   "invalid_duration", "invalid_url", "slot_taken", "slot_expired", "too_early"] as const;
 
 function requestError(message: string) {
@@ -163,4 +163,64 @@ export async function cancelPausedSubscriptionAction(_prev: ActionState, form: F
   if (id) await kickBilling(id);
   refresh();
   return { ok: true, message: "marketplace.request.cancelRequested" };
+}
+
+// ---------------------------------------------------------------------
+// Bewertungen
+// ---------------------------------------------------------------------
+
+/** Nutzer: Betreuung bewerten bzw. eigene Bewertung ändern (geht jeweils in die Prüfung). */
+export async function submitReviewAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const ctx = await requireClient();
+  if (!rateLimit(`coach-review:${ctx.user.id}`, 10, 60_000)) return { error: "errors.rateLimited" };
+  const parsed = idSchema.extend({
+    rating: z.coerce.number().int().min(1).max(5), body: z.string().trim().max(1500).refine((v) => !/[<>]/.test(v)), show_name: z.enum(["on"]).optional(),
+  }).safeParse({ id: form.get("id"), rating: form.get("rating"), body: form.get("body") ?? "", show_name: form.get("show_name") ?? undefined });
+  if (!parsed.success) {
+    return { error: parsed.error.issues.some((i) => i.path[0] === "rating") ? "marketplace.request.errors.invalid_rating" : "marketplace.request.errors.invalid_body" };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("submit_coach_review", {
+    p_request: parsed.data.id, p_rating: parsed.data.rating, p_body: parsed.data.body, p_show_name: parsed.data.show_name === "on",
+  });
+  if (error) return { error: requestError(error.message) };
+  revalidatePath("/kunde/coach-finden", "layout");
+  return { ok: true, message: "marketplace.reviews.form.saved" };
+}
+
+/** Nutzer: eigene Bewertung löschen. */
+export async function deleteReviewAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireClient();
+  const parsed = idSchema.safeParse({ id: form.get("id") });
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("delete_my_coach_review", { p_review: parsed.data.id });
+  if (error) return { error: requestError(error.message) };
+  revalidatePath("/kunde/coach-finden", "layout");
+  return { ok: true, message: "marketplace.reviews.form.deleted" };
+}
+
+/** Coach: öffentlich auf eine Bewertung antworten (leer = Antwort löschen). */
+export async function replyReviewAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requirePermission("organization.manage");
+  const parsed = idSchema.extend({ reply: z.string().trim().max(1000).refine((v) => !/[<>]/.test(v)) })
+    .safeParse({ id: form.get("id"), reply: form.get("reply") ?? "" });
+  if (!parsed.success) return { error: "marketplace.request.errors.invalid_body" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("reply_coach_review", { p_review: parsed.data.id, p_reply: parsed.data.reply });
+  if (error) return { error: requestError(error.message) };
+  revalidatePath("/app/steckbrief");
+  return { ok: true, message: parsed.data.reply ? "marketplace.reviews.coach.replySaved" : "marketplace.reviews.coach.replyDeleted" };
+}
+
+/** Coach: Bewertung zur Prüfung melden (z. B. keine echte Betreuung, Beleidigung). Löschen kann nur der Super-Admin. */
+export async function reportReviewAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requirePermission("organization.manage");
+  const parsed = idSchema.extend({ reason: z.string().trim().min(10).max(1000) }).safeParse({ id: form.get("id"), reason: form.get("reason") ?? "" });
+  if (!parsed.success) return { error: "marketplace.request.errors.reason_required" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("report_coach_review", { p_review: parsed.data.id, p_reason: parsed.data.reason });
+  if (error) return { error: requestError(error.message) };
+  revalidatePath("/app/steckbrief");
+  return { ok: true, message: "marketplace.reviews.coach.reported" };
 }

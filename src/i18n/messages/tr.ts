@@ -1595,7 +1595,7 @@ export const tr: Messages = {
       awaiting: "yanıt bekliyor",
       org: "Organizasyon: {org}",
     },
-    nav: { listings: "Profil kartları", support: "Destek", contact: "İletişim talepleri", orgs: "Organizasyonlar", users: "Kullanıcılar", system: "Sistem", logs: "Günlükler", privacy: "Gizlilik" },
+    nav: { reviews: "Değerlendirmeler", listings: "Profil kartları", support: "Destek", contact: "İletişim talepleri", orgs: "Organizasyonlar", users: "Kullanıcılar", system: "Sistem", logs: "Günlükler", privacy: "Gizlilik" },
     stats: {
       orgs: "Organizasyonlar", orgsHint: "{active} aktif · {suspended} askıda · {new} yeni (30 gün)",
       users: "Kullanıcı hesapları", usersHint: "{new} yeni (30 gün) · {locked} kilitli",
@@ -1808,6 +1808,10 @@ export const tr: Messages = {
     open: "Bildirimleri aç",
     types: {
       client: {
+        review_approved: "{coach} için yaptığın değerlendirme yayınlandı.",
+        review_rejected: "{coach} için yaptığın değerlendirme yayınlanmadı. Gerekçeyi talebinde bulabilirsin.",
+        review_removed: "{coach} için yaptığın değerlendirme kaldırıldı. Gerekçeyi talebinde bulabilirsin.",
+        review_replied: "{coach} değerlendirmene yanıt verdi.",
         finder_linked: "{coach} seni devraldı. Şimdi hangi verileri getireceğini seç.",
         finder_ended: "{coach} ile koçluk sona erdi.",
         finder_proposal: "{coach} bir tanışma görüşmesi için randevu öneriyor.",
@@ -1847,6 +1851,8 @@ export const tr: Messages = {
         finder_agreed: "İkiniz de birlikte çalışmayı kabul ettiniz.",
         listing_approved: "„Koç bul“ profil kartın onaylandı.",
         listing_rejected: "Profil kartın onaylanmadı. Açıklamayı profil kartında bulabilirsin.",
+        review_published: "Profil kartında yeni bir değerlendirme yayınlandı.",
+        review_report_kept: "Bildirimin kontrol edildi: değerlendirme görünür kalıyor.",
         course_purchase: "“{course}” için satın alma talebi: lütfen ödemeyi kontrol et veya bir ödeme bağlantısı gönder.",
         checkin_due: "{name} kişisinin check-in'i bugün.",
         checkin_overdue: "{name} kişisinin check-in'i {date} tarihinden beri gecikmiş.",

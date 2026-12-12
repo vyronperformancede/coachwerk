@@ -1591,7 +1591,7 @@ export const en: Messages = {
       awaiting: "awaiting reply",
       org: "Organisation: {org}",
     },
-    nav: { listings: "Coach listings", support: "Support", contact: "Contact requests", orgs: "Organisations", users: "Users", system: "System", logs: "Logs", privacy: "Privacy" },
+    nav: { reviews: "Reviews", listings: "Coach listings", support: "Support", contact: "Contact requests", orgs: "Organisations", users: "Users", system: "System", logs: "Logs", privacy: "Privacy" },
     stats: {
       orgs: "Organisations", orgsHint: "{active} active · {suspended} suspended · {new} new (30 days)",
       users: "User accounts", usersHint: "{new} new (30 days) · {locked} locked",
@@ -1804,6 +1804,10 @@ export const en: Messages = {
     open: "Open notifications",
     types: {
       client: {
+        review_approved: "Your review of {coach} has been published.",
+        review_rejected: "Your review of {coach} was not published. You can find the reason with your request.",
+        review_removed: "Your review of {coach} was removed. You can find the reason with your request.",
+        review_replied: "{coach} replied to your review.",
         finder_linked: "{coach} has taken you on. Now choose which data to bring.",
         finder_ended: "The coaching by {coach} has ended.",
         finder_proposal: "{coach} proposes an appointment for an introductory call.",
@@ -1843,6 +1847,8 @@ export const en: Messages = {
         finder_agreed: "You have both agreed to work together.",
         listing_approved: "Your “Find a coach” listing has been approved.",
         listing_rejected: "Your listing was not approved. See the note in your listing.",
+        review_published: "A new review has been published in your listing.",
+        review_report_kept: "Your report was checked: the review stays visible.",
         course_purchase: "Purchase request for “{course}”: please check the payment or send a payment link.",
         checkin_due: "Check-in from {name} is due today.",
         checkin_overdue: "Check-in from {name} overdue since {date}.",

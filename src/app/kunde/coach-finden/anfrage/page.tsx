@@ -4,17 +4,21 @@ import { ArrowLeft, Download, Video } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
-import { requireClient } from "@/server/auth";
-import { ACTIVE_REQUEST, IMPORT_CATEGORIES, loadMyCoachRequest } from "@/server/marketplace";
-import { agreeRequestAction, cancelPausedSubscriptionAction, declineRequestAction, endCoachingAction, importDataAction, respondSlotAction } from "@/server/marketplace-actions";
+import { getProfile, requireClient } from "@/server/auth";
+import { reviewDisplayName } from "@/lib/marketplace";
+import { ACTIVE_REQUEST, IMPORT_CATEGORIES, loadMyCoachRequest, loadMyCoachReview } from "@/server/marketplace";
+import {
+  agreeRequestAction, cancelPausedSubscriptionAction, declineRequestAction, deleteReviewAction, endCoachingAction, importDataAction, respondSlotAction, submitReviewAction,
+} from "@/server/marketplace-actions";
 import { siteAssetUrl } from "@/lib/site";
 import { hasStarted } from "@/lib/marketplace";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { Alert, EmptyState, PageHeader } from "@/components/ui/feedback";
+import { Alert, Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { ActionForm } from "@/components/ui/action-form";
 import { buttonClasses } from "@/components/ui/button";
 import { Checkbox, Field, Textarea } from "@/components/ui/form";
 import { requestWhen } from "@/components/marketplace/request-time";
+import { ReviewItem, ReviewPolicy, StarInput } from "@/components/marketplace/reviews";
 
 export const metadata: Metadata = { title: "Coach-Anfrage" };
 
@@ -30,6 +34,10 @@ export default async function MyCoachRequestPage() {
   const catList = (r.importCategories ?? []).map((c) => t(`marketplace.request.categories.${c}` as MessageKey)).join(", ");
   const photo = siteAssetUrl(r.photoPath);
   const started = hasStarted(r.startsAt);
+  const reviewable = linked || r.status === "ended";
+  const [{ eligible, review }, profile] = reviewable ? await Promise.all([loadMyCoachReview(r.id), getProfile()]) : [{ eligible: false, review: null }, null];
+  const shownName = review?.storedName ?? reviewDisplayName(profile?.full_name);
+  const REVIEW_TONE = { pending: "warning", approved: "success", rejected: "danger", removed: "danger" } as const;
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       {back}
@@ -100,6 +108,37 @@ export default async function MyCoachRequestPage() {
                 </fieldset>
               </ActionForm>
             )}
+          </CardBody>
+        </Card>
+      )}
+      {reviewable && (
+        <Card>
+          <CardHeader title={review ? t("marketplace.reviews.form.yours") : t("marketplace.reviews.form.title")} description={review ? undefined : t("marketplace.reviews.form.hint")} />
+          <CardBody className="space-y-4" data-testid="my-review">
+            {review && (
+              <div className="space-y-2">
+                <Badge tone={REVIEW_TONE[review.status]}>{t(`marketplace.reviews.form.status.${review.status}` as MessageKey)}</Badge>
+                {review.note && ["rejected", "removed"].includes(review.status) && <p className="text-sm text-fg-2">{t("marketplace.reviews.form.note", { note: review.note })}</p>}
+                <ReviewItem review={review} coachName={r.coachName} t={t} locale={locale} />
+              </div>
+            )}
+            {review?.status === "removed" ? <p className="text-sm text-fg-3">{t("marketplace.reviews.form.removedHint")}</p>
+              : eligible ? (
+                <ActionForm action={submitReviewAction} submitLabel={review ? t("marketplace.reviews.form.update") : t("marketplace.reviews.form.submit")} hidden={{ id: r.id }}
+                  className={review ? "border-t border-line pt-4" : undefined}>
+                  <StarInput name="rating" defaultValue={review?.rating} legend={t("marketplace.reviews.form.rating")} t={t} />
+                  <Field label={t("marketplace.reviews.form.body")} optionalLabel={t("common.optional")}>{(p) => (
+                    <Textarea {...p} name="body" rows={5} maxLength={1500} defaultValue={review?.body ?? ""} placeholder={t("marketplace.reviews.form.bodyPlaceholder")} />
+                  )}</Field>
+                  <Checkbox name="show_name" defaultChecked={review?.showName ?? true}
+                    label={shownName ? t("marketplace.reviews.form.showName", { name: shownName }) : t("marketplace.reviews.form.showNameGeneric")} />
+                  {review && <p className="text-xs text-fg-3">{t("marketplace.reviews.form.editHint")}</p>}
+                </ActionForm>
+              ) : !review && <p className="text-sm text-fg-3">{linked ? t("marketplace.reviews.form.notYet") : t("marketplace.reviews.form.expired")}</p>}
+            {review && review.status !== "removed" && (
+              <ActionForm action={deleteReviewAction} submitLabel={t("marketplace.reviews.form.delete")} variant="secondary" hidden={{ id: review.id }} />
+            )}
+            <ReviewPolicy t={t} />
           </CardBody>
         </Card>
       )}

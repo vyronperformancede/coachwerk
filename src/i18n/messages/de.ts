@@ -2026,7 +2026,7 @@ export const de = {
       awaiting: "wartet auf Antwort",
       org: "Organisation: {org}",
     },
-    nav: { listings: "Steckbriefe", support: "Support", contact: "Kontaktanfragen", orgs: "Organisationen", users: "Benutzer", system: "System", logs: "Protokolle", privacy: "Datenschutz" },
+    nav: { reviews: "Bewertungen", listings: "Steckbriefe", support: "Support", contact: "Kontaktanfragen", orgs: "Organisationen", users: "Benutzer", system: "System", logs: "Protokolle", privacy: "Datenschutz" },
     stats: {
       orgs: "Organisationen", orgsHint: "{active} aktiv · {suspended} gesperrt · {new} neu (30 Tage)",
       users: "Benutzerkonten", usersHint: "{new} neu (30 Tage) · {locked} gesperrt",
@@ -2239,6 +2239,10 @@ export const de = {
     open: "Benachrichtigungen öffnen",
     types: {
       client: {
+        review_approved: "Deine Bewertung für {coach} ist veröffentlicht.",
+        review_rejected: "Deine Bewertung für {coach} wurde nicht veröffentlicht. Den Grund findest du bei deiner Anfrage.",
+        review_removed: "Deine Bewertung für {coach} wurde entfernt. Den Grund findest du bei deiner Anfrage.",
+        review_replied: "{coach} hat auf deine Bewertung geantwortet.",
         finder_linked: "{coach} hat dich übernommen. Wähle jetzt, welche Daten du mitnimmst.",
         finder_ended: "Die Betreuung durch {coach} wurde beendet.",
         finder_proposal: "{coach} schlägt einen Termin für ein Kennenlerngespräch vor.",
@@ -2278,6 +2282,8 @@ export const de = {
         finder_agreed: "Ihr habt beide der Zusammenarbeit zugestimmt.",
         listing_approved: "Dein Steckbrief für „Coach finden“ wurde freigegeben.",
         listing_rejected: "Dein Steckbrief wurde nicht freigegeben. Den Hinweis findest du im Steckbrief.",
+        review_published: "Eine neue Bewertung ist in deinem Steckbrief veröffentlicht.",
+        review_report_kept: "Deine Meldung wurde geprüft: Die Bewertung bleibt sichtbar.",
         course_purchase: "Kaufanfrage für „{course}“: Bitte Zahlung prüfen oder Zahlungslink senden.",
         checkin_due: "Check-in von {name} ist heute fällig.",
         checkin_overdue: "Check-in von {name} ist seit {date} überfällig.",
