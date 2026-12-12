@@ -153,6 +153,38 @@ export const helpDe: HelpTexts = {
         "Kalorien und Gewicht kannst du in den Ernährungs-Einstellungen ausblenden.",
       ],
     },
+    "barcode-scannen": {
+      title: "Barcode scannen",
+      summary: "Trage verpackte Lebensmittel mit der Kamera ein. Enthalten ab dem Tarif Plus.",
+      steps: [
+        "Öffne „Ernährung“ und tippe bei einer Mahlzeit auf das runde Plus.",
+        "Tippe neben dem Suchfeld auf das Barcode-Symbol.",
+        "Erlaube beim ersten Mal den Zugriff auf die Kamera. Das klappt auch auf dem iPhone.",
+        "Halte den Strichcode in den goldenen Rahmen. Er wird automatisch erkannt.",
+        "Wähle die Portion und tippe auf „Zu … hinzufügen“.",
+      ],
+      tips: [
+        "Wird ein Produkt nicht gefunden, kannst du es mit den Angaben von der Verpackung selbst anlegen.",
+        "Ohne Kamera gibst du die Ziffern unter dem Strichcode von Hand ein.",
+        "Das Kamerabild wird nur auf deinem Gerät ausgewertet und nicht gespeichert.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Wochenauswertung Ernährung",
+      summary: "Sieh auf einen Blick, wie deine Woche gelaufen ist.",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Diagramm-Symbol oder unten auf „Wochenauswertung“.",
+        "Oben siehst du deine Kalorien je Tag. Die gestrichelte Linie ist dein Tagesziel.",
+        "Darunter zeigt der Ring, wie sich deine Energie auf Protein, Kohlenhydrate und Fett verteilt.",
+        "In der Tabelle stehen Ballaststoffe, Zucker, Salz, Wasser und Protein pro Kilogramm Körpergewicht als Durchschnitt pro Tag.",
+        "Unter „Häufigste Lebensmittel“ siehst du, was du diese Woche am meisten gegessen hast.",
+        "Mit den Pfeilen neben der Überschrift wechselst du zur Vorwoche.",
+      ],
+      tips: [
+        "Der Durchschnitt zählt nur Tage, an denen du etwas eingetragen hast.",
+        "Fehlen bei einem Lebensmittel Angaben wie Zucker oder Salz, steht ein Hinweis darunter.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Mahlzeitenfotos",
       summary: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Betreute Kunden erhalten dazu Kommentare ihres Coaches.",
@@ -565,6 +597,8 @@ export const helpDe: HelpTexts = {
         "Lege ein Lebensmittel mit Nährwerten pro 100 g an.",
         "Erstelle ein Rezept aus mehreren Zutaten. Die Nährwerte werden berechnet.",
         "Mit dem Rezeptimport übernimmst du ein Rezept von einer Webseite, wenn du die Rechte daran hast.",
+        "Beim Zusammenstellen von Plänen und Rezepten findest du Grundnahrungsmittel (Bundeslebensmittelschlüssel) und Markenprodukte schon beim Tippen. Sie sind mit „Basis“ markiert und werden beim Auswählen übernommen.",
+        "Ein Produkt fehlt? Suche es unter „Lebensmittel“ mit „In Open Food Facts suchen“ per Name oder Barcode und tippe auf „Übernehmen“.",
       ],
     },
     "check-ins-einrichten": {

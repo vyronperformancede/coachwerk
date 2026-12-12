@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { brand } from "@/config/brand";
+import { helpAreas, helpArticles } from "@/content/help/registry";
 
 const PAGES: [string, number][] = [
   ["", 1], ["/funktionen", 0.9], ["/preise", 0.9], ["/fuer-online-coaches", 0.8], ["/fuer-personal-trainer", 0.8], ["/fuer-ernaehrungscoaches", 0.8],
@@ -10,5 +11,10 @@ const PAGES: [string, number][] = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = (process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl).replace(/\/$/, "");
-  return PAGES.map(([p, priority]) => ({ url: `${base}${p}`, changeFrequency: "monthly", priority }));
+  // Hilfe-Center: öffentliche Bereiche und Anleitungen (Admin-Bereich nicht, er ist nur für Super-Admins gedacht)
+  const help: [string, number][] = [
+    ...helpAreas.filter((a) => a !== "admin").map((a): [string, number] => [`/hilfe/${a}`, 0.5]),
+    ...helpArticles.filter((a) => a.area !== "admin").map((a): [string, number] => [`/hilfe/${a.area}/${a.slug}`, 0.4]),
+  ];
+  return [...PAGES, ...help].map(([p, priority]) => ({ url: `${base}${p}`, changeFrequency: "monthly", priority }));
 }

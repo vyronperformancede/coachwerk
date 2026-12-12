@@ -13,6 +13,7 @@ import { createHmac } from "node:crypto";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { createClient } from "@supabase/supabase-js";
+import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -39,6 +40,7 @@ const lena = (await admin.from("clients").select("id").eq("organization_id", dem
 const program = (await admin.from("workout_programs").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
 const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.id).eq("status", "submitted").limit(1).single()).data;
 const nplan = (await admin.from("nutrition_plans").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
+const jana = await selfClient(admin, cfg.self.email);
 const fill = (p) => p.replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
@@ -94,6 +96,7 @@ if (!pdfOnly) {
     const page = await ctx.newPage();
     for (const locale of LOCALES) {
       await setLocale(ctx, locale);
+      await localizeNutrition(admin, jana.id, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         await page.goto(fill(a.shot.path));

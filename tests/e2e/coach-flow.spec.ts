@@ -323,7 +323,7 @@ test("Öffentliche Website: Seiten, SEO, Tarifvergleich mit freigegebenen Preise
   expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain("FAQPage");
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/preise");
-  expect(sitemap).not.toContain("/app");
+  expect(sitemap).not.toMatch(/<loc>https?:\/\/[^/<]+\/app(\/|<)/);
   expect((await page.request.get("/robots.txt")).ok()).toBe(true);
   expect((await page.request.get("/opengraph-image")).headers()["content-type"]).toContain("image/png");
 
