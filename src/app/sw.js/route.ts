@@ -11,7 +11,7 @@ const source = `
 const VERSION = ${JSON.stringify(VERSION)};
 const CACHE = "cw-static-ai1-" + VERSION;
 const OFFLINE_URL = "/offline";
-const PRECACHE = [OFFLINE_URL, "/branding/icons/icon-192.png", "/branding/header-700.webp"];
+const PRECACHE = [OFFLINE_URL, "/branding/icons/app-icon-192.png", "/branding/header-700.webp"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
@@ -55,7 +55,7 @@ self.addEventListener("push", (event) => {
   const title = typeof data.title === "string" ? data.title : "";
   const body = typeof data.body === "string" ? data.body : "";
   event.waitUntil(self.registration.showNotification(title, {
-    body, tag: data.tag || "cw", icon: "/branding/icons/icon-192.png", badge: "/branding/icons/icon-192.png",
+    body, tag: data.tag || "cw", icon: "/branding/icons/app-icon-192.png", badge: "/branding/icons/app-icon-192.png",
     data: { url: typeof data.url === "string" && data.url.startsWith("/") && !data.url.startsWith("//") ? data.url : "/" },
   }));
 });

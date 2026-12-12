@@ -66,7 +66,10 @@ export const helpEn: HelpTexts = {
         "From now on, start {product} with the new icon on your home screen.",
         "Allow notifications if you want reminders for training and messages.",
       ],
-      tips: ["Your workout is saved even without internet. Everything is sent as soon as you're back online."],
+      tips: [
+        "Your workout is saved even without internet. Everything is sent as soon as you're back online.",
+        "Does the icon on your iPhone still show an old logo? Remove the shortcut and add it again. iOS only loads the icon when you add it.",
+      ],
     },
     startseite: {
       title: "The home screen",

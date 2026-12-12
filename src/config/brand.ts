@@ -39,11 +39,12 @@ export const brand = {
     png16: "/branding/icons/icon-16.png",
     png32: "/branding/icons/icon-32.png",
     png48: "/branding/icons/icon-48.png",
-    apple: "/branding/icons/icon-180.png",
-    png192: "/branding/icons/icon-192.png",
-    png512: "/branding/icons/icon-512.png",
-    /** Android-„maskable“: Original-V auf #080808, innerhalb der Safe-Zone (max. 37 % Radius, Grenze 40 %) */
-    maskable192: "/branding/icons/maskable-192.png",
-    maskable512: "/branding/icons/maskable-512.png",
+    /** Startbildschirm-/App-Icons: CI-Komposition „V + A-I-1 + by VYRON“ auf #080808 (scripts/app-icons.mjs) */
+    apple: "/branding/icons/app-icon-180.png",
+    png192: "/branding/icons/app-icon-192.png",
+    png512: "/branding/icons/app-icon-512.png",
+    /** Android-„maskable“: dieselbe Komposition kleiner, innerhalb der Safe-Zone (max. ca. 37 % Radius, Grenze 40 %) */
+    maskable192: "/branding/icons/app-maskable-192.png",
+    maskable512: "/branding/icons/app-maskable-512.png",
   },
 } as const;

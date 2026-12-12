@@ -7,6 +7,7 @@
 import sharp from "sharp";
 import { copyFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
+import { generateAppIcons } from "./app-icons.mjs";
 
 const pkg = process.argv[2];
 if (!pkg) {
@@ -66,4 +67,7 @@ for (const [dir, f] of [
   await copyFile(p(dir, f), `${ARCHIVE}/${f}`);
 }
 await rm("assets/brand/og-mark.png", { force: true });
+
+// 4) Startbildschirm-Icons (V + A-I-1 + by VYRON) aus der archivierten CI-Komposition
+await generateAppIcons();
 console.log("Branding-Paket A-I-1 by VYRON übernommen.");
