@@ -486,18 +486,20 @@ test("Ernährungsplan erstellen, zuweisen und vom Kunden protokollieren", async 
   await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack hinzufügen/ }).click();
   const add = page.getByRole("dialog");
   await add.getByLabel("Lebensmittel suchen …").fill("Testflocken");
-  await add.getByRole("button", { name: /Testflocken synthetisch/ }).click();
+  await add.getByRole("button", { name: /^Testflocken synthetisch(?! direkt)/ }).click();
+  await expect(add.getByLabel("Menge")).toBeVisible();
+  if (await add.getByRole("button", { name: "Gramm" }).isVisible()) await add.getByRole("button", { name: "Gramm" }).click();
   await add.getByLabel("Menge").fill("50");
-  await add.getByRole("button", { name: "Hinzufügen" }).click();
+  await add.getByRole("button", { name: "Zu Snack hinzufügen" }).click();
   await expect(page.getByTestId("slot-snack").getByText("200 kcal").first()).toBeVisible();
 
   // Allergien nur mit Einwilligung
   await page.goto("/kunde/ernaehrung/einstellungen");
   await page.getByLabel(/^Allergien und Unverträglichkeiten/).fill("Testangabe");
-  await page.getByRole("button", { name: "Speichern" }).click();
+  await page.getByRole("button", { name: "Speichern", exact: true }).click();
   await expect(page.getByText("Bitte bestätige die Einwilligung oder lass das Feld leer.").first()).toBeVisible();
   await page.getByLabel(/Ich willige ausdrücklich ein/).check();
-  await page.getByRole("button", { name: "Speichern" }).click();
+  await page.getByRole("button", { name: "Speichern", exact: true }).click();
   await expect(page.getByText("Änderungen gespeichert.")).toBeVisible();
 });
 

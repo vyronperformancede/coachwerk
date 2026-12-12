@@ -8,61 +8,62 @@ import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert } from "@/components/ui/feedback";
-import { Input, Select } from "@/components/ui/form";
-import { MacroSummary } from "@/components/nutrition/macro-summary";
+import { Input } from "@/components/ui/form";
 import { sumNutrients } from "@/lib/nutrition/calc";
 import { itemNutrients, type EditorDay, type ItemRef } from "@/lib/nutrition/plan";
 import { MEAL_SLOTS, type MealSlot } from "@/lib/validation/nutrition";
-import { addLogAction, applySavedMealAction, copyPlanMealAction, deleteLogAction, saveMealTemplateAction, setWaterAction, toggleFavoriteAction } from "./actions";
+import { addLogAction, addQuickLogAction, applySavedMealAction, copyDayMealAction, copyPlanMealAction, deleteLogAction, saveMealTemplateAction, setWaterAction, toggleFavoriteAction } from "./actions";
+import { DaySummary, type DayGoals } from "./day-summary";
 import { AddEntryDialog } from "./add-entry";
 
 export interface DiaryLog {
   id: string; slot: MealSlot; name: string; amount: number; unit: string;
   kcal: number | null; protein_g: number | null; carbs_g: number | null; fat_g: number | null; fiber_g: number | null;
-  food_id: string | null; recipe_id: string | null;
+  food_id: string | null; recipe_id: string | null; portion_label: string | null;
 }
 
-export function Diary({ date, hideCalories, planName, planDay, logs, waterMl, feedback, savedMeals, favoriteIds, week }: {
-  date: string; hideCalories: boolean; planName: string | null; planDay: EditorDay | null; logs: DiaryLog[]; waterMl: number;
+const MAIN_SLOTS: MealSlot[] = ["breakfast", "lunch", "dinner", "snack"];
+
+export function Diary({ date, yesterday, hideCalories, planName, planDay, goals, logs, waterMl, feedback, savedMeals, favoriteIds, week, yesterdaySlots }: {
+  date: string; yesterday: string; hideCalories: boolean; planName: string | null; planDay: EditorDay | null; goals: DayGoals; logs: DiaryLog[]; waterMl: number;
   feedback: string[]; savedMeals: { id: string; name: string }[]; favoriteIds: string[];
-  week: { date: string; kcal: number; protein: number; count: number }[];
+  week: { date: string; kcal: number; protein: number; count: number }[]; yesterdaySlots: MealSlot[];
 }) {
   const { t } = useT();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [addSlot, setAddSlot] = useState<MealSlot | null>(null);
+  const [editLog, setEditLog] = useState<DiaryLog | null>(null);
   const [templateFor, setTemplateFor] = useState<MealSlot | null>(null);
   const [templateName, setTemplateName] = useState("");
-  const [savedSlot, setSavedSlot] = useState<MealSlot>("breakfast");
   const [favorites, setFavorites] = useState(() => new Set(favoriteIds));
 
-  const run = useCallback((fn: () => Promise<{ ok: boolean; error?: string }>) => start(async () => {
+  const run = useCallback((fn: () => Promise<{ ok: boolean; error?: string }>, success?: string) => start(async () => {
     setError(null);
+    setNotice(null);
     if (!navigator.onLine) { setError("diary.offline"); return; }
     try {
       const r = await fn();
-      if (!r.ok) setError(r.error ?? "errors.generic"); else router.refresh();
+      if (!r.ok) setError(r.error ?? "errors.generic"); else { if (success) setNotice(success); router.refresh(); }
     } catch { setError("diary.offline"); }
   }), [router]);
 
   const totals = useMemo(() => sumNutrients(logs.map((l) => ({ kcal: l.kcal, protein_g: l.protein_g, carbs_g: l.carbs_g, fat_g: l.fat_g, fiber_g: l.fiber_g }))), [logs]);
-  const slots = MEAL_SLOTS.filter((s) => logs.some((l) => l.slot === s) || planDay?.meals.some((m) => m.slot === s) || ["breakfast", "lunch", "dinner", "snack"].includes(s));
+  const slots = MEAL_SLOTS.filter((s) => logs.some((l) => l.slot === s) || planDay?.meals.some((m) => m.slot === s) || MAIN_SLOTS.includes(s));
   const waterTarget = planDay?.water_target_ml ?? null;
   const maxWeek = Math.max(1, ...week.map((d) => (hideCalories ? d.protein : d.kcal)));
+  const kcalAfterNow = goals.kcal ? goals.kcal - totals.values.kcal : null;
+  const unitText = (l: DiaryLog) => (l.unit === "serving" ? `${Number(l.amount)} × ${t("nutrition.serving")}` : `${Number(l.amount)} ${l.unit}`);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {error && <Alert tone="warning">{t(error as MessageKey)}</Alert>}
+      {notice && <p role="status" className="text-sm text-success">{notice}</p>}
 
-      <Card>
-        <CardHeader title={planDay ? t("diary.planToday", { name: planDay.name }) : t("diary.logged")} description={planName ?? undefined} />
-        <CardBody>
-          <MacroSummary totals={totals} hideCalories={hideCalories}
-            targets={planDay ? { kcal: planDay.kcal_target, protein_g: planDay.protein_target_g, carbs_g: planDay.carbs_target_g, fat_g: planDay.fat_target_g } : undefined}
-            tolerance={planDay ? { kcal: planDay.kcal_tolerance_pct, macro: planDay.macro_tolerance_pct } : undefined} />
-        </CardBody>
-      </Card>
+      <DaySummary totals={totals} goals={goals} hideCalories={hideCalories} />
+      {(planDay || planName) && <p className="px-1 text-xs text-fg-3">{planDay ? t("diary.planToday", { name: planDay.name }) : null}{planName ? ` · ${planName}` : ""}</p>}
 
       {feedback.length > 0 && (
         <Card className="border-gold/40">
@@ -75,65 +76,85 @@ export function Diary({ date, hideCalories, planName, planDay, logs, waterMl, fe
         const entries = logs.filter((l) => l.slot === slot);
         const planned = planDay?.meals.filter((m) => m.slot === slot) ?? [];
         const st = sumNutrients(entries.map((l) => ({ kcal: l.kcal, protein_g: l.protein_g, carbs_g: l.carbs_g, fat_g: l.fat_g, fiber_g: l.fiber_g })));
+        const slotName = t(`nutrition.slots.${slot}` as MessageKey);
         return (
-          <Card key={slot} data-testid={`slot-${slot}`}>
-            <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
-              <h2 className="font-semibold">{t(`nutrition.slots.${slot}` as MessageKey)}</h2>
-              <span className="text-xs tabular-nums text-fg-3">
-                {!hideCalories && `${Math.round(st.values.kcal)}${st.incomplete.kcal ? "*" : ""} kcal · `}P {Math.round(st.values.protein_g)} g
-              </span>
+          <section key={slot} data-testid={`slot-${slot}`} className="overflow-hidden rounded-xl border border-line bg-surface" aria-labelledby={`slot-h-${slot}`}>
+            <div className="flex items-center justify-between gap-3 px-4 py-3">
+              <div className="min-w-0">
+                <h2 id={`slot-h-${slot}`} className="font-semibold">{slotName}</h2>
+                <p className="text-xs tabular-nums text-fg-3">
+                  {entries.length === 0 && planned.length > 0 ? t("diary2.planSuggestion")
+                    : `${hideCalories ? "" : `${Math.round(st.values.kcal)}${st.incomplete.kcal ? "*" : ""} kcal · `}P ${Math.round(st.values.protein_g)} · KH ${Math.round(st.values.carbs_g)} · F ${Math.round(st.values.fat_g)}`}
+                </p>
+              </div>
+              <button type="button" onClick={() => setAddSlot(slot)} aria-label={t("diary.addTo", { slot: slotName })}
+                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold text-gold hover:bg-gold hover:text-on-gold">
+                <Plus className="size-5" aria-hidden />
+              </button>
             </div>
-            <div className="space-y-2 p-4">
-              {planned.map((m) => (
-                <div key={m.key} className="rounded-lg border border-dashed border-line p-3 text-sm">
-                  <p className="text-xs text-fg-3">{t("nutrition.editor.planned")}{m.name ? ` · ${m.name}` : ""}{m.time_hint ? ` · ${m.time_hint}` : ""}</p>
-                  <ul className="mt-1 space-y-0.5">
-                    {m.items.map((i, ii) => {
-                      const alt = ii > 0 && i.alternative_group != null && m.items[ii - 1].alternative_group === i.alternative_group;
-                      const n = itemNutrients(i.ref, i.amount);
-                      return (
-                        <li key={i.key} className={alt ? "pl-3 text-fg-2" : ""}>
-                          {alt && <span className="mr-1 text-xs text-gold">{t("nutrition.editor.alternativeShort")}</span>}
-                          {i.amount} {i.ref.kind === "food" ? i.ref.unit : `× ${t("nutrition.serving")}`} {i.ref.name}
-                          {!hideCalories && <span className="ml-1 text-xs text-fg-3">({n.kcal ?? "?"} kcal)</span>}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <Button size="sm" variant="ghost" className="mt-1" disabled={pending} onClick={() => run(() => copyPlanMealAction(m.key, date))}>{t("diary.fromPlan")}</Button>
-                </div>
-              ))}
-              {entries.length === 0 && planned.length === 0 && <p className="text-sm text-fg-3">{t("diary.empty")}</p>}
-              <ul className="divide-y divide-line">
-                {entries.map((l) => (
-                  <li key={l.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                    <span className="min-w-0">
-                      <span className="block truncate">{l.name}</span>
-                      <span className="block text-xs text-fg-3 tabular-nums">
-                        {Number(l.amount)} {l.unit === "serving" ? `× ${t("nutrition.serving")}` : l.unit}
-                        {!hideCalories && ` · ${l.kcal ?? t("nutrition.unknown")} kcal`} · P {l.protein_g ?? "?"} · KH {l.carbs_g ?? "?"} · F {l.fat_g ?? "?"}
+            {entries.length > 0 && (
+              <ul className="divide-y divide-line border-t border-line">
+                {entries.map((l) => {
+                  const editable = Boolean(l.food_id || l.recipe_id);
+                  const body = (
+                    <>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm">{l.name}</span>
+                        <span className="block text-xs tabular-nums text-fg-3">
+                          {editable
+                            ? `${unitText(l)}${l.portion_label ? ` · ${l.portion_label}` : ""} · P ${l.protein_g ?? "?"} · KH ${l.carbs_g ?? "?"} · F ${l.fat_g ?? "?"}`
+                            : [t("diary2.quickName"), l.protein_g != null && `P ${l.protein_g}`, l.carbs_g != null && `KH ${l.carbs_g}`, l.fat_g != null && `F ${l.fat_g}`].filter(Boolean).join(" · ")}
+                        </span>
                       </span>
-                    </span>
-                    <Button size="sm" variant="ghost" aria-label={`${t("diary.delete")}: ${l.name}`} disabled={pending} onClick={() => run(() => deleteLogAction(l.id))}>
-                      <Trash2 className="size-4" aria-hidden />
-                    </Button>
-                  </li>
-                ))}
+                      {!hideCalories && <span className="shrink-0 text-sm tabular-nums">{l.kcal === null ? t("nutrition.unknown") : `${Math.round(Number(l.kcal))} kcal`}</span>}
+                    </>
+                  );
+                  return (
+                    <li key={l.id} className="flex items-center gap-1 pl-4 pr-1">
+                      {editable ? (
+                        <button type="button" className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2 text-left" aria-label={t("diary2.editEntry", { name: l.name })} onClick={() => setEditLog(l)}>{body}</button>
+                      ) : <div className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2">{body}</div>}
+                      <Button size="sm" variant="ghost" aria-label={`${t("diary.delete")}: ${l.name}`} disabled={pending} onClick={() => run(() => deleteLogAction(l.id))}>
+                        <Trash2 className="size-4" aria-hidden />
+                      </Button>
+                    </li>
+                  );
+                })}
               </ul>
-              <div className="flex flex-wrap gap-2">
-                <Button size="sm" variant="secondary" onClick={() => setAddSlot(slot)}><Plus className="size-4" aria-hidden />{t("diary.addTo", { slot: t(`nutrition.slots.${slot}` as MessageKey) })}</Button>
-                {entries.length > 0 && (templateFor === slot ? (
-                  <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); run(async () => { const r = await saveMealTemplateAction(date, slot, templateName); if (r.ok) { setTemplateFor(null); setTemplateName(""); } return r; }); }}>
+            )}
+            {planned.map((m) => (
+              <div key={m.key} className="mx-4 mb-3 rounded-lg border border-dashed border-line p-3 text-sm">
+                <p className="text-xs text-fg-3">{t("nutrition.editor.planned")}{m.name ? ` · ${m.name}` : ""}{m.time_hint ? ` · ${m.time_hint}` : ""}</p>
+                <ul className="mt-1 space-y-0.5">
+                  {m.items.map((i, ii) => {
+                    const alt = ii > 0 && i.alternative_group != null && m.items[ii - 1].alternative_group === i.alternative_group;
+                    const n = itemNutrients(i.ref, i.amount);
+                    return (
+                      <li key={i.key} className={alt ? "pl-3 text-fg-2" : ""}>
+                        {alt && <span className="mr-1 text-xs text-gold">{t("nutrition.editor.alternativeShort")}</span>}
+                        {i.amount} {i.ref.kind === "food" ? i.ref.unit : `× ${t("nutrition.serving")}`} {i.ref.name}
+                        {!hideCalories && <span className="ml-1 text-xs text-fg-3">({n.kcal ?? "?"} kcal)</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+                <Button size="sm" variant="ghost" className="mt-1" disabled={pending} onClick={() => run(() => copyPlanMealAction(m.key, date))}>{t("diary.fromPlan")}</Button>
+              </div>
+            ))}
+            {entries.length > 0 && (
+              <div className="flex flex-wrap gap-2 border-t border-line px-3 py-2">
+                {templateFor === slot ? (
+                  <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); run(async () => { const r = await saveMealTemplateAction(date, slot, templateName); if (r.ok) { setTemplateFor(null); setTemplateName(""); } return r; }, t("diary.savedMealSaved")); }}>
                     <label className="sr-only" htmlFor={`tpl-${slot}`}>{t("diary.saveMealName")}</label>
                     <Input id={`tpl-${slot}`} className="h-10 w-40" value={templateName} maxLength={80} required placeholder={t("diary.saveMealName")} onChange={(e) => setTemplateName(e.target.value)} />
                     <Button type="submit" size="sm" loading={pending}>{t("common.save")}</Button>
                   </form>
                 ) : (
                   <Button size="sm" variant="ghost" onClick={() => setTemplateFor(slot)}><Save className="size-4" aria-hidden />{t("diary.saveMeal")}</Button>
-                ))}
+                )}
               </div>
-            </div>
-          </Card>
+            )}
+          </section>
         );
       })}
 
@@ -148,27 +169,6 @@ export function Diary({ date, hideCalories, planName, planDay, logs, waterMl, fe
         </CardBody>
       </Card>
 
-      {savedMeals.length > 0 && (
-        <Card>
-          <CardHeader title={t("diary.savedMeals")} />
-          <CardBody className="space-y-2">
-            <label className="flex items-center gap-2 text-sm"><span className="text-fg-3">{t("nutrition.editor.mealName")}</span>
-              <Select className="h-10 w-44" value={savedSlot} onChange={(e) => setSavedSlot(e.target.value as MealSlot)}>
-                {MEAL_SLOTS.map((s) => <option key={s} value={s}>{t(`nutrition.slots.${s}` as MessageKey)}</option>)}
-              </Select>
-            </label>
-            <ul className="divide-y divide-line">
-              {savedMeals.map((m) => (
-                <li key={m.id} className="flex items-center justify-between py-2 text-sm">
-                  <span>{m.name}</span>
-                  <Button size="sm" variant="secondary" disabled={pending} onClick={() => run(() => applySavedMealAction(m.id, date, savedSlot))}>{t("diary.useSavedMeal")}</Button>
-                </li>
-              ))}
-            </ul>
-          </CardBody>
-        </Card>
-      )}
-
       <Card>
         <CardHeader title={t("diary.week")} description={`${t("diary.avg")}: ${Math.round(week.reduce((s, d) => s + (hideCalories ? d.protein : d.kcal), 0) / Math.max(1, week.filter((d) => d.count).length))} ${hideCalories ? "g Protein" : "kcal"}`} />
         <CardBody>
@@ -177,7 +177,7 @@ export function Diary({ date, hideCalories, planName, planDay, logs, waterMl, fe
               const v = hideCalories ? d.protein : d.kcal;
               return (
                 <li key={d.date} className="flex flex-1 flex-col items-center gap-1">
-                  <div className="w-full rounded-t bg-gold/70" style={{ height: `${Math.max(2, (v / maxWeek) * 88)}px` }} title={`${d.date}: ${Math.round(v)}`} />
+                  <div className={d.date === date ? "w-full rounded-t bg-gold" : "w-full rounded-t bg-gold/40"} style={{ height: `${Math.max(2, (v / maxWeek) * 88)}px` }} title={`${d.date}: ${Math.round(v)}`} />
                   <span className="text-[10px] text-fg-3">{d.date.slice(8)}.</span>
                   <span className="sr-only">{Math.round(v)}</span>
                 </li>
@@ -188,17 +188,25 @@ export function Diary({ date, hideCalories, planName, planDay, logs, waterMl, fe
       </Card>
 
       <AddEntryDialog
-        open={addSlot !== null}
-        slot={addSlot ?? "other"}
+        open={addSlot !== null || editLog !== null}
+        slot={editLog?.slot ?? addSlot ?? "other"}
         date={date}
+        yesterday={yesterday}
+        yesterdaySlots={yesterdaySlots}
+        editLog={editLog}
         hideCalories={hideCalories}
+        kcalLeft={kcalAfterNow === null ? null : kcalAfterNow + (editLog ? Number(editLog.kcal ?? 0) : 0)}
         favorites={favorites}
+        savedMeals={savedMeals}
         onToggleFavorite={(id, on) => { setFavorites((f) => { const n = new Set(f); if (on) n.add(id); else n.delete(id); return n; }); toggleFavoriteAction(id, on); }}
-        onClose={() => setAddSlot(null)}
-        onAdd={(ref: ItemRef, amount: number, unit: "g" | "ml" | "serving") => run(() => addLogAction({
-          id: crypto.randomUUID(), log_date: date, slot: addSlot ?? "other",
-          food_id: ref.kind === "food" ? ref.id : null, recipe_id: ref.kind === "recipe" ? ref.id : null, amount, unit,
-        }))}
+        onClose={() => { setAddSlot(null); setEditLog(null); }}
+        onAdd={(ref: ItemRef, amount: number, unit: "g" | "ml" | "serving", slot: MealSlot, portionLabel: string | null) => run(() => addLogAction({
+          id: editLog?.id ?? crypto.randomUUID(), log_date: date, slot,
+          food_id: ref.kind === "food" ? ref.id : null, recipe_id: ref.kind === "recipe" ? ref.id : null, amount, unit, portion_label: portionLabel,
+        }), editLog ? undefined : t("diary2.added", { name: ref.name }))}
+        onQuick={(entry) => run(() => addQuickLogAction({ id: crypto.randomUUID(), log_date: date, ...entry }))}
+        onCopy={(fromSlot, toSlot) => run(() => copyDayMealAction(yesterday, date, fromSlot, toSlot), t("diary2.copied"))}
+        onApplySaved={(id, slot) => run(() => applySavedMealAction(id, date, slot), t("diary2.copied"))}
       />
     </div>
   );

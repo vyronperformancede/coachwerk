@@ -29,7 +29,7 @@ export default async function EditFoodPage({ params }: PageProps<"/app/ernaehrun
       {f.source === "open_food_facts" && (
         <p className="text-sm text-fg-3">{t("nutrition.source")}: {t("nutrition.sources.open_food_facts")} ({f.source_ref}){f.source_retrieved_at ? `, ${formatDate(f.source_retrieved_at, locale)}` : ""}</p>
       )}
-      <FoodForm values={{ ...f, micros: null, ...Object.fromEntries(Object.entries(cleanMicros(f.micros)).map(([k, v]) => [`micro_${k}`, v])), id: f.id }} />
+      <FoodForm values={{ ...f, micros: null, portions: null, ...Object.fromEntries(Object.entries(cleanMicros(f.micros)).map(([k, v]) => [`micro_${k}`, v])), id: f.id }} />
     </div>
   );
 }
