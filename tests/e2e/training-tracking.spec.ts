@@ -6,7 +6,7 @@ import { clientFor, coachWithOrg, login } from "./fixtures";
  * versehentlich hinzugefügte Übungen lassen sich entfernen, und ein verlassenes Training
  * lässt sich auf der Trainingsseite fortsetzen.
  */
-test("Freies Training: Übung entfernen, Auswahl-Hinweis, Training fortsetzen", async ({ page }, info) => {
+test("Freies Training: Auswahl schließt, Übung entfernen, Training fortsetzen", async ({ page }, info) => {
   test.skip(info.project.name !== "mobile", "Smartphone-Ablauf");
   const { orgId, memberId } = await coachWithOrg("tt-coach");
   const { user } = await clientFor(orgId, memberId, "Tina", "Tracker");
@@ -21,12 +21,19 @@ test("Freies Training: Übung entfernen, Auswahl-Hinweis, Training fortsetzen", 
   await dialog.getByLabel("Übung suchen …").fill("Bankdrücken");
   const bench = dialog.getByRole("button", { name: /^Bankdrücken Brust/ });
   await bench.click();
+  // Fenster schließt nach dem Hinzufügen
+  await expect(dialog).toBeHidden();
+  await expect(page.getByTestId("exercise-0")).toContainText("Bankdrücken");
+
+  // Erneut öffnen: bereits hinzugefügte Übung ist markiert
+  await page.getByRole("button", { name: "Übung hinzufügen" }).click();
+  await dialog.getByLabel("Übung suchen …").fill("Bankdrücken");
   await expect(bench.getByText("Im Training")).toBeVisible();
   await bench.click();
-  await expect(bench.getByText("2× im Training")).toBeVisible();
-  await expect(dialog.getByRole("status")).toContainText("„Bankdrücken“ hinzugefügt · 2 neu");
-  await dialog.getByRole("button", { name: "Fertig" }).click();
   await expect(dialog).toBeHidden();
+
+  // Seite lässt sich nicht seitlich verschieben
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 
   // Doppelte Übung wieder entfernen (leer → ohne Rückfrage)
   await expect(page.getByTestId("exercise-1")).toBeVisible();

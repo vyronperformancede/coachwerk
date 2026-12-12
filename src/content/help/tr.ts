@@ -103,7 +103,7 @@ export const helpTr: HelpTexts = {
       steps: [
         "Alttaki „Antrenman“a dokun.",
         "„Serbest antrenman“a ya da planın varsa „Antrenmanı başlat“a dokun.",
-        "„Egzersiz ekle“ ile egzersizlerini ekle. Her dokunuş bir egzersiz ekler. „Antrenmanda“ zaten ekli olanları gösterir. Hepsini eklediğinde „Tamam“a dokun.",
+        "„Egzersiz ekle“ ile egzersizlerini ekle. Bir egzersize dokun, pencere kapanır. „Antrenmanda“ zaten ekli olanları gösterir.",
         "Ağırlığı ve tekrarı gir, seti işaretle. Ardından dinlenme sayacı başlar.",
         "„Geçen sefer“ altında son seferde ne yaptığını görürsün.",
         "Bitirdiğinde „Antrenmanı bitir“e dokun. Ne kadar zorlandığını belirt.",

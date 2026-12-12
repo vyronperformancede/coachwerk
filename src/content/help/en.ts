@@ -103,7 +103,7 @@ export const helpEn: HelpTexts = {
       steps: [
         "Tap “Training” at the bottom.",
         "Tap “Free workout”, or “Start workout” if you have a plan.",
-        "Use “Add exercise” to add your exercises. Each tap adds one exercise. “In workout” shows what is already there. Tap “Done” when you have everything.",
+        "Use “Add exercise” to add your exercises. Tap an exercise and the window closes. “In workout” shows what is already there.",
         "Enter weight and reps and tick the set. The rest timer starts after that.",
         "Under “Last time” you see what you did the last time.",
         "When you're done, tap “Finish workout”. Say how hard it was.",

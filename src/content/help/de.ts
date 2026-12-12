@@ -107,7 +107,7 @@ export const helpDe: HelpTexts = {
       steps: [
         "Tippe unten auf „Training“.",
         "Tippe auf „Freies Training“ oder auf „Training starten“, wenn du einen Plan hast.",
-        "Füge mit „Übung hinzufügen“ deine Übungen hinzu. Jeder Tipp fügt eine Übung hinzu. „Im Training“ zeigt, was schon drin ist. Tippe auf „Fertig“, wenn du alles hast.",
+        "Füge mit „Übung hinzufügen“ deine Übungen hinzu. Tippe auf eine Übung, dann schließt sich das Fenster. „Im Training“ zeigt, was schon drin ist.",
         "Trage Gewicht und Wiederholungen ein und hake den Satz ab. Danach startet der Pausen-Timer.",
         "Unter „Zuletzt“ siehst du, was du beim letzten Mal geschafft hast.",
         "Bist du fertig, tippe auf „Training abschließen“. Gib an, wie anstrengend es war.",

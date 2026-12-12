@@ -431,6 +431,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                 rest_seconds: null, target: "", notes: "", skipped: false, sets: [emptySet(), emptySet(), emptySet()],
               }].slice(0, 60),
             }));
+            setPicker(null);
           }
         }}
       />
