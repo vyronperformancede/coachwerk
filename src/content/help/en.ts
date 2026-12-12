@@ -217,6 +217,21 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["The image is created only on your device. We don't store it."],
     },
+    erfolge: {
+      title: "Achievements and badges",
+      summary: "Collect badges for workouts, streaks, personal bests, habits, cardio, check-ins and nutrition.",
+      steps: [
+        "Open “Achievements” from the menu, or tap “Achievements” on the “Progress” page.",
+        "Each card shows one area, for example workouts or training weeks in a row.",
+        "The gold bar shows how close you are to the next badge.",
+        "Tap a badge to see when you earned it.",
+        "New badges appear on your home screen and as a notification.",
+      ],
+      tips: [
+        "Badges stay yours. You don't lose any after a break.",
+        "Body weight and health values deliberately don't count, and there is no leaderboard.",
+      ],
+    },
     gewohnheiten: {
       title: "Habits",
       summary: "Small daily steps, for example drinking 2 litres or walking 10,000 steps.",
@@ -428,7 +443,7 @@ export const helpEn: HelpTexts = {
         "Create tasks and follow-ups so you don't forget anything.",
         "The tabs open progress, training analysis, roadmap, assessments and health data.",
       ],
-      tips: ["Create your own fields, for example “Injuries”, under Clients › Fields."],
+      tips: ["Create your own fields, for example “Injuries”, under Clients › Fields.", "Under “Achievements” you see the client's most recent badges. They unlock automatically."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Groups and bulk actions",

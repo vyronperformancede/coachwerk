@@ -25,6 +25,16 @@ async function resetNutrition(locale) {
   await localizeNutrition(sb, me.id, locale);
 }
 
+/** Abzeichen des Selbst-Trackers zurücksetzen: Beim Öffnen der Startseite werden sie neu freigeschaltet und als „Neu“ gezeigt (nur lokal). */
+async function resetAchievements() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const users = (await sb.auth.admin.listUsers()).data.users;
+  const uid = users.find((u) => u.email === cfg.self.email)?.id;
+  const client = (await sb.from("clients").select("id").eq("user_id", uid).single()).data;
+  await sb.from("client_achievements").delete().eq("client_id", client.id);
+}
+
 export const CLIPS = [
   // ---- Coaches (Desktop) ----
   { id: "coach-clients", feature: "clients", as: "coach", device: "desktop", start: "/app/kunden", steps: [
@@ -72,6 +82,11 @@ export const CLIPS = [
     { tap: true, target: 'main button[aria-pressed="false"]' }, { wait: 1200 },
     { tap: true, target: 'main button[aria-pressed="false"]' }, { wait: 1200 },
     { scroll: 300, ms: 1600 },
+  ] },
+  { id: "self-achievements", feature: "achievements", as: "self", device: "mobile", start: "/kunde", prepare: resetAchievements, steps: [
+    { wait: 700 },
+    { tap: true, nav: true, from: "/kunde", target: 'main a[href="/kunde/erfolge"]' }, { wait: 1200 },
+    { scroll: 420, ms: 2000 }, { wait: 600 }, { scroll: 520, ms: 2200 }, { wait: 500 },
   ] },
   // Neues Tagebuch: Plus am Frühstück, Suche beim Tippen (Grunddatenbank), Ein-Tipp-Plus, dann Wochenauswertung
   { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: resetNutrition, steps: [

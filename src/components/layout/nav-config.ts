@@ -86,6 +86,7 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/aufgaben", label: "nav.tasks", icon: "ListChecks" },
   { href: "/kunde/gewohnheiten", label: "nav.habits", icon: "ListTodo", personal: true },
   { href: "/kunde/aktivitaeten", label: "nav.activities", icon: "Footprints", personal: true },
+  { href: "/kunde/erfolge", label: "nav.achievements", icon: "Medal", personal: true },
   { href: "/kunde/kalender", label: "nav.calendar", icon: "CalendarDays", feature: "calendar" },
   { href: "/kunde/dokumente", label: "nav.documents", icon: "BookOpen" },
   { href: "/kunde/kurse", label: "nav.courses", icon: "GraduationCap" },

@@ -217,6 +217,21 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Görsel yalnızca senin cihazında oluşturulur. Biz onu saklamayız."],
     },
+    erfolge: {
+      title: "Başarılar ve rozetler",
+      summary: "Antrenmanlar, seriler, kişisel rekorlar, alışkanlıklar, kardiyo, check-in'ler ve beslenme için rozet topla.",
+      steps: [
+        "Menüden „Başarılar“ı aç ya da „İlerleme“ sayfasındaki „Başarılar“ düğmesine dokun.",
+        "Her kart bir alanı gösterir, örneğin antrenmanlar ya da art arda antrenman haftaları.",
+        "Altın çubuk bir sonraki rozete ne kadar yaklaştığını gösterir.",
+        "Ne zaman kazandığını görmek için bir rozete dokun.",
+        "Yeni rozetler ana sayfanda ve bildirim olarak görünür.",
+      ],
+      tips: [
+        "Rozetler hep seninle kalır. Ara versen de hiçbirini kaybetmezsin.",
+        "Vücut ağırlığı ve sağlık değerleri bilerek sayılmaz; sıralama tablosu da yoktur.",
+      ],
+    },
     gewohnheiten: {
       title: "Alışkanlıklar",
       summary: "Küçük günlük adımlar, örneğin 2 litre su içmek veya 10.000 adım atmak.",
@@ -428,7 +443,7 @@ export const helpTr: HelpTexts = {
         "Hiçbir şeyi unutmamak için görevler ve takip hatırlatmaları oluştur.",
         "Sekmelerle ilerleme, antrenman analizi, yol haritası, değerlendirmeler ve sağlık verilerini açarsın.",
       ],
-      tips: ["Kendi alanlarını, örneğin „Sakatlıklar“, Danışanlar › Alanlar altında oluşturursun."],
+      tips: ["Kendi alanlarını, örneğin „Sakatlıklar“, Danışanlar › Alanlar altında oluşturursun.", "„Başarılar“ bölümünde danışanın en son kazandığı rozetleri görürsün. Rozetler otomatik açılır."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruplar ve toplu işlemler",

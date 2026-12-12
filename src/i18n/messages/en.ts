@@ -2,10 +2,12 @@ import type { Messages } from "./de";
 
 import { enExt } from "./ext/en";
 import { enCalculators } from "./calculators/en";
+import { enAchievements } from "./achievements/en";
 
 export const en: Messages = {
   ...enExt,
   calculators: enCalculators,
+  achievements: enAchievements,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -110,6 +112,7 @@ export const en: Messages = {
     },
   },
   nav: {
+    achievements: "Achievements",
     referral: "Refer a friend",
     myPlan: "My plan",
     coachRequests: "Requests",
@@ -1687,7 +1690,7 @@ export const en: Messages = {
       self_tracking: "Training, measurements, habits and cardio",
       progress_photos: "Progress photos with comparison",
       coach_finder: "Find and contact a coach",
-      core: "Clients, training, workout tracker, check-ins, progress, messages",
+      core: "Clients, training, workout tracker, check-ins, progress, achievements, messages",
       nutrition: "Nutrition plans and food diary",
       templates: "Advanced templates",
       automations: "Automations",
@@ -1992,6 +1995,7 @@ export const en: Messages = {
     unread: "{count} unread",
     open: "Open notifications",
     types: {
+      achievements: { unlocked: "Congratulations! New badges unlocked: {count}" },
       referral: { rewarded: "Someone you referred is now paying: you received a free month as credit." },
       client: {
         review_approved: "Your review of {coach} has been published.",
@@ -2468,7 +2472,7 @@ export const en: Messages = {
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)" },
-        progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose" },
+        progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Snippets, welcome and away messages|Availability, online booking and ICS export|Notifications in the app, by email and push" },
         business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices and payment overview|Automations, statistics and reports" },
         team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial" },
@@ -2516,7 +2520,7 @@ export const en: Messages = {
         yearly: "equals {price} per month, billed once a year",
         coachBadge: "With “Find a coach”",
         plans: {
-          consumer_basic: "For your training: workouts with records and muscle images, measurements, progress charts, habits and cardio.",
+          consumer_basic: "For your training: workouts with records and muscle images, measurements, progress charts, habits, cardio and achievement badges.",
           consumer_plus: "Everything in Basic plus full nutrition with barcode, recipes and meals, progress photos with comparison and reports.",
           consumer_premium: "Everything in Plus plus “Find a coach”: discover matching coaches, send a request and book an intro call.",
         },
@@ -2717,6 +2721,7 @@ export const en: Messages = {
       habits: { title: "Habits and cardio", text: "Tick off daily habits and log cardio and activities – without pressure." },
       nutrition: { title: "Nutrition", text: "Diary with search as you type, one-tap plus, barcode scanner, portions, macros, water and weekly report." },
       photos: { title: "Progress photos and reports", text: "Store photos privately, compare them side by side and sum up your progress in a report." },
+      achievements: { title: "Achievements and badges", text: "Badges for workouts, training weeks in a row, personal bests, habits, cardio and nutrition – with progress towards the next goal." },
       coachFinder: { title: "Find a coach", text: "Discover suitable coaches, send a request and book an intro call – your data comes with you if you agree." },
     },
     featuresFrom: { basic: "From Basic", plus: "From Plus", premium: "With Premium" },
@@ -2731,6 +2736,7 @@ export const en: Messages = {
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
   pageTitles: {
+    achievements: "Achievements",
     nutritionWeek: "Nutrition week",
     signupComplete: "Complete sign-up",
     training: "Training",
