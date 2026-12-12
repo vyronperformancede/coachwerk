@@ -58,6 +58,11 @@ export const CLIPS = [
     { tap: true, nav: true, from: "/app/ernaehrung", target: 'main a[href^="/app/ernaehrung/"][href*="-"]' }, { wait: 900 },
     { scroll: 520, ms: 2200 }, { wait: 800 }, { scroll: 520, ms: 2200 },
   ] },
+  { id: "coach-mealPhotos", feature: "mealPhotos", as: "coach", device: "desktop", start: "/app/kunden/{client}", steps: [
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href="/app/kunden/{client}/mahlzeitenfotos"]' }, { wait: 1200 },
+    { scroll: 420, ms: 2200 }, { wait: 900 },
+    { hover: true, target: 'main textarea[name="body"]' }, { wait: 600 }, { scroll: 420, ms: 2000 },
+  ] },
   { id: "coach-privacy", feature: "privacy", as: "coach", device: "desktop", start: "/app/datenschutz", steps: [
     { scroll: 400, ms: 2000 }, { wait: 600 },
     { tap: true, nav: true, from: "/app/datenschutz", target: 'aside a[href="/app/team"]' }, { wait: 900 },
@@ -90,6 +95,12 @@ export const CLIPS = [
     { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
     { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
     { scroll: -420, ms: 1800 },
+  ] },
+  { id: "self-mealPhotos", feature: "mealPhotos", as: "self", device: "mobile", start: "/kunde/ernaehrung", steps: [
+    { scroll: 360, ms: 1600 }, { wait: 500 },
+    { hover: true, target: 'main [data-testid="slot-lunch"] button:has(svg.lucide-camera)' }, { wait: 500 },
+    { tap: true, target: 'main [data-testid="slot-lunch"] [data-testid="meal-photo-strip"] button' }, { wait: 2600 },
+    { tap: true, target: 'dialog[open] button[aria-label]:has(svg.lucide-x)' }, { wait: 800 },
   ] },
   { id: "self-coachFinder", feature: "coachFinder", as: "self", device: "mobile", start: "/kunde/coach-finden", steps: [
     { wait: 600 },

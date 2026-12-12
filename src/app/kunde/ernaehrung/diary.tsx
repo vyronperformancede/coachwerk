@@ -16,6 +16,7 @@ import { MEAL_SLOTS, type MealSlot } from "@/lib/validation/nutrition";
 import { addLogAction, addQuickLogAction, applySavedMealAction, copyDayMealAction, copyPlanMealAction, deleteLogAction, saveMealTemplateAction, setWaterAction, toggleFavoriteAction } from "./actions";
 import { DaySummary, type DayGoals } from "./day-summary";
 import { AddEntryDialog } from "./add-entry";
+import { MealPhotoButton, MealPhotoDialog, MealPhotoStrip, type MealPhoto } from "./meal-photos";
 
 export interface DiaryLog {
   id: string; slot: MealSlot; name: string; amount: number; unit: string;
@@ -25,10 +26,12 @@ export interface DiaryLog {
 
 const MAIN_SLOTS: MealSlot[] = ["breakfast", "lunch", "dinner", "snack"];
 
-export function Diary({ date, yesterday, hideCalories, planName, planDay, goals, logs, waterMl, feedback, savedMeals, favoriteIds, week, yesterdaySlots }: {
+export function Diary({ date, yesterday, hideCalories, planName, planDay, goals, logs, waterMl, feedback, savedMeals, favoriteIds, week, yesterdaySlots, photos, canChat }: {
   date: string; yesterday: string; hideCalories: boolean; planName: string | null; planDay: EditorDay | null; goals: DayGoals; logs: DiaryLog[]; waterMl: number;
   feedback: string[]; savedMeals: { id: string; name: string }[]; favoriteIds: string[];
   week: { date: string; kcal: number; protein: number; count: number }[]; yesterdaySlots: MealSlot[];
+  /** Mahlzeitenfotos des Tages; canChat = Kunde eines Coaches (Kommentare/Antworten möglich) */
+  photos: MealPhoto[]; canChat: boolean;
 }) {
   const { t } = useT();
   const router = useRouter();
@@ -40,6 +43,8 @@ export function Diary({ date, yesterday, hideCalories, planName, planDay, goals,
   const [templateFor, setTemplateFor] = useState<MealSlot | null>(null);
   const [templateName, setTemplateName] = useState("");
   const [favorites, setFavorites] = useState(() => new Set(favoriteIds));
+  const [openPhotoId, setOpenPhotoId] = useState<string | null>(null);
+  const openPhoto = photos.find((p) => p.id === openPhotoId) ?? null;
 
   const run = useCallback((fn: () => Promise<{ ok: boolean; error?: string }>, success?: string) => start(async () => {
     setError(null);
@@ -52,7 +57,7 @@ export function Diary({ date, yesterday, hideCalories, planName, planDay, goals,
   }), [router]);
 
   const totals = useMemo(() => sumNutrients(logs.map((l) => ({ kcal: l.kcal, protein_g: l.protein_g, carbs_g: l.carbs_g, fat_g: l.fat_g, fiber_g: l.fiber_g }))), [logs]);
-  const slots = MEAL_SLOTS.filter((s) => logs.some((l) => l.slot === s) || planDay?.meals.some((m) => m.slot === s) || MAIN_SLOTS.includes(s));
+  const slots = MEAL_SLOTS.filter((s) => logs.some((l) => l.slot === s) || photos.some((p) => p.slot === s) || planDay?.meals.some((m) => m.slot === s) || MAIN_SLOTS.includes(s));
   const waterTarget = planDay?.water_target_ml ?? null;
   const maxWeek = Math.max(1, ...week.map((d) => (hideCalories ? d.protein : d.kcal)));
   const kcalAfterNow = goals.kcal ? goals.kcal - totals.values.kcal : null;
@@ -75,6 +80,7 @@ export function Diary({ date, yesterday, hideCalories, planName, planDay, goals,
 
       {slots.map((slot) => {
         const entries = logs.filter((l) => l.slot === slot);
+        const slotPhotos = photos.filter((p) => p.slot === slot);
         const planned = planDay?.meals.filter((m) => m.slot === slot) ?? [];
         const st = sumNutrients(entries.map((l) => ({ kcal: l.kcal, protein_g: l.protein_g, carbs_g: l.carbs_g, fat_g: l.fat_g, fiber_g: l.fiber_g })));
         const slotName = t(`nutrition.slots.${slot}` as MessageKey);
@@ -88,11 +94,15 @@ export function Diary({ date, yesterday, hideCalories, planName, planDay, goals,
                     : `${hideCalories ? "" : `${Math.round(st.values.kcal)}${st.incomplete.kcal ? "*" : ""} kcal · `}${t("nutrition.abbr.protein")} ${Math.round(st.values.protein_g)} · ${t("nutrition.abbr.carbs")} ${Math.round(st.values.carbs_g)} · ${t("nutrition.abbr.fat")} ${Math.round(st.values.fat_g)}`}
                 </p>
               </div>
-              <button type="button" onClick={() => setAddSlot(slot)} aria-label={t("diary.addTo", { slot: slotName })}
-                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold text-gold hover:bg-gold hover:text-on-gold">
-                <Plus className="size-5" aria-hidden />
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <MealPhotoButton slot={slot} slotName={slotName} date={date} onError={(e) => { setNotice(null); setError(e); }} onDone={(k) => { setError(null); setNotice(t(k as MessageKey)); }} />
+                <button type="button" onClick={() => setAddSlot(slot)} aria-label={t("diary.addTo", { slot: slotName })}
+                  className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold text-gold hover:bg-gold hover:text-on-gold">
+                  <Plus className="size-5" aria-hidden />
+                </button>
+              </div>
             </div>
+            <MealPhotoStrip photos={slotPhotos} slotName={slotName} date={date} onOpen={(p) => setOpenPhotoId(p.id)} />
             {entries.length > 0 && (
               <ul className="divide-y divide-line border-t border-line">
                 {entries.map((l) => {
@@ -187,6 +197,8 @@ export function Diary({ date, yesterday, hideCalories, planName, planDay, goals,
           </ol>
         </CardBody>
       </Card>
+
+      <MealPhotoDialog photo={openPhoto} date={date} canChat={canChat} onClose={() => setOpenPhotoId(null)} />
 
       <AddEntryDialog
         open={addSlot !== null || editLog !== null}
