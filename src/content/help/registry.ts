@@ -34,6 +34,7 @@ const desktop = m("desktop");
 export const helpArticles = [
   // ── Selbst-Tracker ─────────────────────────────────────────────
   { slug: "konto-erstellen", area: "selbst-tracker", group: "self-start", shot: mobile("guest", "/registrieren?art=selbst") },
+  { slug: "fitness-rechner", area: "selbst-tracker", group: "self-start", shot: mobile("guest", "/rechner/kalorienbedarf") },
   { slug: "app-installieren", area: "selbst-tracker", group: "self-start", shot: mobile("self", "/kunde") },
   { slug: "startseite", area: "selbst-tracker", group: "self-start", shot: mobile("self", "/kunde"), appPaths: ["/kunde"] },
   { slug: "training-aufzeichnen", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training"), appPaths: ["/kunde/training"] },

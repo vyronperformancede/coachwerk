@@ -20,7 +20,7 @@ export default async function PublicLayout({ children }: { children: React.React
   const localeNames = Object.fromEntries(locales.map((l) => [l, t(`common.localeNames.${l}`)])) as Record<(typeof locales)[number], string>;
   const localeProps = { current: locale, label: t("site.nav.language"), names: localeNames };
   const footer = [
-    { title: t("site.nav.product"), links: [...main, { href: "/neuerungen", label: t("site.nav.changelog") }, { href: "/status", label: t("site.nav.status") }] },
+    { title: t("site.nav.product"), links: [...main, { href: "/rechner", label: t("calculators.navLabel") }, { href: "/neuerungen", label: t("site.nav.changelog") }, { href: "/status", label: t("site.nav.status") }] },
     { title: t("site.nav.audiences"), links: [
       { href: "/fuer-online-coaches", label: t("site.audiences.onlineCoaches.title") },
       { href: "/fuer-personal-trainer", label: t("site.audiences.personalTrainers.title") },

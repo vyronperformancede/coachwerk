@@ -57,6 +57,20 @@ export const helpTr: HelpTexts = {
         "Seni biri davet etti mi? Önce tavsiye bağlantısını aç. Böylece daha uzun denersin.",
       ],
     },
+    "fitness-rechner": {
+      title: "Ücretsiz fitness hesaplayıcıları",
+      summary: "Hesap olmadan da kalori ihtiyacını, makrolarını ve vücut yağını hesapla.",
+      steps: [
+        "Web sitesinin altındaki „Ücretsiz hesaplayıcılar“ bağlantısını ya da /rechner sayfasını aç.",
+        "Kalori, makro veya vücut yağı hesaplayıcısını seç.",
+        "Değerlerini gir. Sonuç hemen görünür.",
+        "Kalori hesaplayıcıda bir hedefin yanındaki „Bu hedef için makroları hesapla“ seçeneğine dokun. Kalori ve kilo aktarılır.",
+      ],
+      tips: [
+        "Hesaplayıcılar yalnızca tarayıcında çalışır. Bilgilerini kaydetmiyoruz.",
+        "Sonuçlar tahminidir ve tıbbi danışmanlığın yerini tutmaz.",
+      ],
+    },
     "app-installieren": {
       title: "Uygulamayı telefona yükle",
       summary: "{product} tarayıcıda çalışır. Bir uygulama gibi ana ekranına ekleyebilirsin.",

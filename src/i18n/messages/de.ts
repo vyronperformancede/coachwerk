@@ -3,9 +3,11 @@
  * Neue Sprachen implementieren den Typ `Messages`.
  */
 import { deExt } from "./ext/de";
+import { deCalculators } from "./calculators/de";
 
 export const de = {
   ...deExt,
+  calculators: deCalculators,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",

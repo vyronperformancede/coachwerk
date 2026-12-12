@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Kostenlose Fitness-Rechner (2026-12-12)
+
+### Neu
+- Kostenlose Rechner auf der Website unter „Kostenlose Rechner“ (/rechner), ohne Anmeldung, in Deutsch, Englisch und Türkisch: Kalorienbedarf (Grund- und Gesamtumsatz, Ziele zum Abnehmen, Halten und Muskelaufbau), Makros (Protein, Fett, Kohlenhydrate) und Körperfett (Maßband-Methode der US Navy)
+- Vom Kalorienrechner direkt zum Makrorechner mit übernommenen Werten
+- Berechnung nur im Browser, nichts wird gespeichert; Hinweis, dass die Ergebnisse keine ärztliche Beratung ersetzen
+- Kostenlose Testphase direkt vom Ergebnis aus starten
+
 ## [Unreleased] – Funktionsvideos auf der Startseite (2026-12-12)
 
 ### Neu
