@@ -23,6 +23,9 @@ describe("Markenprodukte (Open-Food-Facts-Auszug)", () => {
     expect(r.data?.map((x: { barcode: string }) => x.barcode)).toEqual([codes[0], codes[1]]);
     const tr = await user.client.rpc("search_brand_foods", { p_q: "biskuvi ornek", p_lang: "tr", p_limit: 5 });
     expect(tr.data?.[0]?.barcode).toBe(codes[2]);
+    // Türkisch nur am Wortanfang, Deutsch auch mitten im Wort
+    expect((await user.client.rpc("search_brand_foods", { p_q: "flocken", p_lang: "tr", p_limit: 5 })).data).toEqual([]);
+    expect((await user.client.rpc("search_brand_foods", { p_q: "flocken", p_lang: "de", p_limit: 5 })).data?.length).toBe(2);
   });
 
   it("ist nicht beschreibbar", async () => {

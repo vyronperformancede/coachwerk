@@ -15,6 +15,16 @@ async function resetHabits() {
   await sb.from("habit_logs").delete().eq("client_id", client.id).eq("log_date", new Date().toISOString().slice(0, 10));
 }
 
+/** Abzeichen des Selbst-Trackers zurücksetzen: Beim Öffnen der Startseite werden sie neu freigeschaltet und als „Neu“ gezeigt (nur lokal). */
+async function resetAchievements() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const users = (await sb.auth.admin.listUsers()).data.users;
+  const uid = users.find((u) => u.email === cfg.self.email)?.id;
+  const client = (await sb.from("clients").select("id").eq("user_id", uid).single()).data;
+  await sb.from("client_achievements").delete().eq("client_id", client.id);
+}
+
 export const CLIPS = [
   // ---- Coaches (Desktop) ----
   { id: "coach-clients", feature: "clients", as: "coach", device: "desktop", start: "/app/kunden", steps: [
@@ -25,6 +35,13 @@ export const CLIPS = [
   { id: "coach-training", feature: "training", as: "coach", device: "desktop", start: "/app/training", steps: [
     { tap: true, nav: true, from: "/app/training", target: 'main a[href^="/app/training/"][href*="-"]' }, { wait: 900 },
     { scroll: 560, ms: 2400 }, { wait: 800 }, { scroll: 560, ms: 2400 },
+  ] },
+  { id: "coach-templates", feature: "templates", as: "coach", device: "desktop", start: "/app/vorlagen", steps: [
+    { hover: true, target: 'main a[href="/app/vorlagen/push-pull-beine-6-tage"]' }, { wait: 500 },
+    { tap: true, nav: true, from: "/app/vorlagen", target: 'main a[href="/app/vorlagen/oberkoerper-unterkoerper-4-tage"]' }, { wait: 900 },
+    { scroll: 480, ms: 2200 }, { wait: 600 }, { scroll: -480, ms: 1600 },
+    { tap: true, nav: true, from: "/app/vorlagen/oberkoerper-unterkoerper-4-tage", target: 'main button[type="submit"]' }, { wait: 1200 },
+    { scroll: 420, ms: 2000 },
   ] },
   { id: "coach-checkins", feature: "checkins", as: "coach", device: "desktop", start: "/app/check-ins", steps: [
     { hover: true, target: 'main a[href="/app/check-ins?f=submitted"]' }, { wait: 300 },
@@ -70,6 +87,11 @@ export const CLIPS = [
     { tap: true, target: 'main button[aria-pressed="false"]' }, { wait: 1200 },
     { tap: true, target: 'main button[aria-pressed="false"]' }, { wait: 1200 },
     { scroll: 300, ms: 1600 },
+  ] },
+  { id: "self-achievements", feature: "achievements", as: "self", device: "mobile", start: "/kunde", prepare: resetAchievements, steps: [
+    { wait: 700 },
+    { tap: true, nav: true, from: "/kunde", target: 'main a[href="/kunde/erfolge"]' }, { wait: 1200 },
+    { scroll: 420, ms: 2000 }, { wait: 600 }, { scroll: 520, ms: 2200 }, { wait: 500 },
   ] },
   { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", steps: [
     { scroll: 420, ms: 1800 }, { wait: 400 },

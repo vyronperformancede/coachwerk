@@ -2,10 +2,12 @@ import type { Messages } from "./de";
 
 import { enExt } from "./ext/en";
 import { enCalculators } from "./calculators/en";
+import { enAchievements } from "./achievements/en";
 
 export const en: Messages = {
   ...enExt,
   calculators: enCalculators,
+  achievements: enAchievements,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -110,6 +112,8 @@ export const en: Messages = {
     },
   },
   nav: {
+    templateLibrary: "Template library",
+    achievements: "Achievements",
     referral: "Refer a friend",
     myPlan: "My plan",
     coachRequests: "Requests",
@@ -457,6 +461,7 @@ export const en: Messages = {
     video: "Record technique video", videoSoon: "Video upload arrives with the file module.",
   },
   nutrition: {
+    abbr: { protein: "P", carbs: "C", fat: "F" },
     title: "Nutrition", subtitle: "Nutrition plans, foods and recipes.", plans: "Plans", templates: "Templates",
     clientPlans: "Individual client plans", newPlan: "New nutrition plan", newTemplate: "New template", emptyPlans: "No nutrition plans yet",
     emptyPlansText: "Create a plan with day types, meals and targets.", foods: "Foods", recipes: "Recipes",
@@ -1687,9 +1692,9 @@ export const en: Messages = {
       self_tracking: "Training, measurements, habits and cardio",
       progress_photos: "Progress photos with comparison",
       coach_finder: "Find and contact a coach",
-      core: "Clients, training, workout tracker, check-ins, progress, messages",
+      core: "Clients, training, workout tracker, check-ins, progress, achievements, messages",
       nutrition: "Nutrition planning",
-      templates: "Advanced templates",
+      templates: "Template library with ready-made plans",
       automations: "Automations",
       reports: "PDF reports",
       calendar: "Appointment booking",
@@ -1992,6 +1997,7 @@ export const en: Messages = {
     unread: "{count} unread",
     open: "Open notifications",
     types: {
+      achievements: { unlocked: "Congratulations! New badges unlocked: {count}" },
       referral: { rewarded: "Someone you referred is now paying: you received a free month as credit." },
       client: {
         review_approved: "Your review of {coach} has been published.",
@@ -2464,11 +2470,11 @@ export const en: Messages = {
       intro: "All modules described here are implemented. Anything still in progress is clearly marked.",
       groups: {
         clients: { title: "Clients and CRM", items: "Client profiles with status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups" },
-        training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Exercise library with more than 250 exercises plus your own" },
+        training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 8 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own" },
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Offline logging with later synchronisation|Volume, sets and estimated 1RM (Epley) – no invented metrics" },
-        nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|Own foods and recipes with nutrient calculation|Food log, water, shopping list|Calorie and weight display can be turned off for clients" },
+        nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Own foods and recipes with nutrient calculation|Food log, water, shopping list|Calorie and weight display can be turned off for clients" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback" },
-        progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Habits without pressure, with coach comments|Plan and log cardio and activities" },
+        progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Habits without pressure, with coach comments|Plan and log cardio and activities|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Notifications in the app, by email and push" },
         business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices and payment overview|Automations, statistics and reports" },
         team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial" },
@@ -2498,7 +2504,7 @@ export const en: Messages = {
       note: "Prices per coaching organisation. On the annual plan the total amount is charged once a year and equals ten monthly payments. The 7-day Business trial at sign-up runs without payment details. A paid subscription only starts when you explicitly subscribe.",
       plans: {
         starter: "Client management, training planning, workout tracking, check-ins, progress and messaging.",
-        professional: "Everything in Starter plus nutrition, templates, automations, PDF reports, appointment booking, CRM and analytics.",
+        professional: "Everything in Starter plus nutrition, template library, automations, PDF reports, appointment booking, CRM and analytics.",
         business: "Everything in Professional plus team management, your own branding in the portal, finance overviews, payment integration and custom automations.",
         enterprise: "Everything in Business plus integrations such as API and webhooks. Seats, storage and terms are agreed in a quote.",
       },
@@ -2515,7 +2521,7 @@ export const en: Messages = {
         yearly: "equals {price} per month, billed once a year",
         coachBadge: "With “Find a coach”",
         plans: {
-          consumer_basic: "For your training: workouts with records and muscle images, measurements, progress charts, habits and cardio.",
+          consumer_basic: "For your training: workouts with records and muscle images, measurements, progress charts, habits, cardio and achievement badges.",
           consumer_plus: "Everything in Basic plus full nutrition with barcode, recipes and meals, progress photos with comparison and reports.",
           consumer_premium: "Everything in Plus plus “Find a coach”: discover matching coaches, send a request and book an intro call.",
         },
@@ -2700,8 +2706,9 @@ export const en: Messages = {
     audiences: "For online coaches, personal trainers, nutrition coaches and coaching teams.",
     featuresTitle: "Everything your coaching needs",
     features: {
+      templates: { title: "Template library", text: "Copy ready-made training and nutrition plans with one click and start with your first client right away." },
       clients: { title: "Client management", text: "Profiles, status, goals, notes and tasks – clearly separated into internal and client-visible." },
-      training: { title: "Training plans", text: "Programs with weeks, days and exercises, templates and versioning." },
+      training: { title: "Training plans", text: "Programs with weeks, days and exercises, versioning and a template library with ready-made plans to start right away." },
       checkins: { title: "Check-ins", text: "Custom forms, reminders and structured feedback." },
       progress: { title: "Progress", text: "Measurements, progress photos and trends – stored privately." },
       nutrition: { title: "Nutrition", text: "Macro targets, meal plans and tracking with labelled data sources." },
@@ -2717,6 +2724,7 @@ export const en: Messages = {
       habits: { title: "Habits and cardio", text: "Tick off daily habits and log cardio and activities – without pressure." },
       nutrition: { title: "Nutrition", text: "Food diary with barcode search, your own recipes and meals, macros and water." },
       photos: { title: "Progress photos and reports", text: "Store photos privately, compare them side by side and sum up your progress in a report." },
+      achievements: { title: "Achievements and badges", text: "Badges for workouts, training weeks in a row, personal bests, habits, cardio and nutrition – with progress towards the next goal." },
       coachFinder: { title: "Find a coach", text: "Discover suitable coaches, send a request and book an intro call – your data comes with you if you agree." },
     },
     featuresFrom: { basic: "From Basic", plus: "From Plus", premium: "With Premium" },
@@ -2732,6 +2740,8 @@ export const en: Messages = {
   },
   pageTitles: {
     broadcasts: "Broadcasts",
+    templateLibrary: "Template library",
+    achievements: "Achievements",
     nutritionWeek: "Nutrition week",
     signupComplete: "Complete sign-up",
     training: "Training",

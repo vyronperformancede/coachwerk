@@ -189,6 +189,21 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Das Bild entsteht nur auf deinem Gerät. Wir speichern es nicht."],
     },
+    erfolge: {
+      title: "Erfolge und Abzeichen",
+      summary: "Sammle Abzeichen für Trainings, Serien, Bestleistungen, Gewohnheiten, Cardio, Check-ins und Ernährung.",
+      steps: [
+        "Öffne über das Menü „Erfolge“ oder unter „Fortschritt“ den Knopf „Erfolge“.",
+        "Jede Karte zeigt einen Bereich, zum Beispiel Trainings oder Trainingswochen in Folge.",
+        "Der goldene Balken zeigt, wie weit du bis zum nächsten Abzeichen bist.",
+        "Tippe auf ein Abzeichen, um zu sehen, wann du es erreicht hast.",
+        "Neue Abzeichen erscheinen auf deiner Startseite und als Benachrichtigung.",
+      ],
+      tips: [
+        "Abzeichen bleiben dir. Auch nach einer Pause verlierst du keines.",
+        "Körpergewicht und Gesundheitswerte zählen bewusst nicht, und es gibt keine Rangliste.",
+      ],
+    },
     gewohnheiten: {
       title: "Gewohnheiten",
       summary: "Kleine tägliche Schritte, zum Beispiel 2 Liter trinken oder 10.000 Schritte.",
@@ -401,7 +416,7 @@ export const helpDe: HelpTexts = {
         "Lege Aufgaben und Wiedervorlagen an, damit du nichts vergisst.",
         "Über die Reiter öffnest du Fortschritt, Trainingsanalyse, Roadmap, Tests und Gesundheitsdaten.",
       ],
-      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an."],
+      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an.", "Unter „Erfolge“ siehst du die zuletzt erreichten Abzeichen des Kunden. Sie schalten sich automatisch frei."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruppen und Sammelaktionen",
@@ -448,6 +463,22 @@ export const helpDe: HelpTexts = {
       tips: [
         "Speichere gute Pläne als Vorlage. Für jeden Kunden entsteht dann eine eigene Kopie.",
         "Änderungen werden als neue Version gespeichert. Der Kunde sieht sie erst nach dem Veröffentlichen.",
+      ],
+    },
+    "vorlagen-bibliothek": {
+      title: "Vorlagen-Bibliothek: fertige Pläne nutzen",
+      summary: "Starte sofort mit einem fertigen Trainings- oder Ernährungsplan und passe ihn an.",
+      steps: [
+        "Öffne „Vorlagen-Bibliothek“ im Menü oder tippe bei „Training“ auf „Aus Bibliothek starten“.",
+        "Wähle oben „Trainingspläne“ oder „Ernährungspläne“.",
+        "Öffne einen Plan. Du siehst alle Tage mit Übungen, Sätzen und Pausen bzw. alle Mahlzeiten mit Mengen und Nährwerten.",
+        "Tippe auf „Als Vorlage übernehmen“. Der Plan liegt jetzt bei deinen Vorlagen und ist schon veröffentlicht.",
+        "Passe den Plan an oder weise ihn direkt in der Kundenakte zu.",
+      ],
+      tips: [
+        "Die Bibliothek ist ab dem Tarif Professional enthalten, Ernährungspläne brauchen zusätzlich Ernährung im Tarif.",
+        "Ernährungspläne sind allgemeine Beispiele. Passe Kalorien und Mengen immer an die Person an.",
+        "Du kannst eine Vorlage mehrmals übernehmen, zum Beispiel für verschiedene Varianten.",
       ],
     },
     uebungsbibliothek: {

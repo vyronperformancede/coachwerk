@@ -2,6 +2,7 @@ import type { Messages } from "./de";
 
 import { trExt } from "./ext/tr";
 import { trCalculators } from "./calculators/tr";
+import { trAchievements } from "./achievements/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -10,6 +11,7 @@ import { trCalculators } from "./calculators/tr";
 export const tr: Messages = {
   ...trExt,
   calculators: trCalculators,
+  achievements: trAchievements,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -114,6 +116,8 @@ export const tr: Messages = {
     },
   },
   nav: {
+    templateLibrary: "Şablon kütüphanesi",
+    achievements: "Başarılar",
     referral: "Tavsiye et",
     myPlan: "Aboneliğim",
     coachRequests: "Talepler",
@@ -461,6 +465,7 @@ export const tr: Messages = {
     video: "Teknik videosu kaydet", videoSoon: "Video yükleme dosya modülüyle gelecek.",
   },
   nutrition: {
+    abbr: { protein: "P", carbs: "K", fat: "Y" },
     title: "Beslenme", subtitle: "Beslenme planları, besinler ve tarifler.", plans: "Planlar", templates: "Şablonlar",
     clientPlans: "Bireysel danışan planları", newPlan: "Yeni beslenme planı", newTemplate: "Yeni şablon", emptyPlans: "Henüz beslenme planı yok",
     emptyPlansText: "Gün türleri, öğünler ve hedeflerle bir plan oluştur.", foods: "Besinler", recipes: "Tarifler",
@@ -1691,9 +1696,9 @@ export const tr: Messages = {
       self_tracking: "Antrenman, ölçümler, alışkanlıklar ve kardiyo",
       progress_photos: "Karşılaştırmalı gelişim fotoğrafları",
       coach_finder: "Koç bul ve iletişime geç",
-      core: "Danışanlar, antrenman, antrenman takibi, check-in'ler, ilerleme, mesajlar",
+      core: "Danışanlar, antrenman, antrenman takibi, check-in'ler, ilerleme, başarılar, mesajlar",
       nutrition: "Beslenme planlaması",
-      templates: "Gelişmiş şablonlar",
+      templates: "Hazır planlarla şablon kütüphanesi",
       automations: "Otomasyonlar",
       reports: "PDF raporlar",
       calendar: "Randevu rezervasyonu",
@@ -1996,6 +2001,7 @@ export const tr: Messages = {
     unread: "{count} okunmamış",
     open: "Bildirimleri aç",
     types: {
+      achievements: { unlocked: "Tebrikler! {count} yeni rozet açtın." },
       referral: { rewarded: "Tavsiye ettiğin biri artık ödeme yapıyor: bir aylık ücretsiz kullanım bakiye olarak eklendi." },
       client: {
         review_approved: "{coach} için yaptığın değerlendirme yayınlandı.",
@@ -2468,11 +2474,11 @@ export const tr: Messages = {
       intro: "Burada açıklanan tüm modüller hayata geçirildi. Hâlâ geliştirilmekte olan her şey açıkça belirtilmiştir.",
       groups: {
         clients: { title: "Danışanlar ve CRM", items: "Durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler" },
-        training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi" },
+        training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 8 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi" },
         tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Sonradan senkronizasyonla çevrimdışı kayıt|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok" },
-        nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Besin değeri hesaplamalı kendi besinlerin ve tariflerin|Besin günlüğü, su, alışveriş listesi|Kalori ve kilo gösterimi danışanlar için kapatılabilir" },
+        nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Şablon kütüphanesinden 4 hazır beslenme planı (ör. yağ kaybı, kas gelişimi, vejetaryen)|Besin değeri hesaplamalı kendi besinlerin ve tariflerin|Besin günlüğü, su, alışveriş listesi|Kalori ve kilo gösterimi danışanlar için kapatılabilir" },
         checkins: { title: "Check-in'ler", items: "Ölçekler, sorular, fotoğraflar ve eklerle özel formlar|Sabit aralıklar, hatırlatmalar ve gecikme bildirimleri|Önceki check-in'lerle karşılaştırma|Yazılı, sesli ve video geri bildirim" },
-        progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet" },
+        progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet|Antrenmanlar, seriler, kişisel rekorlar ve alışkanlıklar için rozetler – sıralama tablosu yok" },
         communication: { title: "İletişim ve randevular", items: "Görseller, sesli mesajlar ve dosyalarla birebir ve grup sohbetleri|Tüm danışanlara veya bir gruba toplu mesajlar, zamanlanmış da olabilir|Fotoğraf, video, anket ve moderasyonlu topluluk|Hazır metinler, hoş geldin ve uzakta mesajları|Müsaitlik, online rezervasyon ve ICS dışa aktarma|Uygulamada, e-postayla ve push ile bildirimler" },
         business: { title: "İşletme", items: "Başvuru formları, potansiyel danışan süreci ve tavsiye kodları|Dijital onaylı koçluk paketleri ve sözleşmeler|Alacaklar, faturalar ve ödeme genel bakışı|Otomasyonlar, istatistikler ve raporlar" },
         team: { title: "Ekip ve platform", items: "Roller ve ayrıntılı yetkiler|Okundu onaylı belge kütüphanesi|Yüklenebilir web uygulaması olarak danışan uygulaması|Almanca, İngilizce ve Türkçe, metrik ve İngiliz birimleri" },
@@ -2502,7 +2508,7 @@ export const tr: Messages = {
       note: "Fiyatlar koçluk organizasyonu başınadır. Yıllık pakette toplam tutar yılda bir kez tahsil edilir ve on aylık ödemeye eşittir. Kayıtta 7 günlük Business denemesi ödeme bilgisi olmadan çalışır. Ücretli abonelik yalnızca açıkça abone olduğunda başlar.",
       plans: {
         starter: "Danışan yönetimi, antrenman planlama, antrenman takibi, check-in'ler, ilerleme ve mesajlaşma.",
-        professional: "Starter'daki her şey artı beslenme, şablonlar, otomasyonlar, PDF raporlar, randevu rezervasyonu, CRM ve analiz.",
+        professional: "Starter'daki her şey artı beslenme, şablon kütüphanesi, otomasyonlar, PDF raporlar, randevu rezervasyonu, CRM ve analiz.",
         business: "Professional'daki her şey artı ekip yönetimi, portalda kendi markan, finansal genel bakışlar, ödeme entegrasyonu ve özel otomasyonlar.",
         enterprise: "Business'taki her şey artı API ve webhook gibi entegrasyonlar. Yerler, depolama ve koşullar bir teklifle belirlenir.",
       },
@@ -2519,7 +2525,7 @@ export const tr: Messages = {
         yearly: "aylık {price} tutarına denk gelir, yılda bir kez tahsil edilir",
         coachBadge: "„Koç bul“ dahil",
         plans: {
-          consumer_basic: "Antrenmanın için: rekorlar ve kas görselleriyle antrenmanlar, ölçümler, ilerleme grafikleri, alışkanlıklar ve kardiyo.",
+          consumer_basic: "Antrenmanın için: rekorlar ve kas görselleriyle antrenmanlar, ölçümler, ilerleme grafikleri, alışkanlıklar, kardiyo ile başarılar ve rozetler.",
           consumer_plus: "Basic'teki her şey; ayrıca barkod, tarifler ve öğünlerle tam beslenme, karşılaştırmalı ilerleme fotoğrafları ve raporlar.",
           consumer_premium: "Plus'taki her şey; ayrıca „Koç bul“: uygun koçları keşfet, talep gönder ve tanışma görüşmesi planla.",
         },
@@ -2704,8 +2710,9 @@ export const tr: Messages = {
     audiences: "Online koçlar, kişisel antrenörler, beslenme koçları ve koçluk ekipleri için.",
     featuresTitle: "Koçluğunun ihtiyaç duyduğu her şey",
     features: {
+      templates: { title: "Şablon kütüphanesi", text: "Hazır antrenman ve beslenme planlarını tek tıkla kopyala ve ilk danışanınla hemen başla." },
       clients: { title: "Danışan yönetimi", text: "Profiller, durum, hedefler, notlar ve görevler – dahili ve danışanın görebileceği şekilde net ayrılmış." },
-      training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, şablonlar ve sürümleme." },
+      training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, sürümleme ve hemen başlamak için hazır planlar içeren şablon kütüphanesi." },
       checkins: { title: "Check-in'ler", text: "Özel formlar, hatırlatmalar ve yapılandırılmış geri bildirim." },
       progress: { title: "İlerleme", text: "Ölçümler, ilerleme fotoğrafları ve eğilimler – gizli saklanır." },
       nutrition: { title: "Beslenme", text: "Makro hedefler, beslenme planları ve veri kaynakları belirtilmiş takip." },
@@ -2721,6 +2728,7 @@ export const tr: Messages = {
       habits: { title: "Alışkanlıklar ve kardiyo", text: "Günlük alışkanlıkları işaretle, kardiyo ve aktiviteleri kaydet – baskı olmadan." },
       nutrition: { title: "Beslenme", text: "Barkod aramalı beslenme günlüğü, kendi tariflerin ve öğünlerin, makrolar ve su." },
       photos: { title: "İlerleme fotoğrafları ve raporlar", text: "Fotoğrafları gizli sakla, yan yana karşılaştır ve ilerlemeni bir raporda özetle." },
+      achievements: { title: "Başarılar ve rozetler", text: "Antrenmanlar, art arda antrenman haftaları, kişisel rekorlar, alışkanlıklar, kardiyo ve beslenme için rozetler – bir sonraki hedefe ilerlemeyle birlikte." },
       coachFinder: { title: "Koç bul", text: "Uygun koçları keşfet, talep gönder ve tanışma görüşmesi ayarla – onay verirsen verilerini yanında götürürsün." },
     },
     featuresFrom: { basic: "Basic'ten itibaren", plus: "Plus'tan itibaren", premium: "Premium ile" },
@@ -2736,6 +2744,8 @@ export const tr: Messages = {
   },
   pageTitles: {
     broadcasts: "Toplu mesajlar",
+    templateLibrary: "Şablon kütüphanesi",
+    achievements: "Başarılar",
     nutritionWeek: "Beslenme haftası",
     signupComplete: "Kaydı tamamla",
     training: "Antrenman",

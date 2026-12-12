@@ -4,10 +4,12 @@
  */
 import { deExt } from "./ext/de";
 import { deCalculators } from "./calculators/de";
+import { deAchievements } from "./achievements/de";
 
 export const de = {
   ...deExt,
   calculators: deCalculators,
+  achievements: deAchievements,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -180,6 +182,8 @@ export const de = {
     },
   },
   nav: {
+    templateLibrary: "Vorlagen-Bibliothek",
+    achievements: "Erfolge",
     referral: "Empfehlen",
     myPlan: "Mein Abo",
     coachRequests: "Anfragen",
@@ -795,6 +799,7 @@ export const de = {
     videoSoon: "Video-Upload folgt mit dem Datei-Modul.",
   },
   nutrition: {
+    abbr: { protein: "P", carbs: "KH", fat: "F" },
     title: "Ernährung",
     subtitle: "Ernährungspläne, Lebensmittel und Rezepte.",
     plans: "Pläne",
@@ -2129,9 +2134,9 @@ export const de = {
       self_tracking: "Training, Messwerte, Gewohnheiten und Cardio",
       progress_photos: "Fortschrittsfotos mit Vergleich",
       coach_finder: "Coach finden und anfragen",
-      core: "Kunden, Training, Workout-Tracker, Check-ins, Fortschritt, Nachrichten",
+      core: "Kunden, Training, Workout-Tracker, Check-ins, Fortschritt, Erfolge, Nachrichten",
       nutrition: "Ernährungsplanung",
-      templates: "Erweiterte Vorlagen",
+      templates: "Vorlagen-Bibliothek mit fertigen Plänen",
       automations: "Automatisierungen",
       reports: "PDF-Berichte",
       calendar: "Terminbuchung",
@@ -2434,6 +2439,7 @@ export const de = {
     unread: "{count} ungelesen",
     open: "Benachrichtigungen öffnen",
     types: {
+      achievements: { unlocked: "Glückwunsch! Neue Abzeichen freigeschaltet: {count}" },
       referral: { rewarded: "Eine Empfehlung von dir zahlt jetzt: Du hast einen Gratismonat als Guthaben erhalten." },
       client: {
         review_approved: "Deine Bewertung für {coach} ist veröffentlicht.",
@@ -2906,11 +2912,11 @@ export const de = {
       intro: "Alle hier beschriebenen Module sind umgesetzt. Was noch in Arbeit ist, kennzeichnen wir offen.",
       groups: {
         clients: { title: "Kunden und CRM", items: "Kundenprofile mit Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen" },
-        training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Übungsbibliothek mit über 250 Übungen und eigenen Übungen" },
+        training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 8 fertige Trainingspläne zum Sofortstarten (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen" },
         tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Offline-Erfassung mit späterer Synchronisierung|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte" },
-        nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|Eigene Lebensmittel und Rezepte mit Nährwertberechnung|Ernährungsprotokoll, Wasser, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar" },
+        nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|4 fertige Ernährungspläne aus der Vorlagen-Bibliothek (z. B. Fettabbau, Muskelaufbau, vegetarisch)|Eigene Lebensmittel und Rezepte mit Nährwertberechnung|Ernährungsprotokoll, Wasser, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar" },
         checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback" },
-        progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen" },
+        progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Rundnachrichten an alle Kunden oder eine Gruppe, auch zeitgesteuert|Community mit Fotos, Videos, Umfragen und Moderation|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Benachrichtigungen in der App, per E-Mail und Push" },
         business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen und Zahlungsübersicht|Automatisierungen, Statistiken und Berichte" },
         team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial" },
@@ -2940,7 +2946,7 @@ export const de = {
       note: "Preise je Coaching-Organisation. Beim Jahresabo wird der Gesamtbetrag einmal jährlich fällig; er entspricht zehn Monatsraten. Die 7-tägige Business-Testphase bei der Registrierung läuft ohne Zahlungsdaten. Ein kostenpflichtiges Abo beginnt erst mit deinem ausdrücklichen Abschluss.",
       plans: {
         starter: "Kundenverwaltung, Trainingsplanung, Workout-Tracking, Check-ins, Fortschritt und Nachrichten.",
-        professional: "Alles aus Starter plus Ernährung, Vorlagen, Automatisierungen, PDF-Berichte, Terminbuchung, CRM und Statistiken.",
+        professional: "Alles aus Starter plus Ernährung, Vorlagen-Bibliothek, Automatisierungen, PDF-Berichte, Terminbuchung, CRM und Statistiken.",
         business: "Alles aus Professional plus Teamverwaltung, eigenes Branding im Portal, Finanzübersichten, Zahlungsintegration und individuelle Automatisierungen.",
         enterprise: "Alles aus Business plus Integrationen wie API und Webhooks. Plätze, Speicher und Konditionen werden im Angebot vereinbart.",
       },
@@ -2957,7 +2963,7 @@ export const de = {
         yearly: "entspricht {price} im Monat, einmal jährlich fällig",
         coachBadge: "Mit „Coach finden“",
         plans: {
-          consumer_basic: "Für dein Training: Workouts mit Rekorden und Muskelbildern, Messwerte, Fortschrittsdiagramme, Gewohnheiten und Cardio.",
+          consumer_basic: "Für dein Training: Workouts mit Rekorden und Muskelbildern, Messwerte, Fortschrittsdiagramme, Gewohnheiten, Cardio sowie Erfolge und Abzeichen.",
           consumer_plus: "Alles aus Basic, dazu Ernährung komplett mit Barcode, Rezepten und Mahlzeiten, Fortschrittsfotos mit Vergleich und Berichte.",
           consumer_premium: "Alles aus Plus, dazu „Coach finden“: passende Coaches entdecken, anfragen und Kennenlerntermin vereinbaren.",
         },
@@ -3144,7 +3150,8 @@ export const de = {
     featuresTitle: "Alles, was dein Coaching braucht",
     features: {
       clients: { title: "Kundenverwaltung", text: "Profile, Status, Ziele, Notizen und Aufgaben – klar getrennt zwischen intern und kundensichtbar." },
-      training: { title: "Trainingsplanung", text: "Programme mit Wochen, Tagen und Übungen, Vorlagen und Versionierung." },
+      training: { title: "Trainingsplanung", text: "Programme mit Wochen, Tagen und Übungen, Versionierung und eine Vorlagen-Bibliothek mit fertigen Plänen zum Sofortstarten." },
+      templates: { title: "Vorlagen-Bibliothek", text: "Fertige Trainings- und Ernährungspläne mit einem Klick übernehmen und sofort mit dem ersten Kunden starten." },
       checkins: { title: "Check-ins", text: "Eigene Formulare, Erinnerungen und strukturiertes Feedback." },
       progress: { title: "Fortschritt", text: "Messwerte, Fortschrittsbilder und Verläufe – privat gespeichert." },
       nutrition: { title: "Ernährung", text: "Makro-Ziele, Mahlzeitenpläne und Tracking mit gekennzeichneten Datenquellen." },
@@ -3160,6 +3167,7 @@ export const de = {
       habits: { title: "Gewohnheiten und Cardio", text: "Tägliche Gewohnheiten abhaken sowie Cardio und Aktivitäten erfassen – ohne Druck." },
       nutrition: { title: "Ernährung", text: "Ernährungstagebuch mit Barcode-Suche, eigenen Rezepten und Mahlzeiten, Makros und Wasser." },
       photos: { title: "Fortschrittsfotos und Berichte", text: "Fotos privat speichern, im Vergleich ansehen und deinen Fortschritt als Bericht zusammenfassen." },
+      achievements: { title: "Erfolge und Abzeichen", text: "Abzeichen für Trainings, Trainingswochen in Folge, Bestleistungen, Gewohnheiten, Cardio und Ernährung – mit Fortschritt zum nächsten Ziel." },
       coachFinder: { title: "Coach finden", text: "Passende Coaches entdecken, anfragen und einen Kennenlerntermin vereinbaren – deine Daten nimmst du mit, wenn du zustimmst." },
     },
     featuresFrom: { basic: "Ab Basic", plus: "Ab Plus", premium: "Mit Premium" },
@@ -3178,6 +3186,8 @@ export const de = {
   },
   pageTitles: {
     broadcasts: "Rundnachrichten",
+    templateLibrary: "Vorlagen-Bibliothek",
+    achievements: "Erfolge",
     nutritionWeek: "Ernährungswoche",
     signupComplete: "Registrierung abschließen",
     training: "Training",
