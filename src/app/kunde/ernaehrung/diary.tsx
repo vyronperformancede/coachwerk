@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Droplet, Plus, Save, Trash2 } from "lucide-react";
@@ -170,7 +171,7 @@ export function Diary({ date, yesterday, hideCalories, planName, planDay, goals,
       </Card>
 
       <Card>
-        <CardHeader title={t("diary.week")} description={`${t("diary.avg")}: ${Math.round(week.reduce((s, d) => s + (hideCalories ? d.protein : d.kcal), 0) / Math.max(1, week.filter((d) => d.count).length))} ${hideCalories ? "g Protein" : "kcal"}`} />
+        <CardHeader title={t("diary.week")} description={`${t("diary.avg")}: ${Math.round(week.reduce((s, d) => s + (hideCalories ? d.protein : d.kcal), 0) / Math.max(1, week.filter((d) => d.count).length))} ${hideCalories ? "g Protein" : "kcal"}`}  action={<Link href={`/kunde/ernaehrung/woche?date=${date}`} className="text-sm text-gold underline-offset-2 hover:underline">{t("diary2.weekLink")}</Link>} />
         <CardBody>
           <ol className="flex h-28 items-end gap-2" aria-label={t("diary.week")}>
             {week.map((d) => {

@@ -137,8 +137,11 @@ export const helpEn: HelpTexts = {
         "Choose a portion such as “1 tbsp (10 g)” or “Grams”, set the number with minus and plus and tap “Add to Breakfast”.",
         "To change an entry, tap it. You can adjust the amount, portion or meal.",
         "Log your water too. One tap on “+250 ml” is enough.",
+        "Scan a barcode: in the add window, tap the barcode icon and allow the camera. This also works on iPhone. Hold the barcode inside the gold frame and it is detected automatically.",
+        "Weekly analysis: tap the chart icon at the top. You see your calories per day, the average, the split of protein, carbs and fat, fibre, sugar, salt, water and your most frequent foods.",
       ],
       tips: [
+        "If you do not allow the camera, you can type the digits under the barcode by hand.",
         "“Recent”, “Favorites”, “Mine” and “Templates” help you find what you eat often.",
         "“Log calories only” helps when you eat out and only know the calories.",
         "“Yesterday's Breakfast” copies a whole meal from the day before.",

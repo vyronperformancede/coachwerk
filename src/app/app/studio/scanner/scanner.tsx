@@ -8,11 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/form";
 import { checkInAction, type CheckInResult } from "../actions";
 
-interface DetectedBarcode { rawValue: string }
-interface BarcodeDetectorLike { detect(source: CanvasImageSource): Promise<DetectedBarcode[]> }
-type BarcodeDetectorCtor = new (opts: { formats: string[] }) => BarcodeDetectorLike;
+import { createBarcodeReader } from "@/lib/barcode/detector";
 
-/** QR-Scanner (Kamera über BarcodeDetector, sonst Handscanner/Eingabe). Jeder Code ist ein Einmal-Token. */
+/** QR-Scanner (Kamera über BarcodeDetector bzw. ZXing-WebAssembly, sonst Handscanner/Eingabe). Jeder Code ist ein Einmal-Token. */
 export function Scanner({ locations, classes, initialLocation, initialClass }: {
   locations: { id: string; name: string }[]; classes: { id: string; label: string; location_id: string }[];
   initialLocation: string; initialClass: string;
@@ -40,8 +38,7 @@ export function Scanner({ locations, classes, initialLocation, initialClass }: {
   };
 
   const startCamera = async () => {
-    const Ctor = (globalThis as unknown as { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector;
-    if (!Ctor || !navigator.mediaDevices?.getUserMedia) { setCamera("unsupported"); inputRef.current?.focus(); return; }
+    if (!navigator.mediaDevices?.getUserMedia || typeof WebAssembly === "undefined") { setCamera("unsupported"); inputRef.current?.focus(); return; }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
       streamRef.current = stream;
@@ -54,14 +51,15 @@ export function Scanner({ locations, classes, initialLocation, initialClass }: {
 
   useEffect(() => {
     if (camera !== "on") return;
-    const Ctor = (globalThis as unknown as { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector;
-    if (!Ctor) return;
-    const detector = new Ctor({ formats: ["qr_code"] });
+    let detector: Awaited<ReturnType<typeof createBarcodeReader>> = null;
+    void createBarcodeReader(["qr_code"]).then((r) => { detector = r; });
     const timer = setInterval(async () => {
       const v = videoRef.current;
+      const d = detector;
+      if (!d) return;
       if (!v || v.readyState < 2) return;
       try {
-        const codes = await detector.detect(v);
+        const codes = await d.detect(v);
         const raw = codes[0]?.rawValue;
         if (raw && raw !== lastRef.current) { lastRef.current = raw; submit(raw); }
       } catch { /* einzelner Frame nicht lesbar */ }

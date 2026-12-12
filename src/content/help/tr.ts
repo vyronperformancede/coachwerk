@@ -137,8 +137,11 @@ export const helpTr: HelpTexts = {
         "“1 yemek kaşığı (10 g)” veya “Gram” gibi bir porsiyon seç, sayıyı eksi ve artıyla ayarla ve “Kahvaltı öğününe ekle”ye dokun.",
         "Bir girişi değiştirmek için ona dokun. Miktarı, porsiyonu veya öğünü değiştirebilirsin.",
         "Suyunu da gir. “+250 ml”ye bir kez dokunman yeterli.",
+        "Barkod tara: Ekleme penceresinde barkod simgesine dokun ve kameraya izin ver. Bu iPhone’da da çalışır. Barkodu altın renkli çerçevenin içinde tut, otomatik olarak algılanır.",
+        "Haftalık analiz: Üstteki grafik simgesine dokun. Günlük kalorilerini, ortalamayı, protein, karbonhidrat ve yağ dağılımını, lif, şeker, tuz, su ve en sık yediğin besinleri görürsün.",
       ],
       tips: [
+        "Kameraya izin vermezsen barkodun altındaki rakamları elle de girebilirsin.",
         "“Son”, “Favoriler”, “Benim” ve “Şablonlar” sık yediklerini hızlıca bulmana yardım eder.",
         "“Sadece kalori gir”, örneğin restoranda yalnızca kaloriyi bildiğinde işine yarar.",
         "“Dünkü Kahvaltı” ile önceki günün bir öğününü tamamen kopyalarsın.",

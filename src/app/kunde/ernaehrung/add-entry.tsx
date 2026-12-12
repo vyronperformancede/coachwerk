@@ -14,6 +14,7 @@ import { initialState } from "@/lib/action-state";
 import { isVirtualFood, itemNutrients, type ItemRef } from "@/lib/nutrition/plan";
 import type { MealSlot } from "@/lib/validation/nutrition";
 import type { OffFood } from "@/lib/nutrition/open-food-facts";
+import { createBarcodeReader, pickProductCode } from "@/lib/barcode/detector";
 import { createOwnFoodAction, loadLogItemAction, loadQuickListsAction, lookupBarcodeAction, resolveBaseFoodClientAction, searchClientItemsAction, searchOffClientAction, type QuickItem } from "./actions";
 import type { DiaryLog } from "./diary";
 
@@ -23,8 +24,6 @@ type Unit = "g" | "ml" | "serving";
 const TABS: Tab[] = ["all", "recent", "favorites", "own", "meals"];
 const MEAL_CHIPS: MealSlot[] = ["breakfast", "lunch", "dinner", "snack"];
 
-interface BarcodeDetectorLike { detect(source: HTMLVideoElement): Promise<{ rawValue: string }[]> }
-declare global { interface Window { BarcodeDetector?: new (opts?: { formats?: string[] }) => BarcodeDetectorLike } }
 
 const num = (v: string) => Number(v.replace(",", "."));
 const fmt = (v: number) => String(Math.round(v * 100) / 100).replace(".", ",");
@@ -461,42 +460,62 @@ function QuickForm({ slot, onBack, onSubmit }: { slot: MealSlot; onBack: () => v
   );
 }
 
+type CameraState = "starting" | "on" | "denied" | "unsupported";
+
 function Scanner({ onCode, pending }: { onCode: (code: string) => void; pending: boolean }) {
   const { t } = useT();
   const video = useRef<HTMLVideoElement>(null);
-  const [supported] = useState(() => typeof window !== "undefined" && !!window.BarcodeDetector && !!navigator.mediaDevices?.getUserMedia);
+  const [camera, setCamera] = useState<CameraState>("starting");
   const [manual, setManual] = useState("");
+  // Aktuellen Callback merken, damit die Kamera nicht bei jedem Rendern neu startet
+  const onCodeRef = useRef(onCode);
+  useEffect(() => { onCodeRef.current = onCode; }, [onCode]);
 
   useEffect(() => {
-    if (!supported) return;
     let stream: MediaStream | null = null;
     let stop = false;
     (async () => {
+      if (!navigator.mediaDevices?.getUserMedia) { setCamera("unsupported"); return; }
+      // Leser parallel zur Kamerafreigabe laden (nativ oder ZXing-WebAssembly, z. B. auf dem iPhone)
+      const readerPromise = createBarcodeReader(["ean_13", "ean_8", "upc_a", "upc_e"]);
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-        if (!video.current || stop) return;
-        video.current.srcObject = stream;
-        await video.current.play();
-        const detector = new window.BarcodeDetector!({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
-        while (!stop) {
-          const codes = await detector.detect(video.current).catch(() => []);
-          const code = codes.find((c) => /^[0-9]{6,14}$/.test(c.rawValue))?.rawValue;
-          if (code) { onCode(code); break; }
-          await new Promise((r) => setTimeout(r, 300));
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      } catch {
+        if (!stop) setCamera("denied");
+        return;
+      }
+      if (stop || !video.current) { stream.getTracks().forEach((tr) => tr.stop()); return; }
+      video.current.srcObject = stream;
+      try { await video.current.play(); } catch { /* iOS startet nach Nutzergeste; playsInline + muted gesetzt */ }
+      const reader = await readerPromise;
+      if (stop) return;
+      if (!reader) { setCamera("unsupported"); stream.getTracks().forEach((tr) => tr.stop()); return; }
+      setCamera("on");
+      while (!stop) {
+        const v = video.current;
+        if (v && v.readyState >= 2) {
+          const code = pickProductCode(await reader.detect(v).catch(() => []));
+          if (code) { navigator.vibrate?.(60); onCodeRef.current(code); break; }
         }
-      } catch { /* Kamera verweigert: manuelle Eingabe bleibt möglich */ }
+        await new Promise((r) => setTimeout(r, 250));
+      }
     })();
     return () => { stop = true; stream?.getTracks().forEach((tr) => tr.stop()); };
-  }, [supported, onCode]);
+  }, []);
 
   return (
     <div className="space-y-3">
-      {supported ? (
+      {camera === "starting" || camera === "on" ? (
         <>
-          <video ref={video} className="aspect-video w-full rounded-lg bg-black object-cover" muted playsInline aria-label={t("diary.scanHint")} />
-          <p className="flex items-center gap-2 text-sm text-fg-3"><ScanBarcode className="size-4" aria-hidden />{t("diary.scanHint")}</p>
+          <div className="relative overflow-hidden rounded-lg bg-black">
+            <video ref={video} className="aspect-video w-full object-cover" muted playsInline autoPlay aria-label={t("diary.scanHint")} data-testid="scanner-video" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-[12%] top-1/2 h-[38%] -translate-y-1/2 rounded-md border-2 border-gold/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.35)]" />
+          </div>
+          <p className="flex items-center gap-2 text-sm text-fg-3" role="status">
+            <ScanBarcode className="size-4" aria-hidden />{camera === "starting" ? t("diary2.scanStarting") : t("diary.scanHint")}
+          </p>
         </>
-      ) : <Alert tone="info">{t("diary.scanUnsupported")}</Alert>}
+      ) : <Alert tone="info">{camera === "denied" ? t("diary2.scanDenied") : t("diary.scanUnsupported")}</Alert>}
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (/^[0-9]{6,14}$/.test(manual)) onCode(manual); }}>
         <label className="sr-only" htmlFor="manual-barcode">{t("nutrition.barcode")}</label>
         <Input id="manual-barcode" inputMode="numeric" pattern="[0-9]{6,14}" value={manual} onChange={(e) => setManual(e.target.value.replace(/\D/g, ""))} placeholder={t("nutrition.barcode")} />
