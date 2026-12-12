@@ -34,7 +34,7 @@ export default async function AdminListingsPage() {
           <Card key={l.organizationId}>
             <CardBody className="space-y-4" data-testid="listing-review">
               <p className="text-xs text-fg-3">/{l.slug} · {l.submittedAt ? t("marketplace.admin.submitted", { date: formatDate(l.submittedAt, locale) }) : ""}</p>
-              <ListingSummary listing={l} t={t} full />
+              <ListingSummary listing={l} t={t} locale={locale} full />
               {videos[i] && <video src={videos[i]!} controls preload="metadata" className="w-full max-w-md rounded-lg bg-black" />}
               <ActionForm action={reviewListingAction} submitLabel={t("common.save")} hidden={{ org: l.organizationId }}>
                 <Field label={t("marketplace.admin.decision")}>{(p) => (

@@ -7,6 +7,8 @@ export interface CoachListingCard {
   organizationId: string; name: string; city: string | null; headline: string | null; bio: string | null;
   focusAreas: string[]; languages: string[]; formats: string[]; locationText: string | null; openSlots: number;
   photoPath: string | null; videoPath: string | null;
+  /** Durchschnitt und Anzahl veröffentlichter Bewertungen (einfacher Mittelwert). */
+  ratingAvg?: number | null; ratingCount?: number;
 }
 
 
@@ -39,7 +41,7 @@ export async function listingVideoUrl(path: string | null): Promise<string | nul
   return data?.signedUrl ?? null;
 }
 
-export type CoachRequestStatus = "open" | "proposed" | "scheduled" | "agreed" | "declined" | "withdrawn" | "linked";
+export type CoachRequestStatus = "open" | "proposed" | "scheduled" | "agreed" | "declined" | "withdrawn" | "linked" | "ended";
 export const ACTIVE_REQUEST: CoachRequestStatus[] = ["open", "proposed", "scheduled", "agreed"];
 
 /** Eigene (zuletzt laufende) Anfrage des Selbst-Trackers inkl. Termin. */
@@ -58,3 +60,35 @@ export const loadMyCoachRequest = cache(async (): Promise<MyCoachRequest | null>
   const { data } = await supabase.rpc("my_coach_request");
   return (data ?? null) as unknown as MyCoachRequest | null;
 });
+
+/** Veröffentlichte Bewertung, wie sie im Steckbrief erscheint (ohne Nutzer-ID). */
+export interface CoachReview {
+  id: string; rating: number; body: string | null; displayName: string | null; publishedAt: string | null;
+  coachingFrom: string | null; coachingUntil: string | null; reply: string | null; replyAt: string | null;
+}
+export type CoachReviewStatus = "pending" | "approved" | "rejected" | "removed";
+export interface MyCoachReview extends CoachReview { status: CoachReviewStatus; showName: boolean; note: string | null; updatedAt: string; storedName: string | null }
+
+export async function loadCoachFinderReviews(org: string): Promise<CoachReview[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("coach_finder_reviews", { p_org: org });
+  return (data ?? []) as unknown as CoachReview[];
+}
+
+/** Eigene Bewertung zu einer Betreuung und ob (noch) bewertet werden darf. */
+export async function loadMyCoachReview(requestId: string): Promise<{ eligible: boolean; review: MyCoachReview | null }> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("my_coach_review", { p_request: requestId });
+  const d = (data ?? {}) as { eligible?: boolean; review?: MyCoachReview | null };
+  return { eligible: Boolean(d.eligible), review: d.review ?? null };
+}
+
+/** Bewertungen der eigenen Coach-Organisation (Coach-Ansicht). */
+export async function loadOrgCoachReviews(org: string) {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("org_coach_reviews", { p_org: org });
+  return (data ?? { summary: { ratingAvg: null, ratingCount: 0 }, reviews: [], pending: 0 }) as unknown as {
+    summary: { ratingAvg: number | null; ratingCount: number }; pending: number;
+    reviews: (CoachReview & { reportedAt: string | null; reportReason: string | null })[];
+  };
+}

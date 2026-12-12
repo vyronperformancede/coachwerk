@@ -4,7 +4,10 @@ import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
 import { requireFeature } from "@/server/billing";
-import { listingVideoUrl } from "@/server/marketplace";
+import { listingVideoUrl, loadOrgCoachReviews } from "@/server/marketplace";
+import { replyReviewAction, reportReviewAction } from "@/server/marketplace-actions";
+import { formatDate } from "@/i18n/format";
+import { RatingSummary, ReviewItem, ReviewPolicy } from "@/components/marketplace/reviews";
 import { siteAssetUrl, SITE_FORMATS } from "@/lib/site";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
@@ -21,13 +24,15 @@ const TONE = { draft: "neutral", pending: "warning", approved: "success", reject
 export default async function ListingPage() {
   await requireFeature("marketplace");
   const { membership } = await requirePermission("organization.manage");
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const org = membership.organizationId;
   const supabase = await createClient();
   const { data: l } = await supabase.from("coach_listings").select("*").eq("organization_id", org).maybeSingle();
   const status = (l?.review_status ?? "draft") as keyof typeof TONE;
   const photo = siteAssetUrl(l?.photo_path);
-  const video = await listingVideoUrl(l?.video_path ?? null);
+  const [video, reviews, { data: orgRow }] = await Promise.all([
+    listingVideoUrl(l?.video_path ?? null), loadOrgCoachReviews(org), supabase.from("organizations").select("name").eq("id", org).single(),
+  ]);
   const visible = status === "approved" && l?.published && (l?.open_slots ?? 0) > 0;
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -88,6 +93,35 @@ export default async function ListingPage() {
               <p className="text-xs text-fg-3">{t("marketplace.listing.publishHint")}</p>
             </div>
           </ActionForm>
+        </CardBody>
+      </Card>
+      <Card>
+        <CardHeader title={t("marketplace.reviews.title")} description={t("marketplace.reviews.coach.subtitle")} />
+        <CardBody className="space-y-4" data-testid="coach-own-reviews">
+          <RatingSummary avg={reviews.summary.ratingAvg} count={reviews.summary.ratingCount} t={t} locale={locale} />
+          {reviews.pending > 0 && <Alert tone="info">{t("marketplace.reviews.coach.pending", { count: reviews.pending })}</Alert>}
+          {reviews.reviews.map((r) => (
+            <ReviewItem key={r.id} review={r} coachName={orgRow?.name ?? ""} t={t} locale={locale}>
+              <details className="text-sm">
+                <summary className="cursor-pointer text-gold">{t("marketplace.reviews.coach.reply")}</summary>
+                <ActionForm action={replyReviewAction} submitLabel={t("common.save")} hidden={{ id: r.id }} className="mt-2">
+                  <Field label={t("marketplace.reviews.coach.replyLabel")} hint={t("marketplace.reviews.coach.replyHint")}>{(p) => (
+                    <Textarea {...p} name="reply" rows={3} maxLength={1000} defaultValue={r.reply ?? ""} />
+                  )}</Field>
+                </ActionForm>
+              </details>
+              {r.reportedAt ? <p className="text-xs text-fg-3">{t("marketplace.reviews.coach.reportedOn", { date: formatDate(r.reportedAt, locale) })}</p> : (
+                <details className="text-sm">
+                  <summary className="cursor-pointer text-fg-3">{t("marketplace.reviews.coach.report")}</summary>
+                  <ActionForm action={reportReviewAction} submitLabel={t("marketplace.reviews.coach.report")} variant="secondary" hidden={{ id: r.id }} className="mt-2">
+                    <p className="text-xs text-fg-3">{t("marketplace.reviews.coach.reportHint")}</p>
+                    <Field label={t("marketplace.reviews.coach.reportReason")}>{(p) => <Textarea {...p} name="reason" rows={2} minLength={10} maxLength={1000} required />}</Field>
+                  </ActionForm>
+                </details>
+              )}
+            </ReviewItem>
+          ))}
+          <ReviewPolicy t={t} />
         </CardBody>
       </Card>
     </div>

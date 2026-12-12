@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
+import type { Locale } from "@/i18n/config";
 import type { MessageKey, TranslateFn } from "@/i18n/translate";
 import { siteAssetUrl } from "@/lib/site";
 import type { CoachListingCard } from "@/server/marketplace";
+import { RatingSummary } from "./reviews";
 
 
 /** Darstellung eines Steckbriefs (Nutzer-App und Prüfung im Super-Admin). */
-export function ListingSummary({ listing, t, full = false, children }: { listing: CoachListingCard; t: TranslateFn; full?: boolean; children?: ReactNode }) {
+export function ListingSummary({ listing, t, locale, full = false, children }: { listing: CoachListingCard; t: TranslateFn; locale: Locale; full?: boolean; children?: ReactNode }) {
   const photo = siteAssetUrl(listing.photoPath);
   const slots = listing.openSlots === 1 ? t("marketplace.finder.slotsOne") : t("marketplace.finder.slots", { count: listing.openSlots });
   return (
@@ -19,6 +21,7 @@ export function ListingSummary({ listing, t, full = false, children }: { listing
           <h2 className="font-semibold text-fg">{listing.name}</h2>
           {listing.headline && <p className="text-sm text-fg-2">{listing.headline}</p>}
           <p className="text-xs text-gold">{slots}</p>
+          <RatingSummary avg={listing.ratingAvg} count={listing.ratingCount} t={t} locale={locale} />
         </div>
       </div>
       {full && listing.bio && <p className="whitespace-pre-line text-sm text-fg-2">{listing.bio}</p>}
