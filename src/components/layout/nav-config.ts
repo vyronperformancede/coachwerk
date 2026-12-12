@@ -40,6 +40,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/training", label: "nav.training", icon: "Dumbbell" },
   { href: "/app/live", label: "nav.live", icon: "Activity", permission: "training.manage" },
   { href: "/app/ernaehrung", label: "nav.nutrition", icon: "Salad", feature: "nutrition" },
+  { href: "/app/vorlagen", label: "nav.templateLibrary", icon: "LibraryBig", permission: "training.manage", feature: "templates" },
   { href: "/app/nachrichten", label: "nav.messages", icon: "MessageCircle", permission: "messages.use" },
   { href: "/app/kalender", label: "nav.calendar", icon: "CalendarDays", permission: "calendar.manage", feature: "calendar" },
   { href: "/app/check-ins", label: "nav.checkins", icon: "ClipboardCheck", permission: "checkins.manage" },

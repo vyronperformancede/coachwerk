@@ -465,6 +465,22 @@ export const helpDe: HelpTexts = {
         "Änderungen werden als neue Version gespeichert. Der Kunde sieht sie erst nach dem Veröffentlichen.",
       ],
     },
+    "vorlagen-bibliothek": {
+      title: "Vorlagen-Bibliothek: fertige Pläne nutzen",
+      summary: "Starte sofort mit einem fertigen Trainings- oder Ernährungsplan und passe ihn an.",
+      steps: [
+        "Öffne „Vorlagen-Bibliothek“ im Menü oder tippe bei „Training“ auf „Aus Bibliothek starten“.",
+        "Wähle oben „Trainingspläne“ oder „Ernährungspläne“.",
+        "Öffne einen Plan. Du siehst alle Tage mit Übungen, Sätzen und Pausen bzw. alle Mahlzeiten mit Mengen und Nährwerten.",
+        "Tippe auf „Als Vorlage übernehmen“. Der Plan liegt jetzt bei deinen Vorlagen und ist schon veröffentlicht.",
+        "Passe den Plan an oder weise ihn direkt in der Kundenakte zu.",
+      ],
+      tips: [
+        "Die Bibliothek ist ab dem Tarif Professional enthalten, Ernährungspläne brauchen zusätzlich Ernährung im Tarif.",
+        "Ernährungspläne sind allgemeine Beispiele. Passe Kalorien und Mengen immer an die Person an.",
+        "Du kannst eine Vorlage mehrmals übernehmen, zum Beispiel für verschiedene Varianten.",
+      ],
+    },
     uebungsbibliothek: {
       title: "Übungsbibliothek",
       summary: "Über 250 Übungen mit Anleitung und Muskelbild – und deine eigenen.",

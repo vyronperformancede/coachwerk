@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { ArrowRight, Camera, CalendarCheck, Check, Dumbbell, LineChart, ListTodo, Lock, Medal, Salad, UserSearch, Users } from "lucide-react";
+import { ArrowRight, Camera, CalendarCheck, Check, Dumbbell, LibraryBig, LineChart, ListTodo, Lock, Medal, Salad, UserSearch, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -22,6 +22,7 @@ export const generateMetadata = () => siteMetadata("home", "/");
 const FEATURES = [
   { key: "clients", Icon: Users },
   { key: "training", Icon: Dumbbell },
+  { key: "templates", Icon: LibraryBig },
   { key: "checkins", Icon: CalendarCheck },
   { key: "progress", Icon: LineChart },
   { key: "nutrition", Icon: Salad },
@@ -40,7 +41,7 @@ const SELF_FEATURES = [
 ] as const;
 
 /** Funktionen mit Kurzvideo (public/videos/funktionen/<sprache>/<weg>-<funktion>.mp4, erzeugt mit scripts/videos). */
-const VIDEOS = new Set(["coach-clients", "coach-training", "coach-checkins", "coach-progress", "coach-nutrition", "coach-privacy",
+const VIDEOS = new Set(["coach-clients", "coach-training", "coach-templates", "coach-checkins", "coach-progress", "coach-nutrition", "coach-privacy",
   "self-training", "self-progress", "self-habits", "self-achievements", "self-nutrition", "self-coachFinder"]);
 
 const AUDIENCES = [

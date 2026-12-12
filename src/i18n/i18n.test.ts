@@ -55,7 +55,7 @@ describe("Sprachen", () => {
       "AMRAP", "P", "ARR", "BIC", "Check-in", "Demo", "Deutsch", "English", "Form", "Form: {}", "IBAN", "Kettlebell", "Logo",
       "MRR", "No.", "Normal", "Online", "Online (Stripe)", "Open Food Facts", "PDF", "PayPal", "Platform", "Program",
       "Protein", "Push", "RIR", "RPE", "Set", "Spam", "TRX", "Tempo", "Test", "Türkçe", "Video", "Webhook",
-      "cm", "g", "g/kg", "kcal", "kg", "km", "m", "ml", "%", "+{} ml", "{} kg", "{} km",
+      "RIR {}", "RPE {}", "{} kcal", "cm", "g", "g/kg", "kcal", "kg", "km", "m", "ml", "%", "+{} ml", "{} kg", "{} km",
     ]);
     const normalize = (s: string) => s.replace(/\{[a-z_]+\}/gi, "{}");
     const onlySymbols = (s: string) => normalize(s).replace(/[{}\s\d%+–→()·,.:\-/]/g, "") === "";
