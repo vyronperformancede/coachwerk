@@ -43,7 +43,7 @@ export const legalOperator = {
 } as const;
 
 /** Stand der aktivierten Rechtstexte (wird in den Texten angezeigt) */
-export const legalEffectiveDate = "11.12.2026";
+export const legalEffectiveDate = "12.12.2026";
 
 const required = ["name", "street", "postalCode", "city", "email", "phone", "contentResponsible", "supervisoryAuthority"] as const;
 const optional = ["representative", "register", "vatId", "dataProtectionOfficer"] as const;
