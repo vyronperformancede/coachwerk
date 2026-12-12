@@ -23,7 +23,19 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "activities": {
+            "achievement_definitions": {
+                  Row: {
+                    "key": string,"metric": string,"sort_order": number,"threshold": number,"tier": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "key": string,"metric": string,"sort_order": number,"threshold": number,"tier": number
+                  }
+                  Update: {
+                    "key"?: string,"metric"?: string,"sort_order"?: number,"threshold"?: number,"tier"?: number
+                  }
+                  Relationships: []
+                },"activities": {
                   Row: {
                     "activity_type": string,"avg_heart_rate": number | null,"client_id": string,"coach_note": string | null,"created_at": string,"created_by": string | null,"custom_type": string | null,"distance_km": number | null,"duration_min": number | null,"id": string,"notes": string | null,"organization_id": string,"performed_on": string | null,"planned_by": string | null,"planned_date": string | null,"rpe": number | null,"status": string,"steps": number | null,"target_distance_km": number | null,"target_duration_min": number | null,"updated_at": string
                   }
@@ -875,6 +887,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "class_bookings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"client_achievements": {
+                  Row: {
+                    "achievement_key": string,"client_id": string,"organization_id": string,"seen_at": string | null,"unlocked_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "achievement_key": string,"client_id": string,"organization_id": string,"seen_at"?: string | null,"unlocked_at"?: string
+                  }
+                  Update: {
+                    "achievement_key"?: string,"client_id"?: string,"organization_id"?: string,"seen_at"?: string | null,"unlocked_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_achievements_achievement_key_fkey"
+      columns: ["achievement_key"]
+isOneToOne: false
+      referencedRelation: "achievement_definitions"
+      referencedColumns: ["key"]
+    },{
+      foreignKeyName: "client_achievements_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_achievements_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
@@ -4829,6 +4873,11 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
+"achievement_progress":
+{ Args: { "p_client": string }; Returns: {
+              "metric": string,"value": number
+            }[]
+                           },
             "accept_contract":
 { Args: { "p_contract": string,"p_sha256": string }; Returns: undefined
                            },
@@ -5200,6 +5249,9 @@ isOneToOne: false
 "my_personal_entitlements":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"mark_achievements_seen":
+{ Args: { "p_client": string }; Returns: undefined
+                           },
 "my_referral_code":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -5402,6 +5454,9 @@ isOneToOne: false
                            },
 "submit_site_contact":
 { Args: { "p_email": string,"p_first_name": string,"p_last_name": string,"p_message": string,"p_phone": string,"p_privacy_consent": boolean,"p_slug": string }; Returns: undefined
+                           },
+"sync_achievements":
+{ Args: { "p_client": string }; Returns: number
                            },
 "sync_due_checkins":
 { Args: { "p_client": string }; Returns: number
