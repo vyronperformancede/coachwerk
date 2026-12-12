@@ -185,9 +185,18 @@ function PlanBox({ plan, onNavigate }: { plan: ShellPlan; onNavigate?: () => voi
 export function AppShell({
   items, userName, orgName, children, poweredBy, notifications, plan,
 }: { items: NavItem[]; userName: string; orgName: string; children: ReactNode; poweredBy?: boolean; notifications?: { href: string; count: number }; plan?: ShellPlan }) {
-  const [open, setOpen] = useState(false);
   const { t } = useT();
   const pathname = usePathname();
+  // Mobilmenü gilt nur für die Seite, auf der es geöffnet wurde: Seitenwechsel (z. B. Zurück-Taste) schließt es; Escape ebenso
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (v: boolean) => setOpenOn(v ? pathname : null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpenOn(null); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   const hasBottom = items.some((i) => i.bottom && !i.locked) && !immersive(pathname);
   const sidebar = (
     <div className="flex h-full flex-col">

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Menu } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { Logo } from "@/components/brand/logo";
 import { brand } from "@/config/brand";
 import { ButtonLink } from "@/components/ui/button";
 import { getSiteVisitor } from "@/server/site-visitor";
+import { PublicMobileMenu } from "@/components/site/public-mobile-menu";
 import { PromoBanner } from "@/components/billing/promo-banner";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -44,15 +44,8 @@ export default async function PublicLayout({ children }: { children: React.React
                 <span className="hidden sm:inline-flex"><ButtonLink href="/registrieren" size="sm">{t("marketing.nav.start")}</ButtonLink></span>
               </>
             )}
-            <details className="relative md:hidden">
-              <summary className="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg text-fg-2 hover:text-fg" aria-label={t("site.nav.menu")}>
-                <Menu className="size-5" aria-hidden />
-              </summary>
-              <div className="absolute right-0 top-12 w-56 rounded-xl border border-line bg-surface p-2 shadow-lg">
-                {main.map((l) => <Link key={l.href} href={l.href} className="block rounded-lg px-3 py-3 text-sm text-fg-2 hover:bg-bg-2 hover:text-fg">{l.label}</Link>)}
-                {!visitor.member && <Link href="/registrieren" className="block rounded-lg px-3 py-3 text-sm font-medium text-gold hover:bg-bg-2">{t("marketing.nav.start")}</Link>}
-              </div>
-            </details>
+            <PublicMobileMenu links={main} label={t("site.nav.menu")} closeLabel={t("common.closeMenu")}
+              cta={visitor.member ? undefined : { href: "/registrieren", label: t("marketing.nav.start") }} />
           </nav>
         </div>
       </header>
