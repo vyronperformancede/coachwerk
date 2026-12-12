@@ -2,6 +2,7 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import type { AiFeature } from "@/lib/ai/guard";
 import { CHECKIN_OUTPUT_SCHEMA, checkinOutputSchema, type CheckinAiOutput } from "@/lib/ai/checkin-prompt";
+import { LAB_OUTPUT_SCHEMA, labOutputSchema, type LabAiOutput } from "@/lib/ai/lab-prompt";
 
 /**
  * KI-Assistent – Anbieter-Anbindung (Anthropic Claude).
@@ -50,6 +51,46 @@ export async function generateCheckinDraft(system: string, context: string, feat
     return parsed.success ? { ok: true, data: parsed.data } : { ok: false, error: "invalid_output" };
   } catch (e) {
     // Nur den Fehlertyp protokollieren – nie Inhalte
+    console.error("ai_provider_error", e instanceof Anthropic.APIError ? e.status : "network");
+    return { ok: false, error: "provider_error" };
+  }
+}
+
+/** Standardmodell für das Auslesen von Laborbefunden; per AI_LAB_MODEL änderbar. */
+export const DEFAULT_LAB_MODEL = "claude-sonnet-5-5";
+
+export type LabInput =
+  | { kind: "text"; text: string }
+  | { kind: "pdf"; base64: string }
+  | { kind: "image"; base64: string; mediaType: "image/jpeg" | "image/png" | "image/webp" };
+
+/** Messwerte aus einem Laborbefund auslesen (nur Struktur, keine Bewertung). Inhalte werden weder gespeichert noch geloggt. */
+export async function generateLabExtraction(system: string, input: LabInput): Promise<AiResult<LabAiOutput>> {
+  if (!aiStatus().available) return { ok: false, error: "not_configured" };
+  const instruction = "Lies die Messwerte aus diesem Laborbefund aus.";
+  const content: Anthropic.Beta.BetaContentBlockParam[] = input.kind === "text"
+    ? [{ type: "text", text: `<befund>\n${input.text}\n</befund>` }, { type: "text", text: instruction }]
+    : input.kind === "pdf"
+      ? [{ type: "document", source: { type: "base64", media_type: "application/pdf", data: input.base64 } }, { type: "text", text: instruction }]
+      : [{ type: "image", source: { type: "base64", media_type: input.mediaType, data: input.base64 } }, { type: "text", text: instruction }];
+  try {
+    const res = await getClient().beta.messages.create({
+      model: process.env.AI_LAB_MODEL || DEFAULT_LAB_MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content }],
+      output_config: { effort: "medium", format: { type: "json_schema", schema: LAB_OUTPUT_SCHEMA as unknown as Record<string, unknown> } },
+    });
+    if (res.stop_reason === "refusal") return { ok: false, error: "refused" };
+    if (res.stop_reason === "max_tokens") return { ok: false, error: "invalid_output" };
+    const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+    let json: unknown;
+    try { json = JSON.parse(text); } catch { return { ok: false, error: "invalid_output" }; }
+    const parsed = labOutputSchema.safeParse(json);
+    return parsed.success ? { ok: true, data: parsed.data } : { ok: false, error: "invalid_output" };
+  } catch (e) {
     console.error("ai_provider_error", e instanceof Anthropic.APIError ? e.status : "network");
     return { ok: false, error: "provider_error" };
   }

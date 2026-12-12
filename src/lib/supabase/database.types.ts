@@ -3309,14 +3309,14 @@ isOneToOne: false
                   ]
                 },"organization_ai_settings": {
                   Row: {
-                    "changed_at": string,"changed_by": string | null,"enabled": boolean,"organization_id": string,"terms_version": number
+                    "changed_at": string,"changed_by": string | null,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"terms_version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"organization_id": string,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"terms_version"?: number
                   }
                   Update: {
-                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"organization_id"?: string,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"terms_version"?: number
                   }
                   Relationships: [
                     {
@@ -5033,6 +5033,9 @@ isOneToOne: false
                            },
 "my_entitlements":
 { Args: { "p_org": string }; Returns: Json
+                           },
+"my_lab_ai_consent":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "my_org_features":
 { Args: { "p_org": string }; Returns: (string)[]

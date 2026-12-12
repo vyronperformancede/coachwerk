@@ -12,6 +12,7 @@ import { NavOrderForm, type NavOrderEntry } from "./nav-order-form";
 import { loadEntitlements } from "@/server/billing";
 import { aiStatus } from "@/server/ai";
 import { OrgAiSettingsForm } from "@/components/ai/ai-settings-forms";
+import { OrgLabImportForm } from "@/components/health/lab-ai-forms";
 import { Badge } from "@/components/ui/feedback";
 import { MfaPanel, OnboardingFormSettings, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
 
@@ -38,6 +39,12 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
     ? await supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle()
     : { data: null };
   const aiEnabled = Boolean(aiSettings?.enabled);
+  // Laborbefunde per KI auslesen (eigener Schalter; nur sichtbar, wenn die Funktion freigeschaltet ist)
+  const labAiIncluded = Boolean(ent?.features.includes("lab_ai"));
+  const { data: labAiSettings } = labAiIncluded
+    ? await supabase.from("organization_ai_settings").select("lab_import_enabled").eq("organization_id", membership.organizationId).maybeSingle()
+    : { data: null };
+  const labAiEnabled = Boolean(labAiSettings?.lab_import_enabled);
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <PageHeader title={t("settings.title")} />
@@ -89,6 +96,16 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
         <Card>
           <CardHeader title={t("settings.ai.title")} description={t("settings.ai.disabled")} />
           <CardBody><p className="text-xs text-fg-3">{t("settings.ai.scope")}</p></CardBody>
+        </Card>
+      )}
+      {labAiIncluded && (
+        <Card id="ki-laborbefunde">
+          <CardHeader title={t("health.ai.settingsTitle")} description={t("health.ai.settingsDescription")}
+            action={<Badge tone={labAiEnabled ? "success" : undefined}>{labAiEnabled ? t("ai.settings.statusOn") : t("ai.settings.statusOff")}</Badge>} />
+          <CardBody className="space-y-3">
+            <p className="text-sm text-fg-2">{t("health.ai.settingsNotes")}</p>
+            {permissions.has("organization.manage") && <OrgLabImportForm enabled={labAiEnabled} />}
+          </CardBody>
         </Card>
       )}
       <Card>

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/server/auth";
 
-export const FEATURES = ["core", "nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations", "lab_values", "cycle_tracking", "marketplace", "ai_assistant"] as const;
+export const FEATURES = ["core", "nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations", "lab_values", "cycle_tracking", "marketplace", "ai_assistant", "lab_ai"] as const;
 export type Feature = (typeof FEATURES)[number];
 /** Funktionsschlüssel der Nutzer-Tarife (Selbst-Tracker, persönlicher Bereich). */
 export const CONSUMER_FEATURES = ["self_tracking", "nutrition", "progress_photos", "reports", "coach_finder"] as const;

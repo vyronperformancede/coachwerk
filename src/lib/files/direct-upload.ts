@@ -1,5 +1,5 @@
 /** Browser-seitiger Direkt-Upload mit Fortschritt (siehe /api/files/direct). */
-export type DirectScope = "analysis_video" | "analysis_audio" | "screen_recording";
+export type DirectScope = "analysis_video" | "analysis_audio" | "screen_recording" | "lab_report";
 
 export async function directUpload(
   blob: Blob, opts: { scope: DirectScope; clientId?: string; onProgress?: (fraction: number) => void; signal?: AbortSignal },
