@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Funktionsseiten, Hilfe und Video zur Ernährung aktualisiert (2026-12-13)
+
+### Neu
+- Funktionsseite: neues Ernährungstagebuch (Lebensmitteldatenbank beim Tippen, Barcode-Scanner, Portionen, Wochenauswertung), Verbesserungen im Workout-Tracker, KI-Assistent für Check-ins (Business) und teilbare Fortschrittskarten; eigener Abschnitt für Selbst-Tracker mit Link zu den kostenlosen Rechnern
+- Startseite: neue Texte und neues Kurzvideo zur Ernährung (Tagebuch und Wochenauswertung) in Deutsch, Englisch und Türkisch
+- Hilfe-Center: neue Anleitungen „Barcode scannen“ und „Wochenauswertung Ernährung“, aktualisierte Screenshots und PDF-Anleitungen
+- Alle öffentlichen Hilfe-Anleitungen stehen jetzt in der Sitemap
+
 ## [Unreleased] – Trainings-Tracking verbessert (2026-12-12)
 
 ### Behoben

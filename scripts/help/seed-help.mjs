@@ -10,6 +10,7 @@ import { existsSync, writeFileSync } from "node:fs";
 import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
+import { seedNutrition } from "./nutrition-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL, ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -135,6 +136,8 @@ must(await admin.from("habit_logs").insert(logs), "Gewohnheitseinträge");
 const acts = [["running", 32, 5.2], ["cycling", 55, 18.4], ["walking", 45, 4.1], ["running", 28, 4.8], ["swimming", 35, 1.2]];
 must(await admin.from("activities").insert(acts.map(([type, min, km], i) => ({ id: randomUUID(), organization_id: org, client_id: me.id, activity_type: type, status: "completed", performed_on: day(-2 - i * 3), duration_min: min, distance_km: km, rpe: 6, created_by: jana.id }))), "Cardio");
 must(await admin.from("activities").insert({ id: randomUUID(), organization_id: org, client_id: me.id, activity_type: "running", status: "planned", planned_date: day(2), target_duration_min: 30, target_distance_km: 5, created_by: jana.id }), "Geplante Aktivität");
+
+await seedNutrition(admin, { org, clientId: me.id, userId: jana.id });
 
 writeFileSync(".help-shots.json", JSON.stringify({ password, admin: { email: sa.email, secret: factor.totp.secret }, self: { email: jana.email }, demoOrg: demo.id }, null, 2));
 console.log("Hilfe-Screenshot-Daten angelegt (lokal, fiktiv). Zugang in .help-shots.json (nicht einchecken).");

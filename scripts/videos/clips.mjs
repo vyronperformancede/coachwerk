@@ -2,6 +2,7 @@
 // id = <weg>-<funktion>; die Funktion entspricht den Karten der Startseite (marketing.features / marketing.featuresSelf).
 import { existsSync, readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
+import { berlinDay, localizeNutrition, resetTodayBreakfast, selfClient } from "../help/nutrition-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -13,6 +14,15 @@ async function resetHabits() {
   const uid = users.find((u) => u.email === cfg.self.email)?.id;
   const client = (await sb.from("clients").select("id").eq("user_id", uid).single()).data;
   await sb.from("habit_logs").delete().eq("client_id", client.id).eq("log_date", new Date().toISOString().slice(0, 10));
+}
+
+/** Ernährungstagebuch: Frühstück von heute leeren und Lebensmittelnamen auf die Aufnahmesprache umstellen (nur lokal). */
+async function resetNutrition(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  await resetTodayBreakfast(sb, me.id, berlinDay());
+  await localizeNutrition(sb, me.id, locale);
 }
 
 export const CLIPS = [
@@ -63,11 +73,18 @@ export const CLIPS = [
     { tap: true, target: 'main button[aria-pressed="false"]' }, { wait: 1200 },
     { scroll: 300, ms: 1600 },
   ] },
-  { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", steps: [
-    { scroll: 420, ms: 1800 }, { wait: 400 },
-    { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
-    { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
-    { scroll: -420, ms: 1800 },
+  // Neues Tagebuch: Plus am Frühstück, Suche beim Tippen (Grunddatenbank), Ein-Tipp-Plus, dann Wochenauswertung
+  { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: resetNutrition, steps: [
+    { wait: 700 },
+    { tap: true, target: '[data-testid="slot-breakfast"] button[aria-label]' }, { wait: 700 },
+    { type: { de: "Haferfl", en: "oat fl", tr: "yulaf" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
+    { tap: true, target: '[data-testid="slot-breakfast"] button[aria-label]' }, { wait: 700 },
+    { type: { de: "Banane", en: "banana", tr: "yumurta" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
+    { scroll: 360, ms: 1600 }, { wait: 700 },
+    { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main a[href^="/kunde/ernaehrung/woche"]' }, { wait: 900 },
+    { scroll: 560, ms: 2400 }, { wait: 500 }, { scroll: 420, ms: 1800 },
   ] },
   { id: "self-coachFinder", feature: "coachFinder", as: "self", device: "mobile", start: "/kunde/coach-finden", steps: [
     { wait: 600 },

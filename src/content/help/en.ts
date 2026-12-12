@@ -149,6 +149,38 @@ export const helpEn: HelpTexts = {
         "You can hide calories and body weight in the nutrition settings.",
       ],
     },
+    "barcode-scannen": {
+      title: "Scan a barcode",
+      summary: "Log packaged food with your camera. Included from the Plus plan.",
+      steps: [
+        "Open “Nutrition” and tap the round plus next to a meal.",
+        "Tap the barcode icon next to the search field.",
+        "Allow camera access the first time. This also works on iPhone.",
+        "Hold the barcode inside the gold frame. It is detected automatically.",
+        "Choose the portion and tap “Add to …”.",
+      ],
+      tips: [
+        "If a product is not found, you can create it yourself with the details from the package.",
+        "Without a camera, type the digits below the barcode by hand.",
+        "The camera image is only analysed on your device and never stored.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Weekly nutrition report",
+      summary: "See at a glance how your week went.",
+      steps: [
+        "Open “Nutrition” and tap the chart icon at the top or “Weekly analysis” further down.",
+        "At the top you see your calories per day. The dashed line is your daily goal.",
+        "Below, the ring shows how your energy is split between protein, carbs and fat.",
+        "The table lists fibre, sugar, salt, water and protein per kilogram of body weight as a daily average.",
+        "Under “Most frequent foods” you see what you ate most this week.",
+        "Use the arrows next to the heading to go to the previous week.",
+      ],
+      tips: [
+        "The average only counts days on which you logged something.",
+        "If a food has no data for sugar or salt, a note appears below.",
+      ],
+    },
     messwerte: {
       title: "Log weight and measurements",
       summary: "How to record weight, measurements, sleep or steps and see your trend.",
@@ -497,6 +529,8 @@ export const helpEn: HelpTexts = {
         "Create a food with nutrients per 100 g.",
         "Build a recipe from several ingredients. The nutrients are calculated.",
         "With recipe import you take over a recipe from a website, if you have the rights to it.",
+        "When building plans and recipes, basic foods (German Nutrient Database) and branded products appear while you type. They are marked “Basic” and are added to your foods when you pick them.",
+        "A product is missing? Under “Foods”, use “Search Open Food Facts” by name or barcode and tap “Import”.",
       ],
     },
     "check-ins-einrichten": {
