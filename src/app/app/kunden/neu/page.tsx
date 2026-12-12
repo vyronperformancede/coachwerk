@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { Card, CardBody } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { ClientForm } from "@/components/clients/client-form";
 import { createClientAction } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Neuer Kunde" };
+export const generateMetadata = () => pageMetadata("newClient");
 
 export default async function NewClientPage() {
   await requirePermission("clients.manage");

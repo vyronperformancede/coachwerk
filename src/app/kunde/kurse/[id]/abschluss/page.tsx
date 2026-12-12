@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Award } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -6,8 +5,9 @@ import { formatDate } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import { PrintButton } from "@/components/ui/print-button";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Abschlussbestätigung" };
+export const generateMetadata = () => pageMetadata("completion");
 
 /** Abschlussbestätigung (Teilnahmebestätigung, kein Zertifikat einer Prüfstelle). */
 export default async function CourseCompletionPage({ params }: PageProps<"/kunde/kurse/[id]/abschluss">) {

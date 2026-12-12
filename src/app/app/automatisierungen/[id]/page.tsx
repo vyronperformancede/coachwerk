@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -12,8 +11,9 @@ import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { Field, Select } from "@/components/ui/form";
 import { AutomationForm } from "@/components/automations/automation-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Automatisierung" };
+export const generateMetadata = () => pageMetadata("automation");
 
 type Preview = {
   conditions_ok: boolean;

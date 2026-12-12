@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
@@ -9,8 +8,9 @@ import { librarySlug } from "@/lib/training/muscle-images";
 import type { KnownRecords, TrackerExercise, TrackerState } from "@/lib/workout/tracker-model";
 import { requireClient } from "@/server/auth";
 import { WorkoutTracker, type PreviousPerformance } from "./tracker";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Training" };
+export const generateMetadata = () => pageMetadata("training");
 
 const uuid = z.string().uuid();
 const n = (v: number | string | null) => (v === null ? null : Number(v));

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
@@ -8,8 +7,9 @@ import { PageHeader } from "@/components/ui/feedback";
 import { BookingWidget } from "@/components/calendar/booking";
 import { dayInTz } from "@/lib/calendar";
 import { requestTime } from "@/lib/time";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Termin buchen" };
+export const generateMetadata = () => pageMetadata("bookAppointment");
 
 export default async function BookPage() {
   const { membership } = await requireClient();

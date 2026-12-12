@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Film, MonitorPlay } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -12,8 +11,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, EmptyState, PageHeader, StatCard } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Videos" };
+export const generateMetadata = () => pageMetadata("videos");
 const TABS = ["analysen", "aufnahmen", "speicher"] as const;
 type Tab = (typeof TABS)[number];
 const name = (c: unknown) => { const x = c as { first_name: string; last_name: string | null } | null; return x ? `${x.first_name} ${x.last_name ?? ""}`.trim() : "–"; };

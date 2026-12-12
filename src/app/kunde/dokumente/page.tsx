@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
@@ -9,8 +8,9 @@ import { buttonClasses } from "@/components/ui/button";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Input, Select } from "@/components/ui/form";
 import { KindIcon } from "@/components/library/library-badges";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Dokumente" };
+export const generateMetadata = () => pageMetadata("documents");
 
 const querySchema = z.object({
   q: z.string().max(80).optional().catch(undefined),

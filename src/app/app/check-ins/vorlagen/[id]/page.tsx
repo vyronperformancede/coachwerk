@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -7,8 +6,9 @@ import { requirePermission } from "@/server/auth";
 import { PageHeader } from "@/components/ui/feedback";
 import type { Question, QuestionConfig } from "@/lib/checkins/questions";
 import { TemplateEditor } from "../template-editor";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Check-in-Vorlage" };
+export const generateMetadata = () => pageMetadata("checkinTemplate");
 
 export default async function EditTemplatePage({ params }: PageProps<"/app/check-ins/vorlagen/[id]">) {
   await requirePermission("checkins.manage");

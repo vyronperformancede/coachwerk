@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { loadMessagingSettings, loadSnippets } from "@/server/messaging";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { MessagingSettingsForm, SnippetForm, SnippetItem } from "@/components/messages/messaging-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Nachrichten-Einstellungen" };
+export const generateMetadata = () => pageMetadata("messageSettings");
 
 export default async function MessagingSettingsPage() {
   const { user, membership, permissions } = await requirePermission("messages.use");

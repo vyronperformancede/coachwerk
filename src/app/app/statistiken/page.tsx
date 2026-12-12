@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Download } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatMoney, formatNumber } from "@/i18n/format";
@@ -13,8 +12,9 @@ import { PrintButton } from "@/components/reports/print-button";
 import { PeriodPicker } from "@/components/reports/period-picker";
 import { BarChart } from "@/components/reports/bar-chart";
 import { PrintLogo } from "@/components/brand/logo";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Statistiken" };
+export const generateMetadata = () => pageMetadata("statistics");
 
 export default async function ReportsPage({ searchParams }: PageProps<"/app/statistiken">) {
   const { membership } = await requirePermission("reports.view");

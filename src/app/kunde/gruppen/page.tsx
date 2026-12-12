@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { UsersRound } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { requireClient } from "@/server/auth";
 import { loadOrgTz } from "@/server/calendar";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Gruppen" };
+export const generateMetadata = () => pageMetadata("groups");
 
 /** Kundenansicht: eigene Coaching-Gruppen, Termine, Anzahl Teilnehmende – nie Namen oder Daten anderer Mitglieder. */
 export default async function ClientGroupsPage() {

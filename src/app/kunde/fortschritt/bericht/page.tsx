@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { requireClient } from "@/server/auth";
 import { ProgressReport } from "@/components/progress/progress-report";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Fortschrittsbericht" };
+export const generateMetadata = () => pageMetadata("progressReport");
 
 export default async function MyProgressReportPage({ searchParams }: PageProps<"/kunde/fortschritt/bericht">) {
   const { clientId, membership, firstName } = await requireClient();

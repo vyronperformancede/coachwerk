@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -6,8 +5,9 @@ import { requirePermission } from "@/server/auth";
 import { requireFeature } from "@/server/billing";
 import { clientPeriodFor, loadClientReport } from "@/server/reporting";
 import { ClientReport } from "@/components/reports/client-report";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kundenbericht" };
+export const generateMetadata = () => pageMetadata("clientReport");
 
 export default async function ClientReportPage({ params, searchParams }: PageProps<"/app/kunden/[id]/bericht">) {
   await requireFeature("reports");

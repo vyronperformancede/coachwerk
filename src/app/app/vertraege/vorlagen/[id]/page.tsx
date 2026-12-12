@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -9,8 +8,9 @@ import { loadTemplate } from "@/server/contracts";
 import { Card, CardBody } from "@/components/ui/card";
 import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
 import { ArchiveTemplateButton, TemplateForm } from "@/components/contracts/contract-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Vertragsvorlage" };
+export const generateMetadata = () => pageMetadata("contractTemplate");
 
 export default async function TemplatePage({ params }: PageProps<"/app/vertraege/vorlagen/[id]">) {
   const { id } = await params;

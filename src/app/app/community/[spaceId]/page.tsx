@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -10,8 +9,9 @@ import { archiveSpaceAction } from "@/server/community-actions";
 import { CommunityFeed } from "@/components/community/feed";
 import { PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Community" };
+export const generateMetadata = () => pageMetadata("community");
 
 export default async function CommunitySpacePage({ params }: PageProps<"/app/community/[spaceId]">) {
   const { spaceId } = await params;

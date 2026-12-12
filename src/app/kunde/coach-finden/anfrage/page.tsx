@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Download, Video } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -19,8 +18,9 @@ import { buttonClasses } from "@/components/ui/button";
 import { Checkbox, Field, Textarea } from "@/components/ui/form";
 import { requestWhen } from "@/components/marketplace/request-time";
 import { ReviewItem, ReviewPolicy, StarInput } from "@/components/marketplace/reviews";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Coach-Anfrage" };
+export const generateMetadata = () => pageMetadata("coachRequest");
 
 /** Eigene Anfrage: Terminvorschlag annehmen, Kalendereintrag, Zustimmung, Rücknahme. */
 export default async function MyCoachRequestPage() {

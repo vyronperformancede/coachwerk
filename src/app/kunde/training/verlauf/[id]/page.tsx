@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -10,8 +9,9 @@ import { requireClient } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { formatDuration, sessionStats } from "@/lib/workout/tracker-model";
 import type { TrackerSet } from "@/lib/workout/tracker-model";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Training" };
+export const generateMetadata = () => pageMetadata("training");
 
 export default async function SessionDetailPage({ params }: PageProps<"/kunde/training/verlauf/[id]">) {
   const { id } = await params;

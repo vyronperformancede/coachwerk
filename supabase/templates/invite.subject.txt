@@ -1,0 +1,1 @@
+{{ $l := printf "%v" .Data.locale }}{{ if eq $l "en" }}Your invitation to A-I-1 by VYRON{{ else if eq $l "tr" }}A-I-1 by VYRON davetin{{ else }}Deine Einladung zu A-I-1 by VYRON{{ end }}

@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { WifiOff } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { Logo } from "@/components/brand/logo";
 import { RetryButton } from "@/components/pwa/retry-button";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Offline", robots: { index: false, follow: false } };
+export const generateMetadata = () => pageMetadata("offline", { robots: { index: false, follow: false } });
 
 /** Wird vom Service Worker zwischengespeichert und ohne Verbindung angezeigt (keine nutzerbezogenen Inhalte). */
 export default async function OfflinePage() {

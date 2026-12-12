@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
-import { LegalPage } from "@/components/legal/legal-page";
+import { LegalPage, wantsGermanVersion } from "@/components/legal/legal-page";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Auftragsverarbeitungsvertrag", alternates: { canonical: "/avv" } };
+export const generateMetadata = () => pageMetadata("dpa", { alternates: { canonical: "/avv" } });
 
-export default function Page() {
-  return <LegalPage doc="avv" titleKey="marketing.footer.dpa" />;
+export default async function Page({ searchParams }: PageProps<"/avv">) {
+  return <LegalPage doc="avv" titleKey="marketing.footer.dpa" path="/avv" german={await wantsGermanVersion(searchParams)} />;
 }

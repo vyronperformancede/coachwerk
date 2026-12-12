@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -14,8 +13,9 @@ import type { LiveState, PlanDayOption } from "@/lib/workout/live-model";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, PageHeader } from "@/components/ui/feedback";
 import { LiveTracker } from "./tracker";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Live-Training" };
+export const generateMetadata = () => pageMetadata("liveTraining");
 
 const n = (v: number | string | null) => (v === null ? null : Number(v));
 /** Postgres liefert "+00:00"; das Sync-Schema erwartet ISO mit "Z". */

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -11,8 +10,9 @@ import { requestTime } from "@/lib/time";
 import { Card, CardHeader } from "@/components/ui/card";
 import { PageHeader, StatCard } from "@/components/ui/feedback";
 import { buttonClasses } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Auswertung Interessenten" };
+export const generateMetadata = () => pageMetadata("leadAnalytics");
 const RANGES = [30, 90, 365] as const;
 
 export default async function LeadStatsPage({ searchParams }: PageProps<"/app/interessenten/auswertung">) {

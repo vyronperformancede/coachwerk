@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
@@ -11,8 +10,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Field, Select, Textarea } from "@/components/ui/form";
 import { ReviewItem } from "@/components/marketplace/reviews";
 import { moderateReviewAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Bewertungen" };
+export const generateMetadata = () => pageMetadata("reviews");
 
 type Row = CoachReview & { coach: string; slug?: string; storedName?: string | null; showName?: boolean; reportedAt?: string; reportReason?: string; status?: string; note?: string | null; moderatedAt?: string };
 const TONE = { approved: "success", rejected: "danger", removed: "danger", pending: "warning" } as const;

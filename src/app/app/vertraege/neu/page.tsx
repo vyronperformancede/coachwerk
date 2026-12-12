@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
@@ -9,8 +8,9 @@ import { requestTime } from "@/lib/time";
 import { Card, CardBody } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { ContractForm } from "@/components/contracts/contract-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Neuer Vertrag" };
+export const generateMetadata = () => pageMetadata("newContract");
 const isUuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f-]{36}$/.test(v);
 
 export default async function NewContractPage({ searchParams }: PageProps<"/app/vertraege/neu">) {

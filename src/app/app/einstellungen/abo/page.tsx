@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatMoney, formatNumber } from "@/i18n/format";
@@ -18,8 +17,9 @@ import { activePromo } from "@/server/promo";
 import { describePromo } from "@/lib/promo";
 import { PromoCodeBox } from "@/components/billing/promo-code";
 import { CurrentPlanMarker } from "@/components/billing/current-plan-marker";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Abo & Tarif" };
+export const generateMetadata = () => pageMetadata("subscription");
 
 const statusTone: Record<string, BadgeTone> = { trialing: "info", active: "success", past_due: "warning", unpaid: "danger", canceled: "neutral", expired: "danger", paused: "neutral" };
 

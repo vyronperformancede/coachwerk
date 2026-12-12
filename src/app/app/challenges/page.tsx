@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Trophy } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -12,8 +11,9 @@ import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { ActionForm } from "@/components/ui/action-form";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { createChallengeAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Challenges" };
+export const generateMetadata = () => pageMetadata("challenges");
 
 const STATUS_TONE = { draft: "neutral", active: "gold", ended: "info" } as const;
 

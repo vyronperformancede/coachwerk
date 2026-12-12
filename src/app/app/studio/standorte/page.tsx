@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -10,8 +9,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/form";
 import { addRoomAction, deleteRoomAction, saveLocationAction, saveLocationStaffAction } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Standorte" };
+export const generateMetadata = () => pageMetadata("locations");
 
 export default async function LocationsPage() {
   const { membership, permissions } = await requirePermission("studio.manage");

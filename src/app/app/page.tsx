@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { AlarmClock, AlertTriangle, CalendarClock, ClipboardCheck, Dumbbell, Euro, ListChecks, MessageCircle, PauseCircle, Plus, Receipt, UserMinus, UserPlus, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -16,8 +15,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { ClientStatusBadge } from "@/components/clients/status-badge";
 import { requestTime } from "@/lib/time";
 import { SetupProgress } from "./setup-progress";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Dashboard" };
+export const generateMetadata = () => pageMetadata("dashboard");
 
 interface Stats { active: number; new30: number; inactive: number; onboarding: number; ending30: number; followUps: number; openTasks: number; overdueTasks: number }
 interface Extra { openCheckins: number; overdueCheckins: number; reviewCheckins: number; sessions: number; sessionsToday: number; newClients: number; cancellations: number; revenueCents: number; openPayments: number; failedPayments: number; canSeePayments: boolean }

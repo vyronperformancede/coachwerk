@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { AppShell } from "@/components/layout/app-shell";
 import type { NavItem } from "@/components/layout/nav-config";
 import { getT } from "@/i18n/server";
 import { getProfile, requireSuperAdmin } from "@/server/auth";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Super-Admin", robots: { index: false, follow: false } };
+export const generateMetadata = () => pageMetadata("superAdmin", { robots: { index: false, follow: false } });
 
 const adminNav: NavItem[] = [
   { href: "/admin", label: "nav.admin", icon: "ShieldCheck" },

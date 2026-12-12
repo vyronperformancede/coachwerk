@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -7,8 +6,9 @@ import { requireClient } from "@/server/auth";
 import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
 import { WeeklyReportView } from "@/components/reports/weekly-report";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Bericht" };
+export const generateMetadata = () => pageMetadata("report");
 
 export default async function ClientReportDetail({ params }: PageProps<"/kunde/berichte/[id]">) {
   const { clientId, firstName } = await requireClient();

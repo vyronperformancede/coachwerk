@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { loadGroupCandidates } from "@/server/messaging";
 import { Card, CardBody } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { GroupForm } from "@/components/messages/messaging-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Neue Gruppe" };
+export const generateMetadata = () => pageMetadata("newGroup");
 
 export default async function NewGroupPage() {
   const { user, membership } = await requirePermission("messages.use");

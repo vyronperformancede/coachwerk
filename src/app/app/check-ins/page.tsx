@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ClipboardCheck, FilePlus2, Phone, Flag } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -14,8 +13,9 @@ import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
 import { sortByUrgency } from "@/lib/checkins/urgency";
 import { archiveCheckinTemplateAction, createStandardTemplateAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Check-ins" };
+export const generateMetadata = () => pageMetadata("checkins");
 const FILTERS = ["submitted", "overdue", "followup", "done", "all"] as const;
 type Filter = (typeof FILTERS)[number];
 

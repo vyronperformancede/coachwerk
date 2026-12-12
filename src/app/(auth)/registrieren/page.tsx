@@ -7,7 +7,10 @@ import { RegisterForm } from "./register-form";
 import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
 import { PromoBanner } from "@/components/billing/promo-banner";
 
-export const metadata: Metadata = { title: "Registrieren", description: `Erstelle dein Konto bei ${brand.productName}.` };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("pageTitles.signup"), description: t("auth.register.metaDescription", { product: brand.productName }) };
+}
 
 export default async function RegisterPage({ searchParams }: PageProps<"/registrieren">) {
   const { t } = await getT();

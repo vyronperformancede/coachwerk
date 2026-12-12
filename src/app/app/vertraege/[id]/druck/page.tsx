@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { loadContract } from "@/server/contracts";
 import { ContractPrint } from "@/components/contracts/contract-print";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Vertrag drucken" };
+export const generateMetadata = () => pageMetadata("printContract");
 
 export default async function PrintContractPage({ params }: PageProps<"/app/vertraege/[id]/druck">) {
   const { id } = await params;

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarClock, MapPin, ScanLine } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -13,8 +12,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { buttonClasses } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { createClassAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Studio" };
+export const generateMetadata = () => pageMetadata("studio");
 
 export default async function StudioPage({ searchParams }: PageProps<"/app/studio">) {
   const { membership, permissions } = await requirePermission("studio.checkin");

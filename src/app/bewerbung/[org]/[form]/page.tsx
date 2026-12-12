@@ -15,7 +15,7 @@ async function load(params: PageProps<"/bewerbung/[org]/[form]">["params"]) {
 
 export async function generateMetadata({ params }: PageProps<"/bewerbung/[org]/[form]">): Promise<Metadata> {
   const r = await load(params);
-  return { title: r?.def ? `${r.def.title} · ${r.def.organization}` : "Bewerbung", robots: { index: false } };
+  return { title: r?.def ? `${r.def.title} · ${r.def.organization}` : (await getT()).t("pageTitles.application"), robots: { index: false } };
 }
 
 export default async function ApplicationPage({ params, searchParams }: PageProps<"/bewerbung/[org]/[form]">) {

@@ -1,0 +1,97 @@
+# Privacy policy
+
+Version: {{effectiveDate}}
+
+## 1. Controller
+The controller responsible for data processing on {{domain}} and in the software {{product}} is:
+{{name}}
+{{address}}
+Phone: {{phone}}
+Email: {{privacyEmail}}
+
+## Data protection officer
+{{dataProtectionOfficer}}
+
+## 2. Who is responsible for what?
+{{product}} is software for coaches, personal trainers and studios and additionally offers a personal area for self-trackers. There are two roles:
+
+- We are the controller within the meaning of the GDPR for the website, for coaches' accounts and contracts, for billing subscriptions and for the personal area of self-trackers (including "Find a coach").
+- The respective coach is the controller for the data that coaches process about their clients in their workspace (e.g. profiles, training and nutrition plans, check-ins, progress photos, messages). We only process this data on the coach's behalf and according to the coach's instructions (data processing, Art. 28 GDPR; see {{domain}}/avv). If you are a client of a coach, please contact your coach first with questions about your coaching data. You can find the coach's privacy notice on the coach's page.
+
+## 3. Visiting the website
+When you visit the website, our hosting provider processes technically necessary data: IP address, date and time, requested address, referrer, browser and operating system. This is necessary to deliver the website and protect it against attacks (Art. 6 (1) (f) GDPR; our legitimate interest is secure and stable operation). Server logs are deleted after 30 days at the latest unless they are needed to investigate a security incident. We do not use any analytics or tracking tools and do not embed any external fonts, videos or social media plugins.
+
+## 4. Cookies and local storage
+We only use technically necessary cookies and storage (Section 25 (2) no. 2 TDDDG). Consent is not required for this.
+
+- Sign-in cookies (sb-…): keep you signed in; they end when you sign out or the session expires.
+- cw_org: remembers the selected workspace.
+- cw_theme: remembers the selected appearance (light/dark).
+- cw_locale: remembers the selected language (German, English, Turkish).
+- Offline storage of the app (IndexedDB, service worker): stores training entries until synchronisation and keeps the app usable offline; it is deleted when you sign out.
+
+## 5. Registration and user account
+For an account, we process name, email address, password (only as a secure hash), language and notification settings and, if activated, data for two-factor sign-in. For coaches, organisation data (company name, address, billing details) is added. The legal basis is the performance of the contract (Art. 6 (1) (b) GDPR). We store the account data for as long as the account exists. We log security-relevant events (e.g. failed sign-ins) without content in order to prevent misuse (Art. 6 (1) (f) GDPR).
+
+## 6. Coaching data and health data
+In the app, coaches and clients can store goals, plans, training and nutrition entries, measurements, progress photos, check-ins, files, videos and messages. Health information (e.g. complaints, allergies, injuries) is voluntary and is only stored with your explicit consent (Art. 9 (2) (a) GDPR). You can withdraw your consent at any time in the app by deleting the information; the lawfulness of the processing carried out until then remains unaffected. Files are kept in private storage and can only be accessed via short-lived links after a permission check; location and camera data (EXIF) are removed from images. The software does not make automated decisions and does not make diagnoses.
+
+## 6a. AI assistant for check-ins
+Coaches on the Business plan or higher can use an AI assistant that creates a suggestion for a check-in: a summary, a suggested reply and notes on possible plan adjustments. The assistant is switched off by default. It is only used if the coach has activated it for their workspace and you as a client have explicitly consented in your settings (Art. 6 (1) (a) and Art. 9 (2) (a) GDPR).
+
+For a suggestion, we transmit the check-in answers (including health information such as weight, sleep, energy or complaints) as well as summarised training, nutrition and habit data from recent weeks to Anthropic (Anthropic Ireland, Limited, Ireland, with Anthropic PBC, USA). We first replace names, email addresses, phone numbers and links with placeholders; photos, videos and files are not transmitted. Processing may take place in the USA (see Section 12). Anthropic does not use the data to train its models and, according to its own information, generally deletes inputs and outputs within 30 days; if a violation of its usage policies is suspected, Anthropic may store them for longer.
+
+The suggestion is only visible to your coach. The coach reviews and edits it themselves; nothing is sent to you automatically, and no automated decision is made (Art. 22 GDPR). Your coach is responsible for the use; we process the data on the coach's behalf (see Section 2). You can withdraw your consent at any time in the settings with effect for the future; after that, no further data is transmitted to Anthropic.
+
+## 7. Subscription and payments
+Coaches and self-trackers pay for their subscription via the payment service Stripe. You enter the payment data (e.g. card number) directly at Stripe; we do not receive it. We only transmit the organisation name, billing details and the owner's email address to Stripe and receive the payment and subscription status as well as invoices from Stripe. If you as a self-tracker are taken over by a coach, we pause your subscription at Stripe and resume it after the coaching; only subscription identifiers and amounts are processed, no health or training data. The legal bases are Art. 6 (1) (b) and (c) GDPR. We keep invoices and accounting records in accordance with the statutory periods (Section 147 AO, Section 257 HGB: up to ten years).
+
+## 8. Contact form, support and email
+If you write to us via the contact form, a support ticket or by email, we process your name, email address and message in order to handle your request (Art. 6 (1) (b) or (f) GDPR). Please do not send us any health data this way. We delete completed contact requests after 180 days and closed support tickets after 365 days.
+We send system messages (e.g. password reset, invitations, notifications) via our email server. Subject lines do not contain names or health information.
+
+## 9. Push notifications
+If you allow push notifications in the browser, we store the push address of your device. The messages are delivered in encrypted form via the push service of your browser manufacturer (e.g. Google, Apple, Mozilla, Microsoft) and only contain general notices without names or content. The legal basis is your consent (Art. 6 (1) (a) GDPR, Section 25 (1) TDDDG), which you can withdraw at any time in the browser or app settings.
+
+## 10. Applications and coach websites
+Information submitted via a coach's public pages (e.g. application or course forms) is sent to the respective coach, who is responsible for it. We process it as a processor. Submission requires your consent to the privacy notice.
+
+## 10a. Personal area for self-trackers
+If you register as a self-tracker, we process the entries in your personal area (training, nutrition, measurements, habits, cardio, goals, photos) in order to provide you with the app (Art. 6 (1) (b) GDPR). You provide health-related information voluntarily; it is only stored with your explicit consent (Art. 9 (2) (a) GDPR). Nobody but you sees your data unless you hand it over to a coach yourself. Each account receives a short ID (A1-…) that you can give to a coach; it does not contain any personal information.
+
+## 10b. Find a coach
+With the Premium subscription, you can view coach profiles. Coaches publish profiles (name, photo, introduction video, description, available spots) voluntarily; we review them before publication and only show them to signed-in self-trackers with a Premium subscription (Art. 6 (1) (b) GDPR towards the coach).
+If you contact a coach, we transmit your name, your email address and your message to the coach with your consent (Art. 6 (1) (a) GDPR). Appointments for the introductory call are stored in the coach's calendar. The call takes place via the video service specified by the coach; the respective provider or the coach is responsible for this.
+Only when you have both agreed to work together and you give the coach your ID can the coach take you over. You then choose which areas of your data are copied into the coach's workspace (Art. 6 (1) (a) and Art. 9 (2) (a) GDPR). From then on, the coach is responsible for this copy and all data from the coaching; we process it on the coach's behalf (see Section 2). You can withdraw your consent at any time with effect for the future by ending the coaching; the coach deletes data already copied according to their own rules. Requests and their history are deleted when your account is deleted.
+
+## 11. Food database
+When searching for foods, our server only transmits the search term or barcode to Open Food Facts (Open Food Facts, France). No personal data is transmitted.
+
+## 12. Recipients and processors
+We use the following service providers, with whom data processing agreements are in place:
+
+- Supabase Inc. (USA) – database, sign-in and file storage. Storage location: data centre in Frankfurt am Main (EU, region eu-central-1).
+- Vercel Inc. (USA) – hosting of the website and application, server functions in Frankfurt am Main (region fra1), worldwide delivery network for static content.
+- Stripe Payments Europe Ltd. (Ireland) with Stripe Inc. (USA) – payment processing and invoices.
+- Alfahosting GmbH (Halle (Saale), Germany) – sending system emails.
+- Anthropic Ireland, Limited (Ireland) with Anthropic PBC (USA) – creation of suggestions by the AI assistant, only after activation by the coach and with your consent (see Section 6a). Processing may take place in the USA.
+
+For providers based in the USA, access from the USA cannot be ruled out. Transfers to the USA are based on the European Commission's adequacy decision on the EU-US Data Privacy Framework, insofar as the provider is certified under it, and otherwise on the European Commission's standard contractual clauses (Art. 46 (2) (c) GDPR). Data is only passed on to other third parties if we are legally obliged to do so.
+
+## 13. Storage period
+We delete personal data as soon as it is no longer necessary for the purpose and there is no statutory retention obligation. In addition, automatic periods apply: read notifications 180 days, unread 365 days, email and push outbox 30 days, error logs 90 days, automation runs 180 days, incomplete uploads 24 hours. After a coach subscription has been cancelled, the workspace data is deleted in accordance with the rules of the GTC and the DPA.
+
+## 14. Your rights
+You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and withdrawal of consent given with effect for the future (Art. 7 (3)).
+Right to object (Art. 21 GDPR): Insofar as we process data on the basis of legitimate interests, you can object at any time for reasons arising from your particular situation.
+You can trigger a data export and a deletion request directly in the app under Settings → Privacy or by email to {{privacyEmail}}.
+You also have the right to lodge a complaint with a data protection supervisory authority, for example the authority responsible for us: {{supervisoryAuthority}}.
+
+## 15. Obligation to provide data
+Name, email address and password are required for an account; without them we cannot set up access. All health information is voluntary.
+
+## 16. Security
+Transmission is exclusively encrypted (TLS). Data is stored encrypted, tenants are separated at database level, and access is restricted on a role basis. Two-factor sign-in is available to all accounts.
+
+## 17. Changes
+We adapt this privacy policy when the software or the legal situation changes. The version published here applies.

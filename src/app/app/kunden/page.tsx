@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, Plus, Upload, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -12,8 +11,9 @@ import { BulkBar } from "@/components/clients/crm-forms";
 import { Alert, Avatar, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Input, Select } from "@/components/ui/form";
 import { ClientStatusBadge } from "@/components/clients/status-badge";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kunden" };
+export const generateMetadata = () => pageMetadata("clients");
 const PAGE_SIZE = 25;
 
 /** Entfernt Zeichen, die in PostgREST-Filtern Bedeutung haben. */

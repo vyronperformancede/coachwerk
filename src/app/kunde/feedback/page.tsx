@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageSquareHeart } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -7,8 +6,9 @@ import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import { Card } from "@/components/ui/card";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Feedback" };
+export const generateMetadata = () => pageMetadata("feedback");
 
 export default async function ClientFeedbackPage() {
   const { clientId } = await requireClient();

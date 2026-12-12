@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, HelpCircle, Plus } from "lucide-react";
@@ -15,8 +14,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { deleteCourseAction, deleteModuleAction, endAccessAction, grantAccessAction, saveCourseAction, saveModuleAction } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Kurs bearbeiten" };
+export const generateMetadata = () => pageMetadata("editCourse");
 
 export default async function CourseEditorPage({ params }: PageProps<"/app/kurse/[id]">) {
   const { id } = await params;

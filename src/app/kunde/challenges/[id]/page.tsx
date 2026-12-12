@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -14,8 +13,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Input } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { addEntryAction, deleteEntryAction, joinChallengeAction, leaveChallengeAction } from "../actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Challenge" };
+export const generateMetadata = () => pageMetadata("challenge");
 
 export default async function ClientChallengePage({ params }: PageProps<"/kunde/challenges/[id]">) {
   const { id } = await params;

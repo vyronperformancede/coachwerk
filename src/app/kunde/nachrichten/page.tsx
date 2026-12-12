@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { MessageCircle, Search } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
@@ -11,8 +10,9 @@ import { Input } from "@/components/ui/form";
 import { ConversationList } from "@/components/messages/conversation-list";
 import { MessageSearchResults } from "@/components/messages/search-results";
 import { requestTime } from "@/lib/time";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Nachrichten" };
+export const generateMetadata = () => pageMetadata("messages");
 
 export default async function ClientMessagesPage({ searchParams }: PageProps<"/kunde/nachrichten">) {
   const { user, membership } = await requireClient();

@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { requireClient } from "@/server/auth";
 import { NotificationList } from "@/components/notifications/notification-list";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Benachrichtigungen" };
+export const generateMetadata = () => pageMetadata("notifications");
 
 export default async function ClientNotificationsPage() {
   await requireClient();

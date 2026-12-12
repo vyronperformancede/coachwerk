@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -8,8 +7,9 @@ import { requireClient } from "@/server/auth";
 import { signedMediaUrl } from "@/server/media";
 import { Card, CardBody } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Video" };
+export const generateMetadata = () => pageMetadata("video");
 
 export default async function ClientRecordingPage({ params }: PageProps<"/kunde/videos/[id]">) {
   const { clientId } = await requireClient();

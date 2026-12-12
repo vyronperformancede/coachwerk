@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -11,8 +10,9 @@ import { Card, CardBody } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { LibraryContent } from "@/components/library/library-content";
 import { AcknowledgeButton, MarkLibraryRead } from "@/components/library/library-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Dokument" };
+export const generateMetadata = () => pageMetadata("document");
 
 export default async function ClientDocumentPage({ params }: PageProps<"/kunde/dokumente/[id]">) {
   const { id } = await params;

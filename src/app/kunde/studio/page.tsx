@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
@@ -10,8 +9,9 @@ import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { ActionForm } from "@/components/ui/action-form";
 import { CheckinCode } from "./checkin-code";
 import { bookClassAction, cancelBookingAction } from "./actions";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Studio" };
+export const generateMetadata = () => pageMetadata("studio");
 
 export default async function ClientStudioPage() {
   const { clientId, membership } = await requireClient();

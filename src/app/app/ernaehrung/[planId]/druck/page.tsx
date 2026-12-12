@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
@@ -10,8 +9,9 @@ import { PrintLogo } from "@/components/brand/logo";
 import { PrintButton } from "@/app/app/training/[programId]/druck/print-button";
 import { PlanView } from "../plan-view";
 import { ShoppingList } from "../shopping-list";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Ernährungsplan drucken" };
+export const generateMetadata = () => pageMetadata("printNutritionPlan");
 
 export default async function PrintNutritionPage({ params, searchParams }: PageProps<"/app/ernaehrung/[planId]/druck">) {
   const { planId } = await params;

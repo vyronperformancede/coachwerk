@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
@@ -13,8 +12,9 @@ import { CheckinStatusBadge } from "@/components/checkins/status-badge";
 import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
 import { CheckinForm } from "./checkin-form";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Check-in" };
+export const generateMetadata = () => pageMetadata("checkin");
 
 export default async function ClientCheckinPage({ params }: PageProps<"/kunde/check-ins/[id]">) {
   const { clientId } = await requireClient();

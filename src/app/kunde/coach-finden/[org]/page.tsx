@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -14,8 +13,9 @@ import { Card, CardBody } from "@/components/ui/card";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { ListingSummary } from "@/components/marketplace/listing-card";
 import { RatingSummary, ReviewItem, ReviewPolicy } from "@/components/marketplace/reviews";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Coach finden" };
+export const generateMetadata = () => pageMetadata("findCoach");
 
 export default async function CoachProfilePage({ params }: PageProps<"/kunde/coach-finden/[org]">) {
   const { membership } = await requireClient();

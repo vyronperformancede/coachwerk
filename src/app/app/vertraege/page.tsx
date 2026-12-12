@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { FileSignature, Package, Plus, ScrollText } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -12,8 +11,9 @@ import { Card } from "@/components/ui/card";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Alert, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { ContractStatusBadge } from "@/components/contracts/contract-status";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Verträge" };
+export const generateMetadata = () => pageMetadata("contracts");
 
 const FILTERS: Record<string, ContractStatus[]> = { offen: ["draft", "pending"], laufend: ["active", "cancelled"], archiv: ["ended", "void"] };
 

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { BarChart3, FileText, Gift, Mail, Plus, UserPlus } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -11,8 +10,9 @@ import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Input } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Interessenten" };
+export const generateMetadata = () => pageMetadata("leads");
 
 const sourceLabel = (s: string, t: (k: MessageKey) => string) => (["manual", "form", "referral"].includes(s) ? t(`leads.sources.${s}` as MessageKey) : s);
 

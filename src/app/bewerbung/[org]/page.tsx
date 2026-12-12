@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { loadPublicForms } from "@/server/leads";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Bewerbung", robots: { index: false } };
+export const generateMetadata = () => pageMetadata("application", { robots: { index: false } });
 
 const slugRe = /^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/;
 

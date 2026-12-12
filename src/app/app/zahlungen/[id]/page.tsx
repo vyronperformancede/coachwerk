@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FileText } from "lucide-react";
@@ -17,8 +16,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { PaymentStatusBadge } from "@/components/payments/payment-status";
 import { InvoiceForm, PaymentForm, PaymentLinkPanel, PaymentStatusActions, RecordPaymentForm, RefundForm } from "@/components/payments/payment-forms";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: "Zahlung" };
+export const generateMetadata = () => pageMetadata("payment");
 
 export default async function PaymentDetailPage({ params, searchParams }: PageProps<"/app/zahlungen/[id]">) {
   const { membership, permissions } = await requirePermission("payments.view");

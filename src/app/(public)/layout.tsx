@@ -7,16 +7,18 @@ import { getSiteVisitor } from "@/server/site-visitor";
 import { PublicMobileMenu } from "@/components/site/public-mobile-menu";
 import { PromoBanner } from "@/components/billing/promo-banner";
 import { LocaleSwitcher } from "@/components/site/locale-switcher";
+import { locales } from "@/i18n/config";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const [{ t, locale }, visitor] = await Promise.all([getT(), getSiteVisitor()]);
-  const localeNames = { de: t("common.localeNames.de"), en: t("common.localeNames.en"), tr: t("common.localeNames.tr") };
   const main = [
     { href: "/funktionen", label: t("site.nav.features") },
     { href: "/preise", label: t("site.nav.pricing") },
     { href: "/faq", label: t("site.nav.faq") },
     { href: "/hilfe", label: t("site.nav.help") },
   ];
+  const localeNames = Object.fromEntries(locales.map((l) => [l, t(`common.localeNames.${l}`)])) as Record<(typeof locales)[number], string>;
+  const localeProps = { current: locale, label: t("site.nav.language"), names: localeNames };
   const footer = [
     { title: t("site.nav.product"), links: [...main, { href: "/neuerungen", label: t("site.nav.changelog") }, { href: "/status", label: t("site.nav.status") }] },
     { title: t("site.nav.audiences"), links: [
@@ -37,7 +39,7 @@ export default async function PublicLayout({ children }: { children: React.React
           <Link href="/" className="shrink-0"><span className="sm:hidden"><Logo compact /></span><span className="hidden sm:inline-flex"><Logo /></span></Link>
           <nav className="flex items-center gap-1" aria-label={t("site.nav.main")}>
             {main.map((l) => <Link key={l.href} href={l.href} className="hidden px-3 py-2 text-sm text-fg-2 hover:text-fg md:block">{l.label}</Link>)}
-            <LocaleSwitcher current={locale} label={t("common.language")} names={localeNames} />
+            <LocaleSwitcher {...localeProps} className="hidden md:block" />
             {/* Angemeldete Coaches und Kunden sehen statt Anmeldung/Testphase den Weg zurück ins Portal */}
             {visitor.member ? (
               <ButtonLink href={visitor.home} size="sm">{t("marketing.nav.portal")}</ButtonLink>
@@ -47,7 +49,7 @@ export default async function PublicLayout({ children }: { children: React.React
                 <span className="hidden sm:inline-flex"><ButtonLink href="/registrieren" size="sm">{t("marketing.nav.start")}</ButtonLink></span>
               </>
             )}
-            <PublicMobileMenu links={main} label={t("site.nav.menu")} closeLabel={t("common.closeMenu")}
+            <PublicMobileMenu links={main} label={t("site.nav.menu")} closeLabel={t("common.closeMenu")} locale={localeProps}
               cta={visitor.member ? undefined : { href: "/registrieren", label: t("marketing.nav.start") }} />
           </nav>
         </div>
