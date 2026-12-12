@@ -12,6 +12,10 @@ import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/form";
 import { HealthShareForm } from "@/components/health/share-form";
 import { deleteLabResultAction, saveLabResultAction } from "@/server/health-actions";
+import { labAiState } from "@/server/lab-ai";
+import { LabImport } from "@/components/health/lab-import";
+import { LabInfo } from "@/components/health/lab-info";
+import { LabAiConsentForm } from "@/components/health/lab-ai-forms";
 
 export const metadata: Metadata = { title: "Laborwerte" };
 
@@ -25,6 +29,8 @@ export default async function LabValuesPage() {
   const markers = new Map<string, NonNullable<typeof results>>();
   for (const r of results ?? []) markers.set(r.marker, [...(markers.get(r.marker) ?? []), r]);
   const today = new Date().toISOString().slice(0, 10);
+  // KI-Auslesen nur, wenn alle Schranken offen sind; ohne Einwilligung wird diese angeboten
+  const aiState = await labAiState(membership.organizationId, membership.kind === "personal");
   const relation = (r: { value: number | null; ref_low: number | null; ref_high: number | null }) =>
     r.value == null ? null : r.ref_low != null && r.value < r.ref_low ? "below" : r.ref_high != null && r.value > r.ref_high ? "above" : r.ref_low != null || r.ref_high != null ? "within" : null;
   return (
@@ -34,6 +40,12 @@ export default async function LabValuesPage() {
       } />
       <div className="space-y-6">
         <Alert tone="warning">{t("health.labDisclaimer")}</Alert>
+        {(aiState === "ready" || aiState === "no_consent") && (
+          <Card id="befund-auslesen">
+            <CardHeader title={t("health.ai.title")} description={aiState === "no_consent" ? t("health.ai.consentText") : undefined} />
+            <CardBody>{aiState === "ready" ? <LabImport locale={locale} today={today} /> : <LabAiConsentForm />}</CardBody>
+          </Card>
+        )}
         <Card>
           <CardHeader title={t("health.addValue")} />
           <CardBody>
@@ -57,7 +69,7 @@ export default async function LabValuesPage() {
 
         {[...markers.entries()].map(([marker, rows]) => (
           <Card key={marker}>
-            <CardHeader title={marker} description={rows[0].unit ?? undefined} />
+            <CardHeader title={<span className="inline-flex items-center gap-1">{marker}<LabInfo marker={marker} /></span>} description={rows[0].unit ?? undefined} />
             <CardBody className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="text-fg-3"><tr><th className="py-1 pr-3 font-medium">{t("health.fields.date")}</th><th className="pr-3 font-medium">{t("health.fields.value")}</th><th className="pr-3 font-medium">{t("health.reference")}</th><th className="pr-3 font-medium">{t("health.fields.source")}</th><th><span className="sr-only">{t("health.actions")}</span></th></tr></thead>

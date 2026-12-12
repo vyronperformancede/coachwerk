@@ -6,6 +6,14 @@
 - Gutscheincodes für Aktionen und Influencer: Super-Admin legt Rabattcodes an und sieht je Code Einlösungen, laufende Abos und Umsatz
 - Einlösen per Link (z. B. `/?code=AI1LAUNCH` oder `/g/AI1LAUNCH`) oder im Feld auf der Abo-Seite; der Rabatt wird beim Abschluss automatisch angewendet
 
+## [Unreleased] – Teilbare Fortschrittskarten (2026-12-12)
+
+### Neu
+- Fortschritt teilen: Bild im A-I-1-Look als Story (9:16) oder Beitrag (1:1), z. B. „−5 kg in 8 Wochen“
+- Du wählst selbst, was zu sehen ist (Gewichtsveränderung, Trainings, Trainingswochen in Folge, Gewohnheiten, Cardio) – nichts ist vorausgewählt
+- Optional Vorname sowie Link mit QR-Code (für Selbst-Tracker der persönliche Empfehlungslink)
+- Teilen direkt aus der App (z. B. in die Instagram-Story) oder Herunterladen
+
 ## [Unreleased] – Empfehlungsprogramm und Onboarding (2026-12-12)
 
 ### Neu

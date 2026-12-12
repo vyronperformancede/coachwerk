@@ -12,7 +12,7 @@ import { initialState } from "@/lib/action-state";
 import { savePlanAction } from "@/server/admin-actions";
 
 const CONSUMER_KEYS = ["self_tracking", "nutrition", "progress_photos", "reports", "coach_finder"] as const;
-const FEATURE_KEYS = ["nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations", "lab_values", "cycle_tracking", "ai_assistant"] as const;
+const FEATURE_KEYS = ["nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations", "lab_values", "cycle_tracking", "lab_ai", "ai_assistant"] as const;
 
 export interface PlanValues {
   id: string; key: string; name: string; description: string; max_active_clients: number | null; max_staff: number | null; storage_mb: number | null;

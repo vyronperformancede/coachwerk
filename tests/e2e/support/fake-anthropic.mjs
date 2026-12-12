@@ -11,6 +11,25 @@ createServer((req, res) => {
   req.on("end", () => {
     last = { url: req.url, headers: { "anthropic-beta": req.headers["anthropic-beta"] ?? null }, body: JSON.parse(body || "{}") };
     const text = JSON.stringify(last.body.messages ?? []);
+    // Laborbefund auslesen: feste Messwerte (eine bewusst „verlesene“ Zahl, die der Test im Prüfschritt korrigiert)
+    if (JSON.stringify(last.body.system ?? "").includes("Laborbefunde")) {
+      const lab = {
+        is_lab_report: true, measured_on: "2026-12-03", lab_name: "Labor Nord",
+        results: [
+          { marker: "Ferritin", value: 24, value_text: null, unit: "ng/ml", ref_low: 30, ref_high: 400, ref_text: null },
+          { marker: "Hämoglobin", value: 14.2, value_text: null, unit: "g/dl", ref_low: 13.5, ref_high: 17.5, ref_text: null },
+          { marker: "TSH", value: 2.1, value_text: null, unit: "mU/l", ref_low: 0.4, ref_high: 4.0, ref_text: null },
+          { marker: "Vitamin D (25-OH)", value: 18, value_text: null, unit: "ng/ml", ref_low: 30, ref_high: 100, ref_text: null },
+          { marker: "CRP", value: null, value_text: "<0,5", unit: "mg/l", ref_low: null, ref_high: null, ref_text: "< 5,0" },
+        ],
+      };
+      res.writeHead(200, { "content-type": "application/json", "request-id": "req_fake_lab" });
+      res.end(JSON.stringify({
+        id: "msg_fake_lab", type: "message", role: "assistant", model: last.body.model, stop_reason: "end_turn", stop_sequence: null,
+        content: [{ type: "text", text: JSON.stringify(lab) }], usage: { input_tokens: 2400, output_tokens: 500 },
+      }));
+      return;
+    }
     const person = text.match(/\[PERSON_\d+\]/)?.[0] ?? "du";
     const draft = {
       summary: `${person} hat 3 von 3 geplanten Einheiten absolviert, das Gewicht ist um 0,7 kg gesunken und die Energie von 4 auf 6 gestiegen. Die Schrittziele wurden an 5 von 7 Tagen erreicht.`,

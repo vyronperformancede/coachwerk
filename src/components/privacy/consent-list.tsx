@@ -25,7 +25,7 @@ export async function ConsentList({ userId }: { userId: string }) {
       {rows.map((r) => {
         const doc = r.consent_documents;
         const kind = doc?.kind ?? "other";
-        const label = (["terms", "consumer_terms", "privacy", "health_data", "progress_photos", "marketing_photos", "ai_processing", "vialwerk_link"].includes(kind) ? `settings.consents.kind.${kind}` : "settings.consents.kind.other") as MessageKey;
+        const label = (["terms", "consumer_terms", "privacy", "health_data", "progress_photos", "marketing_photos", "ai_processing", "ai_lab_import", "vialwerk_link"].includes(kind) ? `settings.consents.kind.${kind}` : "settings.consents.kind.other") as MessageKey;
         return (
           <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
             <div>
