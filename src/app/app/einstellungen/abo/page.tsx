@@ -68,7 +68,9 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
   ]);
   const hasLiveSubscription = !!ent?.hasStripe && !ent?.manualGrant && !["canceled", "incomplete_expired", "expired"].includes(status);
   const currentSort = plans.find((p) => p.key === ent?.plan)?.sort ?? null;
-  const promo = !hasLiveSubscription && visible ? await activePromo("coach") : null;
+  // Vom Plattform-Team freigeschaltet: keine Buchung anderer Tarife anbieten (würde ein bezahltes Abo zusätzlich starten)
+  const granted = !hasLiveSubscription && !!ent?.manualGrant && ["active", "past_due"].includes(status);
+  const promo = !hasLiveSubscription && !granted && visible ? await activePromo("coach") : null;
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -144,7 +146,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
       <section id="tarife" aria-labelledby="plans-h" className="scroll-mt-20 space-y-3">
         <h2 id="plans-h" className="text-lg font-semibold text-fg">{t("billing.plans")}</h2>
         {hasLiveSubscription && <p className="text-sm text-fg-2">{t("billing.upgradeHint")}</p>}
-        {!hasLiveSubscription && visible && cfg.configured && <PromoCodeBox kind="coach" active={promo ? { code: promo.code, text: describePromo(promo, t, locale) } : null} />}
+        {!hasLiveSubscription && !granted && visible && cfg.configured && <PromoCodeBox kind="coach" active={promo ? { code: promo.code, text: describePromo(promo, t, locale) } : null} />}
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((p) => {
             const isCurrent = ent?.plan === p.key && status !== "trialing";
@@ -205,11 +207,11 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                         {owned && ownedInterval && ownedInterval !== iv && eff?.bookable && (
                           <UpgradeButton plan={p.key} interval={iv} variant="secondary" label={t(iv === "year" ? "billing.switchToYearly" : "billing.switchToMonthly")} />
                         )}
-                        {!owned && eff && !hasLiveSubscription && eff.bookable && (
+                        {!owned && !granted && eff && !hasLiveSubscription && eff.bookable && (
                           <CheckoutButton plan={p.key} interval={iv} disabled={!cfg.configured} label={t("billing.choose")} />
                         )}
                         {eff && isUpgrade && eff.bookable && <UpgradeButton plan={p.key} interval={iv} label={t("billing.upgrade")} />}
-                        {eff && !owned && (!hasLiveSubscription || isUpgrade) && !eff.bookable && cfg.configured && <p className="text-xs text-warning">{t("billing.priceBlocked")}</p>}
+                        {eff && !owned && !granted && (!hasLiveSubscription || isUpgrade) && !eff.bookable && cfg.configured && <p className="text-xs text-warning">{t("billing.priceBlocked")}</p>}
                       </div>
                       );
                     })}
