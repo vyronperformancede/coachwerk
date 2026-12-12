@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { ArrowRight, Camera, CalendarCheck, Check, Dumbbell, LibraryBig, LineChart, ListTodo, Lock, Salad, UserSearch, Users } from "lucide-react";
+import { ArrowRight, Camera, CalendarCheck, Check, Dumbbell, LibraryBig, LineChart, ListTodo, Lock, Medal, Salad, UserSearch, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -34,6 +34,7 @@ const SELF_FEATURES = [
   { key: "training", Icon: Dumbbell, from: "basic" },
   { key: "progress", Icon: LineChart, from: "basic" },
   { key: "habits", Icon: ListTodo, from: "basic" },
+  { key: "achievements", Icon: Medal, from: "basic" },
   { key: "nutrition", Icon: Salad, from: "plus" },
   { key: "photos", Icon: Camera, from: "plus" },
   { key: "coachFinder", Icon: UserSearch, from: "premium" },
@@ -41,7 +42,7 @@ const SELF_FEATURES = [
 
 /** Funktionen mit Kurzvideo (public/videos/funktionen/<sprache>/<weg>-<funktion>.mp4, erzeugt mit scripts/videos). */
 const VIDEOS = new Set(["coach-clients", "coach-training", "coach-templates", "coach-checkins", "coach-progress", "coach-nutrition", "coach-privacy",
-  "self-training", "self-progress", "self-habits", "self-nutrition", "self-coachFinder"]);
+  "self-training", "self-progress", "self-habits", "self-achievements", "self-nutrition", "self-coachFinder"]);
 
 const AUDIENCES = [
   { key: "onlineCoaches", href: "/fuer-online-coaches" },
