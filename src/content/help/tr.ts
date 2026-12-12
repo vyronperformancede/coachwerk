@@ -55,6 +55,7 @@ export const helpTr: HelpTexts = {
       tips: [
         "E-posta gelmedi mi? Spam klasörüne bak.",
         "Seni biri davet etti mi? Önce tavsiye bağlantısını aç. Böylece daha uzun denersin.",
+        "Daha hızlısı: „Google ile devam et“ veya „Apple ile devam et“ (görünüyorsa). Şifre ve onay e-postası gerekmez. Sonra sadece kullanım koşullarını onaylarsın.",
       ],
     },
     "app-installieren": {
@@ -312,7 +313,7 @@ export const helpTr: HelpTexts = {
         "Panel her gün yapılacakları gösterir: açık check-in'ler, mesajlar, görevler ve randevular.",
         "„Paneli özelleştir“ ile hangi kutucukları görmek istediğini seçersin.",
       ],
-      tips: ["Deneme süren 7 gündür, ödeme bilgisi olmadan, tüm özelliklerle."],
+      tips: ["Deneme süren 7 gündür, ödeme bilgisi olmadan, tüm özelliklerle.", "„Google ile devam et“ veya „Apple ile devam et“ ile de kayıt olabilirsin (görünüyorsa). O zaman şifreye gerek yok."],
     },
     "tarif-und-abo": {
       title: "Paket seç ve aboneliğini yönet",
@@ -793,7 +794,7 @@ export const helpTr: HelpTexts = {
         "Giriş yapmış tüm kullanıcıların göreceği bir duyuru yaz.",
         "„Özellik bayrakları“ altında özellikleri açıp kapatırsın, örneğin kendi takibini yapanların kaydı veya tavsiye programı.",
       ],
-      tips: ["Maliyetli özellikleri (örneğin yapay zekâ) yalnızca onaylandıklarında aç."],
+      tips: ["Maliyetli özellikleri (örneğin yapay zekâ) yalnızca onaylandıklarında aç.", "„auth.oauth_google“ ve „auth.oauth_apple“ Google veya Apple ile girişi gösterir. Sağlayıcı Supabase'de kurulduktan sonra aç."],
     },
     protokolle: {
       title: "Günlükler",

@@ -1,14 +1,17 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env";
 import { isRateLimited, rateLimit, recordHit } from "@/lib/rate-limit";
 import { clientIp, safeNext } from "@/lib/request";
 import { getLocale } from "@/i18n/server";
-import { emailSchema, loginSchema, passwordSchema, registerSchema } from "@/lib/validation/auth";
+import { completeSignupSchema, emailSchema, loginSchema, passwordSchema, registerSchema } from "@/lib/validation/auth";
 import type { ActionState } from "@/lib/action-state";
 import { normalizeReferralCode } from "@/lib/growth";
+import { SIGNUP_INTENT_COOKIE } from "@/lib/oauth";
+import { requireUser } from "@/server/auth";
 
 export async function loginAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const ip = await clientIp();
@@ -88,6 +91,37 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
     return { error: error.code === "weak_password" ? "errors.passwordTooShort" : "errors.generic", data: { fullName: parsed.data.fullName, email: parsed.data.email } };
   }
   return { ok: true, data: { email: parsed.data.email } };
+}
+
+/** Registrierung nach Google/Apple abschließen: Volljährigkeit, Rechtstexte, Kontoart, Empfehlungscode (DB prüft alles erneut). */
+export async function completeSocialSignupAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireUser();
+  const ip = await clientIp();
+  if (!rateLimit(`complete-signup:${ip}`, 10, 10 * 60_000)) return { error: "errors.rateLimited" };
+  const raw = Object.fromEntries(["fullName", "adult", "terms", "accountType"].map((k) => [k, form.get(k) ?? undefined]));
+  const parsed = completeSignupSchema.safeParse(raw);
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const field = String(issue.path[0]);
+      fieldErrors[field] = field === "fullName" ? "errors.nameRequired" : field === "adult" ? "errors.adultRequired" : "common.required";
+    }
+    return { error: "errors.validation", fieldErrors, data: { fullName: String(raw.fullName ?? "") } };
+  }
+  const next = safeNext(form.get("next"), "/onboarding");
+  const invited = next.startsWith("/einladung");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("complete_social_signup", {
+    p_full_name: parsed.data.fullName,
+    p_account_type: parsed.data.accountType,
+    p_adult: true,
+    p_terms: true,
+    p_referral_code: invited ? undefined : (normalizeReferralCode(form.get("ref")) ?? undefined),
+    p_invited: invited,
+  });
+  if (error && error.message !== "signup_not_pending") return { error: "errors.generic", data: { fullName: parsed.data.fullName } };
+  (await cookies()).delete(SIGNUP_INTENT_COOKIE);
+  redirect(invited ? next : "/onboarding");
 }
 
 export async function forgotPasswordAction(_prev: ActionState, form: FormData): Promise<ActionState> {

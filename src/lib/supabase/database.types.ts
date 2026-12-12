@@ -4999,6 +4999,9 @@ isOneToOne: false
 "complete_referral_reward":
 { Args: { "p_cents": number,"p_currency": string,"p_id": string,"p_org": string,"p_txn": string }; Returns: undefined
                            },
+"complete_social_signup":
+{ Args: { "p_account_type": string,"p_adult": boolean,"p_full_name": string,"p_invited"?: boolean,"p_referral_code"?: string,"p_terms": boolean }; Returns: undefined
+                           },
 "contract_cancel_date":
 { Args: { "p_contract": string,"p_on"?: string }; Returns: string
                            },
@@ -5177,6 +5180,9 @@ isOneToOne: false
               "created_at": string,"id": string,"qualified_at": string,"reward_cents": number,"reward_currency": string,"rewarded_at": string,"status": string
             }[]
                            },
+"my_signup_pending":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "my_unread_counts":
 { Args: Record<PropertyKey, never>; Returns: {
               "conversation_id": string,"unread": number
@@ -5184,6 +5190,9 @@ isOneToOne: false
                            },
 "nutrition_version_on":
 { Args: { "p_date": string,"p_plan": string }; Returns: string
+                           },
+"oauth_providers_enabled":
+{ Args: Record<PropertyKey, never>; Returns: (string)[]
                            },
 "org_coach_reviews":
 { Args: { "p_org": string }; Returns: Json

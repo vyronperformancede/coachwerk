@@ -3,7 +3,7 @@ import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/request";
 
-/** Bestätigt E-Mail-Links (Verifizierung, Passwort-Reset, Einladungen). */
+/** Bestätigt E-Mail-Links (Verifizierung, Passwort-Reset, Einladungen) und die Rückkehr von Google/Apple. */
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const next = safeNext(searchParams.get("next"), "/app");
@@ -19,11 +19,34 @@ export async function GET(request: NextRequest) {
 
   const target = request.nextUrl.clone();
   target.search = "";
-  if (ok) {
-    target.pathname = next;
-  } else {
+  if (!ok) {
     target.pathname = "/login";
-    target.searchParams.set("error", "link");
+    // Abbruch oder Fehler beim Anbieter (Google/Apple) vs. abgelaufener E-Mail-Link
+    target.searchParams.set("error", searchParams.get("error") ? "oauth" : "link");
+    return NextResponse.redirect(target);
   }
+  if (code) {
+    // Gesperrte Konten (Plattform) sofort wieder abmelden
+    if ((await supabase.rpc("my_account_locked")).data === true) {
+      await supabase.auth.signOut();
+      target.pathname = "/login";
+      target.searchParams.set("gesperrt", "1");
+      return NextResponse.redirect(target);
+    }
+    // Neu über Google/Apple: Registrierung (Einwilligungen, Kontoart) abschließen
+    if ((await supabase.rpc("my_signup_pending")).data === true) {
+      target.pathname = "/registrieren/abschliessen";
+      target.searchParams.set("next", next);
+      return NextResponse.redirect(target);
+    }
+    // 2FA: wie beim Passwort-Login AAL2 verlangen, wenn ein Faktor registriert ist
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal && aal.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+      target.pathname = "/login/mfa";
+      target.searchParams.set("next", next);
+      return NextResponse.redirect(target);
+    }
+  }
+  target.pathname = next;
   return NextResponse.redirect(target);
 }

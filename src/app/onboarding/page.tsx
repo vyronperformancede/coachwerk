@@ -11,6 +11,8 @@ export const generateMetadata = () => pageMetadata("onboarding", { robots: { ind
 export default async function OnboardingPage() {
   await requireUser();
   if (await getActiveMembership("staff")) redirect("/app");
+  // Neu über Google/Apple und Registrierung nicht abgeschlossen: erst Rechtstexte und Kontoart
+  if ((await (await createClient()).rpc("my_signup_pending")).data === true) redirect("/registrieren/abschliessen");
   // Selbst-Tracker: persönlichen Bereich anlegen (idempotent) und direkt in die App.
   // Kein Org-Cookie nötig: ohne Auswahl gilt die einzige Kunden-Mitgliedschaft (Cookies sind im Rendern nicht setzbar).
   const profile = await getProfile();

@@ -45,6 +45,7 @@ export const de = {
     savedSuccess: "Änderungen gespeichert.",
   },
   errors: {
+    signupNotCompleted: "Bitte schließe zuerst deine Registrierung ab.",
     versionNotDraft: "Diese Version ist bereits veröffentlicht und kann nicht mehr geändert werden.",
     generic: "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     notFound: "Diese Seite existiert nicht oder du hast keinen Zugriff.",
@@ -115,6 +116,16 @@ export const de = {
       done: "Dein Passwort wurde geändert.",
     },
     logout: "Abmelden",
+    social: {
+      google: "Weiter mit Google",
+      apple: "Weiter mit Apple",
+      divider: "oder mit E-Mail",
+      error: "Die Anmeldung wurde abgebrochen oder ist fehlgeschlagen. Bitte versuche es erneut.",
+      linkError: "Der Link ist abgelaufen oder ungültig. Bitte fordere einen neuen an.",
+      completeTitle: "Fast geschafft",
+      completeSubtitle: "Du bist als {email} angemeldet. Bestätige noch kurz die folgenden Punkte.",
+      completeSubmit: "Registrierung abschließen",
+    },
     mfa: {
       title: "Zwei-Faktor-Authentifizierung",
       intro: "Schütze dein Konto zusätzlich mit einer Authenticator-App.",
@@ -3066,6 +3077,7 @@ export const de = {
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
   pageTitles: {
+    signupComplete: "Registrierung abschließen",
     training: "Training",
     messages: "Nachrichten",
     community: "Community",
