@@ -25,6 +25,17 @@ describe("Grunddatenbank", () => {
     expect(typo.data?.[0]?.name).toBe("Broccoli");
   });
 
+  it("Türkisch/Englisch: nur Wortanfänge (muz findet nicht Domuz …), Deutsch auch in zusammengesetzten Wörtern", async () => {
+    const names = async (q: string, lang: string) =>
+      ((await client.client.rpc("search_base_foods", { p_q: q, p_lang: lang, p_limit: 20 })).data ?? []).map((x: { name: string }) => x.name);
+    const muz = await names("muz", "tr");
+    expect(muz[0]).toBe("Muz");
+    expect(muz.some((n: string) => /domuz/i.test(n))).toBe(false);
+    expect((await names("elma", "tr")).every((n: string) => /^elma/i.test(n))).toBe(true);
+    expect(await names("yulaf", "tr")).toContain("Suyla pişmiş yulaf lapası");
+    expect(await names("flocken", "de")).toContain("Haferflocken");
+  });
+
   it("ist nicht beschreibbar, auch nicht für Inhaber", async () => {
     const ins = await owner.client.from("base_foods").insert({ source_code: "ZZTEST1", source_name_de: "x", name_de: "x" });
     expect(ins.error).not.toBeNull();

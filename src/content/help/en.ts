@@ -202,6 +202,21 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["The image is created only on your device. We don't store it."],
     },
+    erfolge: {
+      title: "Achievements and badges",
+      summary: "Collect badges for workouts, streaks, personal bests, habits, cardio, check-ins and nutrition.",
+      steps: [
+        "Open “Achievements” from the menu, or tap “Achievements” on the “Progress” page.",
+        "Each card shows one area, for example workouts or training weeks in a row.",
+        "The gold bar shows how close you are to the next badge.",
+        "Tap a badge to see when you earned it.",
+        "New badges appear on your home screen and as a notification.",
+      ],
+      tips: [
+        "Badges stay yours. You don't lose any after a break.",
+        "Body weight and health values deliberately don't count, and there is no leaderboard.",
+      ],
+    },
     gewohnheiten: {
       title: "Habits",
       summary: "Small daily steps, for example drinking 2 litres or walking 10,000 steps.",
@@ -413,7 +428,7 @@ export const helpEn: HelpTexts = {
         "Create tasks and follow-ups so you don't forget anything.",
         "The tabs open progress, training analysis, roadmap, assessments and health data.",
       ],
-      tips: ["Create your own fields, for example “Injuries”, under Clients › Fields."],
+      tips: ["Create your own fields, for example “Injuries”, under Clients › Fields.", "Under “Achievements” you see the client's most recent badges. They unlock automatically."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Groups and bulk actions",
@@ -460,6 +475,22 @@ export const helpEn: HelpTexts = {
       tips: [
         "Save good plans as a template. Each client then gets their own copy.",
         "Changes are saved as a new version. The client sees them only after you publish.",
+      ],
+    },
+    "vorlagen-bibliothek": {
+      title: "Template library: use ready-made plans",
+      summary: "Start right away with a ready-made training or nutrition plan and adjust it.",
+      steps: [
+        "Open “Template library” in the menu or tap “Start from library” under “Training”.",
+        "Choose “Training plans” or “Nutrition plans” at the top.",
+        "Open a plan. You see every day with exercises, sets and rest, or every meal with amounts and nutrition values.",
+        "Tap “Use as template”. The plan is now in your templates and already published.",
+        "Adjust the plan or assign it directly in the client profile.",
+      ],
+      tips: [
+        "The library is included from the Professional plan; nutrition plans also need nutrition in your plan.",
+        "Nutrition plans are general examples. Always adjust calories and amounts to the person.",
+        "You can use a template several times, for example for different variations.",
       ],
     },
     uebungsbibliothek: {

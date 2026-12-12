@@ -9,6 +9,25 @@
 - Datenschutz: Fotos liegen privat (Abruf nur über kurzlebige Links), werden im Browser verkleinert und auf dem Server ohne Metadaten wie Aufnahmeort neu gespeichert; nur der Kunde selbst kann Fotos löschen
 - Hilfe-Center: zwei neue Anleitungen (Selbst-Tracker/Kunden und Coach) in Deutsch, Englisch und Türkisch
 
+## [Unreleased] – Vorlagen-Bibliothek für Coaches (2026-12-12)
+
+### Neu
+- Vorlagen-Bibliothek im Coach-Portal (Menü „Vorlagen-Bibliothek“, ab Professional): 8 fertige Trainingspläne (Ganzkörper Einsteiger im Studio und zuhause, Oberkörper/Unterkörper, Push/Pull/Beine, 4-Wochen-Kraftblock mit Entlastungswoche, Fettabbau-Zirkel mit Ausdauer, Unterkörper- und Po-Fokus, Mobilität und Rücken) und 4 Ernährungspläne (Fettabbau 1.800 kcal, Muskelaufbau 3.000 kcal mit Trainings- und Ruhetag, vegetarisch 2.000 kcal, mediterran 2.100 kcal)
+- Vorschau jedes Plans mit allen Tagen, Übungen, Sätzen und Pausen bzw. Mahlzeiten, Mengen und aus der Grunddatenbank berechneten Nährwerten
+- „Als Vorlage übernehmen“ legt den Plan mit einem Klick als veröffentlichte, frei bearbeitbare Vorlage an – sofort zuweisbar; Lebensmittel werden aus der Grunddatenbank übernommen und bei erneuter Übernahme wiederverwendet
+- „Aus Bibliothek starten“ auf den Seiten Training und Ernährung; der Onboarding-Schritt „Erstes Programm“ führt direkt in die Bibliothek
+- Alle Inhalte in Deutsch, Englisch und Türkisch; neuer Hilfe-Artikel „Vorlagen-Bibliothek“
+## [Unreleased] – Erfolge und Abzeichen (2026-12-12)
+
+### Neu
+- „Erfolge“ in der Kunden-App für Selbst-Tracker und betreute Kunden: 55 Abzeichen in 10 Bereichen – Trainings, Trainingswochen in Folge, Bestleistungen, bewegtes Gewicht, Gewohnheiten, Cardio-Einheiten und -Strecke, Check-ins, Tage im Ernährungstagebuch und Tagebuch-Serie
+- Fortschrittsbalken zum nächsten Abzeichen, Datum je erreichtem Abzeichen, „Neu“-Markierung
+- Hinweis auf der Startseite und eine Benachrichtigung, sobald neue Abzeichen erreicht sind
+- Kundenakte: Coaches sehen die zuletzt erreichten Abzeichen ihrer Kunden
+- Abzeichen bleiben dauerhaft; kein Körpergewicht, keine Gesundheitswerte, keine Rangliste
+- Hilfe-Artikel, Startseite, Funktionen und Funktionsvideo in Deutsch, Englisch und Türkisch
+- Sicherheit: Freischalten nur in der Datenbank aus den eigenen Einträgen, Migration `20261212006000_achievements.sql`, RLS-Tests
+
 ## [Unreleased] – Trainings-Tracking verbessert (2026-12-12)
 
 ### Behoben

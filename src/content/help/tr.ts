@@ -202,6 +202,21 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Görsel yalnızca senin cihazında oluşturulur. Biz onu saklamayız."],
     },
+    erfolge: {
+      title: "Başarılar ve rozetler",
+      summary: "Antrenmanlar, seriler, kişisel rekorlar, alışkanlıklar, kardiyo, check-in'ler ve beslenme için rozet topla.",
+      steps: [
+        "Menüden „Başarılar“ı aç ya da „İlerleme“ sayfasındaki „Başarılar“ düğmesine dokun.",
+        "Her kart bir alanı gösterir, örneğin antrenmanlar ya da art arda antrenman haftaları.",
+        "Altın çubuk bir sonraki rozete ne kadar yaklaştığını gösterir.",
+        "Ne zaman kazandığını görmek için bir rozete dokun.",
+        "Yeni rozetler ana sayfanda ve bildirim olarak görünür.",
+      ],
+      tips: [
+        "Rozetler hep seninle kalır. Ara versen de hiçbirini kaybetmezsin.",
+        "Vücut ağırlığı ve sağlık değerleri bilerek sayılmaz; sıralama tablosu da yoktur.",
+      ],
+    },
     gewohnheiten: {
       title: "Alışkanlıklar",
       summary: "Küçük günlük adımlar, örneğin 2 litre su içmek veya 10.000 adım atmak.",
@@ -413,7 +428,7 @@ export const helpTr: HelpTexts = {
         "Hiçbir şeyi unutmamak için görevler ve takip hatırlatmaları oluştur.",
         "Sekmelerle ilerleme, antrenman analizi, yol haritası, değerlendirmeler ve sağlık verilerini açarsın.",
       ],
-      tips: ["Kendi alanlarını, örneğin „Sakatlıklar“, Danışanlar › Alanlar altında oluşturursun."],
+      tips: ["Kendi alanlarını, örneğin „Sakatlıklar“, Danışanlar › Alanlar altında oluşturursun.", "„Başarılar“ bölümünde danışanın en son kazandığı rozetleri görürsün. Rozetler otomatik açılır."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruplar ve toplu işlemler",
@@ -460,6 +475,22 @@ export const helpTr: HelpTexts = {
       tips: [
         "İyi planları şablon olarak kaydet. Her danışan kendi kopyasını alır.",
         "Değişiklikler yeni bir sürüm olarak kaydedilir. Danışan onları ancak yayınladıktan sonra görür.",
+      ],
+    },
+    "vorlagen-bibliothek": {
+      title: "Şablon kütüphanesi: hazır planları kullan",
+      summary: "Hazır bir antrenman veya beslenme planıyla hemen başla ve onu uyarla.",
+      steps: [
+        "Menüde „Şablon kütüphanesi“ni aç veya „Antrenman“ bölümünde „Kütüphaneden başla“ya dokun.",
+        "Üstte „Antrenman planları“ veya „Beslenme planları“nı seç.",
+        "Bir plan aç. Egzersizler, setler ve dinlenmelerle tüm günleri ya da miktar ve besin değerleriyle tüm öğünleri görürsün.",
+        "„Şablon olarak kullan“a dokun. Plan artık şablonlarında ve zaten yayınlanmış durumda.",
+        "Planı uyarla veya doğrudan danışan profilinde ata.",
+      ],
+      tips: [
+        "Kütüphane Professional tarifinden itibaren dahildir; beslenme planları için tarifinde beslenme de olmalı.",
+        "Beslenme planları genel örneklerdir. Kalori ve miktarları her zaman kişiye göre ayarla.",
+        "Bir şablonu birden çok kez kullanabilirsin, örneğin farklı varyasyonlar için.",
       ],
     },
     uebungsbibliothek: {
