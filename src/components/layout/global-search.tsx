@@ -109,6 +109,8 @@ function SearchDialog({ items, area, onClose }: { items: NavItem[]; area: "coach
     if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(rows.length - 1, a + 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
     else if (e.key === "Enter" && rows[active]) { e.preventDefault(); go(rows[active]); }
+    // Suchfelder leeren bei Escape nur den Text – der Dialog soll sich trotzdem schließen
+    else if (e.key === "Escape") { e.preventDefault(); ref.current?.close(); }
   };
   useEffect(() => {
     document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });

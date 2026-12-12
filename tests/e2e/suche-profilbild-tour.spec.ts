@@ -44,6 +44,14 @@ test("Tour, Suche und Profilbild im Coach-Portal und in der Kunden-App", async (
   await expect(results.locator('[data-group="clients"]')).toHaveCount(1);
   await expect(results.locator('[data-group="programs"]')).toContainText("Lenara Kraftblock");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  // Escape schließt die Suche, erneutes Öffnen startet leer
+  await input.press("Escape");
+  await expect(page.getByTestId("search-dialog")).toHaveCount(0);
+  if (mobile) await page.getByTestId("search-open-mobile").click();
+  else await page.keyboard.press("Control+k");
+  await expect(input).toHaveValue("");
+  await input.fill("Lenara");
+  await expect(results.locator('[data-group="clients"]')).toHaveCount(1);
   await input.press("Enter");
   await page.waitForURL(`**/app/kunden/${lena.id}`);
 
