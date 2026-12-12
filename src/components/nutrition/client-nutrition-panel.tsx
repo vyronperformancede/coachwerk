@@ -16,7 +16,7 @@ export async function ClientNutritionPanel({ clientId, canManage }: { clientId: 
   const supabase = await createClient();
   const now = await requestTime();
   const since = new Date(now - 6 * 86_400_000).toISOString().slice(0, 10);
-  const [{ data: assignments }, { data: plans }, { data: logs }, { data: water }, { data: settings }, { data: feedback }] = await Promise.all([
+  const [{ data: assignments }, { data: plans }, { data: logs }, { data: water }, { data: settings }, { data: feedback }, { data: photos }] = await Promise.all([
     supabase.from("nutrition_assignments").select("id, status, start_date, end_date, nutrition_plans(id, name)").eq("client_id", clientId).in("status", ["scheduled", "active"]),
     canManage
       ? supabase.from("nutrition_plans").select("id, name, is_template").is("archived_at", null).or(`client_id.is.null,client_id.eq.${clientId}`).order("is_template", { ascending: false }).order("name").limit(200)
@@ -25,7 +25,10 @@ export async function ClientNutritionPanel({ clientId, canManage }: { clientId: 
     supabase.from("water_logs").select("log_date, ml").eq("client_id", clientId).gte("log_date", since),
     supabase.from("client_nutrition_settings").select("preferences, allergies").eq("client_id", clientId).maybeSingle(),
     supabase.from("nutrition_feedback").select("id, log_date, body").eq("client_id", clientId).order("created_at", { ascending: false }).limit(3),
+    supabase.from("meal_photos").select("id, file_id, log_date, slot, coach_commented_at").eq("client_id", clientId).gte("log_date", since)
+      .order("log_date", { ascending: false }).order("created_at", { ascending: false }).limit(30),
   ]);
+  const openPhotos = (photos ?? []).filter((p) => !p.coach_commented_at).length;
   const byDay = new Map<string, { kcal: number; p: number; c: number; f: number; n: number; incomplete: boolean }>();
   for (const l of logs ?? []) {
     const d = byDay.get(l.log_date) ?? { kcal: 0, p: 0, c: 0, f: 0, n: 0, incomplete: false };
@@ -89,6 +92,29 @@ export async function ClientNutritionPanel({ clientId, canManage }: { clientId: 
             </tbody>
           </table>
         </div>
+
+        {!!photos?.length && (
+          <div data-testid="panel-meal-photos">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-medium">{t("mealPhotos.coachTitle")}</h3>
+              <div className="flex items-center gap-2">
+                {openPhotos > 0 && <Badge tone="warning">{t("mealPhotos.uncommented", { count: openPhotos })}</Badge>}
+                <Link href={`/app/kunden/${clientId}/mahlzeitenfotos`} className="text-sm text-gold underline-offset-2 hover:underline">{t("mealPhotos.showAll")}</Link>
+              </div>
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {photos.slice(0, 8).map((p) => (
+                <li key={p.id}>
+                  <Link href={`/app/kunden/${clientId}/mahlzeitenfotos#mp-day-${p.log_date}`} className="relative block size-16 overflow-hidden rounded-lg border border-line hover:border-gold">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/api/files/${p.file_id}`} alt={t("mealPhotos.photoAlt", { slot: t(`nutrition.slots.${p.slot}` as MessageKey), date: formatDate(p.log_date, locale) })} loading="lazy" className="size-full object-cover" />
+                    {!p.coach_commented_at && <span className="absolute right-1 top-1 size-2.5 rounded-full bg-gold ring-2 ring-surface" aria-hidden />}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {!!feedback?.length && (
           <ul className="space-y-1 text-sm">

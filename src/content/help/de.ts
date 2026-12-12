@@ -153,6 +153,23 @@ export const helpDe: HelpTexts = {
         "Kalorien und Gewicht kannst du in den Ernährungs-Einstellungen ausblenden.",
       ],
     },
+    mahlzeitenfotos: {
+      title: "Mahlzeitenfotos",
+      summary: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Betreute Kunden erhalten dazu Kommentare ihres Coaches.",
+      steps: [
+        "Öffne „Ernährung“ und wähle oben den Tag.",
+        "Tippe bei der Mahlzeit, zum Beispiel Mittagessen, auf das Kamera-Symbol neben dem Plus.",
+        "Nimm ein Foto auf oder wähle eines aus deiner Mediathek. Es wird automatisch verkleinert und gespeichert.",
+        "Das Foto erscheint als kleines Bild unter der Mahlzeit. Tippe darauf, um es groß zu sehen.",
+        "Im geöffneten Foto kannst du eine Notiz ergänzen, zum Beispiel „Restaurant, halbe Portion“, oder das Foto einer anderen Mahlzeit zuordnen.",
+        "Hast du einen Coach, siehst du seine Kommentare direkt am Foto und kannst unter „Nachricht zum Foto“ antworten. Neue Kommentare meldet dir die Glocke.",
+        "Über „Foto löschen“ und „Wirklich löschen“ entfernst du das Foto samt Kommentaren.",
+      ],
+      tips: [
+        "Fotos sind privat. Sichtbar sind sie nur für dich und dein betreuendes Team. Aufnahmeort und andere Metadaten werden entfernt.",
+        "Ein Foto ersetzt keinen Eintrag: Kalorien und Nährwerte zählen nur, wenn du das Essen auch einträgst.",
+      ],
+    },
     messwerte: {
       title: "Gewicht und Maße eintragen",
       summary: "So hältst du Gewicht, Umfänge, Schlaf oder Schritte fest und siehst deinen Verlauf.",
@@ -493,6 +510,21 @@ export const helpDe: HelpTexts = {
         "Dein Kunde sieht den Plan, kann ihn ins Tagebuch übernehmen und bekommt eine Einkaufsliste.",
       ],
       tips: ["Du kannst auch nur Zielwerte vorgeben, ganz ohne Mahlzeiten."],
+    },
+    "mahlzeitenfotos-kommentieren": {
+      title: "Mahlzeitenfotos kommentieren",
+      summary: "Sieh dir die Tellerfotos deiner Kunden an und gib kurzes Feedback direkt am Foto.",
+      steps: [
+        "Lädt ein Kunde ein Mahlzeitenfoto hoch, meldet dir die Glocke das (höchstens einmal pro Kunde und Tag).",
+        "Öffne den Kunden. Im Bereich Ernährung siehst du die neuesten Fotos, ein goldener Punkt markiert Fotos ohne Kommentar.",
+        "Tippe auf „Alle Mahlzeitenfotos“. Die Fotos der letzten 60 Tage stehen nach Tagen sortiert, mit Mahlzeit und Notiz des Kunden.",
+        "Schreibe deinen Kommentar ins Feld unter dem Foto und tippe auf „Kommentieren“. Der Kunde wird benachrichtigt und sieht den Kommentar am Foto.",
+        "Antwortet der Kunde, erscheint die Antwort unter deinem Kommentar und du erhältst einen Hinweis.",
+      ],
+      tips: [
+        "Kommentieren können Teammitglieder mit dem Recht „Ernährung verwalten“. Wer den Kunden nur sehen darf, sieht die Fotos ohne Kommentarfeld.",
+        "Fotos löschen kann nur der Kunde selbst. Eigene Kommentare entfernst du über das Papierkorb-Symbol.",
+      ],
     },
     "lebensmittel-und-rezepte": {
       title: "Lebensmittel und Rezepte",

@@ -25,6 +25,7 @@ const FEATURES = [
   { key: "checkins", Icon: CalendarCheck },
   { key: "progress", Icon: LineChart },
   { key: "nutrition", Icon: Salad },
+  { key: "mealPhotos", Icon: Camera },
   { key: "privacy", Icon: Lock },
 ] as const;
 
@@ -34,13 +35,14 @@ const SELF_FEATURES = [
   { key: "progress", Icon: LineChart, from: "basic" },
   { key: "habits", Icon: ListTodo, from: "basic" },
   { key: "nutrition", Icon: Salad, from: "plus" },
+  { key: "mealPhotos", Icon: Camera, from: "plus" },
   { key: "photos", Icon: Camera, from: "plus" },
   { key: "coachFinder", Icon: UserSearch, from: "premium" },
 ] as const;
 
 /** Funktionen mit Kurzvideo (public/videos/funktionen/<sprache>/<weg>-<funktion>.mp4, erzeugt mit scripts/videos). */
-const VIDEOS = new Set(["coach-clients", "coach-training", "coach-checkins", "coach-progress", "coach-nutrition", "coach-privacy",
-  "self-training", "self-progress", "self-habits", "self-nutrition", "self-coachFinder"]);
+const VIDEOS = new Set(["coach-clients", "coach-training", "coach-checkins", "coach-progress", "coach-nutrition", "coach-mealPhotos", "coach-privacy",
+  "self-training", "self-progress", "self-habits", "self-nutrition", "self-mealPhotos", "self-coachFinder"]);
 
 const AUDIENCES = [
   { key: "onlineCoaches", href: "/fuer-online-coaches" },

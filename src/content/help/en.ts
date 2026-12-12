@@ -149,6 +149,23 @@ export const helpEn: HelpTexts = {
         "You can hide calories and body weight in the nutrition settings.",
       ],
     },
+    mahlzeitenfotos: {
+      title: "Meal photos",
+      summary: "Photograph your plate right in the food diary. Coached clients get comments from their coach.",
+      steps: [
+        "Open “Nutrition” and pick the day at the top.",
+        "At a meal, for example Lunch, tap the camera icon next to the plus.",
+        "Take a photo or choose one from your library. It is resized and saved automatically.",
+        "The photo appears as a small image below the meal. Tap it to see it large.",
+        "In the opened photo you can add a note, for example “restaurant, half portion”, or move the photo to another meal.",
+        "If you have a coach, you see their comments right on the photo and can reply under “Message about this photo”. The bell tells you about new comments.",
+        "Use “Delete photo” and “Really delete” to remove the photo together with its comments.",
+      ],
+      tips: [
+        "Photos are private. Only you and your coaching team can see them. Location and other metadata are removed.",
+        "A photo does not replace an entry: calories and nutrients only count if you also log the food.",
+      ],
+    },
     messwerte: {
       title: "Log weight and measurements",
       summary: "How to record weight, measurements, sleep or steps and see your trend.",
@@ -488,6 +505,21 @@ export const helpEn: HelpTexts = {
         "Your client sees the plan, can copy it into the diary and gets a shopping list.",
       ],
       tips: ["You can also set targets only, without any meals."],
+    },
+    "mahlzeitenfotos-kommentieren": {
+      title: "Comment on meal photos",
+      summary: "Look at your clients' plate photos and give short feedback right on the photo.",
+      steps: [
+        "When a client uploads a meal photo, the bell tells you (at most once per client and day).",
+        "Open the client. In the nutrition section you see the latest photos; a gold dot marks photos without a comment.",
+        "Tap “All meal photos”. Photos from the last 60 days are sorted by day, with the meal and the client's note.",
+        "Write your comment in the field below the photo and tap “Comment”. The client is notified and sees the comment on the photo.",
+        "If the client replies, the reply appears below your comment and you get a notification.",
+      ],
+      tips: [
+        "Team members with the “Manage nutrition” permission can comment. Anyone who may only view the client sees the photos without a comment field.",
+        "Only the client can delete photos. Remove your own comments with the trash icon.",
+      ],
     },
     "lebensmittel-und-rezepte": {
       title: "Foods and recipes",
