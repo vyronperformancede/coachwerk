@@ -50,7 +50,14 @@ export function pseudonymize(text: string, names: string[] = []) {
   return { text: out, map };
 }
 
-/** Platzhalter in einer Antwort wieder durch die Originalwerte ersetzen (nur lokal). */
-export function restore(text: string, map: Record<string, string>) {
-  return text.replace(/\[(EMAIL|URL|ID|PHONE|PERSON)_\d+\]/g, (k) => map[k] ?? k);
+/**
+ * Platzhalter in einer Antwort wieder durch die Originalwerte ersetzen (nur lokal).
+ * Unbekannte Platzhalter (vom Modell erfunden) werden nie angezeigt: Namen werden durch `fallbackName` ersetzt
+ * (oder entfernt), alle anderen entfernt.
+ */
+export function restore(text: string, map: Record<string, string>, fallbackName?: string | null) {
+  return text
+    .replace(/\[(EMAIL|URL|ID|PHONE|PERSON|KONTAKT)(?:_\d+)?\]/g, (k, kind: string) => map[k] ?? (kind === "PERSON" ? fallbackName?.trim() ?? "" : ""))
+    .replace(/ +([,.!?;:])/g, "$1")
+    .replace(/[ \t]{2,}/g, " ");
 }

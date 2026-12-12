@@ -10,6 +10,8 @@ type AnswerValue = string | number | boolean | string[] | null | undefined;
 
 export interface CheckinAiInput {
   locale: "de" | "en" | "tr";
+  /** Vorname für die Anrede; wird vor der Übertragung durch einen Platzhalter ersetzt. */
+  addressName?: string | null;
   title: string;
   dueDate: string;
   clientNote: string | null;
@@ -52,6 +54,7 @@ function fmt(q: Question, v: AnswerValue): string | null {
 export function buildCheckinContext(input: CheckinAiInput): string {
   const lines: string[] = [];
   lines.push(`Check-in: ${clip(input.title, 120)} (fällig ${input.dueDate})`);
+  if (input.addressName?.trim()) lines.push(`Anrede der Person: ${clip(input.addressName, 60)}`);
   if (input.goals) lines.push(`Ziele der Person: ${clip(input.goals, 800)}`);
   if (input.callRequested) lines.push("Die Person wünscht ein Gespräch.");
   if (input.clientNote) lines.push(`Notiz der Person: ${clip(input.clientNote)}`);
@@ -86,7 +89,7 @@ export function systemPrompt(locale: CheckinAiInput["locale"]) {
     "Regeln:",
     "- Keine Diagnosen, keine Therapie-, Medikamenten-, Supplement-Dosierungs- oder Substanzempfehlungen. Bei Schmerzen, Verletzungen, Krankheit, Essstörungsanzeichen oder Medikamenten: setze medical_flag auf true und empfiehl im Antwortentwurf ärztliche bzw. fachliche Abklärung, ohne selbst zu bewerten.",
     "- Erfinde keine Daten. Beziehe dich nur auf die gelieferten Angaben; fehlt etwas, sag es.",
-    "- Platzhalter wie [PERSON_1] stehen für Namen. Verwende sie unverändert, erfinde keine Namen.",
+    "- Platzhalter wie [PERSON_1] stehen für Namen. Verwende sie unverändert, erfinde keine Namen und keine Platzhalter. Sprich die Person nur mit dem Platzhalter aus „Anrede der Person“ an; fehlt diese Zeile, ohne Namen.",
     "- Plananpassungen sind konkrete, kleine, begründete Vorschläge (z. B. Volumen, Übungsauswahl, Schritte, Mahlzeitenstruktur, Schlafroutine), keine kompletten Pläne.",
     "- Antwortentwurf: wertschätzend, konkret, motivierend, ohne Floskeln, ohne Bewertung des Körpers, höchstens 180 Wörter, Du-Form, in der Ich-Form des Coaches.",
     `- Schreibe alle Texte auf ${LANG[locale]}.`,

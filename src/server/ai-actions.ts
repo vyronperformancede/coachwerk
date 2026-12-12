@@ -62,7 +62,7 @@ export async function generateCheckinAssistAction(checkinId: string): Promise<Ch
   const { locale } = await getT();
 
   const context = buildCheckinContext({
-    locale, title: checkin.title, dueDate: checkin.due_date, clientNote: checkin.client_note, callRequested: checkin.call_requested,
+    locale, addressName: client?.first_name ?? null, title: checkin.title, dueDate: checkin.due_date, clientNote: checkin.client_note, callRequested: checkin.call_requested,
     goals: client?.goals ?? null, questions: checkin.questions, answers,
     previous: previous ? { dueDate: previous.due_date, answers: previous.answers } : null,
     period: { from, to },
@@ -85,7 +85,7 @@ export async function generateCheckinAssistAction(checkinId: string): Promise<Ch
 
   const res = await generateCheckinDraft(systemPrompt(locale), pseudo.text);
   if (!res.ok) return { ok: false, error: res.error === "refused" ? "ai.errors.refused" : "ai.errors.provider" };
-  return { ok: true, draft: mapOutput(res.data, (s) => restore(s, pseudo.map)) };
+  return { ok: true, draft: mapOutput(res.data, (s) => restore(s, pseudo.map, client?.first_name)) };
 }
 
 /** Aktivierung/Deaktivierung durch die Organisation (Inhaber/Admin) mit Bestätigung der Hinweise. */
