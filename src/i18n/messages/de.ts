@@ -2906,16 +2906,16 @@ export const de = {
   site: {
     nav: { main: "Hauptnavigation", product: "Produkt", company: "Unternehmen", features: "Funktionen", pricing: "Preise", faq: "FAQ", help: "Hilfe", about: "Über uns", contact: "Kontakt", changelog: "Neuerungen", status: "Systemstatus", audiences: "Für wen", menu: "Menü", cancel: "Verträge kündigen", withdrawal: "Widerruf", language: "Sprache wählen" },
     meta: {
-      home: { title: "Coaching-Software für Online-Coaches und Personal Trainer", description: "Kundenverwaltung, Trainings- und Ernährungspläne, Check-ins, Fortschritt, Nachrichten und Termine – die All-in-One-Coaching-Plattform von VYRON." },
-      features: { title: "Funktionen", description: "Alle Module im Überblick: CRM, Trainingsplanung, Workout-Tracker, Ernährung, Check-ins, Fortschritt, Nachrichten, Kalender, Verträge, Automatisierungen und mehr." },
+      home: { title: "Coaching-Software und Fitness-Coach-App", description: "Kundenverwaltung, Trainings- und Ernährungspläne, Check-ins, Fortschritt, Nachrichten und Termine in einer App – die All-in-One-Coaching-Software von VYRON. 7 Tage kostenlos testen." },
+      features: { title: "Funktionen der Coaching-Software: Trainingspläne, Ernährung, Check-ins", description: "Alle Module im Überblick: CRM, Trainingsplanung, Workout-Tracker, Ernährung, Check-ins, Fortschritt, Nachrichten, Kalender, Verträge, Automatisierungen und mehr." },
       onlineCoaches: { title: "Software für Online-Coaches", description: "Betreue Online-Kunden strukturiert: Pläne, Check-ins, Fortschrittsbilder und Nachrichten an einem Ort." },
       personalTrainers: { title: "Software für Personal Trainer", description: "Termine, Trainingspläne, Workout-Tracking und Kundenverwaltung für Personal Trainer." },
       nutritionCoaches: { title: "Software für Ernährungscoaches", description: "Ernährungspläne mit Makrozielen, Rezepte, Ernährungsprotokoll und Feedback für Ernährungscoaches." },
-      pricing: { title: "Preise und Tarife", description: "Coach-Tarife und Nutzer-Abos für Selbst-Tracker im Vergleich, mit 7 Tagen kostenlos testen." },
-      faq: { title: "Häufige Fragen", description: "Antworten zu Funktionen, Datenschutz, Tarifen und Einrichtung." },
+      pricing: { title: "Preise der Coaching-Software und Fitness-App-Abos", description: "Coach-Tarife und Nutzer-Abos für Selbst-Tracker im Vergleich: monatlich oder jährlich, jederzeit kündbar, 7 Tage kostenlos testen." },
+      faq: { title: "Häufige Fragen zur Coaching-Software", description: "Antworten zu Funktionen, Datenschutz (DSGVO), Tarifen, Kunden-App und Einrichtung der Coaching-Software A-I-1 by VYRON." },
       about: { title: "Über uns", description: "Warum wir die Coaching-Plattform von VYRON entwickeln." },
       contact: { title: "Kontakt", description: "Fragen, Feedback oder Anregungen? Schreib uns." },
-      help: { title: "Hilfe-Center", description: "Anleitungen zu Einrichtung, Kunden, Plänen, Check-ins, App und Datenschutz." },
+      help: { title: "Hilfe-Center: Anleitungen für Coaches und Kunden", description: "Schritt-für-Schritt-Anleitungen mit Screenshots zu Einrichtung, Kunden, Trainings- und Ernährungsplänen, Check-ins, App und Datenschutz." },
       changelog: { title: "Neuerungen", description: "Was sich in der Plattform geändert hat." },
       status: { title: "Systemstatus", description: "Aktueller Zustand von App, Datenbank und Anmeldung." },
       cancel: { title: "Verträge kündigen", description: "So kündigst du dein Abo oder deinen Coaching-Vertrag." },
@@ -2923,7 +2923,7 @@ export const de = {
     },
     home: {
       paths: {
-        eyebrow: "Für Coaches und alle, die ihr Training selbst in die Hand nehmen.",
+        eyebrow: "Coaching-Software für Coaches und Fitness-App für alle, die selbst trainieren",
         title: "Wähle deinen Weg",
         subtitle: "Ein Konto ist entweder für dich selbst oder für dein Coaching-Business.",
         self: {
@@ -3190,7 +3190,7 @@ export const de = {
     heroSubtitle: "Verwalte deine Kunden, erstelle Trainings- und Ernährungspläne, organisiere Check-ins und dokumentiere Fortschritte – zentral auf einer Plattform.",
     ctaPrimary: "Coach-Konto erstellen",
     ctaSecondary: "Funktionen ansehen",
-    audiences: "Für Online-Coaches, Personal Trainer, Ernährungscoaches und Coaching-Teams.",
+    audiences: "Coaching-Software für Online-Coaches, Personal Trainer, Ernährungscoaches und Teams",
     featuresTitle: "Alles, was dein Coaching braucht",
     features: {
       clients: { title: "Kundenverwaltung", text: "Profile, Status, Ziele, Notizen und Aufgaben – klar getrennt zwischen intern und kundensichtbar." },

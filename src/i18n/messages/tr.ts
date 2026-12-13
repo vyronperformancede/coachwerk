@@ -2468,16 +2468,16 @@ export const tr: Messages = {
   site: {
     nav: { main: "Ana gezinme", product: "Ürün", company: "Şirket", features: "Özellikler", pricing: "Fiyatlar", faq: "SSS", help: "Yardım", about: "Hakkımızda", contact: "İletişim", changelog: "Yenilikler", status: "Sistem durumu", audiences: "Kimler için", menu: "Menü", cancel: "Sözleşmeleri feshet", withdrawal: "Cayma hakkı", language: "Dil seç" },
     meta: {
-      home: { title: "Online koçlar ve kişisel antrenörler için koçluk yazılımı", description: "Danışan yönetimi, antrenman ve beslenme planları, check-in'ler, ilerleme, mesajlar ve randevular – VYRON'un hepsi bir arada koçluk platformu." },
-      features: { title: "Özellikler", description: "Tüm modüller bir bakışta: CRM, antrenman planlama, antrenman takibi, beslenme, check-in'ler, ilerleme, mesajlaşma, takvim, sözleşmeler, otomasyonlar ve daha fazlası." },
+      home: { title: "Koçluk yazılımı ve fitness koçu uygulaması", description: "Danışan yönetimi, antrenman ve beslenme planları, check-in'ler, ilerleme, mesajlar ve randevular tek uygulamada – VYRON'un hepsi bir arada koçluk yazılımı. 7 gün ücretsiz dene." },
+      features: { title: "Koçluk yazılımının özellikleri: antrenman planları, beslenme, check-in'ler", description: "Tüm modüller bir bakışta: CRM, antrenman planlama, antrenman takibi, beslenme, check-in'ler, ilerleme, mesajlaşma, takvim, sözleşmeler, otomasyonlar ve daha fazlası." },
       onlineCoaches: { title: "Online koçlar için yazılım", description: "Online danışanlarına düzenli koçluk yap: planlar, check-in'ler, ilerleme fotoğrafları ve mesajlar tek bir yerde." },
       personalTrainers: { title: "Kişisel antrenörler için yazılım", description: "Kişisel antrenörler için randevular, antrenman planları, antrenman takibi ve danışan yönetimi." },
       nutritionCoaches: { title: "Beslenme koçları için yazılım", description: "Beslenme koçları için makro hedefli beslenme planları, tarifler, besin günlükleri ve geri bildirim." },
-      pricing: { title: "Fiyatlar ve paketler", description: "Koç paketleri ve kendi takibini yapanlar için kullanıcı aboneliklerinin karşılaştırması, 7 gün ücretsiz deneme." },
-      faq: { title: "Sıkça sorulan sorular", description: "Özellikler, gizlilik, paketler ve kurulum hakkında cevaplar." },
+      pricing: { title: "Koçluk yazılımı ve fitness uygulaması abonelik fiyatları", description: "Koç paketleri ve kendi takibini yapanlar için kullanıcı abonelikleri karşılaştırması: aylık veya yıllık, istediğin zaman iptal, 7 gün ücretsiz deneme." },
+      faq: { title: "Koçluk yazılımı hakkında sıkça sorulan sorular", description: "A-I-1 by VYRON koçluk yazılımının özellikleri, gizlilik (KVKK/GDPR), paketler, danışan uygulaması ve kurulumu hakkında cevaplar." },
       about: { title: "Hakkımızda", description: "VYRON koçluk platformunu neden geliştiriyoruz." },
       contact: { title: "İletişim", description: "Soru, geri bildirim veya fikir mi var? Bize yaz." },
-      help: { title: "Yardım merkezi", description: "Kurulum, danışanlar, planlar, check-in'ler, uygulama ve gizlilik hakkında rehberler." },
+      help: { title: "Yardım merkezi: koçlar ve danışanlar için rehberler", description: "Kurulum, danışanlar, antrenman ve beslenme planları, check-in'ler, uygulama ve gizlilik hakkında ekran görüntülü adım adım rehberler." },
       changelog: { title: "Yenilikler", description: "Platformda nelerin değiştiği." },
       status: { title: "Sistem durumu", description: "Uygulama, veritabanı ve girişin güncel durumu." },
       cancel: { title: "Sözleşmeleri feshet", description: "Aboneliğini veya koçluk sözleşmeni nasıl feshedebileceğin." },
@@ -2485,7 +2485,7 @@ export const tr: Messages = {
     },
     home: {
       paths: {
-        eyebrow: "Koçlar ve antrenmanını kendi eline alan herkes için.",
+        eyebrow: "Koçlar için koçluk yazılımı, kendi başına antrenman yapan herkes için fitness uygulaması",
         title: "Yolunu seç",
         subtitle: "Bir hesap ya kendin için ya da koçluk işin içindir.",
         self: {
@@ -2751,7 +2751,7 @@ export const tr: Messages = {
     heroTitle: "Tüm koçluğun. Tek sistem.",
     heroSubtitle: "Danışanları yönet, antrenman ve beslenme planları oluştur, check-in'leri düzenle ve ilerlemeyi takip et – hepsi tek platformda.",
     ctaPrimary: "Koç hesabı oluştur", ctaSecondary: "Özellikleri gör",
-    audiences: "Online koçlar, kişisel antrenörler, beslenme koçları ve koçluk ekipleri için.",
+    audiences: "Online koçlar, kişisel antrenörler, beslenme koçları ve ekipler için koçluk yazılımı",
     featuresTitle: "Koçluğunun ihtiyaç duyduğu her şey",
     features: {
       templates: { title: "Şablon kütüphanesi", text: "Hazır antrenman ve beslenme planlarını tek tıkla kopyala ve ilk danışanınla hemen başla." },

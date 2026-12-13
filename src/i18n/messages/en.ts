@@ -2464,16 +2464,16 @@ export const en: Messages = {
   site: {
     nav: { main: "Main navigation", product: "Product", company: "Company", features: "Features", pricing: "Pricing", faq: "FAQ", help: "Help", about: "About", contact: "Contact", changelog: "What's new", status: "System status", audiences: "Who it's for", menu: "Menu", cancel: "Cancel contracts", withdrawal: "Withdrawal", language: "Choose language" },
     meta: {
-      home: { title: "Coaching software for online coaches and personal trainers", description: "Client management, training and nutrition plans, check-ins, progress, messages and appointments – the all-in-one coaching platform by VYRON." },
-      features: { title: "Features", description: "All modules at a glance: CRM, training planning, workout tracker, nutrition, check-ins, progress, messaging, calendar, contracts, automations and more." },
+      home: { title: "Coaching software and fitness coach app", description: "Client management, training and nutrition plans, check-ins, progress, messages and appointments in one app – the all-in-one coaching software by VYRON. Try it free for 7 days." },
+      features: { title: "Coaching software features: training plans, nutrition, check-ins", description: "All modules at a glance: CRM, training planning, workout tracker, nutrition, check-ins, progress, messaging, calendar, contracts, automations and more." },
       onlineCoaches: { title: "Software for online coaches", description: "Coach online clients in a structured way: plans, check-ins, progress photos and messages in one place." },
       personalTrainers: { title: "Software for personal trainers", description: "Appointments, training plans, workout tracking and client management for personal trainers." },
       nutritionCoaches: { title: "Software for nutrition coaches", description: "Nutrition plans with macro targets, recipes, food logs and feedback for nutrition coaches." },
-      pricing: { title: "Pricing and plans", description: "Coach plans and user subscriptions for self-trackers compared, with a 7-day free trial." },
-      faq: { title: "Frequently asked questions", description: "Answers about features, privacy, plans and setup." },
+      pricing: { title: "Pricing for the coaching software and fitness app plans", description: "Coach plans and user subscriptions for self-trackers compared: monthly or yearly, cancel anytime, 7-day free trial." },
+      faq: { title: "Coaching software FAQ", description: "Answers about features, privacy (GDPR), plans, the client app and setting up the coaching software A-I-1 by VYRON." },
       about: { title: "About us", description: "Why we are building the coaching platform by VYRON." },
       contact: { title: "Contact", description: "Questions, feedback or ideas? Write to us." },
-      help: { title: "Help centre", description: "Guides on setup, clients, plans, check-ins, the app and privacy." },
+      help: { title: "Help centre: guides for coaches and clients", description: "Step-by-step guides with screenshots on setup, clients, training and nutrition plans, check-ins, the app and privacy." },
       changelog: { title: "What's new", description: "What has changed in the platform." },
       status: { title: "System status", description: "Current state of app, database and sign-in." },
       cancel: { title: "Cancel contracts", description: "How to cancel your subscription or coaching contract." },
@@ -2481,7 +2481,7 @@ export const en: Messages = {
     },
     home: {
       paths: {
-        eyebrow: "For coaches and everyone who takes their training into their own hands.",
+        eyebrow: "Coaching software for coaches and a fitness app for everyone who trains on their own",
         title: "Choose your path",
         subtitle: "An account is either for yourself or for your coaching business.",
         self: {
@@ -2747,7 +2747,7 @@ export const en: Messages = {
     heroTitle: "Your entire coaching. One system.",
     heroSubtitle: "Manage clients, build training and nutrition plans, organise check-ins and track progress – all on one platform.",
     ctaPrimary: "Create coach account", ctaSecondary: "See features",
-    audiences: "For online coaches, personal trainers, nutrition coaches and coaching teams.",
+    audiences: "Coaching software for online coaches, personal trainers, nutrition coaches and teams",
     featuresTitle: "Everything your coaching needs",
     features: {
       templates: { title: "Template library", text: "Copy ready-made training and nutrition plans with one click and start with your first client right away." },

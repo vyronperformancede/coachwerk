@@ -15,7 +15,8 @@ export async function pageMetadataFrom(prefix: string, path: string, absoluteTit
   const title = t(`${prefix}.title` as MessageKey);
   const description = t(`${prefix}.description` as MessageKey);
   return {
-    title: absoluteTitle ? { absolute: `${brand.productName} – ${title}` } : title,
+    // Startseite: Suchbegriff vorn, Marke hinten (Google kürzt lange Titel nach ca. 60 Zeichen)
+    title: absoluteTitle ? { absolute: `${title} | ${brand.productName}` } : title,
     description,
     alternates: { canonical: path },
     openGraph: { title: `${title} · ${brand.productName}`, description, url: path, siteName: brand.productName, type: "website", locale: ogLocale(locale) },

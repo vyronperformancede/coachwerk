@@ -75,15 +75,21 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "SoftwareApplication", name: brand.productName, applicationCategory: "BusinessApplication", operatingSystem: "Web, Android, iOS", url: site, publisher: { "@type": "Organization", name: brand.company } },
-          { "@type": "Organization", name: brand.company, url: site },
+          { "@type": "Organization", "@id": `${site}/#organization`, name: brand.company, url: site, logo: `${site}${brand.icons.png512}` },
+          { "@type": "WebSite", "@id": `${site}/#website`, name: brand.productName, alternateName: brand.shortName, url: site, inLanguage: locale, publisher: { "@id": `${site}/#organization` } },
+          { "@type": "SoftwareApplication", name: brand.productName, alternateName: brand.shortName, description: t("site.meta.home.description"), applicationCategory: "BusinessApplication",
+            operatingSystem: "Web, Android, iOS", url: site, inLanguage: locale, image: `${site}/opengraph-image`,
+            featureList: FEATURES.map((f) => t(`marketing.features.${f.key}.title`)), publisher: { "@id": `${site}/#organization` } },
         ],
       }} />
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-24">
         <div>
         <ReferralNotice referral={referral} className="mb-6 max-w-2xl" />
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-gold">{t(selfTracking ? "site.home.paths.eyebrow" : "marketing.audiences")}</p>
-        <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{t("marketing.heroTitle")}</h1>
+        {/* Die Zeile über dem Slogan ist Teil der Überschrift: Sie trägt die Suchbegriffe (Coaching-Software, Fitness-App) */}
+        <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          <span className="mb-4 block text-xs font-medium uppercase leading-normal tracking-[0.25em] text-gold">{t(selfTracking ? "site.home.paths.eyebrow" : "marketing.audiences")}</span>
+          {t("marketing.heroTitle")}
+        </h1>
         <p className="mt-5 max-w-2xl text-lg text-fg-2">{t("marketing.heroSubtitle")}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           {visitor.member

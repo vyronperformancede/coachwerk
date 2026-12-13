@@ -55,7 +55,7 @@ export default async function PublicLayout({ children }: { children: React.React
         </div>
       </header>
       <PromoBanner />
-      <div className="flex-1">{children}</div>
+      <main id="inhalt" className="flex-1">{children}</main>
       <footer className="border-t border-line bg-bg-2">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-fg-2 sm:grid-cols-2 lg:grid-cols-5">
           <div>
