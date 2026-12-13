@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { removeExerciseVideo } from "@/server/exercise-videos";
 import { requirePermission, requireStaff } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
 import type { Json } from "@/lib/supabase/database.types";
@@ -289,4 +290,44 @@ export async function endAssignmentAction(form: FormData) {
     .update({ status: "cancelled" })
     .eq("id", id);
   revalidatePath(`/app/kunden/${clientId}`);
+}
+
+// ---------------------------------------------------------------------------
+// Übungsalternativen und eigene Übungsvideos
+// ---------------------------------------------------------------------------
+
+const alternativeSchema = z.object({ exerciseId: z.string().uuid(), alternativeId: z.string().uuid() });
+
+/** Alternative zu einer Übung hinterlegen (gilt für die eigene Organisation, in beide Richtungen beim Tauschen). */
+export async function addExerciseAlternativeAction(input: { exerciseId: string; alternativeId: string }): Promise<ActionState> {
+  const { membership } = await requirePermission("exercises.manage");
+  const parsed = alternativeSchema.safeParse(input);
+  if (!parsed.success || parsed.data.exerciseId === parsed.data.alternativeId) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("exercise_alternatives").insert({
+    exercise_id: parsed.data.exerciseId, alternative_id: parsed.data.alternativeId, organization_id: membership.organizationId,
+  });
+  if (error && error.code !== "23505") return { ok: false, error: error.message.includes("too_many") ? "trainingTools.swap.tooMany" : "errors.generic" };
+  revalidatePath(`/app/training/uebungen/${parsed.data.exerciseId}`);
+  return { ok: true };
+}
+
+export async function removeExerciseAlternativeAction(form: FormData) {
+  const { membership } = await requirePermission("exercises.manage");
+  const id = uuid.parse(form.get("id"));
+  const exerciseId = uuid.parse(form.get("exerciseId"));
+  const supabase = await createClient();
+  await supabase.from("exercise_alternatives").delete().eq("id", id).eq("organization_id", membership.organizationId);
+  revalidatePath(`/app/training/uebungen/${exerciseId}`);
+}
+
+/** Eigenes Übungsvideo löschen (Speicherobjekt + Eintrag). */
+export async function deleteExerciseVideoAction(form: FormData) {
+  const { membership } = await requirePermission("exercises.manage");
+  const id = uuid.parse(form.get("id"));
+  const exerciseId = uuid.parse(form.get("exerciseId"));
+  const supabase = await createClient();
+  const { data } = await supabase.from("exercise_media").select("id").eq("id", id).eq("organization_id", membership.organizationId).maybeSingle();
+  if (data) await removeExerciseVideo(supabase, id);
+  revalidatePath(`/app/training/uebungen/${exerciseId}`);
 }

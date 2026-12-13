@@ -10,6 +10,15 @@
 - Startseite, Funktionen, Preise-Text, Hilfe-Artikel (Tagesform, Erfolgsgeschichten, Kunden binden, Abo kündigen) und Funktionsvideos in Deutsch, Englisch und Türkisch
 - Sicherheit: Migrationen `20261213004200`–`20261213004600`, RLS-Tests für Erfolgsgeschichten, Kündigungen, Geburtstag/Jubiläum und Tagesform
 
+## [Unreleased] – Trainings-Werkzeuge (2026-12-13)
+
+### Neu
+- Eigene Übungsvideos: Coaches laden zu jeder Übung (auch aus der Bibliothek) ein eigenes Technik-Video hoch; Kunden sehen es im Training direkt bei der Übung. Privat gespeichert, zählt zum Speicher des Tarifs
+- Übung tauschen im Training: Vorschläge des Coaches zuerst, danach ähnliche Übungen mit demselben Hauptmuskel; Coaches legen Alternativen je Übung fest
+- Intervall-Timer für EMOM, AMRAP, Tabata und eigene Intervalle mit Vorlauf, Signaltönen, Vibration und Bildschirm-an; im Training und unter „Training“ → „Intervall-Timer“
+- Scheiben-Rechner im Training: welche Scheiben auf jede Seite der Stange gehören, mit wählbarer Stange, Verschlüssen und vorhandenen Scheiben; Gewicht mit einem Tipp übernehmen
+- Posen-Hilfe für Fortschrittsfotos: Das letzte Foto der Ansicht liegt halb durchsichtig über dem Kamerabild, mit Selbstauslöser; das Kamerabild bleibt auf dem Gerät
+
 ## [Unreleased] – Werkzeuge fürs Coaching-Geschäft (2026-12-13)
 
 ### Neu

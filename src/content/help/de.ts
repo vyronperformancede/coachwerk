@@ -118,6 +118,24 @@ export const helpDe: HelpTexts = {
         "Du kannst ein Training pausieren und später fortsetzen.",
         "Übung aus Versehen hinzugefügt? Tippe bei der Übung auf den Mülleimer oben rechts.",
         "Verlässt du ein laufendes Training, holst du es unter „Training“ mit „Training fortsetzen“ zurück.",
+        "Gerät belegt? Tausche die Übung mit den zwei Pfeilen. Hat dein Coach ein Video hinterlegt, findest du es bei der Übung unter „Technik-Video“.",
+      ],
+    },
+    "trainings-werkzeuge": {
+      title: "Intervall-Timer, Scheiben-Rechner und Übung tauschen",
+      summary: "Drei Helfer für dein Training: Timer für EMOM, AMRAP und Tabata, Scheiben pro Seite und Ausweich-Übungen.",
+      steps: [
+        "Intervall-Timer: Öffne „Training“ und tippe auf „Intervall-Timer“ – oder im laufenden Training oben auf das Uhr-Symbol.",
+        "Wähle EMOM, AMRAP, Tabata oder eigene Intervalle, stelle Runden und Zeiten ein und tippe auf „Start“. Vor dem Start zählt ein Vorlauf herunter.",
+        "Bei AMRAP tippst du nach jeder Runde auf „Runde +1“. Die letzten drei Sekunden jeder Phase piepen, beim Wechsel vibriert das Handy.",
+        "Scheiben-Rechner: Tippe bei einer Übung mit Gewicht auf „Scheiben-Rechner“. Gib das Zielgewicht ein und wähle die Stange.",
+        "Du siehst, welche Scheiben auf jede Seite gehören. Mit „Gewicht übernehmen“ landet das Gewicht im nächsten offenen Satz.",
+        "Übung tauschen: Tippe bei der Übung auf die zwei Pfeile. Oben stehen die Vorschläge deines Coaches, darunter ähnliche Übungen. Tippe auf eine, um zu tauschen.",
+      ],
+      tips: [
+        "Tauschen geht, solange bei der Übung noch kein Satz abgehakt ist. Darunter steht dann, was ursprünglich geplant war.",
+        "Stell im Scheiben-Rechner ein, welche Scheiben dein Studio hat. Die Auswahl bleibt gespeichert.",
+        "Der Bildschirm bleibt an, solange der Timer läuft. Signaltöne kannst du mit dem Lautsprecher-Symbol ausschalten.",
       ],
     },
     "verlauf-und-rekorde": {
@@ -283,6 +301,7 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Fortschritt“ und scrolle zu den Fortschrittsbildern.",
         "Lade ein Foto von vorne, von der Seite oder von hinten hoch.",
+        "Oder tippe auf „Mit Posen-Hilfe fotografieren“: Dein letztes Foto dieser Ansicht liegt halb durchsichtig über der Kamera. Stell dich passend hin, nutze den Selbstauslöser und tippe auf „Foto speichern“.",
         "Wähle zwei Fotos aus, um sie nebeneinander zu vergleichen.",
       ],
       tips: [
@@ -680,6 +699,23 @@ export const helpDe: HelpTexts = {
         "Suche nach Namen oder filtere nach Muskelgruppe und Equipment.",
         "Öffne eine Übung für Ausführung, typische Fehler und das Muskelbild.",
         "Mit „Eigene Übung anlegen“ ergänzt du eigene Übungen, auch mit Video-Link.",
+        "In jeder Übung lädst du ein eigenes Technik-Video hoch und legst Alternativen fest (siehe „Eigene Übungsvideos und Alternativen“).",
+      ],
+    },
+    "eigene-uebungsvideos": {
+      title: "Eigene Übungsvideos und Alternativen",
+      summary: "Zeig die Technik mit deinem eigenen Video und lege fest, womit Kunden eine Übung tauschen können.",
+      steps: [
+        "Öffne „Training“, dann „Übungsbibliothek“, und wähle eine Übung – eigene oder aus der Bibliothek.",
+        "Unter „Eigenes Übungsvideo“ tippst du auf „Video hochladen“ und wählst ein Video (MP4, MOV oder WebM, höchstens 50 MB).",
+        "Nach dem Hochladen sehen deine Kunden das Video im Training direkt bei der Übung unter „Technik-Video“.",
+        "Unter „Alternativen für Kunden“ fügst du Übungen hinzu, die als Ersatz passen, zum Beispiel Beinpresse statt Kniebeuge.",
+        "Tauscht ein Kunde die Übung im Training, sieht er deine Alternativen zuerst, danach ähnliche Übungen.",
+      ],
+      tips: [
+        "Ein neues Video ersetzt das alte. Mit „Video löschen“ entfernst du es ganz.",
+        "Videos sehen nur dein Team und deine Kunden. Sie zählen zum Speicher deines Tarifs.",
+        "Alternativen gelten in beide Richtungen: Beinpresse als Alternative zur Kniebeuge schlägt auch die Kniebeuge bei der Beinpresse vor.",
       ],
     },
     trainingsanalyse: {

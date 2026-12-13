@@ -2,7 +2,9 @@
 
 import { useActionState, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Camera } from "lucide-react";
+import { Camera, ScanFace } from "lucide-react";
+import { ToolDialog } from "@/components/training/tool-dialog";
+import { PoseCamera } from "./pose-camera";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -88,7 +90,7 @@ export function MetricDefinitionForm({ orgId, clientId }: { orgId: string; clien
   );
 }
 
-export function PhotoUpload({ today }: { today: string }) {
+export function PhotoUpload({ today, guides = {} }: { today: string; guides?: Record<string, string> }) {
   const { t } = useT();
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
@@ -97,6 +99,10 @@ export function PhotoUpload({ today }: { today: string }) {
   const [date, setDate] = useState(today);
   const [msg, setMsg] = useState<{ ok?: boolean; error?: string }>({});
   const [pending, start] = useTransition();
+  const [camera, setCamera] = useState(false);
+  const [canCamera, setCanCamera] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- Gerätefähigkeit erst im Browser bekannt
+  useEffect(() => { setCanCamera(!!navigator.mediaDevices?.getUserMedia); }, []);
   const onFile = (f: File) => start(async () => {
     setMsg({});
     const up = await uploadFile(f, "progress_photo", undefined, f.name);
@@ -104,6 +110,7 @@ export function PhotoUpload({ today }: { today: string }) {
     const res = await addProgressPhotoAction({ fileId: up.id, view, label, takenOn: date });
     if (!res.ok) { setMsg({ error: res.error }); return; }
     setMsg({ ok: true });
+    setCamera(false);
     if (input.current) input.current.value = "";
     router.refresh();
   });
@@ -122,10 +129,15 @@ export function PhotoUpload({ today }: { today: string }) {
         onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }} />
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="secondary" loading={pending} onClick={() => input.current?.click()}><Camera className="size-4" aria-hidden />{pending ? t("files.uploading") : t("progress.photos.upload")}</Button>
+        {canCamera && <Button variant="secondary" data-testid="pose-open" disabled={pending} onClick={() => setCamera(true)}><ScanFace className="size-4" aria-hidden />{t("trainingTools.ghost.open")}</Button>}
         {msg.ok && <p role="status" className="text-sm text-success">{t("progress.photos.uploaded")}</p>}
         {msg.error && <p role="alert" className="text-sm text-danger">{t(msg.error as MessageKey)}</p>}
       </div>
       <p className="text-xs text-fg-3">{t("files.privacyHint")}</p>
+      <ToolDialog open={camera} onClose={() => setCamera(false)} title={`${t("trainingTools.ghost.title")} · ${view === "custom" && label ? label : t(`progress.photos.views.${view}` as MessageKey)}`}>
+        <PoseCamera guideSrc={guides[view === "custom" ? `custom:${label}` : view] ?? null} onCapture={onFile} busy={pending} />
+        {msg.error && <p role="alert" className="mt-2 text-sm text-danger">{t(msg.error as MessageKey)}</p>}
+      </ToolDialog>
     </div>
   );
 }

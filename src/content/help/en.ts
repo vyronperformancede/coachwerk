@@ -114,6 +114,24 @@ export const helpEn: HelpTexts = {
         "You can pause a workout and continue later.",
         "Added an exercise by mistake? Tap the bin at the top right of the exercise.",
         "If you leave a running workout, go to “Training” and tap “Continue workout” to get it back.",
+        "Machine taken? Swap the exercise with the two arrows. If your coach added a video, you'll find it on the exercise under “Technique video”.",
+      ],
+    },
+    "trainings-werkzeuge": {
+      title: "Interval timer, plate calculator and swapping exercises",
+      summary: "Three helpers for your workout: a timer for EMOM, AMRAP and Tabata, plates per side and fallback exercises.",
+      steps: [
+        "Interval timer: open “Training” and tap “Interval timer” – or, during a workout, the clock icon at the top.",
+        "Choose EMOM, AMRAP, Tabata or custom intervals, set rounds and times and tap “Start”. A short countdown runs first.",
+        "For AMRAP, tap “Round +1” after each round. The last three seconds of each phase beep, and your phone vibrates when the phase changes.",
+        "Plate calculator: on an exercise with weight, tap “Plate calculator”. Enter the target weight and choose the bar.",
+        "You'll see which plates go on each side. “Use this weight” puts the weight into the next open set.",
+        "Swap exercise: tap the two arrows on the exercise. Your coach's suggestions are at the top, similar exercises below. Tap one to swap.",
+      ],
+      tips: [
+        "You can swap as long as no set of that exercise is ticked off. The original exercise is shown underneath.",
+        "Set which plates your gym has in the plate calculator. Your choice is saved.",
+        "The screen stays on while the timer runs. Turn off the beeps with the speaker icon.",
       ],
     },
     "verlauf-und-rekorde": {
@@ -279,6 +297,7 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Progress” and scroll to the progress photos.",
         "Upload a photo from the front, side or back.",
+        "Or tap “Take photo with pose guide”: your last photo of this view lies semi-transparent over the camera. Line yourself up, use the self-timer and tap “Save photo”.",
         "Pick two photos to compare them side by side.",
       ],
       tips: [
@@ -675,6 +694,23 @@ export const helpEn: HelpTexts = {
         "Search by name or filter by muscle group and equipment.",
         "Open an exercise for instructions, common mistakes and the muscle image.",
         "With “Create custom exercise” you add your own exercises, also with a video link.",
+        "In every exercise you can upload your own technique video and set alternatives (see “Your own exercise videos and alternatives”).",
+      ],
+    },
+    "eigene-uebungsvideos": {
+      title: "Your own exercise videos and alternatives",
+      summary: "Show the technique with your own video and decide what clients can swap an exercise for.",
+      steps: [
+        "Open “Training”, then “Exercise library”, and choose an exercise – your own or from the library.",
+        "Under “Your own exercise video”, tap “Upload video” and pick a video (MP4, MOV or WebM, up to 50 MB).",
+        "Once uploaded, your clients see the video during their workout right next to the exercise under “Technique video”.",
+        "Under “Alternatives for clients”, add exercises that work as a replacement, for example leg press instead of squat.",
+        "When a client swaps the exercise during a workout, they see your alternatives first, then similar exercises.",
+      ],
+      tips: [
+        "A new video replaces the old one. “Delete video” removes it completely.",
+        "Only your team and your clients can see the videos. They count towards your plan's storage.",
+        "Alternatives work both ways: leg press as an alternative to the squat also suggests the squat for the leg press.",
       ],
     },
     trainingsanalyse: {

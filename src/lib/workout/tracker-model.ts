@@ -20,6 +20,8 @@ export interface TrackerExercise {
   measure: string;
   /** Slug der Bibliotheksübung (für das Muskelbild); fehlt bei eigenen Übungen und älteren Offline-Ständen. */
   slug?: string | null;
+  /** Ursprünglich geplante Übung, wenn im Training getauscht wurde (nur lokal angezeigt) */
+  original_name?: string | null;
   planned_exercise_id: string | null;
   group_key: string;
   rest_seconds: number | null;

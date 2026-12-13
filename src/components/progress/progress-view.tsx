@@ -201,7 +201,7 @@ export async function ProgressView({ clientId, orgId, mode, basePath, reportPath
         <CardBody className="space-y-5">
           {mode === "client" && (photosLocked
             ? <p className="text-sm text-fg-2"><Link href="/kunde/abo?funktion=progress_photos" className="text-gold underline underline-offset-2">{t("consumerBilling.photosLocked")}</Link></p>
-            : <PhotoUpload today={today} />)}
+            : <PhotoUpload today={today} guides={photoGuides(photos)} />)}
           {!photos.length ? <p className="text-sm text-fg-3">{t("progress.photos.empty")}</p> : (
             <>
               <PhotoCompare photos={photos.map((p) => ({ file_id: p.file_id, view: p.view, date: p.date, label: p.label ?? "" }))} formatDate={dateMap} />
@@ -241,4 +241,13 @@ export async function ProgressView({ clientId, orgId, mode, basePath, reportPath
       </Card>
     </div>
   );
+}
+
+/** Neuestes Foto je Ansicht als Vorlage für die Posen-Hilfe (eigene Ansichten nach Bezeichnung). */
+function photoGuides(photos: { file_id: string; view: string; date: string; label?: string | null }[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const p of [...photos].sort((a, b) => a.date.localeCompare(b.date))) {
+    out[p.view === "custom" ? `custom:${p.label ?? ""}` : p.view] = `/api/files/${p.file_id}`;
+  }
+  return out;
 }

@@ -7,6 +7,7 @@ import { deCalculators } from "./calculators/de";
 import { deWorkspace } from "./workspace/de";
 import { deBizTools } from "./biz/de";
 import { deAchievements } from "./achievements/de";
+import { deTrainingTools } from "./training-tools/de";
 import { deLoyalty } from "./loyalty/de";
 import { deNutriGoals } from "./nutrition-goals/de";
 
@@ -16,6 +17,7 @@ export const de = {
   workspace: deWorkspace,
   bizTools: deBizTools,
   achievements: deAchievements,
+  trainingTools: deTrainingTools,
   loyalty: deLoyalty,
   nutriGoals: deNutriGoals,
     common: {
@@ -2991,15 +2993,15 @@ export const de = {
       intro: "Alle Funktionen der Coaching-Software und der Kunden-App im Überblick. Jedes hier beschriebene Modul ist umgesetzt, und was noch in Arbeit ist, kennzeichnen wir offen.",
       groups: {
         clients: { title: "Kunden und CRM", items: "Kundenprofile mit Profilbild, Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen|Globale Suche über Kunden, Pläne, Übungen, Rezepte und Nachrichten (Strg + K)|Kurze Einführungstour beim ersten Login" },
-        training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 8 fertige Trainingspläne zum Sofortstarten (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen" },
-        tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Übungen im laufenden Training hinzufügen oder wieder entfernen|Offline-Erfassung mit späterer Synchronisierung – ein begonnenes Training lässt sich jederzeit fortsetzen|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte" },
+        training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 8 fertige Trainingspläne zum Sofortstarten (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen|Eigene Technik-Videos zu jeder Übung hochladen, auch zu Bibliotheksübungen|Alternativen je Übung festlegen, die Kunden beim Tauschen zuerst sehen" },
+        tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Übungen im laufenden Training hinzufügen oder wieder entfernen|Offline-Erfassung mit späterer Synchronisierung – ein begonnenes Training lässt sich jederzeit fortsetzen|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte|Übung tauschen mit Vorschlägen vom Coach und ähnlichen Übungen|Technik-Video des Coaches direkt bei der Übung|Intervall-Timer (EMOM, AMRAP, Tabata, eigene Intervalle) mit Signaltönen|Scheiben-Rechner: welche Scheiben auf jede Seite der Stange" },
         nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|4 fertige Ernährungspläne aus der Vorlagen-Bibliothek (z. B. Fettabbau, Muskelaufbau, vegetarisch)|Ernährungstagebuch mit Wochenleiste, Kalorienring, Ein-Tipp-Plus und Portionen wie „1 EL“ oder „1 Scheibe“|Grunddatenbank (Bundeslebensmittelschlüssel 4.0) und rund 240.000 Markenprodukte aus Deutschland und der Türkei schon beim Tippen|Barcode-Scanner, auch auf dem iPhone|Wochenauswertung mit Durchschnitt, Makroverteilung, Ballaststoffen, Zucker, Salz und Wasser|Eigene Lebensmittel und Rezepte mit Nährwertberechnung, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar|Ernährungsprotokoll, Wasser, Einkaufsliste|Mahlzeitenfotos: Kunden fotografieren ihren Teller, du kommentierst direkt am Foto|Eigene Ziele für Trainings- und Ruhetage (Carb Cycling), auch ohne Ernährungsplan|Adaptives Kalorienziel: wöchentlicher Vorschlag aus Zufuhr und Gewichtstrend – du bestätigst, bevor sich etwas ändert|Fastentimer mit Verlauf und Supplement-Plan zum Abhaken, Einnahmetreue für den Coach sichtbar" },
         checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback|KI-Assistent schreibt Feedback-Entwürfe, du prüfst und sendest (Business, nur mit Einwilligung des Kunden)|Feedback diktieren statt tippen – abschaltbar, wahlweise nur auf dem Gerät" },
-        progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Kunden teilen ihren Fortschritt als Bild (Story oder Beitrag) – nur, was sie selbst auswählen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste|Jahresrückblick als teilbare Story-Karte für Kunden und Selbst-Tracker|Tägliche Ein-Tipp-Abfrage zu Stimmung, Energie und Schlaf mit 14-Tage-Verlauf und Hinweis bei mehreren schlechten Tagen" },
+        progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Posen-Hilfe: das letzte Foto liegt halb durchsichtig über der Kamera, mit Selbstauslöser|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Kunden teilen ihren Fortschritt als Bild (Story oder Beitrag) – nur, was sie selbst auswählen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste|Jahresrückblick als teilbare Story-Karte für Kunden und Selbst-Tracker|Tägliche Ein-Tipp-Abfrage zu Stimmung, Energie und Schlaf mit 14-Tage-Verlauf und Hinweis bei mehreren schlechten Tagen" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Rundnachrichten an alle Kunden oder eine Gruppe, auch zeitgesteuert|Community mit Fotos, Videos, Umfragen und Moderation|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Benachrichtigungen in der App, per E-Mail und Push" },
         business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte|Rechnungsexport pro Monat oder Geschäftsjahr: DATEV-Buchungsstapel (SKR03/SKR04) und CSV-Liste für die Steuerberatung|Geburtstags- und Jubiläumsgrüße als Automatisierung|Erfolgsgeschichten: Kunden schreiben selbst und willigen ein, du gibst sie für deine Coach-Website frei" },
         team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial|Support-Tickets mit Screenshots und PDF-Anhängen" },
-        selfTracking: { title: "Für Selbst-Tracker", items: "Training, Messwerte, Gewohnheiten und Cardio – ganz ohne Coach|Ernährungstagebuch mit Barcode-Scanner und Wochenauswertung (ab Plus)|Fortschrittsfotos, Berichte und teilbare Fortschrittskarten|Coach finden und anfragen (Premium) – deine Daten nimmst du nur mit, wenn du zustimmst|Kostenlose Fitness-Rechner für Kalorienbedarf, Makros und Körperfett, ohne Anmeldung|Trainings- und Ruhetag-Ziele, adaptives Kalorienziel, Fastentimer und Supplement-Plan (ab Plus)" },
+        selfTracking: { title: "Für Selbst-Tracker", items: "Training, Messwerte, Gewohnheiten und Cardio – ganz ohne Coach|Ernährungstagebuch mit Barcode-Scanner und Wochenauswertung (ab Plus)|Intervall-Timer, Scheiben-Rechner und „Übung tauschen“ im Training|Fortschrittsfotos mit Posen-Hilfe, Berichte und teilbare Fortschrittskarten|Fortschrittsfotos, Berichte und teilbare Fortschrittskarten|Coach finden und anfragen (Premium) – deine Daten nimmst du nur mit, wenn du zustimmst|Kostenlose Fitness-Rechner für Kalorienbedarf, Makros und Körperfett, ohne Anmeldung|Trainings- und Ruhetag-Ziele, adaptives Kalorienziel, Fastentimer und Supplement-Plan (ab Plus)" },
         privacy: { title: "Datenschutz und Sicherheit", items: "Mandantentrennung auf Datenbankebene|Zwei-Faktor-Anmeldung, private Dateiablage, kurze Download-Links|Datenexport und Löschanträge|Keine Gesundheitsdaten in Zahlungsdiensten, E-Mail-Betreffs oder Push-Nachrichten" },
       },
       inProgress: "In Arbeit: Online-Zahlung über das eigene Stripe-Konto des Coaches für Pakete und bezahlte Termine (nach rechtlicher Prüfung), Kalender-Synchronisierung mit Google und Outlook.",
@@ -3306,6 +3308,7 @@ export const de = {
       clients: { title: "Kundenverwaltung", text: "Profile mit Foto, Status, Ziele, Notizen und Aufgaben. Eine Suche findet Kunden, Pläne und Nachrichten sofort." },
       training: { title: "Trainingsplanung", text: "Programme mit Wochen, Tagen und Übungen, Versionierung und eine Vorlagen-Bibliothek mit fertigen Plänen zum Sofortstarten." },
       templates: { title: "Vorlagen-Bibliothek", text: "Fertige Trainings- und Ernährungspläne mit einem Klick übernehmen und sofort mit dem ersten Kunden starten." },
+      exerciseVideos: { title: "Eigene Übungsvideos und Alternativen", text: "Lade deine Technik-Videos hoch und lege Ausweich-Übungen fest. Kunden sehen das Video direkt im Training und tauschen mit einem Tipp, wenn ein Gerät belegt ist." },
       checkins: { title: "Check-ins", text: "Eigene Formulare, Erinnerungen und strukturiertes Feedback." },
       progress: { title: "Fortschritt", text: "Messwerte, Fortschrittsbilder und Verläufe – privat gespeichert." },
       nutrition: { title: "Ernährung", text: "Makro-Ziele, Mahlzeitenpläne und ein Tagebuch mit Lebensmitteldatenbank, Barcode-Scanner, Wochenauswertung und Mahlzeitenfotos." },
@@ -3323,10 +3326,11 @@ export const de = {
     featuresIntroSelf: "Für dich allein, ohne Coach: tracke Training, Ernährung und Fortschritt in einer App. 7 Tage kostenlos im Umfang von Basic.",
     featuresSelf: {
       training: { title: "Training tracken", text: "Freies Training mit Pausen-Timer, letzter Leistung, persönlichen Rekorden und Muskelbildern zu jeder Übung – auch offline." },
+      trainingTools: { title: "Trainings-Werkzeuge", text: "Intervall-Timer für EMOM, AMRAP und Tabata, Scheiben-Rechner für die Langhantel und „Übung tauschen“, wenn ein Gerät belegt ist." },
       progress: { title: "Messwerte und Fortschritt", text: "Gewicht, Umfänge und Ziele erfassen und den Verlauf in Diagrammen sehen." },
       habits: { title: "Gewohnheiten und Cardio", text: "Tägliche Gewohnheiten abhaken sowie Cardio und Aktivitäten erfassen – ohne Druck." },
       nutrition: { title: "Ernährung", text: "Tagebuch mit Suche beim Tippen, Ein-Tipp-Plus, Barcode-Scanner, Portionen, Makros, Wasser, Wochenauswertung und Fotos deiner Teller." },
-      photos: { title: "Fortschrittsfotos und Berichte", text: "Fotos privat speichern, im Vergleich ansehen und deinen Fortschritt als Bericht zusammenfassen." },
+      photos: { title: "Fortschrittsfotos und Berichte", text: "Mit Posen-Hilfe fotografieren – dein letztes Foto liegt als Vorlage über der Kamera –, privat speichern, vergleichen und als Bericht zusammenfassen." },
       mealPhotos: { title: "Mahlzeitenfotos", text: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Privat gespeichert, ohne Aufnahmeort." },
       nutritionGoals: { title: "Ziele, Fasten & Supplements", text: "Andere Ziele an Trainings- und Ruhetagen, ein Kalorienziel, das sich wöchentlich an deinen Fortschritt anpasst, Fastentimer und Supplements zum Abhaken." },
       achievements: { title: "Erfolge und Abzeichen", text: "Abzeichen für Trainings, Trainingswochen in Folge, Bestleistungen, Gewohnheiten, Cardio und Ernährung – mit Fortschritt zum nächsten Ziel." },
@@ -3349,6 +3353,7 @@ export const de = {
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
   pageTitles: {
+    intervalTimer: "Intervall-Timer",
     broadcasts: "Rundnachrichten",
     mealPhotos: "Mahlzeitenfotos",
     templateLibrary: "Vorlagen-Bibliothek",
