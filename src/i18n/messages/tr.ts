@@ -4,6 +4,7 @@ import { trExt } from "./ext/tr";
 import { trCalculators } from "./calculators/tr";
 import { trWorkspace } from "./workspace/tr";
 import { trAchievements } from "./achievements/tr";
+import { trTrainingTools } from "./training-tools/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -14,6 +15,7 @@ export const tr: Messages = {
   calculators: trCalculators,
   workspace: trWorkspace,
   achievements: trAchievements,
+  trainingTools: trTrainingTools,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -2533,15 +2535,15 @@ export const tr: Messages = {
       intro: "Koçluk yazılımının ve danışan uygulamasının tüm özellikleri bir bakışta. Burada anlatılan her modül kullanımda; henüz geliştirilmekte olanları açıkça belirtiyoruz.",
       groups: {
         clients: { title: "Danışanlar ve CRM", items: "Profil fotoğrafı, durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler|Danışanlar, planlar, egzersizler, tarifler ve mesajlar genelinde arama (Ctrl + K)|İlk girişte kısa tanıtım turu" },
-        training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 8 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi" },
-        tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Devam eden antrenmana egzersiz ekle veya çıkar|Sonradan senkronizasyonla çevrimdışı kayıt – başlatılan antrenmana her zaman devam edilebilir|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok" },
+        training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 8 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi|Her egzersize, kütüphane egzersizleri dahil, kendi teknik videonu yükle|Danışanların değiştirirken ilk gördüğü alternatifleri egzersiz başına belirle" },
+        tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Devam eden antrenmana egzersiz ekle veya çıkar|Sonradan senkronizasyonla çevrimdışı kayıt – başlatılan antrenmana her zaman devam edilebilir|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok|Koç önerileri ve benzer egzersizlerle egzersiz değiştirme|Koçun teknik videosu doğrudan egzersizin yanında|Sesli sinyalli interval zamanlayıcı (EMOM, AMRAP, Tabata, özel aralıklar)|Plaka hesaplayıcı: barın her iki tarafına hangi plakalar" },
         nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Şablon kütüphanesinden 4 hazır beslenme planı (ör. yağ kaybı, kas gelişimi, vejetaryen)|Hafta şeridi, kalori halkası, tek dokunuşla ekleme ve „1 yemek kaşığı“ ya da „1 dilim“ gibi porsiyonlarla besin günlüğü|Yazarken temel besin veritabanı (Alman BLS 4.0) ve Almanya ile Türkiye’den yaklaşık 240.000 markalı ürün|iPhone’da da çalışan barkod tarayıcı|Ortalama, makro dağılımı, lif, şeker, tuz ve su içeren haftalık değerlendirme|Besin değeri hesaplamalı kendi besinlerin ve tariflerin, alışveriş listesi|Kalori ve kilo gösterimi danışanlar için kapatılabilir|Besin günlüğü, su, alışveriş listesi|Öğün fotoğrafları: Danışanlar tabaklarını fotoğraflar, sen doğrudan fotoğrafa yorum yaparsın" },
         checkins: { title: "Check-in'ler", items: "Ölçekler, sorular, fotoğraflar ve eklerle özel formlar|Sabit aralıklar, hatırlatmalar ve gecikme bildirimleri|Önceki check-in'lerle karşılaştırma|Yazılı, sesli ve video geri bildirim|Yapay zekâ asistanı geri bildirim taslağı yazar, sen kontrol edip gönderirsin (Business, yalnızca danışanın onayıyla)" },
-        progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet|Danışanlar ilerlemelerini görsel olarak paylaşır (hikâye veya gönderi) – yalnızca kendi seçtikleri|Antrenmanlar, seriler, kişisel rekorlar ve alışkanlıklar için rozetler – sıralama tablosu yok" },
+        progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Poz yardımı: son fotoğraf kameranın üzerinde yarı saydam durur, zamanlayıcıyla|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet|Danışanlar ilerlemelerini görsel olarak paylaşır (hikâye veya gönderi) – yalnızca kendi seçtikleri|Antrenmanlar, seriler, kişisel rekorlar ve alışkanlıklar için rozetler – sıralama tablosu yok" },
         communication: { title: "İletişim ve randevular", items: "Görseller, sesli mesajlar ve dosyalarla birebir ve grup sohbetleri|Tüm danışanlara veya bir gruba toplu mesajlar, zamanlanmış da olabilir|Fotoğraf, video, anket ve moderasyonlu topluluk|Hazır metinler, hoş geldin ve uzakta mesajları|Müsaitlik, online rezervasyon ve ICS dışa aktarma|Uygulamada, e-postayla ve push ile bildirimler" },
         business: { title: "İşletme", items: "Başvuru formları, potansiyel danışan süreci ve tavsiye kodları|Dijital onaylı koçluk paketleri ve sözleşmeler|Alacaklar, faturalar ve ödeme genel bakışı|Kendi koç web sitende „Hemen rezervasyon yap“: ödeme doğrudan kendi Stripe hesabına, danışan, sözleşme ve davet otomatik oluşur|Otomasyonlar, istatistikler ve raporlar" },
         team: { title: "Ekip ve platform", items: "Roller ve ayrıntılı yetkiler|Okundu onaylı belge kütüphanesi|Yüklenebilir web uygulaması olarak danışan uygulaması|Almanca, İngilizce ve Türkçe, metrik ve İngiliz birimleri" },
-        selfTracking: { title: "Kendi takibini yapanlar için", items: "Antrenman, ölçümler, alışkanlıklar ve kardiyo – koç olmadan|Barkod tarayıcılı ve haftalık değerlendirmeli besin günlüğü (Plus ve üzeri)|İlerleme fotoğrafları, raporlar ve paylaşılabilir ilerleme kartları|Koç bul ve iletişime geç (Premium) – verilerin yalnızca onayınla taşınır|Kayıt gerektirmeyen ücretsiz kalori ihtiyacı, makro ve vücut yağı hesaplayıcıları" },
+        selfTracking: { title: "Kendi takibini yapanlar için", items: "Antrenman, ölçümler, alışkanlıklar ve kardiyo – koç olmadan|Barkod tarayıcılı ve haftalık değerlendirmeli besin günlüğü (Plus ve üzeri)|Antrenmanda interval zamanlayıcı, plaka hesaplayıcı ve „Egzersizi değiştir“|Poz yardımlı ilerleme fotoğrafları, raporlar ve paylaşılabilir ilerleme kartları|Koç bul ve iletişime geç (Premium) – verilerin yalnızca onayınla taşınır|Kayıt gerektirmeyen ücretsiz kalori ihtiyacı, makro ve vücut yağı hesaplayıcıları" },
         privacy: { title: "Gizlilik ve güvenlik", items: "Veritabanı düzeyinde müşteri izolasyonu|İki adımlı giriş, gizli dosya depolama, kısa ömürlü indirme bağlantıları|Veri dışa aktarma ve silme talepleri|Ödeme servislerinde, e-posta konularında veya push bildirimlerinde sağlık verisi yok" },
       },
       inProgress: "Geliştiriliyor: koçun kendi Stripe hesabı üzerinden online ödemeler (hukuki inceleme sonrası), Google ve Outlook ile takvim senkronizasyonu.",
@@ -2845,6 +2847,7 @@ export const tr: Messages = {
     featuresTitle: "Koçluğunun ihtiyaç duyduğu her şey",
     features: {
       templates: { title: "Şablon kütüphanesi", text: "Hazır antrenman ve beslenme planlarını tek tıkla kopyala ve ilk danışanınla hemen başla." },
+      exerciseVideos: { title: "Kendi egzersiz videoların ve alternatifler", text: "Teknik videolarını yükle ve yedek egzersizleri belirle. Danışanlar videoyu doğrudan antrenmanda görür, alet doluysa tek dokunuşla değiştirir." },
       clients: { title: "Danışan yönetimi", text: "Fotoğraflı profiller, durum, hedefler, notlar ve görevler. Tek bir arama danışanları, planları ve mesajları anında bulur." },
       training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, sürümleme ve hemen başlamak için hazır planlar içeren şablon kütüphanesi." },
       checkins: { title: "Check-in'ler", text: "Özel formlar, hatırlatmalar ve yapılandırılmış geri bildirim." },
@@ -2860,10 +2863,11 @@ export const tr: Messages = {
     featuresIntroSelf: "Koçsuz, sadece senin için: antrenman, beslenme ve ilerlemeyi tek uygulamada takip et. Basic kapsamında 7 gün ücretsiz.",
     featuresSelf: {
       training: { title: "Antrenmanını takip et", text: "Dinlenme zamanlayıcısı, son performans, kişisel rekorlar ve her egzersiz için kas görselleriyle serbest antrenman – çevrimdışı da." },
+      trainingTools: { title: "Antrenman araçları", text: "EMOM, AMRAP ve Tabata için interval zamanlayıcı, halter için plaka hesaplayıcı ve alet doluysa „Egzersizi değiştir“." },
       progress: { title: "Ölçümler ve ilerleme", text: "Kilo, çevre ölçüleri ve hedefleri kaydet, gelişimi grafiklerde gör." },
       habits: { title: "Alışkanlıklar ve kardiyo", text: "Günlük alışkanlıkları işaretle, kardiyo ve aktiviteleri kaydet – baskı olmadan." },
       nutrition: { title: "Beslenme", text: "Yazarken arama, tek dokunuşla ekleme, barkod tarayıcı, porsiyonlar, makrolar, su, haftalık değerlendirme ve tabak fotoğraflarınla günlük." },
-      photos: { title: "İlerleme fotoğrafları ve raporlar", text: "Fotoğrafları gizli sakla, yan yana karşılaştır ve ilerlemeni bir raporda özetle." },
+      photos: { title: "İlerleme fotoğrafları ve raporlar", text: "Poz yardımıyla çek – son fotoğrafın kameranın üzerinde şablon olarak durur –, gizli sakla, karşılaştır ve raporda özetle." },
       mealPhotos: { title: "Öğün fotoğrafları", text: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Gizli saklanır, konum bilgisi olmadan." },
       achievements: { title: "Başarılar ve rozetler", text: "Antrenmanlar, art arda antrenman haftaları, kişisel rekorlar, alışkanlıklar, kardiyo ve beslenme için rozetler – bir sonraki hedefe ilerlemeyle birlikte." },
       coachFinder: { title: "Koç bul", text: "Uygun koçları keşfet, talep gönder ve tanışma görüşmesi ayarla – onay verirsen verilerini yanında götürürsün." },
@@ -2880,6 +2884,7 @@ export const tr: Messages = {
     legalDraft: "Taslak – bu metin hukuki olarak incelenmedi ve yayınlanmadan önce yetkili bir kişi tarafından onaylanmalıdır.",
   },
   pageTitles: {
+    intervalTimer: "Interval zamanlayıcı",
     broadcasts: "Toplu mesajlar",
     mealPhotos: "Öğün fotoğrafları",
     templateLibrary: "Şablon kütüphanesi",

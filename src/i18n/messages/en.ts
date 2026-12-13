@@ -4,12 +4,14 @@ import { enExt } from "./ext/en";
 import { enCalculators } from "./calculators/en";
 import { enWorkspace } from "./workspace/en";
 import { enAchievements } from "./achievements/en";
+import { enTrainingTools } from "./training-tools/en";
 
 export const en: Messages = {
   ...enExt,
   calculators: enCalculators,
   workspace: enWorkspace,
   achievements: enAchievements,
+  trainingTools: enTrainingTools,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -2529,15 +2531,15 @@ export const en: Messages = {
       intro: "All features of the coaching software and the client app at a glance. Every module described here is live, and we clearly mark anything that is still in progress.",
       groups: {
         clients: { title: "Clients and CRM", items: "Client profiles with profile picture, status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups|Global search across clients, plans, exercises, recipes and messages (Ctrl + K)|Short introductory tour on first login" },
-        training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 8 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own" },
-        tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics" },
+        training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 8 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own|Upload your own technique video for any exercise, library exercises included|Set alternatives per exercise that clients see first when swapping" },
+        tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics|Swap exercises with suggestions from the coach and similar exercises|The coach's technique video right next to the exercise|Interval timer (EMOM, AMRAP, Tabata, custom intervals) with beeps|Plate calculator: which plates go on each side of the bar" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients|Food log, water, shopping list|Meal photos: clients photograph their plate, you comment right on the photo" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)" },
-        progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard" },
+        progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Pose guide: the last photo lies semi-transparent over the camera, with self-timer|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Notifications in the app, by email and push" },
         business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports" },
         team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial" },
-        selfTracking: { title: "For self-trackers", items: "Training, measurements, habits and cardio – no coach needed|Food diary with barcode scanner and weekly report (Plus and up)|Progress photos, reports and shareable progress cards|Find and contact a coach (Premium) – your data only moves with your consent|Free fitness calculators for calorie needs, macros and body fat, no sign-up" },
+        selfTracking: { title: "For self-trackers", items: "Training, measurements, habits and cardio – no coach needed|Food diary with barcode scanner and weekly report (Plus and up)|Interval timer, plate calculator and “Swap exercise” during workouts|Progress photos with pose guide, reports and shareable progress cards|Find and contact a coach (Premium) – your data only moves with your consent|Free fitness calculators for calorie needs, macros and body fat, no sign-up" },
         privacy: { title: "Privacy and security", items: "Tenant isolation at database level|Two-factor sign-in, private file storage, short-lived download links|Data export and deletion requests|No health data in payment services, email subjects or push notifications" },
       },
       inProgress: "In progress: online payments via the coach's own Stripe account (after legal review), calendar sync with Google and Outlook.",
@@ -2841,6 +2843,7 @@ export const en: Messages = {
     featuresTitle: "Everything your coaching needs",
     features: {
       templates: { title: "Template library", text: "Copy ready-made training and nutrition plans with one click and start with your first client right away." },
+      exerciseVideos: { title: "Your own exercise videos and alternatives", text: "Upload your technique videos and set fallback exercises. Clients see the video right in their workout and swap with one tap when a machine is taken." },
       clients: { title: "Client management", text: "Profiles with photo, status, goals, notes and tasks. One search finds clients, plans and messages instantly." },
       training: { title: "Training plans", text: "Programs with weeks, days and exercises, versioning and a template library with ready-made plans to start right away." },
       checkins: { title: "Check-ins", text: "Custom forms, reminders and structured feedback." },
@@ -2856,10 +2859,11 @@ export const en: Messages = {
     featuresIntroSelf: "Just for you, without a coach: track training, nutrition and progress in one app. 7 days free with the Basic scope.",
     featuresSelf: {
       training: { title: "Track your workouts", text: "Free workouts with rest timer, last performance, personal records and muscle images for every exercise – even offline." },
+      trainingTools: { title: "Training tools", text: "Interval timer for EMOM, AMRAP and Tabata, plate calculator for the barbell and “Swap exercise” when a machine is taken." },
       progress: { title: "Measurements and progress", text: "Log weight, circumferences and goals and see the trend in charts." },
       habits: { title: "Habits and cardio", text: "Tick off daily habits and log cardio and activities – without pressure." },
       nutrition: { title: "Nutrition", text: "Diary with search as you type, one-tap plus, barcode scanner, portions, macros, water, weekly report and photos of your plates." },
-      photos: { title: "Progress photos and reports", text: "Store photos privately, compare them side by side and sum up your progress in a report." },
+      photos: { title: "Progress photos and reports", text: "Shoot with the pose guide – your last photo lies over the camera as a template –, store privately, compare and sum up in a report." },
       mealPhotos: { title: "Meal photos", text: "Photograph your plate right in the food diary. Stored privately, without location data." },
       achievements: { title: "Achievements and badges", text: "Badges for workouts, training weeks in a row, personal bests, habits, cardio and nutrition – with progress towards the next goal." },
       coachFinder: { title: "Find a coach", text: "Discover suitable coaches, send a request and book an intro call – your data comes with you if you agree." },
@@ -2876,6 +2880,7 @@ export const en: Messages = {
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
   pageTitles: {
+    intervalTimer: "Interval timer",
     broadcasts: "Broadcasts",
     mealPhotos: "Meal photos",
     templateLibrary: "Template library",

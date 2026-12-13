@@ -105,6 +105,7 @@ export default async function ClientTrainingPage() {
       <div className="grid gap-3 sm:grid-cols-2">
         <ButtonLink href="/kunde/training/session?free=1" variant="secondary">{t("workout.freeWorkout")}</ButtonLink>
         <ButtonLink href="/kunde/training/rekorde" variant="secondary">{t("workout.records")}</ButtonLink>
+        <ButtonLink href="/kunde/training/timer" variant="secondary" className="sm:col-span-2">{t("trainingTools.timer.open")}</ButtonLink>
       </div>
 
       {!!recent?.length && (

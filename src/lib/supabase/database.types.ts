@@ -2167,14 +2167,14 @@ isOneToOne: false
                   ]
                 },"exercise_alternatives": {
                   Row: {
-                    "alternative_id": string,"exercise_id": string,"organization_id": string | null
+                    "alternative_id": string,"created_at": string,"exercise_id": string,"id": string,"organization_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "alternative_id": string,"exercise_id": string,"organization_id"?: string | null
+                    "alternative_id": string,"created_at"?: string,"exercise_id": string,"id"?: string,"organization_id"?: string | null
                   }
                   Update: {
-                    "alternative_id"?: string,"exercise_id"?: string,"organization_id"?: string | null
+                    "alternative_id"?: string,"created_at"?: string,"exercise_id"?: string,"id"?: string,"organization_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -2199,14 +2199,14 @@ isOneToOne: false
                   ]
                 },"exercise_media": {
                   Row: {
-                    "created_at": string,"exercise_id": string,"id": string,"kind": string,"organization_id": string | null,"sort_order": number,"storage_path": string | null,"title": string | null,"url": string | null
+                    "created_at": string,"exercise_id": string,"id": string,"kind": string,"mime_type": string | null,"organization_id": string | null,"size_bytes": number | null,"sort_order": number,"status": string,"storage_path": string | null,"title": string | null,"uploaded_by": string | null,"url": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"exercise_id": string,"id"?: string,"kind": string,"organization_id"?: string | null,"sort_order"?: number,"storage_path"?: string | null,"title"?: string | null,"url"?: string | null
+                    "created_at"?: string,"exercise_id": string,"id"?: string,"kind": string,"mime_type"?: string | null,"organization_id"?: string | null,"size_bytes"?: number | null,"sort_order"?: number,"status"?: string,"storage_path"?: string | null,"title"?: string | null,"uploaded_by"?: string | null,"url"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"exercise_id"?: string,"id"?: string,"kind"?: string,"organization_id"?: string | null,"sort_order"?: number,"storage_path"?: string | null,"title"?: string | null,"url"?: string | null
+                    "created_at"?: string,"exercise_id"?: string,"id"?: string,"kind"?: string,"mime_type"?: string | null,"organization_id"?: string | null,"size_bytes"?: number | null,"sort_order"?: number,"status"?: string,"storage_path"?: string | null,"title"?: string | null,"uploaded_by"?: string | null,"url"?: string | null
                   }
                   Relationships: [
                     {
@@ -5199,6 +5199,11 @@ isOneToOne: false
             }[]
                            },
 "claim_stale_community_media":
+{ Args: { "p_limit"?: number }; Returns: {
+              "path": string
+            }[]
+                           },
+"claim_stale_exercise_videos":
 { Args: { "p_limit"?: number }; Returns: {
               "path": string
             }[]

@@ -42,7 +42,8 @@ const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.
 const nplan = (await admin.from("nutrition_plans").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
 const jana = await selfClient(admin, cfg.self.email);
 const space = (await admin.from("community_spaces").select("id").eq("organization_id", demoOrg).eq("name", "Alle Kunden").maybeSingle()).data;
-const fill = (p) => p.replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+const squat = (await admin.from("exercises").select("id").is("organization_id", null).eq("slug", "back-squat").single()).data;
+const fill = (p) => p.replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -100,8 +101,13 @@ if (!pdfOnly) {
       await localizeNutrition(admin, jana.id, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
+        // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)
+        if (a.shot.path.includes("#")) await page.goto("about:blank");
         await page.goto(fill(a.shot.path));
         await settle(page);
+        // Pfad mit #anker: Abschnitt an den oberen Rand scrollen (z. B. Übungsvideo weiter unten auf der Seite)
+        const hash = a.shot.path.split("#")[1];
+        if (hash) { await page.locator(`#${hash}`).evaluate((e) => e.scrollIntoView({ block: "start" })); await page.waitForTimeout(400); }
         const png = await page.screenshot({ animations: "disabled", caret: "hide" });
         const out = `public/hilfe/${locale}/${a.slug}.webp`;
         writeFileSync(out, await sharp(png).webp({ quality: device === "mobile" ? 72 : 78 }).toBuffer());

@@ -114,6 +114,24 @@ export const helpTr: HelpTexts = {
         "Antrenmanı duraklatıp sonra devam edebilirsin.",
         "Yanlışlıkla egzersiz mi ekledin? Egzersizin sağ üstündeki çöp kutusuna dokun.",
         "Devam eden antrenmandan çıkarsan „Antrenman“ altında „Antrenmana devam et“ ile geri dönersin.",
+        "Alet dolu mu? Egzersizi iki okla değiştir. Koçun bir video eklediyse onu egzersizde „Teknik videosu“ altında bulursun.",
+      ],
+    },
+    "trainings-werkzeuge": {
+      title: "Interval zamanlayıcı, plaka hesaplayıcı ve egzersiz değiştirme",
+      summary: "Antrenmanın için üç yardımcı: EMOM, AMRAP ve Tabata zamanlayıcısı, taraf başına plakalar ve yedek egzersizler.",
+      steps: [
+        "Interval zamanlayıcı: „Antrenman“ı aç ve „Interval zamanlayıcı“ya dokun – ya da antrenman sırasında üstteki saat simgesine.",
+        "EMOM, AMRAP, Tabata veya kendi aralıklarını seç, tur ve süreleri ayarla ve „Başlat“a dokun. Önce kısa bir geri sayım çalışır.",
+        "AMRAP'ta her turdan sonra „Tur +1“e dokun. Her aşamanın son üç saniyesi bip sesi verir, aşama değişince telefon titrer.",
+        "Plaka hesaplayıcı: Ağırlıklı bir egzersizde „Plaka hesaplayıcı“ya dokun. Hedef ağırlığı gir ve barı seç.",
+        "Her tarafa hangi plakaların takılacağını görürsün. „Ağırlığı kullan“ ağırlığı bir sonraki açık sete yazar.",
+        "Egzersizi değiştir: Egzersizdeki iki oka dokun. Üstte koçunun önerileri, altta benzer egzersizler var. Değiştirmek için birine dokun.",
+      ],
+      tips: [
+        "Egzersizde henüz hiçbir set işaretlenmemişse değiştirebilirsin. Altında başta planlanan egzersiz görünür.",
+        "Plaka hesaplayıcıda salonunda hangi plakaların olduğunu seç. Seçimin kaydedilir.",
+        "Zamanlayıcı çalışırken ekran açık kalır. Sesli sinyalleri hoparlör simgesiyle kapatabilirsin.",
       ],
     },
     "verlauf-und-rekorde": {
@@ -217,6 +235,7 @@ export const helpTr: HelpTexts = {
       steps: [
         "„İlerleme“yi aç ve ilerleme fotoğraflarına kadar kaydır.",
         "Önden, yandan veya arkadan bir fotoğraf yükle.",
+        "Ya da „Poz yardımıyla fotoğraf çek“e dokun: Bu görünümdeki son fotoğrafın kameranın üzerinde yarı saydam durur. Ona göre dur, zamanlayıcıyı kullan ve „Fotoğrafı kaydet“e dokun.",
         "Yan yana karşılaştırmak için iki fotoğraf seç.",
       ],
       tips: [
@@ -552,6 +571,23 @@ export const helpTr: HelpTexts = {
         "Ada göre ara ya da kas grubuna ve ekipmana göre filtrele.",
         "Uygulama, sık yapılan hatalar ve kas görseli için bir egzersizi aç.",
         "„Kendi egzersizini oluştur“ ile video bağlantısıyla birlikte kendi egzersizlerini eklersin.",
+        "Her egzersize kendi teknik videonu yükleyebilir ve alternatifler belirleyebilirsin (bkz. „Kendi egzersiz videoların ve alternatifler“).",
+      ],
+    },
+    "eigene-uebungsvideos": {
+      title: "Kendi egzersiz videoların ve alternatifler",
+      summary: "Tekniği kendi videonla göster ve danışanların bir egzersizi neyle değiştirebileceğini belirle.",
+      steps: [
+        "„Antrenman“ı, ardından „Egzersiz kütüphanesi“ni aç ve bir egzersiz seç – kendi egzersizin ya da kütüphaneden.",
+        "„Kendi egzersiz videon“ altında „Video yükle“ye dokun ve bir video seç (MP4, MOV veya WebM, en fazla 50 MB).",
+        "Yüklemeden sonra danışanların videoyu antrenmanda doğrudan egzersizin yanında „Teknik videosu“ altında görür.",
+        "„Danışanlar için alternatifler“ altında yerine geçebilecek egzersizleri ekle, örneğin squat yerine leg press.",
+        "Bir danışan antrenmanda egzersizi değiştirdiğinde önce senin alternatiflerini, sonra benzer egzersizleri görür.",
+      ],
+      tips: [
+        "Yeni bir video eskisinin yerini alır. „Videoyu sil“ onu tamamen kaldırır.",
+        "Videoları yalnızca ekibin ve danışanların görür. Paketinin depolama alanından düşülür.",
+        "Alternatifler iki yönde de geçerlidir: Squat'a alternatif olarak leg press, leg press'te de squat'ı önerir.",
       ],
     },
     trainingsanalyse: {

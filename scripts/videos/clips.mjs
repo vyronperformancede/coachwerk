@@ -61,6 +61,74 @@ async function resetAchievements() {
   await sb.from("client_achievements").delete().eq("client_id", client.id);
 }
 
+// ---- Trainings-Werkzeuge (Demo-Medien aus scripts/videos/demo-media.py) ----
+const svc = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const libId = async (sb, slug) => (await sb.from("exercises").select("id").is("organization_id", null).eq("slug", slug).single()).data.id;
+const DEMO_MEDIA = ".tmp/videos/demo";
+const TITLES = { de: "Unterkörper", en: "Lower body", tr: "Alt vücut" };
+
+/** Eigenes Übungsvideo + Alternativen der Demo-Organisation für die Kniebeuge; liefert die Startseite des Clips. */
+async function prepareExerciseVideo() {
+  const sb = svc();
+  const { data: org } = await sb.from("organizations").select("id").eq("slug", "demo-coaching").single();
+  const squat = await libId(sb, "back-squat");
+  const old = (await sb.from("exercise_media").select("id, storage_path").eq("organization_id", org.id).eq("exercise_id", squat).eq("kind", "video")).data ?? [];
+  if (old.length) {
+    await sb.storage.from("exercise-videos").remove(old.map((m) => m.storage_path));
+    await sb.from("exercise_media").delete().in("id", old.map((m) => m.id));
+  }
+  const body = readFileSync(`${DEMO_MEDIA}/kniebeuge.mp4`);
+  const id = crypto.randomUUID();
+  const path = `${org.id}/${squat}/${id}.mp4`;
+  await sb.storage.from("exercise-videos").upload(path, body, { contentType: "video/mp4" });
+  await sb.from("exercise_media").insert({ id, exercise_id: squat, organization_id: org.id, kind: "video", storage_path: path, mime_type: "video/mp4", size_bytes: body.length, status: "ready" });
+  await sb.from("exercise_alternatives").delete().eq("organization_id", org.id).eq("exercise_id", squat);
+  for (const alt of ["leg-press", "goblet-squat"]) {
+    await sb.from("exercise_alternatives").insert({ exercise_id: squat, alternative_id: await libId(sb, alt), organization_id: org.id });
+  }
+  return `/app/training/uebungen/${squat}`;
+}
+
+/** Laufendes Training des Selbst-Trackers (Kniebeuge + Bankdrücken) für den Werkzeug-Clip. */
+async function prepareSelfWorkout(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = svc();
+  const me = await selfClient(sb, cfg.self.email);
+  const sessionId = "5eaea3ed-0000-4000-8000-00000000c001";
+  await sb.from("workout_sessions").delete().eq("id", sessionId);
+  await sb.from("workout_sessions").insert({ id: sessionId, organization_id: me.organization_id, client_id: me.id, title: TITLES[locale] ?? TITLES.de, status: "in_progress" });
+  const rows = [];
+  for (const [order, slug, kg] of [[0, "back-squat", 62.5], [1, "bench-press", 47.5]]) {
+    const ex = (await sb.from("exercises").select("id, name_de").is("organization_id", null).eq("slug", slug).single()).data;
+    for (let i = 0; i < 3; i++) rows.push({ id: crypto.randomUUID(), session_id: sessionId, organization_id: me.organization_id, client_id: me.id,
+      exercise_id: ex.id, exercise_name: ex.name_de, exercise_order: order, set_index: i, weight_kg: kg, reps: 8 });
+  }
+  await sb.from("workout_sets").insert(rows);
+  return `/kunde/training/session?id=${sessionId}`;
+}
+
+/** Fortschrittsfotos des Selbst-Trackers leeren und ein Vorlagenfoto (Vorderansicht) anlegen. */
+async function preparePosePhoto() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = svc();
+  const me = await selfClient(sb, cfg.self.email);
+  const old = (await sb.from("progress_photos").select("file_id").eq("client_id", me.id)).data ?? [];
+  if (old.length) {
+    const files = (await sb.from("files").select("id, path").in("id", old.map((p) => p.file_id))).data ?? [];
+    await sb.storage.from("client-files").remove(files.map((f) => f.path));
+    await sb.from("files").delete().in("id", files.map((f) => f.id));
+  }
+  const body = readFileSync(`${DEMO_MEDIA}/pose-guide.jpg`);
+  const id = crypto.randomUUID();
+  const path = `${me.organization_id}/${me.id}/progress_photo/${id}.jpg`;
+  await sb.from("files").insert({ id, organization_id: me.organization_id, client_id: me.id, purpose: "progress_photo", path, mime_type: "image/jpeg", size_bytes: body.length, width: 720, height: 960 });
+  await sb.storage.from("client-files").upload(path, body, { contentType: "image/jpeg" });
+  await sb.from("files").update({ status: "ready" }).eq("id", id);
+  const taken = new Date(Date.now() - 28 * 86400_000).toISOString().slice(0, 10);
+  await sb.from("progress_photos").insert({ organization_id: me.organization_id, client_id: me.id, file_id: id, view: "front", taken_on: taken });
+  return "/kunde/fortschritt";
+}
+
 export const CLIPS = [
   // ---- Coaches (Desktop) ----
   { id: "coach-clients", feature: "clients", as: "coach", device: "desktop", start: "/app/kunden", steps: [
@@ -123,6 +191,12 @@ export const CLIPS = [
     { go: "/app/community/{space}" }, { wait: 500 },
     { scroll: 620, ms: 2600 }, { wait: 900 }, { scroll: 560, ms: 2200 },
   ] },
+  { id: "coach-exerciseVideos", feature: "exerciseVideos", as: "coach", device: "desktop", start: prepareExerciseVideo, steps: [
+    { scroll: 760, ms: 2400 }, { wait: 400 },
+    { tap: true, target: '[data-testid="exercise-video-manager"] video' }, { wait: 3200 },
+    { scroll: 420, ms: 1800 }, { wait: 400 },
+    { hover: true, target: '[data-testid="exercise-alternatives"] li' }, { wait: 900 },
+  ] },
   // ---- Selbst-Tracker (Smartphone) ----
   { id: "self-training", feature: "training", as: "self", device: "mobile", start: "/kunde/training", steps: [
     { scroll: 240, ms: 1400 }, { wait: 300 },
@@ -163,6 +237,23 @@ export const CLIPS = [
     { hover: true, target: 'main [data-testid="slot-lunch"] button:has(svg.lucide-camera)' }, { wait: 500 },
     { tap: true, target: 'main [data-testid="slot-lunch"] [data-testid="meal-photo-strip"] button' }, { wait: 2600 },
     { tap: true, target: 'dialog[open] button[aria-label]:has(svg.lucide-x)' }, { wait: 800 },
+  ] },
+  { id: "self-trainingTools", feature: "trainingTools", as: "self", device: "mobile", start: prepareSelfWorkout, steps: [
+    { eval: "localStorage.setItem('cw-interval-timer', JSON.stringify({ config: { mode: 'tabata', rounds: 8, intervalSec: 60, durationSec: 240, workSec: 20, restSec: 10, prepareSec: 3 }, sound: false }))" },
+    { wait: 600 },
+    { tap: true, target: '[data-testid="exercise-0"] [data-testid="plates-open"]' }, { wait: 1800 },
+    { tap: true, target: 'dialog[open] [data-testid="plates-use"]' }, { wait: 700 },
+    { tap: true, target: '[data-testid="exercise-1"] [data-testid="swap-open"]' }, { wait: 1800 },
+    { tap: true, target: 'dialog[open] [data-testid="swap-sheet"] ul button' }, { wait: 1000 },
+    { tap: true, target: '[data-testid="tracker-timer"]' }, { wait: 900 },
+    { tap: true, target: 'dialog[open] [data-testid="timer-start"]' }, { wait: 7500 },
+  ] },
+  { id: "self-photos", feature: "photos", as: "self", device: "mobile", start: preparePosePhoto, camera: true, steps: [
+    { scroll: 520, ms: 1800 }, { wait: 400 },
+    { tap: true, target: 'main [data-testid="pose-open"]' }, { wait: 2600 },
+    { tap: true, target: 'dialog[open] [data-testid="pose-capture"]' }, { wait: 5800 },
+    { tap: true, target: 'dialog[open] [data-testid="pose-save"]' }, { wait: 2400 },
+    { scroll: 360, ms: 1600 },
   ] },
   { id: "self-coachFinder", feature: "coachFinder", as: "self", device: "mobile", start: "/kunde/coach-finden", steps: [
     { wait: 600 },

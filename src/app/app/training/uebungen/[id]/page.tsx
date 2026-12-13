@@ -11,7 +11,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
 import { ExerciseForm } from "../exercise-form";
-import { archiveExerciseAction } from "../../actions";
+import { addExerciseAlternativeAction, archiveExerciseAction, deleteExerciseVideoAction, removeExerciseAlternativeAction, searchExercisesAction } from "../../actions";
+import { ExerciseVideoManager } from "@/components/training/exercise-video-manager";
+import { ExerciseAlternatives } from "@/components/training/exercise-alternatives";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const generateMetadata = () => pageMetadata("exercise");
@@ -20,16 +22,30 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
   const { id } = await params;
   const sp = await searchParams;
   if (!z.string().uuid().safeParse(id).success) notFound();
-  const { permissions } = await requireStaff();
+  const { permissions, membership } = await requireStaff();
   const { t, locale } = await getT();
   const supabase = await createClient();
-  const { data: e } = await supabase.from("exercises").select("*, exercise_media(kind, url, title)").eq("id", id).maybeSingle();
+  const { data: e } = await supabase.from("exercises").select("*, exercise_media(id, kind, url, title, storage_path, status, organization_id, created_at)").eq("id", id).maybeSingle();
   if (!e) notFound();
   const video = e.exercise_media?.find((m) => m.kind === "video_url")?.url ?? null;
   const isCustom = e.organization_id !== null;
   const slug = librarySlug(e);
   const muscleImage = muscleImageUrl(slug, locale);
   const canEdit = isCustom && permissions.has("exercises.manage") && sp.edit === "1";
+
+  // Eigenes Video der Organisation (neuestes fertiges) und hinterlegte Alternativen (beide Richtungen)
+  const ownVideo = (e.exercise_media ?? [])
+    .filter((m) => m.kind === "video" && m.storage_path && m.status === "ready" && m.organization_id === membership.organizationId)
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))[0] ?? null;
+  const { data: altPairs } = await supabase.from("exercise_alternatives").select("id, exercise_id, alternative_id")
+    .eq("organization_id", membership.organizationId).or(`exercise_id.eq.${e.id},alternative_id.eq.${e.id}`).limit(40);
+  const altIds = [...new Set((altPairs ?? []).map((p) => (p.exercise_id === e.id ? p.alternative_id : p.exercise_id)))];
+  const { data: altEx } = altIds.length ? await supabase.from("exercises").select("id, name_de").in("id", altIds) : { data: [] as { id: string; name_de: string }[] };
+  const alternatives = (altPairs ?? []).map((p) => {
+    const other = p.exercise_id === e.id ? p.alternative_id : p.exercise_id;
+    return { id: p.id, exerciseId: other, name: altEx?.find((x) => x.id === other)?.name_de ?? "–" };
+  }).filter((a, i, arr) => arr.findIndex((b) => b.exerciseId === a.exerciseId) === i).sort((a, b) => a.name.localeCompare(b.name));
+  const canManage = permissions.has("exercises.manage");
 
   const { data: similar } = await supabase
     .from("exercises")
@@ -95,6 +111,17 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
           <ExternalLink className="size-4" aria-hidden />{t("training.openVideo")}
         </a>
       )}
+      {(canManage || ownVideo) && (
+        <Card id="uebungsvideo" className="scroll-mt-4"><CardHeader title={t("trainingTools.video.title")} /><CardBody>
+          {canManage
+            ? <ExerciseVideoManager exerciseId={e.id} exerciseName={e.name_de} video={ownVideo ? { id: ownVideo.id } : null} isLibrary={!isCustom} deleteAction={deleteExerciseVideoAction} />
+            : ownVideo && <video src={`/api/exercise-videos/${ownVideo.id}`} controls playsInline preload="metadata" className="aspect-video w-full rounded-lg border border-line bg-black" />}
+        </CardBody></Card>
+      )}
+      <Card><CardHeader title={t("trainingTools.swap.coachTitle")} /><CardBody>
+        <ExerciseAlternatives exerciseId={e.id} items={alternatives} canEdit={canManage}
+          search={searchExercisesAction} addAction={addExerciseAlternativeAction} removeAction={removeExerciseAlternativeAction} />
+      </CardBody></Card>
       {e.instructions.length > 0 && (
         <Card><CardHeader title={t("training.instructions")} /><CardBody>
           <ol className="list-decimal space-y-1 pl-5 text-fg-2">{e.instructions.map((s, i) => <li key={i}>{s}</li>)}</ol>
