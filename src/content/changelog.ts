@@ -38,6 +38,8 @@ const de: Release[] = [
     "Rechnungen als DATEV-Export für die Buchhaltung.",
     "Anhänge in Support-Anfragen.",
     "Notizen per Sprache diktieren.",
+    "Storno- und Korrekturbelege mit eigener Nummer entstehen automatisch beim Stornieren oder Erstatten – auch im DATEV-Export.",
+    "Termine lassen sich direkt bearbeiten und verschieben – dein Kunde wird automatisch benachrichtigt.",
   ] },
   { date: "2026-12-13", title: "Jahresrückblick und Ratgeber", items: [
     "Persönlicher Jahresrückblick mit Trainings, Fortschritt und Erfolgen.",
@@ -114,6 +116,8 @@ const en: Release[] = [
     "Invoices as a DATEV export for your accountant.",
     "Attachments in support requests.",
     "Dictate notes by voice.",
+    "Cancellation and correction documents with their own number are created automatically on cancellation or refund – also in the DATEV export.",
+    "Edit and reschedule appointments directly – your client is notified automatically.",
   ] },
   { date: "2026-12-13", title: "Year in review and guides", items: [
     "Personal year in review with workouts, progress and achievements.",
@@ -190,6 +194,8 @@ const tr: Release[] = [
     "Muhasebe için faturaların DATEV dışa aktarımı.",
     "Destek taleplerinde ekler.",
     "Notları sesle dikte et.",
+    "İptal veya iadede kendi numarasıyla iptal ve düzeltme belgeleri otomatik oluşur – DATEV dışa aktarımında da.",
+    "Randevuları doğrudan düzenle ve ertele – danışanına otomatik bildirim gider.",
   ] },
   { date: "2026-12-13", title: "Yıllık özet ve rehberler", items: [
     "Antrenmanlar, ilerleme ve başarılarla kişisel yıllık özet.",

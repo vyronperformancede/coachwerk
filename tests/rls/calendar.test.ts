@@ -107,3 +107,42 @@ describe("Buchung durch Kunden", () => {
     expect((await coachA.client.from("appointments").update({ status: "cancelled" }).eq("id", soon)).error).toBeNull();
   });
 });
+
+describe("Coach bearbeitet und verschiebt Termine", () => {
+  const moved = async () => (await admin().from("notifications").select("params").eq("user_id", clientA.id).eq("type_key", "client.appointment_moved")).data ?? [];
+
+  it("Coach verschiebt, Kunde wird benachrichtigt; Überschneidung abgelehnt", async () => {
+    const before = (await moved()).length;
+    const id = randomUUID();
+    const s = new Date(`${day(8)}T09:00:00Z`);
+    expect((await coachA.client.from("appointments").insert({ id, organization_id: orgA, title: "Check-in", host_user_id: coachA.id, client_id: clientRowA, starts_at: s.toISOString(), ends_at: new Date(s.getTime() + 3600_000).toISOString() })).error).toBeNull();
+    // Nur Titel ändern: keine Benachrichtigung
+    expect((await coachA.client.from("appointments").update({ title: "Check-in (neu)" }).eq("id", id).select("id")).data).toHaveLength(1);
+    expect((await moved()).length).toBe(before);
+    // Zeit ändern: Benachrichtigung mit neuer Zeit
+    const n = new Date(`${day(8)}T13:00:00Z`);
+    expect((await coachA.client.from("appointments").update({ starts_at: n.toISOString(), ends_at: new Date(n.getTime() + 3600_000).toISOString() }).eq("id", id).select("id")).data).toHaveLength(1);
+    const after = await moved();
+    expect(after.length).toBe(before + 1);
+    expect(String((after.at(-1)!.params as { date: string }).date)).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
+    // Überschneidung mit eigenem Termin wird abgelehnt
+    const other = randomUUID();
+    const o = new Date(`${day(8)}T16:00:00Z`);
+    expect((await coachA.client.from("appointments").insert({ id: other, organization_id: orgA, title: "Anderer", host_user_id: coachA.id, starts_at: o.toISOString(), ends_at: new Date(o.getTime() + 3600_000).toISOString() })).error).toBeNull();
+    const clash = await coachA.client.from("appointments").update({ starts_at: o.toISOString(), ends_at: new Date(o.getTime() + 3600_000).toISOString() }).eq("id", id);
+    expect(clash.error).not.toBeNull();
+    // Fremde Coaches/Personal können nicht verschieben
+    for (const u of [coachA2, staffA, ownerB]) {
+      expect((await u.client.from("appointments").update({ starts_at: `${day(9)}T09:00:00Z`, ends_at: `${day(9)}T10:00:00Z` }).eq("id", id).select("id")).data ?? []).toEqual([]);
+    }
+  });
+
+  it("Kunde verschiebt selbst: keine Benachrichtigung an sich selbst", async () => {
+    const before = (await moved()).length;
+    const res = await clientA.client.rpc("available_slots", { p_type: typeId, p_host: coachA.id, p_from: day(10), p_to: day(10) });
+    const b = await clientA.client.rpc("book_appointment", { p_type: typeId, p_host: coachA.id, p_start: res.data![0].starts_at, p_note: "" });
+    expect(b.error).toBeNull();
+    expect((await clientA.client.rpc("client_reschedule_appointment", { p_id: b.data as string, p_start: res.data![3].starts_at })).error).toBeNull();
+    expect((await moved()).length).toBe(before);
+  });
+});

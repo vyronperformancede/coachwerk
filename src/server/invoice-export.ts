@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { dayInTz } from "@/lib/calendar";
-import { defaultAccounts, type DatevAccounts, type DatevChart, type InvoiceForExport, type TaxMode } from "@/lib/datev";
+import { defaultAccounts, type CorrectionForExport, type DatevAccounts, type DatevChart, type InvoiceForExport, type TaxMode } from "@/lib/datev";
 
 /**
  * Ausgestellte Rechnungen eines Zeitraums für den Export (CSV bzw. DATEV). Lesen mit dem Nutzer-Client:
@@ -33,6 +33,26 @@ export async function loadInvoicesForExport(from: string, to: string, tz: string
       paidAt: p.paid_at ? dayInTz(new Date(p.paid_at), tz) : null,
       method: p.method,
       refundedCents: p.refunded_cents,
+    };
+  });
+}
+
+/** Storno- und Korrekturbelege eines Zeitraums (RLS wie bei Forderungen). */
+export async function loadCorrectionsForExport(from: string, to: string, tz: string): Promise<CorrectionForExport[]> {
+  const supabase = await createClient();
+  const a = new Date(Date.parse(`${from}T00:00:00Z`) - 86_400_000).toISOString();
+  const b = new Date(Date.parse(`${to}T00:00:00Z`) + 2 * 86_400_000).toISOString();
+  const { data } = await supabase.from("invoice_corrections")
+    .select("number, kind, issued_at, gross_cents, net_cents, tax_cents, currency, document, coaching_payments(invoice_number, method, description)")
+    .gte("issued_at", a).lt("issued_at", b).order("issued_at").limit(5000);
+  return (data ?? []).map((c) => {
+    const doc = (c.document ?? {}) as { recipient?: { name?: string }; items?: { description?: string }[]; taxRateBps?: number; refersTo?: { number?: string } };
+    return {
+      number: c.number, kind: c.kind, issuedAt: dayInTz(new Date(c.issued_at), tz),
+      invoiceNumber: c.coaching_payments?.invoice_number ?? doc.refersTo?.number ?? "",
+      recipient: doc.recipient?.name ?? "", description: doc.items?.[0]?.description ?? c.coaching_payments?.description ?? "",
+      grossCents: c.gross_cents, netCents: c.net_cents, taxCents: c.tax_cents, taxRateBps: doc.taxRateBps ?? 0,
+      currency: c.currency, method: c.coaching_payments?.method ?? null,
     };
   });
 }

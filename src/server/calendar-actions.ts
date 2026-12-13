@@ -214,6 +214,45 @@ export async function createAppointmentAction(_prev: ActionState, form: FormData
   redirect(`/app/kalender/${firstId}`);
 }
 
+export async function updateAppointmentAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { membership } = await requirePermission("calendar.manage");
+  const parsed = z.object({
+    id: uuid,
+    title: z.string().trim().min(1).max(120),
+    kind: z.enum(KINDS),
+    start: localDateTime,
+    duration: z.coerce.number().int().min(5).max(720),
+    location: z.enum(LOCATIONS),
+    locationDetail: z.string().trim().max(300),
+    meetingUrl: z.union([z.literal(""), z.string().trim().url().max(500).startsWith("https://")]),
+    description: z.string().trim().max(2000),
+  }).safeParse({
+    id: form.get("id"), title: form.get("title"), kind: form.get("kind"), start: form.get("start"), duration: form.get("duration"),
+    location: form.get("location"), locationDetail: form.get("locationDetail") ?? "", meetingUrl: form.get("meetingUrl") ?? "",
+    description: form.get("description") ?? "",
+  });
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const i of parsed.error.issues) fieldErrors[String(i.path[0])] = "errors.validation";
+    return { error: "errors.validation", fieldErrors };
+  }
+  const p = parsed.data;
+  const tz = await loadOrgTz(membership.organizationId);
+  const startsAt = zonedToUtc(p.start, tz);
+  if (!startsAt) return { error: "errors.validation", fieldErrors: { start: "errors.validation" } };
+  const supabase = await createClient();
+  // Nur geplante Termine lassen sich bearbeiten; RLS (Kalenderrecht) prüft zusätzlich den Zugriff
+  const { data, error } = await supabase.from("appointments").update({
+    title: p.title, kind: p.kind, starts_at: startsAt.toISOString(), ends_at: new Date(startsAt.getTime() + p.duration * 60000).toISOString(),
+    location: p.location, location_detail: p.locationDetail || null, meeting_url: p.meetingUrl || null, description: p.description || null,
+  }).eq("id", p.id).eq("status", "scheduled").select("id");
+  if (error) return { error: mapError(error.message) };
+  if (!data?.length) return { error: "errors.forbidden" };
+  revalidateCalendar();
+  revalidatePath(`/app/kalender/${p.id}`);
+  return { ok: true, message: "calendar.detail.saved" };
+}
+
 export async function setAppointmentStatusAction(id: string, status: "scheduled" | "cancelled" | "completed" | "no_show", scope: "single" | "series" = "single", reason = ""): Promise<Result> {
   await requirePermission("calendar.manage");
   const parsed = z.object({ id: uuid, status: z.enum(["scheduled", "cancelled", "completed", "no_show"]), scope: z.enum(["single", "series"]), reason: z.string().trim().max(500) })

@@ -5,7 +5,8 @@ import { getT } from "@/i18n/server";
 import { formatDate, formatDateTime, formatMoney } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { requirePermission } from "@/server/auth";
-import { isOverdue, loadLastRecipient, loadPayment, loadPaymentAccount, type InvoiceSnapshot } from "@/server/payments";
+import { isOverdue, loadCorrections, loadLastRecipient, loadPayment, loadPaymentAccount, type InvoiceSnapshot } from "@/server/payments";
+import { CorrectionList } from "@/components/payments/correction-list";
 import { loadOrgTz } from "@/server/calendar";
 import { connectConfig } from "@/lib/stripe";
 import { dayInTz } from "@/lib/calendar";
@@ -28,8 +29,9 @@ export default async function PaymentDetailPage({ params, searchParams }: PagePr
   if (!p) notFound();
   const { t, locale } = await getT();
   const canManage = permissions.has("payments.manage");
-  const [tz, account, recipient] = await Promise.all([
+  const [tz, account, recipient, corrections] = await Promise.all([
     loadOrgTz(membership.organizationId), loadPaymentAccount(membership.organizationId), canManage && !p.invoice_number ? loadLastRecipient(p.client_id) : null,
+    p.invoice_number ? loadCorrections(p.id) : [],
   ]);
   const today = dayInTz(new Date(requestTime()), tz);
   const clientName = `${p.clients?.first_name ?? ""} ${p.clients?.last_name ?? ""}`.trim();
@@ -58,6 +60,8 @@ export default async function PaymentDetailPage({ params, searchParams }: PagePr
           {canManage && <PaymentStatusActions id={p.id} status={p.status} canDelete={editable} />}
         </CardBody>
       </Card>
+
+      <CorrectionList items={corrections} hrefBase={`/app/zahlungen/${p.id}/korrektur`} t={t} locale={locale} />
 
       {canManage && ["open", "failed"].includes(p.status) && (
         <Card>
