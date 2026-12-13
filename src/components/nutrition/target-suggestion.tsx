@@ -52,7 +52,7 @@ export function TargetSuggestionCard({ s, canDecide, decide, refresh, coachView 
           {canDecide && decide ? (
             <div className="mt-3 space-y-2">
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" loading={pending} onClick={() => run(() => decide({ id: s.id, accept: true }))}>{t("nutriGoals.adaptive.accept")}</Button>
+                <Button size="sm" data-testid="target-accept" loading={pending} onClick={() => run(() => decide({ id: s.id, accept: true }))}>{t("nutriGoals.adaptive.accept")}</Button>
                 {custom === null && <Button size="sm" variant="secondary" onClick={() => setCustom(String(s.suggested_kcal ?? ""))}>{t("nutriGoals.adaptive.adjust")}</Button>}
                 <Button size="sm" variant="ghost" loading={pending} onClick={() => run(() => decide({ id: s.id, accept: false }))}>{t("nutriGoals.adaptive.dismiss")}</Button>
               </div>
