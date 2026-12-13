@@ -55,6 +55,14 @@ export async function runScheduledJobs() {
     for (let i = 0; i < paths.length; i += 100) await db.storage.from("community-media").remove(paths.slice(i, i + 100));
     return paths.length;
   });
+  await step("exerciseVideos", async () => {
+    // Abgebrochene Uploads eigener Übungsvideos entfernen
+    const { data, error } = await db.rpc("claim_stale_exercise_videos", { p_limit: 500 });
+    if (error) return "error";
+    const paths = (data ?? []).map((m) => m.path).filter((p): p is string => !!p);
+    for (let i = 0; i < paths.length; i += 100) await db.storage.from("exercise-videos").remove(paths.slice(i, i + 100));
+    return paths.length;
+  });
   await step("supportAttachments", async () => {
     // Anhänge gelöschter Support-Tickets und abgebrochene Uploads entfernen
     const { data, error } = await db.rpc("claim_stale_support_attachments", { p_limit: 500 });

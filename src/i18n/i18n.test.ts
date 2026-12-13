@@ -52,7 +52,7 @@ describe("Sprachen", () => {
     // Bewusst identische Texte: Marken/Eigennamen, Einheiten, international übliche Fach- und Lehnwörter.
     // Neue Einträge nur, wenn der Begriff im Türkischen tatsächlich so verwendet wird.
     const sameAllowed = new Set([
-      "AMRAP", "P", "ARR", "BIC", "Check-in", "Ctrl K", "Demo", "Deutsch", "English", "Form", "Form: {}", "IBAN", "Kettlebell", "Logo",
+      "AMRAP", "EMOM", "Tabata", "Bar", "P", "ARR", "BIC", "Check-in", "Ctrl K", "Demo", "Deutsch", "English", "Form", "Form: {}", "IBAN", "Kettlebell", "Logo",
       "MRR", "No.", "Normal", "Online", "Online (Stripe)", "Open Food Facts", "PDF", "PayPal", "Platform", "Program",
       "Protein", "Push", "RIR", "RPE", "Set", "Spam", "TRX", "Tempo", "Test", "Türkçe", "Video", "Webhook",
       "RIR {}", "RPE {}", "{} kcal", "cm", "g", "g/kg", "kcal", "kg", "km", "lb", "m", "ml", "%", "+{} ml", "{} kg", "{} km",

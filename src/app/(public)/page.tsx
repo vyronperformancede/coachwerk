@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { ArrowRight, CalendarCheck, Camera, Check, Dumbbell, FileSpreadsheet, LibraryBig, LineChart, ListTodo, Lock, Medal, Megaphone, Mic, Salad, ShoppingCart, Sparkles, Timer, UserSearch, Users } from "lucide-react";
+import { ArrowRight, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, LibraryBig, LineChart, ListTodo, Lock, Medal, Megaphone, Mic, Salad, ShoppingCart, Sparkles, Timer, TimerReset, UserSearch, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -23,6 +23,7 @@ const FEATURES = [
   { key: "clients", Icon: Users },
   { key: "training", Icon: Dumbbell },
   { key: "templates", Icon: LibraryBig },
+  { key: "exerciseVideos", Icon: Clapperboard },
   { key: "checkins", Icon: CalendarCheck },
   { key: "progress", Icon: LineChart },
   { key: "nutrition", Icon: Salad },
@@ -38,6 +39,7 @@ const FEATURES = [
 /** Funktionen für Selbst-Tracker, jeweils mit dem kleinsten Nutzer-Abo, das sie enthält (siehe Preisseite). */
 const SELF_FEATURES = [
   { key: "training", Icon: Dumbbell, from: "basic" },
+  { key: "trainingTools", Icon: TimerReset, from: "basic" },
   { key: "progress", Icon: LineChart, from: "basic" },
   { key: "habits", Icon: ListTodo, from: "basic" },
   { key: "achievements", Icon: Medal, from: "basic" },
@@ -50,8 +52,8 @@ const SELF_FEATURES = [
 ] as const;
 
 /** Funktionen mit Kurzvideo (public/videos/funktionen/<sprache>/<weg>-<funktion>.mp4, erzeugt mit scripts/videos). */
-const VIDEOS = new Set(["coach-clients", "coach-training", "coach-templates", "coach-checkins", "coach-progress", "coach-nutrition", "coach-mealPhotos", "coach-nutritionGoals", "coach-booking", "coach-invoiceExport", "coach-dictation", "coach-privacy", "coach-communication",
-  "self-training", "self-progress", "self-habits", "self-achievements", "self-yearReview", "self-nutrition", "self-mealPhotos", "self-nutritionGoals", "self-coachFinder"]);
+const VIDEOS = new Set(["coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-checkins", "coach-progress", "coach-nutrition", "coach-mealPhotos", "coach-nutritionGoals", "coach-booking", "coach-invoiceExport", "coach-dictation", "coach-privacy", "coach-communication",
+  "self-training", "self-trainingTools", "self-photos", "self-progress", "self-habits", "self-achievements", "self-yearReview", "self-nutrition", "self-mealPhotos", "self-nutritionGoals", "self-coachFinder"]);
 
 const AUDIENCES = [
   { key: "onlineCoaches", href: "/fuer-online-coaches" },

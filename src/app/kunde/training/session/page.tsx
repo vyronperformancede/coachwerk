@@ -7,6 +7,7 @@ import { prescription } from "@/lib/workout/prescription";
 import { librarySlug } from "@/lib/training/muscle-images";
 import type { KnownRecords, TrackerExercise, TrackerState } from "@/lib/workout/tracker-model";
 import { requireClient } from "@/server/auth";
+import { loadExerciseVideos } from "@/server/exercise-videos";
 import { WorkoutTracker, type PreviousPerformance } from "./tracker";
 import { pageMetadata } from "@/lib/page-meta";
 
@@ -133,8 +134,11 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
     }
   }
 
+  const videos = await loadExerciseVideos(supabase, exerciseIds);
+
   return (
     <WorkoutTracker
+      videos={videos}
       sessionId={sessionId.success ? sessionId.data : null}
       serverState={serverState}
       template={template}

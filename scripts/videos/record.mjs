@@ -100,6 +100,7 @@ async function pointAt(page, loc, mobile) {
 
 async function runStep(page, step, mobile, locale) {
   if (step.wait) return sleep(step.wait);
+  if (step.eval) return page.evaluate(step.eval);
   if (step.scroll) return smoothScroll(page, step.scroll, step.ms ?? 1600);
   if (step.go) { await page.goto(fill(step.go)); await settle(page); return; }
   const loc = typeof step.target === "string" ? page.locator(fill(step.target)).first() : page.getByRole(step.target.role, { name: step.target.name, exact: false }).first();
@@ -166,8 +167,11 @@ for (const [k, list] of groups) {
   const [as, device] = k.split("|");
   // Der Screencast liefert nur mit erzwungenem Skalierungsfaktor Bilder in voller Geräteauflösung
   const browser = await chromium.launch({ ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
-    args: [`--force-device-scale-factor=${DEVICES[device].deviceScaleFactor}`] });
-  const ctx = await browser.newContext({ ...DEVICES[device], baseURL: BASE });
+    args: [`--force-device-scale-factor=${DEVICES[device].deviceScaleFactor}`,
+      // Kamera für die Posen-Hilfe: fiktives Bild aus scripts/videos/demo-media.py statt echter Kamera
+      "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream",
+      ...(existsSync(".tmp/videos/demo/pose-camera.y4m") ? ["--use-file-for-fake-video-capture=.tmp/videos/demo/pose-camera.y4m"] : [])] });
+  const ctx = await browser.newContext({ ...DEVICES[device], baseURL: BASE, permissions: ["camera"] });
   await ctx.addInitScript(POINTER);
   await ctx.addCookies([{ name: "cw_locale", value: "de", domain: host, path: "/" }, { name: "cw_theme", value: "dark", domain: host, path: "/" }]);
   await login(ctx, as);
@@ -176,10 +180,11 @@ for (const [k, list] of groups) {
     mkdirSync(`.tmp/videos/rec/${locale}`, { recursive: true });
     for (const clip of list) {
       if (clip.prepare) await clip.prepare(locale);
+      const start = typeof clip.start === "function" ? await clip.start(locale) : fill(clip.start);
       const page = await ctx.newPage();
       // Optionales Seiten-Skript je Clip (z. B. simulierte Spracheingabe), läuft vor dem App-Code
       if (clip.init) await page.addInitScript(clip.init, locale);
-      await page.goto(fill(clip.start));
+      await page.goto(start);
       await settle(page);
       const out = `.tmp/videos/rec/${locale}/${clip.id}.mp4`;
       try { await record(page, clip, out, locale); console.log(`✓ ${out}`); }
