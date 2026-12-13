@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] – Ratgeber und Suchmaschinen-Optimierung (2026-12-13)
+
+### Neu
+- Ratgeber unter /ratgeber mit vier Artikeln in Deutsch, Englisch und Türkisch: Online-Coaching starten, Coaching-Software auswählen, Kalorienbedarf berechnen, Check-ins im Online-Coaching (mit Inhaltsverzeichnis, häufigen Fragen und Links zu Rechnern und Funktionen); Link im Fußbereich und auf dem Kalorienrechner
+
+### Verbessert
+- Seitentitel und Beschreibungen für Google mit Suchbegriffen (Coaching-Software, Fitness-Coach-App), Überschrift der Startseite mit Suchbegriffen
+- Zusatzdaten für Google: Firma mit Logo, Website, App, Hilfe-Artikel und Ratgeber-Artikel mit Brotkrümelpfad und häufigen Fragen
+- Die Vercel-Adresse wird nicht mehr von Suchmaschinen aufgenommen; Sitemap mit Änderungsdatum und Ratgeber
+- Vorbereitung für den Umzug auf eine eigene Domain (dauerhafte Weiterleitung der alten Adresse)
+
 ## [Unreleased] – Funktionsseiten, Hilfe und Video zur Ernährung aktualisiert (2026-12-13)
 
 ### Neu

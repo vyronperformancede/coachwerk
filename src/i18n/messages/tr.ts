@@ -2466,7 +2466,7 @@ export const tr: Messages = {
     appTitle: "Uygulama ve cihaz",
   },
   site: {
-    nav: { main: "Ana gezinme", product: "Ürün", company: "Şirket", features: "Özellikler", pricing: "Fiyatlar", faq: "SSS", help: "Yardım", about: "Hakkımızda", contact: "İletişim", changelog: "Yenilikler", status: "Sistem durumu", audiences: "Kimler için", menu: "Menü", cancel: "Sözleşmeleri feshet", withdrawal: "Cayma hakkı", language: "Dil seç" },
+    nav: { main: "Ana gezinme", guides: "Rehberler", product: "Ürün", company: "Şirket", features: "Özellikler", pricing: "Fiyatlar", faq: "SSS", help: "Yardım", about: "Hakkımızda", contact: "İletişim", changelog: "Yenilikler", status: "Sistem durumu", audiences: "Kimler için", menu: "Menü", cancel: "Sözleşmeleri feshet", withdrawal: "Cayma hakkı", language: "Dil seç" },
     meta: {
       home: { title: "Koçluk yazılımı ve fitness koçu uygulaması", description: "Danışan yönetimi, antrenman ve beslenme planları, check-in'ler, ilerleme, mesajlar ve randevular tek uygulamada – VYRON'un hepsi bir arada koçluk yazılımı. 7 gün ücretsiz dene." },
       features: { title: "Koçluk yazılımının özellikleri: antrenman planları, beslenme, check-in'ler", description: "Tüm modüller bir bakışta: CRM, antrenman planlama, antrenman takibi, beslenme, check-in'ler, ilerleme, mesajlaşma, takvim, sözleşmeler, otomasyonlar ve daha fazlası." },
@@ -2479,6 +2479,7 @@ export const tr: Messages = {
       contact: { title: "İletişim", description: "Soru, geri bildirim veya fikir mi var? Bize yaz." },
       help: { title: "Yardım merkezi: koçlar ve danışanlar için rehberler", description: "Kurulum, danışanlar, antrenman ve beslenme planları, check-in'ler, uygulama ve gizlilik hakkında ekran görüntülü adım adım rehberler." },
       changelog: { title: "Yenilikler", description: "Platformda nelerin değiştiği." },
+      guides: { title: "Koçlar için rehberler: online koçluk, beslenme, check-in", description: "Fitness ve beslenme koçları için pratik bilgiler: online koçluğa başlamak, koçluk yazılımı seçmek, kalori ihtiyacını hesaplamak ve check-in kurmak." },
       status: { title: "Sistem durumu", description: "Uygulama, veritabanı ve girişin güncel durumu." },
       cancel: { title: "Sözleşmeleri feshet", description: "Aboneliğini veya koçluk sözleşmeni nasıl feshedebileceğin." },
       withdrawal: { title: "Cayma hakkı", description: "Cayma hakkı hakkında bilgiler." },
@@ -2619,6 +2620,20 @@ export const tr: Messages = {
       sent: "Teşekkürler! Mesajın alındı.",
       rateLimited: "Çok fazla talep. Lütfen daha sonra tekrar dene.",
       consentRequired: "Lütfen onayını işaretle.",
+    },
+    guide: {
+      title: "Rehberler",
+      calorieLink: "Ayrıntılı anlatım: [Kalori ihtiyacını hesaplamak – bazal metabolizma, toplam harcama ve kalori hedefi](/ratgeber/kalorienbedarf-berechnen)",
+      intro: "Koçlar ve antrenmanını ve beslenmesini kendi planlayan herkes için pratik bilgiler.",
+      breadcrumb: "Sayfa yolu",
+      readingTime: "{count} dk okuma",
+      updated: "{date} tarihinde güncellendi",
+      contents: "İçindekiler",
+      faqTitle: "Sıkça sorulan sorular",
+      moreTitle: "Diğer rehberler",
+      readMore: "Devamını oku",
+      ctaCoach: { title: "Kendi danışanlarınla dene", text: "Planlar, check-in'ler, beslenme ve mesajlar tek bir koçluk yazılımında. 7 gün ücretsiz.", cta: "Ücretsiz dene" },
+      ctaAll: { title: "Şimdi kendin hesapla", text: "Kalori ihtiyacını, makroları ve vücut yağını ücretsiz ve kayıt olmadan hesapla.", cta: "Hesaplayıcılara git" },
     },
     help: {
       title: "Yardım merkezi",

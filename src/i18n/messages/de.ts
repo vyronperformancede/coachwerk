@@ -2904,7 +2904,7 @@ export const de = {
     appTitle: "App und Gerät",
   },
   site: {
-    nav: { main: "Hauptnavigation", product: "Produkt", company: "Unternehmen", features: "Funktionen", pricing: "Preise", faq: "FAQ", help: "Hilfe", about: "Über uns", contact: "Kontakt", changelog: "Neuerungen", status: "Systemstatus", audiences: "Für wen", menu: "Menü", cancel: "Verträge kündigen", withdrawal: "Widerruf", language: "Sprache wählen" },
+    nav: { main: "Hauptnavigation", guides: "Ratgeber", product: "Produkt", company: "Unternehmen", features: "Funktionen", pricing: "Preise", faq: "FAQ", help: "Hilfe", about: "Über uns", contact: "Kontakt", changelog: "Neuerungen", status: "Systemstatus", audiences: "Für wen", menu: "Menü", cancel: "Verträge kündigen", withdrawal: "Widerruf", language: "Sprache wählen" },
     meta: {
       home: { title: "Coaching-Software und Fitness-Coach-App", description: "Kundenverwaltung, Trainings- und Ernährungspläne, Check-ins, Fortschritt, Nachrichten und Termine in einer App – die All-in-One-Coaching-Software von VYRON. 7 Tage kostenlos testen." },
       features: { title: "Funktionen der Coaching-Software: Trainingspläne, Ernährung, Check-ins", description: "Alle Module im Überblick: CRM, Trainingsplanung, Workout-Tracker, Ernährung, Check-ins, Fortschritt, Nachrichten, Kalender, Verträge, Automatisierungen und mehr." },
@@ -2917,6 +2917,7 @@ export const de = {
       contact: { title: "Kontakt", description: "Fragen, Feedback oder Anregungen? Schreib uns." },
       help: { title: "Hilfe-Center: Anleitungen für Coaches und Kunden", description: "Schritt-für-Schritt-Anleitungen mit Screenshots zu Einrichtung, Kunden, Trainings- und Ernährungsplänen, Check-ins, App und Datenschutz." },
       changelog: { title: "Neuerungen", description: "Was sich in der Plattform geändert hat." },
+      guides: { title: "Ratgeber für Coaches: Online-Coaching, Ernährung, Check-ins", description: "Praxiswissen für Fitness- und Ernährungscoaches: Online-Coaching starten, Coaching-Software auswählen, Kalorienbedarf berechnen und Check-ins richtig aufbauen." },
       status: { title: "Systemstatus", description: "Aktueller Zustand von App, Datenbank und Anmeldung." },
       cancel: { title: "Verträge kündigen", description: "So kündigst du dein Abo oder deinen Coaching-Vertrag." },
       withdrawal: { title: "Widerrufsbelehrung", description: "Hinweise zum Widerrufsrecht." },
@@ -3057,6 +3058,20 @@ export const de = {
       sent: "Danke! Deine Nachricht ist eingegangen.",
       rateLimited: "Zu viele Anfragen. Bitte versuche es später erneut.",
       consentRequired: "Bitte bestätige die Einwilligung.",
+    },
+    guide: {
+      title: "Ratgeber",
+      calorieLink: "Ausführlich erklärt: [Kalorienbedarf berechnen – Grundumsatz, Gesamtumsatz und Kalorienziel](/ratgeber/kalorienbedarf-berechnen)",
+      intro: "Praxiswissen für Coaches und alle, die ihr Training und ihre Ernährung selbst planen.",
+      breadcrumb: "Brotkrümelnavigation",
+      readingTime: "{count} Min. Lesezeit",
+      updated: "Aktualisiert am {date}",
+      contents: "Inhalt",
+      faqTitle: "Häufige Fragen",
+      moreTitle: "Weitere Ratgeber",
+      readMore: "Weiterlesen",
+      ctaCoach: { title: "Probier es mit deinen eigenen Kunden aus", text: "Pläne, Check-ins, Ernährung und Nachrichten in einer Coaching-Software. 7 Tage kostenlos testen.", cta: "Kostenlos testen" },
+      ctaAll: { title: "Jetzt selbst berechnen", text: "Kalorienbedarf, Makros und Körperfett kostenlos und ohne Anmeldung berechnen.", cta: "Zu den Rechnern" },
     },
     help: {
       title: "Hilfe-Center",

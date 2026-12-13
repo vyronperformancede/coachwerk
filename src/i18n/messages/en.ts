@@ -2462,7 +2462,7 @@ export const en: Messages = {
     appTitle: "App and device",
   },
   site: {
-    nav: { main: "Main navigation", product: "Product", company: "Company", features: "Features", pricing: "Pricing", faq: "FAQ", help: "Help", about: "About", contact: "Contact", changelog: "What's new", status: "System status", audiences: "Who it's for", menu: "Menu", cancel: "Cancel contracts", withdrawal: "Withdrawal", language: "Choose language" },
+    nav: { main: "Main navigation", guides: "Guides", product: "Product", company: "Company", features: "Features", pricing: "Pricing", faq: "FAQ", help: "Help", about: "About", contact: "Contact", changelog: "What's new", status: "System status", audiences: "Who it's for", menu: "Menu", cancel: "Cancel contracts", withdrawal: "Withdrawal", language: "Choose language" },
     meta: {
       home: { title: "Coaching software and fitness coach app", description: "Client management, training and nutrition plans, check-ins, progress, messages and appointments in one app – the all-in-one coaching software by VYRON. Try it free for 7 days." },
       features: { title: "Coaching software features: training plans, nutrition, check-ins", description: "All modules at a glance: CRM, training planning, workout tracker, nutrition, check-ins, progress, messaging, calendar, contracts, automations and more." },
@@ -2475,6 +2475,7 @@ export const en: Messages = {
       contact: { title: "Contact", description: "Questions, feedback or ideas? Write to us." },
       help: { title: "Help centre: guides for coaches and clients", description: "Step-by-step guides with screenshots on setup, clients, training and nutrition plans, check-ins, the app and privacy." },
       changelog: { title: "What's new", description: "What has changed in the platform." },
+      guides: { title: "Guides for coaches: online coaching, nutrition, check-ins", description: "Practical knowledge for fitness and nutrition coaches: start online coaching, choose coaching software, calculate calorie needs and set up check-ins." },
       status: { title: "System status", description: "Current state of app, database and sign-in." },
       cancel: { title: "Cancel contracts", description: "How to cancel your subscription or coaching contract." },
       withdrawal: { title: "Right of withdrawal", description: "Information on the right of withdrawal." },
@@ -2615,6 +2616,20 @@ export const en: Messages = {
       sent: "Thank you! Your message has been received.",
       rateLimited: "Too many requests. Please try again later.",
       consentRequired: "Please confirm your consent.",
+    },
+    guide: {
+      title: "Guides",
+      calorieLink: "Explained in detail: [Calculate your calorie needs – BMR, TDEE and calorie target](/ratgeber/kalorienbedarf-berechnen)",
+      intro: "Practical knowledge for coaches and everyone who plans their own training and nutrition.",
+      breadcrumb: "Breadcrumb",
+      readingTime: "{count} min read",
+      updated: "Updated on {date}",
+      contents: "Contents",
+      faqTitle: "Frequently asked questions",
+      moreTitle: "More guides",
+      readMore: "Read more",
+      ctaCoach: { title: "Try it with your own clients", text: "Plans, check-ins, nutrition and messages in one coaching software. Free for 7 days.", cta: "Start free trial" },
+      ctaAll: { title: "Calculate it yourself", text: "Work out calorie needs, macros and body fat for free, no sign-up needed.", cta: "Go to the calculators" },
     },
     help: {
       title: "Help centre",
