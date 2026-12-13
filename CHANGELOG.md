@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Kunden binden: Erfolgsgeschichten, Kündigen mit Pause, Geburtstag, Tagesform (2026-12-13)
+
+### Neu
+- Erfolgsgeschichten: Coach bittet in der Kundenakte (oder per Automatisierung) um eine Geschichte; der Kunde schreibt sie selbst unter `/kunde/erfolgsgeschichte`, wählt die Namensanzeige und willigt ein. Der Coach veröffentlicht oder blendet aus (ohne Textänderung), veröffentlichte Stimmen erscheinen auf der Coach-Website mit Hinweis zur Herkunft. Jede Änderung braucht eine neue Freigabe, Zurückziehen löscht sofort
+- Abo kündigen (Coach-Abo und Selbst-Tracker-Abo): „Jetzt kündigen“ mit einem Klick (§ 312k BGB), freiwilliger Grund und Kommentar; alternativ 1–3 Monate pausieren (Restzeit als Guthaben, automatische Fortsetzung) oder einmalig 50 % Rabatt auf die nächste Monatsrechnung (nur Monatsabos, einmal je Konto); Auswertung der Gründe im Super-Admin-Dashboard
+- Automatisierungen: neue Auslöser „Geburtstag des Kunden“ und „Coaching-Jubiläum (jährlich)“ mit ausgeschalteten Vorlagen, neue Aktion „Um Erfolgsgeschichte bitten“, Platzhalter {jahre}. Geburtstag in der Kundenakte oder vom Kunden selbst in den Einstellungen
+- Tägliche Ein-Tipp-Abfrage „Wie geht's dir heute?“ (Stimmung, Energie, Schlaf, je 1–5) auf der Startseite der Kunden-App; 14-Tage-Verlauf unter Fortschritt und in der Kundenakte, Hinweis für den Coach bei mehreren schlechten Tagen
+- Startseite, Funktionen, Preise-Text, Hilfe-Artikel (Tagesform, Erfolgsgeschichten, Kunden binden, Abo kündigen) und Funktionsvideos in Deutsch, Englisch und Türkisch
+- Sicherheit: Migrationen `20261213004200`–`20261213004600`, RLS-Tests für Erfolgsgeschichten, Kündigungen, Geburtstag/Jubiläum und Tagesform
+
 ## [Unreleased] – Jahresrückblick (2026-12-13)
 
 ### Neu

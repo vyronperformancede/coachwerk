@@ -43,6 +43,50 @@ async function prepareBooking(locale = "de") {
   await sb.from("coach_sites").upsert({ organization_id: org.id, headline, about, package_ids: ids, imprint: "Demo Coaching\nMusterstraße 1\n10115 Berlin", published: true, formats: ["online"] });
 }
 
+/** Tagesform der letzten 13 Tage für den Selbst-Tracker (heute leer, damit der Clip antippt) – nur lokal. */
+const DAILY_PATTERN = [[4, 3, 4], [3, 3, 2], [4, 4, 4], [5, 4, 4], [3, 2, 3], [4, 3, 4], [4, 4, 5], [5, 5, 4], [3, 3, 3], [4, 4, 3], [4, 5, 4], [5, 4, 5], [4, 4, 4]];
+async function seedDaily(sb, clientId, orgId, pattern) {
+  const today = berlinDay();
+  await sb.from("daily_checks").delete().eq("client_id", clientId);
+  const rows = pattern.map(([mood, energy, sleep], i) => {
+    const d = new Date(`${today}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - (pattern.length - i));
+    return { organization_id: orgId, client_id: clientId, log_date: d.toISOString().slice(0, 10), mood, energy, sleep };
+  });
+  await sb.from("daily_checks").insert(rows);
+}
+async function prepareDaily() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  const { data: c } = await sb.from("clients").select("organization_id").eq("id", me.id).single();
+  await seedDaily(sb, me.id, c.organization_id, DAILY_PATTERN);
+}
+
+/** Kunden binden (Coach): Tagesform von Lena mit drei schlechten Tagen, veröffentlichte Erfolgsgeschichten in der Clip-Sprache – nur lokal. */
+const STORIES = {
+  de: ["Nach 12 Wochen schaffe ich zum ersten Mal Klimmzüge und gehe mit viel mehr Energie durch den Tag.", "Die wöchentlichen Check-ins halten mich dran. Ich trainiere jetzt regelmäßig und fühle mich deutlich fitter.", "Endlich ein Plan, der zu meinem Alltag passt – ohne Verbote und mit echtem Fortschritt."],
+  en: ["After 12 weeks I can do pull-ups for the first time and have much more energy during the day.", "The weekly check-ins keep me on track. I now train regularly and feel much fitter.", "Finally a plan that fits my everyday life – no bans and real progress."],
+  tr: ["12 hafta sonra ilk kez barfiks çekebiliyorum ve gün boyu çok daha enerjiğim.", "Haftalık check-in'ler beni motive ediyor. Artık düzenli antrenman yapıyorum ve kendimi çok daha fit hissediyorum.", "Sonunda günlük hayatıma uyan bir plan – yasaklar olmadan ve gerçek ilerlemeyle."],
+};
+async function prepareLoyalty(locale = "de") {
+  await prepareBooking(locale);
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: org } = await sb.from("organizations").select("id").eq("slug", "demo-coaching").single();
+  const { data: clients } = await sb.from("clients").select("id, first_name, last_name, user_id").eq("organization_id", org.id).not("user_id", "is", null).order("first_name").limit(4);
+  const lena = clients.find((c) => c.first_name === "Lena") ?? clients[0];
+  await seedDaily(sb, lena.id, org.id, [[4, 4, 4], [4, 3, 4], [5, 4, 4], [4, 4, 3], [3, 3, 3], [4, 4, 4], [3, 3, 2], [4, 3, 3], [3, 3, 3], [2, 2, 2], [2, 3, 2], [1, 2, 2], [2, 2, 3], [2, 2, 2]].slice(1));
+  const others = clients.filter((c) => c.id !== lena.id).slice(0, 3);
+  const now = Date.now();
+  await sb.from("client_testimonials").delete().eq("organization_id", org.id);
+  await sb.from("client_testimonials").insert(others.map((c, i) => ({
+    organization_id: org.id, client_id: c.id, status: i < 2 ? "published" : "pending", body: STORIES[locale]?.[i] ?? STORIES.de[i],
+    name_mode: "first_initial", display_name: `${c.first_name} ${c.last_name?.[0] ?? ""}.`.replace(" .", ""),
+    consent_at: new Date(now - (i + 1) * 864e5).toISOString(), submitted_at: new Date(now - (i + 1) * 864e5).toISOString(),
+    requested_at: new Date(now - (i + 3) * 864e5).toISOString(), published_at: i < 2 ? new Date(now - i * 864e5).toISOString() : null,
+  })));
+  await sb.from("clients").update({ birth_date: "1994-06-18" }).eq("id", lena.id);
+}
+
 /** Ernährungstagebuch: Frühstück von heute leeren und Lebensmittelnamen auf die Aufnahmesprache umstellen (nur lokal). */
 async function resetNutrition(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
@@ -146,6 +190,17 @@ export const CLIPS = [
     { go: "/app/community/{space}" }, { wait: 500 },
     { scroll: 620, ms: 2600 }, { wait: 900 }, { scroll: 560, ms: 2200 },
   ] },
+  { id: "coach-loyalty", feature: "loyalty", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareLoyalty, steps: [
+    { wait: 600 },
+    { scrollTo: '[data-testid="daily-check-history"]', ms: 2400 }, { wait: 2200 },
+    { go: "/app/website" }, { wait: 400 },
+    { scrollTo: '[data-testid="site-testimonials"]', ms: 2600 }, { wait: 1200 },
+    { hover: true, target: '[data-testid="site-testimonials"] button' }, { wait: 900 },
+    { go: "/coach/demo-coaching" }, { wait: 400 },
+    { scrollTo: '[data-testid="site-stories"]', ms: 2600 }, { wait: 2200 },
+    { go: "/app/automatisierungen" }, { wait: 400 },
+    { scroll: 520, ms: 2200 }, { wait: 1500 },
+  ] },
   // ---- Selbst-Tracker (Smartphone) ----
   { id: "self-training", feature: "training", as: "self", device: "mobile", start: "/kunde/training", steps: [
     { scroll: 240, ms: 1400 }, { wait: 300 },
@@ -167,6 +222,16 @@ export const CLIPS = [
     { wait: 700 },
     { tap: true, nav: true, from: "/kunde", target: 'main a[href="/kunde/erfolge"]' }, { wait: 1200 },
     { scroll: 420, ms: 2000 }, { wait: 600 }, { scroll: 520, ms: 2200 }, { wait: 500 },
+  ] },
+  // Tagesform: drei Tipps auf der Startseite, dann der Verlauf unter Fortschritt
+  { id: "self-dailyCheck", feature: "dailyCheck", as: "self", device: "mobile", start: "/kunde", prepare: prepareDaily, steps: [
+    { wait: 600 },
+    { scrollTo: '[data-testid="daily-check"]', ms: 1600 }, { wait: 500 },
+    { tap: true, target: '[data-testid="daily-mood-4"]' }, { wait: 450 },
+    { tap: true, target: '[data-testid="daily-energy-5"]' }, { wait: 450 },
+    { tap: true, target: '[data-testid="daily-sleep-3"]' }, { wait: 1300 },
+    { go: "/kunde/fortschritt" }, { wait: 300 },
+    { scrollTo: '[data-testid="daily-check-history"]', ms: 2600 }, { wait: 2600 },
   ] },
   // Jahresrückblick: Hinweis auf der Startseite, Werte wählen, Vorschau der Story-Karte
   { id: "self-yearReview", feature: "yearReview", as: "self", device: "mobile", start: "/kunde", steps: [

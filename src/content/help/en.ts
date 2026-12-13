@@ -422,6 +422,50 @@ export const helpEn: HelpTexts = {
         "We check every review before it becomes visible.",
       ],
     },
+    tagesform: {
+      title: "Daily check in one tap",
+      summary: "Log mood, energy and sleep every day with one tap each.",
+      steps: [
+        "On the home screen you'll find “How are you today?”.",
+        "Tap the matching face in each row: from very bad to very good.",
+        "Tap the same face again to remove the value.",
+        "Under “Progress” you see the last 14 days.",
+      ],
+      tips: [
+        "The check is optional. If a coach supports you, they see your values and can react when you've had several bad days.",
+        "The values never appear in push notifications or emails.",
+      ],
+    },
+    erfolgsgeschichten: {
+      title: "Success stories",
+      summary: "Clients write their own story, you show it on your coach website.",
+      steps: [
+        "Open the client profile and tap “Ask for a success story” under “Success stories”. The client gets a notification.",
+        "The client writes their text, chooses how their name appears and consents to publication.",
+        "Under “Website” you see all submitted stories. Tap “Publish” or “Hide”.",
+        "Published stories appear on your coach website once the website is published.",
+      ],
+      tips: [
+        "You can't edit the text. That keeps the voices genuine.",
+        "If the client changes their text, it disappears until you approve it again. If they withdraw it, it is deleted immediately.",
+        "Ask automatically: use the “Ask for a success story” action in “Automations”, for example on the coaching anniversary.",
+      ],
+    },
+    "kunden-binden": {
+      title: "Client retention: daily check, birthday and anniversary",
+      summary: "See how your clients are doing and congratulate them automatically.",
+      steps: [
+        "In the client profile, “Daily check” shows mood, energy and sleep for the last 14 days. Clients tap them on their home screen if they want to.",
+        "Several bad days in a row? A hint appears. A short message often works wonders.",
+        "Enter the date under “Birthday” in the client profile. Clients can also add it themselves in their settings.",
+        "Open “Automations” and switch on “Birthday greeting” and “Coaching anniversary”. You can adjust the texts.",
+        "In the anniversary text you can insert the number of years since the coaching start. The editor shows the placeholder below the text field.",
+      ],
+      tips: [
+        "Greetings go out at 8 am at the earliest and respect your quiet hours.",
+        "People born on 29 February get their greeting on 28 February in other years.",
+      ],
+    },
     "abo-verwalten": {
       title: "Choose and manage your plan",
       summary: "Basic, Plus or Premium: how to choose your plan, use a promo code or cancel.",
@@ -430,7 +474,8 @@ export const helpEn: HelpTexts = {
         "Choose monthly or yearly and then your plan.",
         "Have a promo code? Enter it in the “Promo code” field.",
         "Tap “Subscribe with obligation to pay” and pay securely via Stripe.",
-        "To change plan, change payment method or cancel, tap “Manage subscription”.",
+        "To change plan or payment method, tap “Manage subscription”.",
+        "To cancel, tap “Cancel subscription”. It takes one click. If you like, you can pause for 1 to 3 months instead.",
       ],
       tips: [
         "Basic: training, measurements, habits, cardio. Plus: also nutrition, photos and reports. Premium: also “Find a coach”.",
@@ -504,7 +549,8 @@ export const helpEn: HelpTexts = {
         "Open “Settings” and then “Subscription”. Or tap the plan box at the bottom of the menu.",
         "Choose monthly or yearly. Your active plan is marked.",
         "Tap the button of the plan you want and pay via Stripe.",
-        "Upgrades, invoices, payment method and cancellation are under “Manage subscription”.",
+        "Upgrades, invoices and payment method are under “Manage subscription”.",
+        "To cancel, tap “Cancel subscription”. It takes one click. Alternatively you can pause for 1 to 3 months.",
         "Enter a promo code in the “Promo code” field before you pay.",
       ],
       tips: ["Menu items with a lock are not in your plan. Tap one to see which plan includes it."],
@@ -831,6 +877,7 @@ export const helpEn: HelpTexts = {
         "Add steps: message, email, notification or task. Waiting times and conditions are possible.",
         "Test the flow with the dry run. Then switch it on.",
         "Under “Log” you see what happened and when.",
+        "Ready-made templates also exist for birthdays and coaching anniversaries. The “Ask for a success story” action asks for a client testimonial automatically.",
       ],
     },
     kalender: {

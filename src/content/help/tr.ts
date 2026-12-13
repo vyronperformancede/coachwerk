@@ -422,6 +422,50 @@ export const helpTr: HelpTexts = {
         "Her değerlendirmeyi görünür olmadan önce kontrol ederiz.",
       ],
     },
+    tagesform: {
+      title: "Tek dokunuşla günlük durum",
+      summary: "Ruh hâlini, enerjini ve uykunu her gün tek dokunuşla kaydet.",
+      steps: [
+        "Ana sayfada „Bugün nasılsın?“ kartını bulursun.",
+        "Her satırda uygun yüze dokun: çok kötüden çok iyiye.",
+        "Aynı yüze tekrar dokunmak değeri kaldırır.",
+        "„İlerleme“ altında son 14 günü görürsün.",
+      ],
+      tips: [
+        "Sorgu isteğe bağlıdır. Bir koç seninle çalışıyorsa değerlerini görür ve birkaç gün kötü geçtiğinde tepki verebilir.",
+        "Değerler asla anlık bildirimlerde veya e-postalarda görünmez.",
+      ],
+    },
+    erfolgsgeschichten: {
+      title: "Başarı hikâyeleri",
+      summary: "Danışanlar hikâyelerini kendileri yazar, sen koç web sitende gösterirsin.",
+      steps: [
+        "Danışan dosyasını aç ve „Başarı hikâyeleri“ altında „Başarı hikâyesi iste“ye dokun. Danışana bildirim gider.",
+        "Danışan metnini yazar, adının nasıl görüneceğini seçer ve yayına onay verir.",
+        "„Web sitesi“ altında gönderilen tüm hikâyeleri görürsün. „Yayınla“ veya „Gizle“ye dokun.",
+        "Yayınlanan hikâyeler, web siten yayındaysa koç web sitende görünür.",
+      ],
+      tips: [
+        "Metni değiştiremezsin. Böylece yorumlar gerçek kalır.",
+        "Danışan metnini değiştirirse yeniden onaylayana kadar kaybolur. Geri çekerse hemen silinir.",
+        "Otomatik iste: „Otomasyonlar“ içinde „Başarı hikâyesi iste“ eylemini kullan, örneğin koçluk yıl dönümünde.",
+      ],
+    },
+    "kunden-binden": {
+      title: "Danışan bağlılığı: günlük durum, doğum günü ve yıl dönümü",
+      summary: "Danışanlarının nasıl olduğunu gör ve otomatik olarak tebrik et.",
+      steps: [
+        "Danışan dosyasındaki „Günlük durum“ son 14 günün ruh hâli, enerji ve uyku değerlerini gösterir. Danışanlar bunları isteğe bağlı olarak ana sayfalarında işaretler.",
+        "Art arda birkaç kötü gün mü var? Bir uyarı görünür. Kısa bir mesaj çoğu zaman çok iyi gelir.",
+        "Danışan dosyasında „Doğum günü“ alanına tarihi gir. Danışanlar bunu ayarlarında kendileri de ekleyebilir.",
+        "„Otomasyonlar“ı aç ve „Doğum günü tebriği“ ile „Koçluk yıl dönümü“nü aç. Metinleri uyarlayabilirsin.",
+        "Yıl dönümü metnine koçluk başlangıcından bu yana geçen yıl sayısını ekleyebilirsin. Bunun için yer tutucuyu düzenleyici metin alanının altında gösterir.",
+      ],
+      tips: [
+        "Tebrikler en erken saat 8'de gönderilir ve sessiz saatlerine uyar.",
+        "29 Şubat'ta doğanlar diğer yıllarda tebriklerini 28 Şubat'ta alır.",
+      ],
+    },
     "abo-verwalten": {
       title: "Abonelik seç ve yönet",
       summary: "Basic, Plus veya Premium: aboneliğini nasıl seçersin, kupon kullanırsın veya iptal edersin.",
@@ -430,7 +474,8 @@ export const helpTr: HelpTexts = {
         "Aylık veya yıllık seç, sonra paketini seç.",
         "Kupon kodun var mı? „Kupon kodu“ alanına gir.",
         "„Ücretli abone ol“a dokun ve Stripe üzerinden güvenle öde.",
-        "Paket değiştirmek, ödeme yöntemini değiştirmek veya iptal etmek için „Aboneliği yönet“e dokun.",
+        "Paket veya ödeme yöntemini değiştirmek için „Aboneliği yönet“e dokun.",
+        "İptal etmek için „Aboneliği iptal et“e dokun. Tek tıkla olur. İstersen bunun yerine 1 ila 3 ay duraklatabilirsin.",
       ],
       tips: [
         "Basic: antrenman, ölçümler, alışkanlıklar, kardiyo. Plus: ek olarak beslenme, fotoğraflar ve raporlar. Premium: ek olarak „Koç bul“.",
@@ -504,7 +549,8 @@ export const helpTr: HelpTexts = {
         "„Ayarlar“ı, sonra „Abonelik“i aç. Ya da menünün altındaki paket kutusuna dokun.",
         "Aylık veya yıllık seç. Aktif paketin işaretlidir.",
         "İstediğin paketin düğmesine dokun ve Stripe üzerinden öde.",
-        "Yükseltme, faturalar, ödeme yöntemi ve iptal „Aboneliği yönet“ altındadır.",
+        "Yükseltme, faturalar ve ödeme yöntemi „Aboneliği yönet“ altındadır.",
+        "İptal etmek için „Aboneliği iptal et“e dokun. Tek tıkla olur. Alternatif olarak 1 ila 3 ay duraklatabilirsin.",
         "Kupon kodunu ödemeden önce „Kupon kodu“ alanına gir.",
       ],
       tips: ["Kilit simgeli menü öğeleri paketine dahil değildir. Birine dokununca hangi pakette olduğunu görürsün."],
@@ -831,6 +877,7 @@ export const helpTr: HelpTexts = {
         "Adım ekle: mesaj, e-posta, bildirim veya görev. Bekleme süreleri ve koşullar mümkündür.",
         "Akışı deneme çalıştırmasıyla test et. Sonra aç.",
         "„Günlük“ altında neyin ne zaman olduğunu görürsün.",
+        "Doğum günü ve koçluk yıl dönümü için hazır şablonlar da var. „Başarı hikâyesi iste“ eylemi otomatik olarak danışan yorumu ister.",
       ],
     },
     kalender: {

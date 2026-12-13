@@ -53,7 +53,7 @@ export const deLoyalty = {
   },
   testimonials: {
     title: "Deine Erfolgsgeschichte",
-    subtitle: "Erzähl in ein paar Sätzen, was sich durch das Coaching bei {org} verändert hat. Dein Coach kann sie auf seiner Website zeigen.",
+    subtitle: "Erzähl in ein paar Sätzen, was sich durch das Coaching bei {org} verändert hat. Dein Coach kann sie auf der eigenen Website zeigen.",
     body: "Deine Geschichte",
     bodyHint: "20 bis 1.000 Zeichen. Bitte keine Gesundheitsdaten und keine Namen anderer Personen.",
     nameLabel: "So erscheint dein Name",

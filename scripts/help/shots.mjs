@@ -102,8 +102,11 @@ if (!pdfOnly) {
       await localizeSupplements(admin, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
-        await page.goto(fill(a.shot.path));
+        // „#focus=<testid>“ am Pfad: Element vor der Aufnahme in den sichtbaren Bereich scrollen
+        const [shotPath, focus] = fill(a.shot.path).split("#focus=");
+        await page.goto(shotPath);
         await settle(page);
+        if (focus) { await page.getByTestId(focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(400); }
         const png = await page.screenshot({ animations: "disabled", caret: "hide" });
         const out = `public/hilfe/${locale}/${a.slug}.webp`;
         writeFileSync(out, await sharp(png).webp({ quality: device === "mobile" ? 72 : 78 }).toBuffer());
