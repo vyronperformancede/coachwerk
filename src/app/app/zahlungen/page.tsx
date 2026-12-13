@@ -12,6 +12,7 @@ import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { EmptyState, PageHeader, StatCard } from "@/components/ui/feedback";
 import { PaymentStatusBadge } from "@/components/payments/payment-status";
 import { pageMetadata } from "@/lib/page-meta";
+import { loadRecentBookings } from "@/server/package-booking-coach";
 
 export const generateMetadata = () => pageMetadata("payments");
 
@@ -28,8 +29,9 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/app/zah
   const today = dayInTz(new Date(requestTime()), tz);
   const monthStart = `${today.slice(0, 7)}-01`;
   const f = FILTERS[filter];
-  const [payments, stats] = await Promise.all([
+  const [payments, stats, bookings] = await Promise.all([
     loadPayments({ statuses: f.statuses, overdueBefore: f.overdue ? today : undefined }), loadPaymentStats(membership.organizationId, monthStart, today),
+    loadRecentBookings(),
   ]);
   const canManage = permissions.has("payments.manage");
   return (
@@ -76,6 +78,31 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/app/zah
           </ul>
         )}
       </Card>
+      {bookings.length > 0 && (
+        <section aria-labelledby="online-bookings" className="mt-8 space-y-3">
+          <h2 id="online-bookings" className="text-lg font-semibold">{t("packageBooking.coach.listTitle")}</h2>
+          <p className="text-sm text-fg-2">{t("packageBooking.coach.listHint")}</p>
+          <Card>
+            <ul className="divide-y divide-line">
+              {bookings.map((b) => (
+                <li key={b.id} className="flex min-h-14 flex-wrap items-center gap-3 px-4 py-3">
+                  <span className="min-w-0 flex-1">
+                    {b.client_id
+                      ? <Link href={`/app/kunden/${b.client_id}`} className="block text-sm font-medium hover:underline">{b.first_name} {b.last_name}</Link>
+                      : <span className="block text-sm font-medium">{b.first_name} {b.last_name}</span>}
+                    <span className="block break-all text-xs text-fg-3">
+                      {b.package_name} · {formatDate(b.created_at.slice(0, 10), locale)}{b.early_start_requested ? ` · ${t("packageBooking.coach.earlyStart")}` : ""}
+                    </span>
+                  </span>
+                  <span className="text-sm tabular-nums">{formatMoney(b.amount_cents, locale, b.currency)}</span>
+                  <span className={b.status === "provisioned" ? "text-xs text-success" : "text-xs text-danger"}>{t(`packageBooking.coach.status.${b.status}` as "packageBooking.coach.status.provisioned")}</span>
+                  {b.contract_id && <Link href={`/app/vertraege/${b.contract_id}`} className="text-xs text-gold hover:underline">{t("packageBooking.coach.contract")}</Link>}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </section>
+      )}
     </>
   );
 }

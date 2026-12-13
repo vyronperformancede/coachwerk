@@ -797,6 +797,14 @@ export const helpDe: HelpTexts = {
         "Füge dein Impressum und deine Datenschutzerklärung hinzu.",
         "Schau dir die Vorschau an und veröffentliche die Seite.",
         "Anfragen über das Kontaktformular landen direkt bei „Interessenten“.",
+        "Pakete direkt verkaufen: Öffne „Verträge“ → „Pakete“, wähle ein Paket mit festem Preis und hake „Auf der Website online buchbar“ an.",
+        "Verbinde vorher unter „Zahlungen“ → „Zahlungseinstellungen“ dein eigenes Stripe-Konto. Das Geld geht direkt an dich.",
+        "Auf deiner Website erscheint dann „Jetzt buchen“. Interessenten sehen den Vertragstext, zahlen und bekommen sofort einen Link zu ihrem Konto.",
+        "Kunde, aktiver Vertrag, Zahlung und Einladung entstehen automatisch. Du bekommst einen Hinweis, die Buchung steht unter „Zahlungen“ → „Online-Buchungen“.",
+      ],
+      tips: [
+        "Bei Monats-, Quartals- oder Jahrespaketen bucht Stripe automatisch weiter. Kündigst oder beendest du den Vertrag, endet auch die Abbuchung.",
+        "Lass deinen Vertragstext und deine Widerrufsbelehrung rechtlich prüfen. Hinterlege sie als Vertragsvorlage am Paket.",
       ],
     },
     "steckbrief-und-anfragen": {
