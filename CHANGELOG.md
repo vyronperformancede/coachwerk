@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Fehlerbehebungen aus dem Portal-Test (2026-12-13)
+
+### Behoben
+- Training: Ein fortgesetztes Training (nach „Training fortsetzen“, Neuladen oder auf einem anderen Gerät) ließ sich nicht mehr speichern oder abschließen und blieb dauerhaft „offen“. Zeitstempel aus der Datenbank (`+00:00`) werden jetzt angenommen; gilt auch für den Live-Modus
+
 ## [Unreleased] – Kunden binden: Erfolgsgeschichten, Kündigen mit Pause, Geburtstag, Tagesform (2026-12-13)
 
 ### Neu
