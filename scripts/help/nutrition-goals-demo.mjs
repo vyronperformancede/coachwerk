@@ -58,3 +58,12 @@ export async function seedNutritionGoals(admin, { org, clientId, userId, byStaff
   must(await admin.from("supplement_intakes").insert(intakes), "Einnahmen");
   return { supplements: rows.map((r) => r.id) };
 }
+
+/** Supplement-Namen und Mengen der Beispieldaten in die Aufnahmesprache umstellen (alle lokalen Demo-Konten). */
+export async function localizeSupplements(admin, locale) {
+  const target = SUPPLEMENTS[locale] ?? SUPPLEMENTS.de;
+  for (const [i, [name, dose]] of target.entries()) {
+    const names = Object.values(SUPPLEMENTS).map((l) => l[i][0]);
+    await admin.from("supplement_items").update({ name, dose }).in("name", names);
+  }
+}

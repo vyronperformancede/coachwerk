@@ -330,6 +330,8 @@ create trigger supplement_items_protect before update on public.supplement_items
 create or replace function private.supplement_item_guard()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
+  -- Systemprozesse (Import, Beispieldaten) setzen die Werte selbst
+  if coalesce((select auth.role()), '') = 'service_role' then return new; end if;
   new.created_by := (select auth.uid());
   new.by_staff := not private.is_own_client(new.client_id);
   return new;
