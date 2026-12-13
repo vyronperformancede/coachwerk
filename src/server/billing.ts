@@ -4,11 +4,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/server/auth";
 
-export const FEATURES = ["core", "nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations", "lab_values", "cycle_tracking", "marketplace", "ai_assistant", "lab_ai"] as const;
-export type Feature = (typeof FEATURES)[number];
-/** Funktionsschlüssel der Nutzer-Tarife (Selbst-Tracker, persönlicher Bereich). */
-export const CONSUMER_FEATURES = ["self_tracking", "nutrition", "progress_photos", "reports", "coach_finder"] as const;
-export type ConsumerFeature = (typeof CONSUMER_FEATURES)[number];
+export { FEATURES, CONSUMER_FEATURES, type Feature, type ConsumerFeature } from "@/lib/plan-features";
+import type { Feature } from "@/lib/plan-features";
 
 export interface Entitlements {
   active: boolean; status: string; plan?: string; planName?: string; trialEnd?: string | null; currentPeriodEnd?: string | null;
@@ -29,7 +26,9 @@ export const loadEntitlements = cache(async (orgId: string): Promise<Entitlement
 export async function requireFeature(feature: Feature) {
   const ctx = await requireStaff();
   const e = await loadEntitlements(ctx.membership.organizationId);
-  if (!e?.features.includes(feature)) redirect(`/app/einstellungen/abo?funktion=${feature}`);
+  // Fehler beim Laden ≠ fehlender Tarif: Fehlerseite statt Weiterleitung zur Abo-Seite.
+  if (!e) throw new Error("entitlements_unavailable");
+  if (!e.features.includes(feature)) redirect(`/app/einstellungen/abo?funktion=${feature}`);
   return ctx;
 }
 
@@ -50,7 +49,9 @@ export async function loadBillingInvoices(orgId: string) {
 /** Tarif-Funktionen der Organisation (für Teammitglieder und Kunden; steuert sichtbare Module). */
 export const loadOrgFeatures = cache(async (orgId: string): Promise<Set<string>> => {
   const supabase = await createClient();
-  const { data } = await supabase.rpc("my_org_features", { p_org: orgId });
+  const { data, error } = await supabase.rpc("my_org_features", { p_org: orgId });
+  // Datenbankfehler nicht als „Funktion nicht im Tarif“ behandeln (sonst Schlösser/Upgrade-Hinweise bei zahlenden Kunden).
+  if (error) throw new Error("org_features_unavailable");
   return new Set(data ?? []);
 });
 

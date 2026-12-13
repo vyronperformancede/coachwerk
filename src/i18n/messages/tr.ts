@@ -332,6 +332,7 @@ export const tr: Messages = {
     metric: "Metrik (kg, cm, km)", imperial: "İngiliz birimleri (lb, in, mi)", exportData: "Verilerimi dışa aktar (JSON)",
     exportHint: "Profilini, onaylarını ve ilgili kişi olarak hak sahibi olduğun danışan verilerini içerir.",
     deleteRequest: "Hesabımın silinmesini talep et", deleteRequested: "Silme talebin kaydedildi.",
+    deleteConfirm: "Hesabının silinmesini gerçekten talep etmek istiyor musun? İncelemeden sonra verilerin kalıcı olarak silinir.", deleteConfirmYes: "Evet, silme talep et",
     consents: {
       title: "Onaylar",
       description: "Verdiğin onayların kaydı. İsteğe bağlı onayları gelecekte geçerli olmak üzere istediğin zaman geri çekebilirsin.",
@@ -858,7 +859,7 @@ export const tr: Messages = {
       showLink: "Bağlantı ve QR kodu göster",
       linkHintReferral: "Kişisel davet bağlantınla – bu bağlantıyla kaydolanlar daha uzun bir deneme süresi alır.",
       linkHintSite: "{product} ana sayfasına yönlendirir.",
-      privacy: "Görsel yalnızca cihazında oluşturulur ve paylaşılır; biz saklamayız. Yalnızca herkese göstermek istediklerini paylaş.",
+      privacy: "Görsel yalnızca senin için oluşturulur ve saklanmaz; yalnızca sen paylaştığında paylaşılır. Yalnızca herkese göstermek istediklerini paylaş.",
       share: "Paylaş",
       download: "İndir",
       shareText: "{product} ile ilerlemem",

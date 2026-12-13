@@ -3,6 +3,18 @@
 ## [Unreleased] – Fehlerbehebungen aus dem Portal-Test (2026-12-13)
 
 ### Behoben
+- Tarif-Verwaltung (Super-Admin): Beim Speichern eines Coach-Tarifs ging die Funktion „Coach-Marktplatz“ verloren (fehlte in der Auswahl); jetzt werden alle Funktionen angeboten
+- Formulare behalten bei einem Fehler die Eingaben (vorher leerte React das Formular, z. B. bei Rundnachrichten, Gewohnheiten, Aktivitäten, Leistungstests)
+- Datenbankfehler zeigen eine Fehlerseite statt Schlössern/Upgrade-Hinweisen, einer Weiterleitung ins Onboarding oder „Seite nicht gefunden“ auf der Coach-Website
+- Fastentimer zeigt Start- und Zielzeit in Ortszeit statt UTC
+- Fortschrittsdiagramm: der höchste Wert liegt nicht mehr außerhalb der Achse
+- Dashboard: „Standard wiederherstellen“ aktualisiert die Ansicht sofort
+- Zahlenfelder (Ernährungsplan-Menge, Rezept-Portionen/Zutaten, Intervall-Timer) springen beim Tippen nicht mehr auf das Minimum, Komma wird verstanden
+- Intervall-Timer im Training läuft weiter, wenn der Dialog geschlossen wird
+- Kontolöschung beantragen braucht eine Bestätigung
+- Selbst-Tracker sehen Coach-Seiten (Nachrichten, Check-ins, Kalender …) auch per Direktaufruf nicht mehr
+- Kundenakte: „Trainingserfahrung: keine Angabe“ wird gespeichert
+- Fortschrittskarte: Datenschutzhinweis korrigiert (das Bild wird für dich erzeugt, nicht gespeichert)
 - Training: Ein fortgesetztes Training (nach „Training fortsetzen“, Neuladen oder auf einem anderen Gerät) ließ sich nicht mehr speichern oder abschließen und blieb dauerhaft „offen“. Zeitstempel aus der Datenbank (`+00:00`) werden jetzt angenommen; gilt auch für den Live-Modus
 
 ## [Unreleased] – Kunden binden: Erfolgsgeschichten, Kündigen mit Pause, Geburtstag, Tagesform (2026-12-13)

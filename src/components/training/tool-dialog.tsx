@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { useT } from "@/i18n/client";
 
 /** Einfacher modaler Dialog für Trainings-Werkzeuge (Timer, Scheiben-Rechner, Tauschen, Kamera). */
-export function ToolDialog({ open, onClose, title, children, wide = false }: { open: boolean; onClose: () => void; title: string; children: ReactNode; wide?: boolean }) {
+/** keepMounted: Inhalt bleibt nach dem ersten Öffnen erhalten (z. B. laufender Intervall-Timer beim Schließen). */
+export function ToolDialog({ open, onClose, title, children, wide = false, keepMounted = false }: { open: boolean; onClose: () => void; title: string; children: ReactNode; wide?: boolean; keepMounted?: boolean }) {
   const { t } = useT();
   const ref = useRef<HTMLDialogElement>(null);
+  const [wasOpened, setWasOpened] = useState(open);
+  if (open && !wasOpened) setWasOpened(true);
   const id = `tool-${title.replace(/\W+/g, "-").toLowerCase()}`;
   useEffect(() => {
     const d = ref.current;
@@ -24,7 +27,7 @@ export function ToolDialog({ open, onClose, title, children, wide = false }: { o
           <X className="size-5" aria-hidden />
         </button>
       </div>
-      {open && <div className="p-4">{children}</div>}
+      {(open || (keepMounted && wasOpened)) && <div className="p-4">{children}</div>}
     </dialog>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { NumberInput } from "@/components/ui/number-input";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -44,9 +45,9 @@ function NumberField({ label, value, onChange, min, max, step = 1, suffix }: {
   return (
     <label className="block min-w-0 space-y-1 text-sm">
       <span className="text-fg-2">{label}{suffix ? ` (${suffix})` : ""}</span>
-      <input type="number" inputMode="numeric" min={min} max={max} step={step} value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="h-11 w-full rounded-lg border border-line bg-bg-2 px-3 text-base tabular-nums text-fg focus:border-gold focus:outline-none" />
+      {/* Wert erst übernehmen, wenn er gültig ist – sonst springt "45" beim Tippen über "4" aufs Minimum */}
+      <NumberInput integer min={min} max={max} value={value} onValue={onChange} data-step={step}
+        className="h-11 w-full tabular-nums" />
     </label>
   );
 }

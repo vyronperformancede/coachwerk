@@ -1,5 +1,6 @@
 "use client";
 
+import { NumberInput } from "@/components/ui/number-input";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Copy, Plus, Trash2 } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -204,8 +205,8 @@ export function NutritionBuilder({ versionId, initial }: { versionId: string; in
                             <span className="min-w-36 flex-1 text-sm">{i.ref.name}{i.ref.kind === "recipe" && <span className="ml-1 text-xs text-gold">({t("nutrition.editor.recipeBadge")})</span>}</span>
                             <label className="flex items-center gap-1 text-sm">
                               <span className="sr-only">{t("nutrition.amount")} {i.ref.name}</span>
-                              <Input className="h-10 w-20" inputMode="decimal" value={i.amount}
-                                onChange={(e) => { const v = Number(e.target.value.replace(",", ".")); if (v > 0 && v <= 10000) updateMeal(m.key, (x) => ({ ...x, items: x.items.map((y) => y.key === i.key ? { ...y, amount: v } : y) })); }} />
+                              <NumberInput className="h-10 w-20" value={i.amount} min={0.01} max={10000}
+                                onValue={(v) => updateMeal(m.key, (x) => ({ ...x, items: x.items.map((y) => y.key === i.key ? { ...y, amount: v } : y) }))} />
                               <span className="text-fg-3">{i.ref.kind === "food" ? i.ref.unit : t("nutrition.serving")}</span>
                             </label>
                             <span className="w-24 text-right text-xs tabular-nums text-fg-3">{n.kcal ?? "?"} kcal · P {n.protein_g ?? "?"}</span>

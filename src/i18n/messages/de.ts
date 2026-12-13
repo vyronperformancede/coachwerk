@@ -523,6 +523,8 @@ export const de = {
     exportHint: "Enthält deine Profil-, Einwilligungs- und Kundendaten, auf die du als betroffene Person Anspruch hast.",
     deleteRequest: "Löschung meines Kontos beantragen",
     deleteRequested: "Dein Löschantrag wurde erfasst.",
+    deleteConfirm: "Wirklich die Löschung deines Kontos beantragen? Danach werden deine Daten nach Prüfung endgültig gelöscht.",
+    deleteConfirmYes: "Ja, Löschung beantragen",
     consents: {
       title: "Einwilligungen",
       description: "Nachweis deiner erteilten Einwilligungen. Freiwillige Einwilligungen kannst du jederzeit mit Wirkung für die Zukunft widerrufen.",
@@ -1298,7 +1300,7 @@ export const de = {
       showLink: "Link und QR-Code zeigen",
       linkHintReferral: "Mit deinem persönlichen Empfehlungslink – wer sich darüber registriert, bekommt eine längere Testphase.",
       linkHintSite: "Führt zur Startseite von {product}.",
-      privacy: "Das Bild wird nur auf deinem Gerät erstellt und geteilt; wir speichern es nicht. Teile nur, was du öffentlich zeigen möchtest.",
+      privacy: "Das Bild wird nur für dich erzeugt und nicht gespeichert; geteilt wird es erst, wenn du es selbst teilst. Teile nur, was du öffentlich zeigen möchtest.",
       share: "Teilen",
       download: "Herunterladen",
       shareText: "Mein Fortschritt mit {product}",

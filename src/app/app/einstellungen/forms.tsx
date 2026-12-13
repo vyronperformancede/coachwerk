@@ -146,6 +146,7 @@ export function MfaPanel() {
 export function PrivacyPanel() {
   const { t } = useT();
   const [state, action, pending] = useActionState(requestDeletionAction, initialState);
+  const [asking, setAsking] = useState(false);
   return (
     <div className="space-y-4">
       <p className="text-sm text-fg-2">{t("settings.exportHint")}</p>
@@ -153,7 +154,18 @@ export function PrivacyPanel() {
       <form action={action} className="space-y-2">
         <FormError error={state.error} />
         <Saved message={state.ok ? state.message : undefined} />
-        <Button type="submit" variant="ghost" loading={pending} className="text-danger hover:text-danger">{t("settings.deleteRequest")}</Button>
+        {/* Zweistufig: erst Rückfrage, dann Absenden (ein Klick allein legt keinen Löschantrag an). */}
+        {!asking ? (
+          <Button type="button" variant="ghost" className="text-danger hover:text-danger" onClick={() => setAsking(true)}>{t("settings.deleteRequest")}</Button>
+        ) : (
+          <div role="group" className="space-y-2 rounded-lg border border-danger/40 p-3">
+            <p className="text-sm text-fg-2">{t("settings.deleteConfirm")}</p>
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" variant="danger" size="sm" loading={pending}>{t("settings.deleteConfirmYes")}</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setAsking(false)}>{t("common.cancel")}</Button>
+            </div>
+          </div>
+        )}
       </form>
     </div>
   );

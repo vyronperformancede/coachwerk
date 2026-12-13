@@ -328,6 +328,7 @@ export const en: Messages = {
     metric: "Metric (kg, cm, km)", imperial: "Imperial (lb, in, mi)", exportData: "Export my data (JSON)",
     exportHint: "Contains your profile, consent and client data you are entitled to as a data subject.",
     deleteRequest: "Request deletion of my account", deleteRequested: "Your deletion request has been recorded.",
+    deleteConfirm: "Really request deletion of your account? After review your data will be deleted permanently.", deleteConfirmYes: "Yes, request deletion",
     consents: {
       title: "Consents",
       description: "Record of the consents you have given. You can withdraw voluntary consents at any time with effect for the future.",
@@ -854,7 +855,7 @@ export const en: Messages = {
       showLink: "Show link and QR code",
       linkHintReferral: "With your personal referral link – people who sign up through it get a longer trial.",
       linkHintSite: "Leads to the {product} home page.",
-      privacy: "The image is only created and shared on your device; we do not store it. Only share what you want to show publicly.",
+      privacy: "The image is generated only for you and is not stored; it is only shared when you share it yourself. Only share what you want to show publicly.",
       share: "Share",
       download: "Download",
       shareText: "My progress with {product}",

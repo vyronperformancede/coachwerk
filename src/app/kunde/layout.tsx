@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { getT } from "@/i18n/server";
 import { Alert } from "@/components/ui/feedback";
 import { AppShell } from "@/components/layout/app-shell";
@@ -26,6 +27,11 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
   // Selbst-Tracker ohne persönlichen Bereich (z. B. Bestätigungslink mit anderem Ziel): Bereich anlegen lassen
   if (!membership && profile?.account_type === "self") redirect("/onboarding");
   const personal = membership?.kind === "personal";
+  // Selbst-Tracker ohne Coach: Coach-Seiten (nicht „personal“ im Menü) auch per Direktaufruf nicht anzeigen
+  if (personal) {
+    const path = (await headers()).get("x-pathname") ?? "";
+    if (isCoachOnlyClientPath(path)) redirect("/kunde");
+  }
   const [unread, features, notes] = membership
     ? await Promise.all([loadUnreadTotal(), loadOrgFeatures(membership.organizationId), loadUnreadNotificationCount()])
     : [0, new Set<string>(), 0];
@@ -74,4 +80,9 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
       </AppShell>
     </>
   );
+}
+
+/** Kunden-App-Pfade, die nur mit Coach Sinn ergeben (Menüpunkte ohne „personal“, inkl. Unterseiten). */
+function isCoachOnlyClientPath(path: string): boolean {
+  return clientNav.some((i) => !i.personal && i.href !== "/kunde" && (path === i.href || path.startsWith(`${i.href}/`)));
 }

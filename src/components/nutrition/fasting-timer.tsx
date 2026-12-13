@@ -41,7 +41,9 @@ export function FastingTimer({ active, last, defaultHours, compact = false }: { 
     return () => { clearTimeout(first); if (id) clearInterval(id); };
   }, [active]);
 
-  const time = (d: Date) => new Intl.DateTimeFormat(intlTag(locale), { weekday: "short", hour: "2-digit", minute: "2-digit" }).format(d);
+  // Uhrzeit erst nach dem Mounten formatieren: Auf dem Server (UTC) entstünde sonst eine falsche Ortszeit,
+  // die wegen suppressHydrationWarning stehen bliebe.
+  const time = (d: Date) => now === null ? "…" : new Intl.DateTimeFormat(intlTag(locale), { weekday: "short", hour: "2-digit", minute: "2-digit" }).format(d);
   const run = (fn: () => Promise<{ ok: boolean; error?: string; message?: string }>) => start(async () => {
     setMsg(null);
     try {

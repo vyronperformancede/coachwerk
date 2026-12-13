@@ -46,7 +46,7 @@ export function DashboardCustomizer({ active, available }: { active: WidgetKey[]
         </ul>
         <div className="flex flex-wrap gap-2">
           <Button type="submit" loading={pending}>{t("common.save")}</Button>
-          <Button type="submit" name="reset" value="1" variant="ghost" disabled={pending}>{t("dashboard.customize.reset")}</Button>
+          <Button type="submit" name="resetLayout" value="1" variant="ghost" disabled={pending}>{t("dashboard.customize.reset")}</Button>
         </div>
       </form>
     </details>

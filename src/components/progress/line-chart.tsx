@@ -18,14 +18,18 @@ const H = 240;
 const PAD = { l: 48, r: 16, t: 12, b: 28 };
 const toMs = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 
-function niceTicks(min: number, max: number, count = 4): number[] {
+export function niceTicks(min: number, max: number, count = 4): number[] {
   if (min === max) { min -= 1; max += 1; }
   const raw = (max - min) / count;
   const mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? raw;
   const start = Math.floor(min / step) * step;
   const ticks: number[] = [];
-  for (let v = start; v <= max + step * 0.001; v += step) ticks.push(Math.round(v * 1e6) / 1e6);
+  // Bis einschließlich des ersten Strichs ≥ max, damit der höchste Wert nicht aus der Zeichenfläche fällt.
+  for (let v = start; ; v += step) {
+    ticks.push(Math.round(v * 1e6) / 1e6);
+    if (v >= max - step * 0.001 || ticks.length > 50) break;
+  }
   return ticks;
 }
 

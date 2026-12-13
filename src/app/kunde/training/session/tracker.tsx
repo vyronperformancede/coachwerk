@@ -468,7 +468,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
         }}
       />
 
-      <ToolDialog open={tool === "timer"} onClose={() => setTool(null)} title={t("trainingTools.timer.title")}>
+      <ToolDialog open={tool === "timer"} onClose={() => setTool(null)} title={t("trainingTools.timer.title")} keepMounted>
         <IntervalTimer compact />
       </ToolDialog>
       <ToolDialog open={tool !== null && tool !== "timer"} onClose={() => setTool(null)} title={t("trainingTools.plates.title")}>
