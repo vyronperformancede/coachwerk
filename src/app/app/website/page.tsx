@@ -13,6 +13,8 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Checkbox, Field, Input, Textarea } from "@/components/ui/form";
 import { removeSiteImageAction, saveSiteAction, uploadSiteImageAction } from "./actions";
+import { setTestimonialStatusAction } from "@/server/testimonial-actions";
+import { formatDate } from "@/i18n/format";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const generateMetadata = () => pageMetadata("website");
@@ -22,11 +24,12 @@ export default async function WebsiteSettingsPage() {
   const { t, locale } = await getT();
   const supabase = await createClient();
   const org = membership.organizationId;
-  const [{ data: site }, { data: o }, { data: packages }, { data: forms }] = await Promise.all([
+  const [{ data: site }, { data: o }, { data: packages }, { data: forms }, { data: stories }] = await Promise.all([
     supabase.from("coach_sites").select("*").eq("organization_id", org).maybeSingle(),
     supabase.from("organizations").select("slug, name, logo_path, accent_color").eq("id", org).single(),
     supabase.from("coaching_packages").select("id, name, price_cents, currency, billing").eq("organization_id", org).eq("is_active", true).is("archived_at", null).order("name"),
     supabase.from("lead_forms").select("slug").eq("organization_id", org).eq("is_active", true),
+    supabase.from("client_testimonials").select("id, status, body, display_name, submitted_at").eq("organization_id", org).neq("status", "requested").order("submitted_at", { ascending: false }).limit(100),
   ]);
   const url = `${publicEnv.NEXT_PUBLIC_SITE_URL}/coach/${o!.slug}`;
   const photo = siteAssetUrl(site?.photo_path);
@@ -105,6 +108,33 @@ export default async function WebsiteSettingsPage() {
               <p className="text-xs text-fg-3">{t("website.publishHint", { url })}</p>
             </div>
           </ActionForm>
+        </CardBody>
+      </Card>
+      <Card data-testid="site-testimonials">
+        <CardHeader title={t("loyalty.testimonials.coach.title")} description={`${t("loyalty.testimonials.coach.hint")} ${t("loyalty.testimonials.coach.siteHint")}`} />
+        <CardBody>
+          {(stories ?? []).length === 0 ? <p className="text-sm text-fg-2">{t("loyalty.testimonials.coach.empty")}</p> : (
+            <ul className="divide-y divide-line">
+              {(stories ?? []).map((st) => (
+                <li key={st.id} className="space-y-2 py-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-medium">{st.display_name ?? t("loyalty.testimonials.coach.anonymous")}
+                      {st.submitted_at && <span className="ml-2 text-xs font-normal text-fg-3">{t("loyalty.testimonials.coach.submittedOn", { date: formatDate(st.submitted_at, locale) })}</span>}
+                    </span>
+                    <Badge tone={st.status === "published" ? "success" : "neutral"}>{t(`loyalty.testimonials.coach.statuses.${st.status}` as MessageKey)}</Badge>
+                  </div>
+                  <blockquote className="whitespace-pre-wrap border-l-2 border-gold pl-3 text-sm">{st.body}</blockquote>
+                  <form action={setTestimonialStatusAction}>
+                    <input type="hidden" name="id" value={st.id} />
+                    <input type="hidden" name="status" value={st.status === "published" ? "hidden" : "published"} />
+                    <Button type="submit" size="sm" variant={st.status === "published" ? "secondary" : "primary"}>
+                      {st.status === "published" ? t("loyalty.testimonials.coach.hide") : t("loyalty.testimonials.coach.publish")}
+                    </Button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          )}
         </CardBody>
       </Card>
       <p className="text-xs text-fg-3">{t("website.domainNote")} {site?.published && <Badge tone="success">{t("website.live")}</Badge>}</p>

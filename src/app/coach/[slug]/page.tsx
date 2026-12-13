@@ -7,7 +7,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Input, Textarea } from "@/components/ui/form";
 import { buttonClasses } from "@/components/ui/button";
-import { loadSite } from "@/server/site";
+import { loadSite, loadSiteTestimonials } from "@/server/site";
 import { siteAssetUrl } from "@/lib/site";
 import type { MessageKey } from "@/i18n/translate";
 import { connectConfig } from "@/lib/stripe";
@@ -32,6 +32,7 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
   const { slug } = await params;
   const site = await loadSite(slug);
   if (!site) notFound();
+  const stories = await loadSiteTestimonials(slug);
   const { t, locale } = await getT();
   const photo = siteAssetUrl(site.photo_path);
   const canBook = connectConfig().enabled && !site.draft;
@@ -93,6 +94,21 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
               </Card>
             ))}
           </div>
+        </section>
+      )}
+
+      {stories.length > 0 && (
+        <section aria-labelledby="stories" className="space-y-3" data-testid="site-stories">
+          <h2 id="stories" className="text-xl font-semibold">{t("loyalty.testimonials.public.title")}</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {stories.map((st, i) => (
+              <figure key={i} className="rounded-[var(--radius-card)] border border-line bg-surface p-5">
+                <blockquote className="whitespace-pre-line text-sm text-fg">{st.body}</blockquote>
+                <figcaption className="mt-3 text-sm font-medium text-gold">{st.display_name ?? t("loyalty.testimonials.public.anonymous")}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="text-xs text-fg-3">{t("loyalty.testimonials.public.note", { org: site.name })}</p>
         </section>
       )}
 

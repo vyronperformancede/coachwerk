@@ -17,6 +17,7 @@ import { pageMetadata } from "@/lib/page-meta";
 import { AvatarEditor } from "@/components/clients/avatar-editor";
 import { signAvatar } from "@/server/avatars";
 import { TourRestartButton } from "@/components/layout/tour-restart";
+import { BirthdayForm } from "@/components/loyalty/birthday-form";
 
 export const generateMetadata = () => pageMetadata("settings");
 
@@ -32,6 +33,7 @@ export default async function ClientSettingsPage() {
   const aiConsented = aiOffered && profile ? Boolean((await supabase.from("consent_records").select("id, consent_documents!inner(kind)")
     .eq("user_id", profile.id).eq("consent_documents.kind", "ai_processing").eq("granted", true).is("withdrawn_at", null).limit(1)).data?.length) : false;
   const avatarSrc = await signAvatar(avatarFileId);
+  const birthDate = personal ? null : (await supabase.from("clients").select("birth_date").eq("id", clientId).maybeSingle()).data?.birth_date ?? null;
   const referralUrl = code && orgSlug ? `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/bewerbung/${orgSlug}?ref=${code}` : null;
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -53,6 +55,11 @@ export default async function ClientSettingsPage() {
       {referralUrl && (
         <Card><CardHeader title={t("leads.referrals.clientCardTitle")} description={t("leads.referrals.clientCardText")} /><CardBody className="flex flex-wrap items-center gap-2">
           <code className="break-all text-sm text-gold">{referralUrl}</code><CopyLinkButton url={referralUrl} />
+        </CardBody></Card>
+      )}
+      {!personal && (
+        <Card><CardHeader title={t("loyalty.birthday.title")} description={t("loyalty.birthday.text")} /><CardBody>
+          <BirthdayForm value={birthDate} />
         </CardBody></Card>
       )}
       {!personal && <Card><CardHeader title={t("anamnesis.title")} description={t("anamnesis.settingsText")} action={<ButtonLink href="/kunde/anamnese" variant="secondary" size="sm">{t("anamnesis.open")}</ButtonLink>} /></Card>}

@@ -12,7 +12,7 @@ import type { MessageKey } from "@/i18n/translate";
 export interface ClientFormValues {
   id?: string;
   first_name?: string; last_name?: string; email?: string | null; phone?: string | null;
-  coaching_start?: string | null; coaching_end?: string | null; follow_up_at?: string | null;
+  coaching_start?: string | null; coaching_end?: string | null; follow_up_at?: string | null; birth_date?: string | null;
   goals?: string | null; training_experience?: string | null; tags?: string[];
 }
 
@@ -57,6 +57,9 @@ export function ClientForm({
         </Field>
         <Field label={t("clients.followUp")} optionalLabel={t("common.optional")}>
           {(p) => <Input {...p} name="follow_up_at" type="date" defaultValue={v("follow_up_at")} />}
+        </Field>
+        <Field label={t("clients.birthDate")} hint={t("clients.birthDateHint")} optionalLabel={t("common.optional")} error={fe("birth_date")}>
+          {(p) => <Input {...p} name="birth_date" type="date" min="1900-01-01" max={new Date().toISOString().slice(0, 10)} defaultValue={v("birth_date")} />}
         </Field>
       </div>
       <Field label={t("clients.goals")} optionalLabel={t("common.optional")}>

@@ -29,6 +29,10 @@ import { ClientPaymentsPanel } from "@/components/payments/client-payments-panel
 import { loadOrgFeatures } from "@/server/billing";
 import { loadOrgTz } from "@/server/calendar";
 import { ClientAchievementsPanel } from "@/components/achievements/client-achievements-panel";
+import { DailyCheckHistory } from "@/components/loyalty/daily-check-history";
+import { isoDateInTz } from "@/lib/training-schedule";
+import { requestTime } from "@/lib/time";
+import { ClientTestimonialPanel } from "@/components/loyalty/client-testimonial-panel";
 import { pageMetadata } from "@/lib/page-meta";
 import { AvatarEditor } from "@/components/clients/avatar-editor";
 import { signAvatar } from "@/server/avatars";
@@ -152,6 +156,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
           {(permissions.has("training.manage") || permissions.has("nutrition.manage") || permissions.has("checkins.manage") || permissions.has("progress.view")) && (
             <ClientDailyPanel clientId={client.id} canEdit={permissions.has("training.manage") || permissions.has("nutrition.manage") || permissions.has("checkins.manage")} />
           )}
+          {(permissions.has("training.manage") || permissions.has("progress.view")) && (
+            <DailyCheckHistory clientId={client.id} today={isoDateInTz(new Date(requestTime()), orgTz)} forCoach />
+          )}
 
           <Card>
             <CardHeader title={t("clients.notes")} />
@@ -189,6 +196,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
 
         <div className="min-w-0 space-y-6">
           {permissions.has("progress.view") && <ClientAchievementsPanel clientId={client.id} tz={orgTz} />}
+          <ClientTestimonialPanel clientId={client.id} linked={Boolean(client.user_id)} tz={orgTz} />
           {canManage && (
             <Card>
               <CardHeader title={t("clients.invite")} />

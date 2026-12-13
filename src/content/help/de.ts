@@ -445,6 +445,50 @@ export const helpDe: HelpTexts = {
         "Wir prüfen jede Bewertung, bevor sie sichtbar wird.",
       ],
     },
+    tagesform: {
+      title: "Tagesform mit einem Tipp",
+      summary: "Stimmung, Energie und Schlaf jeden Tag mit je einem Tipp festhalten.",
+      steps: [
+        "Auf der Startseite findest du „Wie geht's dir heute?“.",
+        "Tippe in jeder Zeile auf das passende Gesicht: von sehr schlecht bis sehr gut.",
+        "Nochmal auf dasselbe Gesicht tippen entfernt den Wert wieder.",
+        "Unter „Fortschritt“ siehst du den Verlauf der letzten 14 Tage.",
+      ],
+      tips: [
+        "Die Abfrage ist freiwillig. Betreut dich ein Coach, sieht er deine Werte und kann reagieren, wenn es dir mehrere Tage schlecht geht.",
+        "Die Werte erscheinen nie in Push-Nachrichten oder E-Mails.",
+      ],
+    },
+    erfolgsgeschichten: {
+      title: "Erfolgsgeschichten",
+      summary: "Kunden schreiben ihre Geschichte selbst, du zeigst sie auf deiner Coach-Website.",
+      steps: [
+        "Öffne die Kundenakte und tippe bei „Erfolgsgeschichten“ auf „Um Erfolgsgeschichte bitten“. Der Kunde bekommt eine Benachrichtigung.",
+        "Der Kunde schreibt seinen Text, wählt, wie sein Name erscheint, und willigt in die Veröffentlichung ein.",
+        "Unter „Website“ siehst du alle eingereichten Geschichten. Tippe auf „Veröffentlichen“ oder „Ausblenden“.",
+        "Veröffentlichte Geschichten erscheinen auf deiner Coach-Website, sobald die Website veröffentlicht ist.",
+      ],
+      tips: [
+        "Den Text kannst du nicht ändern. So bleiben die Stimmen echt.",
+        "Ändert der Kunde seinen Text, verschwindet er bis zur neuen Freigabe. Zieht er ihn zurück, wird er sofort gelöscht.",
+        "Automatisch fragen: Nutze in „Automatisierungen“ die Aktion „Um Erfolgsgeschichte bitten“, zum Beispiel beim Coaching-Jubiläum.",
+      ],
+    },
+    "kunden-binden": {
+      title: "Kunden binden: Tagesform, Geburtstag und Jubiläum",
+      summary: "Sieh, wie es deinen Kunden geht, und gratuliere automatisch.",
+      steps: [
+        "In der Kundenakte zeigt „Tagesform“ Stimmung, Energie und Schlaf der letzten 14 Tage. Kunden tippen sie freiwillig auf ihrer Startseite an.",
+        "Mehrere schlechte Tage in Folge? Dann erscheint ein Hinweis. Eine kurze Nachricht wirkt oft Wunder.",
+        "Trage in der Kundenakte unter „Geburtstag“ das Datum ein. Kunden können es auch selbst in ihren Einstellungen eintragen.",
+        "Öffne „Automatisierungen“ und schalte „Geburtstagsgruß“ und „Coaching-Jubiläum“ ein. Die Texte kannst du anpassen.",
+        "Im Jubiläumstext kannst du die Anzahl der Jahre seit dem Coaching-Start einsetzen. Den Platzhalter dafür zeigt dir der Editor unter dem Textfeld.",
+      ],
+      tips: [
+        "Grüße gehen frühestens um 8 Uhr raus und beachten deine Ruhezeiten.",
+        "Am 29. Februar Geborene bekommen ihren Gruß in anderen Jahren am 28. Februar.",
+      ],
+    },
     "abo-verwalten": {
       title: "Abo wählen und verwalten",
       summary: "Basic, Plus oder Premium: So wählst du dein Abo, löst einen Gutschein ein oder kündigst.",
@@ -453,7 +497,8 @@ export const helpDe: HelpTexts = {
         "Wähle monatlich oder jährlich und dann deinen Tarif.",
         "Hast du einen Gutscheincode? Gib ihn im Feld „Gutscheincode“ ein.",
         "Tippe auf „Zahlungspflichtig abonnieren“ und bezahle sicher über Stripe.",
-        "Tarif wechseln, Zahlungsart ändern oder kündigen: Tippe auf „Abo verwalten“.",
+        "Tarif wechseln oder Zahlungsart ändern: Tippe auf „Abo verwalten“.",
+        "Kündigen: Tippe auf „Abo kündigen“. Das geht mit einem Klick. Auf Wunsch kannst du stattdessen 1 bis 3 Monate pausieren.",
       ],
       tips: [
         "Basic: Training, Messwerte, Gewohnheiten, Cardio. Plus: dazu Ernährung, Fotos und Berichte. Premium: dazu „Coach finden“.",
@@ -528,7 +573,8 @@ export const helpDe: HelpTexts = {
         "Öffne „Einstellungen“ und dann „Abo“. Oder tippe unten im Menü auf die Tarif-Box.",
         "Wähle monatlich oder jährlich. Der aktive Tarif ist markiert.",
         "Tippe beim gewünschten Tarif auf den Button und bezahle über Stripe.",
-        "Upgrade, Rechnungen, Zahlungsart und Kündigung findest du unter „Abo verwalten“.",
+        "Upgrade, Rechnungen und Zahlungsart findest du unter „Abo verwalten“.",
+        "Kündigen: Tippe auf „Abo kündigen“. Das geht mit einem Klick. Alternativ kannst du 1 bis 3 Monate pausieren.",
         "Einen Gutscheincode gibst du vor dem Bezahlen im Feld „Gutscheincode“ ein.",
       ],
       tips: ["Menüpunkte mit Schloss sind in deinem Tarif nicht enthalten. Ein Tipp darauf zeigt dir, ab welchem Tarif sie dabei sind."],
@@ -886,6 +932,7 @@ export const helpDe: HelpTexts = {
         "Füge Schritte hinzu: Nachricht, E-Mail, Benachrichtigung oder Aufgabe. Wartezeiten und Bedingungen sind möglich.",
         "Teste den Ablauf mit dem Probelauf. Danach schaltest du ihn ein.",
         "Unter „Protokoll“ siehst du, was wann passiert ist.",
+        "Fertige Vorlagen gibt es auch für Geburtstag und Coaching-Jubiläum. Mit der Aktion „Um Erfolgsgeschichte bitten“ fragst du automatisch nach einer Kundenstimme.",
       ],
     },
     kalender: {

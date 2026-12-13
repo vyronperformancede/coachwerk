@@ -28,6 +28,7 @@ import { Alert, EmptyState } from "@/components/ui/feedback";
 import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { ClientTaskList } from "./task-list";
 import { pageMetadata } from "@/lib/page-meta";
+import { DailyCheckCard } from "@/components/loyalty/daily-check-card";
 
 export const generateMetadata = () => pageMetadata("home");
 
@@ -49,6 +50,7 @@ export default async function ClientHome() {
   const tz = await loadOrgTz(membership.organizationId);
   const today = isoDateInTz(new Date(requestTime()), tz);
   const features = await loadOrgFeatures(membership.organizationId);
+  const { data: testimonial } = membership.kind === "personal" ? { data: null } : await supabase.from("client_testimonials").select("status").eq("client_id", me.id).maybeSingle();
 
   const [
     { data: tasks }, { data: notes }, { data: openCheckins }, { data: pendingContract }, { data: schedules },
@@ -73,6 +75,7 @@ export default async function ClientHome() {
     supabase.from("onboarding_responses").select("id").eq("client_id", me.id).maybeSingle(),
     loadUnseenAchievements(me.id),
   ]);
+  const { data: dailyToday } = await supabase.from("daily_checks").select("mood, energy, sleep").eq("client_id", me.id).eq("log_date", today).maybeSingle();
   const newAchievements = unseenAchievements.filter((a): a is { metric: AchievementMetric; threshold: number; tier: number } => (ACHIEVEMENT_METRICS as readonly string[]).includes(a.metric));
   // Persönlicher Bereich eines Selbst-Trackers: keine Coach-Hinweise (Anamnese, Pläne, Aufgaben)
   const personal = membership.kind === "personal";
@@ -147,6 +150,12 @@ export default async function ClientHome() {
           <span className="shrink-0 text-gold">{t("achievements.bannerCta")}</span>
         </Link>
       )}
+      {testimonial?.status === "requested" && (
+        <Link href="/kunde/erfolgsgeschichte" className="flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="testimonial-banner">
+          <span>{t("loyalty.testimonials.banner")}</span>
+          <span className="shrink-0 text-gold">{t("loyalty.testimonials.bannerCta")}</span>
+        </Link>
+      )}
       {isReviewSeason(today) && (
         <Link href="/kunde/jahresrueckblick" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="year-review-teaser">
           <Sparkles className="size-5 shrink-0 text-gold" aria-hidden />
@@ -187,6 +196,8 @@ export default async function ClientHome() {
           </Link>
         ))}
       </nav>
+
+      <DailyCheckCard key={today} initial={{ mood: dailyToday?.mood ?? null, energy: dailyToday?.energy ?? null, sleep: dailyToday?.sleep ?? null }} />
 
       <Card>
         <CardHeader title={t("client.todayTraining")} description={plan.assignment?.workout_programs?.name ?? undefined} />

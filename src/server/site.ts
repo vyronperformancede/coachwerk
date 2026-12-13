@@ -34,3 +34,10 @@ export const loadSite = cache(async (slug: string): Promise<PublicSite | null> =
     forms: (forms ?? []).map((f) => ({ slug: f.slug, title: f.title, booking: !!f.booking_type_id })),
   } as PublicSite;
 });
+
+/** Veröffentlichte Erfolgsgeschichten einer veröffentlichten Coach-Website (Anzeigename und Text). */
+export const loadSiteTestimonials = cache(async (slug: string) => {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("public_coach_testimonials", { p_slug: slug });
+  return (data ?? []) as { display_name: string | null; body: string; published_at: string }[];
+});

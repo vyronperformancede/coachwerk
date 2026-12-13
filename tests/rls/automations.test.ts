@@ -33,8 +33,8 @@ beforeAll(async () => {
 describe("Regeln", () => {
   it("Vorlagen werden angelegt und sind nur mit Recht sichtbar", async () => {
     const list = await owner.client.from("automations").select("trigger").eq("organization_id", org);
-    expect(list.data!.length).toBe(11);
-    expect((await coach.client.from("automations").select("id").eq("organization_id", org)).data!.length).toBe(11);
+    expect(list.data!.length).toBe(13);
+    expect((await coach.client.from("automations").select("id").eq("organization_id", org)).data!.length).toBe(13);
     for (const u of [assist, clientUser, outsider]) expect((await u.client.from("automations").select("id").eq("organization_id", org)).data).toEqual([]);
     expect((await owner.client.from("automation_settings").select("quiet_start").eq("organization_id", org)).data).toHaveLength(1);
   });
