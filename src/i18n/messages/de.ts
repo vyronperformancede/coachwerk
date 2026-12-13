@@ -6,12 +6,14 @@ import { deExt } from "./ext/de";
 import { deCalculators } from "./calculators/de";
 import { deWorkspace } from "./workspace/de";
 import { deAchievements } from "./achievements/de";
+import { deNutriGoals } from "./nutrition-goals/de";
 
 export const de = {
   ...deExt,
   calculators: deCalculators,
   workspace: deWorkspace,
   achievements: deAchievements,
+  nutriGoals: deNutriGoals,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -2516,6 +2518,7 @@ export const de = {
         community_comment: "Jemand hat deinen Community-Beitrag kommentiert.",
         screen_recording: "Dein Coach hat dir ein Erklärvideo geschickt.",
         meal_photo_comment: "Dein Coach hat dein Mahlzeitenfoto kommentiert.",
+        nutrition_target: "Dein Coach hat ein neues Kalorienziel für dich bestätigt.",
       },
       coach: {
         finder_imported: "Ein neuer Kunde hat Daten aus seinem persönlichen Bereich mitgebracht.",
@@ -2548,6 +2551,7 @@ export const de = {
         video_request: "Ein Kunde hat ein Video zur Technikanalyse eingereicht.",
         meal_photo: "Ein Kunde hat ein neues Mahlzeitenfoto hochgeladen.",
         meal_photo_reply: "Ein Kunde hat dir zu einem Mahlzeitenfoto geschrieben.",
+        nutrition_target: "Für einen Kunden liegt ein neuer Vorschlag zum Kalorienziel vor.",
         community_comment: "Neuer Kommentar zu deinem Community-Beitrag.",
       },
       message: { new: "Neue Nachricht in einer Unterhaltung." },
@@ -3443,6 +3447,9 @@ export const de = {
     nutritionPlan: "Ernährungsplan",
     printNutritionPlan: "Ernährungsplan drucken",
     nutritionSettings: "Ernährungseinstellungen",
+    fasting: "Fastentimer",
+    supplements: "Supplement-Plan",
+    nutritionTargets: "Ernährungsziele, Fasten & Supplements",
     referralCodes: "Empfehlungscodes",
     onboarding: "Einrichtung",
     invitation: "Einladung",

@@ -4,6 +4,7 @@ import { trExt } from "./ext/tr";
 import { trCalculators } from "./calculators/tr";
 import { trWorkspace } from "./workspace/tr";
 import { trAchievements } from "./achievements/tr";
+import { trNutriGoals } from "./nutrition-goals/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -14,6 +15,7 @@ export const tr: Messages = {
   calculators: trCalculators,
   workspace: trWorkspace,
   achievements: trAchievements,
+  nutriGoals: trNutriGoals,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -2078,6 +2080,7 @@ export const tr: Messages = {
         community_comment: "Biri topluluk gönderine yorum yaptı.",
         screen_recording: "Koçun sana bir açıklama videosu gönderdi.",
         meal_photo_comment: "Koçun öğün fotoğrafına yorum yaptı.",
+        nutrition_target: "Koçun senin için yeni bir kalori hedefini onayladı.",
       },
       coach: {
         finder_imported: "Yeni bir danışan kişisel alanından veri getirdi.",
@@ -2110,6 +2113,7 @@ export const tr: Messages = {
         video_request: "Bir danışan teknik analizi için video gönderdi.",
         meal_photo: "Bir danışan yeni bir öğün fotoğrafı yükledi.",
         meal_photo_reply: "Bir danışan sana bir öğün fotoğrafı hakkında yazdı.",
+        nutrition_target: "Bir danışan için yeni bir kalori hedefi önerisi hazır.",
         community_comment: "Topluluk gönderine yeni yorum.",
       },
       message: { new: "Bir sohbette yeni mesaj." },
@@ -3001,6 +3005,9 @@ export const tr: Messages = {
     nutritionPlan: "Beslenme planı",
     printNutritionPlan: "Beslenme planını yazdır",
     nutritionSettings: "Beslenme ayarları",
+    fasting: "Aralıklı oruç zamanlayıcısı",
+    supplements: "Takviye planı",
+    nutritionTargets: "Beslenme hedefleri, oruç ve takviyeler",
     referralCodes: "Tavsiye kodları",
     onboarding: "Kurulum",
     invitation: "Davet",

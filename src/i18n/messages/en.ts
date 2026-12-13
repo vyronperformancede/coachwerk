@@ -4,12 +4,14 @@ import { enExt } from "./ext/en";
 import { enCalculators } from "./calculators/en";
 import { enWorkspace } from "./workspace/en";
 import { enAchievements } from "./achievements/en";
+import { enNutriGoals } from "./nutrition-goals/en";
 
 export const en: Messages = {
   ...enExt,
   calculators: enCalculators,
   workspace: enWorkspace,
   achievements: enAchievements,
+  nutriGoals: enNutriGoals,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -2074,6 +2076,7 @@ export const en: Messages = {
         community_comment: "Someone commented on your community post.",
         screen_recording: "Your coach sent you an explanation video.",
         meal_photo_comment: "Your coach commented on your meal photo.",
+        nutrition_target: "Your coach confirmed a new calorie goal for you.",
       },
       coach: {
         finder_imported: "A new client brought data from their personal space.",
@@ -2106,6 +2109,7 @@ export const en: Messages = {
         video_request: "A client submitted a video for technique analysis.",
         meal_photo: "A client uploaded a new meal photo.",
         meal_photo_reply: "A client wrote to you about a meal photo.",
+        nutrition_target: "A new calorie goal suggestion is ready for a client.",
         community_comment: "New comment on your community post.",
       },
       message: { new: "New message in a conversation." },
@@ -2997,6 +3001,9 @@ export const en: Messages = {
     nutritionPlan: "Nutrition plan",
     printNutritionPlan: "Print nutrition plan",
     nutritionSettings: "Nutrition settings",
+    fasting: "Fasting timer",
+    supplements: "Supplement plan",
+    nutritionTargets: "Nutrition goals, fasting & supplements",
     referralCodes: "Referral codes",
     onboarding: "Setup",
     invitation: "Invitation",
