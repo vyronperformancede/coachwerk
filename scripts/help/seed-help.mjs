@@ -12,6 +12,7 @@ import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 import { seedNutrition } from "./nutrition-demo.mjs";
+import { seedNutritionGoals } from "./nutrition-goals-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL, ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -216,6 +217,7 @@ must(await admin.from("activities").insert(acts.map(([type, min, km], i) => ({ i
 must(await admin.from("activities").insert({ id: randomUUID(), organization_id: org, client_id: me.id, activity_type: "running", status: "planned", planned_date: day(2), target_duration_min: 30, target_distance_km: 5, created_by: jana.id }), "Geplante Aktivität");
 
 await seedNutrition(admin, { org, clientId: me.id, userId: jana.id });
+await seedNutritionGoals(admin, { org, clientId: me.id, userId: jana.id });
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "lunch", "Bowl aus der Kantine", ["#c58b4a", "#3f8f3a", "#efe3c2"]);
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "breakfast", null, ["#e8c77a", "#b23a48", "#f3ead2"]);
 
@@ -231,6 +233,8 @@ if (process.env.DEMO_PASSWORD) {
   await mealPhoto(lenaC, demo.id, lena.id, lenaUser.id, localDay(-1), "dinner", null, ["#d9534f", "#5cb85c", "#f0e6c8"]);
   must(await coachC.from("meal_photo_comments").insert({ photo_id: p1, organization_id: demo.id, client_id: lena.id, body: "Super Proteinquelle! Nimm beim nächsten Mal noch eine Handvoll Gemüse dazu." }), "Coach-Kommentar");
   must(await lenaC.from("meal_photo_comments").insert({ photo_id: p1, organization_id: demo.id, client_id: lena.id, body: "Danke, mache ich!" }), "Antwort");
+  const coachUser = must(await coachC.auth.getUser(), "Coach").user;
+  await seedNutritionGoals(admin, { org: demo.id, clientId: lena.id, userId: coachUser.id, byStaff: true, activeFast: false, kcal: 1900, suggested: 1800 });
 }
 
 writeFileSync(".help-shots.json", JSON.stringify({ password, admin: { email: sa.email, secret: factor.totp.secret }, self: { email: jana.email }, demoOrg: demo.id }, null, 2));

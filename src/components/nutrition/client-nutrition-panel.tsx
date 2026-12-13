@@ -16,7 +16,7 @@ export async function ClientNutritionPanel({ clientId, canManage }: { clientId: 
   const supabase = await createClient();
   const now = await requestTime();
   const since = new Date(now - 6 * 86_400_000).toISOString().slice(0, 10);
-  const [{ data: assignments }, { data: plans }, { data: logs }, { data: water }, { data: settings }, { data: feedback }, { data: photos }] = await Promise.all([
+  const [{ data: assignments }, { data: plans }, { data: logs }, { data: water }, { data: settings }, { data: feedback }, { data: photos }, { count: pendingTargets }] = await Promise.all([
     supabase.from("nutrition_assignments").select("id, status, start_date, end_date, nutrition_plans(id, name)").eq("client_id", clientId).in("status", ["scheduled", "active"]),
     canManage
       ? supabase.from("nutrition_plans").select("id, name, is_template").is("archived_at", null).or(`client_id.is.null,client_id.eq.${clientId}`).order("is_template", { ascending: false }).order("name").limit(200)
@@ -27,6 +27,7 @@ export async function ClientNutritionPanel({ clientId, canManage }: { clientId: 
     supabase.from("nutrition_feedback").select("id, log_date, body").eq("client_id", clientId).order("created_at", { ascending: false }).limit(3),
     supabase.from("meal_photos").select("id, file_id, log_date, slot, coach_commented_at").eq("client_id", clientId).gte("log_date", since)
       .order("log_date", { ascending: false }).order("created_at", { ascending: false }).limit(30),
+    supabase.from("nutrition_target_suggestions").select("id", { count: "exact", head: true }).eq("client_id", clientId).eq("status", "pending"),
   ]);
   const openPhotos = (photos ?? []).filter((p) => !p.coach_commented_at).length;
   const byDay = new Map<string, { kcal: number; p: number; c: number; f: number; n: number; incomplete: boolean }>();
@@ -65,6 +66,11 @@ export async function ClientNutritionPanel({ clientId, canManage }: { clientId: 
           </ul>
         )}
         {canManage && !!plans?.length && <AssignNutritionForm clientId={clientId} plans={plans} defaultDate={today} />}
+
+        <div className="flex flex-wrap items-center gap-2" data-testid="panel-nutrition-targets">
+          <Link href={`/app/kunden/${clientId}/ernaehrungsziele`} className="text-sm text-gold underline-offset-2 hover:underline">{t("nutriGoals.coach.panelLink")}</Link>
+          {!!pendingTargets && <Badge tone="warning">{t("nutriGoals.coach.panelPending")}</Badge>}
+        </div>
 
         {(settings?.preferences || settings?.allergies) && (
           <dl className="space-y-1 text-sm">

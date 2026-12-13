@@ -186,6 +186,68 @@ export const helpDe: HelpTexts = {
         "Fehlen bei einem Lebensmittel Angaben wie Zucker oder Salz, steht ein Hinweis darunter.",
       ],
     },
+    "ziele-trainings-ruhetage": {
+      title: "Ziele für Trainings- und Ruhetage",
+      summary: "Leg andere Kalorien- und Makroziele für Trainings- und Ruhetage fest (Carb Cycling).",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Zahnrad.",
+        "Trag unter „Trainingstage“ deine Kalorien und Makros ein. Darunter siehst du, wie viele Kalorien sich aus den Makros ergeben.",
+        "Wähle bei „Geplante Trainingstage“ die Wochentage, an denen du normalerweise trainierst.",
+        "Öffne „Ruhetage (optional)“ und trag dort die Werte für trainingsfreie Tage ein, zum Beispiel weniger Kohlenhydrate.",
+        "Tippe auf „Ziele speichern“. Im Tagebuch steht jetzt über dem Kalorienring „Trainingstag“ oder „Ruhetag“ mit dem passenden Ziel.",
+      ],
+      tips: [
+        "Trägst du an einem anderen Tag ein Training ein, zählt dieser Tag automatisch als Trainingstag.",
+        "Leere Felder bei den Ruhetagen übernehmen den Wert vom Trainingstag.",
+        "Hat dein Coach dir einen Ernährungsplan mit Zielwerten freigegeben, gelten die Werte aus dem Plan.",
+      ],
+    },
+    "adaptives-kalorienziel": {
+      title: "Adaptives Kalorienziel",
+      summary: "Einmal pro Woche schlägt die App ein angepasstes Kalorienziel vor – aus dem, was du gegessen hast, und deinem Gewichtsverlauf.",
+      steps: [
+        "Öffne „Ernährung“, tippe auf das Zahnrad und setze den Haken bei „Wöchentlichen Vorschlag aktivieren“.",
+        "Wähle dein Ziel pro Woche, zum Beispiel „0,25 kg abnehmen“ oder „Gewicht halten“, und speichere.",
+        "Trag deine Mahlzeiten möglichst vollständig ein und wiege dich mehrmals pro Woche unter „Fortschritt“.",
+        "Jeden Montag erscheint im Tagebuch eine Karte mit dem Vorschlag, zum Beispiel „2.100 → 1.950 kcal pro Tag“, und den Zahlen, auf denen er beruht.",
+        "Tippe auf „Übernehmen“, gib mit „Anderen Wert übernehmen“ eine eigene Zahl ein oder verwirf den Vorschlag.",
+      ],
+      tips: [
+        "Für einen Vorschlag brauchst du in 14 Tagen mindestens 6 vollständig eingetragene Tage und in 3 Wochen mindestens 3 Gewichtseinträge.",
+        "Ein Vorschlag ändert dein Ziel höchstens um 250 kcal pro Woche und geht nie unter 1.200 kcal.",
+        "Bist du bei einem Coach, bestätigt dein Coach die Vorschläge. Du siehst dann den Hinweis, dass er den Vorschlag prüft.",
+      ],
+    },
+    "fastentimer": {
+      title: "Fastentimer",
+      summary: "Starte dein Intervallfasten mit einem Tipp und sieh, wie lange es noch dauert.",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Stoppuhr-Symbol.",
+        "Wähle dein Fastenziel, zum Beispiel 16:8 (16 Stunden fasten), oder trag eine eigene Dauer ein.",
+        "Tippe auf „Fasten starten“, wenn du deine letzte Mahlzeit beendet hast. Der Ring zeigt die vergangene Zeit, darunter Restzeit und Zielzeitpunkt.",
+        "Hast du vergessen zu starten, tippe auf „Startzeit ändern“ und trag die richtige Uhrzeit ein.",
+        "Tippe auf „Fasten beenden“, wenn du wieder isst. Im Verlauf siehst du jedes Fasten und ob du dein Ziel erreicht hast.",
+      ],
+      tips: [
+        "Läuft ein Fasten, siehst du den Timer auch direkt im Ernährungstagebuch.",
+        "Intervallfasten ist nicht für alle geeignet, etwa nicht in der Schwangerschaft, bei Diabetes oder Essstörungen. Sprich im Zweifel vorher mit deiner Ärztin oder deinem Arzt.",
+      ],
+    },
+    "supplements": {
+      title: "Supplement-Plan",
+      summary: "Leg deine Supplements nach Tageszeit an und hake ab, was du genommen hast.",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Kapsel-Symbol.",
+        "Tippe auf „Supplement hinzufügen“ und trag Name, Menge und Zeitpunkt ein, zum Beispiel „Kreatin, 5 g, nach dem Training“.",
+        "Wähle optional die Wochentage. Ohne Auswahl gilt das Supplement täglich.",
+        "Unter „Heute“ hakst du ab, was du genommen hast. Die Liste siehst du auch unten im Ernährungstagebuch.",
+        "Mit „Bearbeiten“ änderst oder pausierst du einen Eintrag, mit „Entfernen“ löschst du ihn.",
+      ],
+      tips: [
+        "Einträge mit „Vom Coach“ hat dein Coach angelegt. Du kannst sie abhaken, aber nicht ändern.",
+        "Nahrungsergänzungsmittel ersetzen keine ausgewogene Ernährung. Kläre die Einnahme bei Medikamenten oder Vorerkrankungen vorher ärztlich ab.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Mahlzeitenfotos",
       summary: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Betreute Kunden erhalten dazu Kommentare ihres Coaches.",
@@ -607,6 +669,23 @@ export const helpDe: HelpTexts = {
         "Dein Kunde sieht den Plan, kann ihn ins Tagebuch übernehmen und bekommt eine Einkaufsliste.",
       ],
       tips: ["Du kannst auch nur Zielwerte vorgeben, ganz ohne Mahlzeiten."],
+    },
+    "ernaehrungsziele-kunden": {
+      title: "Ernährungsziele, Fasten und Supplements beim Kunden",
+      summary: "Setz Ziele für Trainings- und Ruhetage, bestätige wöchentliche Kalorienvorschläge und leg einen Supplement-Plan an.",
+      steps: [
+        "Öffne den Kunden. Im Bereich Ernährung tippst du auf „Ziele, Fasten & Supplements“. Ein Hinweis „Vorschlag offen“ zeigt, dass eine Entscheidung ansteht.",
+        "Trag unter „Tagesziele“ Kalorien und Makros für Trainingstage ein, wähle die geplanten Trainingstage und öffne bei Bedarf „Ruhetage“ für eigene Werte.",
+        "Setz den Haken bei „Wöchentlichen Vorschlag aktivieren“ und wähle das Ziel pro Woche. Speichere mit „Ziele speichern“.",
+        "Montags erscheint rechts der Vorschlag mit Zufuhr, Gewichtstrend und geschätztem Verbrauch. Du erhältst dazu eine Benachrichtigung.",
+        "Tippe auf „Übernehmen“, übernimm einen anderen Wert oder verwirf den Vorschlag. Der Kunde wird benachrichtigt, wenn sich sein Ziel ändert.",
+        "Unter „Supplement-Plan“ legst du Einträge an, die der Kunde abhaken kann. Oben rechts siehst du die Einnahme der letzten 7 Tage, darüber die letzten Fasten.",
+      ],
+      tips: [
+        "Ein aktiver Ernährungsplan mit Zielwerten hat Vorrang vor diesen Tageszielen.",
+        "Ändern können Teammitglieder mit dem Recht „Ernährung verwalten“. Wer den Kunden nur sehen darf, sieht alles ohne Bearbeiten.",
+        "Vorschläge ändern das Ziel höchstens um 250 kcal pro Woche und gehen nie unter 1.200 kcal.",
+      ],
     },
     "mahlzeitenfotos-kommentieren": {
       title: "Mahlzeitenfotos kommentieren",
