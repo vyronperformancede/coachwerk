@@ -50,6 +50,7 @@ export const helpArticles = [
   { slug: "messwerte", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt"), appPaths: ["/kunde/fortschritt"] },
   { slug: "fortschrittsfotos", area: "selbst-tracker", group: "self-progress" },
   { slug: "fortschritt-teilen", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt/teilen"), appPaths: ["/kunde/fortschritt/teilen"] },
+  { slug: "jahresrueckblick", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/jahresrueckblick"), appPaths: ["/kunde/jahresrueckblick"] },
   { slug: "erfolge", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/erfolge"), appPaths: ["/kunde/erfolge"] },
   { slug: "gewohnheiten", area: "selbst-tracker", group: "self-daily", shot: mobile("self", "/kunde/gewohnheiten"), appPaths: ["/kunde/gewohnheiten"] },
   { slug: "cardio", area: "selbst-tracker", group: "self-daily", shot: mobile("self", "/kunde/aktivitaeten"), appPaths: ["/kunde/aktivitaeten"] },

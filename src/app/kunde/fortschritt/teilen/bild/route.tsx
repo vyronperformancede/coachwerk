@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
 import { ImageResponse } from "next/og";
 import QRCode from "qrcode";
@@ -10,29 +8,12 @@ import { intlTag } from "@/i18n/config";
 import type { MessageKey } from "@/i18n/translate";
 import { requireClient } from "@/server/auth";
 import { loadShareStats } from "@/server/share-card";
+import { loadShareAssets } from "@/server/share-assets";
 import { rateLimit } from "@/lib/rate-limit";
 import { SHARE_FORMATS, displayUrl, formatSigned, parseShareQuery, type ShareStat } from "@/lib/progress/share-card";
 
 const GOLD = brand.gold;
 const BG = brand.themeColor;
-
-/** Logo und Schrift einmal je Server-Instanz laden (Logo aus dem Branding-Paket, unverändert). */
-let assets: Promise<{ logo: string; fonts: { name: string; data: Buffer; weight: 400 | 800; style: "normal" }[] }> | null = null;
-function loadAssets() {
-  assets ??= (async () => {
-    const root = process.cwd();
-    const [logo, ...fonts] = await Promise.all([
-      readFile(path.join(root, "assets/brand/ai1/header-horizontal.png")),
-      ...(["latin-400", "latin-ext-400", "latin-800", "latin-ext-800"] as const).map((f) => readFile(path.join(root, `assets/fonts/inter-${f}-normal.woff`))),
-    ]);
-    return {
-      logo: `data:image/png;base64,${logo.toString("base64")}`,
-      fonts: fonts.map((data, i) => ({ name: i % 2 ? "InterExt" : "Inter", data, weight: (i < 2 ? 400 : 800) as 400 | 800, style: "normal" as const })),
-    };
-  })();
-  assets.catch(() => { assets = null; });
-  return assets;
-}
 
 /**
  * Fortschrittskarte als PNG (Story 9:16 oder Beitrag 1:1). Werte werden serverseitig aus den
@@ -45,7 +26,7 @@ export async function GET(request: NextRequest) {
   const { t, locale } = await getT();
   const [stats, { logo, fonts }] = await Promise.all([
     loadShareStats({ clientId, orgId: membership.organizationId, personal: membership.kind === "personal", period: q.period }),
-    loadAssets(),
+    loadShareAssets(),
   ]);
   const picked = q.s.filter((k) => stats.values[k] !== null);
   const valueText = (k: ShareStat) => {

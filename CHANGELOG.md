@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Jahresrückblick (2026-12-13)
+
+### Neu
+- „Jahresrückblick“ in der Kunden-App für Selbst-Tracker und betreute Kunden: das Trainingsjahr als Story- (9:16) oder Beitragskarte (1:1) zum Teilen
+- Bis zu sechs Werte: Trainings, Trainingsstunden, bewegtes Gewicht, neue Bestleistungen, längste Serie an Trainingswochen, aktive Tage, Gewohnheiten, Cardio-Einheiten und -Strecke, Ernährungstage, Check-ins, neue Abzeichen sowie die Lieblingsübung
+- Nichts ist vorausgewählt; kein Körpergewicht, keine Gesundheitswerte; optional Vorname sowie Link und QR-Code
+- Laufendes Jahr und Vorjahr wählbar; im Dezember und Januar Hinweis auf der Startseite
+- Hilfe-Artikel, Startseite, Funktionen und Funktionsvideo in Deutsch, Englisch und Türkisch
+- Sicherheit: Werte nur in der Datenbank aus den eigenen Einträgen (`year_in_review`, nur für die Person selbst), Migration `20261213004100_year_in_review.sql`, RLS-Tests
+
 ## [Unreleased] – Ernährungsziele, Fastentimer und Supplements (2026-12-13)
 
 ### Neu

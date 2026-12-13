@@ -297,6 +297,21 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Görsel yalnızca senin cihazında oluşturulur. Biz onu saklamayız."],
     },
+    jahresrueckblick: {
+      title: "Yıllık özet",
+      summary: "Antrenman yılın paylaşmak için bir hikâye kartı olarak – antrenmanlar, kişisel rekorlar ve favori egzersizinle.",
+      steps: [
+        "Aralık ve ocak aylarında ana sayfada „Yıllık özeti aç“a dokun ya da „İlerleme“ › „Yıllık özet“i aç.",
+        "Yılı ve formatı seç: hikâye veya gönderi.",
+        "Görünecek en fazla altı değer seç, örneğin antrenmanlar, kaldırılan ağırlık, kişisel rekorlar veya favori egzersiz. Hiçbir şey önceden seçili değildir.",
+        "İsteğe bağlı: adını, bağlantıyı ve QR kodunu göster.",
+        "„Paylaş“a veya „İndir“e dokun.",
+      ],
+      tips: [
+        "Vücut ağırlığı ve sağlık değerleri bilerek dahil edilmez.",
+        "Görsel yalnızca senin için oluşturulur. Biz onu saklamayız.",
+      ],
+    },
     erfolge: {
       title: "Başarılar ve rozetler",
       summary: "Antrenmanlar, seriler, kişisel rekorlar, alışkanlıklar, kardiyo, check-in'ler ve beslenme için rozet topla.",

@@ -301,6 +301,21 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Das Bild entsteht nur auf deinem Gerät. Wir speichern es nicht."],
     },
+    jahresrueckblick: {
+      title: "Jahresrückblick",
+      summary: "Dein Trainingsjahr als Story-Karte zum Teilen – mit Trainings, Bestleistungen und deiner Lieblingsübung.",
+      steps: [
+        "Tippe im Dezember und Januar auf der Startseite auf „Jahresrückblick ansehen“ oder öffne „Fortschritt“ › „Jahresrückblick“.",
+        "Wähle das Jahr und das Format: Story oder Beitrag.",
+        "Wähle bis zu sechs Werte, zum Beispiel Trainings, bewegtes Gewicht, Bestleistungen oder Lieblingsübung. Nichts ist vorausgewählt.",
+        "Optional: Vornamen sowie Link und QR-Code zeigen.",
+        "Tippe auf „Teilen“ oder „Herunterladen“.",
+      ],
+      tips: [
+        "Körpergewicht und Gesundheitswerte sind bewusst nicht dabei.",
+        "Das Bild wird nur für dich erstellt. Wir speichern es nicht.",
+      ],
+    },
     erfolge: {
       title: "Erfolge und Abzeichen",
       summary: "Sammle Abzeichen für Trainings, Serien, Bestleistungen, Gewohnheiten, Cardio, Check-ins und Ernährung.",
