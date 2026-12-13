@@ -2,6 +2,7 @@
 
 import { useActionState, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -38,10 +39,15 @@ function ErrorText({ error }: { error?: string }) {
 export interface PackageValues {
   id: string; name: string; description: string | null; billing: Billing; price_cents: number | null; currency: string; duration_months: number | null;
   min_term_months: number; notice_days: number; trial_days: number; auto_renew: boolean; renewal_months: number | null; services: string[];
-  max_clients: number | null; template_id: string | null; is_active: boolean;
+  max_clients: number | null; template_id: string | null; is_active: boolean; online_booking?: boolean;
 }
 
-export function PackageForm({ pkg, templates, currency }: { pkg?: PackageValues; templates: { id: string; name: string }[]; currency: string }) {
+/** Stand der Voraussetzungen für „Jetzt buchen“ (Stripe-Konto verbunden, Paket auf der veröffentlichten Website). */
+export interface BookingReadiness { connect: boolean; onSite: boolean }
+
+export function PackageForm({ pkg, templates, currency, booking }: {
+  pkg?: PackageValues; templates: { id: string; name: string }[]; currency: string; booking?: BookingReadiness;
+}) {
   const { t } = useT();
   const [state, action, pending] = useActionState(savePackageAction, initialState);
   const err = useFieldError(state.fieldErrors);
@@ -86,6 +92,20 @@ export function PackageForm({ pkg, templates, currency }: { pkg?: PackageValues;
         )}</Field>
       </div>
       <Checkbox name="isActive" defaultChecked={pkg?.is_active ?? true} label={t("contracts.packages.fields.isActive")} />
+      <div className="space-y-2 rounded-lg border border-line p-3">
+        <Checkbox name="onlineBooking" defaultChecked={pkg?.online_booking ?? false} label={t("packageBooking.coach.toggle")} />
+        <p className="text-xs text-fg-3">{t("packageBooking.coach.toggleHint")}</p>
+        {booking && (
+          <ul className="space-y-1 text-xs">
+            <li className={booking.connect ? "text-success" : "text-warning"}>
+              {booking.connect ? t("packageBooking.coach.connectOk") : <>{t("packageBooking.coach.connectMissing")} <Link href="/app/zahlungen/einstellungen" className="text-gold underline">{t("packageBooking.coach.connectLink")}</Link></>}
+            </li>
+            <li className={booking.onSite ? "text-success" : "text-warning"}>
+              {booking.onSite ? t("packageBooking.coach.siteOk") : <>{t("packageBooking.coach.siteMissing")} <Link href="/app/website" className="text-gold underline">{t("packageBooking.coach.siteLink")}</Link></>}
+            </li>
+          </ul>
+        )}
+      </div>
       <div className="flex items-center justify-end gap-3">
         <Saved state={state} />
         <Button type="submit" loading={pending}>{pkg ? t("common.save") : t("common.create")}</Button>
