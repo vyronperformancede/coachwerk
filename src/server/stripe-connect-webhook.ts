@@ -51,7 +51,12 @@ export async function handleConnectEvent(event: Stripe.Event): Promise<{ status:
         if (s.metadata?.package_booking_id) { result = await provisionFromSession(s, event.account); break; }
         if (s.payment_status !== "paid") break;
         const p = await paymentForAccount(db, event.account, { session: s.id });
-        if (!p || !["open", "failed"].includes(p.status) || s.amount_total !== p.amount_cents) break;
+        if (!p || s.amount_total !== p.amount_cents) break;
+        // Bezahlter Termin, dessen Reservierung schon abgelaufen ist (z. B. verzögerte Zahlart): trotzdem verbuchen –
+        // die Datenbank stellt den Termin wieder her oder weist das Team auf die nötige Erstattung hin.
+        const lateAppointment = p.status === "void"
+          && Boolean((await db.from("appointments").select("id").eq("payment_id", p.id).limit(1)).data?.length);
+        if (!["open", "failed"].includes(p.status) && !lateAppointment) break;
         await db.from("coaching_payments").update({
           status: "paid", method: "stripe", paid_at: new Date(event.created * 1000).toISOString(), stripe_payment_intent_id: idOf(s.payment_intent),
           checkout_url: null, checkout_expires_at: null,

@@ -777,6 +777,20 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["With the Business plan, the AI assistant helps you with a draft."],
     },
+    diktieren: {
+      title: "Dictate feedback",
+      summary: "Speak your check-in feedback instead of typing it.",
+      steps: [
+        "Owners turn on dictation under “Settings” → “Dictation (speech input)”: on the device only or via the browser's speech service.",
+        "Open a check-in and tap the microphone next to the feedback field.",
+        "Read the privacy notice and confirm it the first time.",
+        "Speak your feedback. The text appears in the field and you can still edit it.",
+      ],
+      tips: [
+        "“On this device only” sends no audio to third parties, but only works in browsers that offer it (for example current Chrome).",
+        "Avoid mentioning health data while dictating when the browser's speech service is used.",
+      ],
+    },
     "ki-assistent": {
       title: "AI assistant for check-ins",
       summary: "In the Business plan, the AI summarises a check-in and writes a draft reply.",
@@ -890,6 +904,7 @@ export const helpEn: HelpTexts = {
         "If a type can be booked online, clients can book free slots themselves.",
         "Later, mark whether the appointment took place.",
       ],
+      tips: ["Once online payments are enabled for your account, you can give an appointment type a price. Clients then pay right when booking."],
     },
     "vertraege-und-pakete": {
       title: "Packages and contracts",
@@ -911,6 +926,21 @@ export const helpEn: HelpTexts = {
         "Record the payment, for example by bank transfer, cash or PayPal.",
         "Create the invoice. It gets a running number automatically.",
         "Set sender and bank details for invoices under “Payment settings”.",
+      ],
+      tips: ["For your tax advisor, export invoices under “Export (DATEV/CSV)”."],
+    },
+    rechnungsexport: {
+      title: "Export invoices (DATEV and CSV)",
+      summary: "Hand your invoices for a month or year to your tax advisor or bookkeeper.",
+      steps: [
+        "Open “Payments” and tap “Export (DATEV/CSV)”.",
+        "Choose a month or fiscal year and the format: DATEV booking batch or a simple CSV list.",
+        "For DATEV, enter your consultant and client number once. Chart and accounts are prefilled for SKR03 and SKR04.",
+        "Download the file and pass it on to your tax advisor.",
+      ],
+      tips: [
+        "Voided invoices appear as a reversal entry so your books stay correct.",
+        "Have your tax advisor check the accounts once before you send the first export.",
       ],
     },
     kurse: {
@@ -1011,6 +1041,7 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Support”.",
         "Create a new ticket and describe your question.",
+        "If needed, attach up to five images or PDFs, for example a screenshot of the error.",
         "You get a message as soon as we reply.",
       ],
       tips: ["Please don't send us your clients' health data in a ticket."],
@@ -1116,6 +1147,7 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Support”. Tickets waiting for a reply are marked.",
         "Open a ticket, reply and close it when everything is solved.",
+        "Open attachments in a ticket with one click. They load briefly through a protected link.",
         "Under “Contact requests” you see messages from the contact form.",
         "Delete finished requests regularly.",
       ],

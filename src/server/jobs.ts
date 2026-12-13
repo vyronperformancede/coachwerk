@@ -19,6 +19,8 @@ export async function runScheduledJobs() {
     try { result[name] = await fn(); } catch { result[name] = "error"; }
   };
   await step("checkins", async () => (await db.rpc("generate_due_checkins")).error ? "error" : "ok");
+  // Bezahlte Termine: nicht bezahlte Reservierungen (35 Minuten) freigeben, offene Forderung stornieren
+  await step("unpaidAppointments", async () => { const r = await db.rpc("release_unpaid_appointments", { p_limit: 200 }); return r.error ? "error" : r.data; });
   await step("contracts", async () => (await db.rpc("process_contract_lifecycle")).error ? "error" : "ok");
   await step("reportDrafts", async () => { const r = await db.rpc("generate_report_drafts"); return r.error ? "error" : r.data; });
   await step("enqueued", async () => { const r = await db.rpc("enqueue_automation_runs"); return r.error ? "error" : r.data; });
@@ -53,6 +55,14 @@ export async function runScheduledJobs() {
     if (error) return "error";
     const paths = (data ?? []).map((m) => m.path);
     for (let i = 0; i < paths.length; i += 100) await db.storage.from("community-media").remove(paths.slice(i, i + 100));
+    return paths.length;
+  });
+  await step("supportAttachments", async () => {
+    // Anhänge gelöschter Support-Tickets und abgebrochene Uploads entfernen
+    const { data, error } = await db.rpc("claim_stale_support_attachments", { p_limit: 500 });
+    if (error) return "error";
+    const paths = (data ?? []).map((a) => a.path);
+    for (let i = 0; i < paths.length; i += 100) await db.storage.from("support-files").remove(paths.slice(i, i + 100));
     return paths.length;
   });
   // Für den Systemstatus im Super-Admin-Bereich (nur Zeitpunkt und Schrittstatus, keine Inhalte)

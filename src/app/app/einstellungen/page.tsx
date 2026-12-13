@@ -16,6 +16,8 @@ import { OrgLabImportForm } from "@/components/health/lab-ai-forms";
 import { Badge } from "@/components/ui/feedback";
 import { MfaPanel, OnboardingFormSettings, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { DictationSettingsForm } from "@/components/dictation/dictation-settings-form";
+import { loadDictationMode } from "@/server/dictation";
 
 export const generateMetadata = () => pageMetadata("settings");
 
@@ -110,6 +112,12 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
             <p className="text-sm text-fg-2">{t("health.ai.settingsNotes")}</p>
             {permissions.has("organization.manage") && <OrgLabImportForm enabled={labAiEnabled} />}
           </CardBody>
+        </Card>
+      )}
+      {org && (
+        <Card id="diktat">
+          <CardHeader title={t("bizTools.dictation.settingsTitle")} description={t("bizTools.dictation.settingsText")} />
+          <CardBody><DictationSettingsForm mode={await loadDictationMode(membership.organizationId)} /></CardBody>
         </Card>
       )}
       <Card>

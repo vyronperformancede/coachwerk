@@ -28,8 +28,8 @@ const LOCALES = ["de", "en", "tr"];
 
 // Registry ohne TypeScript-Build lesen: Einträge per Regex aus der Quelldatei
 const src = readFileSync("src/content/help/registry.ts", "utf8");
-const articles = [...src.matchAll(/\{ slug: "([^"]+)", area: "([^"]+)", group: "[^"]+"(?:, shot: (mobile|desktop)\("([^"]+)", "([^"]+)"\))?/g)]
-  .map(([, slug, area, device, as, path]) => ({ slug, area, shot: device ? { device, as, path } : null }));
+const articles = [...src.matchAll(/\{ slug: "([^"]+)", area: "([^"]+)", group: "[^"]+"(?:, shot: (mobile|desktop)\("([^"]+)", "([^"]+)"(?:, "([^"]+)")?\))?/g)]
+  .map(([, slug, area, device, as, path, focus]) => ({ slug, area, shot: device ? { device, as, path, focus } : null }));
 
 function base32(s) { const a = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; let bits = ""; for (const c of s.replace(/=+$/, "").toUpperCase()) bits += a.indexOf(c).toString(2).padStart(5, "0"); const out = []; for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2)); return Buffer.from(out); }
 function totp(secret) { const ctr = Buffer.alloc(8); ctr.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000))); const h = createHmac("sha1", base32(secret)).update(ctr).digest(); const o = h[h.length - 1] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1_000_000).padStart(6, "0"); }
@@ -102,11 +102,9 @@ if (!pdfOnly) {
       await localizeSupplements(admin, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
-        // „#focus=<testid>“ am Pfad: Element vor der Aufnahme in den sichtbaren Bereich scrollen
-        const [shotPath, focus] = fill(a.shot.path).split("#focus=");
-        await page.goto(shotPath);
+        await page.goto(fill(a.shot.path));
         await settle(page);
-        if (focus) { await page.getByTestId(focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(400); }
+        if (a.shot.focus) { await page.locator(a.shot.focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(300); }
         const png = await page.screenshot({ animations: "disabled", caret: "hide" });
         const out = `public/hilfe/${locale}/${a.slug}.webp`;
         writeFileSync(out, await sharp(png).webp({ quality: device === "mobile" ? 72 : 78 }).toBuffer());

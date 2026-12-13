@@ -3,6 +3,7 @@ import type { Messages } from "./de";
 import { trExt } from "./ext/tr";
 import { trCalculators } from "./calculators/tr";
 import { trWorkspace } from "./workspace/tr";
+import { trBizTools } from "./biz/tr";
 import { trAchievements } from "./achievements/tr";
 import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
@@ -15,6 +16,7 @@ export const tr: Messages = {
   ...trExt,
   calculators: trCalculators,
   workspace: trWorkspace,
+  bizTools: trBizTools,
   achievements: trAchievements,
   loyalty: trLoyalty,
   nutriGoals: trNutriGoals,
@@ -2101,6 +2103,8 @@ export const tr: Messages = {
         review_published: "Profil kartında yeni bir değerlendirme yayınlandı.",
         review_report_kept: "Bildirimin kontrol edildi: değerlendirme görünür kalıyor.",
         package_booked: "{name}, “{package}” paketini çevrimiçi rezerve edip ödedi.",
+        appointment_paid: "{name}, {date} tarihli randevunun ödemesini yaptı – randevu onaylandı.",
+        appointment_paid_late: "{name} kişisinin {date} tarihli randevu ödemesi rezervasyon süresi dolduktan sonra geldi ve saat dolu. Lütfen iade edin veya yeni bir saat belirleyin.",
         course_purchase: "“{course}” için satın alma talebi: lütfen ödemeyi kontrol et veya bir ödeme bağlantısı gönder.",
         checkin_due: "{name} kişisinin check-in'i bugün.",
         checkin_overdue: "{name} kişisinin check-in'i {date} tarihinden beri gecikmiş.",
@@ -2550,15 +2554,15 @@ export const tr: Messages = {
         training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 8 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi" },
         tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Devam eden antrenmana egzersiz ekle veya çıkar|Sonradan senkronizasyonla çevrimdışı kayıt – başlatılan antrenmana her zaman devam edilebilir|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok" },
         nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Şablon kütüphanesinden 4 hazır beslenme planı (ör. yağ kaybı, kas gelişimi, vejetaryen)|Hafta şeridi, kalori halkası, tek dokunuşla ekleme ve „1 yemek kaşığı“ ya da „1 dilim“ gibi porsiyonlarla besin günlüğü|Yazarken temel besin veritabanı (Alman BLS 4.0) ve Almanya ile Türkiye’den yaklaşık 240.000 markalı ürün|iPhone’da da çalışan barkod tarayıcı|Ortalama, makro dağılımı, lif, şeker, tuz ve su içeren haftalık değerlendirme|Besin değeri hesaplamalı kendi besinlerin ve tariflerin, alışveriş listesi|Kalori ve kilo gösterimi danışanlar için kapatılabilir|Besin günlüğü, su, alışveriş listesi|Öğün fotoğrafları: Danışanlar tabaklarını fotoğraflar, sen doğrudan fotoğrafa yorum yaparsın|Beslenme planı olmadan da antrenman ve dinlenme günleri için ayrı hedefler (karbonhidrat döngüsü)|Uyarlanabilir kalori hedefi: alım ve kilo eğiliminden haftalık öneri – bir şey değişmeden önce sen onaylarsın|Geçmişli aralıklı oruç zamanlayıcısı ve işaretlenebilir takviye planı, alım düzeni koç tarafından görülebilir" },
-        checkins: { title: "Check-in'ler", items: "Ölçekler, sorular, fotoğraflar ve eklerle özel formlar|Sabit aralıklar, hatırlatmalar ve gecikme bildirimleri|Önceki check-in'lerle karşılaştırma|Yazılı, sesli ve video geri bildirim|Yapay zekâ asistanı geri bildirim taslağı yazar, sen kontrol edip gönderirsin (Business, yalnızca danışanın onayıyla)" },
+        checkins: { title: "Check-in'ler", items: "Ölçekler, sorular, fotoğraflar ve eklerle özel formlar|Sabit aralıklar, hatırlatmalar ve gecikme bildirimleri|Önceki check-in'lerle karşılaştırma|Yazılı, sesli ve video geri bildirim|Yapay zekâ asistanı geri bildirim taslağı yazar, sen kontrol edip gönderirsin (Business, yalnızca danışanın onayıyla)|Geri bildirimi yazmak yerine sesle gir – kapatılabilir, istenirse yalnızca cihazda" },
         progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet|Danışanlar ilerlemelerini görsel olarak paylaşır (hikâye veya gönderi) – yalnızca kendi seçtikleri|Antrenmanlar, seriler, kişisel rekorlar ve alışkanlıklar için rozetler – sıralama tablosu yok|Danışanlar ve kendi takibini yapanlar için paylaşılabilir hikâye kartı olarak yıllık özet|Ruh hâli, enerji ve uyku için tek dokunuşla günlük sorgu, 14 günlük gidişat ve art arda kötü günlerde uyarı" },
         communication: { title: "İletişim ve randevular", items: "Görseller, sesli mesajlar ve dosyalarla birebir ve grup sohbetleri|Tüm danışanlara veya bir gruba toplu mesajlar, zamanlanmış da olabilir|Fotoğraf, video, anket ve moderasyonlu topluluk|Hazır metinler, hoş geldin ve uzakta mesajları|Müsaitlik, online rezervasyon ve ICS dışa aktarma|Uygulamada, e-postayla ve push ile bildirimler" },
-        business: { title: "İşletme", items: "Başvuru formları, potansiyel danışan süreci ve tavsiye kodları|Dijital onaylı koçluk paketleri ve sözleşmeler|Alacaklar, faturalar ve ödeme genel bakışı|Kendi koç web sitende „Hemen rezervasyon yap“: ödeme doğrudan kendi Stripe hesabına, danışan, sözleşme ve davet otomatik oluşur|Otomasyonlar, istatistikler ve raporlar|Otomasyon olarak doğum günü ve yıl dönümü tebrikleri|Başarı hikâyeleri: danışanlar kendileri yazar ve onay verir, sen koç web siten için yayınlarsın" },
-        team: { title: "Ekip ve platform", items: "Roller ve ayrıntılı yetkiler|Okundu onaylı belge kütüphanesi|Yüklenebilir web uygulaması olarak danışan uygulaması|Almanca, İngilizce ve Türkçe, metrik ve İngiliz birimleri" },
+        business: { title: "İşletme", items: "Başvuru formları, potansiyel danışan süreci ve tavsiye kodları|Dijital onaylı koçluk paketleri ve sözleşmeler|Alacaklar, faturalar ve ödeme genel bakışı|Kendi koç web sitende „Hemen rezervasyon yap“: ödeme doğrudan kendi Stripe hesabına, danışan, sözleşme ve davet otomatik oluşur|Otomasyonlar, istatistikler ve raporlar|Ay veya mali yıl bazında fatura dışa aktarımı: mali müşavir için DATEV kayıt paketi (SKR03/SKR04) ve CSV listesi|Otomasyon olarak doğum günü ve yıl dönümü tebrikleri|Başarı hikâyeleri: danışanlar kendileri yazar ve onay verir, sen koç web siten için yayınlarsın" },
+        team: { title: "Ekip ve platform", items: "Roller ve ayrıntılı yetkiler|Okundu onaylı belge kütüphanesi|Yüklenebilir web uygulaması olarak danışan uygulaması|Almanca, İngilizce ve Türkçe, metrik ve İngiliz birimleri|Ekran görüntüsü ve PDF ekli destek talepleri" },
         selfTracking: { title: "Kendi takibini yapanlar için", items: "Antrenman, ölçümler, alışkanlıklar ve kardiyo – koç olmadan|Barkod tarayıcılı ve haftalık değerlendirmeli besin günlüğü (Plus ve üzeri)|İlerleme fotoğrafları, raporlar ve paylaşılabilir ilerleme kartları|Koç bul ve iletişime geç (Premium) – verilerin yalnızca onayınla taşınır|Kayıt gerektirmeyen ücretsiz kalori ihtiyacı, makro ve vücut yağı hesaplayıcıları|Antrenman ve dinlenme günü hedefleri, uyarlanabilir kalori hedefi, oruç zamanlayıcısı ve takviye planı (Plus'tan itibaren)" },
         privacy: { title: "Gizlilik ve güvenlik", items: "Veritabanı düzeyinde müşteri izolasyonu|İki adımlı giriş, gizli dosya depolama, kısa ömürlü indirme bağlantıları|Veri dışa aktarma ve silme talepleri|Ödeme servislerinde, e-posta konularında veya push bildirimlerinde sağlık verisi yok" },
       },
-      inProgress: "Geliştiriliyor: koçun kendi Stripe hesabı üzerinden online ödemeler (hukuki inceleme sonrası), Google ve Outlook ile takvim senkronizasyonu.",
+      inProgress: "Geliştiriliyor: paketler ve ücretli randevular için koçun kendi Stripe hesabı üzerinden online ödemeler (hukuki inceleme sonrası), Google ve Outlook ile takvim senkronizasyonu.",
     },
     audiencePages: {
       faqTitle: "Sıkça sorulan sorular",
@@ -2867,6 +2871,8 @@ export const tr: Messages = {
       mealPhotos: { title: "Öğün fotoğrafları", text: "Danışanlar beslenme günlüğünde tabaklarını fotoğraflar, sen doğrudan fotoğrafa yorum yaparsın – gizli saklanır." },
       nutritionGoals: { title: "Uyarlanabilir beslenme hedefleri", text: "Antrenman ve dinlenme günleri için ayrı hedefler, alım ve kilo eğiliminden onayladığın haftalık kalori önerisi, ayrıca oruç zamanlayıcısı ve takviye planı." },
       booking: { title: "Paketleri doğrudan sat", text: "Koç web sitende „Hemen rezervasyon yap“: adaylar doğrudan sana öder, danışan, sözleşme ve hesap otomatik oluşur." },
+      invoiceExport: { title: "DATEV dışa aktarımı", text: "Bir ayın veya yılın faturalarını DATEV kayıt paketi ya da CSV listesi olarak indir – mali müşavir için hazır." },
+      dictation: { title: "Geri bildirimi sesle yaz", text: "Check-in geri bildirimini yazmak yerine söyle. Kapatılabilir, istenirse yalnızca cihazda, ses kaydedilmez." },
       privacy: { title: "Tasarımdan gizlilik", text: "Veritabanı düzeyinde müşteri izolasyonu, yetki yönetimi ve AB barındırmaya hazır mimari." },
       communication: { title: "Toplu mesajlar ve topluluk", text: "Tüm danışanlara veya bir gruba tek mesaj – hemen ya da planlı. Toplulukta herkes fotoğraf ve video paylaşır." },
       loyalty: { title: "Danışan bağlılığı", text: "Web siten için başarı hikâyeleri, otomatik doğum günü ve yıl dönümü tebrikleri ve danışanlarının günlük durumu tek bakışta." },
@@ -2943,6 +2949,7 @@ export const tr: Messages = {
     exercise: "Egzersiz",
     cycle: "Döngü",
     paymentSettings: "Ödeme ayarları",
+    invoiceExport: "Fatura dışa aktarımı (DATEV/CSV)",
     payment: "Ödeme",
     website: "Web sitesi",
     webhook: "Webhook",

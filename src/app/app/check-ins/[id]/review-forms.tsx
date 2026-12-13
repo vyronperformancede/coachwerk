@@ -11,19 +11,25 @@ import { FormError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { uploadFile } from "@/lib/files/upload-client";
 import { addCheckinFeedbackAction, addMediaFeedbackAction, createTaskFromCheckinAction } from "../actions";
+import { DictationButton } from "@/components/dictation/dictation-button";
+import type { DictationMode } from "@/lib/dictation";
 
-export function FeedbackComposer({ checkinId, clientId }: { checkinId: string; clientId: string }) {
+export function FeedbackComposer({ checkinId, clientId, dictation = "off" }: { checkinId: string; clientId: string; dictation?: DictationMode }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(addCheckinFeedbackAction, initialState);
   const ref = useRef<HTMLFormElement>(null);
+  const body = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { if (state.ok) ref.current?.reset(); }, [state]);
   return (
     <div className="space-y-4 border-t border-line pt-4">
       <form ref={ref} action={action} className="space-y-2">
         <input type="hidden" name="checkinId" value={checkinId} />
         <FormError error={state.error} />
-        <Field label={t("checkins.review.writeFeedback")}>{(p) => <Textarea {...p} name="body" rows={4} maxLength={8000} required />}</Field>
-        <div className="flex justify-end"><Button type="submit" loading={pending}>{t("checkins.review.send")}</Button></div>
+        <Field label={t("checkins.review.writeFeedback")}>{(p) => <Textarea {...p} ref={body} name="body" rows={4} maxLength={8000} required />}</Field>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <DictationButton target={body} mode={dictation} />
+          <Button type="submit" loading={pending} className="ml-auto">{t("checkins.review.send")}</Button>
+        </div>
       </form>
       <AudioRecorder checkinId={checkinId} clientId={clientId} />
       <VideoUpload checkinId={checkinId} clientId={clientId} />
