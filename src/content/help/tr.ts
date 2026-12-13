@@ -930,6 +930,7 @@ export const helpTr: HelpTexts = {
         "„Günlük“ altında neyin ne zaman olduğunu görürsün.",
         "Doğum günü ve koçluk yıl dönümü için hazır şablonlar da var. „Başarı hikâyesi iste“ eylemi otomatik olarak danışan yorumu ister.",
       ],
+      tips: ["Şablonların değiştirilmemiş varsayılan metinleri otomatik olarak danışanının dilinde gönderilir (Almanca, İngilizce veya Türkçe). Kendi metinlerin yazdığın gibi gönderilir."],
     },
     kalender: {
       title: "Takvim ve randevular",

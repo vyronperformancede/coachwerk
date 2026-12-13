@@ -142,7 +142,7 @@ export function AutomationForm({ initial, groups = [] }: { initial: AutomationVa
               </div>
               <div className="mt-2 space-y-3">
                 {(s.type === "message_client" || s.type === "email_client") && (
-                  <Field label={t("automations.actions.template")} hint={t("automations.actions.placeholders")}>{(p) => (
+                  <Field label={t("automations.actions.template")} hint={<>{t("automations.actions.placeholders")}<br />{t("automations.actions.languageHint")}</>}>{(p) => (
                     <Textarea {...p} rows={3} required maxLength={2000} value={s.template ?? ""} onChange={(e) => update(i, { template: e.target.value })} />
                   )}</Field>
                 )}

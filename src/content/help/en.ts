@@ -930,6 +930,7 @@ export const helpEn: HelpTexts = {
         "Under “Log” you see what happened and when.",
         "Ready-made templates also exist for birthdays and coaching anniversaries. The “Ask for a success story” action asks for a client testimonial automatically.",
       ],
+      tips: ["Unchanged default texts of the templates are sent automatically in your client's language (German, English or Turkish). Your own texts are sent exactly as you write them."],
     },
     kalender: {
       title: "Calendar and appointments",

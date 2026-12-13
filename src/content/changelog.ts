@@ -15,6 +15,7 @@ const de: Release[] = [
     "Mengen mit Komma (z. B. 7,5 g) werden überall richtig gespeichert.",
     "Fortgesetzte Trainings werden zuverlässig gespeichert.",
     "Selbst-Tracker kündigen ihr Abo direkt über die Kündigungsseite und bekommen sofort eine Bestätigung per E-Mail.",
+    "Übungsnamen und automatische Nachrichten erscheinen auf Englisch und Türkisch – Nachrichten in der Sprache des Kunden.",
   ] },
   { date: "2026-12-13", title: "Kunden binden", items: [
     "Erfolgsgeschichten deiner Kunden auf deiner Coach-Website.",
@@ -90,6 +91,7 @@ const en: Release[] = [
     "Amounts with decimals (e.g. 7.5 g) are saved correctly everywhere.",
     "Resumed workouts are saved reliably.",
     "Self-trackers cancel their subscription directly via the cancellation page and get an email confirmation right away.",
+    "Exercise names and automatic messages appear in English and Turkish – messages in the client's language.",
   ] },
   { date: "2026-12-13", title: "Client retention", items: [
     "Your clients' success stories on your coach website.",
@@ -165,6 +167,7 @@ const tr: Release[] = [
     "Ondalıklı miktarlar (ör. 7,5 g) her yerde doğru kaydedilir.",
     "Devam ettirilen antrenmanlar güvenilir şekilde kaydedilir.",
     "Kendi takibini yapanlar aboneliklerini doğrudan iptal sayfasından iptal eder ve hemen e-posta ile onay alır.",
+    "Egzersiz adları ve otomatik mesajlar İngilizce ve Türkçe görünür – mesajlar danışanın dilinde.",
   ] },
   { date: "2026-12-13", title: "Danışan bağlılığı", items: [
     "Danışanlarının başarı hikâyeleri koç web sitende.",

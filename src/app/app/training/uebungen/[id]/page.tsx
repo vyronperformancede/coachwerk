@@ -15,6 +15,7 @@ import { addExerciseAlternativeAction, archiveExerciseAction, deleteExerciseVide
 import { ExerciseVideoManager } from "@/components/training/exercise-video-manager";
 import { ExerciseAlternatives } from "@/components/training/exercise-alternatives";
 import { pageMetadata } from "@/lib/page-meta";
+import { exerciseName } from "@/lib/exercise-name";
 
 export const generateMetadata = () => pageMetadata("exercise");
 
@@ -40,16 +41,16 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
   const { data: altPairs } = await supabase.from("exercise_alternatives").select("id, exercise_id, alternative_id")
     .eq("organization_id", membership.organizationId).or(`exercise_id.eq.${e.id},alternative_id.eq.${e.id}`).limit(40);
   const altIds = [...new Set((altPairs ?? []).map((p) => (p.exercise_id === e.id ? p.alternative_id : p.exercise_id)))];
-  const { data: altEx } = altIds.length ? await supabase.from("exercises").select("id, name_de").in("id", altIds) : { data: [] as { id: string; name_de: string }[] };
+  const { data: altEx } = altIds.length ? await supabase.from("exercises").select("id, name_de, name_en").in("id", altIds) : { data: [] as { id: string; name_de: string; name_en: string | null }[] };
   const alternatives = (altPairs ?? []).map((p) => {
     const other = p.exercise_id === e.id ? p.alternative_id : p.exercise_id;
-    return { id: p.id, exerciseId: other, name: altEx?.find((x) => x.id === other)?.name_de ?? "–" };
+    return { id: p.id, exerciseId: other, name: exerciseName(altEx?.find((x) => x.id === other), locale) };
   }).filter((a, i, arr) => arr.findIndex((b) => b.exerciseId === a.exerciseId) === i).sort((a, b) => a.name.localeCompare(b.name));
   const canManage = permissions.has("exercises.manage");
 
   const { data: similar } = await supabase
     .from("exercises")
-    .select("id, name_de")
+    .select("id, name_de, name_en")
     .eq("primary_muscle", e.primary_muscle)
     .neq("id", e.id)
     .is("archived_at", null)
@@ -68,8 +69,8 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
     <div className="mx-auto max-w-3xl space-y-4">
       {sp.saved && <Alert tone="success">{t("training.exerciseSaved")}</Alert>}
       <PageHeader
-        title={e.name_de}
-        description={e.name_en ?? undefined}
+        title={exerciseName(e, locale)}
+        description={(locale === "de" ? e.name_en : e.name_en ? e.name_de : null) ?? undefined}
         actions={isCustom && permissions.has("exercises.manage") && (
           <>
             <Link href={`/app/training/uebungen/${e.id}?edit=1`} className="inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-sm hover:border-gold">{t("common.edit")}</Link>
@@ -94,7 +95,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
       {muscleImage && (
         <Card><CardHeader title={t("training.muscleImageTitle")} /><CardBody className="space-y-3">
           {/* eslint-disable-next-line @next/next/no-img-element -- statisches, bereits optimiertes WebP */}
-          <img src={muscleImage} alt={t("training.muscleImageAlt", { name: e.name_de })} width={720} height={900} loading="lazy"
+          <img src={muscleImage} alt={t("training.muscleImageAlt", { name: exerciseName(e, locale) })} width={720} height={900} loading="lazy"
             className="mx-auto h-auto w-full max-w-sm rounded-lg border border-line" />
           <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-fg-3">
             <span className="inline-flex items-center gap-1"><Download className="size-4" aria-hidden />{t("training.muscleImageDownload")}:</span>
@@ -114,7 +115,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
       {(canManage || ownVideo) && (
         <Card id="uebungsvideo" className="scroll-mt-4"><CardHeader title={t("trainingTools.video.title")} /><CardBody>
           {canManage
-            ? <ExerciseVideoManager exerciseId={e.id} exerciseName={e.name_de} video={ownVideo ? { id: ownVideo.id } : null} isLibrary={!isCustom} deleteAction={deleteExerciseVideoAction} />
+            ? <ExerciseVideoManager exerciseId={e.id} exerciseName={exerciseName(e, locale)} video={ownVideo ? { id: ownVideo.id } : null} isLibrary={!isCustom} deleteAction={deleteExerciseVideoAction} />
             : ownVideo && <video src={`/api/exercise-videos/${ownVideo.id}`} controls playsInline preload="metadata" className="aspect-video w-full rounded-lg border border-line bg-black" />}
         </CardBody></Card>
       )}
@@ -136,7 +137,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
       {!!similar?.length && (
         <Card><CardHeader title={t("training.similar")} /><CardBody>
           <ul className="grid gap-1 sm:grid-cols-2">
-            {similar.map((s) => <li key={s.id}><Link href={`/app/training/uebungen/${s.id}`} className="inline-flex min-h-11 items-center text-fg-2 hover:text-gold">{s.name_de}</Link></li>)}
+            {similar.map((s) => <li key={s.id}><Link href={`/app/training/uebungen/${s.id}`} className="inline-flex min-h-11 items-center text-fg-2 hover:text-gold">{exerciseName(s, locale)}</Link></li>)}
           </ul>
         </CardBody></Card>
       )}

@@ -11,6 +11,7 @@ import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Input, Select } from "@/components/ui/form";
 import { pageMetadata } from "@/lib/page-meta";
+import { exerciseName } from "@/lib/exercise-name";
 
 export const generateMetadata = () => pageMetadata("exercises");
 const PAGE_SIZE = 48;
@@ -25,7 +26,7 @@ const querySchema = z.object({
 
 export default async function ExercisesPage({ searchParams }: PageProps<"/app/training/uebungen">) {
   const { membership, permissions } = await requireStaff();
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const query = querySchema.parse(await searchParams);
   const supabase = await createClient();
 
@@ -41,7 +42,7 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/app/tr
   const q = query.q?.replace(/[,()*%\\:"']/g, " ").trim();
   if (q) req = req.or(`name_de.ilike.%${q}%,name_en.ilike.%${q}%`);
   const from = (query.page - 1) * PAGE_SIZE;
-  const { data: exercises, count } = await req.order("name_de").range(from, from + PAGE_SIZE - 1);
+  const { data: exercises, count } = await req.order(locale === "de" ? "name_de" : "name_en").range(from, from + PAGE_SIZE - 1);
   const pages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
 
   const qs = (page: number) => {
@@ -89,7 +90,7 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/app/tr
               <Link href={`/app/training/uebungen/${e.id}`} className="block rounded-xl focus-visible:outline-2 focus-visible:outline-gold">
                 <Card className="flex min-h-16 items-center justify-between gap-3 p-3 transition-colors hover:border-gold/50">
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-fg">{e.name_de}</p>
+                    <p className="truncate font-medium text-fg">{exerciseName(e, locale)}</p>
                     <p className="truncate text-xs text-fg-3">
                       {t(`training.muscles.${e.primary_muscle}` as MessageKey)} · {t(`training.equipments.${e.equipment}` as MessageKey)}
                     </p>

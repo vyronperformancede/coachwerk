@@ -7,6 +7,7 @@ import { signAvatars } from "@/server/avatars";
 import { getLocale } from "@/i18n/server";
 import { rateLimit } from "@/lib/rate-limit";
 import { SEARCH_MAX, SEARCH_MIN, searchTerms, type SearchHit } from "@/lib/search";
+import { exerciseName } from "@/lib/exercise-name";
 
 const PER_GROUP = 5;
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
@@ -84,7 +85,7 @@ export async function GET(request: NextRequest) {
     let q = supabase.from("exercises").select("id, name_de, name_en, organization_id").or(`organization_id.is.null,organization_id.eq.${org}`).is("archived_at", null);
     for (const term of terms) q = q.or(like(["name_de", "name_en"], term));
     const { data } = await q.order("name_de").limit(PER_GROUP);
-    return (data ?? []).map((e) => ({ group: "exercises", id: e.id, title: (locale !== "de" && e.name_en) || e.name_de, href: `/app/training/uebungen/${e.id}` }));
+    return (data ?? []).map((e) => ({ group: "exercises", id: e.id, title: exerciseName(e, locale), href: `/app/training/uebungen/${e.id}` }));
   })());
   if (features.has("nutrition")) {
     tasks.push((async () => {

@@ -20,6 +20,7 @@ import { AdjustmentForm, RuleForm } from "./forms";
 import { resetClientRuleAction } from "./actions";
 import { PrintLogo } from "@/components/brand/logo";
 import { pageMetadata } from "@/lib/page-meta";
+import { snapshotExerciseName } from "@/lib/exercise-name";
 
 export const generateMetadata = () => pageMetadata("trainingAnalysis");
 
@@ -283,7 +284,7 @@ export default async function TrainingAnalysisPage({ params, searchParams }: Pag
   const [rule, current, { data: log }, history] = await Promise.all([
     loadProgressionRule(client.organization_id, id),
     loadCurrentPlan(id, period.today),
-    supabase.from("training_adjustments").select("id, exercise_name, kind, decision, reason, before, after, created_at").eq("client_id", id).order("created_at", { ascending: false }).limit(30),
+    supabase.from("training_adjustments").select("id, exercise_name, kind, decision, reason, before, after, created_at, exercises(name_de, name_en)").eq("client_id", id).order("created_at", { ascending: false }).limit(30),
     loadTrainingData(id, shiftIso(period.today, -180), period.today),
   ]);
   const exercises = current?.plan.days.filter((d) => !d.is_rest).flatMap((d) => d.exercises.filter((e) => e.measure === "reps_weight").map((e) => ({ ...e, dayName: d.name || t(`training.weekdays.${d.day_index}` as MessageKey) }))) ?? [];
@@ -359,7 +360,7 @@ export default async function TrainingAnalysisPage({ params, searchParams }: Pag
                     const a = l.after as { weight_kg?: number | null; reps_min?: number | null; reps_max?: number | null };
                     return (
                       <li key={l.id} className="rounded-lg border border-line p-2">
-                        <div className="flex justify-between gap-2"><span className="font-medium">{l.exercise_name}</span><Badge tone={l.decision === "applied" ? "success" : "neutral"}>{t(`autoreg.decision.${l.decision}` as MessageKey)}</Badge></div>
+                        <div className="flex justify-between gap-2"><span className="font-medium">{snapshotExerciseName(l.exercise_name, l.exercises, locale)}</span><Badge tone={l.decision === "applied" ? "success" : "neutral"}>{t(`autoreg.decision.${l.decision}` as MessageKey)}</Badge></div>
                         {l.decision === "applied" && <p className="text-fg-2">{`${b.weight_kg ?? "–"} kg ${b.reps_min ?? "–"}–${b.reps_max ?? "–"} → ${a.weight_kg ?? "–"} kg ${a.reps_min ?? "–"}–${a.reps_max ?? "–"}`}</p>}
                         <p className="text-xs text-fg-3">{formatDateTime(l.created_at, locale)}</p>
                       </li>

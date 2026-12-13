@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Übungsnamen und Automationen in Englisch und Türkisch (2026-12-13)
+
+### Geändert
+- Übungsnamen erscheinen in der Sprache der Oberfläche (Englisch auch für Türkisch): Bibliothek, Plan-Editor, Training, Übungssuche, Rekorde, Verlauf, Live-Modus, Trainingsanalyse inkl. CSV, Bericht. Gespeicherte Satz-Namen werden über die Übungs-ID übersetzt, solange sie dem Bibliotheksnamen entsprechen (`src/lib/exercise-name.ts`).
+- System-Automatisierungen zeigen übersetzte Namen, solange der Coach sie nicht umbenannt hat; unveränderte Standardtexte gehen in der Sprache der Kundin/des Kunden raus, E-Mails tragen deren Sprache (Migration 20261213004900).
+
 ## [Unreleased] – Entscheidungen aus dem Portal-Test (2026-12-13)
 
 ### Geändert

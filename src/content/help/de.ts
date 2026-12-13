@@ -935,6 +935,7 @@ export const helpDe: HelpTexts = {
         "Unter „Protokoll“ siehst du, was wann passiert ist.",
         "Fertige Vorlagen gibt es auch für Geburtstag und Coaching-Jubiläum. Mit der Aktion „Um Erfolgsgeschichte bitten“ fragst du automatisch nach einer Kundenstimme.",
       ],
+      tips: ["Unveränderte Standardtexte der Vorlagen gehen automatisch in der Sprache deines Kunden raus (Deutsch, Englisch oder Türkisch). Eigene Texte werden so verschickt, wie du sie schreibst."],
     },
     kalender: {
       title: "Kalender und Termine",
