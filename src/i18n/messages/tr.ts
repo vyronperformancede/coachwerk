@@ -2704,6 +2704,7 @@ export const tr: Messages = {
       heading: "Koçlar ve danışanlar için yardım merkezi",
       articleMetaTitle: "{title}: {area} için rehber",
       articleMetaTitleShort: "{title}: adım adım rehber",
+      areaShort: { "selbst-tracker": "kendi takibini yapanlar", coach: "koçlar", admin: "yöneticiler" },
       intro: "Kendi takibini yapanlar, koçlar ve yöneticiler için basit, adım adım rehberler.",
       areasTitle: "Alanını seç",
       searchLabel: "Yardımda ara",

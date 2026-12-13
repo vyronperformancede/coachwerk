@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getT } from "@/i18n/server";
+import type { MessageKey } from "@/i18n/translate";
 import { HelpCrumbs, HelpShot, HelpSteps, HelpTips } from "@/components/help/help-parts";
 import { areaText, articlesOf, articleText, findArticle, groupTitle, isHelpArea, shotSrc } from "@/content/help";
 import { canSeeHelpArea } from "@/server/help";
@@ -16,11 +17,13 @@ export async function generateMetadata({ params }: PageProps<"/hilfe/[bereich]/[
   if (!meta) return {};
   const { t, locale } = await getT();
   const text = articleText(locale, meta.slug);
-  // Eindeutiger, aussagekräftiger Titel (Bereich) und Beschreibung mit erstem Schritt, falls die Zusammenfassung sehr kurz ist
-  const title = text.title.length >= 30
-    ? t("site.help.articleMetaTitleShort", { title: text.title })
-    : t("site.help.articleMetaTitle", { title: text.title, area: areaText(locale, meta.area).title });
-  const description = text.summary.length < 90 && text.steps[0] ? `${text.summary} ${text.steps[0]}` : text.summary;
+  // Eindeutiger Titel mit Suchbegriff „Anleitung“; Bereich nur, solange der Titel kurz genug für Google bleibt (ca. 50 Zeichen plus Marke)
+  const withArea = t("site.help.articleMetaTitle", { title: text.title, area: t(`site.help.areaShort.${meta.area}` as MessageKey) });
+  const short = t("site.help.articleMetaTitleShort", { title: text.title });
+  const title = withArea.length <= 50 ? withArea : short.length <= 50 ? short : text.title;
+  // Sehr kurze Zusammenfassungen um den ersten Schritt ergänzen, aber nicht über ca. 145 Zeichen
+  const extended = text.steps[0] ? `${text.summary} ${text.steps[0]}` : text.summary;
+  const description = text.summary.length < 90 && extended.length <= 145 ? extended : text.summary;
   return {
     title, description, alternates: { canonical: `/hilfe/${bereich}/${artikel}` },
     openGraph: { title, description, url: `/hilfe/${bereich}/${artikel}`, type: "article", siteName: brand.productName, locale: ogLocale(locale) },
