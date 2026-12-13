@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -11,8 +12,9 @@ import { updateNutritionPlanMetaAction } from "../actions";
 export function PlanMetaForm({ id, name, description }: { id: string; name: string; description: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(updateNutritionPlanMetaAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <input type="hidden" name="id" value={id} />
       <FormError error={state.error} />
       {state.ok && state.message && <p role="status" className="text-sm text-success">{t(state.message as MessageKey)}</p>}

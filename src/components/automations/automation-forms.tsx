@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { Fragment, useActionState, useState, useTransition } from "react";
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -69,6 +70,7 @@ function ConditionFields({ value, onChange, groups }: { value: Condition; onChan
 export function AutomationForm({ initial, groups = [] }: { initial: AutomationValues; groups?: Group[] }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveAutomationAction, initialState);
+  const keep = useKeepForm(action, state);
   const [trigger, setTrigger] = useState<Trigger>(initial.trigger ?? "checkin_due");
   const cfg = CONFIG_FIELD[trigger];
   const [conditions, setConditions] = useState<Editable<Condition>[]>(() => (initial.conditions ?? []).map(withKey));
@@ -81,7 +83,7 @@ export function AutomationForm({ initial, groups = [] }: { initial: AutomationVa
     type === "wait" ? { type, hours: 24 } : type === "create_task" ? { type, title: "", dueDays: 1 } : type === "message_client" || type === "email_client" ? { type, template: "" } : { type };
   const realSteps = steps.filter((s) => s.type !== "wait").length;
   return (
-    <form action={action} className="space-y-5">
+    <form {...keep} className="space-y-5">
       <input type="hidden" name="id" value={initial.id ?? ""} />
       <input type="hidden" name="steps_json" value={JSON.stringify(steps.map(strip))} />
       <input type="hidden" name="conditions_json" value={JSON.stringify(conditions.map(strip))} />
@@ -201,8 +203,9 @@ export function AutomationForm({ initial, groups = [] }: { initial: AutomationVa
 export function QuietHoursForm({ initial }: { initial: { enabled: boolean; start: string; end: string } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveQuietHoursAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}
       <Checkbox name="enabled" defaultChecked={initial.enabled} label={t("automations.quiet.enabled")} />

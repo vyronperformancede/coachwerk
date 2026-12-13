@@ -52,11 +52,13 @@ export const getMemberships = cache(async (): Promise<Membership[]> => {
   const user = await getSessionUser();
   if (!user) return [];
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("organization_members")
     .select("id, role, organization_id, organizations!inner(name, slug, accent_color, status, kind)")
     .eq("user_id", user.id)
     .eq("status", "active");
+  // Bei Datenbankfehler nicht „keine Organisation“ annehmen (würde bestehende Coaches ins Onboarding schicken).
+  if (error) throw new Error("memberships_unavailable");
   return (data ?? [])
     .filter((m) => m.organizations.status === "active")
     .map((m) => ({

@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { Copy, Check } from "lucide-react";
@@ -13,6 +14,7 @@ import { inviteClientAction } from "../actions";
 export function InvitePanel({ clientId, hasEmail, linked, openUntil }: { clientId: string; hasEmail: boolean; linked: boolean; openUntil: string | null }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(inviteClientAction, initialState);
+  const keep = useKeepForm(action, state);
   const [copied, setCopied] = useState(false);
   const [qr, setQr] = useState<string | null>(null);
   const link = state.ok ? state.data?.link : undefined;
@@ -48,7 +50,7 @@ export function InvitePanel({ clientId, hasEmail, linked, openUntil }: { clientI
           <p className="text-xs text-fg-3">{state.data.emailedTo ? t("clients.inviteEmailed", { email: state.data.emailedTo }) : t("clients.inviteEmailNotice")}</p>
         </>
       ) : (
-        <form action={action} className="space-y-2">
+        <form {...keep} className="space-y-2">
           <input type="hidden" name="clientId" value={clientId} />
           {openUntil && <p className="text-xs text-fg-3">{t("team.expires")}: {openUntil}</p>}
           <Button type="submit" className="w-full" loading={pending}>{t("clients.invite")}</Button>

@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
@@ -11,10 +12,11 @@ import { forgotPasswordAction } from "../actions";
 export function ForgotForm() {
   const { t } = useT();
   const [state, action, pending] = useActionState(forgotPasswordAction, initialState);
+  const keep = useKeepForm(action, state);
   const fe = useFieldError(state.fieldErrors);
   if (state.ok) return <Alert tone="success">{t("auth.forgot.sent")}</Alert>;
   return (
-    <form action={action} className="space-y-4" noValidate>
+    <form {...keep} className="space-y-4" noValidate>
       <FormError error={state.error} />
       <Field label={t("auth.login.email")} error={fe("email")}>
         {(p) => <Input {...p} name="email" type="email" autoComplete="email" required />}

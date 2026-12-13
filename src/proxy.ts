@@ -69,6 +69,8 @@ export async function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);
+  // Pfad für Layouts (z. B. Kunden-App: Coach-Seiten im persönlichen Bereich eines Selbst-Trackers sperren)
+  requestHeaders.set("x-pathname", request.nextUrl.pathname);
 
   const next = () => NextResponse.next({ request: { headers: requestHeaders } });
   let response = next();

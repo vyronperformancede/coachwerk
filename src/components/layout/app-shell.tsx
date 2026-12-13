@@ -113,7 +113,8 @@ function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => 
 }
 
 /** Fokus-Abläufe mit eigener unterer Leiste (Workout-Tracker, Check-in-Formular) ohne Navigationsleiste. */
-const immersive = (path: string) => path.startsWith("/kunde/training/session") || /^\/kunde\/check-ins\/[^/]+/.test(path);
+// Vollbild-Ansichten ohne untere Leiste (Training, Check-in, Chat-Verlauf – sonst verdeckt die Leiste das Eingabefeld)
+const immersive = (path: string) => path.startsWith("/kunde/training/session") || /^\/kunde\/(check-ins|nachrichten)\/[^/]+/.test(path);
 
 /** Untere Navigationsleiste für Smartphones (nur Einträge mit `bottom`). */
 function BottomBar({ items }: { items: NavItem[] }) {

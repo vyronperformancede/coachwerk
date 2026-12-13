@@ -18,11 +18,15 @@ export interface PublicSite {
  */
 export const loadSite = cache(async (slug: string): Promise<PublicSite | null> => {
   const supabase = await createClient();
-  const { data } = await supabase.rpc("public_coach_site", { p_slug: slug });
+  // Datenbankfehler werfen (Fehlerseite, 5xx) statt „nicht gefunden“ – sonst liefert eine öffentliche Seite unter Last 404.
+  const { data, error } = await supabase.rpc("public_coach_site", { p_slug: slug });
+  if (error) throw new Error("coach_site_unavailable");
   if (data) return data as unknown as PublicSite;
-  const { data: org } = await supabase.from("organizations").select("id, slug, name, accent_color, logo_path, legal_name, city, currency").eq("slug", slug).maybeSingle();
+  const { data: org, error: orgError } = await supabase.from("organizations").select("id, slug, name, accent_color, logo_path, legal_name, city, currency").eq("slug", slug).maybeSingle();
+  if (orgError) throw new Error("coach_site_unavailable");
   if (!org) return null;
-  const { data: s } = await supabase.from("coach_sites").select("*").eq("organization_id", org.id).maybeSingle();
+  const { data: s, error: siteError } = await supabase.from("coach_sites").select("*").eq("organization_id", org.id).maybeSingle();
+  if (siteError) throw new Error("coach_site_unavailable");
   if (!s) return null;
   const [{ data: packages }, { data: forms }] = await Promise.all([
     s.package_ids.length ? supabase.from("coaching_packages").select("id, name, description, billing, price_cents, currency, duration_months").in("id", s.package_ids).eq("is_active", true) : Promise.resolve({ data: [] }),

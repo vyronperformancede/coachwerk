@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -10,9 +11,12 @@ import { Checkbox, Field, Input, Textarea } from "@/components/ui/form";
 import { FormError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { savePlanAction } from "@/server/admin-actions";
+import { CONSUMER_FEATURES, FEATURES } from "@/lib/plan-features";
 
-const CONSUMER_KEYS = ["self_tracking", "nutrition", "progress_photos", "reports", "coach_finder"] as const;
-const FEATURE_KEYS = ["nutrition", "templates", "automations", "reports", "calendar", "crm", "analytics", "team", "branding", "finance", "payments", "custom_automations", "integrations", "lab_values", "cycle_tracking", "lab_ai", "ai_assistant"] as const;
+const CONSUMER_KEYS = CONSUMER_FEATURES;
+// Alle Tarif-Funktionen außer "core" (immer enthalten). Aus FEATURES abgeleitet, damit beim Speichern keine
+// Funktion verloren geht, die hier fehlt (so ging "marketplace" bei Business/Enterprise verloren).
+const FEATURE_KEYS = FEATURES.filter((f) => f !== "core");
 
 export interface PlanValues {
   id: string; key: string; name: string; description: string; max_active_clients: number | null; max_staff: number | null; storage_mb: number | null;
@@ -24,12 +28,13 @@ export interface PlanValues {
 export function PlanForm({ plan }: { plan: PlanValues }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(savePlanAction, initialState);
+  const keep = useKeepForm(action, state);
   const num = (v: number | null) => (v == null ? "" : String(v));
   return (
     <Card>
       <CardHeader title={plan.name} description={`${t("admin.key")}: ${plan.key} · ${t(plan.audience === "consumer" ? "admin.audience.consumer" : "admin.audience.coach")}`} />
       <CardBody>
-        <form action={action} className="space-y-4" aria-label={plan.name}>
+        <form {...keep} className="space-y-4" aria-label={plan.name}>
           <input type="hidden" name="id" value={plan.id} />
           <FormError error={state.error} />
           {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}

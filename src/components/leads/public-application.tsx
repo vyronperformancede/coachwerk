@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import Link from "next/link";
 import { useActionState, useState, useTransition } from "react";
 import { CheckCircle2 } from "lucide-react";
@@ -20,6 +21,7 @@ export function PublicApplication({ org, form, questions, waitlist, booking, tz,
 }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(submitLeadAction, initialState);
+  const keep = useKeepForm(action, state);
   const err = useFieldError(state.fieldErrors);
 
   if (state.ok) {
@@ -40,7 +42,7 @@ export function PublicApplication({ org, form, questions, waitlist, booking, tz,
   }
 
   return (
-    <form action={action} className="space-y-4" noValidate={false}>
+    <form {...keep} className="space-y-4" noValidate={false}>
       <FormError error={state.error} />
       <input type="hidden" name="org" value={org} />
       <input type="hidden" name="form" value={form} />

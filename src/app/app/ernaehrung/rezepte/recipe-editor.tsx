@@ -1,5 +1,6 @@
 "use client";
 
+import { NumberInput } from "@/components/ui/number-input";
 import { useCallback, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
@@ -50,7 +51,7 @@ export function RecipeEditor({ initial }: { initial: RecipeValues }) {
             <Input value={r.name} required maxLength={160} onChange={(e) => setR({ ...r, name: e.target.value })} /></label>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block space-y-1 text-sm"><span>{t("nutrition.servings")}</span>
-              <Input type="number" min={0.5} step={0.5} max={100} value={r.servings} onChange={(e) => setR({ ...r, servings: Math.max(0.5, Number(e.target.value) || 1) })} /></label>
+              <NumberInput min={0.5} max={100} value={r.servings} onValue={(v) => setR((cur) => ({ ...cur, servings: v }))} /></label>
             <label className="block space-y-1 text-sm"><span>{t("nutrition.prepMinutes")}</span>
               <Input type="number" min={0} max={1440} value={r.prep_minutes ?? ""} onChange={(e) => setR({ ...r, prep_minutes: e.target.value === "" ? null : Number(e.target.value) })} /></label>
           </div>
@@ -66,8 +67,8 @@ export function RecipeEditor({ initial }: { initial: RecipeValues }) {
                   <span className="min-w-40 flex-1 text-sm">{i.food.name}{i.food.brand ? <span className="text-fg-3"> · {i.food.brand}</span> : null}</span>
                   <label className="flex items-center gap-1 text-sm">
                     <span className="sr-only">{t("nutrition.amount")} {i.food.name}</span>
-                    <Input className="h-10 w-24" type="number" min={1} max={10000} value={i.amount}
-                      onChange={(e) => setR({ ...r, ingredients: r.ingredients.map((x) => x.key === i.key ? { ...x, amount: Math.max(1, Number(e.target.value) || 1) } : x) })} />
+                    <NumberInput className="h-10 w-24" min={1} max={10000} value={i.amount}
+                      onValue={(v) => setR((cur) => ({ ...cur, ingredients: cur.ingredients.map((x) => x.key === i.key ? { ...x, amount: v } : x) }))} />
                     {i.food.unit}
                   </label>
                   <Button size="sm" variant="ghost" aria-label={t("nutrition.editor.removeItem")} onClick={() => setR({ ...r, ingredients: r.ingredients.filter((x) => x.key !== i.key) })}><Trash2 className="size-4" aria-hidden /></Button>

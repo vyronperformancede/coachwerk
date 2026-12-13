@@ -170,7 +170,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
         </Card>}
       </div>
 
-      <DashboardCustomizer active={active} available={available} />
+      <DashboardCustomizer key={active.join(",")} active={active} available={available} />
     </div>
   );
 }

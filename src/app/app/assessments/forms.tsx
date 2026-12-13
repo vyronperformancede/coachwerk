@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -13,10 +14,11 @@ import { saveAssessmentTemplateAction } from "./actions";
 export function AssessmentTemplateForm({ template }: { template?: { id: string; name: string; description: string | null; tests: AssessmentTest[] } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveAssessmentTemplateAction, initialState);
+  const keep = useKeepForm(action, state);
   const chosen = new Set(template?.tests.map((x) => x.key) ?? ["pushups", "plank", "sit_reach", "single_leg_stand"]);
   const custom = template?.tests.filter((x) => x.category === "custom") ?? [];
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       <input type="hidden" name="id" value={template?.id ?? ""} />
       <input type="hidden" name="existing" value={JSON.stringify(custom)} />
       <FormError error={state.error} />

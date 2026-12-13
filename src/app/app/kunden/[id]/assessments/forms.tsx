@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -14,8 +15,9 @@ import { createAssessmentAction, deleteAssessmentAction, saveAssessmentMetaActio
 export function CreateAssessmentForm({ clientId, templates, today }: { clientId: string; templates: { id: string; name: string }[]; today: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(createAssessmentAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <input type="hidden" name="clientId" value={clientId} />
       <FormError error={state.error} />
       <Field label={t("assessments.template")}>{(p) => (
@@ -35,8 +37,9 @@ export function ResultsForm({ id, clientId, tests, results }: {
 }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveAssessmentResultsAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="clientId" value={clientId} />
       <FormError error={state.error} />
@@ -65,9 +68,10 @@ export function AssessmentMetaForm({ a, clientId }: {
 }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveAssessmentMetaAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
     <div className="space-y-3">
-      <form action={action} className="space-y-3">
+      <form {...keep} className="space-y-3">
         <input type="hidden" name="id" value={a.id} />
         <input type="hidden" name="clientId" value={clientId} />
         <FormError error={state.error} />

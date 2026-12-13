@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -28,9 +29,10 @@ function Scale({ name, min, max, required, labels }: { name: string; min: number
 export function AnswerSurveyForm({ id, questions }: { id: string; questions: SurveyQuestion[] }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(answerSurveyAction, initialState);
+  const keep = useKeepForm(action, state);
   const err = (k: string) => (state.fieldErrors?.[k] ? t(state.fieldErrors[k] as MessageKey) : undefined);
   return (
-    <form action={action} className="space-y-5">
+    <form {...keep} className="space-y-5">
       <input type="hidden" name="id" value={id} />
       <FormError error={state.error} />
       {questions.map((q) => (

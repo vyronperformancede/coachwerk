@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -13,8 +14,9 @@ import { saveDictationModeAction } from "@/server/dictation-actions";
 export function DictationSettingsForm({ mode }: { mode: DictationMode }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveDictationModeAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}
       <fieldset className="space-y-2">

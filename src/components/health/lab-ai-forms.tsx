@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
@@ -12,8 +13,9 @@ import { grantLabAiConsentAction, setOrgLabImportAction } from "@/server/lab-ai-
 export function LabAiConsentForm() {
   const { t } = useT();
   const [state, action, pending] = useActionState(grantLabAiConsentAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3" data-testid="lab-ai-consent-form">
+    <form {...keep} className="space-y-3" data-testid="lab-ai-consent-form">
       <FormError error={state.error} />
       <Checkbox name="accept" label={t("health.ai.consentAccept")} required />
       <Button type="submit" loading={pending}>{t("ai.consent.grant")}</Button>
@@ -25,8 +27,9 @@ export function LabAiConsentForm() {
 export function OrgLabImportForm({ enabled }: { enabled: boolean }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(setOrgLabImportAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3" data-testid="lab-ai-org-settings">
+    <form {...keep} className="space-y-3" data-testid="lab-ai-org-settings">
       <FormError error={state.error} />
       <input type="hidden" name="enabled" value={enabled ? "0" : "1"} />
       {!enabled && <Checkbox name="accept" label={t("ai.settings.accept")} required />}

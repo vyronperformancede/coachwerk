@@ -17,7 +17,9 @@ export async function NotificationList() {
   const unread = items.filter((n) => !n.read_at).length;
   const fmt = (p: Record<string, unknown>) => {
     const date = typeof p.date === "string" ? (p.date.length > 10 ? formatDateTime(`${p.date.replace(" ", "T")}:00Z`, locale, "UTC") : formatDate(p.date, locale)) : "";
-    return { name: typeof p.name === "string" ? p.name : "", date };
+    // Alle einfachen Werte weitergeben (count, coach, course, package, title, years …), sonst bleibt z. B. „{count}“ stehen
+    const rest = Object.fromEntries(Object.entries(p).filter(([, v]) => typeof v === "string" || typeof v === "number")) as Record<string, string | number>;
+    return { ...rest, name: typeof p.name === "string" ? p.name : "", date };
   };
   return (
     <div className="mx-auto max-w-2xl space-y-4">

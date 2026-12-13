@@ -10,7 +10,7 @@ export function ContractPrint({ c, t, locale }: {
 }) {
   return (
     <article className="mx-auto max-w-3xl print:max-w-none">
-      <div className="mb-6 flex items-start justify-between gap-4 border-b border-line pb-4">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
         <PrintLogo />
         <PrintButton label={t("contracts.detail.print")} />
       </div>

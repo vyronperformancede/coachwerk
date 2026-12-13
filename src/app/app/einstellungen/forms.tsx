@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { useT } from "@/i18n/client";
@@ -21,8 +22,9 @@ function Saved({ message }: { message?: string }) {
 export function ProfileForm({ initial }: { initial: { full_name: string; locale: string; theme: string; unit_system: string } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(updateProfileAction, initialState);
+  const keep = useKeepForm(action, state, { resetOnSuccess: false });
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       <FormError error={state.error} />
       <Saved message={state.ok ? state.message : undefined} />
       <Field label={t("settings.fullName")}>{(p) => <Input {...p} name="full_name" defaultValue={initial.full_name} required maxLength={120} />}</Field>
@@ -47,8 +49,9 @@ export interface OrgValues { name: string; legal_name: string | null; address_li
 export function OrganizationForm({ initial }: { initial: OrgValues }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(updateOrganizationAction, initialState);
+  const keep = useKeepForm(action, state, { resetOnSuccess: false });
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       <FormError error={state.error} />
       <Saved message={state.ok ? state.message : undefined} />
       <div className="grid gap-4 sm:grid-cols-2">
@@ -146,14 +149,27 @@ export function MfaPanel() {
 export function PrivacyPanel() {
   const { t } = useT();
   const [state, action, pending] = useActionState(requestDeletionAction, initialState);
+  const keep = useKeepForm(action, state, { resetOnSuccess: false });
+  const [asking, setAsking] = useState(false);
   return (
     <div className="space-y-4">
       <p className="text-sm text-fg-2">{t("settings.exportHint")}</p>
       <a href="/api/me/export" className="inline-flex h-11 items-center rounded-lg border border-line bg-surface px-4 text-sm hover:border-gold/60">{t("settings.exportData")}</a>
-      <form action={action} className="space-y-2">
+      <form {...keep} className="space-y-2">
         <FormError error={state.error} />
         <Saved message={state.ok ? state.message : undefined} />
-        <Button type="submit" variant="ghost" loading={pending} className="text-danger hover:text-danger">{t("settings.deleteRequest")}</Button>
+        {/* Zweistufig: erst Rückfrage, dann Absenden (ein Klick allein legt keinen Löschantrag an). */}
+        {!asking ? (
+          <Button type="button" variant="ghost" className="text-danger hover:text-danger" onClick={() => setAsking(true)}>{t("settings.deleteRequest")}</Button>
+        ) : (
+          <div role="group" className="space-y-2 rounded-lg border border-danger/40 p-3">
+            <p className="text-sm text-fg-2">{t("settings.deleteConfirm")}</p>
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" variant="danger" size="sm" loading={pending}>{t("settings.deleteConfirmYes")}</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setAsking(false)}>{t("common.cancel")}</Button>
+            </div>
+          </div>
+        )}
       </form>
     </div>
   );
@@ -162,8 +178,9 @@ export function PrivacyPanel() {
 export function OnboardingFormSettings({ initial }: { initial: { enabled: boolean; ask_restrictions: boolean; intro: string | null } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveOnboardingFormAction, initialState);
+  const keep = useKeepForm(action, state, { resetOnSuccess: false });
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <FormError error={state.error} />
       <Saved message={state.ok ? state.message : undefined} />
       <Checkbox name="enabled" defaultChecked={initial.enabled} label={t("anamnesis.settings.enabled")} />
