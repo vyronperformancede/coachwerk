@@ -736,6 +736,20 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Mit dem Business-Tarif hilft dir der KI-Assistent mit einem Entwurf."],
     },
+    diktieren: {
+      title: "Feedback diktieren",
+      summary: "Sprich dein Check-in-Feedback ein, statt es zu tippen.",
+      steps: [
+        "Inhaber schalten die Spracheingabe unter „Einstellungen“ → „Diktat (Spracheingabe)“ ein: nur auf dem Gerät oder über den Sprachdienst des Browsers.",
+        "Öffne einen Check-in und tippe neben dem Feedbackfeld auf das Mikrofon.",
+        "Lies den Datenschutzhinweis und bestätige ihn beim ersten Mal.",
+        "Sprich dein Feedback. Der Text erscheint im Feld, du kannst ihn danach noch bearbeiten.",
+      ],
+      tips: [
+        "„Nur auf dem Gerät“ schickt keine Audiodaten an Dritte, klappt aber nur in Browsern, die das anbieten (zum Beispiel aktuelles Chrome).",
+        "Nenne beim Diktieren möglichst keine Gesundheitsdaten, wenn der Sprachdienst des Browsers genutzt wird.",
+      ],
+    },
     "ki-assistent": {
       title: "KI-Assistent für Check-ins",
       summary: "Im Business-Tarif fasst die KI einen Check-in zusammen und schreibt einen Antwortentwurf.",
@@ -848,6 +862,7 @@ export const helpDe: HelpTexts = {
         "Ist ein Termintyp online buchbar, können Kunden selbst freie Zeiten buchen.",
         "Markiere später, ob der Termin stattgefunden hat.",
       ],
+      tips: ["Sobald Online-Zahlungen für dein Konto freigeschaltet sind, kannst du einem Termintyp einen Preis geben. Kunden zahlen dann direkt bei der Buchung."],
     },
     "vertraege-und-pakete": {
       title: "Pakete und Verträge",
@@ -869,6 +884,21 @@ export const helpDe: HelpTexts = {
         "Erfasse den Zahlungseingang, zum Beispiel per Überweisung, bar oder PayPal.",
         "Erstelle die Rechnung. Sie bekommt automatisch eine fortlaufende Nummer.",
         "Absender und Bankdaten für Rechnungen legst du unter „Zahlungseinstellungen“ fest.",
+      ],
+      tips: ["Für die Steuerberatung exportierst du Rechnungen unter „Export (DATEV/CSV)“."],
+    },
+    rechnungsexport: {
+      title: "Rechnungen exportieren (DATEV und CSV)",
+      summary: "Gib deine Rechnungen pro Monat oder Jahr an Steuerberatung oder Buchhaltung weiter.",
+      steps: [
+        "Öffne „Zahlungen“ und tippe auf „Export (DATEV/CSV)“.",
+        "Wähle Monat oder Geschäftsjahr und das Format: DATEV-Buchungsstapel oder einfache CSV-Liste.",
+        "Für DATEV trägst du einmalig Berater- und Mandantennummer ein. Kontenrahmen und Konten sind für SKR03 und SKR04 vorbelegt.",
+        "Lade die Datei herunter und gib sie an deine Steuerberatung weiter.",
+      ],
+      tips: [
+        "Stornierte Rechnungen erscheinen als Generalumkehr, damit die Buchhaltung stimmt.",
+        "Lass die Konten einmal von deiner Steuerberatung prüfen, bevor du den ersten Export weitergibst.",
       ],
     },
     kurse: {
@@ -969,6 +999,7 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Support“.",
         "Erstelle ein neues Ticket und beschreibe dein Anliegen.",
+        "Hänge bei Bedarf bis zu fünf Bilder oder PDFs an, zum Beispiel einen Screenshot des Fehlers.",
         "Du bekommst eine Nachricht, sobald wir antworten.",
       ],
       tips: ["Schicke uns bitte keine Gesundheitsdaten deiner Kunden im Ticket."],
@@ -1075,6 +1106,7 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Support“. Tickets, die auf Antwort warten, sind markiert.",
         "Öffne ein Ticket, antworte und schließe es, wenn alles geklärt ist.",
+        "Anhänge im Ticket öffnest du mit einem Klick. Sie werden nur kurz über einen geschützten Link geladen.",
         "Unter „Kontaktanfragen“ siehst du Nachrichten aus dem Kontaktformular.",
         "Lösche erledigte Anfragen regelmäßig.",
       ],

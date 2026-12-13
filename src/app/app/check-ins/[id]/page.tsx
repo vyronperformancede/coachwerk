@@ -16,6 +16,7 @@ import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
 import { deleteFeedbackAction, deleteOpenCheckinAction, setCheckinStatusAction, setFollowupAction } from "../actions";
 import { FeedbackComposer, TaskFromCheckinForm } from "./review-forms";
+import { loadDictationMode } from "@/server/dictation";
 import { CheckinCockpit } from "@/components/checkins/cockpit";
 import { sortByUrgency } from "@/lib/checkins/urgency";
 import { ButtonLink } from "@/components/ui/button";
@@ -185,7 +186,7 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
                   ))}
                 </ul>
               )}
-              <FeedbackComposer checkinId={id} clientId={checkin.client_id} />
+              <FeedbackComposer checkinId={id} clientId={checkin.client_id} dictation={await loadDictationMode(membership.organizationId)} />
             </CardBody>
           </Card>
           <Card>

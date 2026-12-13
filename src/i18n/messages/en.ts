@@ -3,6 +3,7 @@ import type { Messages } from "./de";
 import { enExt } from "./ext/en";
 import { enCalculators } from "./calculators/en";
 import { enWorkspace } from "./workspace/en";
+import { enBizTools } from "./biz/en";
 import { enAchievements } from "./achievements/en";
 import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
@@ -11,6 +12,7 @@ export const en: Messages = {
   ...enExt,
   calculators: enCalculators,
   workspace: enWorkspace,
+  bizTools: enBizTools,
   achievements: enAchievements,
   loyalty: enLoyalty,
   nutriGoals: enNutriGoals,
@@ -2094,6 +2096,8 @@ export const en: Messages = {
         review_published: "A new review has been published in your listing.",
         review_report_kept: "Your report was checked: the review stays visible.",
         package_booked: "{name} booked and paid “{package}” online.",
+        appointment_paid: "{name} paid for the appointment on {date} – it is confirmed.",
+        appointment_paid_late: "{name}'s payment for the appointment on {date} arrived after the reservation expired and the slot is taken. Please refund or arrange a new time.",
         course_purchase: "Purchase request for “{course}”: please check the payment or send a payment link.",
         checkin_due: "Check-in from {name} is due today.",
         checkin_overdue: "Check-in from {name} overdue since {date}.",
@@ -2538,15 +2542,15 @@ export const en: Messages = {
         training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 8 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own" },
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients|Food log, water, shopping list|Meal photos: clients photograph their plate, you comment right on the photo|Own goals for training and rest days (carb cycling), even without a nutrition plan|Adaptive calorie goal: weekly suggestion from intake and weight trend – you confirm before anything changes|Fasting timer with history and a supplement plan to tick off, with adherence visible to the coach" },
-        checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)" },
+        checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)|Dictate feedback instead of typing – can be switched off, optionally on the device only" },
         progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard|Year in review as a shareable story card for clients and self-trackers" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Notifications in the app, by email and push" },
-        business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports" },
-        team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial" },
+        business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports|Invoice export per month or fiscal year: DATEV booking batch (SKR03/SKR04) and CSV list for your tax advisor" },
+        team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial|Support tickets with screenshots and PDF attachments" },
         selfTracking: { title: "For self-trackers", items: "Training, measurements, habits and cardio – no coach needed|Food diary with barcode scanner and weekly report (Plus and up)|Progress photos, reports and shareable progress cards|Find and contact a coach (Premium) – your data only moves with your consent|Free fitness calculators for calorie needs, macros and body fat, no sign-up|Training and rest-day goals, adaptive calorie goal, fasting timer and supplement plan (from Plus)" },
         privacy: { title: "Privacy and security", items: "Tenant isolation at database level|Two-factor sign-in, private file storage, short-lived download links|Data export and deletion requests|No health data in payment services, email subjects or push notifications" },
       },
-      inProgress: "In progress: online payments via the coach's own Stripe account (after legal review), calendar sync with Google and Outlook.",
+      inProgress: "In progress: online payments via the coach's own Stripe account for packages and paid appointments (after legal review), calendar sync with Google and Outlook.",
     },
     audiencePages: {
       faqTitle: "Frequently asked questions",
@@ -2855,6 +2859,8 @@ export const en: Messages = {
       mealPhotos: { title: "Meal photos", text: "Clients photograph their plate in the food diary and you comment right on the photo – stored privately." },
       nutritionGoals: { title: "Adaptive nutrition goals", text: "Separate goals for training and rest days, a weekly calorie suggestion from intake and weight trend that you confirm, plus a fasting timer and supplement plan." },
       booking: { title: "Sell packages directly", text: "“Book now” on your coach website: prospects pay you directly, client, contract and account are created automatically." },
+      invoiceExport: { title: "DATEV export", text: "Download a month's or year's invoices as a DATEV booking batch or CSV list – ready for your tax advisor." },
+      dictation: { title: "Dictate feedback", text: "Speak your check-in feedback instead of typing. Can be switched off, optionally on the device only, no audio stored." },
       privacy: { title: "Privacy by design", text: "Tenant isolation at database level, permission management and EU-hosting-ready architecture." },
       communication: { title: "Broadcasts and community", text: "One message to all clients or a group – right away or scheduled. In the community everyone shares photos and videos." },
     },
@@ -2929,6 +2935,7 @@ export const en: Messages = {
     exercise: "Exercise",
     cycle: "Cycle",
     paymentSettings: "Payment settings",
+    invoiceExport: "Invoice export (DATEV/CSV)",
     payment: "Payment",
     website: "Website",
     webhook: "Webhook",

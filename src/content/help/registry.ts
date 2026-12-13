@@ -17,6 +17,8 @@ export interface HelpShot {
   /** Seite; Platzhalter {client}, {program}, {checkin}, {nutritionPlan} löst das Aufnahmeskript auf. */
   path: string;
   device: "mobile" | "desktop";
+  /** Optional: Element (CSS-Selektor), das vor der Aufnahme in die Bildmitte gescrollt wird. */
+  focus?: string;
 }
 
 export interface HelpArticleMeta {
@@ -27,7 +29,7 @@ export interface HelpArticleMeta {
   appPaths?: string[];
 }
 
-const m = (device: HelpShot["device"]) => (as: HelpShot["as"], path: string): HelpShot => ({ as, path, device });
+const m = (device: HelpShot["device"]) => (as: HelpShot["as"], path: string, focus?: string): HelpShot => (focus ? { as, path, device, focus } : { as, path, device });
 const mobile = m("mobile");
 const desktop = m("desktop");
 
@@ -88,6 +90,7 @@ export const helpArticles = [
   { slug: "check-ins-einrichten", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/check-ins?tab=templates"), appPaths: ["/app/check-ins/vorlagen"] },
   { slug: "check-ins-pruefen", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/check-ins/{checkin}"), appPaths: ["/app/check-ins"] },
   { slug: "ki-assistent", area: "coach", group: "coach-checkins" },
+  { slug: "diktieren", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/einstellungen", "#diktat") },
   { slug: "fortschritt-und-berichte", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/kunden/{client}/fortschritt"), appPaths: ["/app/kunden/[id]/fortschritt", "/app/berichte"] },
   { slug: "roadmap-und-tests", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/assessments"), appPaths: ["/app/assessments", "/app/roadmap-vorlagen", "/app/kunden/[id]/roadmap", "/app/kunden/[id]/assessments"] },
   { slug: "nachrichten-coach", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/nachrichten"), appPaths: ["/app/nachrichten"] },
@@ -99,6 +102,7 @@ export const helpArticles = [
   { slug: "kalender", area: "coach", group: "coach-business", shot: desktop("coach", "/app/kalender"), appPaths: ["/app/kalender"] },
   { slug: "vertraege-und-pakete", area: "coach", group: "coach-business", shot: desktop("coach", "/app/vertraege/pakete"), appPaths: ["/app/vertraege"] },
   { slug: "zahlungen-und-rechnungen", area: "coach", group: "coach-business", shot: desktop("coach", "/app/zahlungen"), appPaths: ["/app/zahlungen"] },
+  { slug: "rechnungsexport", area: "coach", group: "coach-business", shot: desktop("coach", "/app/zahlungen/export"), appPaths: ["/app/zahlungen/export"] },
   { slug: "kurse", area: "coach", group: "coach-business", shot: desktop("coach", "/app/kurse"), appPaths: ["/app/kurse"] },
   { slug: "studio", area: "coach", group: "coach-business", shot: desktop("coach", "/app/studio"), appPaths: ["/app/studio"] },
   { slug: "statistiken-und-kundenbindung", area: "coach", group: "coach-business", shot: desktop("coach", "/app/statistiken"), appPaths: ["/app/statistiken", "/app/kundenbindung"] },

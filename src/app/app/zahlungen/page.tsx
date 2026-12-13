@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus, Settings, Wallet } from "lucide-react";
+import { FileDown, Plus, Settings, Wallet } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatMoney } from "@/i18n/format";
 import { requirePermission } from "@/server/auth";
@@ -36,10 +36,13 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/app/zah
   const canManage = permissions.has("payments.manage");
   return (
     <>
-      <PageHeader title={t("payments.title")} description={t("payments.subtitle")} actions={canManage && (
+      <PageHeader title={t("payments.title")} description={t("payments.subtitle")} actions={(
         <>
+          <ButtonLink href="/app/zahlungen/export" variant="secondary"><FileDown className="size-4" aria-hidden />{t("bizTools.datev.link")}</ButtonLink>
+          {canManage && <>
           <ButtonLink href="/app/zahlungen/einstellungen" variant="secondary"><Settings className="size-4" aria-hidden />{t("payments.settingsLink")}</ButtonLink>
           <ButtonLink href="/app/zahlungen/neu"><Plus className="size-4" aria-hidden />{t("payments.newPayment")}</ButtonLink>
+          </>}
         </>
       )} />
       {stats && (
