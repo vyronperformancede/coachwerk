@@ -940,6 +940,7 @@ export const helpEn: HelpTexts = {
         "Enter your availability for each weekday.",
         "Create appointments, also as a series.",
         "If a type can be booked online, clients can book free slots themselves.",
+        "Use “Edit” in the appointment to change time, duration, place or note. If you reschedule a client appointment, your client is notified automatically.",
         "Later, mark whether the appointment took place.",
       ],
       tips: ["Once online payments are enabled for your account, you can give an appointment type a price. Clients then pay right when booking."],

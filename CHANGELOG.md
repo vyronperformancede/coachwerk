@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Termine bearbeiten und verschieben (2026-12-13)
+
+### Neu
+- Coaches bearbeiten geplante Termine direkt in der Terminansicht (Titel, Art, Beginn, Dauer, Ort, Videolink, Hinweis); Überschneidungen werden abgelehnt.
+- Wird ein Kundentermin von jemand anderem als dem Kunden verschoben, bekommt der Kunde eine Benachrichtigung `client.appointment_moved` (Trigger auf `appointments.starts_at`, Migration 20261213005100).
+
 ## [Unreleased] – Storno- und Korrekturbelege (2026-12-13)
 
 ### Neu

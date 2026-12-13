@@ -940,6 +940,7 @@ export const helpTr: HelpTexts = {
         "Her hafta günü için müsaitliğini gir.",
         "Randevu oluştur, seri olarak da.",
         "Bir tür çevrimiçi ayırtılabiliyorsa danışanlar boş saatleri kendileri ayırtabilir.",
+        "Randevudaki “Düzenle” ile saati, süreyi, yeri veya notu değiştirirsin. Bir danışan randevusunu ertelersen danışanına otomatik bildirim gider.",
         "Sonra randevunun gerçekleşip gerçekleşmediğini işaretle.",
       ],
       tips: ["Hesabın için çevrim içi ödemeler açıldığında bir randevu türüne fiyat verebilirsin. Danışanlar o zaman rezervasyon sırasında öder."],

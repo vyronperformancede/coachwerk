@@ -7,7 +7,8 @@ import { requirePermission } from "@/server/auth";
 import { loadAppointment, loadHosts, loadOrgTz } from "@/server/calendar";
 import { Card, CardBody } from "@/components/ui/card";
 import { Badge } from "@/components/ui/feedback";
-import { AppointmentStatusControls } from "@/components/calendar/calendar-forms";
+import { AppointmentEditForm, AppointmentStatusControls } from "@/components/calendar/calendar-forms";
+import { utcToZonedInput } from "@/lib/calendar";
 import { timeRange } from "@/components/calendar/appointment-card";
 import { requestTime } from "@/lib/time";
 import { intlTag } from "@/i18n/config";
@@ -69,6 +70,13 @@ export default async function AppointmentPage({ params }: PageProps<"/app/kalend
           )}
           <a href={`/api/calendar/ics?id=${a.id}`} className="inline-flex items-center gap-1.5 text-gold hover:underline"><Download className="size-4" aria-hidden />{t("calendar.detail.ics")}</a>
         </div>
+        {a.status === "scheduled" && (
+          <AppointmentEditForm appt={{
+            id: a.id, title: a.title, kind: a.kind, start: utcToZonedInput(new Date(a.starts_at), tz),
+            duration: Math.max(5, Math.round((new Date(a.ends_at).getTime() - new Date(a.starts_at).getTime()) / 60000)),
+            location: a.location, locationDetail: a.location_detail ?? "", meetingUrl: a.meeting_url ?? "", description: a.description ?? "", hasClient: Boolean(a.client_id),
+          }} />
+        )}
         <AppointmentStatusControls id={a.id} status={a.status} inSeries={Boolean(a.series_id)} isPast={new Date(a.starts_at).getTime() < requestTime()} />
       </CardBody></Card>
     </div>

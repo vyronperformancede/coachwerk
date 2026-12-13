@@ -945,6 +945,7 @@ export const helpDe: HelpTexts = {
         "Trage deine Verfügbarkeit pro Wochentag ein.",
         "Lege Termine an, auch als Serie.",
         "Ist ein Termintyp online buchbar, können Kunden selbst freie Zeiten buchen.",
+        "Über „Bearbeiten“ im Termin änderst du Zeit, Dauer, Ort oder Hinweis. Verschiebst du einen Kundentermin, wird dein Kunde automatisch benachrichtigt.",
         "Markiere später, ob der Termin stattgefunden hat.",
       ],
       tips: ["Sobald Online-Zahlungen für dein Konto freigeschaltet sind, kannst du einem Termintyp einen Preis geben. Kunden zahlen dann direkt bei der Buchung."],
