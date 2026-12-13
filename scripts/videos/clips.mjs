@@ -329,6 +329,7 @@ export const CLIPS = [
     { scrollTo: '[data-testid="site-stories"]', ms: 2600 }, { wait: 2200 },
     { go: "/app/automatisierungen" }, { wait: 400 },
     { scroll: 520, ms: 2200 }, { wait: 1500 },
+  ] },
   { id: "coach-exerciseVideos", feature: "exerciseVideos", as: "coach", device: "desktop", start: prepareExerciseVideo, steps: [
     { scroll: 760, ms: 2400 }, { wait: 400 },
     { tap: true, target: '[data-testid="exercise-video-manager"] video' }, { wait: 3200 },
