@@ -1,7 +1,7 @@
 /** Kundenbindung: Jahresrückblick u. a. (Kunden-App). */
 export const deLoyalty = {
   cancel: {
-    link: "Abo kündigen",
+    link: "Verträge hier kündigen",
     managePause: "Pause verwalten",
     title: "Abo kündigen",
     intro: "Schade, dass du gehen möchtest. Du kannst hier mit einem Klick kündigen – die Fragen und Angebote darunter sind freiwillig.",

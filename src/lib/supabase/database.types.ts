@@ -5655,6 +5655,9 @@ isOneToOne: false
 "mark_payment_failed":
 { Args: { "p_payment": string }; Returns: undefined
                            },
+"marketplace_open":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "my_account_locked":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },

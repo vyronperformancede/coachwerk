@@ -1011,6 +1011,8 @@ test("Zahlungen: Forderung, Rechnung, Zahlungseingang, Kunde sieht Rechnung und 
   await expect(page.getByText("Änderungen gespeichert.")).toBeVisible();
   await page.goto("/app/zahlungen/einstellungen");
   await page.getByLabel("Umsatzsteuer").selectOption("small_business");
+  // Pflicht auch für Kleinunternehmer (§ 14 UStG)
+  await page.getByLabel("Steuernummer", { exact: true }).fill("12/345/67890");
   await page.getByLabel(/^Kontoinhaber/).fill("Synthetisch Coaching");
   await page.getByLabel(/^IBAN/).fill("DE02 1203 0000 0000 2020 51");
   await page.getByRole("button", { name: "Speichern" }).click();

@@ -3,7 +3,7 @@ import type { LoyaltyMessages } from "./de";
 /** Müşteri bağlılığı: yıllık özet ve diğerleri (müşteri uygulaması). */
 export const trLoyalty: LoyaltyMessages = {
   cancel: {
-    link: "Aboneliği iptal et",
+    link: "Sözleşmeleri burada iptal et",
     managePause: "Duraklatmayı yönet",
     title: "Aboneliği iptal et",
     intro: "Gitmek istemene üzüldük. Burada tek tıkla iptal edebilirsin – aşağıdaki sorular ve teklifler isteğe bağlıdır.",

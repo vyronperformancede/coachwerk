@@ -1164,7 +1164,7 @@ export const enExt: ExtMessages = {
       title: "Find a coach",
       subtitle: "Coaches with open spots. Every listing has been reviewed.",
       empty: "No coach has open spots right now. Check back soon.",
-      locked: "“Find a coach” is included in the Premium plan.", toPlans: "View plans",
+      locked: "“Find a coach” is included in the Premium plan.", toPlans: "View plans", soon: "“Find a coach” opens as soon as enough verified coaches with open slots have joined. No need to change your plan.",
       slots: "{count} open spots", slotsOne: "1 open spot",
       focus: "Focus areas", languages: "Languages", formats: "Coaching format", location: "Location",
       details: "View listing", back: "Back to overview", video: "Intro video", photoAlt: "Photo of {name}",

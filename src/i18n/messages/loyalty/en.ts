@@ -3,7 +3,7 @@ import type { LoyaltyMessages } from "./de";
 /** Retention: year in review and more (client app). */
 export const enLoyalty: LoyaltyMessages = {
   cancel: {
-    link: "Cancel subscription",
+    link: "Cancel contracts here",
     managePause: "Manage pause",
     title: "Cancel subscription",
     intro: "Sorry to see you go. You can cancel here with one click – the questions and offers below are optional.",

@@ -379,6 +379,7 @@ export const helpTr: HelpTexts = {
         "Koç sana tanışma görüşmesi için bir tarih önerir. Bildirim alırsın.",
       ],
       tips: [
+        "Henüz yeterli onaylı koç yoksa „Koç bul“ „Yakında“ gösterir. Yeterli sayıya ulaşıldığında liste otomatik olarak görünür.",
         "Aynı anda yalnızca bir koça talep gönderebilirsin.",
         "Koç yalnızca adını, e-postanı ve mesajını görür. Takip verilerini ancak ikiniz de onaylayınca görür.",
       ],
@@ -494,7 +495,7 @@ export const helpTr: HelpTexts = {
         "Kupon kodun var mı? „Kupon kodu“ alanına gir.",
         "„Ücretli abone ol“a dokun ve Stripe üzerinden güvenle öde.",
         "Paket veya ödeme yöntemini değiştirmek için „Aboneliği yönet“e dokun.",
-        "İptal etmek için „Aboneliği iptal et“e dokun. Tek tıkla olur. İstersen bunun yerine 1 ila 3 ay duraklatabilirsin.",
+        "İptal etmek için „Sözleşmeleri burada iptal et“e dokun ve „Şimdi iptal et“ ile onayla. Onay e-posta ile gelir. İstersen bunun yerine 1 ila 3 ay duraklatabilirsin.",
       ],
       tips: [
         "Basic: antrenman, ölçümler, alışkanlıklar, kardiyo. Plus: ek olarak beslenme, fotoğraflar ve raporlar. Premium: ek olarak „Koç bul“.",
@@ -569,7 +570,7 @@ export const helpTr: HelpTexts = {
         "Aylık veya yıllık seç. Aktif paketin işaretlidir.",
         "İstediğin paketin düğmesine dokun ve Stripe üzerinden öde.",
         "Yükseltme, faturalar ve ödeme yöntemi „Aboneliği yönet“ altındadır.",
-        "İptal etmek için „Aboneliği iptal et“e dokun. Tek tıkla olur. Alternatif olarak 1 ila 3 ay duraklatabilirsin.",
+        "İptal etmek için „Sözleşmeleri burada iptal et“e dokun ve „Şimdi iptal et“ ile onayla. Onay e-posta ile gelir. Alternatif olarak 1 ila 3 ay duraklatabilirsin.",
         "Kupon kodunu ödemeden önce „Kupon kodu“ alanına gir.",
       ],
       tips: ["Kilit simgeli menü öğeleri paketine dahil değildir. Birine dokununca hangi pakette olduğunu görürsün."],
@@ -963,7 +964,7 @@ export const helpTr: HelpTexts = {
         "Faturayı oluştur. Otomatik olarak sıralı bir numara alır.",
         "Faturalar için gönderen ve banka bilgilerini „Ödeme ayarları“ altında belirlersin.",
       ],
-      tips: ["Mali müşavirin için faturaları „Dışa aktar (DATEV/CSV)“ altında dışa aktar."],
+      tips: ["Mali müşavirin için faturaları „Dışa aktar (DATEV/CSV)“ altında dışa aktar.", "Vergi numarası veya KDV kimlik numarası olmadan fatura oluşturulamaz – küçük işletmeler için de (§ 14 UStG)."],
     },
     rechnungsexport: {
       title: "Faturaları dışa aktar (DATEV ve CSV)",

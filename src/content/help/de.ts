@@ -383,6 +383,7 @@ export const helpDe: HelpTexts = {
         "Der Coach schlägt dir einen Termin für ein Kennenlernen vor. Du wirst benachrichtigt.",
       ],
       tips: [
+        "Sind noch zu wenige geprüfte Coaches dabei, zeigt „Coach finden“ „Bald verfügbar“. Die Liste erscheint automatisch, sobald es genug sind.",
         "Du kannst immer nur einen Coach gleichzeitig anfragen.",
         "Der Coach sieht nur deinen Namen, deine E-Mail und deine Nachricht. Deine Tracking-Daten sieht er erst, wenn ihr beide zustimmt.",
       ],
@@ -498,7 +499,7 @@ export const helpDe: HelpTexts = {
         "Hast du einen Gutscheincode? Gib ihn im Feld „Gutscheincode“ ein.",
         "Tippe auf „Zahlungspflichtig abonnieren“ und bezahle sicher über Stripe.",
         "Tarif wechseln oder Zahlungsart ändern: Tippe auf „Abo verwalten“.",
-        "Kündigen: Tippe auf „Abo kündigen“. Das geht mit einem Klick. Auf Wunsch kannst du stattdessen 1 bis 3 Monate pausieren.",
+        "Kündigen: Tippe auf „Verträge hier kündigen“ und bestätige mit „Jetzt kündigen“. Die Bestätigung kommt per E-Mail. Auf Wunsch kannst du stattdessen 1 bis 3 Monate pausieren.",
       ],
       tips: [
         "Basic: Training, Messwerte, Gewohnheiten, Cardio. Plus: dazu Ernährung, Fotos und Berichte. Premium: dazu „Coach finden“.",
@@ -574,7 +575,7 @@ export const helpDe: HelpTexts = {
         "Wähle monatlich oder jährlich. Der aktive Tarif ist markiert.",
         "Tippe beim gewünschten Tarif auf den Button und bezahle über Stripe.",
         "Upgrade, Rechnungen und Zahlungsart findest du unter „Abo verwalten“.",
-        "Kündigen: Tippe auf „Abo kündigen“. Das geht mit einem Klick. Alternativ kannst du 1 bis 3 Monate pausieren.",
+        "Kündigen: Tippe auf „Verträge hier kündigen“ und bestätige mit „Jetzt kündigen“. Die Bestätigung kommt per E-Mail. Alternativ kannst du 1 bis 3 Monate pausieren.",
         "Einen Gutscheincode gibst du vor dem Bezahlen im Feld „Gutscheincode“ ein.",
       ],
       tips: ["Menüpunkte mit Schloss sind in deinem Tarif nicht enthalten. Ein Tipp darauf zeigt dir, ab welchem Tarif sie dabei sind."],
@@ -968,7 +969,7 @@ export const helpDe: HelpTexts = {
         "Erstelle die Rechnung. Sie bekommt automatisch eine fortlaufende Nummer.",
         "Absender und Bankdaten für Rechnungen legst du unter „Zahlungseinstellungen“ fest.",
       ],
-      tips: ["Für die Steuerberatung exportierst du Rechnungen unter „Export (DATEV/CSV)“."],
+      tips: ["Für die Steuerberatung exportierst du Rechnungen unter „Export (DATEV/CSV)“.", "Ohne Steuernummer oder USt-IdNr. lässt sich keine Rechnung erstellen – auch nicht als Kleinunternehmer (§ 14 UStG)."],
     },
     rechnungsexport: {
       title: "Rechnungen exportieren (DATEV und CSV)",

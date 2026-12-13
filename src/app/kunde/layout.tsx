@@ -17,7 +17,7 @@ import type { NavItem } from "@/components/layout/nav-config";
 import { loadUnreadNotificationCount } from "@/server/notifications";
 import { signAvatar } from "@/server/avatars";
 import { createClient } from "@/lib/supabase/server";
-import { ACTIVE_REQUEST, loadCoachFinderStatus, loadMyCoachRequest } from "@/server/marketplace";
+import { loadMyCoachRequest } from "@/server/marketplace";
 
 export default async function ClientLayout({ children }: LayoutProps<"/kunde">) {
   const user = await requireUser();
@@ -37,9 +37,9 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
     : [0, new Set<string>(), 0];
   // Persönlicher Bereich: nicht enthaltene Funktionen bleiben sichtbar, aber gesperrt (Hinweis auf den kleinsten Nutzer-Tarif)
   const selfAccount = profile?.account_type === "self";
-  const [consumerPlans, finder, request] = personal
-    ? await Promise.all([loadConsumerPlans(), loadCoachFinderStatus(), loadMyCoachRequest()])
-    : [[], null, selfAccount && membership ? await loadMyCoachRequest() : null];
+  const [consumerPlans, request] = personal
+    ? await Promise.all([loadConsumerPlans(), loadMyCoachRequest()])
+    : [[], selfAccount && membership ? await loadMyCoachRequest() : null];
   const flags = await loadEnabledFlags();
   // Eigenes Profilbild (Kundenakte im aktiven Bereich)
   const avatarSrc = membership
@@ -49,13 +49,9 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
   // Über „Coach finden“ übernommen, Daten noch nicht ausgewählt: Hinweis im Coach-Bereich
   const importPending = !personal && request?.status === "linked" && request.organizationId === membership?.organizationId && !request.importedAt;
   const { t } = importPending ? await getT() : { t: null };
-  const requestActive = Boolean(request && ACTIVE_REQUEST.includes(request.status));
   const items = clientNav
     .filter((i) => (personal ? i.personal : !i.personalOnly))
     .filter((i) => !i.flag || flags.has(i.flag))
-    // „Coach finden“ erst, wenn genug freigegebene Coaches sichtbar sind (Konzept: ab 5)
-    // (bei laufender Anfrage bleibt er erreichbar)
-    .filter((i) => i.href !== "/kunde/coach-finden" || Boolean(finder?.available) || requestActive)
     .map((i): NavItem | null => {
       if (!i.feature || features.has(i.feature)) return i.href === "/kunde/nachrichten" ? { ...i, badge: unread } : i;
       const plan = personal ? requiredPlanFor(i.feature, consumerPlans) : null;

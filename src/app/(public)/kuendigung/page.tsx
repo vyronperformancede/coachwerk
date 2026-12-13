@@ -19,6 +19,11 @@ export default async function CancelPage() {
           <p className="text-fg-2">{t("site.cancel.coachText")}</p>
           <ButtonLink href="/app/einstellungen/abo" variant="secondary">{t("site.cancel.openSettings")}</ButtonLink>
         </div>
+        <div className="space-y-2" data-testid="cancel-self">
+          <h2 className="text-lg font-semibold">{t("site.cancel.selfTitle")}</h2>
+          <p className="text-fg-2">{t("site.cancel.selfText")}</p>
+          <ButtonLink href="/kunde/abo/kuendigen">{t("site.cancel.selfButton")}</ButtonLink>
+        </div>
         <div className="space-y-2">
           <h2 className="text-lg font-semibold">{t("site.cancel.clientTitle")}</h2>
           <p className="text-fg-2">{t("site.cancel.clientText")}</p>

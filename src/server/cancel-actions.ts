@@ -3,7 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type Stripe from "stripe";
-import { createServiceClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { createTranslator } from "@/i18n/translate";
+import { messagesFor } from "@/i18n/dictionaries";
+import { intlTag } from "@/i18n/config";
 import { requireClient, requirePermission } from "@/server/auth";
 import { getStripe } from "@/lib/stripe";
 import { rateLimit } from "@/lib/rate-limit";
@@ -24,7 +27,7 @@ async function orgFor(audience: Audience): Promise<string | null> {
 async function load(orgId: string) {
   const db = createServiceClient();
   const { data } = await db.from("subscriptions")
-    .select("status, interval, cancel_at_period_end, pause_until, retention_offer_used_at, stripe_subscription_id, manual_grant")
+    .select("status, interval, current_period_end, cancel_at_period_end, pause_until, retention_offer_used_at, stripe_subscription_id, manual_grant")
     .eq("organization_id", orgId).maybeSingle();
   if (!data) return null;
   const options = cancelOptions({
@@ -43,6 +46,25 @@ function revalidate(audience: Audience) {
 }
 
 const audienceSchema = z.enum(["coach", "personal"]);
+
+/** Kündigungsbestätigung in Textform (§ 312k Abs. 4 BGB): sofort per E-Mail an die kündigende Person. */
+async function confirmCancellation(db: ReturnType<typeof createServiceClient>, orgId: string, endsAt: string | null) {
+  const { data: { user } } = await (await createClient()).auth.getUser();
+  if (!user) return;
+  const { data: profile } = await db.from("profiles").select("locale").eq("id", user.id).maybeSingle();
+  const locale = profile?.locale ?? "de";
+  const t = createTranslator(messagesFor(locale));
+  const fmt = (iso: string, time: boolean) => new Intl.DateTimeFormat(intlTag(locale), time
+    ? { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Berlin" } : { dateStyle: "long", timeZone: "Europe/Berlin" }).format(new Date(iso));
+  await db.from("email_outbox").insert({
+    organization_id: orgId, to_user_id: user.id, locale,
+    subject_key: "emails.cancellation.subject",
+    body: t("emails.cancellation.body", {
+      received: fmt(new Date().toISOString(), true),
+      end: endsAt ? t("emails.cancellation.endsAt", { date: fmt(endsAt, false) }) : t("emails.cancellation.endsNow"),
+    }),
+  });
+}
 
 /** Abo zum Ende des Abrechnungszeitraums kündigen (während einer Pause: sofort, Restguthaben wird erstattet). */
 export async function cancelSubscriptionAction(audience: Audience, input: { reason?: string; comment?: string }): Promise<Result> {
@@ -68,6 +90,7 @@ export async function cancelSubscriptionAction(audience: Audience, input: { reas
     return { ok: false, error: "billing.errors.stripe" };
   }
   await record(s.db, orgId, aud, "cancelled", reason, comment);
+  await confirmCancellation(s.db, orgId, s.row.status === "paused" ? null : s.row.current_period_end);
   revalidate(aud);
   return { ok: true, message: "loyalty.cancel.done" };
 }

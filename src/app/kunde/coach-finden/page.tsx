@@ -18,7 +18,17 @@ export default async function CoachFinderPage() {
   const { t, locale } = await getT();
   const [status, mine] = await Promise.all([loadCoachFinderStatus(), loadMyCoachRequest()]);
   const active = mine && ACTIVE_REQUEST.includes(mine.status) ? mine : null;
-  if (!status.available) redirect(active ? "/kunde/coach-finden/anfrage" : "/kunde");
+  if (!status.available && active) redirect("/kunde/coach-finden/anfrage");
+  if (!status.available) {
+    // Noch zu wenige freigegebene Coaches: ehrlicher Leerzustand statt Umleitung
+    return (
+      <div className="mx-auto max-w-3xl space-y-4" data-testid="coach-finder-soon">
+        <PageHeader title={t("marketplace.finder.title")} description={t("marketplace.finder.subtitle")} />
+        <EmptyState title={t("marketing.featuresFrom.soon")} text={t("marketplace.finder.soon")} />
+        {!status.entitled && <Link href="/kunde/abo?funktion=coach_finder" className={buttonClasses("secondary")}>{t("marketplace.finder.toPlans")}</Link>}
+      </div>
+    );
+  }
   if (!status.entitled) {
     return (
       <div className="mx-auto max-w-3xl space-y-4">
