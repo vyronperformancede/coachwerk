@@ -54,4 +54,8 @@ describe("Session", () => {
     expect(workoutSyncSchema.safeParse(p).success).toBe(true);
     expect(p.sets.map((s) => s.set_index)).toEqual([0, 1, 2]);
   });
+  it("akzeptiert Zeitstempel aus der Datenbank (+00:00) nach Fortsetzen auf einem anderen Gerät", () => {
+    const p = toSyncPayload({ ...state, started_at: "2026-12-10T10:00:00.123456+00:00", finished_at: "2026-12-10T11:00:00+00:00", status: "completed" });
+    expect(workoutSyncSchema.safeParse(p).success).toBe(true);
+  });
 });
