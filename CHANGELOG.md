@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Werkzeuge fürs Coaching-Geschäft (2026-12-13)
+
+### Neu
+- Rechnungsexport unter Zahlungen → „Export (DATEV/CSV)“: Rechnungen eines Monats oder Geschäftsjahres als DATEV-Buchungsstapel (EXTF 700, SKR03/SKR04, Windows-1252) oder als CSV-Liste; Stornos als Generalumkehr, Zahlungseingänge optional; Berater-/Mandantennummer und Konten in den DATEV-Einstellungen
+- Dateianhänge an Support-Tickets: bis zu fünf Bilder oder PDFs je Nachricht (je 4 MB), Bilder ohne Metadaten neu gespeichert, privat abgelegt, Download nur über kurze Links; nicht abgeschickte Uploads werden automatisch gelöscht
+- Feedback diktieren: Mikrofon-Knopf am Check-in-Feedback, vom Inhaber unter Einstellungen → „Diktat (Spracheingabe)“ ein- und ausschaltbar („Nur auf dem Gerät“ oder „Auch über den Browser-Dienst“), mit Datenschutzhinweis vor der ersten Nutzung; kein Audio wird gespeichert
+- Bezahlte Termine (vorbereitet, noch ausgeschaltet): Termintypen mit Preis, Kunden zahlen bei der Buchung über das Stripe-Konto des Coaches; unbezahlte Reservierungen verfallen nach 35 Minuten. Erscheint erst, wenn Online-Zahlungen (Stripe Connect) für das Konto freigeschaltet sind
+
 ## [Unreleased] – Suche, Profilbilder und Einführungstour (2026-12-12)
 
 ### Neu

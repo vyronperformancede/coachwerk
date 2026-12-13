@@ -37,9 +37,18 @@ function ctor(): RecognitionCtor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
+/**
+ * Offizielle Chrome-/Edge-Builds liefern die Erkennung auf dem Gerät mit. In anderen Chromium-Ableitungen
+ * (z. B. Headless, Electron, Brave) kann schon die Abfrage `available()` den Tab abstürzen lassen – dort nicht fragen.
+ */
+function hasOnDeviceService(): boolean {
+  const brands = (navigator as unknown as { userAgentData?: { brands?: { brand: string }[] } }).userAgentData?.brands ?? [];
+  return brands.some((b) => b.brand === "Google Chrome" || b.brand === "Microsoft Edge");
+}
+
 /** Erkennung auf dem Gerät möglich? (nur Browser mit SpeechRecognition.available, z. B. aktuelle Chrome-Versionen) */
 async function localAvailability(C: RecognitionCtor, lang: string): Promise<Availability> {
-  if (!C.available) return "unavailable";
+  if (!C.available || !hasOnDeviceService()) return "unavailable";
   try { return await C.available({ langs: [lang], processLocally: true }); } catch { return "unavailable"; }
 }
 
