@@ -268,12 +268,12 @@ export function AppointmentEditForm({ appt }: { appt: EditableAppointment }) {
     return (
       <div className="space-y-2">
         {state.ok && state.message && <p role="status" className="text-sm text-success">{t(state.message as MessageKey)}</p>}
-        <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>{t("calendar.detail.edit")}</Button>
+        <Button variant="secondary" size="sm" data-testid="appointment-edit" onClick={() => setOpen(true)}>{t("calendar.detail.edit")}</Button>
       </div>
     );
   }
   return (
-    <form action={action} className="space-y-4 rounded-lg border border-line p-3">
+    <form action={action} className="space-y-4 rounded-lg border border-line p-3" data-testid="appointment-edit-form">
       <h2 className="text-base font-semibold">{t("calendar.detail.editTitle")}</h2>
       {appt.hasClient && <p className="text-sm text-fg-2">{t("calendar.detail.editHint")}</p>}
       <FormError error={state.error} />
