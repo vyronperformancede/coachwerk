@@ -2,16 +2,18 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { programWeekFor as weekFor, weekdayIndex as dayIdx } from "@/lib/training-schedule";
 import type { EditorWeek } from "@/app/app/training/[programId]/editor-types";
+import { getLocale } from "@/i18n/server";
+import { exerciseName } from "@/lib/exercise-name";
 
 const num = (v: number | string | null) => (v === null ? null : Number(v));
 
 /** Lädt die Struktur einer Programmversion (RLS greift: Kunden nur veröffentlichte, zugewiesene Programme). */
 export async function loadVersionStructure(versionId: string): Promise<EditorWeek[]> {
-  const supabase = await createClient();
+  const [supabase, locale] = await Promise.all([createClient(), getLocale()]);
   const { data } = await supabase
     .from("workout_weeks")
     .select(
-      "id, week_index, label, phase, is_deload, workout_days(id, day_index, name, is_rest, notes, workout_exercises(id, exercise_id, sort_order, group_key, set_type, warmup_sets, sets, reps_min, reps_max, weight_kg, rest_seconds, tempo, rpe, rir, duration_seconds, distance_m, notes, exercises(name_de, measure)))",
+      "id, week_index, label, phase, is_deload, workout_days(id, day_index, name, is_rest, notes, workout_exercises(id, exercise_id, sort_order, group_key, set_type, warmup_sets, sets, reps_min, reps_max, weight_kg, rest_seconds, tempo, rpe, rir, duration_seconds, distance_m, notes, exercises(name_de, name_en, measure)))",
     )
     .eq("version_id", versionId)
     .order("week_index");
@@ -33,7 +35,7 @@ export async function loadVersionStructure(versionId: string): Promise<EditorWee
           .map((e) => ({
             key: e.id,
             exercise_id: e.exercise_id,
-            name: e.exercises?.name_de ?? "–",
+            name: exerciseName(e.exercises, locale),
             measure: e.exercises?.measure ?? "reps_weight",
             group_key: e.group_key ?? "",
             set_type: e.set_type,

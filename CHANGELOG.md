@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased] – Übungsnamen und Automationen in Englisch und Türkisch (2026-12-13)
+
+### Geändert
+- Übungsnamen erscheinen in der Sprache der Oberfläche (Englisch auch für Türkisch): Bibliothek, Plan-Editor, Training, Übungssuche, Rekorde, Verlauf, Live-Modus, Trainingsanalyse inkl. CSV, Bericht. Gespeicherte Satz-Namen werden über die Übungs-ID übersetzt, solange sie dem Bibliotheksnamen entsprechen (`src/lib/exercise-name.ts`).
+- System-Automatisierungen zeigen übersetzte Namen, solange der Coach sie nicht umbenannt hat; unveränderte Standardtexte gehen in der Sprache der Kundin/des Kunden raus, E-Mails tragen deren Sprache (Migration 20261213004900).
+
+## [Unreleased] – Entscheidungen aus dem Portal-Test (2026-12-13)
+
+### Geändert
+- „Coach finden“: Solange weniger freigegebene Coaches als die Mindestanzahl da sind, zeigt die App „Bald verfügbar“ statt den Menüpunkt zu verstecken; Preis-, Start- und Funktionsseite bewerben „Coach finden“ dann nur als „folgt bald“ (neue öffentliche RPC `marketplace_open`, Migration 20261213004700).
+- Rechnungen brauchen jetzt immer eine Steuernummer oder USt-IdNr., auch bei Kleinunternehmern (§ 14 Abs. 4 Nr. 2 UStG; Migration 20261213004800).
+- Kündigungsseite `/kuendigung`: eigener Abschnitt für Selbst-Tracker mit Button „Verträge hier kündigen“ (§ 312k BGB); Kündigungen werden sofort per E-Mail bestätigt.
+- `/neuerungen` gibt es jetzt auf Deutsch, Englisch und Türkisch, nutzerfreundlich formuliert (`src/content/changelog.ts`); dieses technische Protokoll bleibt intern.
+
 ## [Unreleased] – Fehlerbehebungen aus dem Portal-Test (2026-12-13)
 
 ### Behoben

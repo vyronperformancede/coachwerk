@@ -1162,7 +1162,7 @@ export const trExt: ExtMessages = {
       title: "Koç bul",
       subtitle: "Boş yeri olan koçlar. Her profil kartı önceden incelendi.",
       empty: "Şu anda boş yeri olan koç yok. Yakında tekrar bak.",
-      locked: "„Koç bul“ Premium aboneliğe dahildir.", toPlans: "Abonelikleri gör",
+      locked: "„Koç bul“ Premium aboneliğe dahildir.", toPlans: "Abonelikleri gör", soon: "„Koç bul“, boş yeri olan yeterli sayıda onaylı koç katıldığında açılır. Aboneliğini değiştirmen gerekmiyor.",
       slots: "{count} boş yer", slotsOne: "1 boş yer",
       focus: "Uzmanlık alanları", languages: "Diller", formats: "Koçluk şekli", location: "Yer",
       details: "Profil kartını gör", back: "Genel bakışa dön", video: "Tanıtım videosu", photoAlt: "{name} fotoğrafı",

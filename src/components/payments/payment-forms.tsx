@@ -235,7 +235,7 @@ export function PaymentSettingsForm({ initial }: { initial: SettingsValues }) {
             </Select>
           )}</Field>
           <Field label={t("payments.settings.taxRate")}>{(p) => <Input {...p} name="tax_rate" inputMode="decimal" defaultValue={initial.tax_rate} readOnly={mode !== "standard"} />}</Field>
-          <Field label={t("payments.settings.taxNumber")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="tax_number" maxLength={40} defaultValue={initial.tax_number} />}</Field>
+          <Field label={t("payments.settings.taxNumber")} hint={t("payments.settings.taxNumberHint")}>{(p) => <Input {...p} name="tax_number" maxLength={40} defaultValue={initial.tax_number} />}</Field>
         </div>
         <Field label={t("payments.settings.footer")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="invoice_footer" rows={3} maxLength={2000} defaultValue={initial.invoice_footer} />}</Field>
       </fieldset>

@@ -379,6 +379,7 @@ export const helpEn: HelpTexts = {
         "The coach suggests a date for a first call. You'll get a notification.",
       ],
       tips: [
+        "While there are too few verified coaches, “Find a coach” shows “Coming soon”. The list appears automatically once there are enough.",
         "You can only contact one coach at a time.",
         "The coach only sees your name, your email and your message. Your tracking data is shared only when you both agree.",
       ],
@@ -494,7 +495,7 @@ export const helpEn: HelpTexts = {
         "Have a promo code? Enter it in the “Promo code” field.",
         "Tap “Subscribe with obligation to pay” and pay securely via Stripe.",
         "To change plan or payment method, tap “Manage subscription”.",
-        "To cancel, tap “Cancel subscription”. It takes one click. If you like, you can pause for 1 to 3 months instead.",
+        "To cancel, tap “Cancel contracts here” and confirm with “Cancel now”. You get a confirmation by email. If you like, you can pause for 1 to 3 months instead.",
       ],
       tips: [
         "Basic: training, measurements, habits, cardio. Plus: also nutrition, photos and reports. Premium: also “Find a coach”.",
@@ -569,7 +570,7 @@ export const helpEn: HelpTexts = {
         "Choose monthly or yearly. Your active plan is marked.",
         "Tap the button of the plan you want and pay via Stripe.",
         "Upgrades, invoices and payment method are under “Manage subscription”.",
-        "To cancel, tap “Cancel subscription”. It takes one click. Alternatively you can pause for 1 to 3 months.",
+        "To cancel, tap “Cancel contracts here” and confirm with “Cancel now”. You get a confirmation by email. Alternatively you can pause for 1 to 3 months.",
         "Enter a promo code in the “Promo code” field before you pay.",
       ],
       tips: ["Menu items with a lock are not in your plan. Tap one to see which plan includes it."],
@@ -929,6 +930,7 @@ export const helpEn: HelpTexts = {
         "Under “Log” you see what happened and when.",
         "Ready-made templates also exist for birthdays and coaching anniversaries. The “Ask for a success story” action asks for a client testimonial automatically.",
       ],
+      tips: ["Unchanged default texts of the templates are sent automatically in your client's language (German, English or Turkish). Your own texts are sent exactly as you write them."],
     },
     kalender: {
       title: "Calendar and appointments",
@@ -963,7 +965,7 @@ export const helpEn: HelpTexts = {
         "Create the invoice. It gets a running number automatically.",
         "Set sender and bank details for invoices under “Payment settings”.",
       ],
-      tips: ["For your tax advisor, export invoices under “Export (DATEV/CSV)”."],
+      tips: ["For your tax advisor, export invoices under “Export (DATEV/CSV)”.", "Invoices cannot be issued without a tax number or VAT ID – also for small businesses (§ 14 UStG)."],
     },
     rechnungsexport: {
       title: "Export invoices (DATEV and CSV)",

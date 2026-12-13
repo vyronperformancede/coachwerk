@@ -9,6 +9,8 @@ import { requirePermission, requireStaff } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
 import type { Json } from "@/lib/supabase/database.types";
 import { assignmentSchema, exerciseFormSchema, programStructureSchema, type Muscle } from "@/lib/validation/training";
+import { getLocale } from "@/i18n/server";
+import { exerciseName } from "@/lib/exercise-name";
 
 const uuid = z.string().uuid();
 
@@ -136,7 +138,7 @@ export interface ExerciseHit {
 /** Suche für den Übungs-Picker im Builder. */
 export async function searchExercisesAction(query: string, muscle: string | null): Promise<ExerciseHit[]> {
   const { membership } = await requireStaff();
-  const supabase = await createClient();
+  const [supabase, locale] = await Promise.all([createClient(), getLocale()]);
   let req = supabase
     .from("exercises")
     .select("id, name_de, name_en, primary_muscle, equipment, measure, organization_id")
@@ -146,9 +148,9 @@ export async function searchExercisesAction(query: string, muscle: string | null
   if (q) req = req.or(`name_de.ilike.%${q}%,name_en.ilike.%${q}%`);
   const m = z.enum(["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"]).safeParse(muscle);
   if (m.success) req = req.eq("primary_muscle", m.data);
-  const { data } = await req.order("name_de").limit(40);
+  const { data } = await req.order(locale === "de" ? "name_de" : "name_en").limit(40);
   return (data ?? []).map((e) => ({
-    id: e.id, name: e.name_de, primary_muscle: e.primary_muscle, equipment: e.equipment, measure: e.measure, custom: e.organization_id !== null,
+    id: e.id, name: exerciseName(e, locale), primary_muscle: e.primary_muscle, equipment: e.equipment, measure: e.measure, custom: e.organization_id !== null,
   }));
 }
 

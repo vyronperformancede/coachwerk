@@ -20,6 +20,13 @@ export const loadCoachFinderStatus = cache(async (): Promise<{ available: boolea
   return { available: Boolean(s.available), entitled: Boolean(s.entitled) };
 });
 
+/** Öffentlich: Ist „Coach finden“ geöffnet (genug freigegebene Coaches)? Steuert Werbung auf Start- und Preisseite. */
+export const loadMarketplaceOpen = cache(async (): Promise<boolean> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("marketplace_open");
+  return !error && data === true;
+});
+
 export async function loadCoachFinderList(): Promise<CoachListingCard[]> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("coach_finder_list");

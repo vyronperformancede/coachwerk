@@ -16,6 +16,7 @@ import { pricesVisible } from "@/server/plan-prices";
 import { intlTag } from "@/i18n/config";
 import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
 import { FeatureVideo } from "@/components/marketing/feature-video";
+import { loadMarketplaceOpen } from "@/server/marketplace";
 
 export const generateMetadata = () => siteMetadata("home", "/");
 
@@ -71,7 +72,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const [{ t, locale }, visitor, supabase, sp] = await Promise.all([getT(), getSiteVisitor(), createClient(), searchParams]);
   // Zwei Registrierungswege erst, wenn die Selbst-Tracker-Registrierung freigeschaltet ist
   const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
-  const fromPrice = selfTracking ? await lowestConsumerPrice(locale) : null;
+  const [fromPrice, finderOpen] = selfTracking ? await Promise.all([lowestConsumerPrice(locale), loadMarketplaceOpen()]) : [null, false];
   const fuer = typeof sp.fuer === "string" ? sp.fuer : null;
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
@@ -133,7 +134,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
                   <p className="mt-1 text-sm text-fg-2">{t(`site.home.paths.${k}.text`)}</p>
                   <ul className="mt-4 space-y-2 text-sm">
                     {(["p1", "p2", "p3"] as const).map((pt) => (
-                      <li key={pt} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />{t(`site.home.paths.${k}.${pt}`)}</li>
+                      <li key={pt} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />{t(k === "self" && pt === "p3" && !finderOpen ? "site.home.paths.self.p3Soon" : `site.home.paths.${k}.${pt}`)}</li>
                     ))}
                   </ul>
                   <p className="mt-4 text-sm text-fg-2">{t(`site.home.paths.${k}.trial`)}</p>
@@ -171,7 +172,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
                     {video(`self-${key}`, t(`marketing.featuresSelf.${key}.title`))}
                     <div className="flex items-start justify-between gap-2">
                       <Icon className="size-5 text-gold" aria-hidden />
-                      <Badge tone={from === "basic" ? "neutral" : "gold"}>{t(`marketing.featuresFrom.${from}`)}</Badge>
+                      <Badge tone={from === "basic" ? "neutral" : "gold"}>{t(key === "coachFinder" && !finderOpen ? "marketing.featuresFrom.soon" : `marketing.featuresFrom.${from}`)}</Badge>
                     </div>
                     <h3 className="mt-3 font-semibold">{t(`marketing.featuresSelf.${key}.title`)}</h3>
                     <p className="mt-1 text-sm text-fg-2">{t(`marketing.featuresSelf.${key}.text`)}</p>

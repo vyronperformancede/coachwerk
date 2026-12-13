@@ -106,6 +106,9 @@ describe("Coach finden", () => {
   it("erst ab Mindestanzahl sichtbarer Coaches verfügbar", async () => {
     const st = (await premium.client.rpc("coach_finder_status")).data as { available: boolean; entitled: boolean };
     expect(st).toEqual({ available: false, entitled: true });
+    // Öffentlich abfragbar (Preis- und Startseite), ohne Details preiszugeben
+    const anon = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
+    expect((await anon.rpc("marketplace_open")).data).toBe(false);
     expect((await premium.client.rpc("coach_finder_list")).data).toEqual([]);
     expect((await premium.client.rpc("coach_finder_profile", { p_org: coach.org })).data).toBeNull();
   });
@@ -125,6 +128,7 @@ describe("Coach finden", () => {
     await setMin(5);
 
     expect(((await premium.client.rpc("coach_finder_status")).data as { available: boolean }).available).toBe(true);
+    expect((await createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!, { auth: { persistSession: false } }).rpc("marketplace_open")).data).toBe(true);
     const list = (await premium.client.rpc("coach_finder_list")).data as { organizationId: string }[];
     const ids = list.map((l) => l.organizationId);
     expect(ids).toEqual(expect.arrayContaining([coach.org, ...extra]));

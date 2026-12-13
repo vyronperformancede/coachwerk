@@ -1163,7 +1163,7 @@ export const deExt = {
       title: "Coach finden",
       subtitle: "Coaches mit freien Plätzen. Jeder Steckbrief wurde vorab geprüft.",
       empty: "Gerade hat kein Coach freie Plätze. Schau bald wieder vorbei.",
-      locked: "„Coach finden“ ist im Premium-Abo enthalten.", toPlans: "Abos ansehen",
+      locked: "„Coach finden“ ist im Premium-Abo enthalten.", toPlans: "Abos ansehen", soon: "„Coach finden“ startet, sobald genug geprüfte Coaches mit freien Plätzen dabei sind. Dein Abo musst du dafür nicht ändern.",
       slots: "{count} freie Plätze", slotsOne: "1 freier Platz",
       focus: "Schwerpunkte", languages: "Sprachen", formats: "Betreuung", location: "Ort",
       details: "Steckbrief ansehen", back: "Zurück zur Übersicht", video: "Vorstellungsvideo", photoAlt: "Foto von {name}",

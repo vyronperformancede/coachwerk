@@ -101,7 +101,10 @@ describe("Rechnungen", () => {
     await ownerA.client.from("organizations").update({ legal_name: "Zahlung A GmbH", address_line1: "Coachweg 2", postal_code: "54321", city: "Teststadt" }).eq("id", orgA);
     expect((await ownerA.client.rpc("issue_invoice", { p_payment: p1.id, p_recipient: recipient })).error?.message).toMatch(/tax_id_missing/);
     expect((await coachA.client.from("payment_settings").insert({ organization_id: orgA, tax_number: "12/345/67890" })).error).not.toBeNull();
-    expect((await ownerA.client.from("payment_settings").insert({ organization_id: orgA, tax_number: "12/345/67890", iban: "DE02120300000000202051", account_holder: "Zahlung A GmbH" })).error).toBeNull();
+    // Auch Kleinunternehmer brauchen Steuernummer oder USt-IdNr. (§ 14 Abs. 4 Nr. 2 UStG)
+    expect((await ownerA.client.from("payment_settings").insert({ organization_id: orgA, tax_mode: "small_business" })).error).toBeNull();
+    expect((await ownerA.client.rpc("issue_invoice", { p_payment: p1.id, p_recipient: recipient })).error?.message).toMatch(/tax_id_missing/);
+    expect((await ownerA.client.from("payment_settings").update({ tax_mode: "standard", tax_number: "12/345/67890", iban: "DE02120300000000202051", account_holder: "Zahlung A GmbH" }).eq("organization_id", orgA)).error).toBeNull();
     expect((await ownerA.client.rpc("issue_invoice", { p_payment: p1.id, p_recipient: { ...recipient, address: "" } })).error?.message).toMatch(/recipient_incomplete/);
     expect((await coachA.client.rpc("issue_invoice", { p_payment: p1.id, p_recipient: recipient })).error).not.toBeNull();
     const n1 = await ownerA.client.rpc("issue_invoice", { p_payment: p1.id, p_recipient: { ...recipient, evil: "x" } });

@@ -93,10 +93,12 @@ describe("Queue und Ausführung", () => {
     const late = randomUUID();
     await admin().from("clients").insert({ id: late, organization_id: org, first_name: "Lea", last_name: "Neu", status: "invited" });
     await admin().from("organization_members").insert({ organization_id: org, user_id: lateClient.id, role: "client" });
+    // Unveränderter Standardtext geht in der Sprache der Kundin raus (hier Englisch)
+    await admin().from("profiles").update({ locale: "en" }).eq("id", lateClient.id);
     await admin().from("clients").update({ user_id: lateClient.id }).eq("id", late);
     await run();
     const msgs = await lateClient.client.from("messages").select("kind, body, system_key");
-    expect(msgs.data).toEqual([{ kind: "system", system_key: "automation", body: expect.stringContaining("Hallo Lea, schön, dass du dabei bist! Dein Coaching-Team von Auto Org") }]);
+    expect(msgs.data).toEqual([{ kind: "system", system_key: "automation", body: expect.stringContaining("Hi Lea, great to have you on board! Your coaching team at Auto Org") }]);
     // Neuer Plan → eigene Automatisierung erstellt Aufgabe für den Coach
     const prog = randomUUID();
     await admin().from("workout_programs").insert({ id: prog, organization_id: org, name: "Plan A" });

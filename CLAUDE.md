@@ -19,4 +19,4 @@
 - Navigation zeigt nur fertige Module (`src/components/layout/nav-config.ts`) – keine funktionslosen Buttons.
 - `IMPLEMENTATION_STATUS.md` nach jedem Modul ehrlich aktualisieren.
 - Neue oder geänderte Funktionen auch im Hilfe-Center nachziehen (`src/content/help/`, Screenshots/PDFs per `pnpm help:shots`, siehe scripts/help/README.md).
-- Jede neue oder geänderte nutzersichtbare Funktion: im selben PR Startseite, `/funktionen`, ggf. `/preise`, Hilfe-Center (Texte, Screenshots, PDFs), Sitemap und `CHANGELOG.md` in de/en/tr nachziehen und ein stummes Funktionsvideo (16:9 + 9:16-Reels de/en/tr) aufnehmen – Checkliste in `CONTRIBUTING.md`.
+- Jede neue oder geänderte nutzersichtbare Funktion: im selben PR Startseite, `/funktionen`, ggf. `/preise`, Hilfe-Center (Texte, Screenshots, PDFs), Sitemap, `CHANGELOG.md` und `src/content/changelog.ts` (Neuerungen) in de/en/tr nachziehen und ein stummes Funktionsvideo (16:9 + 9:16-Reels de/en/tr) aufnehmen – Checkliste in `CONTRIBUTING.md`.

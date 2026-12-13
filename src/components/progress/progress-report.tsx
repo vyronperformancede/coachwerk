@@ -1,6 +1,5 @@
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
-import { contentLocale } from "@/i18n/config";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile } from "@/server/auth";
@@ -12,6 +11,7 @@ import { PrintLogo } from "@/components/brand/logo";
 import { PrintButton } from "@/app/app/training/[programId]/druck/print-button";
 import { ProgressLineChart } from "./line-chart";
 import { metricLabel } from "./progress-view";
+import { exerciseName } from "@/lib/exercise-name";
 
 /** Druckoptimierter Fortschrittsbericht (PDF über die Druckfunktion des Browsers). */
 export async function ProgressReport({ clientId, orgId, name, range: rangeParam }: { clientId: string; orgId: string; name: string; range?: string }) {
@@ -77,7 +77,7 @@ export async function ProgressReport({ clientId, orgId, name, range: rangeParam 
           <ul className="space-y-1 text-sm">
             {records.map((r, i) => {
               const ex = r.exercises as { name_de: string; name_en: string | null } | null;
-              return <li key={i}>{(contentLocale(locale) === "en" ? ex?.name_en : null) ?? ex?.name_de}: e1RM {new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(Number(r.value))} kg ({formatDate(r.achieved_at, locale)})</li>;
+              return <li key={i}>{exerciseName(ex, locale)}: e1RM {new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(Number(r.value))} kg ({formatDate(r.achieved_at, locale)})</li>;
             })}
           </ul>
         </section>

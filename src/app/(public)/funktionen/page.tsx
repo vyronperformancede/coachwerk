@@ -6,6 +6,7 @@ import { Alert } from "@/components/ui/feedback";
 import { CheckList, CtaBand, PageIntro } from "@/components/marketing/sections";
 import { siteMetadata } from "@/lib/site-meta";
 import { createClient } from "@/lib/supabase/server";
+import { loadMarketplaceOpen } from "@/server/marketplace";
 
 export const generateMetadata = () => siteMetadata("features", "/funktionen");
 
@@ -19,7 +20,7 @@ const GROUPS = [
  * „Neue Funktion: öffentliche Seiten“). Der Bereich für Selbst-Tracker erscheint nur, wenn deren Registrierung offen ist.
  */
 export default async function FeaturesPage() {
-  const [{ t }, supabase] = await Promise.all([getT(), createClient()]);
+  const [{ t }, supabase, finderOpen] = await Promise.all([getT(), createClient(), loadMarketplaceOpen()]);
   const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
   return (
     <>
@@ -35,7 +36,7 @@ export default async function FeaturesPage() {
           {selfTracking && (
             <div className="rounded-[var(--radius-card)] border border-gold/50 bg-surface p-5 md:col-span-2" data-testid="features-self">
               <h2 className="flex items-center gap-2 text-lg font-semibold"><UserRound className="size-5 text-gold" aria-hidden />{t("site.features.groups.selfTracking.title")}</h2>
-              <CheckList items={t("site.features.groups.selfTracking.items")} className="mt-3 space-y-2" />
+              <CheckList items={`${t("site.features.groups.selfTracking.items")}|${t(finderOpen ? "site.features.groups.selfTracking.finder" : "site.features.groups.selfTracking.finderSoon")}`} className="mt-3 space-y-2" />
               <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 <Link href="/preise?fuer=selbst" className="inline-flex items-center gap-1 text-gold underline underline-offset-2">{t("marketing.featuresComparePlans")} <ArrowRight className="size-4" aria-hidden /></Link>
                 <Link href="/rechner" className="inline-flex items-center gap-1 text-gold underline underline-offset-2">{t("calculators.navLabel")} <ArrowRight className="size-4" aria-hidden /></Link>

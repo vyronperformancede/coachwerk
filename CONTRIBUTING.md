@@ -15,7 +15,7 @@ Alles in Deutsch (Quelle), Englisch und Türkisch.
 4. **Hilfe-Center** (`src/content/help/{de,en,tr}.ts`, `registry.ts`): Artikel anpassen oder neu anlegen,
    „?“-Verknüpfung über `appPaths`, Screenshots und PDFs neu erzeugen (`scripts/help/README.md`).
 5. **Sitemap** (`src/app/sitemap.ts`): neue öffentliche Seiten eintragen (Hilfe-Artikel kommen automatisch).
-6. **Neuerungen**: Eintrag in `CHANGELOG.md` (erscheint auf `/neuerungen`).
+6. **Neuerungen**: technischer Eintrag in `CHANGELOG.md` und nutzerfreundlicher Eintrag in `src/content/changelog.ts` (de/en/tr, erscheint auf `/neuerungen`).
 7. **Funktionsvideo** (`scripts/videos/README.md`): kurzer, stummer Clip im bestehenden Stil –
    16:9 für die Startseite (`public/videos/funktionen/`) und 9:16-Reels in de/en/tr für Instagram.
    Nur lokal mit fiktiven Daten aufnehmen, nie gegen Produktion.
