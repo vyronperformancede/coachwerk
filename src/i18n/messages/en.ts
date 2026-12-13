@@ -2043,6 +2043,7 @@ export const en: Messages = {
     unread: "{count} unread",
     open: "Open notifications",
     types: {
+      testimonials: { requested: "Your coach asks you for a short success story." },
       achievements: { unlocked: "Congratulations! New badges unlocked: {count}" },
       referral: { rewarded: "Someone you referred is now paying: you received a free month as credit." },
       client: {
@@ -3003,6 +3004,7 @@ export const en: Messages = {
     sharedHealthData: "Shared health data",
     shareProgress: "Share progress",
     yearReview: "Year in review",
+    testimonial: "Success story",
     editForm: "Edit form",
     nutritionPlan: "Nutrition plan",
     printNutritionPlan: "Print nutrition plan",

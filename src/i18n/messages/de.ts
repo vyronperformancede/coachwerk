@@ -2485,6 +2485,7 @@ export const de = {
     unread: "{count} ungelesen",
     open: "Benachrichtigungen öffnen",
     types: {
+      testimonials: { requested: "Dein Coach bittet dich um eine kurze Erfolgsgeschichte." },
       achievements: { unlocked: "Glückwunsch! Neue Abzeichen freigeschaltet: {count}" },
       referral: { rewarded: "Eine Empfehlung von dir zahlt jetzt: Du hast einen Gratismonat als Guthaben erhalten." },
       client: {
@@ -3449,6 +3450,7 @@ export const de = {
     sharedHealthData: "Freigegebene Gesundheitsdaten",
     shareProgress: "Fortschritt teilen",
     yearReview: "Jahresrückblick",
+    testimonial: "Erfolgsgeschichte",
     editForm: "Formular bearbeiten",
     nutritionPlan: "Ernährungsplan",
     printNutritionPlan: "Ernährungsplan drucken",

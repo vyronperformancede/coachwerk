@@ -2047,6 +2047,7 @@ export const tr: Messages = {
     unread: "{count} okunmamış",
     open: "Bildirimleri aç",
     types: {
+      testimonials: { requested: "Koçun senden kısa bir başarı hikâyesi istiyor." },
       achievements: { unlocked: "Tebrikler! {count} yeni rozet açtın." },
       referral: { rewarded: "Tavsiye ettiğin biri artık ödeme yapıyor: bir aylık ücretsiz kullanım bakiye olarak eklendi." },
       client: {
@@ -3007,6 +3008,7 @@ export const tr: Messages = {
     sharedHealthData: "Paylaşılan sağlık verileri",
     shareProgress: "İlerlemeyi paylaş",
     yearReview: "Yıllık özet",
+    testimonial: "Başarı hikâyesi",
     editForm: "Formu düzenle",
     nutritionPlan: "Beslenme planı",
     printNutritionPlan: "Beslenme planını yazdır",

@@ -29,6 +29,7 @@ import { ClientPaymentsPanel } from "@/components/payments/client-payments-panel
 import { loadOrgFeatures } from "@/server/billing";
 import { loadOrgTz } from "@/server/calendar";
 import { ClientAchievementsPanel } from "@/components/achievements/client-achievements-panel";
+import { ClientTestimonialPanel } from "@/components/loyalty/client-testimonial-panel";
 import { pageMetadata } from "@/lib/page-meta";
 import { AvatarEditor } from "@/components/clients/avatar-editor";
 import { signAvatar } from "@/server/avatars";
@@ -189,6 +190,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
 
         <div className="min-w-0 space-y-6">
           {permissions.has("progress.view") && <ClientAchievementsPanel clientId={client.id} tz={orgTz} />}
+          <ClientTestimonialPanel clientId={client.id} linked={Boolean(client.user_id)} tz={orgTz} />
           {canManage && (
             <Card>
               <CardHeader title={t("clients.invite")} />
