@@ -3,12 +3,14 @@ import type { Messages } from "./de";
 import { enExt } from "./ext/en";
 import { enCalculators } from "./calculators/en";
 import { enWorkspace } from "./workspace/en";
+import { enBizTools } from "./biz/en";
 import { enAchievements } from "./achievements/en";
 
 export const en: Messages = {
   ...enExt,
   calculators: enCalculators,
   workspace: enWorkspace,
+  bizTools: enBizTools,
   achievements: enAchievements,
   common: {
     pagination: "Pagination",
@@ -2089,6 +2091,8 @@ export const en: Messages = {
         review_published: "A new review has been published in your listing.",
         review_report_kept: "Your report was checked: the review stays visible.",
         package_booked: "{name} booked and paid “{package}” online.",
+        appointment_paid: "{name} paid for the appointment on {date} – it is confirmed.",
+        appointment_paid_late: "{name}'s payment for the appointment on {date} arrived after the reservation expired and the slot is taken. Please refund or arrange a new time.",
         course_purchase: "Purchase request for “{course}”: please check the payment or send a payment link.",
         checkin_due: "Check-in from {name} is due today.",
         checkin_overdue: "Check-in from {name} overdue since {date}.",
@@ -2920,6 +2924,7 @@ export const en: Messages = {
     exercise: "Exercise",
     cycle: "Cycle",
     paymentSettings: "Payment settings",
+    invoiceExport: "Invoice export (DATEV/CSV)",
     payment: "Payment",
     website: "Website",
     webhook: "Webhook",

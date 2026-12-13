@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Download, Video } from "lucide-react";
 import { getT } from "@/i18n/server";
-import { formatDateTime } from "@/i18n/format";
+import { formatDateTime, formatMoney } from "@/i18n/format";
 import { requirePermission } from "@/server/auth";
 import { loadAppointment, loadHosts, loadOrgTz } from "@/server/calendar";
 import { Card, CardBody } from "@/components/ui/card";
@@ -46,7 +46,17 @@ export default async function AppointmentPage({ params }: PageProps<"/app/kalend
           {a.description && <div className="sm:col-span-2"><dt className="text-fg-3">{t("calendar.detail.note")}</dt><dd className="whitespace-pre-wrap">{a.description}</dd></div>}
           {a.status === "cancelled" && a.cancelled_at && (
             <div className="sm:col-span-2"><dt className="text-fg-3">{t("calendar.detail.cancelledInfo", { date: formatDateTime(a.cancelled_at, locale, tz) })}</dt>
-              {a.cancel_reason && <dd>{t("calendar.detail.reasonLabel")}: {a.cancel_reason}</dd>}</div>
+              {a.cancel_reason && <dd>{t("calendar.detail.reasonLabel")}: {a.cancel_reason === "payment_timeout" ? t("bizTools.paidAppointments.timeoutReason") : a.cancel_reason}</dd>}</div>
+          )}
+          {a.payment_id && a.coaching_payments && (
+            <div className="sm:col-span-2"><dt className="text-fg-3">{t("bizTools.paidAppointments.paymentLabel")}</dt>
+              <dd className="flex flex-wrap items-center gap-2">
+                {formatMoney(a.coaching_payments.amount_cents, locale, a.coaching_payments.currency)}
+                <Badge tone={a.payment_hold_until ? "warning" : a.coaching_payments.status === "paid" ? "success" : "neutral"}>
+                  {a.payment_hold_until ? t("bizTools.paidAppointments.pending") : t(`payments.statuses.${a.coaching_payments.status}`)}
+                </Badge>
+                <Link href={`/app/zahlungen/${a.payment_id}`} className="text-gold hover:underline">{t("bizTools.paidAppointments.openPayment")}</Link>
+              </dd></div>
           )}
         </dl>
         <div className="flex flex-wrap gap-2 text-xs">

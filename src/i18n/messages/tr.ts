@@ -3,6 +3,7 @@ import type { Messages } from "./de";
 import { trExt } from "./ext/tr";
 import { trCalculators } from "./calculators/tr";
 import { trWorkspace } from "./workspace/tr";
+import { trBizTools } from "./biz/tr";
 import { trAchievements } from "./achievements/tr";
 
 /**
@@ -13,6 +14,7 @@ export const tr: Messages = {
   ...trExt,
   calculators: trCalculators,
   workspace: trWorkspace,
+  bizTools: trBizTools,
   achievements: trAchievements,
   common: {
     pagination: "Sayfalama",
@@ -2093,6 +2095,8 @@ export const tr: Messages = {
         review_published: "Profil kartında yeni bir değerlendirme yayınlandı.",
         review_report_kept: "Bildirimin kontrol edildi: değerlendirme görünür kalıyor.",
         package_booked: "{name}, “{package}” paketini çevrimiçi rezerve edip ödedi.",
+        appointment_paid: "{name}, {date} tarihli randevunun ödemesini yaptı – randevu onaylandı.",
+        appointment_paid_late: "{name} kişisinin {date} tarihli randevu ödemesi rezervasyon süresi dolduktan sonra geldi ve saat dolu. Lütfen iade edin veya yeni bir saat belirleyin.",
         course_purchase: "“{course}” için satın alma talebi: lütfen ödemeyi kontrol et veya bir ödeme bağlantısı gönder.",
         checkin_due: "{name} kişisinin check-in'i bugün.",
         checkin_overdue: "{name} kişisinin check-in'i {date} tarihinden beri gecikmiş.",
@@ -2924,6 +2928,7 @@ export const tr: Messages = {
     exercise: "Egzersiz",
     cycle: "Döngü",
     paymentSettings: "Ödeme ayarları",
+    invoiceExport: "Fatura dışa aktarımı (DATEV/CSV)",
     payment: "Ödeme",
     website: "Web sitesi",
     webhook: "Webhook",

@@ -5,12 +5,14 @@
 import { deExt } from "./ext/de";
 import { deCalculators } from "./calculators/de";
 import { deWorkspace } from "./workspace/de";
+import { deBizTools } from "./biz/de";
 import { deAchievements } from "./achievements/de";
 
 export const de = {
   ...deExt,
   calculators: deCalculators,
   workspace: deWorkspace,
+  bizTools: deBizTools,
   achievements: deAchievements,
     common: {
     pagination: "Seitennavigation",
@@ -2531,6 +2533,8 @@ export const de = {
         review_published: "Eine neue Bewertung ist in deinem Steckbrief veröffentlicht.",
         review_report_kept: "Deine Meldung wurde geprüft: Die Bewertung bleibt sichtbar.",
         package_booked: "{name} hat „{package}“ online gebucht und bezahlt.",
+        appointment_paid: "{name} hat den Termin am {date} bezahlt – der Termin ist bestätigt.",
+        appointment_paid_late: "Zahlung von {name} für den Termin am {date} kam nach Ablauf der Reservierung; das Zeitfenster ist vergeben. Bitte erstatten oder neuen Termin vereinbaren.",
         course_purchase: "Kaufanfrage für „{course}“: Bitte Zahlung prüfen oder Zahlungslink senden.",
         checkin_due: "Check-in von {name} ist heute fällig.",
         checkin_overdue: "Check-in von {name} ist seit {date} überfällig.",
@@ -3366,6 +3370,7 @@ export const de = {
     exercise: "Übung",
     cycle: "Zyklus",
     paymentSettings: "Zahlungseinstellungen",
+    invoiceExport: "Rechnungsexport (DATEV/CSV)",
     payment: "Zahlung",
     website: "Website",
     webhook: "Webhook",

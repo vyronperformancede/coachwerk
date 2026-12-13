@@ -90,7 +90,7 @@ export function AppointmentForm({ types, hosts, clients, me, canChooseHost, defa
   );
 }
 
-export function AppointmentTypeForm() {
+export function AppointmentTypeForm({ paymentsReady = false, currency = "EUR" }: { paymentsReady?: boolean; currency?: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveAppointmentTypeAction, initialState);
   const ref = useRef<HTMLFormElement>(null);
@@ -114,7 +114,12 @@ export function AppointmentTypeForm() {
         <Field label={t("calendar.types.minNotice")}>{(p) => <Input {...p} type="number" name="minNotice" min={0} max={720} defaultValue={24} />}</Field>
         <Field label={t("calendar.types.cancelNotice")}>{(p) => <Input {...p} type="number" name="cancelNotice" min={0} max={720} defaultValue={24} />}</Field>
         <Field label={t("calendar.types.maxDays")}>{(p) => <Input {...p} type="number" name="maxDays" min={1} max={365} defaultValue={60} />}</Field>
+        <Field label={t("bizTools.paidAppointments.price", { currency })} optionalLabel={t("common.optional")} hint={t("bizTools.paidAppointments.priceHint")}
+          error={state.fieldErrors?.price ? t(state.fieldErrors.price as MessageKey) : undefined}>
+          {(p) => <Input {...p} name="price" inputMode="decimal" maxLength={20} placeholder="0,00" />}
+        </Field>
       </div>
+      {!paymentsReady && <p className="text-xs text-fg-3">{t("bizTools.paidAppointments.notReadyHint")}</p>}
       <Field label={t("calendar.types.description")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="description" rows={2} maxLength={1000} />}</Field>
       <Checkbox name="clientBookable" defaultChecked label={t("calendar.types.clientBookable")} />
       <div className="flex justify-end"><Button type="submit" variant="secondary" loading={pending}>{t("calendar.types.add")}</Button></div>

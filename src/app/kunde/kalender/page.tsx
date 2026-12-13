@@ -5,7 +5,8 @@ import { loadAppointmentsBetween, loadAppointmentTypes, loadOrgTz } from "@/serv
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
 import { Alert, Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
-import { ClientAppointmentActions } from "@/components/calendar/booking";
+import { ClientAppointmentActions, PendingPaymentActions } from "@/components/calendar/booking";
+import { formatMoney } from "@/i18n/format";
 import { timeRange } from "@/components/calendar/appointment-card";
 import { dayInTz } from "@/lib/calendar";
 import { requestTime } from "@/lib/time";
@@ -39,6 +40,8 @@ export default async function ClientCalendarPage({ searchParams }: PageProps<"/k
       <PageHeader title={t("calendar.title")} description={t("calendar.clientSubtitle")}
         actions={<ButtonLink href="/kunde/kalender/buchen"><CalendarPlus className="size-4" aria-hidden />{t("calendar.book.button")}</ButtonLink>} />
       {sp.gebucht === "1" && <Alert tone="success" className="mb-4">{t("calendar.book.booked")}</Alert>}
+      {sp.bezahlt === "1" && <Alert tone="success" className="mb-4">{t("bizTools.paidAppointments.paidReturn")}</Alert>}
+      {sp.zahlung === "abgebrochen" && <Alert tone="warning" className="mb-4">{t("bizTools.paidAppointments.cancelledReturn")}</Alert>}
       <Card className="mb-6">
         <CardHeader title={t("calendar.upcoming")} action={upcoming.length ? <a href="/api/calendar/ics" className="inline-flex items-center gap-1 text-sm text-gold hover:underline"><Download className="size-3.5" aria-hidden />.ics</a> : undefined} />
         {upcoming.filter((a) => a.status === "scheduled").length === 0 ? <EmptyState title={t("calendar.noUpcoming")} /> : (
@@ -54,13 +57,23 @@ export default async function ClientCalendarPage({ searchParams }: PageProps<"/k
                       <p className="font-medium">{a.title}</p>
                       <p className="text-xs text-fg-3">{t(`calendar.locations.${a.location}`)}{a.location_detail ? ` · ${a.location_detail}` : ""}</p>
                       {a.description && <p className="mt-1 whitespace-pre-wrap text-sm text-fg-2">{a.description}</p>}
+                      {a.coaching_payments && (
+                        <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-fg-2">
+                          {formatMoney(a.coaching_payments.amount_cents, locale, a.coaching_payments.currency)}
+                          <Badge tone={a.payment_hold_until ? "warning" : a.coaching_payments.status === "paid" ? "success" : "neutral"}>
+                            {a.payment_hold_until ? t("bizTools.paidAppointments.pending") : t(`payments.statuses.${a.coaching_payments.status}`)}
+                          </Badge>
+                        </p>
+                      )}
                     </div>
                     <div className="flex flex-wrap gap-3 text-sm">
                       {a.meeting_url && <a href={a.meeting_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-gold hover:underline"><Video className="size-4" aria-hidden />{t("calendar.detail.join")}</a>}
                       <a href={`/api/calendar/ics?id=${a.id}`} className="text-gold hover:underline">{t("calendar.detail.ics")}</a>
                     </div>
                   </div>
-                  <ClientAppointmentActions id={a.id} typeId={a.type_id} hostId={a.host_user_id} tz={tz} today={today} canChange={canChange} />
+                  {a.payment_hold_until
+                    ? <PendingPaymentActions id={a.id} holdUntil={a.payment_hold_until} tz={tz} />
+                    : <ClientAppointmentActions id={a.id} typeId={a.type_id} hostId={a.host_user_id} tz={tz} today={today} canChange={canChange} />}
                 </li>
               );
             })}

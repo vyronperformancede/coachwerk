@@ -9,6 +9,9 @@ import { requireClient, requirePermission } from "@/server/auth";
 import { loadOrgTz } from "@/server/calendar";
 import { expandSeries, zonedToUtc } from "@/lib/calendar";
 import { rateLimit } from "@/lib/rate-limit";
+import { parseMoney } from "@/lib/money";
+import { connectConfig } from "@/lib/stripe";
+import { createCheckoutForPayment, expireCheckoutForPayment } from "@/server/payment-checkout";
 import type { ActionState } from "@/lib/action-state";
 
 const uuid = z.string().uuid();
@@ -30,6 +33,10 @@ function mapError(message?: string): string {
   if (message.includes("appointments_no_overlap") || message.includes("slot_unavailable") || message.includes("exclusion")) return "calendar.errors.overlap";
   if (message.includes("cancel_window_closed")) return "calendar.errors.cancelWindow";
   if (message.includes("host_invalid")) return "calendar.errors.host";
+  if (message.includes("payment_unavailable")) return "bizTools.paidAppointments.errors.unavailable";
+  if (message.includes("payment_pending")) return "bizTools.paidAppointments.errors.payFirst";
+  if (message.includes("type_used_by_form")) return "bizTools.paidAppointments.errors.usedByForm";
+  if (message.includes("rate_limited")) return "bizTools.paidAppointments.errors.tooManyHolds";
   return "errors.forbidden";
 }
 
@@ -52,22 +59,31 @@ export async function saveAppointmentTypeAction(_prev: ActionState, form: FormDa
     minNotice: z.coerce.number().int().min(0).max(720),
     cancelNotice: z.coerce.number().int().min(0).max(720),
     maxDays: z.coerce.number().int().min(1).max(365),
+    price: z.string().trim().max(20),
   }).safeParse({
     id: form.get("id") ?? "", name: form.get("name"), description: form.get("description") ?? "", kind: form.get("kind"),
     duration: form.get("duration"), buffer: form.get("buffer") ?? 0, location: form.get("location"), locationDetail: form.get("locationDetail") ?? "",
     clientBookable: form.get("clientBookable") === "on", minNotice: form.get("minNotice") ?? 24, cancelNotice: form.get("cancelNotice") ?? 24, maxDays: form.get("maxDays") ?? 60,
+    price: form.get("price") ?? "",
   });
   if (!parsed.success) return { error: "errors.validation" };
   const p = parsed.data;
+  // Preis optional: leer = kostenlos; Stripe verlangt mindestens 0,50
+  const priceCents = parseMoney(p.price);
+  if (priceCents === "invalid" || (priceCents !== null && (priceCents < 50 || priceCents > 10_000_000))) {
+    return { error: "errors.validation", fieldErrors: { price: "bizTools.paidAppointments.priceInvalid" } };
+  }
   const row = {
     name: p.name, description: p.description || null, kind: p.kind, duration_min: p.duration, buffer_min: p.buffer, location: p.location,
     location_detail: p.locationDetail || null, client_bookable: p.clientBookable, min_notice_hours: p.minNotice, cancel_notice_hours: p.cancelNotice, max_days_ahead: p.maxDays,
+    price_cents: priceCents,
   };
   const supabase = await createClient();
+  const { data: org } = await supabase.from("organizations").select("currency").eq("id", membership.organizationId).maybeSingle();
   const { error } = p.id
     ? await supabase.from("appointment_types").update(row).eq("id", p.id)
-    : await supabase.from("appointment_types").insert({ ...row, organization_id: membership.organizationId });
-  if (error) return { error: "errors.forbidden" };
+    : await supabase.from("appointment_types").insert({ ...row, currency: org?.currency ?? "EUR", organization_id: membership.organizationId });
+  if (error) return { error: mapError(error.message) };
   revalidatePath("/app/kalender/einstellungen");
   return { ok: true, message: "calendar.types.saved" };
 }
@@ -234,26 +250,64 @@ export async function loadSlotsAction(typeId: string, hostId: string, fromIso: s
   return { ok: true, slots: (data ?? []).map((s: { starts_at: string }) => s.starts_at) };
 }
 
-export async function bookAppointmentAction(typeId: string, hostId: string, start: string, note: string): Promise<Result & { id?: string }> {
-  const { user } = await requireClient();
+export async function bookAppointmentAction(typeId: string, hostId: string, start: string, note: string): Promise<Result & { id?: string; checkoutUrl?: string }> {
+  const { user, membership } = await requireClient();
   const parsed = z.object({ typeId: uuid, hostId: uuid, start: z.string().datetime({ offset: true }), note: z.string().trim().max(2000) })
     .safeParse({ typeId, hostId, start, note });
   if (!parsed.success) return { ok: false, error: "errors.validation" };
   if (!rateLimit(`book:${user.id}`, 10, 60_000)) return { ok: false, error: "errors.rateLimited" };
   const supabase = await createClient();
+  // Termintyp mit Preis: nur mit freigeschalteten Online-Zahlungen (Stripe Connect) – sonst gar nicht erst reservieren
+  const { data: type } = await supabase.from("appointment_types").select("name, price_cents").eq("id", parsed.data.typeId).maybeSingle();
+  if (type?.price_cents != null && !connectConfig().enabled) return { ok: false, error: "bizTools.paidAppointments.errors.unavailable" };
   const { data, error } = await supabase.rpc("book_appointment", { p_type: parsed.data.typeId, p_host: parsed.data.hostId, p_start: parsed.data.start, p_note: parsed.data.note });
   if (error) return { ok: false, error: mapError(error.message) };
+  const id = data as string;
   revalidateCalendar();
-  return { ok: true, id: data as string };
+  if (type?.price_cents == null) return { ok: true, id };
+  // Bezahlter Termin: Zahlungslink auf dem Stripe-Konto des Coaches; scheitert er, Reservierung sofort wieder freigeben
+  const { data: appt } = await supabase.from("appointments").select("payment_id").eq("id", id).maybeSingle();
+  const checkout = appt?.payment_id
+    ? await createCheckoutForPayment(appt.payment_id, membership.organizationId, {
+      successPath: "/kunde/kalender?bezahlt=1", cancelPath: "/kunde/kalender?zahlung=abgebrochen", productName: type.name, expiresInMinutes: 30,
+    })
+    : { ok: false as const, error: "errors.generic" };
+  if (!checkout.ok || !checkout.url) {
+    await supabase.rpc("client_cancel_appointment", { p_id: id, p_reason: "" });
+    revalidateCalendar();
+    return { ok: false, error: "bizTools.paidAppointments.errors.checkout" };
+  }
+  return { ok: true, id, checkoutUrl: checkout.url };
+}
+
+/** Reservierten, noch unbezahlten Termin bezahlen (gültigen Zahlungslink wiederverwenden oder neu erzeugen). */
+export async function payAppointmentAction(id: string): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
+  const { user, membership } = await requireClient();
+  if (!uuid.safeParse(id).success) return { ok: false, error: "errors.validation" };
+  if (!rateLimit(`pay-appt:${user.id}`, 10, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  if (!connectConfig().enabled) return { ok: false, error: "bizTools.paidAppointments.errors.unavailable" };
+  const supabase = await createClient();
+  const { data: a } = await supabase.from("appointments")
+    .select("title, status, payment_id, payment_hold_until, coaching_payments(status, checkout_url, checkout_expires_at)").eq("id", id).maybeSingle();
+  const pay = a?.coaching_payments;
+  if (!a?.payment_id || !pay || a.status !== "scheduled" || !a.payment_hold_until || pay.status !== "open") return { ok: false, error: "bizTools.paidAppointments.errors.notPayable" };
+  if (pay.checkout_url && pay.checkout_expires_at && new Date(pay.checkout_expires_at).getTime() > Date.now() + 60_000) return { ok: true, url: pay.checkout_url };
+  const r = await createCheckoutForPayment(a.payment_id, membership.organizationId, {
+    successPath: "/kunde/kalender?bezahlt=1", cancelPath: "/kunde/kalender?zahlung=abgebrochen", productName: a.title, expiresInMinutes: 30,
+  });
+  return r.ok && r.url ? { ok: true, url: r.url } : { ok: false, error: "bizTools.paidAppointments.errors.checkout" };
 }
 
 export async function clientCancelAction(id: string, reason: string): Promise<Result> {
-  await requireClient();
+  const { membership } = await requireClient();
   const parsed = z.object({ id: uuid, reason: z.string().trim().max(500) }).safeParse({ id, reason });
   if (!parsed.success) return { ok: false, error: "errors.validation" };
   const supabase = await createClient();
+  const { data: appt } = await supabase.from("appointments").select("payment_id, payment_hold_until").eq("id", parsed.data.id).maybeSingle();
   const { error } = await supabase.rpc("client_cancel_appointment", { p_id: parsed.data.id, p_reason: parsed.data.reason });
   if (error) return { ok: false, error: mapError(error.message) };
+  // Unbezahlte Reservierung: offenen Stripe-Checkout beenden, damit nicht nachträglich gezahlt wird
+  if (appt?.payment_id && appt.payment_hold_until) await expireCheckoutForPayment(appt.payment_id, membership.organizationId);
   revalidateCalendar();
   return { ok: true };
 }
