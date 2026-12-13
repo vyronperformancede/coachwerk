@@ -23,7 +23,7 @@ export default async function FeaturesPage() {
   const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
   return (
     <>
-      <PageIntro title={t("site.features.title")} intro={t("site.features.intro")} />
+      <PageIntro title={t("site.features.heading")} intro={t("site.features.intro")} />
       <section className="mx-auto max-w-6xl px-4 pb-12">
         <div className="grid gap-4 md:grid-cols-2">
           {GROUPS.map(([key, Icon]) => (

@@ -17,7 +17,7 @@ export default async function HelpPage() {
   const areaTitles = Object.fromEntries(helpAreas.map((a) => [a, areaText(locale, a).title]));
   return (
     <>
-      <PageIntro title={t("site.help.title")} intro={t("site.help.intro")}>
+      <PageIntro title={t("site.help.heading")} intro={t("site.help.intro")}>
         <div className="mt-8">
           <HelpSearch entries={searchIndex(locale, admin)} label={t("site.help.searchLabel")} placeholder={t("site.help.searchPlaceholder")}
             noResults={t("site.help.noResults")} resultsLabel={t("site.help.results")} areaTitles={areaTitles} />

@@ -31,7 +31,7 @@ describe("Ratgeber: Inhalte", () => {
         expect(t.faq.length, `${lang}:${g.slug} FAQ`).toBe(de.faq.length);
         expect(t.metaTitle.length, `${lang}:${g.slug} Seitentitel zu lang`).toBeLessThanOrEqual(60);
         expect(t.description.length, `${lang}:${g.slug} Beschreibung`).toBeGreaterThanOrEqual(110);
-        expect(t.description.length, `${lang}:${g.slug} Beschreibung`).toBeLessThanOrEqual(175);
+        expect(t.description.length, `${lang}:${g.slug} Beschreibung`).toBeLessThanOrEqual(150);
       }
       expect(guideTr[g.slug].title).not.toBe(guideEn[g.slug].title);
     }

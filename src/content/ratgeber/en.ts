@@ -72,7 +72,7 @@ export const guideEn: GuideTexts = {
   "coaching-software-auswaehlen": {
     title: "Choosing coaching software: 10 criteria for fitness and nutrition coaches",
     metaTitle: "Choosing coaching software: 10 criteria",
-    description: "Which coaching software suits you? 10 criteria from training plans and check-ins to data protection and payments – with a checklist for your comparison.",
+    description: "Which coaching software suits you? 10 criteria from training plans and check-ins to data protection, with a checklist for your comparison.",
     intro: "There are many apps for coaches, but not every one fits your business model. A personal trainer with studio sessions needs something different from a pure online coach with 40 clients. These ten criteria help you find the software that fits.",
     sections: [
       { heading: "1. Client management", paragraphs: ["All information about a client should be in one place: goals, intake, notes, contracts, progress and messages. Make sure internal notes are separate from content the client can see and that you can filter and group clients."] },
@@ -107,7 +107,7 @@ export const guideEn: GuideTexts = {
   "kalorienbedarf-berechnen": {
     title: "Calculate your calorie needs: BMR, TDEE and calorie target",
     metaTitle: "How to calculate your calorie needs",
-    description: "Calculate your calorie needs in 3 steps: BMR with Mifflin-St Jeor, total daily energy expenditure with an activity factor and the right target for fat loss or muscle gain.",
+    description: "Calculate your calorie needs in 3 steps: BMR with Mifflin-St Jeor, TDEE with an activity factor and the right target for fat loss or muscle gain.",
     intro: "How many calories do you need per day? The answer has three parts: your basal metabolic rate, your activity level and your goal. Here you'll learn how the calculation works and how to use the result day to day. If you want to calculate right away, use our free [calorie calculator](/rechner/kalorienbedarf).",
     sections: [
       {

@@ -14,11 +14,16 @@ export async function generateMetadata({ params }: PageProps<"/hilfe/[bereich]/[
   const { bereich, artikel } = await params;
   const meta = findArticle(bereich, artikel);
   if (!meta) return {};
-  const { locale } = await getT();
+  const { t, locale } = await getT();
   const text = articleText(locale, meta.slug);
+  // Eindeutiger, aussagekräftiger Titel (Bereich) und Beschreibung mit erstem Schritt, falls die Zusammenfassung sehr kurz ist
+  const title = text.title.length >= 30
+    ? t("site.help.articleMetaTitleShort", { title: text.title })
+    : t("site.help.articleMetaTitle", { title: text.title, area: areaText(locale, meta.area).title });
+  const description = text.summary.length < 90 && text.steps[0] ? `${text.summary} ${text.steps[0]}` : text.summary;
   return {
-    title: text.title, description: text.summary, alternates: { canonical: `/hilfe/${bereich}/${artikel}` },
-    openGraph: { title: text.title, description: text.summary, url: `/hilfe/${bereich}/${artikel}`, type: "article", siteName: brand.productName, locale: ogLocale(locale) },
+    title, description, alternates: { canonical: `/hilfe/${bereich}/${artikel}` },
+    openGraph: { title, description, url: `/hilfe/${bereich}/${artikel}`, type: "article", siteName: brand.productName, locale: ogLocale(locale) },
     robots: bereich === "admin" ? { index: false, follow: false } : undefined,
   };
 }
