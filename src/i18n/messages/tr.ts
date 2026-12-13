@@ -5,6 +5,7 @@ import { trCalculators } from "./calculators/tr";
 import { trWorkspace } from "./workspace/tr";
 import { trBizTools } from "./biz/tr";
 import { trAchievements } from "./achievements/tr";
+import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
 
 /**
@@ -17,6 +18,7 @@ export const tr: Messages = {
   workspace: trWorkspace,
   bizTools: trBizTools,
   achievements: trAchievements,
+  loyalty: trLoyalty,
   nutriGoals: trNutriGoals,
   common: {
     pagination: "Sayfalama",
@@ -2545,7 +2547,7 @@ export const tr: Messages = {
         tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Devam eden antrenmana egzersiz ekle veya çıkar|Sonradan senkronizasyonla çevrimdışı kayıt – başlatılan antrenmana her zaman devam edilebilir|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok" },
         nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Şablon kütüphanesinden 4 hazır beslenme planı (ör. yağ kaybı, kas gelişimi, vejetaryen)|Hafta şeridi, kalori halkası, tek dokunuşla ekleme ve „1 yemek kaşığı“ ya da „1 dilim“ gibi porsiyonlarla besin günlüğü|Yazarken temel besin veritabanı (Alman BLS 4.0) ve Almanya ile Türkiye’den yaklaşık 240.000 markalı ürün|iPhone’da da çalışan barkod tarayıcı|Ortalama, makro dağılımı, lif, şeker, tuz ve su içeren haftalık değerlendirme|Besin değeri hesaplamalı kendi besinlerin ve tariflerin, alışveriş listesi|Kalori ve kilo gösterimi danışanlar için kapatılabilir|Besin günlüğü, su, alışveriş listesi|Öğün fotoğrafları: Danışanlar tabaklarını fotoğraflar, sen doğrudan fotoğrafa yorum yaparsın|Beslenme planı olmadan da antrenman ve dinlenme günleri için ayrı hedefler (karbonhidrat döngüsü)|Uyarlanabilir kalori hedefi: alım ve kilo eğiliminden haftalık öneri – bir şey değişmeden önce sen onaylarsın|Geçmişli aralıklı oruç zamanlayıcısı ve işaretlenebilir takviye planı, alım düzeni koç tarafından görülebilir" },
         checkins: { title: "Check-in'ler", items: "Ölçekler, sorular, fotoğraflar ve eklerle özel formlar|Sabit aralıklar, hatırlatmalar ve gecikme bildirimleri|Önceki check-in'lerle karşılaştırma|Yazılı, sesli ve video geri bildirim|Yapay zekâ asistanı geri bildirim taslağı yazar, sen kontrol edip gönderirsin (Business, yalnızca danışanın onayıyla)|Geri bildirimi yazmak yerine sesle gir – kapatılabilir, istenirse yalnızca cihazda" },
-        progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet|Danışanlar ilerlemelerini görsel olarak paylaşır (hikâye veya gönderi) – yalnızca kendi seçtikleri|Antrenmanlar, seriler, kişisel rekorlar ve alışkanlıklar için rozetler – sıralama tablosu yok" },
+        progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet|Danışanlar ilerlemelerini görsel olarak paylaşır (hikâye veya gönderi) – yalnızca kendi seçtikleri|Antrenmanlar, seriler, kişisel rekorlar ve alışkanlıklar için rozetler – sıralama tablosu yok|Danışanlar ve kendi takibini yapanlar için paylaşılabilir hikâye kartı olarak yıllık özet" },
         communication: { title: "İletişim ve randevular", items: "Görseller, sesli mesajlar ve dosyalarla birebir ve grup sohbetleri|Tüm danışanlara veya bir gruba toplu mesajlar, zamanlanmış da olabilir|Fotoğraf, video, anket ve moderasyonlu topluluk|Hazır metinler, hoş geldin ve uzakta mesajları|Müsaitlik, online rezervasyon ve ICS dışa aktarma|Uygulamada, e-postayla ve push ile bildirimler" },
         business: { title: "İşletme", items: "Başvuru formları, potansiyel danışan süreci ve tavsiye kodları|Dijital onaylı koçluk paketleri ve sözleşmeler|Alacaklar, faturalar ve ödeme genel bakışı|Kendi koç web sitende „Hemen rezervasyon yap“: ödeme doğrudan kendi Stripe hesabına, danışan, sözleşme ve davet otomatik oluşur|Otomasyonlar, istatistikler ve raporlar|Ay veya mali yıl bazında fatura dışa aktarımı: mali müşavir için DATEV kayıt paketi (SKR03/SKR04) ve CSV listesi" },
         team: { title: "Ekip ve platform", items: "Roller ve ayrıntılı yetkiler|Okundu onaylı belge kütüphanesi|Yüklenebilir web uygulaması olarak danışan uygulaması|Almanca, İngilizce ve Türkçe, metrik ve İngiliz birimleri|Ekran görüntüsü ve PDF ekli destek talepleri" },
@@ -2645,7 +2647,7 @@ export const tr: Messages = {
         yearly: "aylık {price} tutarına denk gelir, yılda bir kez tahsil edilir",
         coachBadge: "„Koç bul“ dahil",
         plans: {
-          consumer_basic: "Antrenmanın için: rekorlar ve kas görselleriyle antrenmanlar, ölçümler, ilerleme grafikleri, alışkanlıklar, kardiyo ile başarılar ve rozetler.",
+          consumer_basic: "Antrenmanın için: rekorlar ve kas görselleriyle antrenmanlar, ölçümler, ilerleme grafikleri, alışkanlıklar, kardiyo, başarılar, rozetler ve yıllık özet.",
           consumer_plus: "Basic'teki her şey; ayrıca barkod, tarifler, öğünler ve tabak fotoğraflarıyla tam beslenme, karşılaştırmalı ilerleme fotoğrafları ve raporlar.",
           consumer_premium: "Plus'taki her şey; ayrıca „Koç bul“: uygun koçları keşfet, talep gönder ve tanışma görüşmesi planla.",
         },
@@ -2878,6 +2880,7 @@ export const tr: Messages = {
       mealPhotos: { title: "Öğün fotoğrafları", text: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Gizli saklanır, konum bilgisi olmadan." },
       nutritionGoals: { title: "Hedefler, oruç ve takviyeler", text: "Antrenman ve dinlenme günlerinde farklı hedefler, ilerlemene göre her hafta uyarlanan kalori hedefi, oruç zamanlayıcısı ve işaretlenebilir takviyeler." },
       achievements: { title: "Başarılar ve rozetler", text: "Antrenmanlar, art arda antrenman haftaları, kişisel rekorlar, alışkanlıklar, kardiyo ve beslenme için rozetler – bir sonraki hedefe ilerlemeyle birlikte." },
+      yearReview: { title: "Yıllık özet", text: "Yılın bir hikâye kartı olarak: antrenmanlar, kaldırılan ağırlık, kişisel rekorlar, aktif günler ve favori egzersizin – neyin görüneceğini sen seçersin." },
       coachFinder: { title: "Koç bul", text: "Uygun koçları keşfet, talep gönder ve tanışma görüşmesi ayarla – onay verirsen verilerini yanında götürürsün." },
     },
     featuresFrom: { basic: "Basic'ten itibaren", plus: "Plus'tan itibaren", premium: "Premium ile" },
@@ -3010,6 +3013,7 @@ export const tr: Messages = {
     habits: "Alışkanlıklar",
     sharedHealthData: "Paylaşılan sağlık verileri",
     shareProgress: "İlerlemeyi paylaş",
+    yearReview: "Yıllık özet",
     editForm: "Formu düzenle",
     nutritionPlan: "Beslenme planı",
     printNutritionPlan: "Beslenme planını yazdır",

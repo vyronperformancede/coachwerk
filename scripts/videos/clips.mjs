@@ -229,6 +229,19 @@ export const CLIPS = [
     { tap: true, nav: true, from: "/kunde", target: 'main a[href="/kunde/erfolge"]' }, { wait: 1200 },
     { scroll: 420, ms: 2000 }, { wait: 600 }, { scroll: 520, ms: 2200 }, { wait: 500 },
   ] },
+  // Jahresrückblick: Hinweis auf der Startseite, Werte wählen, Vorschau der Story-Karte
+  { id: "self-yearReview", feature: "yearReview", as: "self", device: "mobile", start: "/kunde", steps: [
+    { wait: 700 },
+    { tap: true, nav: true, from: "/kunde", target: '[data-testid="year-review-teaser"]' }, { wait: 1000 },
+    { scroll: 380, ms: 1400 },
+    { tap: true, target: '[data-testid="share-stat-workouts"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-volume_kg"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-records"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-active_days"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-top_exercise"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-name"]' }, { wait: 1200 },
+    { scroll: 1250, ms: 2600 }, { wait: 2400 },
+  ] },
   // Neues Tagebuch: Plus am Frühstück, Suche beim Tippen (Grunddatenbank), Ein-Tipp-Plus, dann Wochenauswertung
   { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: resetNutrition, steps: [
     { wait: 700 },
