@@ -9,6 +9,24 @@
 - Scheiben-Rechner im Training: welche Scheiben auf jede Seite der Stange gehören, mit wählbarer Stange, Verschlüssen und vorhandenen Scheiben; Gewicht mit einem Tipp übernehmen
 - Posen-Hilfe für Fortschrittsfotos: Das letzte Foto der Ansicht liegt halb durchsichtig über dem Kamerabild, mit Selbstauslöser; das Kamerabild bleibt auf dem Gerät
 
+## [Unreleased] – Jahresrückblick (2026-12-13)
+
+### Neu
+- „Jahresrückblick“ in der Kunden-App für Selbst-Tracker und betreute Kunden: das Trainingsjahr als Story- (9:16) oder Beitragskarte (1:1) zum Teilen
+- Bis zu sechs Werte: Trainings, Trainingsstunden, bewegtes Gewicht, neue Bestleistungen, längste Serie an Trainingswochen, aktive Tage, Gewohnheiten, Cardio-Einheiten und -Strecke, Ernährungstage, Check-ins, neue Abzeichen sowie die Lieblingsübung
+- Nichts ist vorausgewählt; kein Körpergewicht, keine Gesundheitswerte; optional Vorname sowie Link und QR-Code
+- Laufendes Jahr und Vorjahr wählbar; im Dezember und Januar Hinweis auf der Startseite
+- Hilfe-Artikel, Startseite, Funktionen und Funktionsvideo in Deutsch, Englisch und Türkisch
+- Sicherheit: Werte nur in der Datenbank aus den eigenen Einträgen (`year_in_review`, nur für die Person selbst), Migration `20261213004100_year_in_review.sql`, RLS-Tests
+
+## [Unreleased] – Ernährungsziele, Fastentimer und Supplements (2026-12-13)
+
+### Neu
+- Eigene Ziele für Trainings- und Ruhetage (Carb Cycling): Trainingstag ist ein geplanter Wochentag oder jeder Tag mit eingetragenem Training; das Tagebuch zeigt „Trainingstag“ bzw. „Ruhetag“ mit passendem Ziel. Coaches setzen die Ziele auch ohne Ernährungsplan in der Kundenakte
+- Adaptives Kalorienziel: einmal pro Woche ein Vorschlag aus eingetragener Zufuhr und Gewichtstrend (höchstens ±250 kcal je Woche, nie unter 1.200 kcal). Selbst-Tracker bestätigen selbst, bei Coach-Kunden bestätigt der Coach; nichts ändert sich ohne Bestätigung
+- Fastentimer mit Protokollen von 12:12 bis 24 h, eigener Dauer, Startzeit-Korrektur und Verlauf; laufendes Fasten auch im Tagebuch
+- Supplement-Plan nach Tageszeit und Wochentagen zum Abhaken; Coaches legen Einträge an und sehen die Einnahme der letzten 7 Tage
+
 ## [Unreleased] – Suche, Profilbilder und Einführungstour (2026-12-12)
 
 ### Neu

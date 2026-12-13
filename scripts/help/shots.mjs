@@ -14,6 +14,7 @@ import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { createClient } from "@supabase/supabase-js";
 import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
+import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -99,6 +100,7 @@ if (!pdfOnly) {
     for (const locale of LOCALES) {
       await setLocale(ctx, locale);
       await localizeNutrition(admin, jana.id, locale);
+      await localizeSupplements(admin, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)

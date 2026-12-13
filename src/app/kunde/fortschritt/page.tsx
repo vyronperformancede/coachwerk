@@ -1,4 +1,4 @@
-import { Medal, Share2 } from "lucide-react";
+import { Medal, Share2, Sparkles } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
 import { PageHeader } from "@/components/ui/feedback";
@@ -20,6 +20,7 @@ export default async function MyProgressPage({ searchParams }: PageProps<"/kunde
         actions={
           <div className="flex flex-wrap gap-2">
             <ButtonLink href="/kunde/fortschritt/teilen"><Share2 className="size-4" aria-hidden /> {t("progress.share.action")}</ButtonLink>
+            <ButtonLink href="/kunde/jahresrueckblick" variant="secondary"><Sparkles className="size-4" aria-hidden /> {t("loyalty.yearReview.action")}</ButtonLink>
             <ButtonLink href="/kunde/erfolge" variant="secondary"><Medal className="size-4" aria-hidden /> {t("achievements.title")}</ButtonLink>
             {features.has("reports") && <ButtonLink href="/kunde/bericht" variant="secondary">{t("reports.client.ownTitle")}</ButtonLink>}
           </div>

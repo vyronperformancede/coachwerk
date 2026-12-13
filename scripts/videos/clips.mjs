@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { berlinDay, localizeNutrition, resetTodayBreakfast, selfClient } from "../help/nutrition-demo.mjs";
+import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -129,6 +130,22 @@ async function preparePosePhoto() {
   return "/kunde/fortschritt";
 }
 
+/** Ziele, Vorschlag, Fasten und Supplements frisch anlegen (Selbst-Trackerin bzw. Lena mit Coach), Namen in der Aufnahmesprache (nur lokal). */
+async function prepareNutritionGoals(locale, who = "self") {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  if (who === "self") {
+    const me = await selfClient(sb, cfg.self.email);
+    const full = (await sb.from("clients").select("id, organization_id, user_id").eq("id", me.id).single()).data;
+    await seedNutritionGoals(sb, { org: full.organization_id, clientId: full.id, userId: full.user_id, locale });
+    await localizeNutrition(sb, me.id, locale);
+  } else {
+    const lena = (await sb.from("clients").select("id, organization_id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
+    await seedNutritionGoals(sb, { org: lena.organization_id, clientId: lena.id, userId: null, byStaff: true, activeFast: false, kcal: 1900, suggested: 1800, locale });
+  }
+  await localizeSupplements(sb, locale);
+}
+
 export const CLIPS = [
   // ---- Coaches (Desktop) ----
   { id: "coach-clients", feature: "clients", as: "coach", device: "desktop", start: "/app/kunden", steps: [
@@ -170,6 +187,12 @@ export const CLIPS = [
     { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href="/app/kunden/{client}/mahlzeitenfotos"]' }, { wait: 1200 },
     { scroll: 420, ms: 2200 }, { wait: 900 },
     { hover: true, target: 'main textarea[name="body"]' }, { wait: 600 }, { scroll: 420, ms: 2000 },
+  ] },
+  { id: "coach-nutritionGoals", feature: "nutritionGoals", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: (l) => prepareNutritionGoals(l, "coach"), steps: [
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href="/app/kunden/{client}/ernaehrungsziele"]' }, { wait: 1200 },
+    { hover: true, target: 'main [data-testid="target-accept"]' }, { wait: 900 },
+    { tap: true, target: 'main [data-testid="target-accept"]' }, { wait: 1500 },
+    { scroll: 420, ms: 2000 }, { wait: 700 }, { scroll: 420, ms: 2000 }, { wait: 600 },
   ] },
   { id: "coach-booking", feature: "booking", as: "coach", device: "desktop", start: "/coach/demo-coaching", prepare: prepareBooking, steps: [
     { scroll: 420, ms: 1800 }, { wait: 500 },
@@ -219,6 +242,19 @@ export const CLIPS = [
     { tap: true, nav: true, from: "/kunde", target: 'main a[href="/kunde/erfolge"]' }, { wait: 1200 },
     { scroll: 420, ms: 2000 }, { wait: 600 }, { scroll: 520, ms: 2200 }, { wait: 500 },
   ] },
+  // Jahresrückblick: Hinweis auf der Startseite, Werte wählen, Vorschau der Story-Karte
+  { id: "self-yearReview", feature: "yearReview", as: "self", device: "mobile", start: "/kunde", steps: [
+    { wait: 700 },
+    { tap: true, nav: true, from: "/kunde", target: '[data-testid="year-review-teaser"]' }, { wait: 1000 },
+    { scroll: 380, ms: 1400 },
+    { tap: true, target: '[data-testid="share-stat-workouts"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-volume_kg"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-records"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-active_days"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-top_exercise"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-name"]' }, { wait: 1200 },
+    { scroll: 1250, ms: 2600 }, { wait: 2400 },
+  ] },
   // Neues Tagebuch: Plus am Frühstück, Suche beim Tippen (Grunddatenbank), Ein-Tipp-Plus, dann Wochenauswertung
   { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: resetNutrition, steps: [
     { wait: 700 },
@@ -254,6 +290,16 @@ export const CLIPS = [
     { tap: true, target: 'dialog[open] [data-testid="pose-capture"]' }, { wait: 5800 },
     { tap: true, target: 'dialog[open] [data-testid="pose-save"]' }, { wait: 2400 },
     { scroll: 360, ms: 1600 },
+  ] },
+  // Tagebuch mit Vorschlag und Ruhetag-Ziel → Vorschlag übernehmen → Fastentimer → Supplements abhaken
+  { id: "self-nutritionGoals", feature: "nutritionGoals", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: (l) => prepareNutritionGoals(l, "self"), steps: [
+    { wait: 900 },
+    { tap: true, target: 'main [data-testid="target-accept"]' }, { wait: 1500 },
+    { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main a[href="/kunde/ernaehrung/fasten"]' }, { wait: 2600 },
+    { scroll: 380, ms: 1600 }, { wait: 500 },
+    { go: "/kunde/ernaehrung/supplements" }, { wait: 700 },
+    { tap: true, target: 'main [data-testid="supplement-checklist"] button[aria-checked="false"]' }, { wait: 900 },
+    { tap: true, target: 'main [data-testid="supplement-checklist"] button[aria-checked="false"]' }, { wait: 1200 },
   ] },
   { id: "self-coachFinder", feature: "coachFinder", as: "self", device: "mobile", start: "/kunde/coach-finden", steps: [
     { wait: 600 },

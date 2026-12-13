@@ -1007,14 +1007,14 @@ isOneToOne: false
                   ]
                 },"client_nutrition_settings": {
                   Row: {
-                    "allergies": string | null,"allergies_consent_at": string | null,"carbs_goal_g": number | null,"client_id": string,"fat_goal_g": number | null,"hide_body_weight": boolean,"hide_calories": boolean,"kcal_goal": number | null,"organization_id": string,"preferences": string | null,"protein_goal_g": number | null,"updated_at": string
+                    "adaptive_enabled": boolean,"allergies": string | null,"allergies_consent_at": string | null,"carbs_goal_g": number | null,"client_id": string,"fat_goal_g": number | null,"goals_set_by_staff": boolean,"hide_body_weight": boolean,"hide_calories": boolean,"kcal_goal": number | null,"organization_id": string,"preferences": string | null,"protein_goal_g": number | null,"rest_carbs_goal_g": number | null,"rest_fat_goal_g": number | null,"rest_kcal_goal": number | null,"rest_protein_goal_g": number | null,"training_weekdays": (number)[],"updated_at": string,"weekly_rate_kg": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "allergies"?: string | null,"allergies_consent_at"?: string | null,"carbs_goal_g"?: number | null,"client_id": string,"fat_goal_g"?: number | null,"hide_body_weight"?: boolean,"hide_calories"?: boolean,"kcal_goal"?: number | null,"organization_id": string,"preferences"?: string | null,"protein_goal_g"?: number | null,"updated_at"?: string
+                    "adaptive_enabled"?: boolean,"allergies"?: string | null,"allergies_consent_at"?: string | null,"carbs_goal_g"?: number | null,"client_id": string,"fat_goal_g"?: number | null,"goals_set_by_staff"?: boolean,"hide_body_weight"?: boolean,"hide_calories"?: boolean,"kcal_goal"?: number | null,"organization_id": string,"preferences"?: string | null,"protein_goal_g"?: number | null,"rest_carbs_goal_g"?: number | null,"rest_fat_goal_g"?: number | null,"rest_kcal_goal"?: number | null,"rest_protein_goal_g"?: number | null,"training_weekdays"?: (number)[],"updated_at"?: string,"weekly_rate_kg"?: number
                   }
                   Update: {
-                    "allergies"?: string | null,"allergies_consent_at"?: string | null,"carbs_goal_g"?: number | null,"client_id"?: string,"fat_goal_g"?: number | null,"hide_body_weight"?: boolean,"hide_calories"?: boolean,"kcal_goal"?: number | null,"organization_id"?: string,"preferences"?: string | null,"protein_goal_g"?: number | null,"updated_at"?: string
+                    "adaptive_enabled"?: boolean,"allergies"?: string | null,"allergies_consent_at"?: string | null,"carbs_goal_g"?: number | null,"client_id"?: string,"fat_goal_g"?: number | null,"goals_set_by_staff"?: boolean,"hide_body_weight"?: boolean,"hide_calories"?: boolean,"kcal_goal"?: number | null,"organization_id"?: string,"preferences"?: string | null,"protein_goal_g"?: number | null,"rest_carbs_goal_g"?: number | null,"rest_fat_goal_g"?: number | null,"rest_kcal_goal"?: number | null,"rest_protein_goal_g"?: number | null,"training_weekdays"?: (number)[],"updated_at"?: string,"weekly_rate_kg"?: number
                   }
                   Relationships: [
                     {
@@ -2243,6 +2243,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"fasting_sessions": {
+                  Row: {
+                    "client_id": string,"created_at": string,"ended_at": string | null,"id": string,"organization_id": string,"started_at": string,"target_hours": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"ended_at"?: string | null,"id": string,"organization_id": string,"started_at": string,"target_hours": number
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"ended_at"?: string | null,"id"?: string,"organization_id"?: string,"started_at"?: string,"target_hours"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fasting_sessions_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fasting_sessions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"feature_flags": {
                   Row: {
                     "description": string,"enabled": boolean,"key": string,"rollout": NonNullable<Json>,"updated_at": string
@@ -3443,6 +3469,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"nutrition_target_suggestions": {
+                  Row: {
+                    "applied_kcal": number | null,"avg_intake_kcal": number | null,"client_id": string,"created_at": string,"current_kcal": number | null,"decided_at": string | null,"decided_by": string | null,"estimated_tdee_kcal": number | null,"id": string,"logged_days": number,"organization_id": string,"reason": string | null,"status": string,"suggested_kcal": number | null,"week_start": string,"weekly_rate_kg": number,"weigh_ins": number,"weight_trend_kg_week": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "applied_kcal"?: number | null,"avg_intake_kcal"?: number | null,"client_id": string,"created_at"?: string,"current_kcal"?: number | null,"decided_at"?: string | null,"decided_by"?: string | null,"estimated_tdee_kcal"?: number | null,"id"?: string,"logged_days"?: number,"organization_id": string,"reason"?: string | null,"status"?: string,"suggested_kcal"?: number | null,"week_start": string,"weekly_rate_kg"?: number,"weigh_ins"?: number,"weight_trend_kg_week"?: number | null
+                  }
+                  Update: {
+                    "applied_kcal"?: number | null,"avg_intake_kcal"?: number | null,"client_id"?: string,"created_at"?: string,"current_kcal"?: number | null,"decided_at"?: string | null,"decided_by"?: string | null,"estimated_tdee_kcal"?: number | null,"id"?: string,"logged_days"?: number,"organization_id"?: string,"reason"?: string | null,"status"?: string,"suggested_kcal"?: number | null,"week_start"?: string,"weekly_rate_kg"?: number,"weigh_ins"?: number,"weight_trend_kg_week"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "nutrition_target_suggestions_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_target_suggestions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"onboarding_forms": {
                   Row: {
                     "ask_restrictions": boolean,"enabled": boolean,"intro": string | null,"organization_id": string,"updated_at": string
@@ -4473,6 +4525,64 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"supplement_intakes": {
+                  Row: {
+                    "client_id": string,"intake_date": string,"item_id": string,"organization_id": string,"taken_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"intake_date": string,"item_id": string,"organization_id": string,"taken_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"intake_date"?: string,"item_id"?: string,"organization_id"?: string,"taken_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "supplement_intakes_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "supplement_intakes_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "supplement_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "supplement_intakes_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"supplement_items": {
+                  Row: {
+                    "active": boolean,"by_staff": boolean,"client_id": string,"created_at": string,"created_by": string | null,"dose": string | null,"id": string,"name": string,"notes": string | null,"organization_id": string,"sort_order": number,"timing": string,"weekdays": (number)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"by_staff"?: boolean,"client_id": string,"created_at"?: string,"created_by"?: string | null,"dose"?: string | null,"id": string,"name": string,"notes"?: string | null,"organization_id": string,"sort_order"?: number,"timing"?: string,"weekdays"?: (number)[]
+                  }
+                  Update: {
+                    "active"?: boolean,"by_staff"?: boolean,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"dose"?: string | null,"id"?: string,"name"?: string,"notes"?: string | null,"organization_id"?: string,"sort_order"?: number,"timing"?: string,"weekdays"?: (number)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "supplement_items_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "supplement_items_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"support_messages": {
                   Row: {
                     "author_id": string | null,"body": string,"created_at": string,"id": string,"is_staff": boolean,"ticket_id": string
@@ -5319,6 +5429,9 @@ isOneToOne: false
 "create_workout_program":
 { Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
                            },
+"decide_nutrition_target_suggestion":
+{ Args: { "p_accept": boolean,"p_id": string,"p_kcal"?: number }; Returns: undefined
+                           },
 "decide_training_adjustment":
 { Args: { "p_decision": string,"p_kind": string,"p_method": string,"p_note"?: string,"p_reason": string,"p_reps_max"?: number,"p_reps_min"?: number,"p_weight"?: number,"p_workout_exercise": string }; Returns: string
                            },
@@ -5374,6 +5487,9 @@ isOneToOne: false
                            },
 "generate_due_checkins":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"generate_nutrition_target_suggestions":
+{ Args: { "p_limit"?: number }; Returns: number
                            },
 "generate_report_drafts":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -5567,6 +5683,9 @@ isOneToOne: false
               "amount_cents": number,"currency": string,"referral_id": string,"referrer_user_id": string,"reward_org_id": string,"stripe_customer_id": string
             }[]
                            },
+"refresh_nutrition_target_suggestion":
+{ Args: { "p_client": string }; Returns: string
+                           },
 "register_push_subscription":
 { Args: { "p_auth": string,"p_endpoint": string,"p_label"?: string,"p_p256dh": string }; Returns: undefined
                            },
@@ -5637,6 +5756,9 @@ isOneToOne: false
 "set_client_avatar":
 { Args: { "p_client": string,"p_file": string }; Returns: string
                            },
+"set_client_nutrition_goals":
+{ Args: { "p_client": string,"p_goals": Json }; Returns: undefined
+                           },
 "set_conversation_muted":
 { Args: { "p_conv": string,"p_muted": boolean }; Returns: undefined
                            },
@@ -5689,6 +5811,11 @@ isOneToOne: false
                            },
 "withdraw_contract":
 { Args: { "p_contract": string }; Returns: undefined
+                           },
+"year_in_review":
+{ Args: { "p_client": string,"p_year": number }; Returns: {
+              "label": string,"metric": string,"value": number
+            }[]
                            }
           }
           Enums: {

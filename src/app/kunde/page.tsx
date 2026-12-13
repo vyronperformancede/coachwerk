@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { OnboardingChecklist } from "@/components/growth/onboarding-checklist";
 import { InstallHint } from "@/components/pwa/install-hint";
-import { ClipboardCheck, Dumbbell, ListTodo, Play, Salad, Scale } from "lucide-react";
+import { ClipboardCheck, Dumbbell, ListTodo, Play, Salad, Scale, Sparkles } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -17,6 +17,7 @@ import { loadUnseenAchievements } from "@/server/achievements";
 import { BadgeIcon, badgeName } from "@/components/achievements/badge";
 import { ACHIEVEMENT_METRICS, type AchievementMetric } from "@/lib/achievements";
 import { isDone, isDueOn } from "@/lib/habits";
+import { isReviewSeason, yearOptions } from "@/lib/progress/year-review";
 import { nextDueDate } from "@/lib/checkins/questions";
 import { isoDateInTz, weekdayIndex } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
@@ -144,6 +145,16 @@ export default async function ClientHome() {
               : t("achievements.bannerMany", { count: newAchievements.length })}
           </span>
           <span className="shrink-0 text-gold">{t("achievements.bannerCta")}</span>
+        </Link>
+      )}
+      {isReviewSeason(today) && (
+        <Link href="/kunde/jahresrueckblick" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="year-review-teaser">
+          <Sparkles className="size-5 shrink-0 text-gold" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium">{t("loyalty.yearReview.teaser.title", { year: yearOptions(today).defaultYear })}</span>
+            <span className="block text-fg-2">{t("loyalty.yearReview.teaser.text")}</span>
+            <span className="mt-1 block font-medium text-gold">{t("loyalty.yearReview.teaser.cta")}</span>
+          </span>
         </Link>
       )}
       {anamnesisOpen && (

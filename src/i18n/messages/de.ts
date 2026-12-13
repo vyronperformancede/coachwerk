@@ -7,6 +7,8 @@ import { deCalculators } from "./calculators/de";
 import { deWorkspace } from "./workspace/de";
 import { deAchievements } from "./achievements/de";
 import { deTrainingTools } from "./training-tools/de";
+import { deLoyalty } from "./loyalty/de";
+import { deNutriGoals } from "./nutrition-goals/de";
 
 export const de = {
   ...deExt,
@@ -14,6 +16,8 @@ export const de = {
   workspace: deWorkspace,
   achievements: deAchievements,
   trainingTools: deTrainingTools,
+  loyalty: deLoyalty,
+  nutriGoals: deNutriGoals,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -2179,7 +2183,7 @@ export const de = {
       progress_photos: "Fortschrittsfotos mit Vergleich",
       coach_finder: "Coach finden und anfragen",
       core: "Kunden, Training, Workout-Tracker, Check-ins, Fortschritt, Erfolge, Nachrichten",
-      nutrition: "Ernährungspläne und Ernährungstagebuch",
+      nutrition: "Ernährungspläne, Ernährungstagebuch, Fastentimer und Supplement-Plan",
       templates: "Vorlagen-Bibliothek mit fertigen Plänen",
       automations: "Automatisierungen",
       reports: "PDF-Berichte",
@@ -2518,6 +2522,7 @@ export const de = {
         community_comment: "Jemand hat deinen Community-Beitrag kommentiert.",
         screen_recording: "Dein Coach hat dir ein Erklärvideo geschickt.",
         meal_photo_comment: "Dein Coach hat dein Mahlzeitenfoto kommentiert.",
+        nutrition_target: "Dein Coach hat ein neues Kalorienziel für dich bestätigt.",
       },
       coach: {
         finder_imported: "Ein neuer Kunde hat Daten aus seinem persönlichen Bereich mitgebracht.",
@@ -2550,6 +2555,7 @@ export const de = {
         video_request: "Ein Kunde hat ein Video zur Technikanalyse eingereicht.",
         meal_photo: "Ein Kunde hat ein neues Mahlzeitenfoto hochgeladen.",
         meal_photo_reply: "Ein Kunde hat dir zu einem Mahlzeitenfoto geschrieben.",
+        nutrition_target: "Für einen Kunden liegt ein neuer Vorschlag zum Kalorienziel vor.",
         community_comment: "Neuer Kommentar zu deinem Community-Beitrag.",
       },
       message: { new: "Neue Nachricht in einer Unterhaltung." },
@@ -2975,13 +2981,13 @@ export const de = {
         clients: { title: "Kunden und CRM", items: "Kundenprofile mit Profilbild, Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen|Globale Suche über Kunden, Pläne, Übungen, Rezepte und Nachrichten (Strg + K)|Kurze Einführungstour beim ersten Login" },
         training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 8 fertige Trainingspläne zum Sofortstarten (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen|Eigene Technik-Videos zu jeder Übung hochladen, auch zu Bibliotheksübungen|Alternativen je Übung festlegen, die Kunden beim Tauschen zuerst sehen" },
         tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Übungen im laufenden Training hinzufügen oder wieder entfernen|Offline-Erfassung mit späterer Synchronisierung – ein begonnenes Training lässt sich jederzeit fortsetzen|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte|Übung tauschen mit Vorschlägen vom Coach und ähnlichen Übungen|Technik-Video des Coaches direkt bei der Übung|Intervall-Timer (EMOM, AMRAP, Tabata, eigene Intervalle) mit Signaltönen|Scheiben-Rechner: welche Scheiben auf jede Seite der Stange" },
-        nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|4 fertige Ernährungspläne aus der Vorlagen-Bibliothek (z. B. Fettabbau, Muskelaufbau, vegetarisch)|Ernährungstagebuch mit Wochenleiste, Kalorienring, Ein-Tipp-Plus und Portionen wie „1 EL“ oder „1 Scheibe“|Grunddatenbank (Bundeslebensmittelschlüssel 4.0) und rund 240.000 Markenprodukte aus Deutschland und der Türkei schon beim Tippen|Barcode-Scanner, auch auf dem iPhone|Wochenauswertung mit Durchschnitt, Makroverteilung, Ballaststoffen, Zucker, Salz und Wasser|Eigene Lebensmittel und Rezepte mit Nährwertberechnung, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar|Ernährungsprotokoll, Wasser, Einkaufsliste|Mahlzeitenfotos: Kunden fotografieren ihren Teller, du kommentierst direkt am Foto" },
+        nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|4 fertige Ernährungspläne aus der Vorlagen-Bibliothek (z. B. Fettabbau, Muskelaufbau, vegetarisch)|Ernährungstagebuch mit Wochenleiste, Kalorienring, Ein-Tipp-Plus und Portionen wie „1 EL“ oder „1 Scheibe“|Grunddatenbank (Bundeslebensmittelschlüssel 4.0) und rund 240.000 Markenprodukte aus Deutschland und der Türkei schon beim Tippen|Barcode-Scanner, auch auf dem iPhone|Wochenauswertung mit Durchschnitt, Makroverteilung, Ballaststoffen, Zucker, Salz und Wasser|Eigene Lebensmittel und Rezepte mit Nährwertberechnung, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar|Ernährungsprotokoll, Wasser, Einkaufsliste|Mahlzeitenfotos: Kunden fotografieren ihren Teller, du kommentierst direkt am Foto|Eigene Ziele für Trainings- und Ruhetage (Carb Cycling), auch ohne Ernährungsplan|Adaptives Kalorienziel: wöchentlicher Vorschlag aus Zufuhr und Gewichtstrend – du bestätigst, bevor sich etwas ändert|Fastentimer mit Verlauf und Supplement-Plan zum Abhaken, Einnahmetreue für den Coach sichtbar" },
         checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback|KI-Assistent schreibt Feedback-Entwürfe, du prüfst und sendest (Business, nur mit Einwilligung des Kunden)" },
-        progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Posen-Hilfe: das letzte Foto liegt halb durchsichtig über der Kamera, mit Selbstauslöser|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Kunden teilen ihren Fortschritt als Bild (Story oder Beitrag) – nur, was sie selbst auswählen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste" },
+        progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Posen-Hilfe: das letzte Foto liegt halb durchsichtig über der Kamera, mit Selbstauslöser|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Kunden teilen ihren Fortschritt als Bild (Story oder Beitrag) – nur, was sie selbst auswählen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste|Jahresrückblick als teilbare Story-Karte für Kunden und Selbst-Tracker" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Rundnachrichten an alle Kunden oder eine Gruppe, auch zeitgesteuert|Community mit Fotos, Videos, Umfragen und Moderation|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Benachrichtigungen in der App, per E-Mail und Push" },
         business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte" },
         team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial" },
-        selfTracking: { title: "Für Selbst-Tracker", items: "Training, Messwerte, Gewohnheiten und Cardio – ganz ohne Coach|Ernährungstagebuch mit Barcode-Scanner und Wochenauswertung (ab Plus)|Intervall-Timer, Scheiben-Rechner und „Übung tauschen“ im Training|Fortschrittsfotos mit Posen-Hilfe, Berichte und teilbare Fortschrittskarten|Coach finden und anfragen (Premium) – deine Daten nimmst du nur mit, wenn du zustimmst|Kostenlose Fitness-Rechner für Kalorienbedarf, Makros und Körperfett, ohne Anmeldung" },
+        selfTracking: { title: "Für Selbst-Tracker", items: "Training, Messwerte, Gewohnheiten und Cardio – ganz ohne Coach|Ernährungstagebuch mit Barcode-Scanner und Wochenauswertung (ab Plus)|Intervall-Timer, Scheiben-Rechner und „Übung tauschen“ im Training|Fortschrittsfotos mit Posen-Hilfe, Berichte und teilbare Fortschrittskarten|Fortschrittsfotos, Berichte und teilbare Fortschrittskarten|Coach finden und anfragen (Premium) – deine Daten nimmst du nur mit, wenn du zustimmst|Kostenlose Fitness-Rechner für Kalorienbedarf, Makros und Körperfett, ohne Anmeldung|Trainings- und Ruhetag-Ziele, adaptives Kalorienziel, Fastentimer und Supplement-Plan (ab Plus)" },
         privacy: { title: "Datenschutz und Sicherheit", items: "Mandantentrennung auf Datenbankebene|Zwei-Faktor-Anmeldung, private Dateiablage, kurze Download-Links|Datenexport und Löschanträge|Keine Gesundheitsdaten in Zahlungsdiensten, E-Mail-Betreffs oder Push-Nachrichten" },
       },
       inProgress: "In Arbeit: Online-Zahlung über das eigene Stripe-Konto des Coaches (nach rechtlicher Prüfung), Kalender-Synchronisierung mit Google und Outlook.",
@@ -3077,7 +3083,7 @@ export const de = {
         yearly: "entspricht {price} im Monat, einmal jährlich fällig",
         coachBadge: "Mit „Coach finden“",
         plans: {
-          consumer_basic: "Für dein Training: Workouts mit Rekorden und Muskelbildern, Messwerte, Fortschrittsdiagramme, Gewohnheiten, Cardio sowie Erfolge und Abzeichen.",
+          consumer_basic: "Für dein Training: Workouts mit Rekorden und Muskelbildern, Messwerte, Fortschrittsdiagramme, Gewohnheiten, Cardio, Erfolge und Abzeichen sowie Jahresrückblick.",
           consumer_plus: "Alles aus Basic, dazu Ernährung komplett mit Barcode, Rezepten, Mahlzeiten und Tellerfotos, Fortschrittsfotos mit Vergleich und Berichte.",
           consumer_premium: "Alles aus Plus, dazu „Coach finden“: passende Coaches entdecken, anfragen und Kennenlerntermin vereinbaren.",
         },
@@ -3293,6 +3299,7 @@ export const de = {
       progress: { title: "Fortschritt", text: "Messwerte, Fortschrittsbilder und Verläufe – privat gespeichert." },
       nutrition: { title: "Ernährung", text: "Makro-Ziele, Mahlzeitenpläne und ein Tagebuch mit Lebensmitteldatenbank, Barcode-Scanner, Wochenauswertung und Mahlzeitenfotos." },
       mealPhotos: { title: "Mahlzeitenfotos", text: "Kunden fotografieren ihren Teller im Ernährungstagebuch, du kommentierst direkt am Foto – privat gespeichert." },
+      nutritionGoals: { title: "Adaptive Ernährungsziele", text: "Eigene Ziele für Trainings- und Ruhetage, ein wöchentlicher Kalorienvorschlag aus Zufuhr und Gewichtstrend, den du bestätigst, dazu Fastentimer und Supplement-Plan." },
       booking: { title: "Pakete direkt verkaufen", text: "„Jetzt buchen“ auf deiner Coach-Website: Interessenten zahlen direkt an dich, Kunde, Vertrag und Konto entstehen automatisch." },
       privacy: { title: "Datenschutz von Anfang an", text: "Mandantentrennung auf Datenbankebene, Rechteverwaltung und EU-Hosting-fähige Architektur." },
       communication: { title: "Rundnachrichten und Community", text: "Eine Nachricht an alle Kunden oder eine Gruppe – sofort oder geplant. In der Community teilen alle Fotos und Videos." },
@@ -3308,7 +3315,9 @@ export const de = {
       nutrition: { title: "Ernährung", text: "Tagebuch mit Suche beim Tippen, Ein-Tipp-Plus, Barcode-Scanner, Portionen, Makros, Wasser, Wochenauswertung und Fotos deiner Teller." },
       photos: { title: "Fortschrittsfotos und Berichte", text: "Mit Posen-Hilfe fotografieren – dein letztes Foto liegt als Vorlage über der Kamera –, privat speichern, vergleichen und als Bericht zusammenfassen." },
       mealPhotos: { title: "Mahlzeitenfotos", text: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Privat gespeichert, ohne Aufnahmeort." },
+      nutritionGoals: { title: "Ziele, Fasten & Supplements", text: "Andere Ziele an Trainings- und Ruhetagen, ein Kalorienziel, das sich wöchentlich an deinen Fortschritt anpasst, Fastentimer und Supplements zum Abhaken." },
       achievements: { title: "Erfolge und Abzeichen", text: "Abzeichen für Trainings, Trainingswochen in Folge, Bestleistungen, Gewohnheiten, Cardio und Ernährung – mit Fortschritt zum nächsten Ziel." },
+      yearReview: { title: "Jahresrückblick", text: "Dein Jahr als Story-Karte: Trainings, bewegtes Gewicht, Bestleistungen, aktive Tage und deine Lieblingsübung – du wählst, was zu sehen ist." },
       coachFinder: { title: "Coach finden", text: "Passende Coaches entdecken, anfragen und einen Kennenlerntermin vereinbaren – deine Daten nimmst du mit, wenn du zustimmst." },
     },
     featuresFrom: { basic: "Ab Basic", plus: "Ab Plus", premium: "Mit Premium" },
@@ -3444,10 +3453,14 @@ export const de = {
     habits: "Gewohnheiten",
     sharedHealthData: "Freigegebene Gesundheitsdaten",
     shareProgress: "Fortschritt teilen",
+    yearReview: "Jahresrückblick",
     editForm: "Formular bearbeiten",
     nutritionPlan: "Ernährungsplan",
     printNutritionPlan: "Ernährungsplan drucken",
     nutritionSettings: "Ernährungseinstellungen",
+    fasting: "Fastentimer",
+    supplements: "Supplement-Plan",
+    nutritionTargets: "Ernährungsziele, Fasten & Supplements",
     referralCodes: "Empfehlungscodes",
     onboarding: "Einrichtung",
     invitation: "Einladung",
