@@ -36,21 +36,36 @@ async function sql(query) {
   throw new Error("Management API nicht erreichbar");
 }
 
-const lit = (col, v) => {
-  if (v === "" || v === undefined) return "null";
-  if (col === "unit") return `'${v === "ml" ? "ml" : "g"}'::public.food_unit`;
-  if (col === "sold_de" || col === "sold_tr") return v === "t" ? "true" : "false";
-  if (TEXT.has(col)) return `'${v.replace(/'/g, "''")}'`;
-  const n = Number(v);
-  return Number.isFinite(n) ? String(n) : "null";
+// Werte als EIN JSON-Literal übergeben: pg_stat_statements normalisiert das Literal zu $1, dadurch bleibt es bei
+// einem kurzen Statistik-Eintrag. Früher landete jedes Paket mit ~270 KB SQL-Text als eigener Eintrag in der
+// Abfragestatistik; das Supabase-Monitoring liest diese Datei jede Minute und hat so das Disk-IO-Budget aufgebraucht.
+const TYPES = {
+  barcode: "text", name: "text", brand: "text", unit: "text", kcal: "numeric", protein_g: "numeric", carbs_g: "numeric",
+  fat_g: "numeric", fiber_g: "numeric", sugar_g: "numeric", salt_g: "numeric", serving_size: "numeric",
+  serving_label: "text", sold_de: "text", sold_tr: "text", scans: "numeric",
 };
+const val = (col, v) => {
+  if (v === "" || v === undefined) return null;
+  if (TEXT.has(col) || col === "sold_de" || col === "sold_tr") return v;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+};
+const select = COLS.map((c) => {
+  if (c === "unit") return "case when t.unit = 'ml' then 'ml' else 'g' end::public.food_unit";
+  if (c === "sold_de" || c === "sold_tr") return `coalesce(t.${c} = 't', false)`;
+  if (c === "scans") return "coalesce(t.scans, 0)::int";
+  return `t.${c}`;
+}).join(", ");
 
 const started = (await sql("select now() as t"))[0].t;
-const upsert = (rows) => sql(
-  `insert into public.brand_foods (${COLS.join(", ")}, imported_at) values\n` +
-  rows.map((r) => `(${COLS.map((c, i) => lit(c, r[i])).join(",")}, now())`).join(",\n") +
-  `\non conflict (barcode) do update set ${COLS.slice(1).map((c) => `${c} = excluded.${c}`).join(", ")}, imported_at = excluded.imported_at`,
-);
+const upsert = (rows) => {
+  const json = JSON.stringify(rows.map((r) => Object.fromEntries(COLS.map((c, i) => [c, val(c, r[i])]))));
+  return sql(
+    `insert into public.brand_foods (${COLS.join(", ")}, imported_at)\n` +
+    `select ${select}, now() from jsonb_to_recordset('${json.replace(/'/g, "''")}'::jsonb) as t(${COLS.map((c) => `${c} ${TYPES[c]}`).join(", ")})\n` +
+    `on conflict (barcode) do update set ${COLS.slice(1).map((c) => `${c} = excluded.${c}`).join(", ")}, imported_at = excluded.imported_at`,
+  );
+};
 
 let batch = [];
 let total = 0;
