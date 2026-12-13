@@ -2530,7 +2530,7 @@ export const tr: Messages = {
     features: {
       title: "Özellikler",
       heading: "Koçluk yazılımının özellikleri",
-      intro: "Burada açıklanan tüm modüller hayata geçirildi. Hâlâ geliştirilmekte olan her şey açıkça belirtilmiştir.",
+      intro: "Koçluk yazılımının ve danışan uygulamasının tüm özellikleri bir bakışta. Burada anlatılan her modül kullanımda; henüz geliştirilmekte olanları açıkça belirtiyoruz.",
       groups: {
         clients: { title: "Danışanlar ve CRM", items: "Profil fotoğrafı, durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler|Danışanlar, planlar, egzersizler, tarifler ve mesajlar genelinde arama (Ctrl + K)|İlk girişte kısa tanıtım turu" },
         training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 8 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi" },
@@ -2550,6 +2550,7 @@ export const tr: Messages = {
       faqTitle: "Sıkça sorulan sorular",
       onlineCoaches: {
         heading: "Online koçlar için koçluk yazılımı",
+        lead: "Online koç olarak danışanlarınla her yerden çalışırsın. Online koçlar için koçluk yazılımı, check-in'leri, planları, ilerlemeyi ve mesajları sohbetlere, tablolara ve PDF'lere dağıtmak yerine tek yerde toplar.",
         s1t: "Tüm danışanlar, tek sistem",
         s1: "WhatsApp, tablolar ve PDF planlar yerine tek bir koçluk yazılımında çalışırsın: danışan dosyası, antrenman ve beslenme planları, check-in'ler, mesajlar ve ödemeler tek yerde. Danışanların telefonlarında kendi uygulamalarını kullanır ve haftaları için gereken her şeyi orada bulur.",
         s2t: "Zaman kazandıran check-in'ler",
@@ -2565,6 +2566,7 @@ export const tr: Messages = {
       },
       personalTrainers: {
         heading: "Kişisel antrenörler için yazılım",
+        lead: "Kişisel antrenörler için yazılım; randevuları, antrenmanları ve danışanlarının ilerlemesini salonda ve seanslarınız arasındaki zamanda planlar.",
         s1t: "Randevular ve antrenman tek yerde",
         s1: "Müsaitlik saatlerini belirle ve danışanlarının seansları online rezerve etmesine izin ver; e-posta ve anlık bildirimle hatırlatmalar gider. Takvimde tüm seansları görür, gerekirse ICS ile dışa aktarır ve notları ve hedefleriyle danışan dosyasına hemen ulaşırsın.",
         s2t: "Seanslar arasında da antrenman",
@@ -2580,6 +2582,7 @@ export const tr: Messages = {
       },
       nutritionCoaches: {
         heading: "Beslenme koçları için yazılım",
+        lead: "Beslenme koçları için yazılım; beslenme planlarını, günlükleri ve geri bildirimi uydurma sayılar yerine izlenebilir besin değerleriyle tek yerde toplar.",
         s1t: "Gerçek besin değerleriyle beslenme planları",
         s1: "Antrenman ve dinlenme günleri için makro hedefli beslenme planları, kendi tariflerin ve alışveriş listeleri oluştur. Besin değerleri Alman besin veritabanı BLS 4.0'dan ve yaklaşık 240.000 markalı üründen gelir; kendi besinlerini kaynağıyla işaretlersin. Şablon kütüphanesindeki hazır planlar başlangıcı kolaylaştırır.",
         s2t: "Günlük, fotoğraflar ve geri bildirim",
@@ -2656,6 +2659,7 @@ export const tr: Messages = {
     faq: {
       title: "Sıkça sorulan sorular",
       heading: "Koçluk yazılımı hakkında sıkça sorulan sorular",
+      intro: "Koçluk yazılımı ve fitness uygulaması hakkında sıkça sorulan sorular: özellikler, gizlilik, paketler ve kurulum hakkında yanıtlar. Sorun burada yok mu? İletişim formu üzerinden bize yaz.",
       items: {
         q1: { q: "Platform kimler için?", a: "Online fitness koçları, kişisel antrenörler, beslenme koçları, spor salonları ve koçluk ekipleri için – ve danışan uygulamasını kullanan danışanları için." },
         q2: { q: "Uygulama mağazasından bir uygulamaya ihtiyacım var mı?", a: "Hayır. Platform tarayıcıda çalışır ve telefonlara ana ekranda uygulama olarak yüklenebilir – Android ve iOS'ta." },
@@ -2690,7 +2694,7 @@ export const tr: Messages = {
       title: "Rehberler",
       heading: "Koçlar ve kendi takibini yapanlar için rehberler",
       calorieLink: "Ayrıntılı anlatım: [Kalori ihtiyacını hesaplamak – bazal metabolizma, toplam harcama ve kalori hedefi](/ratgeber/kalorienbedarf-berechnen)",
-      intro: "Koçlar ve antrenmanını ve beslenmesini kendi planlayan herkes için pratik bilgiler.",
+      intro: "Rehberlerimiz koçlar ve kendi takibini yapanlar, yani antrenmanını ve beslenmesini kendi planlayan herkes için pratik bilgiler sunar.",
       breadcrumb: "Sayfa yolu",
       readingTime: "{count} dk okuma",
       updated: "{date} tarihinde güncellendi",
@@ -2707,7 +2711,8 @@ export const tr: Messages = {
       articleMetaTitle: "{title}: {area} için rehber",
       articleMetaTitleShort: "{title}: adım adım rehber",
       areaShort: { "selbst-tracker": "kendi takibini yapanlar", coach: "koçlar", admin: "yöneticiler" },
-      intro: "Kendi takibini yapanlar, koçlar ve yöneticiler için basit, adım adım rehberler.",
+      articleLead: "Bu rehber, {area} için nasıl yapıldığını {count} adımda gösterir.",
+      intro: "Yardım merkezinde kendi takibini yapanlar, koçlar ve yöneticiler için uygulamadan ekran görüntüleriyle basit, adım adım rehberler bulursun.",
       areasTitle: "Alanını seç",
       searchLabel: "Yardımda ara",
       searchPlaceholder: "Ne arıyorsun? Örneğin check-in veya abonelik",
@@ -2834,7 +2839,7 @@ export const tr: Messages = {
   marketing: {
     nav: { features: "Özellikler", pricing: "Fiyatlar", faq: "SSS", about: "Hakkımızda", login: "Giriş yap", start: "Ücretsiz denemeyi başlat", portal: "Portala git" },
     heroTitle: "Tüm koçluğun. Tek sistem.",
-    heroSubtitle: "Danışanları yönet, antrenman ve beslenme planları oluştur, check-in'leri düzenle ve ilerlemeyi takip et – hepsi tek platformda.",
+    heroSubtitle: "Koçluk yazılımı ve fitness koçluk uygulaması bir arada: danışanlarını yönet, antrenman ve beslenme planları oluştur, check-in'leri düzenle ve ilerlemeyi takip et, hepsi tek platformda.",
     ctaPrimary: "Koç hesabı oluştur", ctaSecondary: "Özellikleri gör",
     audiences: "Online koçlar, kişisel antrenörler, beslenme koçları ve ekipler için koçluk yazılımı",
     featuresTitle: "Koçluğunun ihtiyaç duyduğu her şey",

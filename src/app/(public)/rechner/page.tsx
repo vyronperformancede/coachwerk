@@ -18,7 +18,7 @@ export default async function CalculatorsHubPage() {
       <section className="mx-auto max-w-6xl px-4 pb-8 pt-12 sm:pt-16">
         <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-gold">{t("calculators.overline")}</p>
         <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">{t("calculators.hub.title")}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-fg-2">{t("calculators.hub.intro")}</p>
+        <p className="mt-4 max-w-2xl text-lg text-fg-2">{t("calculators.hub.lead")}</p>
       </section>
       <section className="mx-auto max-w-6xl px-4">
         <CalculatorCards headingLevel="h2" />

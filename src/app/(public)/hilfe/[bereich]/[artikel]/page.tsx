@@ -63,7 +63,7 @@ export default async function HelpArticlePage({ params }: PageProps<"/hilfe/[ber
         <article className="min-w-0 max-w-3xl">
           <p className="text-sm font-medium uppercase tracking-wider text-gold">{groupTitle(locale, meta.group)}</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">{text.title}</h1>
-          <p className="mt-3 text-lg text-fg-2">{text.summary}</p>
+          <p className="mt-3 text-lg text-fg-2">{text.summary} {t("site.help.articleLead", { area: t(`site.help.areaShort.${meta.area}` as MessageKey), count: text.steps.length })}</p>
           {src && meta.shot?.device === "desktop" && <div className="mt-6"><HelpShot src={src} alt={t("site.help.screenshotAlt", { title: text.title })} device="desktop" priority /></div>}
           <h2 className="mb-4 mt-8 text-lg font-semibold">{t("site.help.stepsTitle")}</h2>
           <HelpSteps steps={text.steps} />

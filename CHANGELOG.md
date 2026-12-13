@@ -7,6 +7,13 @@
 - Profilbilder für Kunden: Coach lädt in der Kundenakte hoch, Kunden in ihren Einstellungen; quadratisch zugeschnitten, ohne Standortdaten, privat gespeichert; sichtbar in Kundenliste, Kundenakte, Suche und Menü der Kunden-App
 - Kurze Einführungstour beim ersten Login (Coach, Kunde, Selbst-Tracker): Menü, Suche, Benachrichtigungen, Hilfe und Startliste; überspringbar und in den Einstellungen erneut startbar
 
+## [Unreleased] – Texte passend zu Seitentiteln (2026-12-13)
+
+### Verbessert
+- Einleitungstexte auf Startseite, Funktionen, FAQ, Hilfe-Center, Ratgeber, Rechnern und Zielgruppenseiten greifen die Begriffe aus Seitentitel und Überschrift auf, in Deutsch, Englisch und Türkisch
+- Jede Hilfe-Anleitung nennt unter der Überschrift, für wen sie gedacht ist und wie viele Schritte sie hat
+- Die drei Rechner haben eigene Hinweistexte zur App statt eines gemeinsamen Textblocks
+
 ## [Unreleased] – Suchmaschinen-Feinschliff nach Onpage-Analyse (2026-12-13)
 
 ### Verbessert
