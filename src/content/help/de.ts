@@ -374,7 +374,7 @@ export const helpDe: HelpTexts = {
       ],
     },
     "einstellungen-kunde": {
-      title: "Einstellungen",
+      title: "Einstellungen im Kundenkonto",
       summary: "Sprache, Aussehen, Einheiten, Mitteilungen und Sicherheit.",
       steps: [
         "Öffne über das Menü „Einstellungen“.",
@@ -421,7 +421,7 @@ export const helpDe: HelpTexts = {
       tips: ["Menüpunkte mit Schloss sind in deinem Tarif nicht enthalten. Ein Tipp darauf zeigt dir, ab welchem Tarif sie dabei sind."],
     },
     "einstellungen-coach": {
-      title: "Einstellungen",
+      title: "Einstellungen im Coach-Portal",
       summary: "Unternehmensdaten, Farbe, Sprache, Menü und Sicherheit.",
       steps: [
         "Öffne „Einstellungen“.",

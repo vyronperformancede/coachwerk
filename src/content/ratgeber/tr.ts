@@ -68,7 +68,7 @@ export const guideTr: GuideTexts = {
   "coaching-software-auswaehlen": {
     title: "Koçluk yazılımı seçmek: fitness ve beslenme koçları için 10 kriter",
     metaTitle: "Koçluk yazılımı seçmek: 10 kriter",
-    description: "Hangi koçluk yazılımı sana uygun? Antrenman planları ve check-in'lerden veri korumaya ve ödemelere kadar 10 kriter – karşılaştırma için kontrol listesiyle.",
+    description: "Hangi koçluk yazılımı sana uygun? Antrenman planlarından veri korumaya kadar 10 kriter, karşılaştırma için kontrol listesiyle.",
     intro: "Koçlar için birçok uygulama var ama her biri iş modeline uymaz. Salonda seans veren bir kişisel antrenörün ihtiyacı, 40 danışanı olan tamamen online bir koçtan farklıdır. Bu on kriter sana uygun yazılımı bulmana yardım eder.",
     sections: [
       { heading: "1. Danışan yönetimi", paragraphs: ["Bir danışanla ilgili tüm bilgiler tek yerde olmalı: hedefler, anamnez, notlar, sözleşmeler, ilerleme ve mesajlar. Dahili notların danışanın göreceği içeriklerden ayrı olduğuna ve danışanları filtreleyip gruplayabildiğine dikkat et."] },
@@ -103,7 +103,7 @@ export const guideTr: GuideTexts = {
   "kalorienbedarf-berechnen": {
     title: "Kalori ihtiyacını hesaplamak: bazal metabolizma, toplam harcama ve kalori hedefi",
     metaTitle: "Kalori ihtiyacı nasıl hesaplanır",
-    description: "Kalori ihtiyacını 3 adımda hesapla: Mifflin-St Jeor ile bazal metabolizma, aktivite faktörüyle toplam günlük harcama ve kilo verme ya da kas kazanımı için doğru hedef.",
+    description: "Kalori ihtiyacını 3 adımda hesapla: Mifflin-St Jeor ile bazal metabolizma, aktivite faktörüyle toplam harcama ve kilo verme için doğru hedef.",
     intro: "Günde kaç kaloriye ihtiyacın var? Cevap üç parçadan oluşur: bazal metabolizma hızın, aktivite düzeyin ve hedefin. Burada hesaplamanın nasıl yapıldığını ve sonucu günlük hayatta nasıl kullanacağını öğrenirsin. Hemen hesaplamak istersen ücretsiz [kalori hesaplayıcımızı](/rechner/kalorienbedarf) kullan.",
     sections: [
       {

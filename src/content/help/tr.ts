@@ -370,7 +370,7 @@ export const helpTr: HelpTexts = {
       ],
     },
     "einstellungen-kunde": {
-      title: "Ayarlar",
+      title: "Danışan hesabındaki ayarlar",
       summary: "Dil, görünüm, birimler, bildirimler ve güvenlik.",
       steps: [
         "Menüden „Ayarlar“ı aç.",
@@ -416,7 +416,7 @@ export const helpTr: HelpTexts = {
       tips: ["Kilit simgeli menü öğeleri paketine dahil değildir. Birine dokununca hangi pakette olduğunu görürsün."],
     },
     "einstellungen-coach": {
-      title: "Ayarlar",
+      title: "Koç portalındaki ayarlar",
       summary: "Firma bilgileri, renk, dil, menü ve güvenlik.",
       steps: [
         "„Ayarlar“ı aç.",

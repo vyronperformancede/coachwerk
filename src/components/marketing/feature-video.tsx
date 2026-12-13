@@ -27,13 +27,12 @@ export function FeatureVideo({ src, poster, title, playLabel, closeLabel, note }
       <button type="button" onClick={show} data-testid="feature-video"
         className="group relative mb-4 block aspect-video w-full overflow-hidden rounded-lg border border-line bg-bg focus-visible:outline-2 focus-visible:outline-gold">
         {/* eslint-disable-next-line @next/next/no-img-element -- statisches Vorschaubild, bereits passend skaliert */}
-        <img src={poster} alt="" loading="lazy" decoding="async" className="size-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
+        <img src={poster} alt={title} loading="lazy" decoding="async" className="size-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
         <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/10">
           <span className="flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-medium text-on-gold shadow-lg">
             <Play className="size-4 fill-current" aria-hidden />{playLabel}
           </span>
         </span>
-        <span className="sr-only">: {title}</span>
       </button>
       <dialog ref={ref} onClose={() => setOpen(null)} aria-label={title}
         className="m-auto w-[min(1100px,calc(100vw-1rem))] rounded-xl max-sm:w-[min(calc((100dvh-9rem)*9/16),calc(100vw-1rem))] border border-line bg-surface p-0 text-fg backdrop:bg-black/80">

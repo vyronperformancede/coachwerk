@@ -370,7 +370,7 @@ export const helpEn: HelpTexts = {
       ],
     },
     "einstellungen-kunde": {
-      title: "Settings",
+      title: "Settings in your client account",
       summary: "Language, look, units, notifications and security.",
       steps: [
         "Open “Settings” from the menu.",
@@ -416,7 +416,7 @@ export const helpEn: HelpTexts = {
       tips: ["Menu items with a lock are not in your plan. Tap one to see which plan includes it."],
     },
     "einstellungen-coach": {
-      title: "Settings",
+      title: "Settings in the coach portal",
       summary: "Company details, colour, language, menu and security.",
       steps: [
         "Open “Settings”.",

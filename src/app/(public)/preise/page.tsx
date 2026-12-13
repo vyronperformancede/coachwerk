@@ -36,7 +36,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/preise">
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   return (
     <>
-      <PageIntro title={t("site.pricing.title")} intro={t(selfTracking ? "site.pricing.introPaths" : "site.pricing.intro")}>
+      <PageIntro title={t("site.pricing.heading")} intro={t(selfTracking ? "site.pricing.introPaths" : "site.pricing.intro")}>
         {selfTracking && (
           <nav aria-label={t("site.pricing.paths.label")} className="mt-8 inline-flex rounded-full border border-line bg-surface p-1" data-testid="pricing-paths">
             {(["coach", "selbst"] as const).map((k) => (

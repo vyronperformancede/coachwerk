@@ -116,10 +116,10 @@ export default async function GuidePage({ params }: PageProps<"/ratgeber/[slug]"
           {more.map((g) => {
             const gt = guideText(locale, g.slug);
             return (
-              <Link key={g.slug} href={`/ratgeber/${g.slug}`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-surface p-5 hover:border-gold">
-                <span className="font-semibold">{gt.title}</span>
-                <span className="mt-3 flex items-center gap-1 text-sm font-medium text-gold">{t("site.guide.readMore")} <ArrowRight className="size-4" aria-hidden /></span>
-              </Link>
+              <div key={g.slug} className="group relative flex flex-col rounded-[var(--radius-card)] border border-line bg-surface p-5 hover:border-gold focus-within:border-gold">
+                <Link href={`/ratgeber/${g.slug}`} className="font-semibold after:absolute after:inset-0 after:rounded-[var(--radius-card)] focus-visible:outline-none">{gt.title}</Link>
+                <span aria-hidden className="mt-3 flex items-center gap-1 text-sm font-medium text-gold">{t("site.guide.readMore")} <ArrowRight className="size-4" /></span>
+              </div>
             );
           })}
         </div>

@@ -4,7 +4,8 @@ import type { MessageKey } from "@/i18n/translate";
 import { ogLocale } from "@/i18n/config";
 import { brand } from "@/config/brand";
 
-export type SiteMetaKey = "home" | "features" | "onlineCoaches" | "personalTrainers" | "nutritionCoaches" | "pricing" | "faq" | "about" | "contact" | "help" | "changelog" | "guides" | "status" | "cancel" | "withdrawal";
+export type SiteMetaKey = "home" | "features" | "onlineCoaches" | "personalTrainers" | "nutritionCoaches" | "pricing" | "faq" | "about" | "contact" | "help" | "changelog" | "guides" | "status" | "cancel" | "withdrawal"
+  | "imprint" | "privacy" | "terms" | "termsOfUse" | "dpa" | "signup";
 
 /** Titel, Beschreibung, Canonical und Open-Graph-Daten einer öffentlichen Seite (übersetzt). */
 export const siteMetadata = (key: SiteMetaKey, path: string) => pageMetadataFrom(`site.meta.${key}`, path, key === "home");

@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Suchmaschinen-Feinschliff nach Onpage-Analyse (2026-12-13)
+
+### Verbessert
+- Eigene Seitentitel und Beschreibungen für Impressum, Datenschutz, AGB, Nutzungsbedingungen, AVV und Registrierung; Titel und Beschreibungen ohne Abschneiden in Google (per Test geprüft)
+- Aussagekräftige Hauptüberschriften auf Funktionen, Preisen, FAQ, Hilfe-Center, Ratgeber und den Zielgruppenseiten
+- Zielgruppenseiten (Online-Coaches, Personal Trainer, Ernährungscoaches) mit ausführlichen Abschnitten, häufigen Fragen und Links zum Ratgeber, in Deutsch, Englisch und Türkisch
+- Hilfe-Anleitungen mit eindeutigen Seitentiteln; Registrierungs-Varianten zeigen Google nur noch eine Adresse
+- Vorschaubilder der Funktionsvideos mit Bildbeschreibung, Ratgeber-Karten mit aussagekräftigen Linktexten
+
 ## [Unreleased] – Ratgeber und Suchmaschinen-Optimierung (2026-12-13)
 
 ### Neu

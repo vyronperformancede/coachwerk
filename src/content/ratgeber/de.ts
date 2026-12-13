@@ -5,7 +5,7 @@ export const guideDe: GuideTexts = {
   "online-coaching-starten": {
     title: "Online-Coaching starten: der Leitfaden für Fitness- und Ernährungscoaches",
     metaTitle: "Online-Coaching starten: Leitfaden in 7 Schritten",
-    description: "So startest du als Fitness- oder Ernährungscoach ins Online-Coaching: Angebot, Preise, Abläufe, Datenschutz und die passende Software – Schritt für Schritt.",
+    description: "So startest du als Fitness- oder Ernährungscoach ins Online-Coaching: Angebot, Preise, Abläufe, Datenschutz und passende Software.",
     intro: "Online-Coaching löst dich von festen Trainingszeiten und vom Standort. Damit es funktioniert, brauchst du mehr als eine Trainings-App und einen Messenger: ein klares Angebot, feste Abläufe und eine Struktur, die auch mit 30 oder 50 Kunden noch trägt. Dieser Leitfaden zeigt dir die wichtigsten Schritte.",
     sections: [
       {
@@ -73,7 +73,7 @@ export const guideDe: GuideTexts = {
   "coaching-software-auswaehlen": {
     title: "Coaching-Software auswählen: 10 Kriterien für Fitness- und Ernährungscoaches",
     metaTitle: "Coaching-Software auswählen: 10 Kriterien",
-    description: "Welche Coaching-Software passt zu dir? 10 Kriterien von Trainingsplänen über Check-ins bis Datenschutz und Zahlungen – mit Checkliste für den Vergleich.",
+    description: "Welche Coaching-Software passt zu dir? 10 Kriterien von Trainingsplänen über Check-ins bis Datenschutz, mit Checkliste für den Vergleich.",
     intro: "Es gibt viele Apps für Coaches, aber nicht jede passt zu deinem Geschäftsmodell. Ein Personal Trainer mit Terminen im Studio braucht anderes als ein reiner Online-Coach mit 40 Kunden. Mit diesen zehn Kriterien findest du heraus, welche Software zu dir passt.",
     sections: [
       {
@@ -158,7 +158,7 @@ export const guideDe: GuideTexts = {
   "kalorienbedarf-berechnen": {
     title: "Kalorienbedarf berechnen: Grundumsatz, Gesamtumsatz und Kalorienziel",
     metaTitle: "Kalorienbedarf berechnen: so geht's richtig",
-    description: "Kalorienbedarf berechnen in 3 Schritten: Grundumsatz nach Mifflin-St Jeor, Gesamtumsatz mit Aktivitätsfaktor und das passende Kalorienziel zum Abnehmen oder Muskelaufbau.",
+    description: "Kalorienbedarf berechnen in 3 Schritten: Grundumsatz nach Mifflin-St Jeor, Gesamtumsatz mit Aktivitätsfaktor und Kalorienziel zum Abnehmen.",
     intro: "Wie viele Kalorien brauchst du am Tag? Die Antwort setzt sich aus drei Teilen zusammen: deinem Grundumsatz, deinem Aktivitätsniveau und deinem Ziel. Hier erfährst du, wie die Berechnung funktioniert und wie du das Ergebnis im Alltag nutzt. Wenn du direkt rechnen willst, nutze unseren kostenlosen [Kalorienrechner](/rechner/kalorienbedarf).",
     sections: [
       {
@@ -220,7 +220,7 @@ export const guideDe: GuideTexts = {
   "check-ins-im-online-coaching": {
     title: "Check-ins im Online-Coaching: Fragen, Ablauf und Vorlage",
     metaTitle: "Check-ins im Online-Coaching: Fragen und Vorlage",
-    description: "Wöchentliche Check-ins richtig aufbauen: die besten Fragen, Messwerte und Fotos, ein fester Ablauf und Tipps, wie du schnell und persönlich Feedback gibst.",
+    description: "Wöchentliche Check-ins richtig aufbauen: die besten Fragen, Messwerte und Fotos, ein fester Ablauf und Tipps für schnelles Feedback.",
     intro: "Im Online-Coaching siehst du deine Kunden selten live. Der Check-in ersetzt das Gespräch im Studio: Hier erfährst du, wie die Woche lief, und hier entscheidest du, was sich ändert. Gute Check-ins sind kurz für den Kunden und aussagekräftig für dich.",
     sections: [
       {
