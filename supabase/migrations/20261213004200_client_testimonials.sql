@@ -35,27 +35,37 @@ create policy client_testimonials_read on public.client_testimonials for select 
 grant select on public.client_testimonials to authenticated;
 
 -- Coach bittet um eine Erfolgsgeschichte (höchstens alle 7 Tage je Kunde eine Erinnerung)
+-- Kern: Bitte um eine Erfolgsgeschichte (ohne Rechteprüfung; auch für Automatisierungen)
+create or replace function private.request_testimonial_core(p_client public.clients, p_by uuid)
+returns text language plpgsql security definer set search_path = '' as $$
+declare v_row public.client_testimonials;
+begin
+  if exists (select 1 from public.organizations o where o.id = p_client.organization_id and o.kind = 'personal') then return 'personal'; end if;
+  if p_client.user_id is null then return 'no_account'; end if;
+  select * into v_row from public.client_testimonials where client_id = p_client.id;
+  if v_row.id is not null and v_row.status <> 'requested' then return 'exists'; end if;
+  if v_row.id is not null and v_row.requested_at > now() - interval '7 days' then return 'recent'; end if;
+  insert into public.client_testimonials (organization_id, client_id, status, requested_at, requested_by)
+  values (p_client.organization_id, p_client.id, 'requested', now(), p_by)
+  on conflict (client_id) do update set requested_at = excluded.requested_at, requested_by = excluded.requested_by;
+  perform private.notify(p_client.user_id, p_client.organization_id, 'client', 'testimonials.requested',
+    '{}'::jsonb, '/kunde/erfolgsgeschichte', 'testimonial:' || p_client.id::text || ':' || to_char(now(), 'YYYY-MM-DD'));
+  return 'requested';
+end $$;
+revoke all on function private.request_testimonial_core(public.clients, uuid) from public, anon, authenticated;
+
 create or replace function public.request_testimonial(p_client uuid)
 returns text language plpgsql security definer set search_path = '' as $$
-declare v_client public.clients; v_row public.client_testimonials;
+declare v_client public.clients; v_result text;
 begin
   select * into v_client from public.clients where id = p_client;
   if v_client.id is null or not private.can_staff_access_client(p_client) then
     raise exception 'forbidden' using errcode = '42501';
   end if;
-  if exists (select 1 from public.organizations o where o.id = v_client.organization_id and o.kind = 'personal') then
-    raise exception 'forbidden' using errcode = '42501';
-  end if;
-  if v_client.user_id is null then raise exception 'no_account' using errcode = '22023'; end if;
-  select * into v_row from public.client_testimonials where client_id = p_client;
-  if v_row.id is not null and v_row.status <> 'requested' then return 'exists'; end if;
-  if v_row.id is not null and v_row.requested_at > now() - interval '7 days' then return 'recent'; end if;
-  insert into public.client_testimonials (organization_id, client_id, status, requested_at, requested_by)
-  values (v_client.organization_id, p_client, 'requested', now(), auth.uid())
-  on conflict (client_id) do update set requested_at = excluded.requested_at, requested_by = excluded.requested_by;
-  perform private.notify(v_client.user_id, v_client.organization_id, 'client', 'testimonials.requested',
-    '{}'::jsonb, '/kunde/erfolgsgeschichte', 'testimonial:' || p_client::text || ':' || to_char(now(), 'YYYY-MM-DD'));
-  return 'requested';
+  v_result := private.request_testimonial_core(v_client, auth.uid());
+  if v_result = 'personal' then raise exception 'forbidden' using errcode = '42501'; end if;
+  if v_result = 'no_account' then raise exception 'no_account' using errcode = '22023'; end if;
+  return v_result;
 end $$;
 revoke all on function public.request_testimonial(uuid) from public, anon;
 grant execute on function public.request_testimonial(uuid) to authenticated;

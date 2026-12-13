@@ -140,4 +140,8 @@ export const enLoyalty: LoyaltyMessages = {
       cta: "Open year in review",
     },
   },
+  birthday: {
+    title: "Your birthday",
+    text: "Optional. Your coach can use it to wish you a happy birthday. You can remove it at any time (clear the field).",
+  },
 };

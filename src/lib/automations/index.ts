@@ -2,10 +2,11 @@
 export const TRIGGERS = [
   "client_joined", "invitation_pending", "checkin_due", "checkin_overdue", "plan_assigned", "plan_starts",
   "contract_ending", "appointment_upcoming", "payment_failed", "coaching_completed", "client_inactive",
+  "client_birthday", "coaching_anniversary",
 ] as const;
 export type Trigger = (typeof TRIGGERS)[number];
 
-export const ACTION_TYPES = ["notify_coach", "notify_client", "message_client", "email_client", "create_task"] as const;
+export const ACTION_TYPES = ["notify_coach", "notify_client", "message_client", "email_client", "create_task", "request_testimonial"] as const;
 export type ActionType = (typeof ACTION_TYPES)[number];
 
 export interface AutomationAction { type: ActionType; template?: string; title?: string; dueDays?: number; enabled?: boolean }

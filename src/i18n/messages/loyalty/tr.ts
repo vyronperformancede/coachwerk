@@ -140,4 +140,8 @@ export const trLoyalty: LoyaltyMessages = {
       cta: "Yıllık özeti aç",
     },
   },
+  birthday: {
+    title: "Doğum günün",
+    text: "İsteğe bağlı. Koçun doğum gününü kutlamak için kullanabilir. İstediğin zaman silebilirsin (alanı boşalt).",
+  },
 };

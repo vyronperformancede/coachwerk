@@ -13,7 +13,7 @@ import { requirePermission, requireStaff } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
 import { planLimitError } from "@/lib/plan-limits";
 
-const CLIENT_FIELDS = ["first_name", "last_name", "email", "phone", "coaching_start", "coaching_end", "follow_up_at", "goals", "training_experience", "tags"] as const;
+const CLIENT_FIELDS = ["first_name", "last_name", "email", "phone", "coaching_start", "coaching_end", "follow_up_at", "birth_date", "goals", "training_experience", "tags"] as const;
 
 function readClientForm(form: FormData) {
   return Object.fromEntries(CLIENT_FIELDS.map((k) => [k, (form.get(k) as string | null) ?? undefined]));

@@ -138,5 +138,9 @@ export const deLoyalty = {
       cta: "Jahresrückblick ansehen",
     },
   },
+  birthday: {
+    title: "Dein Geburtstag",
+    text: "Freiwillig. Dein Coach kann dir damit zum Geburtstag gratulieren. Du kannst ihn jederzeit wieder löschen (Feld leeren).",
+  },
 };
 export type LoyaltyMessages = typeof deLoyalty;
