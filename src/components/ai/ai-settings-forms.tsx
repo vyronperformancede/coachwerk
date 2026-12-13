@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
@@ -12,8 +13,9 @@ import { grantAiConsentAction, setOrgAiAssistantAction } from "@/server/ai-actio
 export function OrgAiSettingsForm({ enabled }: { enabled: boolean }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(setOrgAiAssistantAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3" data-testid="ai-org-settings">
+    <form {...keep} className="space-y-3" data-testid="ai-org-settings">
       <FormError error={state.error} />
       <input type="hidden" name="enabled" value={enabled ? "0" : "1"} />
       {!enabled && <Checkbox name="accept" label={t("ai.settings.accept")} required />}
@@ -26,8 +28,9 @@ export function OrgAiSettingsForm({ enabled }: { enabled: boolean }) {
 export function AiConsentForm() {
   const { t } = useT();
   const [state, action, pending] = useActionState(grantAiConsentAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3" data-testid="ai-consent-form">
+    <form {...keep} className="space-y-3" data-testid="ai-consent-form">
       <FormError error={state.error} />
       <Checkbox name="accept" label={t("ai.consent.accept")} required />
       <Button type="submit" loading={pending}>{t("ai.consent.grant")}</Button>

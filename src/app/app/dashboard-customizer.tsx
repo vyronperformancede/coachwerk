@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -12,6 +13,7 @@ import { saveDashboardWidgetsAction } from "./dashboard-actions";
 export function DashboardCustomizer({ active, available }: { active: WidgetKey[]; available: WidgetKey[] }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveDashboardWidgetsAction, initialState);
+  const keep = useKeepForm(action, state);
   const rest = ALL_WIDGETS.filter((k) => available.includes(k) && !active.includes(k));
   const [order, setOrder] = useState<WidgetKey[]>([...active.filter((k) => available.includes(k)), ...rest]);
   const [shown, setShown] = useState<Set<WidgetKey>>(new Set(active));
@@ -24,7 +26,7 @@ export function DashboardCustomizer({ active, available }: { active: WidgetKey[]
   return (
     <details className="rounded-[var(--radius-card)] border border-line bg-surface">
       <summary className="cursor-pointer px-5 py-3 text-sm text-fg-2 hover:text-gold">{t("dashboard.customize.title")}</summary>
-      <form action={action} className="space-y-3 border-t border-line px-5 py-4">
+      <form {...keep} className="space-y-3 border-t border-line px-5 py-4">
         <FormError error={state.error} />
         {state.ok && <p role="status" className="text-sm text-success">{t("common.savedSuccess")}</p>}
         <p className="text-xs text-fg-3">{t("dashboard.customize.hint")}</p>

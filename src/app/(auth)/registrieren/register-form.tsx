@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { MailCheck } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -14,6 +15,7 @@ import type { OAuthProvider } from "@/lib/oauth";
 export function RegisterForm({ next, offerSelfTracking = false, initialType = "coach", referralCode, oauthProviders = [] }: { next?: string; offerSelfTracking?: boolean; initialType?: "coach" | "self"; referralCode?: string; oauthProviders?: OAuthProvider[] }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(registerAction, initialState);
+  const keep = useKeepForm(action, state);
   const fe = useFieldError(state.fieldErrors);
   const [accountType, setAccountType] = useState<"coach" | "self">(initialType);
   const isSelf = offerSelfTracking && accountType === "self";
@@ -28,7 +30,7 @@ export function RegisterForm({ next, offerSelfTracking = false, initialType = "c
     );
   }
   return (
-    <form action={action} className="space-y-4" noValidate>
+    <form {...keep} className="space-y-4" noValidate>
       <input type="hidden" name="next" value={next ?? ""} />
       {referralCode && <input type="hidden" name="ref" value={referralCode} />}
       {offerSelfTracking ? (

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { useT } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
@@ -13,9 +14,10 @@ export function DeleteClientForm({ clientId, name }: { clientId: string; name: s
   const { t } = useT();
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState(deleteClientAction, initialState);
+  const keep = useKeepForm(action, state);
   if (!open) return <Button type="button" variant="ghost" className="text-danger hover:text-danger" onClick={() => setOpen(true)}>{t("clients.delete.button")}</Button>;
   return (
-    <form action={action} className="space-y-3" aria-label={t("clients.delete.button")}>
+    <form {...keep} className="space-y-3" aria-label={t("clients.delete.button")}>
       <input type="hidden" name="id" value={clientId} />
       <FormError error={state.error} />
       <p className="text-sm text-fg-2">{t("clients.delete.warning")}</p>

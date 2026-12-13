@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, Copy, Plus, Trash2 } from "lucide-react";
@@ -31,9 +32,10 @@ interface LeadValues { id: string; first_name: string; last_name: string; email:
 export function LeadForm({ lead, team, me }: { lead?: LeadValues; team: Option[]; me: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(lead ? saveLeadAction : createLeadAction, initialState);
+  const keep = useKeepForm(action, state);
   const err = useFieldError(state.fieldErrors);
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       <FormError error={state.error} />
       {lead && <input type="hidden" name="id" value={lead.id} />}
       <div className="grid gap-4 sm:grid-cols-2">
@@ -80,8 +82,9 @@ export function LeadStatusSelect({ id, status }: { id: string; status: string })
 export function LeadActivityForm({ leadId }: { leadId: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(addLeadActivityAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <FormError error={state.error} />
       <input type="hidden" name="leadId" value={leadId} />
       <div className="grid gap-3 sm:grid-cols-[10rem_1fr]">
@@ -183,6 +186,7 @@ function newKey(existing: EditQuestion[]) {
 export function LeadFormEditor({ form, bookingOptions }: { form?: FormValues; bookingOptions: { value: string; label: string }[] }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveLeadFormAction, initialState);
+  const keep = useKeepForm(action, state);
   const err = useFieldError(state.fieldErrors);
   const [questions, setQuestions] = useState<EditQuestion[]>(() => (form?.questions ?? [
     { key: "ziel", label: "Was ist dein wichtigstes Ziel?", kind: "long_text", required: true },
@@ -197,7 +201,7 @@ export function LeadFormEditor({ form, bookingOptions }: { form?: FormValues; bo
   })));
   const booking = form?.booking_type_id && form.booking_host_id ? `${form.booking_type_id}|${form.booking_host_id}` : "";
   return (
-    <form action={action} className="space-y-5">
+    <form {...keep} className="space-y-5">
       <FormError error={state.error} />
       <input type="hidden" name="id" value={form?.id ?? ""} />
       <input type="hidden" name="questions" value={payload} />
@@ -278,9 +282,10 @@ export function CopyLinkButton({ url }: { url: string }) {
 export function ReferralCodeForm({ clients }: { clients: Option[] }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveReferralCodeAction, initialState);
+  const keep = useKeepForm(action, state);
   const err = useFieldError(state.fieldErrors);
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       <FormError error={state.error} />
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label={t("leads.referrals.code")} hint={t("leads.referrals.codeHint")} error={err("code")}>{(p) => <Input {...p} name="code" required maxLength={24} pattern="[A-Za-z0-9\-]{3,24}" className="uppercase" />}</Field>
@@ -311,8 +316,9 @@ export function ToggleReferralButton({ id, active }: { id: string; active: boole
 export function EmailTemplateForm({ template }: { template?: { id: string; name: string; subject: string; body: string } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveEmailTemplateAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       <FormError error={state.error} />
       <input type="hidden" name="id" value={template?.id ?? ""} />
       <div className="grid gap-4 sm:grid-cols-2">

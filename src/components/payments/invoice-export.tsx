@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { Download } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -60,6 +61,7 @@ export interface DatevFormInitial {
 export function DatevSettingsForm({ initial, canManage }: { initial: DatevFormInitial; canManage: boolean }) {
   const { t, locale } = useT();
   const [state, action, pending] = useActionState(saveDatevSettingsAction, initialState);
+  const keep = useKeepForm(action, state);
   const fe = useFieldError(state.fieldErrors);
   const months = Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, i, 1))));
   const acct = (name: "revenue" | "debtor" | "bank" | "stripe") => (
@@ -68,7 +70,7 @@ export function DatevSettingsForm({ initial, canManage }: { initial: DatevFormIn
     </Field>
   );
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}
       <div className="grid gap-4 sm:grid-cols-2">

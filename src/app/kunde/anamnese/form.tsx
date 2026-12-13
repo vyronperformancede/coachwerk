@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -15,9 +16,10 @@ const FACILITIES = ["gym", "home", "outdoor", "studio", "other"] as const;
 export function AnamnesisForm({ initial, askRestrictions }: { initial: AnamnesisRow | null; askRestrictions: boolean }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveAnamnesisAction, initialState);
+  const keep = useKeepForm(action, state);
   const [restrictions, setRestrictions] = useState(initial?.restrictions ?? "");
   return (
-    <form action={action} className="space-y-5">
+    <form {...keep} className="space-y-5">
       <FormError error={state.error} />
       <Field label={t("anamnesis.goals")} hint={t("anamnesis.goalsHint")}>{(p) => <Textarea {...p} name="goals" required maxLength={2000} defaultValue={initial?.goals ?? ""} />}</Field>
       <div className="grid gap-4 sm:grid-cols-2">

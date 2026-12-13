@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -20,9 +21,10 @@ export function AddRoadmapItemForm({ clientId, today, library, programs, plans }
 }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(addRoadmapItemAction, initialState);
+  const keep = useKeepForm(action, state);
   const [kind, setKind] = useState<string>("milestone");
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <input type="hidden" name="clientId" value={clientId} />
       <Ok state={state} />
       <Field label={t("roadmap.kind")}>{(p) => (
@@ -63,9 +65,10 @@ export function AddRoadmapItemForm({ clientId, today, library, programs, plans }
 export function ApplyTemplateForm({ clientId, templates, today }: { clientId: string; templates: { id: string; name: string }[]; today: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(applyRoadmapTemplateAction, initialState);
+  const keep = useKeepForm(action, state);
   if (!templates.length) return <p className="text-sm text-fg-3">{t("roadmap.noTemplates")}</p>;
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <input type="hidden" name="clientId" value={clientId} />
       <Ok state={state} />
       <Field label={t("roadmap.template")}>{(p) => <Select {...p} name="templateId" required>{templates.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</Select>}</Field>
@@ -78,8 +81,9 @@ export function ApplyTemplateForm({ clientId, templates, today }: { clientId: st
 export function SaveTemplateForm({ clientId }: { clientId: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveRoadmapTemplateAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <input type="hidden" name="clientId" value={clientId} />
       <Ok state={state} />
       <Field label={t("roadmap.templateName")}>{(p) => <Input {...p} name="name" required maxLength={120} />}</Field>

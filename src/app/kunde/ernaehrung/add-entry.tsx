@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import type React from "react";
 import { ChevronLeft, Globe, History, Minus, Plus, ScanBarcode, Star, X, Zap } from "lucide-react";
@@ -528,10 +529,11 @@ function Scanner({ onCode, pending }: { onCode: (code: string) => void; pending:
 function OwnFoodForm({ onCreated }: { onCreated: () => void }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(createOwnFoodAction, initialState);
+  const keep = useKeepForm(action, state);
   useEffect(() => { if (state.ok) onCreated(); }, [state, onCreated]);
   const n = (k: string, label: string) => <Field label={label}>{(p) => <Input {...p} name={k} inputMode="decimal" placeholder={t("nutrition.unknown")} defaultValue={state.data?.[k]} />}</Field>;
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <FormError error={state.error} />
       <Field label={t("training.name")}>{(p) => <Input {...p} name="name" required maxLength={160} defaultValue={state.data?.name} />}</Field>
       <div className="grid grid-cols-2 gap-3">

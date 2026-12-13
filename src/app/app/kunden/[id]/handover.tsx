@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ export interface CoachOption { memberId: string; name: string }
 export function HandoverPanel({ clientId, assigned, team, canReassign }: { clientId: string; assigned: (CoachOption & { primary: boolean })[]; team: CoachOption[]; canReassign: boolean }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(reassignClientAction, initialState);
+  const keep = useKeepForm(action, state);
   const others = team.filter((m) => !assigned.some((a) => a.memberId === m.memberId) || assigned.length > 1);
   return (
     <div className="space-y-4">
@@ -25,7 +27,7 @@ export function HandoverPanel({ clientId, assigned, team, canReassign }: { clien
             <li key={a.memberId} className="flex items-center justify-between gap-2 text-sm">
               <span>{a.name || t("clients.handover.unnamed")} {a.primary && <Badge tone="gold">{t("clients.handover.primary")}</Badge>}</span>
               {canReassign && (
-                <form action={action}>
+                <form {...keep}>
                   <input type="hidden" name="clientId" value={clientId} />
                   <input type="hidden" name="memberId" value={a.memberId} />
                   <input type="hidden" name="mode" value="remove" />
@@ -37,7 +39,7 @@ export function HandoverPanel({ clientId, assigned, team, canReassign }: { clien
         </ul>
       )}
       {canReassign && others.length > 0 && (
-        <form action={action} className="space-y-3">
+        <form {...keep} className="space-y-3">
           <input type="hidden" name="clientId" value={clientId} />
           <Field label={t("clients.handover.coach")}>{(p) => (
             <Select {...p} name="memberId" required defaultValue="">

@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -16,13 +17,14 @@ type Values = Record<string, string | number | null>;
 export function FoodForm({ values }: { values?: Values & { id?: string } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveFoodAction, initialState);
+  const keep = useKeepForm(action, state);
   const v = (k: string) => String(state.data?.[k] ?? values?.[k] ?? "");
   const fe = (k: string) => (state.fieldErrors?.[k] ? t(state.fieldErrors[k] as MessageKey) : undefined);
   const num = (k: string, label: string) => (
     <Field label={label} error={fe(k)}>{(p) => <Input {...p} name={k} inputMode="decimal" defaultValue={v(k)} placeholder={t("nutrition.unknown")} />}</Field>
   );
   return (
-    <form action={action}>
+    <form {...keep}>
       {values?.id && <input type="hidden" name="id" value={values.id} />}
       <Card className="space-y-4 p-4 sm:p-6">
         <FormError error={state.error} />

@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -20,8 +21,9 @@ function Result({ state }: { state: { ok?: boolean; error?: string; message?: st
 export function NewGroupForm() {
   const { t } = useT();
   const [state, action, pending] = useActionState(createGroupAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <Result state={state} />
       <div className="flex flex-wrap items-end gap-2">
         <div className="min-w-56 flex-1"><Field label={t("clients.groups.name")}>{(p) => <Input {...p} name="name" required maxLength={80} />}</Field></div>
@@ -34,8 +36,9 @@ export function NewGroupForm() {
 export function ClientGroupsForm({ clientId, groups, selected }: { clientId: string; groups: { id: string; name: string }[]; selected: string[] }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(setClientGroupsAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-2">
+    <form {...keep} className="space-y-2">
       <Result state={state} />
       <input type="hidden" name="clientId" value={clientId} />
       <div className="grid gap-x-4 sm:grid-cols-2">
@@ -50,9 +53,10 @@ export function ClientGroupsForm({ clientId, groups, selected }: { clientId: str
 export function BulkBar({ groups }: { groups: { id: string; name: string }[] }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(bulkClientsAction, initialState);
+  const keep = useKeepForm(action, state);
   const [choice, setChoice] = useState("");
   return (
-    <form id="bulk" action={action} className="mb-3 space-y-2">
+    <form id="bulk" {...keep} className="mb-3 space-y-2">
       <Result state={state} />
       <div className="flex flex-wrap items-end gap-2">
         <div className="w-64"><Field label={t("clients.bulk.title")}>{(p) => (
@@ -76,9 +80,10 @@ export function BulkBar({ groups }: { groups: { id: string; name: string }[] }) 
 export function NewFieldForm() {
   const { t } = useT();
   const [state, action, pending] = useActionState(createCustomFieldAction, initialState);
+  const keep = useKeepForm(action, state);
   const [type, setType] = useState("text");
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <Result state={state} />
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label={t("clients.fields.label")}>{(p) => <Input {...p} name="label" required maxLength={80} />}</Field>
@@ -99,9 +104,10 @@ export interface FieldDef { key: string; label: string; field_type: string; opti
 export function CustomValuesForm({ clientId, defs, values, canEdit }: { clientId: string; defs: FieldDef[]; values: Record<string, unknown>; canEdit: boolean }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveCustomValuesAction, initialState);
+  const keep = useKeepForm(action, state);
   const str = (k: string) => (values[k] === undefined || values[k] === null ? "" : String(values[k]));
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <Result state={state} />
       <input type="hidden" name="clientId" value={clientId} />
       <fieldset disabled={!canEdit} className="grid gap-3 sm:grid-cols-2">

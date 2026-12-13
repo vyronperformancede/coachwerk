@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -27,12 +28,13 @@ export interface PlanValues {
 export function PlanForm({ plan }: { plan: PlanValues }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(savePlanAction, initialState);
+  const keep = useKeepForm(action, state);
   const num = (v: number | null) => (v == null ? "" : String(v));
   return (
     <Card>
       <CardHeader title={plan.name} description={`${t("admin.key")}: ${plan.key} · ${t(plan.audience === "consumer" ? "admin.audience.consumer" : "admin.audience.coach")}`} />
       <CardBody>
-        <form action={action} className="space-y-4" aria-label={plan.name}>
+        <form {...keep} className="space-y-4" aria-label={plan.name}>
           <input type="hidden" name="id" value={plan.id} />
           <FormError error={state.error} />
           {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}

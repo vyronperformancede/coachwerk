@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -14,9 +15,10 @@ export function AssignProgramForm({ clientId, programs, defaultDate }: {
   const { t } = useT();
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState(assignProgramAction, initialState);
+  const keep = useKeepForm(action, state);
   if (!open) return <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>{t("training.assign.assign")}</Button>;
   return (
-    <form action={action} className="space-y-3 rounded-lg border border-line p-3">
+    <form {...keep} className="space-y-3 rounded-lg border border-line p-3">
       <input type="hidden" name="clientId" value={clientId} />
       <FormError error={state.error} />
       {state.ok && state.message && <p role="status" className="text-sm text-success">{t(state.message as MessageKey)}</p>}

@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { useT } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
@@ -13,11 +14,12 @@ export function CompleteSignupForm({ next, offerSelfTracking, initialType, defau
 }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(completeSocialSignupAction, initialState);
+  const keep = useKeepForm(action, state);
   const fe = useFieldError(state.fieldErrors);
   const [accountType, setAccountType] = useState<"coach" | "self">(offerSelfTracking ? initialType : "coach");
   const isSelf = offerSelfTracking && accountType === "self";
   return (
-    <form action={action} className="space-y-4" noValidate data-testid="complete-signup-form">
+    <form {...keep} className="space-y-4" noValidate data-testid="complete-signup-form">
       <input type="hidden" name="next" value={next} />
       {referralCode && <input type="hidden" name="ref" value={referralCode} />}
       {offerSelfTracking ? <AccountTypeChoice value={accountType} onChange={setAccountType} /> : <input type="hidden" name="accountType" value="coach" />}

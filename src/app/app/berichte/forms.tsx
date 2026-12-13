@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -16,8 +17,9 @@ export function ReportTemplateForm({ template }: {
 }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveReportTemplateAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <input type="hidden" name="id" value={template?.id ?? ""} />
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}
@@ -54,8 +56,9 @@ export function CreateReportForm({ clients, templates, defaults }: {
 }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(createReportAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <FormError error={state.error} />
       <Field label={t("weeklyReports.client")}>{(p) => (
         <Select {...p} name="clientId" required defaultValue={defaults.clientId ?? ""}>
@@ -82,8 +85,9 @@ export function CreateReportForm({ clients, templates, defaults }: {
 export function ReportCommentForm({ id, title, comment, locked }: { id: string; title: string; comment: string; locked: boolean }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveReportCommentAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3 print:hidden">
+    <form {...keep} className="space-y-3 print:hidden">
       <input type="hidden" name="id" value={id} />
       <FormError error={state.error} />
       {state.ok && <Alert tone="success">{t("common.savedSuccess")}</Alert>}

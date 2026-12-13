@@ -4,7 +4,13 @@
 
 ### Behoben
 - Tarif-Verwaltung (Super-Admin): Beim Speichern eines Coach-Tarifs ging die Funktion „Coach-Marktplatz“ verloren (fehlte in der Auswahl); jetzt werden alle Funktionen angeboten
-- Formulare behalten bei einem Fehler die Eingaben (vorher leerte React das Formular, z. B. bei Rundnachrichten, Gewohnheiten, Aktivitäten, Leistungstests)
+- Formulare behalten bei einem Fehler die Eingaben (vorher leerte React das Formular, z. B. bei Rundnachrichten, Terminen, Verträgen, Lektionen, Gewohnheiten, Aktivitäten, Leistungstests)
+- Einstellungen: Sprache, Darstellung, Einheiten und Benachrichtigungen springen nach dem Speichern nicht mehr auf alte Werte zurück (ein zweites Speichern hat die erste Änderung überschrieben)
+- Aktivität erfassen: eine zweite Aktivität wird nicht mehr mit falscher Art gespeichert
+- Benachrichtigungen zeigen Zahlen und Namen statt Platzhaltern wie „{count}“
+- Training abschließen: der Button zum Verwerfen heißt „Verwerfen“ statt ein zweites „Abbrechen“
+- Chat in der Kunden-App: Das Eingabefeld liegt am Handy nicht mehr hinter der unteren Leiste
+- Vertrags-Druckansicht scrollt am Handy nicht mehr seitlich
 - Datenbankfehler zeigen eine Fehlerseite statt Schlössern/Upgrade-Hinweisen, einer Weiterleitung ins Onboarding oder „Seite nicht gefunden“ auf der Coach-Website
 - Fastentimer zeigt Start- und Zielzeit in Ortszeit statt UTC
 - Fortschrittsdiagramm: der höchste Wert liegt nicht mehr außerhalb der Achse

@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -13,8 +14,9 @@ import { createSurveyAction, sendSurveyAction } from "./actions";
 export function CreateSurveyForm() {
   const { t } = useT();
   const [state, action, pending] = useActionState(createSurveyAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}
       <Field label={t("retention.surveyKind")}>{(p) => (
@@ -32,8 +34,9 @@ export function CreateSurveyForm() {
 export function SendSurveyForm({ surveyId, clients }: { surveyId: string; clients: { id: string; name: string; open: boolean }[] }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(sendSurveyAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <input type="hidden" name="surveyId" value={surveyId} />
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey, state.data)}</Alert>}

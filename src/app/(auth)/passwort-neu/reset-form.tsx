@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { resetPasswordAction } from "../actions";
 export function ResetForm() {
   const { t } = useT();
   const [state, action, pending] = useActionState(resetPasswordAction, initialState);
+  const keep = useKeepForm(action, state);
   const fe = useFieldError(state.fieldErrors);
   if (state.ok)
     return (
@@ -20,7 +22,7 @@ export function ResetForm() {
       </div>
     );
   return (
-    <form action={action} className="space-y-4" noValidate>
+    <form {...keep} className="space-y-4" noValidate>
       <FormError error={state.error} />
       <Field label={t("auth.register.password")} hint={t("auth.register.passwordHint")} error={fe("password")}>
         {(p) => <Input {...p} name="password" type="password" autoComplete="new-password" required />}

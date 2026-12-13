@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Upload } from "lucide-react";
@@ -28,11 +29,12 @@ export function LibraryItemForm({ initial, clients, groups, categories }: {
 }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveLibraryItemAction, initialState);
+  const keep = useKeepForm(action, state);
   const err = useFieldError(state.fieldErrors);
   const [kind, setKind] = useState<Kind>(initial.kind);
   const [audience, setAudience] = useState<Audience>(initial.audience);
   return (
-    <form action={action} className="space-y-5">
+    <form {...keep} className="space-y-5">
       <input type="hidden" name="id" value={initial.id ?? ""} />
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}

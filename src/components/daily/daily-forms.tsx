@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -10,22 +11,31 @@ import { initialState } from "@/lib/action-state";
 import { ACTIVITY_TYPES } from "@/lib/habits";
 import { addHabitCommentAction, logActivityAction, planActivityAction, saveHabitAction } from "@/server/daily-actions";
 
-function useToggleForm(ok?: boolean) {
+/**
+ * Auf-/zuklappbares Formular: Eingaben bleiben bei Fehlern erhalten (useKeepForm); nach Erfolg wird das
+ * Formular per neuem key komplett neu aufgebaut – auch kontrollierte Felder wie die Aktivitätsart.
+ */
+function useToggleForm<S extends { ok?: boolean }>(action: (form: FormData) => void, state: S) {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLFormElement>(null);
-  useEffect(() => { if (ok) ref.current?.reset(); }, [ok]);
-  return { open, setOpen, ref };
+  const form = useKeepForm(action, state, { resetOnSuccess: false });
+  const [prev, setPrev] = useState(state);
+  const [gen, setGen] = useState(0);
+  if (prev !== state) { setPrev(state); if (state.ok) setGen((g) => g + 1); }
+  return { open, setOpen, form, gen };
 }
 
 export function HabitForm({ clientId, today }: { clientId: string; today: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveHabitAction, initialState);
-  const { open, setOpen, ref } = useToggleForm(state.ok);
+  const { open, setOpen, form, gen } = useToggleForm(action, state);
   const [kind, setKind] = useState("check");
   const [frequency, setFrequency] = useState("daily");
+  // Nach Erfolg auch die Auswahl zurücksetzen (sonst passt die Anzeige nicht zu den neu aufgebauten Feldern)
+  const [seenGen, setSeenGen] = useState(gen);
+  if (seenGen !== gen) { setSeenGen(gen); setKind("check"); setFrequency("daily"); }
   if (!open) return <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>{t("habits.add")}</Button>;
   return (
-    <form ref={ref} action={action} className="space-y-3 rounded-lg border border-line p-3">
+    <form key={gen} {...form} className="space-y-3 rounded-lg border border-line p-3">
       <input type="hidden" name="clientId" value={clientId} />
       <FormError error={state.error} />
       {state.ok && <p role="status" className="text-sm text-success">{t("habits.saved")}</p>}
@@ -112,10 +122,10 @@ function TypeFields({ defaultType = "running" }: { defaultType?: string }) {
 export function PlanActivityForm({ clientId, today }: { clientId: string; today: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(planActivityAction, initialState);
-  const { open, setOpen, ref } = useToggleForm(state.ok);
+  const { open, setOpen, form, gen } = useToggleForm(action, state);
   if (!open) return <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>{t("activities.plan")}</Button>;
   return (
-    <form ref={ref} action={action} className="space-y-3 rounded-lg border border-line p-3">
+    <form key={gen} {...form} className="space-y-3 rounded-lg border border-line p-3">
       <input type="hidden" name="clientId" value={clientId} />
       <FormError error={state.error} />
       {state.ok && <p role="status" className="text-sm text-success">{t("activities.saved")}</p>}
@@ -138,12 +148,12 @@ export function PlanActivityForm({ clientId, today }: { clientId: string; today:
 export function LogActivityForm({ today, planned }: { today: string; planned?: { id: string; type: string; duration?: number | null; distance?: number | null } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(logActivityAction, initialState);
-  const { open, setOpen, ref } = useToggleForm(state.ok);
+  const { open, setOpen, form, gen } = useToggleForm(action, state);
   if (!open || (planned && state.ok)) {
     return <Button variant={planned ? "primary" : "secondary"} size="sm" onClick={() => setOpen(true)}>{planned ? t("activities.complete") : t("activities.log")}</Button>;
   }
   return (
-    <form ref={ref} action={action} className="w-full space-y-3 rounded-lg border border-line p-3">
+    <form key={gen} {...form} className="w-full space-y-3 rounded-lg border border-line p-3">
       <input type="hidden" name="plannedId" value={planned?.id ?? ""} />
       <FormError error={state.error} />
       {state.ok && <p role="status" className="text-sm text-success">{t("activities.saved")}</p>}
