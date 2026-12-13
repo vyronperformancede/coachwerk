@@ -142,5 +142,18 @@ export const deLoyalty = {
     title: "Dein Geburtstag",
     text: "Freiwillig. Dein Coach kann dir damit zum Geburtstag gratulieren. Du kannst ihn jederzeit wieder löschen (Feld leeren).",
   },
+  daily: {
+    title: "Wie geht's dir heute?",
+    hint: "Ein Tipp je Zeile – freiwillig",
+    done: "Danke! Heute erfasst.",
+    kinds: { mood: "Stimmung", energy: "Energie", sleep: "Schlaf" },
+    levels: { l1: "sehr schlecht", l2: "schlecht", l3: "okay", l4: "gut", l5: "sehr gut" },
+    historyTitle: "Tagesform",
+    historyClient: "Deine Stimmung, Energie und dein Schlaf der letzten 14 Tage.",
+    historyCoach: "Freiwillige Tagesabfrage des Kunden, letzte 14 Tage. Rechts der Durchschnitt (1–5).",
+    empty: "Noch keine Einträge. Kunden tippen ihre Tagesform auf der Startseite an.",
+    lowHint: "Mehrere schlechte Tage in Folge: {kinds}. Vielleicht ein guter Moment für eine kurze Nachricht.",
+    legend: "Farbe von Rot (sehr schlecht) bis Gold (sehr gut); leere Felder = kein Eintrag. Rechts: Durchschnitt.",
+  },
 };
 export type LoyaltyMessages = typeof deLoyalty;

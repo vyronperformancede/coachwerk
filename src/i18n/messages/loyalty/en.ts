@@ -144,4 +144,17 @@ export const enLoyalty: LoyaltyMessages = {
     title: "Your birthday",
     text: "Optional. Your coach can use it to wish you a happy birthday. You can remove it at any time (clear the field).",
   },
+  daily: {
+    title: "How are you today?",
+    hint: "One tap per row – optional",
+    done: "Thanks! Logged for today.",
+    kinds: { mood: "Mood", energy: "Energy", sleep: "Sleep" },
+    levels: { l1: "very bad", l2: "bad", l3: "okay", l4: "good", l5: "very good" },
+    historyTitle: "Daily check",
+    historyClient: "Your mood, energy and sleep over the last 14 days.",
+    historyCoach: "The client's optional daily check, last 14 days. Average (1–5) on the right.",
+    empty: "No entries yet. Clients tap their daily check on the home screen.",
+    lowHint: "Several bad days in a row: {kinds}. Maybe a good moment for a short message.",
+    legend: "Colour from red (very bad) to gold (very good); empty = no entry. Right: average.",
+  },
 };

@@ -6,6 +6,10 @@ import { ButtonLink } from "@/components/ui/button";
 import { loadOrgFeatures } from "@/server/billing";
 import { ProgressView } from "@/components/progress/progress-view";
 import { pageMetadata } from "@/lib/page-meta";
+import { DailyCheckHistory } from "@/components/loyalty/daily-check-history";
+import { loadOrgTz } from "@/server/calendar";
+import { isoDateInTz } from "@/lib/training-schedule";
+import { requestTime } from "@/lib/time";
 
 export const generateMetadata = () => pageMetadata("progress");
 
@@ -14,6 +18,7 @@ export default async function MyProgressPage({ searchParams }: PageProps<"/kunde
   const sp = await searchParams;
   const { t } = await getT();
   const features = await loadOrgFeatures(membership.organizationId);
+  const today = isoDateInTz(new Date(requestTime()), await loadOrgTz(membership.organizationId));
   return (
     <>
       <PageHeader title={t("progress.title")} description={t("progress.subtitle")}
@@ -28,6 +33,7 @@ export default async function MyProgressPage({ searchParams }: PageProps<"/kunde
       <ProgressView clientId={clientId} orgId={membership.organizationId} mode="client" basePath="/kunde/fortschritt" reportPath="/kunde/fortschritt/bericht"
         params={{ metric: sp.metric as string | undefined, range: sp.range as string | undefined, gran: sp.gran as string | undefined }} canEdit canDefine={false}
         photosLocked={membership.kind === "personal" && !features.has("progress_photos")} />
+      <div className="mt-6"><DailyCheckHistory clientId={clientId} today={today} /></div>
     </>
   );
 }

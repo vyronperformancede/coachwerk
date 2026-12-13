@@ -144,4 +144,17 @@ export const trLoyalty: LoyaltyMessages = {
     title: "Doğum günün",
     text: "İsteğe bağlı. Koçun doğum gününü kutlamak için kullanabilir. İstediğin zaman silebilirsin (alanı boşalt).",
   },
+  daily: {
+    title: "Bugün nasılsın?",
+    hint: "Her satıra bir dokunuş – isteğe bağlı",
+    done: "Teşekkürler! Bugün kaydedildi.",
+    kinds: { mood: "Ruh hâli", energy: "Enerji", sleep: "Uyku" },
+    levels: { l1: "çok kötü", l2: "kötü", l3: "idare eder", l4: "iyi", l5: "çok iyi" },
+    historyTitle: "Günlük durum",
+    historyClient: "Son 14 gündeki ruh hâlin, enerjin ve uykun.",
+    historyCoach: "Danışanın isteğe bağlı günlük sorgusu, son 14 gün. Sağda ortalama (1–5).",
+    empty: "Henüz kayıt yok. Danışanlar günlük durumlarını ana sayfada işaretler.",
+    lowHint: "Art arda birkaç kötü gün: {kinds}. Kısa bir mesaj için iyi bir an olabilir.",
+    legend: "Renk kırmızıdan (çok kötü) altına (çok iyi); boş = kayıt yok. Sağda: ortalama.",
+  },
 };

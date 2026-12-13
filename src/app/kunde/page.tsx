@@ -28,6 +28,7 @@ import { Alert, EmptyState } from "@/components/ui/feedback";
 import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { ClientTaskList } from "./task-list";
 import { pageMetadata } from "@/lib/page-meta";
+import { DailyCheckCard } from "@/components/loyalty/daily-check-card";
 
 export const generateMetadata = () => pageMetadata("home");
 
@@ -74,6 +75,7 @@ export default async function ClientHome() {
     supabase.from("onboarding_responses").select("id").eq("client_id", me.id).maybeSingle(),
     loadUnseenAchievements(me.id),
   ]);
+  const { data: dailyToday } = await supabase.from("daily_checks").select("mood, energy, sleep").eq("client_id", me.id).eq("log_date", today).maybeSingle();
   const newAchievements = unseenAchievements.filter((a): a is { metric: AchievementMetric; threshold: number; tier: number } => (ACHIEVEMENT_METRICS as readonly string[]).includes(a.metric));
   // Persönlicher Bereich eines Selbst-Trackers: keine Coach-Hinweise (Anamnese, Pläne, Aufgaben)
   const personal = membership.kind === "personal";
@@ -194,6 +196,8 @@ export default async function ClientHome() {
           </Link>
         ))}
       </nav>
+
+      <DailyCheckCard key={today} initial={{ mood: dailyToday?.mood ?? null, energy: dailyToday?.energy ?? null, sleep: dailyToday?.sleep ?? null }} />
 
       <Card>
         <CardHeader title={t("client.todayTraining")} description={plan.assignment?.workout_programs?.name ?? undefined} />

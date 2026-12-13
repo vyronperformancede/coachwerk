@@ -2131,6 +2131,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"daily_checks": {
+                  Row: {
+                    "client_id": string,"created_at": string,"energy": number | null,"log_date": string,"mood": number | null,"organization_id": string,"sleep": number | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"energy"?: number | null,"log_date": string,"mood"?: number | null,"organization_id": string,"sleep"?: number | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"energy"?: number | null,"log_date"?: string,"mood"?: number | null,"organization_id"?: string,"sleep"?: number | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "daily_checks_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "daily_checks_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"email_outbox": {
                   Row: {
                     "attempts": number,"body": string,"created_at": string,"id": string,"last_error": string | null,"locale": string | null,"next_attempt_at": string,"organization_id": string | null,"run_id": string | null,"sent_at": string | null,"status": string,"subject_key": string,"subject_params": NonNullable<Json>,"to_email": string | null,"to_user_id": string | null
@@ -5813,6 +5839,9 @@ isOneToOne: false
                            },
 "set_conversation_muted":
 { Args: { "p_conv": string,"p_muted": boolean }; Returns: undefined
+                           },
+"set_daily_check":
+{ Args: { "p_client": string,"p_day"?: string,"p_kind": string,"p_value": number }; Returns: undefined
                            },
 "set_own_birth_date":
 { Args: { "p_client": string,"p_date": string }; Returns: undefined
