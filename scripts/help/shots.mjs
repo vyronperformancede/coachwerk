@@ -13,6 +13,7 @@ import { createHmac } from "node:crypto";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { createClient } from "@supabase/supabase-js";
+import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -39,7 +40,9 @@ const lena = (await admin.from("clients").select("id").eq("organization_id", dem
 const program = (await admin.from("workout_programs").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
 const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.id).eq("status", "submitted").limit(1).single()).data;
 const nplan = (await admin.from("nutrition_plans").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
-const fill = (p) => p.replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+const jana = await selfClient(admin, cfg.self.email);
+const space = (await admin.from("community_spaces").select("id").eq("organization_id", demoOrg).eq("name", "Alle Kunden").maybeSingle()).data;
+const fill = (p) => p.replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -77,7 +80,7 @@ const setLocale = (ctx, locale, theme = "dark") => ctx.addCookies([{ name: "cw_l
 
 async function settle(page) {
   await page.waitForLoadState("networkidle").catch(() => {});
-  await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))); });
+  await page.evaluate(async () => { await document.fonts.ready; document.querySelectorAll("img[loading=lazy]").forEach((i) => { i.loading = "eager"; }); await Promise.all([...document.images].map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))); });
   await page.waitForTimeout(400);
 }
 
@@ -94,6 +97,7 @@ if (!pdfOnly) {
     const page = await ctx.newPage();
     for (const locale of LOCALES) {
       await setLocale(ctx, locale);
+      await localizeNutrition(admin, jana.id, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         await page.goto(fill(a.shot.path));

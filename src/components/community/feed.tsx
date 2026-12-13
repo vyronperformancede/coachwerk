@@ -14,6 +14,8 @@ import { Button } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
+import { CommunityMediaPicker } from "./media-picker";
+import { CommunityMediaGallery } from "./media-gallery";
 
 function Hidden({ v }: { v: Record<string, string> }) {
   return <>{Object.entries(v).map(([k, val]) => <input key={k} type="hidden" name={k} value={val} />)}</>;
@@ -45,7 +47,8 @@ export async function CommunityFeed({ spaceId, posts, me, moderator, canPost, st
       {canPost ? (
         <Card><CardBody>
           <ActionForm action={createPostAction} submitLabel={t("community.post")} hidden={{ spaceId }} resetOnSuccess>
-            <Field label={t("community.newPost")} hint={t("community.postHint")}>{(p) => <Textarea {...p} name="body" required maxLength={4000} />}</Field>
+            <Field label={t("community.newPost")} hint={t("community.postHint")}>{(p) => <Textarea {...p} name="body" maxLength={4000} />}</Field>
+            <CommunityMediaPicker spaceId={spaceId} />
             {moderator && <Checkbox name="pinned" label={t("community.pinNew")} />}
             <details className="rounded-lg border border-line p-3">
               <summary className="cursor-pointer text-sm font-medium">{t("community.addPoll")}</summary>
@@ -74,7 +77,8 @@ export async function CommunityFeed({ spaceId, posts, me, moderator, canPost, st
                 {p.hidden_at && <Badge tone="danger">{t("community.hiddenBadge")}</Badge>}
                 <span className="text-xs text-fg-3">{formatDateTime(p.created_at, locale, tz)}{p.edited_at ? ` · ${t("community.edited")}` : ""}</span>
               </div>
-              <p className="whitespace-pre-wrap break-words text-sm">{p.body}</p>
+              {p.body && <p className="whitespace-pre-wrap break-words text-sm">{p.body}</p>}
+              {p.media.length > 0 && <CommunityMediaGallery media={p.media} author={p.author_name} />}
               {p.poll && (
                 <div className="space-y-2 rounded-lg border border-line p-3" data-testid="poll">
                   <p className="text-sm font-medium">{p.poll.question}</p>

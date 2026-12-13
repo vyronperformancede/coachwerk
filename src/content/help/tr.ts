@@ -149,6 +149,55 @@ export const helpTr: HelpTexts = {
         "Kalorileri ve vücut ağırlığını beslenme ayarlarında gizleyebilirsin.",
       ],
     },
+    "barcode-scannen": {
+      title: "Barkod tara",
+      summary: "Paketli besinleri kamerayla kaydet. Plus paketinden itibaren dahildir.",
+      steps: [
+        "„Beslenme“yi aç ve bir öğünün yanındaki yuvarlak artıya dokun.",
+        "Arama alanının yanındaki barkod simgesine dokun.",
+        "İlk seferde kamera erişimine izin ver. iPhone’da da çalışır.",
+        "Barkodu altın renkli çerçevenin içinde tut. Otomatik olarak tanınır.",
+        "Porsiyonu seç ve öğüne ekle.",
+      ],
+      tips: [
+        "Ürün bulunamazsa, ambalajdaki bilgilerle kendin oluşturabilirsin.",
+        "Kamera olmadan barkodun altındaki rakamları elle girersin.",
+        "Kamera görüntüsü yalnızca cihazında değerlendirilir ve kaydedilmez.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Haftalık beslenme değerlendirmesi",
+      summary: "Haftanın nasıl geçtiğini bir bakışta gör.",
+      steps: [
+        "„Beslenme“yi aç ve üstteki grafik simgesine ya da aşağıdaki „Haftalık analiz“e dokun.",
+        "En üstte günlük kalorilerini görürsün. Kesikli çizgi günlük hedefindir.",
+        "Altındaki halka, enerjinin protein, karbonhidrat ve yağa nasıl dağıldığını gösterir.",
+        "Tabloda lif, şeker, tuz, su ve kilogram vücut ağırlığı başına protein günlük ortalama olarak yer alır.",
+        "„En sık yenen besinler“ altında bu hafta en çok ne yediğini görürsün.",
+        "Başlığın yanındaki oklarla önceki haftaya geçersin.",
+      ],
+      tips: [
+        "Ortalama yalnızca bir şey kaydettiğin günleri sayar.",
+        "Bir besinde şeker veya tuz bilgisi yoksa altta bir not görünür.",
+      ],
+    },
+    mahlzeitenfotos: {
+      title: "Öğün fotoğrafları",
+      summary: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Koçla çalışan danışanlar koçlarından yorum alır.",
+      steps: [
+        "„Beslenme“yi aç ve üstte günü seç.",
+        "Bir öğünde, örneğin Öğle yemeğinde, artı işaretinin yanındaki kamera simgesine dokun.",
+        "Fotoğraf çek veya galeriden seç. Fotoğraf otomatik olarak küçültülür ve kaydedilir.",
+        "Fotoğraf öğünün altında küçük bir resim olarak görünür. Büyük görmek için üzerine dokun.",
+        "Açılan fotoğrafta not ekleyebilir, örneğin „restoran, yarım porsiyon“, veya fotoğrafı başka bir öğüne taşıyabilirsin.",
+        "Bir koçun varsa yorumlarını doğrudan fotoğrafta görür ve „Fotoğrafla ilgili mesaj“ alanından yanıt verebilirsin. Yeni yorumları zil simgesi bildirir.",
+        "„Fotoğrafı sil“ ve „Gerçekten sil“ ile fotoğrafı yorumlarıyla birlikte kaldırırsın.",
+      ],
+      tips: [
+        "Fotoğraflar gizlidir. Yalnızca sen ve seni takip eden ekip görebilir. Konum ve diğer meta veriler kaldırılır.",
+        "Fotoğraf bir kaydın yerini tutmaz: Kalori ve besin değerleri yalnızca yemeği de girersen sayılır.",
+      ],
+    },
     messwerte: {
       title: "Kilo ve ölçüleri kaydet",
       summary: "Kilo, çevre ölçüleri, uyku veya adımları nasıl kaydedersin ve gidişatını nasıl görürsün.",
@@ -184,6 +233,21 @@ export const helpTr: HelpTexts = {
         "„Paylaş“a veya „İndir“e dokun.",
       ],
       tips: ["Görsel yalnızca senin cihazında oluşturulur. Biz onu saklamayız."],
+    },
+    erfolge: {
+      title: "Başarılar ve rozetler",
+      summary: "Antrenmanlar, seriler, kişisel rekorlar, alışkanlıklar, kardiyo, check-in'ler ve beslenme için rozet topla.",
+      steps: [
+        "Menüden „Başarılar“ı aç ya da „İlerleme“ sayfasındaki „Başarılar“ düğmesine dokun.",
+        "Her kart bir alanı gösterir, örneğin antrenmanlar ya da art arda antrenman haftaları.",
+        "Altın çubuk bir sonraki rozete ne kadar yaklaştığını gösterir.",
+        "Ne zaman kazandığını görmek için bir rozete dokun.",
+        "Yeni rozetler ana sayfanda ve bildirim olarak görünür.",
+      ],
+      tips: [
+        "Rozetler hep seninle kalır. Ara versen de hiçbirini kaybetmezsin.",
+        "Vücut ağırlığı ve sağlık değerleri bilerek sayılmaz; sıralama tablosu da yoktur.",
+      ],
     },
     gewohnheiten: {
       title: "Alışkanlıklar",
@@ -265,7 +329,7 @@ export const helpTr: HelpTexts = {
         "Haftalık raporlar ve değerlendirmeler: koçundan özetler ve testler.",
         "Takvim: randevuları gör ve sunuluyorsa kendin ayırt.",
         "Belgeler ve kurslar: kılavuzlar, videolar ve öğrenme programları.",
-        "Gruplar, topluluk ve meydan okumalar: diğer danışanlarla birlikte.",
+        "Gruplar, topluluk ve meydan okumalar: diğer danışanlarla birlikte. Toplulukta fotoğraf ve video da paylaşabilirsin.",
         "Sözleşme ve ödemeler: anlaşman ve faturaların.",
       ],
       tips: ["Yalnızca koçunun kullandığı alanları görürsün."],
@@ -396,7 +460,7 @@ export const helpTr: HelpTexts = {
         "Hiçbir şeyi unutmamak için görevler ve takip hatırlatmaları oluştur.",
         "Sekmelerle ilerleme, antrenman analizi, yol haritası, değerlendirmeler ve sağlık verilerini açarsın.",
       ],
-      tips: ["Kendi alanlarını, örneğin „Sakatlıklar“, Danışanlar › Alanlar altında oluşturursun."],
+      tips: ["Kendi alanlarını, örneğin „Sakatlıklar“, Danışanlar › Alanlar altında oluşturursun.", "„Başarılar“ bölümünde danışanın en son kazandığı rozetleri görürsün. Rozetler otomatik açılır."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruplar ve toplu işlemler",
@@ -445,6 +509,22 @@ export const helpTr: HelpTexts = {
         "Değişiklikler yeni bir sürüm olarak kaydedilir. Danışan onları ancak yayınladıktan sonra görür.",
       ],
     },
+    "vorlagen-bibliothek": {
+      title: "Şablon kütüphanesi: hazır planları kullan",
+      summary: "Hazır bir antrenman veya beslenme planıyla hemen başla ve onu uyarla.",
+      steps: [
+        "Menüde „Şablon kütüphanesi“ni aç veya „Antrenman“ bölümünde „Kütüphaneden başla“ya dokun.",
+        "Üstte „Antrenman planları“ veya „Beslenme planları“nı seç.",
+        "Bir plan aç. Egzersizler, setler ve dinlenmelerle tüm günleri ya da miktar ve besin değerleriyle tüm öğünleri görürsün.",
+        "„Şablon olarak kullan“a dokun. Plan artık şablonlarında ve zaten yayınlanmış durumda.",
+        "Planı uyarla veya doğrudan danışan profilinde ata.",
+      ],
+      tips: [
+        "Kütüphane Professional tarifinden itibaren dahildir; beslenme planları için tarifinde beslenme de olmalı.",
+        "Beslenme planları genel örneklerdir. Kalori ve miktarları her zaman kişiye göre ayarla.",
+        "Bir şablonu birden çok kez kullanabilirsin, örneğin farklı varyasyonlar için.",
+      ],
+    },
     uebungsbibliothek: {
       title: "Egzersiz kütüphanesi",
       summary: "Açıklamalı ve kas görselli 250'den fazla egzersiz – ve kendi egzersizlerin.",
@@ -489,6 +569,21 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Öğün olmadan yalnızca hedef değerler de verebilirsin."],
     },
+    "mahlzeitenfotos-kommentieren": {
+      title: "Öğün fotoğraflarına yorum yap",
+      summary: "Danışanlarının tabak fotoğraflarına bak ve doğrudan fotoğrafa kısa geri bildirim ver.",
+      steps: [
+        "Bir danışan öğün fotoğrafı yüklediğinde zil simgesi seni bilgilendirir (danışan ve gün başına en fazla bir kez).",
+        "Danışanı aç. Beslenme bölümünde en yeni fotoğrafları görürsün; altın nokta yorumsuz fotoğrafları gösterir.",
+        "„Tüm öğün fotoğrafları“na dokun. Son 60 günün fotoğrafları öğün ve danışan notuyla birlikte güne göre sıralanır.",
+        "Yorumunu fotoğrafın altındaki alana yaz ve „Yorum yap“a dokun. Danışan bilgilendirilir ve yorumu fotoğrafta görür.",
+        "Danışan yanıt verirse yanıt yorumunun altında görünür ve sana bildirim gelir.",
+      ],
+      tips: [
+        "„Beslenmeyi yönet“ yetkisine sahip ekip üyeleri yorum yapabilir. Danışanı yalnızca görebilenler fotoğrafları yorum alanı olmadan görür.",
+        "Fotoğrafları yalnızca danışan silebilir. Kendi yorumlarını çöp kutusu simgesiyle kaldırırsın.",
+      ],
+    },
     "lebensmittel-und-rezepte": {
       title: "Besinler ve tarifler",
       summary: "Planların için kendi besinlerin ve tariflerin.",
@@ -497,6 +592,8 @@ export const helpTr: HelpTexts = {
         "100 g başına besin değerleriyle bir besin oluştur.",
         "Birkaç malzemeden bir tarif oluştur. Besin değerleri hesaplanır.",
         "Tarif içe aktarma ile, hakların varsa, bir web sitesinden tarif alırsın.",
+        "Plan ve tarif oluştururken temel besinler (Alman besin veritabanı BLS) ve markalı ürünler sen yazarken görünür. „Temel“ olarak işaretlidir ve seçtiğinde besinlerine eklenir.",
+        "Bir ürün eksik mi? „Besinler“ altında „Open Food Facts’te ara“ ile ad veya barkodla ara ve „İçe aktar“a dokun.",
       ],
     },
     "check-ins-einrichten": {
@@ -564,6 +661,21 @@ export const helpTr: HelpTexts = {
         "„Ayarlar ve hazır metinler“ altında sık yazdığın metinleri kaydedersin.",
       ],
     },
+    "rundnachrichten": {
+      title: "Toplu mesajlar",
+      summary: "Tüm danışanlara veya bir gruba tek mesaj, hemen ya da planlı.",
+      steps: [
+        "„Mesajlar“ı aç ve „Toplu mesaj“a dokun.",
+        "Mesajını yaz. İlk ad yer tutucusuyla (alanın altındaki ipucuna bak) her danışana kişisel olarak hitap edersin.",
+        "Alıcıları seç: tüm danışanların veya bir grup.",
+        "„Hemen gönder“ veya tarih ve saatle „Zamanlanmış“ seç.",
+        "Geçmişte mesajın kaç danışana ulaştığını görürsün. Planlanmış mesajları iptal edebilirsin.",
+      ],
+      tips: [
+        "Her danışan mesajı kendi sohbetinde kişisel mesaj olarak alır ve diğer alıcıları görmez.",
+        "Yalnızca uygulama erişimi olan ve senin çalıştığın danışanlar alır.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videolar ve video analizi",
       summary: "Tekniği çizimler, açılar ve sesli yorumlarla kontrol et.",
@@ -581,10 +693,11 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Topluluk“u aç ve kurallarıyla alanlar oluştur.",
         "Danışanlar paylaşır, yorum yapar ve anketlerde oy verir. Sen yönetebilirsin.",
+        "„Fotoğraf veya video ekle“ ile bir gönderiye en fazla 4 görsel veya video eklersin. Danışanlar da bunu yapabilir.",
         "„Meydan okumalar“ı aç ve „Yeni meydan okuma“ya dokun, örneğin adım veya antrenman.",
         "Danışanlar anonim bir sıralama görür ve rozet kazanır.",
       ],
-      tips: ["Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir."],
+      tips: ["Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir.", "Bir gönderiyi gizlersen fotoğrafları ve videoları da başkalarına görünmez olur."],
     },
     "aufgaben-und-bibliothek": {
       title: "Görevler ve kütüphane",

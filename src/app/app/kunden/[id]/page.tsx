@@ -27,6 +27,8 @@ import { ClientDailyPanel } from "@/components/daily/client-daily-panel";
 import { ClientContractPanel } from "@/components/contracts/client-contract-panel";
 import { ClientPaymentsPanel } from "@/components/payments/client-payments-panel";
 import { loadOrgFeatures } from "@/server/billing";
+import { loadOrgTz } from "@/server/calendar";
+import { ClientAchievementsPanel } from "@/components/achievements/client-achievements-panel";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const generateMetadata = () => pageMetadata("client");
@@ -70,6 +72,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
     .map((a) => (a.organization_members as unknown as { profiles: { full_name: string } | null } | null)?.profiles?.full_name)
     .filter(Boolean);
 
+  const orgTz = await loadOrgTz(membership.organizationId);
   const { count: healthShares } = await supabase.from("health_shares").select("id", { count: "exact", head: true }).eq("client_id", client.id);
   return (
     <div className="space-y-6">
@@ -180,6 +183,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         </div>
 
         <div className="min-w-0 space-y-6">
+          {permissions.has("progress.view") && <ClientAchievementsPanel clientId={client.id} tz={orgTz} />}
           {canManage && (
             <Card>
               <CardHeader title={t("clients.invite")} />

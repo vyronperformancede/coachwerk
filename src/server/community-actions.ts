@@ -5,7 +5,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient, requirePermission, requireUser } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
-import { COMMUNITY_REACTIONS, REPORT_REASONS } from "@/lib/community";
+import { COMMUNITY_REACTIONS, MAX_POST_MEDIA, REPORT_REASONS } from "@/lib/community";
 
 const uuid = z.string().uuid();
 
@@ -24,8 +24,13 @@ async function spaceOrg(spaceId: string) {
 
 export async function createPostAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   await requireUser();
-  const parsed = z.object({ spaceId: uuid, body: z.string().trim().min(1).max(4000) }).safeParse(Object.fromEntries(form));
+  const parsed = z.object({
+    spaceId: uuid, body: z.string().trim().max(4000),
+    // Bereits hochgeladene, geprüfte Fotos/Videos (IDs aus dem Direkt-Upload)
+    media: z.string().optional().transform((v) => (v ? v.split(",").filter(Boolean) : [])).pipe(z.array(uuid).max(MAX_POST_MEDIA)),
+  }).safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: "errors.validation" };
+  if (!parsed.data.body && parsed.data.media.length === 0) return { error: "community.errors.empty" };
   const org = await spaceOrg(parsed.data.spaceId);
   if (!org) return { error: "errors.forbidden" };
   // Optionale Umfrage: Frage + 2–6 Antworten (eine pro Zeile)
@@ -40,6 +45,16 @@ export async function createPostAction(_prev: ActionState, form: FormData): Prom
     id: postId, space_id: parsed.data.spaceId, organization_id: org, author_name: "-", body: parsed.data.body, pinned: form.get("pinned") === "on",
   });
   if (error) return { error: error.message.includes("staff_only") ? "community.errors.staffOnly" : "errors.forbidden" };
+  // Medien anhängen (Trigger: nur eigene, geprüfte Uploads im selben Bereich, höchstens 4)
+  const mediaIds = [...new Set(parsed.data.media)];
+  if (mediaIds.length) {
+    // eine Anweisung: entweder alle oder keines (Reihenfolge = Upload-Reihenfolge)
+    const { data: attached, error: mediaErr } = await supabase.from("community_media").update({ post_id: postId }).in("id", mediaIds).select("id");
+    if (mediaErr || (attached?.length ?? 0) !== mediaIds.length) {
+      await supabase.from("community_posts").delete().eq("id", postId);
+      return { error: "community.errors.media" };
+    }
+  }
   if (question) {
     const days = Number(form.get("poll_days") ?? 0);
     const { error: pollErr } = await supabase.from("community_polls").insert({

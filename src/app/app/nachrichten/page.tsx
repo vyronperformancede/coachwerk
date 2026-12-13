@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MessageCircle, Plus, Search, Settings2 } from "lucide-react";
+import { Megaphone, MessageCircle, Plus, Search, Settings2 } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
 import { loadConversations, loadOrgTimezone, searchMessages } from "@/server/messaging";
@@ -32,6 +32,7 @@ export default async function MessagesPage({ searchParams }: PageProps<"/app/nac
         actions={
           <>
             <ButtonLink href="/app/nachrichten/einstellungen" variant="secondary"><Settings2 className="size-4" aria-hidden />{t("messages.settingsLink")}</ButtonLink>
+            <ButtonLink href="/app/nachrichten/rundnachrichten" variant="secondary"><Megaphone className="size-4" aria-hidden />{t("broadcasts.link")}</ButtonLink>
             <ButtonLink href="/app/nachrichten/neu"><Plus className="size-4" aria-hidden />{t("messages.newGroup")}</ButtonLink>
           </>
         } />

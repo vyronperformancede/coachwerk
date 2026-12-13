@@ -232,7 +232,7 @@ export function NutritionBuilder({ versionId, initial }: { versionId: string; in
                     </ul>
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                       <Button size="sm" variant="secondary" onClick={() => setPicker(m.key)} disabled={m.items.length >= 40}><Plus className="size-4" aria-hidden />{t("nutrition.editor.addItem")}</Button>
-                      <span className="text-xs tabular-nums text-fg-3">{Math.round(mt.values.kcal)}{mt.incomplete.kcal ? "*" : ""} kcal · P {Math.round(mt.values.protein_g)} · KH {Math.round(mt.values.carbs_g)} · F {Math.round(mt.values.fat_g)}</span>
+                      <span className="text-xs tabular-nums text-fg-3">{Math.round(mt.values.kcal)}{mt.incomplete.kcal ? "*" : ""} kcal · {t("nutrition.abbr.protein")} {Math.round(mt.values.protein_g)} · {t("nutrition.abbr.carbs")} {Math.round(mt.values.carbs_g)} · {t("nutrition.abbr.fat")} {Math.round(mt.values.fat_g)}</span>
                     </div>
                   </Card>
                 </li>

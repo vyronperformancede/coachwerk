@@ -26,7 +26,7 @@ test("Starter-Tarif: gesperrte Menüpunkte zeigen Tarif und Upgrade-Hinweis", as
   const dialog = page.getByRole("dialog", { name: "Ernährung freischalten" });
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText("Professional");
-  await expect(dialog).toContainText("Ernährungsplanung");
+  await expect(dialog).toContainText("Ernährungspläne und Ernährungstagebuch");
   const a11y = await new AxeBuilder({ page }).include('[data-testid="upgrade-dialog"]').analyze();
   expect(a11y.violations).toEqual([]);
   await dialog.getByRole("link", { name: "Tarife vergleichen" }).click();

@@ -32,9 +32,9 @@ export async function PlanView({ days, hideCalories = false }: { days: EditorDay
             </h2>
             <p className="text-sm text-fg-2 tabular-nums">
               {!hideCalories && <>{Math.round(total.values.kcal)}{total.incomplete.kcal ? "*" : ""}{d.kcal_target ? ` / ${fmtT(d.kcal_target, d.kcal_tolerance_pct)}` : ""} kcal · </>}
-              P {Math.round(total.values.protein_g)}{d.protein_target_g ? ` / ${fmtT(d.protein_target_g, d.macro_tolerance_pct)}` : ""} g ·
-              KH {Math.round(total.values.carbs_g)}{d.carbs_target_g ? ` / ${fmtT(d.carbs_target_g, d.macro_tolerance_pct)}` : ""} g ·
-              F {Math.round(total.values.fat_g)}{d.fat_target_g ? ` / ${fmtT(d.fat_target_g, d.macro_tolerance_pct)}` : ""} g
+              {t("nutrition.abbr.protein")} {Math.round(total.values.protein_g)}{d.protein_target_g ? ` / ${fmtT(d.protein_target_g, d.macro_tolerance_pct)}` : ""} g ·
+              {t("nutrition.abbr.carbs")} {Math.round(total.values.carbs_g)}{d.carbs_target_g ? ` / ${fmtT(d.carbs_target_g, d.macro_tolerance_pct)}` : ""} g ·
+              {t("nutrition.abbr.fat")} {Math.round(total.values.fat_g)}{d.fat_target_g ? ` / ${fmtT(d.fat_target_g, d.macro_tolerance_pct)}` : ""} g
               {d.water_target_ml ? ` · ${t("diary.water")} ${d.water_target_ml} ml` : ""}
             </p>
             <div className="grid gap-3 md:grid-cols-2 print:grid-cols-1">

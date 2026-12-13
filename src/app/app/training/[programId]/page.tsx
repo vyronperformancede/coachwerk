@@ -80,6 +80,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
         }
       />
 
+      {sp.vorlage && <Alert tone="success" className="mb-4">{t("templateLibrary.imported")}</Alert>}
       {sp.published && <Alert tone="success" className="mb-4">{t("training.editor.published", { version: latestPublished?.version ?? 1 })}</Alert>}
 
       <div className="grid gap-4 xl:grid-cols-[1fr_320px]">

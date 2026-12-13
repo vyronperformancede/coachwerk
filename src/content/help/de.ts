@@ -153,6 +153,55 @@ export const helpDe: HelpTexts = {
         "Kalorien und Gewicht kannst du in den Ernährungs-Einstellungen ausblenden.",
       ],
     },
+    "barcode-scannen": {
+      title: "Barcode scannen",
+      summary: "Trage verpackte Lebensmittel mit der Kamera ein. Enthalten ab dem Tarif Plus.",
+      steps: [
+        "Öffne „Ernährung“ und tippe bei einer Mahlzeit auf das runde Plus.",
+        "Tippe neben dem Suchfeld auf das Barcode-Symbol.",
+        "Erlaube beim ersten Mal den Zugriff auf die Kamera. Das klappt auch auf dem iPhone.",
+        "Halte den Strichcode in den goldenen Rahmen. Er wird automatisch erkannt.",
+        "Wähle die Portion und tippe auf „Zu … hinzufügen“.",
+      ],
+      tips: [
+        "Wird ein Produkt nicht gefunden, kannst du es mit den Angaben von der Verpackung selbst anlegen.",
+        "Ohne Kamera gibst du die Ziffern unter dem Strichcode von Hand ein.",
+        "Das Kamerabild wird nur auf deinem Gerät ausgewertet und nicht gespeichert.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Wochenauswertung Ernährung",
+      summary: "Sieh auf einen Blick, wie deine Woche gelaufen ist.",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Diagramm-Symbol oder unten auf „Wochenauswertung“.",
+        "Oben siehst du deine Kalorien je Tag. Die gestrichelte Linie ist dein Tagesziel.",
+        "Darunter zeigt der Ring, wie sich deine Energie auf Protein, Kohlenhydrate und Fett verteilt.",
+        "In der Tabelle stehen Ballaststoffe, Zucker, Salz, Wasser und Protein pro Kilogramm Körpergewicht als Durchschnitt pro Tag.",
+        "Unter „Häufigste Lebensmittel“ siehst du, was du diese Woche am meisten gegessen hast.",
+        "Mit den Pfeilen neben der Überschrift wechselst du zur Vorwoche.",
+      ],
+      tips: [
+        "Der Durchschnitt zählt nur Tage, an denen du etwas eingetragen hast.",
+        "Fehlen bei einem Lebensmittel Angaben wie Zucker oder Salz, steht ein Hinweis darunter.",
+      ],
+    },
+    mahlzeitenfotos: {
+      title: "Mahlzeitenfotos",
+      summary: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Betreute Kunden erhalten dazu Kommentare ihres Coaches.",
+      steps: [
+        "Öffne „Ernährung“ und wähle oben den Tag.",
+        "Tippe bei der Mahlzeit, zum Beispiel Mittagessen, auf das Kamera-Symbol neben dem Plus.",
+        "Nimm ein Foto auf oder wähle eines aus deiner Mediathek. Es wird automatisch verkleinert und gespeichert.",
+        "Das Foto erscheint als kleines Bild unter der Mahlzeit. Tippe darauf, um es groß zu sehen.",
+        "Im geöffneten Foto kannst du eine Notiz ergänzen, zum Beispiel „Restaurant, halbe Portion“, oder das Foto einer anderen Mahlzeit zuordnen.",
+        "Hast du einen Coach, siehst du seine Kommentare direkt am Foto und kannst unter „Nachricht zum Foto“ antworten. Neue Kommentare meldet dir die Glocke.",
+        "Über „Foto löschen“ und „Wirklich löschen“ entfernst du das Foto samt Kommentaren.",
+      ],
+      tips: [
+        "Fotos sind privat. Sichtbar sind sie nur für dich und dein betreuendes Team. Aufnahmeort und andere Metadaten werden entfernt.",
+        "Ein Foto ersetzt keinen Eintrag: Kalorien und Nährwerte zählen nur, wenn du das Essen auch einträgst.",
+      ],
+    },
     messwerte: {
       title: "Gewicht und Maße eintragen",
       summary: "So hältst du Gewicht, Umfänge, Schlaf oder Schritte fest und siehst deinen Verlauf.",
@@ -188,6 +237,21 @@ export const helpDe: HelpTexts = {
         "Tippe auf „Teilen“ oder „Herunterladen“.",
       ],
       tips: ["Das Bild entsteht nur auf deinem Gerät. Wir speichern es nicht."],
+    },
+    erfolge: {
+      title: "Erfolge und Abzeichen",
+      summary: "Sammle Abzeichen für Trainings, Serien, Bestleistungen, Gewohnheiten, Cardio, Check-ins und Ernährung.",
+      steps: [
+        "Öffne über das Menü „Erfolge“ oder unter „Fortschritt“ den Knopf „Erfolge“.",
+        "Jede Karte zeigt einen Bereich, zum Beispiel Trainings oder Trainingswochen in Folge.",
+        "Der goldene Balken zeigt, wie weit du bis zum nächsten Abzeichen bist.",
+        "Tippe auf ein Abzeichen, um zu sehen, wann du es erreicht hast.",
+        "Neue Abzeichen erscheinen auf deiner Startseite und als Benachrichtigung.",
+      ],
+      tips: [
+        "Abzeichen bleiben dir. Auch nach einer Pause verlierst du keines.",
+        "Körpergewicht und Gesundheitswerte zählen bewusst nicht, und es gibt keine Rangliste.",
+      ],
     },
     gewohnheiten: {
       title: "Gewohnheiten",
@@ -269,7 +333,7 @@ export const helpDe: HelpTexts = {
         "Wochenberichte und Leistungstests: Rückblicke und Tests von deinem Coach.",
         "Kalender: Termine ansehen und, wenn angeboten, selbst buchen.",
         "Dokumente und Kurse: Anleitungen, Videos und Lernprogramme.",
-        "Gruppen, Community und Challenges: gemeinsam mit anderen Kunden.",
+        "Gruppen, Community und Challenges: gemeinsam mit anderen Kunden. In der Community kannst du auch Fotos und Videos teilen.",
         "Vertrag und Zahlungen: deine Vereinbarung und deine Rechnungen.",
       ],
       tips: ["Du siehst nur Bereiche, die dein Coach nutzt."],
@@ -401,7 +465,7 @@ export const helpDe: HelpTexts = {
         "Lege Aufgaben und Wiedervorlagen an, damit du nichts vergisst.",
         "Über die Reiter öffnest du Fortschritt, Trainingsanalyse, Roadmap, Tests und Gesundheitsdaten.",
       ],
-      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an."],
+      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an.", "Unter „Erfolge“ siehst du die zuletzt erreichten Abzeichen des Kunden. Sie schalten sich automatisch frei."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruppen und Sammelaktionen",
@@ -450,6 +514,22 @@ export const helpDe: HelpTexts = {
         "Änderungen werden als neue Version gespeichert. Der Kunde sieht sie erst nach dem Veröffentlichen.",
       ],
     },
+    "vorlagen-bibliothek": {
+      title: "Vorlagen-Bibliothek: fertige Pläne nutzen",
+      summary: "Starte sofort mit einem fertigen Trainings- oder Ernährungsplan und passe ihn an.",
+      steps: [
+        "Öffne „Vorlagen-Bibliothek“ im Menü oder tippe bei „Training“ auf „Aus Bibliothek starten“.",
+        "Wähle oben „Trainingspläne“ oder „Ernährungspläne“.",
+        "Öffne einen Plan. Du siehst alle Tage mit Übungen, Sätzen und Pausen bzw. alle Mahlzeiten mit Mengen und Nährwerten.",
+        "Tippe auf „Als Vorlage übernehmen“. Der Plan liegt jetzt bei deinen Vorlagen und ist schon veröffentlicht.",
+        "Passe den Plan an oder weise ihn direkt in der Kundenakte zu.",
+      ],
+      tips: [
+        "Die Bibliothek ist ab dem Tarif Professional enthalten, Ernährungspläne brauchen zusätzlich Ernährung im Tarif.",
+        "Ernährungspläne sind allgemeine Beispiele. Passe Kalorien und Mengen immer an die Person an.",
+        "Du kannst eine Vorlage mehrmals übernehmen, zum Beispiel für verschiedene Varianten.",
+      ],
+    },
     uebungsbibliothek: {
       title: "Übungsbibliothek",
       summary: "Über 250 Übungen mit Anleitung und Muskelbild – und deine eigenen.",
@@ -494,6 +574,21 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Du kannst auch nur Zielwerte vorgeben, ganz ohne Mahlzeiten."],
     },
+    "mahlzeitenfotos-kommentieren": {
+      title: "Mahlzeitenfotos kommentieren",
+      summary: "Sieh dir die Tellerfotos deiner Kunden an und gib kurzes Feedback direkt am Foto.",
+      steps: [
+        "Lädt ein Kunde ein Mahlzeitenfoto hoch, meldet dir die Glocke das (höchstens einmal pro Kunde und Tag).",
+        "Öffne den Kunden. Im Bereich Ernährung siehst du die neuesten Fotos, ein goldener Punkt markiert Fotos ohne Kommentar.",
+        "Tippe auf „Alle Mahlzeitenfotos“. Die Fotos der letzten 60 Tage stehen nach Tagen sortiert, mit Mahlzeit und Notiz des Kunden.",
+        "Schreibe deinen Kommentar ins Feld unter dem Foto und tippe auf „Kommentieren“. Der Kunde wird benachrichtigt und sieht den Kommentar am Foto.",
+        "Antwortet der Kunde, erscheint die Antwort unter deinem Kommentar und du erhältst einen Hinweis.",
+      ],
+      tips: [
+        "Kommentieren können Teammitglieder mit dem Recht „Ernährung verwalten“. Wer den Kunden nur sehen darf, sieht die Fotos ohne Kommentarfeld.",
+        "Fotos löschen kann nur der Kunde selbst. Eigene Kommentare entfernst du über das Papierkorb-Symbol.",
+      ],
+    },
     "lebensmittel-und-rezepte": {
       title: "Lebensmittel und Rezepte",
       summary: "Eigene Lebensmittel und Rezepte für deine Pläne.",
@@ -502,6 +597,8 @@ export const helpDe: HelpTexts = {
         "Lege ein Lebensmittel mit Nährwerten pro 100 g an.",
         "Erstelle ein Rezept aus mehreren Zutaten. Die Nährwerte werden berechnet.",
         "Mit dem Rezeptimport übernimmst du ein Rezept von einer Webseite, wenn du die Rechte daran hast.",
+        "Beim Zusammenstellen von Plänen und Rezepten findest du Grundnahrungsmittel (Bundeslebensmittelschlüssel) und Markenprodukte schon beim Tippen. Sie sind mit „Basis“ markiert und werden beim Auswählen übernommen.",
+        "Ein Produkt fehlt? Suche es unter „Lebensmittel“ mit „In Open Food Facts suchen“ per Name oder Barcode und tippe auf „Übernehmen“.",
       ],
     },
     "check-ins-einrichten": {
@@ -569,6 +666,21 @@ export const helpDe: HelpTexts = {
         "Unter „Einstellungen & Bausteine“ speicherst du Texte, die du oft schreibst.",
       ],
     },
+    "rundnachrichten": {
+      title: "Rundnachrichten",
+      summary: "Eine Nachricht an alle Kunden oder eine Gruppe, sofort oder geplant.",
+      steps: [
+        "Öffne „Nachrichten“ und tippe auf „Rundnachricht“.",
+        "Schreib deine Nachricht. Mit dem Platzhalter für den Vornamen (Hinweis unter dem Feld) sprichst du jeden Kunden persönlich an.",
+        "Wähle die Empfänger: alle deine Kunden oder eine Gruppe.",
+        "Wähle „Sofort senden“ oder „Zeitgesteuert“ mit Datum und Uhrzeit.",
+        "Im Verlauf siehst du, wie viele Kunden die Nachricht bekommen haben. Geplante Nachrichten kannst du abbrechen.",
+      ],
+      tips: [
+        "Jeder Kunde bekommt die Nachricht als Einzelnachricht in seinem Chat und sieht keine anderen Empfänger.",
+        "Es erhalten nur Kunden mit App-Zugang, die du betreust.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videos und Videoanalyse",
       summary: "Technik prüfen mit Zeichnungen, Winkeln und Sprachkommentar.",
@@ -586,10 +698,11 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Community“ und lege Bereiche mit Regeln an.",
         "Kunden posten, kommentieren und stimmen in Umfragen ab. Du kannst moderieren.",
+        "Mit „Fotos oder Videos hinzufügen“ hängst du bis zu 4 Bilder oder Videos an einen Beitrag. Kunden können das auch.",
         "Öffne „Challenges“ und tippe auf „Neue Challenge“, zum Beispiel Schritte oder Trainings.",
         "Kunden sehen eine anonyme Rangliste und bekommen Abzeichen.",
       ],
-      tips: ["Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich."],
+      tips: ["Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich.", "Blendest du einen Beitrag aus, sind auch seine Fotos und Videos für andere unsichtbar."],
     },
     "aufgaben-und-bibliothek": {
       title: "Aufgaben und Bibliothek",
