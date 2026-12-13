@@ -4,12 +4,14 @@ import { enExt } from "./ext/en";
 import { enCalculators } from "./calculators/en";
 import { enWorkspace } from "./workspace/en";
 import { enAchievements } from "./achievements/en";
+import { enNutriGoals } from "./nutrition-goals/en";
 
 export const en: Messages = {
   ...enExt,
   calculators: enCalculators,
   workspace: enWorkspace,
   achievements: enAchievements,
+  nutriGoals: enNutriGoals,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -1735,7 +1737,7 @@ export const en: Messages = {
       progress_photos: "Progress photos with comparison",
       coach_finder: "Find and contact a coach",
       core: "Clients, training, workout tracker, check-ins, progress, achievements, messages",
-      nutrition: "Nutrition plans and food diary",
+      nutrition: "Nutrition plans, food diary, fasting timer and supplement plan",
       templates: "Template library with ready-made plans",
       automations: "Automations",
       reports: "PDF reports",
@@ -2074,6 +2076,7 @@ export const en: Messages = {
         community_comment: "Someone commented on your community post.",
         screen_recording: "Your coach sent you an explanation video.",
         meal_photo_comment: "Your coach commented on your meal photo.",
+        nutrition_target: "Your coach confirmed a new calorie goal for you.",
       },
       coach: {
         finder_imported: "A new client brought data from their personal space.",
@@ -2106,6 +2109,7 @@ export const en: Messages = {
         video_request: "A client submitted a video for technique analysis.",
         meal_photo: "A client uploaded a new meal photo.",
         meal_photo_reply: "A client wrote to you about a meal photo.",
+        nutrition_target: "A new calorie goal suggestion is ready for a client.",
         community_comment: "New comment on your community post.",
       },
       message: { new: "New message in a conversation." },
@@ -2531,13 +2535,13 @@ export const en: Messages = {
         clients: { title: "Clients and CRM", items: "Client profiles with profile picture, status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups|Global search across clients, plans, exercises, recipes and messages (Ctrl + K)|Short introductory tour on first login" },
         training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 8 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own" },
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics" },
-        nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients|Food log, water, shopping list|Meal photos: clients photograph their plate, you comment right on the photo" },
+        nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients|Food log, water, shopping list|Meal photos: clients photograph their plate, you comment right on the photo|Own goals for training and rest days (carb cycling), even without a nutrition plan|Adaptive calorie goal: weekly suggestion from intake and weight trend – you confirm before anything changes|Fasting timer with history and a supplement plan to tick off, with adherence visible to the coach" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)" },
         progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Notifications in the app, by email and push" },
         business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports" },
         team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial" },
-        selfTracking: { title: "For self-trackers", items: "Training, measurements, habits and cardio – no coach needed|Food diary with barcode scanner and weekly report (Plus and up)|Progress photos, reports and shareable progress cards|Find and contact a coach (Premium) – your data only moves with your consent|Free fitness calculators for calorie needs, macros and body fat, no sign-up" },
+        selfTracking: { title: "For self-trackers", items: "Training, measurements, habits and cardio – no coach needed|Food diary with barcode scanner and weekly report (Plus and up)|Progress photos, reports and shareable progress cards|Find and contact a coach (Premium) – your data only moves with your consent|Free fitness calculators for calorie needs, macros and body fat, no sign-up|Training and rest-day goals, adaptive calorie goal, fasting timer and supplement plan (from Plus)" },
         privacy: { title: "Privacy and security", items: "Tenant isolation at database level|Two-factor sign-in, private file storage, short-lived download links|Data export and deletion requests|No health data in payment services, email subjects or push notifications" },
       },
       inProgress: "In progress: online payments via the coach's own Stripe account (after legal review), calendar sync with Google and Outlook.",
@@ -2847,6 +2851,7 @@ export const en: Messages = {
       progress: { title: "Progress", text: "Measurements, progress photos and trends – stored privately." },
       nutrition: { title: "Nutrition", text: "Macro targets, meal plans and a diary with food database, barcode scanner, weekly report and meal photos." },
       mealPhotos: { title: "Meal photos", text: "Clients photograph their plate in the food diary and you comment right on the photo – stored privately." },
+      nutritionGoals: { title: "Adaptive nutrition goals", text: "Separate goals for training and rest days, a weekly calorie suggestion from intake and weight trend that you confirm, plus a fasting timer and supplement plan." },
       booking: { title: "Sell packages directly", text: "“Book now” on your coach website: prospects pay you directly, client, contract and account are created automatically." },
       privacy: { title: "Privacy by design", text: "Tenant isolation at database level, permission management and EU-hosting-ready architecture." },
       communication: { title: "Broadcasts and community", text: "One message to all clients or a group – right away or scheduled. In the community everyone shares photos and videos." },
@@ -2861,6 +2866,7 @@ export const en: Messages = {
       nutrition: { title: "Nutrition", text: "Diary with search as you type, one-tap plus, barcode scanner, portions, macros, water, weekly report and photos of your plates." },
       photos: { title: "Progress photos and reports", text: "Store photos privately, compare them side by side and sum up your progress in a report." },
       mealPhotos: { title: "Meal photos", text: "Photograph your plate right in the food diary. Stored privately, without location data." },
+      nutritionGoals: { title: "Goals, fasting & supplements", text: "Different goals on training and rest days, a calorie goal that adapts weekly to your progress, a fasting timer and supplements to tick off." },
       achievements: { title: "Achievements and badges", text: "Badges for workouts, training weeks in a row, personal bests, habits, cardio and nutrition – with progress towards the next goal." },
       coachFinder: { title: "Find a coach", text: "Discover suitable coaches, send a request and book an intro call – your data comes with you if you agree." },
     },
@@ -2997,6 +3003,9 @@ export const en: Messages = {
     nutritionPlan: "Nutrition plan",
     printNutritionPlan: "Print nutrition plan",
     nutritionSettings: "Nutrition settings",
+    fasting: "Fasting timer",
+    supplements: "Supplement plan",
+    nutritionTargets: "Nutrition goals, fasting & supplements",
     referralCodes: "Referral codes",
     onboarding: "Setup",
     invitation: "Invitation",

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { loadOrgFeatures } from "@/server/billing";
 import Link from "next/link";
-import { BarChart3, Settings, ShoppingCart } from "lucide-react";
+import { BarChart3, Pill, Settings, ShoppingCart, Timer } from "lucide-react";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -17,6 +17,14 @@ import type { DayGoals } from "./day-summary";
 import { WeekStrip } from "./week-strip";
 import type { MealPhoto } from "./meal-photos";
 import { pageMetadata } from "@/lib/page-meta";
+import { requestTime } from "@/lib/time";
+import { GOAL_COLS, loadFasts, loadSuggestions, loadSupplementDay, resolveGoals, trainedOn } from "@/server/nutrition-goals";
+import { hasRestGoals } from "@/lib/nutrition/day-goals";
+import { FastingTimer } from "@/components/nutrition/fasting-timer";
+import { SupplementChecklist } from "@/components/nutrition/supplement-checklist";
+import { TargetSuggestionCard } from "@/components/nutrition/target-suggestion";
+import { decideOwnTargetAction, refreshOwnTargetAction } from "@/server/nutrition-goals-actions";
+import { Badge } from "@/components/ui/feedback";
 
 export const generateMetadata = () => pageMetadata("nutrition");
 
@@ -39,7 +47,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   const yesterday = shift(date, -1);
 
   const [{ data: settings }, { data: assignment }, { data: logs }, { data: water }, { data: feedback }, { data: saved }, { data: favs }, { data: week }, { data: yest }, { data: photoRows }] = await Promise.all([
-    supabase.from("client_nutrition_settings").select("hide_calories, kcal_goal, protein_goal_g, carbs_goal_g, fat_goal_g").eq("client_id", clientId).maybeSingle(),
+    supabase.from("client_nutrition_settings").select(`hide_calories, ${GOAL_COLS}`).eq("client_id", clientId).maybeSingle(),
     supabase.from("nutrition_assignments").select("plan_id, nutrition_plans(name)").eq("client_id", clientId).in("status", ["active", "scheduled"])
       .lte("start_date", date).or(`end_date.is.null,end_date.gte.${date}`).order("start_date", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("nutrition_logs").select("id, slot, name, amount, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, food_id, recipe_id, portion_label").eq("client_id", clientId).eq("log_date", date).order("created_at"),
@@ -80,9 +88,24 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
     return [{ micros: {}, grams: 0 }];
   });
   const planGoals = planDay && (planDay.kcal_target || planDay.protein_target_g);
+  const isToday = date === today;
+  // Trainings-/Ruhetag nur bestimmen, wenn eigene Ruhetag-Ziele gesetzt sind (spart die Abfrage sonst)
+  const own = resolveGoals(settings, date, !planGoals && hasRestGoals(settings) ? await trainedOn(clientId, date) : false);
   const goals: DayGoals = planGoals
     ? { kcal: planDay!.kcal_target, protein_g: planDay!.protein_target_g, carbs_g: planDay!.carbs_target_g, fat_g: planDay!.fat_target_g, fromPlan: true }
-    : { kcal: settings?.kcal_goal ?? null, protein_g: settings?.protein_goal_g ?? null, carbs_g: settings?.carbs_goal_g ?? null, fat_g: settings?.fat_goal_g ?? null, fromPlan: false };
+    : { kcal: own.kcal, protein_g: own.protein_g, carbs_g: own.carbs_g, fat_g: own.fat_g, fromPlan: false };
+  const dayType = planGoals ? (planDay!.kind === "custom" ? null : planDay!.kind) : own.dayType;
+  const [suggestions, fasts, supplements] = await Promise.all([
+    isToday && settings?.adaptive_enabled ? loadSuggestions(clientId, 1) : Promise.resolve([]),
+    isToday ? loadFasts(clientId, 2) : Promise.resolve([]),
+    loadSupplementDay(clientId, date),
+  ]);
+  const suggestion = suggestions[0] && (suggestions[0].status === "pending" || (await requestTime()) - new Date(suggestions[0].created_at).getTime() < 7 * 86_400_000) && suggestions[0].status !== "dismissed" && suggestions[0].status !== "accepted" ? suggestions[0] : null;
+  const activeFast = fasts.find((f) => !f.ended_at) ?? null;
+  const lastFast = fasts.find((f) => f.ended_at) ?? null;
+  const fastingCard = isToday && (activeFast || lastFast)
+    ? <FastingTimer compact active={activeFast} last={lastFast} defaultHours={(activeFast ?? lastFast)?.target_hours ?? 16} />
+    : null;
   const weekDays = Array.from({ length: 7 }, (_, i) => shift(weekStart, i)).map((d) => {
     const rows = (week ?? []).filter((r) => r.log_date === d);
     return { date: d, kcal: rows.reduce((s, r) => s + Number(r.kcal ?? 0), 0), protein: rows.reduce((s, r) => s + Number(r.protein_g ?? 0), 0), count: rows.length };
@@ -93,6 +116,8 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold tracking-tight">{t("diary.title")}</h1>
         <div className="flex gap-1">
+          <Link href="/kunde/ernaehrung/fasten" className={buttonClasses("ghost", "sm")} aria-label={t("nutriGoals.fasting.pageTitle")}><Timer className="size-4" aria-hidden /></Link>
+          <Link href="/kunde/ernaehrung/supplements" className={buttonClasses("ghost", "sm")} aria-label={t("nutriGoals.supplements.pageTitle")}><Pill className="size-4" aria-hidden /></Link>
           <Link href={`/kunde/ernaehrung/woche?date=${date}`} className={buttonClasses("ghost", "sm")} aria-label={t("diary2.weekLink")}><BarChart3 className="size-4" aria-hidden /></Link>
           <Link href="/kunde/ernaehrung/einkaufsliste" className={buttonClasses("ghost", "sm")} aria-label={t("diary.shoppingList")}><ShoppingCart className="size-4" aria-hidden /></Link>
           <Link href="/kunde/ernaehrung/einstellungen" className={buttonClasses("ghost", "sm")} aria-label={t("diary.settings")}><Settings className="size-4" aria-hidden /></Link>
@@ -100,6 +125,20 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
       </div>
       <WeekStrip date={date} today={today} weekStart={weekStart} filled={weekDays.filter((d) => d.count > 0).map((d) => d.date)} />
       {!assignment && <Alert tone="info">{t("diary.noPlan")}</Alert>}
+      {suggestion && (
+        <TargetSuggestionCard s={suggestion} canDecide={membership.kind === "personal"} decide={decideOwnTargetAction}
+          refresh={suggestion.status === "insufficient" ? refreshOwnTargetAction : undefined} />
+      )}
+      {dayType && (
+        <div data-testid="day-type">
+          <Badge tone={dayType === "training" ? "gold" : "neutral"}>
+            {goals.kcal && !(settings?.hide_calories)
+              ? t("nutriGoals.dayType.chip", { type: t(`nutriGoals.dayType.${dayType}`), kcal: goals.kcal })
+              : t(`nutriGoals.dayType.${dayType}`)}
+          </Badge>
+        </div>
+      )}
+      {activeFast && fastingCard}
       <Diary
         date={date}
         yesterday={yesterday}
@@ -117,6 +156,8 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
         photos={photos}
         canChat={membership.kind !== "personal"}
       />
+      {!activeFast && fastingCard}
+      {supplements.hasAny && <SupplementChecklist compact date={date} due={supplements.due} taken={supplements.taken} />}
       {microList.length > 0 && <MicroTable items={microList} title={t("nutritionExt.micros.today")} />}
       <p className="text-xs text-fg-3">{t("nutrition.disclaimer")} {t("nutrition.offAttribution")}</p>
     </div>

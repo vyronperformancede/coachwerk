@@ -348,17 +348,3 @@ export async function copyDayMealAction(fromDate: string, toDate: string, fromSl
   })));
   return error ? { ok: false, error: "errors.generic" } : done();
 }
-
-const goalNum = (max: number) => z.preprocess((v) => (v === "" || v == null ? null : Number(String(v).replace(",", "."))), z.number().int().min(0).max(max).nullable());
-
-export async function saveNutritionGoalsAction(_prev: ActionState, form: FormData): Promise<ActionState> {
-  const { membership, clientId } = await requireClient();
-  const raw = Object.fromEntries(["kcal_goal", "protein_goal_g", "carbs_goal_g", "fat_goal_g"].map((k) => [k, (form.get(k) as string | null) ?? ""]));
-  const p = z.object({ kcal_goal: goalNum(10000).refine((v) => v === null || v >= 500), protein_goal_g: goalNum(1000), carbs_goal_g: goalNum(2000), fat_goal_g: goalNum(1000) }).safeParse(raw);
-  if (!p.success) return { error: "errors.validation", data: raw };
-  const supabase = await createClient();
-  const { error } = await supabase.from("client_nutrition_settings").upsert({ client_id: clientId, organization_id: membership.organizationId, ...p.data, updated_at: new Date().toISOString() });
-  if (error) return { error: "errors.generic", data: raw };
-  revalidatePath("/kunde/ernaehrung");
-  return { ok: true, message: "common.savedSuccess" };
-}
