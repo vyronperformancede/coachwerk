@@ -15,6 +15,7 @@ export const enCalculators: CalculatorMessages = {
   hub: {
     title: "Free fitness calculators",
     intro: "Calculate your calorie needs, macros and body fat percentage in seconds. Free and without signing up.",
+    lead: "Our free fitness calculators work out calorie needs, macros and body fat percentage right in your browser, without signing up and with the formulas shown.",
     open: "Open calculator",
   },
   cards: {
@@ -55,6 +56,7 @@ export const enCalculators: CalculatorMessages = {
   goals: { lose: "Lose fat", maintain: "Maintain weight", gain: "Build muscle" },
   calories: {
     title: "Calculate your calorie needs",
+    ctaText: "With {product} you keep your calorie target in view every day: weight, training and progress in one place, plus the food diary with barcode scanner from Plus.",
     intro: "How many calories do you need per day? This calculator estimates your basal and total energy expenditure and shows calorie targets for fat loss, maintenance and muscle gain.",
     bmr: "Basal metabolic rate", bmrHint: "Energy at complete rest",
     tdee: "Total daily energy expenditure", tdeeHint: "Including daily life and training",
@@ -70,6 +72,7 @@ export const enCalculators: CalculatorMessages = {
   },
   macros: {
     title: "Calculate your macros",
+    ctaText: "With {product} you put your macros into practice: from Plus you log meals in the food diary and see protein, fat and carbs against your target.",
     intro: "Split your calories into protein, fat and carbohydrates. The presets match your goal and can be adjusted.",
     resultTitle: "Your daily macros",
     protein: "Protein", fat: "Fat", carbs: "Carbohydrates",
@@ -85,6 +88,7 @@ export const enCalculators: CalculatorMessages = {
   },
   bodyFat: {
     title: "Calculate your body fat",
+    ctaText: "With {product} you record measurements, weight and progress photos and see how your body fat percentage develops over the weeks.",
     intro: "Estimate your body fat percentage with a tape measure, using the US Navy circumference method. No body fat scale needed.",
     resultTitle: "Your estimated body fat percentage",
     category: "Category", fatMass: "Fat mass", leanMass: "Lean mass",

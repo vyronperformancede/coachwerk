@@ -2524,7 +2524,7 @@ export const en: Messages = {
     features: {
       title: "Features",
       heading: "Coaching software features",
-      intro: "All modules described here are implemented. Anything still in progress is clearly marked.",
+      intro: "All features of the coaching software and the client app at a glance. Every module described here is live, and we clearly mark anything that is still in progress.",
       groups: {
         clients: { title: "Clients and CRM", items: "Client profiles with status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups" },
         training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 8 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own" },
@@ -2544,6 +2544,7 @@ export const en: Messages = {
       faqTitle: "Frequently asked questions",
       onlineCoaches: {
         heading: "Coaching software for online coaches",
+        lead: "As an online coach you work with clients from anywhere. Coaching software for online coaches brings check-ins, plans, progress and messages together instead of spreading them across chats, spreadsheets and PDFs.",
         s1t: "All clients, one system",
         s1: "Instead of WhatsApp, spreadsheets and PDF plans, you work in one coaching software: client records, training and nutrition plans, check-ins, messages and payments in one place. Your clients use their own app on their phone and find everything they need for their week there.",
         s2t: "Check-ins that save time",
@@ -2559,6 +2560,7 @@ export const en: Messages = {
       },
       personalTrainers: {
         heading: "Software for personal trainers",
+        lead: "Software for personal trainers that plans appointments, training and your clients' progress, in the gym and in the time between your sessions.",
         s1t: "Appointments and training in one place",
         s1: "Set your availability and let clients book sessions online, with reminders by email and push. The calendar shows all sessions, you can export them via ICS, and the client record with notes and goals is right at hand.",
         s2t: "Training between sessions too",
@@ -2574,6 +2576,7 @@ export const en: Messages = {
       },
       nutritionCoaches: {
         heading: "Software for nutrition coaches",
+        lead: "Software for nutrition coaches that brings nutrition plans, food logs and feedback into one place, with traceable nutrient values instead of invented numbers.",
         s1t: "Nutrition plans with real nutrient data",
         s1: "Create nutrition plans with macro targets for training and rest days, your own recipes and shopping lists. Nutrient data comes from the German food database BLS 4.0 and around 240,000 branded products, and your own foods are labelled with their source. Ready-made plans from the template library give you a head start.",
         s2t: "Diary, photos and feedback",
@@ -2650,6 +2653,7 @@ export const en: Messages = {
     faq: {
       title: "Frequently asked questions",
       heading: "Coaching software FAQ",
+      intro: "Frequently asked questions about the coaching software and the fitness app: answers on features, privacy, plans and setup. Your question is not listed? Write to us using the contact form.",
       items: {
         q1: { q: "Who is the platform for?", a: "For online fitness coaches, personal trainers, nutrition coaches, gyms and coaching teams – and their clients, who use the client app." },
         q2: { q: "Do I need an app from the app store?", a: "No. The platform runs in the browser and can be installed on phones as an app on the home screen – on Android and iOS." },
@@ -2684,7 +2688,7 @@ export const en: Messages = {
       title: "Guides",
       heading: "Guides for coaches and self-trackers",
       calorieLink: "Explained in detail: [Calculate your calorie needs – BMR, TDEE and calorie target](/ratgeber/kalorienbedarf-berechnen)",
-      intro: "Practical knowledge for coaches and everyone who plans their own training and nutrition.",
+      intro: "Our guides collect practical knowledge for coaches and self-trackers, meaning everyone who plans their own training and nutrition.",
       breadcrumb: "Breadcrumb",
       readingTime: "{count} min read",
       updated: "Updated on {date}",
@@ -2701,7 +2705,8 @@ export const en: Messages = {
       articleMetaTitle: "{title}: guide for {area}",
       articleMetaTitleShort: "{title}: step-by-step guide",
       areaShort: { "selbst-tracker": "self-trackers", coach: "coaches", admin: "admins" },
-      intro: "Simple step-by-step guides for self-trackers, coaches and admins.",
+      articleLead: "This guide for {area} shows you how it works in {count} steps.",
+      intro: "The help center has simple step-by-step guides for self-trackers, coaches and admins, each with screenshots from the app.",
       areasTitle: "Choose your area",
       searchLabel: "Search help",
       searchPlaceholder: "What are you looking for? For example check-in or plan",
@@ -2828,7 +2833,7 @@ export const en: Messages = {
   marketing: {
     nav: { features: "Features", pricing: "Pricing", faq: "FAQ", about: "About", login: "Sign in", start: "Start free trial", portal: "Go to portal" },
     heroTitle: "Your entire coaching. One system.",
-    heroSubtitle: "Manage clients, build training and nutrition plans, organise check-ins and track progress – all on one platform.",
+    heroSubtitle: "Coaching software and fitness coaching app in one: manage clients, build training and nutrition plans, organise check-ins and track progress, all on one platform.",
     ctaPrimary: "Create coach account", ctaSecondary: "See features",
     audiences: "Coaching software for online coaches, personal trainers, nutrition coaches and teams",
     featuresTitle: "Everything your coaching needs",

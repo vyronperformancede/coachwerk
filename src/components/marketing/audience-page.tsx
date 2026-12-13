@@ -26,7 +26,7 @@ export async function AudiencePage({ audience }: { audience: AudienceKey }) {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) }} />
-      <PageIntro title={m("heading")} intro={k("intro")}>
+      <PageIntro title={m("heading")} intro={m("lead")}>
         <div className="mt-8 flex flex-wrap gap-3">
           {!visitor.member && <ButtonLink href="/registrieren" size="lg">{t("site.audiences.cta")}</ButtonLink>}
           <ButtonLink href="/funktionen" size="lg" variant="secondary">{t("site.home.allFeatures")}</ButtonLink>

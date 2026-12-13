@@ -5,12 +5,12 @@ export const helpEn: HelpTexts = {
   areas: {
     "selbst-tracker": {
       title: "Self-trackers and clients",
-      intro: "For everyone who tracks their own training, and for clients of a coach.",
+      intro: "Guides for everyone who tracks their own training and for clients of a coach: training, nutrition, progress, messages and subscription.",
       short: "Training, nutrition, progress and your plan – step by step.",
     },
     coach: {
       title: "Coaches and teams",
-      intro: "Everything you need to work with your clients: from setup to billing.",
+      intro: "Guides for coaches and teams: everything you need to work with your clients, from setup, plans and check-ins to billing.",
       short: "Clients, plans, check-ins, appointments and business – explained simply.",
     },
     admin: {

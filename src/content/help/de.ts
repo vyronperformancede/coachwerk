@@ -8,12 +8,12 @@ export const helpDe: HelpTexts = {
   areas: {
     "selbst-tracker": {
       title: "Selbst-Tracker und Kunden",
-      intro: "Für alle, die ihr Training selbst festhalten, und für Kundinnen und Kunden eines Coaches.",
+      intro: "Anleitungen für alle, die ihr Training selbst festhalten, und für Kundinnen und Kunden eines Coaches: Training, Ernährung, Fortschritt, Nachrichten und Abo.",
       short: "Training, Ernährung, Fortschritt und dein Abo – Schritt für Schritt.",
     },
     coach: {
       title: "Coaches und Teams",
-      intro: "Alles, was du für die Arbeit mit deinen Kunden brauchst: von der Einrichtung bis zur Abrechnung.",
+      intro: "Anleitungen für Coaches und Teams: alles, was du für die Arbeit mit deinen Kunden brauchst, von der Einrichtung über Pläne und Check-ins bis zur Abrechnung.",
       short: "Kunden, Pläne, Check-ins, Termine und Geschäft – einfach erklärt.",
     },
     admin: {
