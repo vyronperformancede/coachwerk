@@ -171,14 +171,14 @@ isOneToOne: false
                   ]
                 },"appointment_types": {
                   Row: {
-                    "archived_at": string | null,"buffer_min": number,"cancel_notice_hours": number,"client_bookable": boolean,"created_at": string,"description": string | null,"duration_min": number,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"max_days_ahead": number,"min_notice_hours": number,"name": string,"organization_id": string,"updated_at": string
+                    "archived_at": string | null,"buffer_min": number,"cancel_notice_hours": number,"client_bookable": boolean,"created_at": string,"currency": string,"description": string | null,"duration_min": number,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"max_days_ahead": number,"min_notice_hours": number,"name": string,"organization_id": string,"price_cents": number | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"buffer_min"?: number,"cancel_notice_hours"?: number,"client_bookable"?: boolean,"created_at"?: string,"description"?: string | null,"duration_min": number,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"max_days_ahead"?: number,"min_notice_hours"?: number,"name": string,"organization_id": string,"updated_at"?: string
+                    "archived_at"?: string | null,"buffer_min"?: number,"cancel_notice_hours"?: number,"client_bookable"?: boolean,"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_min": number,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"max_days_ahead"?: number,"min_notice_hours"?: number,"name": string,"organization_id": string,"price_cents"?: number | null,"updated_at"?: string
                   }
                   Update: {
-                    "archived_at"?: string | null,"buffer_min"?: number,"cancel_notice_hours"?: number,"client_bookable"?: boolean,"created_at"?: string,"description"?: string | null,"duration_min"?: number,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"max_days_ahead"?: number,"min_notice_hours"?: number,"name"?: string,"organization_id"?: string,"updated_at"?: string
+                    "archived_at"?: string | null,"buffer_min"?: number,"cancel_notice_hours"?: number,"client_bookable"?: boolean,"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_min"?: number,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"max_days_ahead"?: number,"min_notice_hours"?: number,"name"?: string,"organization_id"?: string,"price_cents"?: number | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -191,14 +191,14 @@ isOneToOne: false
                   ]
                 },"appointments": {
                   Row: {
-                    "blocked_until": string,"booked_by_client": boolean,"buffer_min": number,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"description": string | null,"ends_at": string,"host_user_id": string,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"lead_id": string | null,"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"meeting_url": string | null,"organization_id": string,"series_id": string | null,"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"title": string,"type_id": string | null,"updated_at": string
+                    "blocked_until": string,"booked_by_client": boolean,"buffer_min": number,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"description": string | null,"ends_at": string,"host_user_id": string,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"lead_id": string | null,"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"meeting_url": string | null,"organization_id": string,"payment_hold_until": string | null,"payment_id": string | null,"series_id": string | null,"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"title": string,"type_id": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at": string,"host_user_id": string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"lead_id"?: string | null,"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id": string,"series_id"?: string | null,"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"title": string,"type_id"?: string | null,"updated_at"?: string
+                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at": string,"host_user_id": string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"lead_id"?: string | null,"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id": string,"payment_hold_until"?: string | null,"payment_id"?: string | null,"series_id"?: string | null,"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"title": string,"type_id"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at"?: string,"host_user_id"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"lead_id"?: string | null,"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id"?: string,"series_id"?: string | null,"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"title"?: string,"type_id"?: string | null,"updated_at"?: string
+                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at"?: string,"host_user_id"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"lead_id"?: string | null,"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id"?: string,"payment_hold_until"?: string | null,"payment_id"?: string | null,"series_id"?: string | null,"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"title"?: string,"type_id"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -218,6 +218,12 @@ isOneToOne: false
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appointments_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: false
+      referencedRelation: "coaching_payments"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "appointments_type_id_fkey"
@@ -3569,14 +3575,14 @@ isOneToOne: false
                   ]
                 },"organization_ai_settings": {
                   Row: {
-                    "changed_at": string,"changed_by": string | null,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"terms_version": number
+                    "changed_at": string,"changed_by": string | null,"dictation_mode": string,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"terms_version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"terms_version"?: number
                   }
                   Update: {
-                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"terms_version"?: number
                   }
                   Relationships: [
                     {
@@ -3739,14 +3745,14 @@ isOneToOne: true
                   ]
                 },"payment_settings": {
                   Row: {
-                    "account_holder": string | null,"bank_name": string | null,"bic": string | null,"created_at": string,"iban": string | null,"invoice_footer": string | null,"invoice_prefix": string,"next_invoice_number": number,"organization_id": string,"payment_terms_days": number,"tax_mode": string,"tax_number": string | null,"tax_rate_bps": number,"updated_at": string
+                    "account_holder": string | null,"bank_name": string | null,"bic": string | null,"created_at": string,"datev_account_length": number,"datev_bank_account": number | null,"datev_chart": string,"datev_client_number": number | null,"datev_consultant_number": number | null,"datev_debtor_account": number | null,"datev_fiscal_year_start": number,"datev_revenue_account": number | null,"datev_stripe_account": number | null,"iban": string | null,"invoice_footer": string | null,"invoice_prefix": string,"next_invoice_number": number,"organization_id": string,"payment_terms_days": number,"tax_mode": string,"tax_number": string | null,"tax_rate_bps": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "account_holder"?: string | null,"bank_name"?: string | null,"bic"?: string | null,"created_at"?: string,"iban"?: string | null,"invoice_footer"?: string | null,"invoice_prefix"?: string,"next_invoice_number"?: number,"organization_id": string,"payment_terms_days"?: number,"tax_mode"?: string,"tax_number"?: string | null,"tax_rate_bps"?: number,"updated_at"?: string
+                    "account_holder"?: string | null,"bank_name"?: string | null,"bic"?: string | null,"created_at"?: string,"datev_account_length"?: number,"datev_bank_account"?: number | null,"datev_chart"?: string,"datev_client_number"?: number | null,"datev_consultant_number"?: number | null,"datev_debtor_account"?: number | null,"datev_fiscal_year_start"?: number,"datev_revenue_account"?: number | null,"datev_stripe_account"?: number | null,"iban"?: string | null,"invoice_footer"?: string | null,"invoice_prefix"?: string,"next_invoice_number"?: number,"organization_id": string,"payment_terms_days"?: number,"tax_mode"?: string,"tax_number"?: string | null,"tax_rate_bps"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "account_holder"?: string | null,"bank_name"?: string | null,"bic"?: string | null,"created_at"?: string,"iban"?: string | null,"invoice_footer"?: string | null,"invoice_prefix"?: string,"next_invoice_number"?: number,"organization_id"?: string,"payment_terms_days"?: number,"tax_mode"?: string,"tax_number"?: string | null,"tax_rate_bps"?: number,"updated_at"?: string
+                    "account_holder"?: string | null,"bank_name"?: string | null,"bic"?: string | null,"created_at"?: string,"datev_account_length"?: number,"datev_bank_account"?: number | null,"datev_chart"?: string,"datev_client_number"?: number | null,"datev_consultant_number"?: number | null,"datev_debtor_account"?: number | null,"datev_fiscal_year_start"?: number,"datev_revenue_account"?: number | null,"datev_stripe_account"?: number | null,"iban"?: string | null,"invoice_footer"?: string | null,"invoice_prefix"?: string,"next_invoice_number"?: number,"organization_id"?: string,"payment_terms_days"?: number,"tax_mode"?: string,"tax_number"?: string | null,"tax_rate_bps"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -4583,6 +4589,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"support_attachments": {
+                  Row: {
+                    "created_at": string,"file_name": string,"id": string,"message_id": string | null,"mime_type": string,"path": string,"size_bytes": number,"status": string,"ticket_id": string | null,"uploaded_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"file_name": string,"id": string,"message_id"?: string | null,"mime_type": string,"path": string,"size_bytes": number,"status"?: string,"ticket_id"?: string | null,"uploaded_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"file_name"?: string,"id"?: string,"message_id"?: string | null,"mime_type"?: string,"path"?: string,"size_bytes"?: number,"status"?: string,"ticket_id"?: string | null,"uploaded_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_attachments_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "support_messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_attachments_ticket_id_fkey"
+      columns: ["ticket_id"]
+isOneToOne: false
+      referencedRelation: "support_tickets"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"support_messages": {
                   Row: {
                     "author_id": string | null,"body": string,"created_at": string,"id": string,"is_staff": boolean,"ticket_id": string
@@ -5323,6 +5355,11 @@ isOneToOne: false
               "bucket": string,"id": string,"path": string
             }[]
                            },
+"claim_stale_support_attachments":
+{ Args: { "p_limit"?: number }; Returns: {
+              "path": string
+            }[]
+                           },
 "claim_trial_reminders":
 { Args: { "p_limit"?: number }; Returns: {
               "kind": string,"locale": string,"organization_id": string,"stage": number,"steps": Json,"trial_end": string,"user_id": string
@@ -5424,7 +5461,7 @@ isOneToOne: false
 { Args: { "p_program": string }; Returns: string
                            },
 "create_support_ticket":
-{ Args: { "p_body": string,"p_category": string,"p_org": string,"p_priority": string,"p_subject": string }; Returns: string
+{ Args: { "p_body": string,"p_category": string,"p_message"?: string,"p_org": string,"p_priority": string,"p_subject": string }; Returns: string
                            },
 "create_workout_program":
 { Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
@@ -5598,6 +5635,9 @@ isOneToOne: false
 "org_coach_reviews":
 { Args: { "p_org": string }; Returns: Json
                            },
+"org_online_payments_ready":
+{ Args: { "p_org": string }; Returns: boolean
+                           },
 "org_report":
 { Args: { "p_from": string,"p_org": string,"p_to": string }; Returns: Json
                            },
@@ -5689,6 +5729,9 @@ isOneToOne: false
 "register_push_subscription":
 { Args: { "p_auth": string,"p_endpoint": string,"p_label"?: string,"p_p256dh": string }; Returns: undefined
                            },
+"release_unpaid_appointments":
+{ Args: { "p_limit"?: number }; Returns: number
+                           },
 "remove_conversation_member":
 { Args: { "p_conv": string,"p_user": string }; Returns: undefined
                            },
@@ -5702,7 +5745,7 @@ isOneToOne: false
 { Args: { "p_reply": string,"p_review": string }; Returns: undefined
                            },
 "reply_support_ticket":
-{ Args: { "p_body": string,"p_ticket": string }; Returns: boolean
+{ Args: { "p_body": string,"p_message"?: string,"p_ticket": string }; Returns: boolean
                            },
 "report_coach_review":
 { Args: { "p_reason": string,"p_review": string }; Returns: undefined

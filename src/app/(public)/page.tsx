@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { ArrowRight, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, LibraryBig, LineChart, ListTodo, Lock, Medal, Megaphone, Salad, ShoppingCart, Sparkles, Timer, TimerReset, UserSearch, Users } from "lucide-react";
+import { ArrowRight, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, LibraryBig, LineChart, ListTodo, Lock, Medal, Megaphone, Mic, Salad, ShoppingCart, Sparkles, Timer, TimerReset, UserSearch, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -30,6 +30,8 @@ const FEATURES = [
   { key: "mealPhotos", Icon: Camera },
   { key: "nutritionGoals", Icon: Timer },
   { key: "booking", Icon: ShoppingCart },
+  { key: "invoiceExport", Icon: FileSpreadsheet },
+  { key: "dictation", Icon: Mic },
   { key: "privacy", Icon: Lock },
   { key: "communication", Icon: Megaphone },
 ] as const;
@@ -50,7 +52,7 @@ const SELF_FEATURES = [
 ] as const;
 
 /** Funktionen mit Kurzvideo (public/videos/funktionen/<sprache>/<weg>-<funktion>.mp4, erzeugt mit scripts/videos). */
-const VIDEOS = new Set(["coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-checkins", "coach-progress", "coach-nutrition", "coach-mealPhotos", "coach-nutritionGoals", "coach-booking", "coach-privacy", "coach-communication",
+const VIDEOS = new Set(["coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-checkins", "coach-progress", "coach-nutrition", "coach-mealPhotos", "coach-nutritionGoals", "coach-booking", "coach-invoiceExport", "coach-dictation", "coach-privacy", "coach-communication",
   "self-training", "self-trainingTools", "self-photos", "self-progress", "self-habits", "self-achievements", "self-yearReview", "self-nutrition", "self-mealPhotos", "self-nutritionGoals", "self-coachFinder"]);
 
 const AUDIENCES = [

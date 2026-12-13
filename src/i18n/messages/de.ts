@@ -5,6 +5,7 @@
 import { deExt } from "./ext/de";
 import { deCalculators } from "./calculators/de";
 import { deWorkspace } from "./workspace/de";
+import { deBizTools } from "./biz/de";
 import { deAchievements } from "./achievements/de";
 import { deTrainingTools } from "./training-tools/de";
 import { deLoyalty } from "./loyalty/de";
@@ -14,6 +15,7 @@ export const de = {
   ...deExt,
   calculators: deCalculators,
   workspace: deWorkspace,
+  bizTools: deBizTools,
   achievements: deAchievements,
   trainingTools: deTrainingTools,
   loyalty: deLoyalty,
@@ -2538,6 +2540,8 @@ export const de = {
         review_published: "Eine neue Bewertung ist in deinem Steckbrief veröffentlicht.",
         review_report_kept: "Deine Meldung wurde geprüft: Die Bewertung bleibt sichtbar.",
         package_booked: "{name} hat „{package}“ online gebucht und bezahlt.",
+        appointment_paid: "{name} hat den Termin am {date} bezahlt – der Termin ist bestätigt.",
+        appointment_paid_late: "Zahlung von {name} für den Termin am {date} kam nach Ablauf der Reservierung; das Zeitfenster ist vergeben. Bitte erstatten oder neuen Termin vereinbaren.",
         course_purchase: "Kaufanfrage für „{course}“: Bitte Zahlung prüfen oder Zahlungslink senden.",
         checkin_due: "Check-in von {name} ist heute fällig.",
         checkin_overdue: "Check-in von {name} ist seit {date} überfällig.",
@@ -2982,15 +2986,15 @@ export const de = {
         training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 8 fertige Trainingspläne zum Sofortstarten (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen|Eigene Technik-Videos zu jeder Übung hochladen, auch zu Bibliotheksübungen|Alternativen je Übung festlegen, die Kunden beim Tauschen zuerst sehen" },
         tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Übungen im laufenden Training hinzufügen oder wieder entfernen|Offline-Erfassung mit späterer Synchronisierung – ein begonnenes Training lässt sich jederzeit fortsetzen|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte|Übung tauschen mit Vorschlägen vom Coach und ähnlichen Übungen|Technik-Video des Coaches direkt bei der Übung|Intervall-Timer (EMOM, AMRAP, Tabata, eigene Intervalle) mit Signaltönen|Scheiben-Rechner: welche Scheiben auf jede Seite der Stange" },
         nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|4 fertige Ernährungspläne aus der Vorlagen-Bibliothek (z. B. Fettabbau, Muskelaufbau, vegetarisch)|Ernährungstagebuch mit Wochenleiste, Kalorienring, Ein-Tipp-Plus und Portionen wie „1 EL“ oder „1 Scheibe“|Grunddatenbank (Bundeslebensmittelschlüssel 4.0) und rund 240.000 Markenprodukte aus Deutschland und der Türkei schon beim Tippen|Barcode-Scanner, auch auf dem iPhone|Wochenauswertung mit Durchschnitt, Makroverteilung, Ballaststoffen, Zucker, Salz und Wasser|Eigene Lebensmittel und Rezepte mit Nährwertberechnung, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar|Ernährungsprotokoll, Wasser, Einkaufsliste|Mahlzeitenfotos: Kunden fotografieren ihren Teller, du kommentierst direkt am Foto|Eigene Ziele für Trainings- und Ruhetage (Carb Cycling), auch ohne Ernährungsplan|Adaptives Kalorienziel: wöchentlicher Vorschlag aus Zufuhr und Gewichtstrend – du bestätigst, bevor sich etwas ändert|Fastentimer mit Verlauf und Supplement-Plan zum Abhaken, Einnahmetreue für den Coach sichtbar" },
-        checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback|KI-Assistent schreibt Feedback-Entwürfe, du prüfst und sendest (Business, nur mit Einwilligung des Kunden)" },
+        checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback|KI-Assistent schreibt Feedback-Entwürfe, du prüfst und sendest (Business, nur mit Einwilligung des Kunden)|Feedback diktieren statt tippen – abschaltbar, wahlweise nur auf dem Gerät" },
         progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Posen-Hilfe: das letzte Foto liegt halb durchsichtig über der Kamera, mit Selbstauslöser|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Kunden teilen ihren Fortschritt als Bild (Story oder Beitrag) – nur, was sie selbst auswählen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste|Jahresrückblick als teilbare Story-Karte für Kunden und Selbst-Tracker" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Rundnachrichten an alle Kunden oder eine Gruppe, auch zeitgesteuert|Community mit Fotos, Videos, Umfragen und Moderation|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Benachrichtigungen in der App, per E-Mail und Push" },
-        business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte" },
-        team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial" },
+        business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte|Rechnungsexport pro Monat oder Geschäftsjahr: DATEV-Buchungsstapel (SKR03/SKR04) und CSV-Liste für die Steuerberatung" },
+        team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial|Support-Tickets mit Screenshots und PDF-Anhängen" },
         selfTracking: { title: "Für Selbst-Tracker", items: "Training, Messwerte, Gewohnheiten und Cardio – ganz ohne Coach|Ernährungstagebuch mit Barcode-Scanner und Wochenauswertung (ab Plus)|Intervall-Timer, Scheiben-Rechner und „Übung tauschen“ im Training|Fortschrittsfotos mit Posen-Hilfe, Berichte und teilbare Fortschrittskarten|Fortschrittsfotos, Berichte und teilbare Fortschrittskarten|Coach finden und anfragen (Premium) – deine Daten nimmst du nur mit, wenn du zustimmst|Kostenlose Fitness-Rechner für Kalorienbedarf, Makros und Körperfett, ohne Anmeldung|Trainings- und Ruhetag-Ziele, adaptives Kalorienziel, Fastentimer und Supplement-Plan (ab Plus)" },
         privacy: { title: "Datenschutz und Sicherheit", items: "Mandantentrennung auf Datenbankebene|Zwei-Faktor-Anmeldung, private Dateiablage, kurze Download-Links|Datenexport und Löschanträge|Keine Gesundheitsdaten in Zahlungsdiensten, E-Mail-Betreffs oder Push-Nachrichten" },
       },
-      inProgress: "In Arbeit: Online-Zahlung über das eigene Stripe-Konto des Coaches (nach rechtlicher Prüfung), Kalender-Synchronisierung mit Google und Outlook.",
+      inProgress: "In Arbeit: Online-Zahlung über das eigene Stripe-Konto des Coaches für Pakete und bezahlte Termine (nach rechtlicher Prüfung), Kalender-Synchronisierung mit Google und Outlook.",
     },
     audiencePages: {
       faqTitle: "Häufige Fragen",
@@ -3301,6 +3305,8 @@ export const de = {
       mealPhotos: { title: "Mahlzeitenfotos", text: "Kunden fotografieren ihren Teller im Ernährungstagebuch, du kommentierst direkt am Foto – privat gespeichert." },
       nutritionGoals: { title: "Adaptive Ernährungsziele", text: "Eigene Ziele für Trainings- und Ruhetage, ein wöchentlicher Kalorienvorschlag aus Zufuhr und Gewichtstrend, den du bestätigst, dazu Fastentimer und Supplement-Plan." },
       booking: { title: "Pakete direkt verkaufen", text: "„Jetzt buchen“ auf deiner Coach-Website: Interessenten zahlen direkt an dich, Kunde, Vertrag und Konto entstehen automatisch." },
+      invoiceExport: { title: "DATEV-Export", text: "Rechnungen eines Monats oder Jahres als DATEV-Buchungsstapel oder CSV-Liste herunterladen – fertig für die Steuerberatung." },
+      dictation: { title: "Feedback diktieren", text: "Check-in-Feedback einsprechen statt tippen. Abschaltbar, auf Wunsch nur auf dem Gerät, ohne Audio-Speicherung." },
       privacy: { title: "Datenschutz von Anfang an", text: "Mandantentrennung auf Datenbankebene, Rechteverwaltung und EU-Hosting-fähige Architektur." },
       communication: { title: "Rundnachrichten und Community", text: "Eine Nachricht an alle Kunden oder eine Gruppe – sofort oder geplant. In der Community teilen alle Fotos und Videos." },
     },
@@ -3380,6 +3386,7 @@ export const de = {
     exercise: "Übung",
     cycle: "Zyklus",
     paymentSettings: "Zahlungseinstellungen",
+    invoiceExport: "Rechnungsexport (DATEV/CSV)",
     payment: "Zahlung",
     website: "Website",
     webhook: "Webhook",

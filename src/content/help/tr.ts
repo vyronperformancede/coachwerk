@@ -767,6 +767,20 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Business paketinde yapay zekâ asistanı sana bir taslakla yardım eder."],
     },
+    diktieren: {
+      title: "Geri bildirimi sesle yaz",
+      summary: "Check-in geri bildirimini yazmak yerine söyle.",
+      steps: [
+        "Sahipler sesli girişi „Ayarlar“ → „Dikte (sesle giriş)“ altında açar: yalnızca cihazda veya tarayıcının konuşma hizmetiyle.",
+        "Bir check-in aç ve geri bildirim alanının yanındaki mikrofona dokun.",
+        "İlk seferde gizlilik notunu oku ve onayla.",
+        "Geri bildirimini söyle. Metin alana yazılır, sonra düzenleyebilirsin.",
+      ],
+      tips: [
+        "„Yalnızca bu cihazda“ üçüncü taraflara ses göndermez, ancak yalnızca bunu sunan tarayıcılarda çalışır (örneğin güncel Chrome).",
+        "Tarayıcının konuşma hizmeti kullanılıyorsa dikte ederken sağlık verilerinden bahsetmemeye çalış.",
+      ],
+    },
     "ki-assistent": {
       title: "Check-in'ler için yapay zekâ asistanı",
       summary: "Business paketinde yapay zekâ bir check-in'i özetler ve bir cevap taslağı yazar.",
@@ -879,6 +893,7 @@ export const helpTr: HelpTexts = {
         "Bir tür çevrimiçi ayırtılabiliyorsa danışanlar boş saatleri kendileri ayırtabilir.",
         "Sonra randevunun gerçekleşip gerçekleşmediğini işaretle.",
       ],
+      tips: ["Hesabın için çevrim içi ödemeler açıldığında bir randevu türüne fiyat verebilirsin. Danışanlar o zaman rezervasyon sırasında öder."],
     },
     "vertraege-und-pakete": {
       title: "Paketler ve sözleşmeler",
@@ -900,6 +915,21 @@ export const helpTr: HelpTexts = {
         "Ödemeyi kaydet, örneğin havale, nakit veya PayPal ile.",
         "Faturayı oluştur. Otomatik olarak sıralı bir numara alır.",
         "Faturalar için gönderen ve banka bilgilerini „Ödeme ayarları“ altında belirlersin.",
+      ],
+      tips: ["Mali müşavirin için faturaları „Dışa aktar (DATEV/CSV)“ altında dışa aktar."],
+    },
+    rechnungsexport: {
+      title: "Faturaları dışa aktar (DATEV ve CSV)",
+      summary: "Bir ayın veya yılın faturalarını mali müşavirine ya da muhasebene ilet.",
+      steps: [
+        "„Ödemeler“i aç ve „Dışa aktar (DATEV/CSV)“ öğesine dokun.",
+        "Ay veya mali yıl ile formatı seç: DATEV kayıt paketi ya da basit CSV listesi.",
+        "DATEV için danışman ve müşteri numaranı bir kez gir. Hesap planı ve hesaplar SKR03 ve SKR04 için önceden doldurulmuştur.",
+        "Dosyayı indir ve mali müşavirine ilet.",
+      ],
+      tips: [
+        "İptal edilen faturalar, muhasebe doğru kalsın diye ters kayıt olarak görünür.",
+        "İlk dışa aktarımı göndermeden önce hesapları bir kez mali müşavirine kontrol ettir.",
       ],
     },
     kurse: {
@@ -1000,6 +1030,7 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Destek“i aç.",
         "Yeni bir talep oluştur ve sorununu anlat.",
+        "Gerekirse en fazla beş resim veya PDF ekle, örneğin hatanın ekran görüntüsünü.",
         "Cevap verdiğimizde bir mesaj alırsın.",
       ],
       tips: ["Lütfen talepte danışanlarının sağlık verilerini gönderme."],
@@ -1105,6 +1136,7 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Destek“i aç. Cevap bekleyen talepler işaretlidir.",
         "Bir talebi aç, cevapla ve her şey çözülünce kapat.",
+        "Talepteki ekleri tek tıkla açarsın. Kısa süreliğine korumalı bir bağlantıyla yüklenirler.",
         "„İletişim talepleri“ altında iletişim formundan gelen mesajları görürsün.",
         "Tamamlanan talepleri düzenli olarak sil.",
       ],

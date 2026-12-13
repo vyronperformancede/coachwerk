@@ -17,6 +17,53 @@ async function resetHabits() {
   await sb.from("habit_logs").delete().eq("client_id", client.id).eq("log_date", new Date().toISOString().slice(0, 10));
 }
 
+/** Fiktive DATEV-Nummern im Demo-Team, damit der DATEV-Knopf aktiv ist (nur lokal). */
+async function prepareInvoiceExport() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await sb.from("payment_settings").upsert({ organization_id: cfg.demoOrg, datev_consultant_number: 1001, datev_client_number: 1 }, { onConflict: "organization_id" });
+}
+
+/** Diktat im Demo-Team auf „nur auf dem Gerät“ stellen (nur lokal). */
+async function prepareDictation() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await sb.from("organization_ai_settings").upsert({ organization_id: cfg.demoOrg, dictation_mode: "local" }, { onConflict: "organization_id" });
+}
+
+/**
+ * Simulierte Spracheingabe für das stumme Video: ersetzt die Spracherkennung des Browsers durch eine Attrappe,
+ * die einen festen Beispielsatz Wort für Wort „erkennt“. Läuft nur im Aufnahme-Browser.
+ */
+function fakeSpeech(locale) {
+  const TEXT = {
+    de: "Starke Woche, Lena! Deine Kniebeugen sehen sauber aus. Nächste Woche steigern wir um zweieinhalb Kilo.",
+    en: "Strong week, Lena! Your squats look clean. Next week we add two and a half kilos.",
+    tr: "Harika bir hafta, Lena! Squat tekniğin temiz görünüyor. Gelecek hafta iki buçuk kilo ekliyoruz.",
+  }[locale] ?? "";
+  class FakeRecognition {
+    static available() { return Promise.resolve("available"); }
+    static install() { return Promise.resolve(true); }
+    start() {
+      const words = TEXT.split(" "); let i = 0;
+      const ev = (t, fin) => { const r = [{ transcript: t }]; r.isFinal = fin; return { resultIndex: 0, results: [r] }; };
+      this.timer = setInterval(() => {
+        i++;
+        if (i <= words.length) this.onresult?.(ev(words.slice(0, i).join(" "), false));
+        else { clearInterval(this.timer); this.onresult?.(ev(TEXT, true)); setTimeout(() => this.onend?.(), 400); }
+      }, 230);
+    }
+    stop() { clearInterval(this.timer); this.onend?.(); }
+    abort() { this.stop(); }
+  }
+  // Datenschutzhinweis in jeder Sprache zeigen
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith("aio.dictation")) localStorage.removeItem(k); } catch {}
+  // Die App fragt die Erkennung auf dem Gerät nur in offiziellen Chrome-/Edge-Builds ab
+  Object.defineProperty(navigator, "userAgentData", { get: () => ({ brands: [{ brand: "Google Chrome", version: "158" }], mobile: false, platform: "Linux" }) });
+  window.SpeechRecognition = FakeRecognition;
+  window.webkitSpeechRecognition = FakeRecognition;
+}
+
 /** Demo-Website mit online buchbaren Paketen in der Sprache des Clips (nur lokal; Stripe-Konto ist ein Platzhalter). */
 const BOOKING_TEXTS = {
   de: [["Online-Coaching Premium", "Individueller Trainings- und Ernährungsplan, wöchentlicher Check-in und Chat-Support.", ["Individueller Trainingsplan", "Ernährungsplan", "Wöchentlicher Check-in", "Chat-Support"]],
@@ -200,6 +247,20 @@ export const CLIPS = [
     { tap: true, nav: true, from: "/coach/demo-coaching", target: 'main a[href^="/coach/demo-coaching/buchen/"]' }, { wait: 900 },
     { tap: true, target: "main details summary" }, { wait: 900 },
     { scroll: 520, ms: 2200 }, { wait: 600 }, { scroll: 600, ms: 2400 },
+  ] },
+  { id: "coach-invoiceExport", feature: "invoiceExport", as: "coach", device: "desktop", start: "/app/zahlungen", prepare: prepareInvoiceExport, steps: [
+    { scroll: 300, ms: 1600 }, { wait: 400 }, { scroll: -300, ms: 1200 },
+    { tap: true, nav: true, from: "/app/zahlungen", target: 'main a[href="/app/zahlungen/export"]' }, { wait: 900 },
+    { hover: true, target: 'main input[type="month"]' }, { wait: 500 },
+    { hover: true, target: 'main a[href*="format=datev"]' }, { wait: 700 },
+    { scroll: 480, ms: 2200 }, { wait: 900 }, { scroll: 420, ms: 2000 },
+  ] },
+  { id: "coach-dictation", feature: "dictation", as: "coach", device: "desktop", start: "/app/check-ins/{checkin}", prepare: prepareDictation, init: fakeSpeech, steps: [
+    { scroll: 520, ms: 2000 }, { wait: 400 },
+    { hover: true, target: 'main textarea' }, { wait: 300 },
+    { tap: true, target: { role: "button", name: /Diktieren|Dictate|Dikte/ } }, { wait: 1400 },
+    { tap: true, target: { role: "button", name: /Verstanden|Understood|Anladım/ } }, { wait: 5600 },
+    { hover: true, target: 'main textarea' }, { wait: 1200 },
   ] },
   { id: "coach-privacy", feature: "privacy", as: "coach", device: "desktop", start: "/app/datenschutz", steps: [
     { scroll: 400, ms: 2000 }, { wait: 600 },
