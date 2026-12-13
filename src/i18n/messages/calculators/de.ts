@@ -14,6 +14,7 @@ export const deCalculators = {
   hub: {
     title: "Kostenlose Fitness-Rechner",
     intro: "Berechne deinen Kalorienbedarf, deine Makros und deinen Körperfettanteil in wenigen Sekunden. Kostenlos und ohne Anmeldung.",
+    lead: "Unsere kostenlosen Fitness-Rechner ermitteln Kalorienbedarf, Makros und Körperfettanteil direkt in deinem Browser, ohne Anmeldung und mit offengelegten Formeln.",
     open: "Zum Rechner",
   },
   cards: {
@@ -54,6 +55,7 @@ export const deCalculators = {
   goals: { lose: "Abnehmen", maintain: "Gewicht halten", gain: "Muskeln aufbauen" },
   calories: {
     title: "Kalorienbedarf berechnen",
+    ctaText: "Mit {product} behältst du dein Kalorienziel im Alltag im Blick: Gewicht, Training und Fortschritt an einem Ort, und ab Plus das Ernährungstagebuch mit Barcode-Scanner.",
     intro: "Wie viele Kalorien brauchst du am Tag? Der Rechner schätzt deinen Grund- und Gesamtumsatz und zeigt dir Kalorienziele zum Abnehmen, Halten und Muskelaufbau.",
     bmr: "Grundumsatz", bmrHint: "Energie in völliger Ruhe",
     tdee: "Gesamtumsatz", tdeeHint: "Mit Alltag und Training",
@@ -69,6 +71,7 @@ export const deCalculators = {
   },
   macros: {
     title: "Makros berechnen",
+    ctaText: "Mit {product} setzt du deine Makros im Alltag um: Ab Plus trägst du Mahlzeiten im Ernährungstagebuch ein und siehst Protein, Fett und Kohlenhydrate gegen dein Ziel.",
     intro: "Verteile deine Kalorien auf Protein, Fett und Kohlenhydrate. Die Voreinstellungen passen zu deinem Ziel und lassen sich anpassen.",
     resultTitle: "Deine Makros pro Tag",
     protein: "Protein", fat: "Fett", carbs: "Kohlenhydrate",
@@ -84,7 +87,8 @@ export const deCalculators = {
   },
   bodyFat: {
     title: "Körperfett berechnen",
-    intro: "Schätze deinen Körperfettanteil mit einem Maßband, nach der Umfangsmethode der US Navy. Eine Körperfettwaage brauchst du nicht.",
+    ctaText: "Mit {product} hältst du Umfänge, Gewicht und Fortschrittsfotos fest und siehst im Verlauf, wie sich dein Körperfettanteil über Wochen entwickelt.",
+    intro: "Mit einem Maßband kannst du deinen Körperfettanteil berechnen, nach der Umfangsmethode der US Navy. Eine Körperfettwaage brauchst du nicht.",
     resultTitle: "Dein geschätzter Körperfettanteil",
     category: "Einordnung", fatMass: "Fettmasse", leanMass: "Fettfreie Masse",
     categories: { essential: "Essenzielles Fett", athletes: "Athletisch", fitness: "Fit", average: "Durchschnitt", high: "Erhöht" },

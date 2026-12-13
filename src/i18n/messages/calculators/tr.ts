@@ -12,6 +12,7 @@ export const trCalculators: CalculatorMessages = {
   hub: {
     title: "Ücretsiz fitness hesaplayıcıları",
     intro: "Kalori ihtiyacını, makrolarını ve vücut yağ oranını saniyeler içinde hesapla. Ücretsiz ve kayıt olmadan.",
+    lead: "Ücretsiz fitness hesaplayıcılarımız kalori ihtiyacını, makroları ve vücut yağ oranını doğrudan tarayıcında, kayıt olmadan ve formülleri göstererek hesaplar.",
     open: "Hesaplayıcıyı aç",
   },
   cards: {
@@ -52,6 +53,7 @@ export const trCalculators: CalculatorMessages = {
   goals: { lose: "Kilo vermek", maintain: "Kiloyu korumak", gain: "Kas kazanmak" },
   calories: {
     title: "Kalori ihtiyacını hesapla",
+    ctaText: "{product} ile kalori hedefini her gün gözünün önünde tutarsın: kilo, antrenman ve ilerleme tek yerde, Plus ile barkod tarayıcılı beslenme günlüğü de var.",
     intro: "Günde kaç kaloriye ihtiyacın var? Hesaplayıcı bazal ve toplam enerji harcamanı tahmin eder ve kilo verme, koruma ve kas kazanımı için kalori hedeflerini gösterir.",
     bmr: "Bazal metabolizma", bmrHint: "Tam dinlenme halindeki enerji",
     tdee: "Toplam enerji harcaması", tdeeHint: "Günlük yaşam ve antrenman dahil",
@@ -67,6 +69,7 @@ export const trCalculators: CalculatorMessages = {
   },
   macros: {
     title: "Makrolarını hesapla",
+    ctaText: "{product} ile makrolarını günlük hayata geçirirsin: Plus ile öğünlerini beslenme günlüğüne girer, protein, yağ ve karbonhidratı hedefinle karşılaştırırsın.",
     intro: "Kalorilerini protein, yağ ve karbonhidrata dağıt. Ön ayarlar hedefine uygundur ve değiştirilebilir.",
     resultTitle: "Günlük makroların",
     protein: "Protein", fat: "Yağ", carbs: "Karbonhidrat",
@@ -82,6 +85,7 @@ export const trCalculators: CalculatorMessages = {
   },
   bodyFat: {
     title: "Vücut yağını hesapla",
+    ctaText: "{product} ile ölçülerini, kilonu ve gelişim fotoğraflarını kaydeder, vücut yağ oranının haftalar içinde nasıl değiştiğini görürsün.",
     intro: "ABD Donanması'nın çevre ölçüm yöntemiyle vücut yağ oranını mezura ile tahmin et. Vücut yağı ölçen tartıya gerek yok.",
     resultTitle: "Tahmini vücut yağ oranın",
     category: "Sınıflandırma", fatMass: "Yağ kütlesi", leanMass: "Yağsız kütle",

@@ -5,12 +5,12 @@ export const helpTr: HelpTexts = {
   areas: {
     "selbst-tracker": {
       title: "Kendi takibini yapanlar ve danışanlar",
-      intro: "Antrenmanını kendisi takip eden herkes ve bir koçla çalışan danışanlar için.",
+      intro: "Antrenmanını kendisi takip eden herkes ve bir koçla çalışan danışanlar için rehberler: antrenman, beslenme, ilerleme, mesajlar ve aboneliğin.",
       short: "Antrenman, beslenme, ilerleme ve aboneliğin – adım adım.",
     },
     coach: {
       title: "Koçlar ve ekipler",
-      intro: "Danışanlarınla çalışmak için gereken her şey: kurulumdan faturaya kadar.",
+      intro: "Koçlar ve ekipler için rehberler: danışanlarınla çalışmak için gereken her şey, kurulumdan planlara ve check-in'lere, oradan faturaya kadar.",
       short: "Danışanlar, planlar, check-in'ler, randevular ve işin – basitçe anlatıldı.",
     },
     admin: {

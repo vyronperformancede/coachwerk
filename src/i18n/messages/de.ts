@@ -2966,7 +2966,7 @@ export const de = {
     features: {
       title: "Funktionen",
       heading: "Funktionen der Coaching-Software",
-      intro: "Alle hier beschriebenen Module sind umgesetzt. Was noch in Arbeit ist, kennzeichnen wir offen.",
+      intro: "Alle Funktionen der Coaching-Software und der Kunden-App im Überblick. Jedes hier beschriebene Modul ist umgesetzt, und was noch in Arbeit ist, kennzeichnen wir offen.",
       groups: {
         clients: { title: "Kunden und CRM", items: "Kundenprofile mit Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen" },
         training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 8 fertige Trainingspläne zum Sofortstarten (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen" },
@@ -2986,6 +2986,7 @@ export const de = {
       faqTitle: "Häufige Fragen",
       onlineCoaches: {
         heading: "Coaching-Software für Online-Coaches",
+        lead: "Als Online-Coach betreust du Kunden ortsunabhängig. Die Coaching-Software für Online-Coaches bündelt Check-ins, Pläne, Fortschritt und Nachrichten, statt sie über Chats, Tabellen und PDFs zu verteilen.",
         s1t: "Alle Kunden, ein System",
         s1: "Statt WhatsApp, Tabellen und PDF-Plänen arbeitest du in einer Coaching-Software: Kundenakte, Trainings- und Ernährungspläne, Check-ins, Nachrichten und Zahlungen liegen an einem Ort. Deine Kunden nutzen dafür eine eigene App auf dem Smartphone und finden dort alles, was sie für ihre Woche brauchen.",
         s2t: "Check-ins, die Zeit sparen",
@@ -3001,6 +3002,7 @@ export const de = {
       },
       personalTrainers: {
         heading: "Software für Personal Trainer",
+        lead: "Die Software für Personal Trainer plant Termine, Trainings und den Fortschritt deiner Kunden, im Studio und in der Zeit zwischen euren Einheiten.",
         s1t: "Termine und Training an einem Ort",
         s1: "Lege deine Verfügbarkeiten fest und lass Kunden Termine online buchen, mit Erinnerungen per E-Mail und Push. Im Kalender siehst du alle Einheiten, exportierst sie bei Bedarf per ICS und hast die Kundenakte mit Notizen und Zielen direkt zur Hand.",
         s2t: "Training auch zwischen den Terminen",
@@ -3016,6 +3018,7 @@ export const de = {
       },
       nutritionCoaches: {
         heading: "Software für Ernährungscoaches",
+        lead: "Die Software für Ernährungscoaches bringt Ernährungspläne, Protokolle und Feedback an einen Ort, mit nachvollziehbaren Nährwerten statt erfundener Zahlen.",
         s1t: "Ernährungspläne mit echten Nährwerten",
         s1: "Erstelle Ernährungspläne mit Makrozielen für Trainings- und Ruhetage, eigenen Rezepten und Einkaufslisten. Die Nährwerte kommen aus dem Bundeslebensmittelschlüssel 4.0 und rund 240.000 Markenprodukten, eigene Lebensmittel kennzeichnest du mit Datenquelle. Fertige Pläne aus der Vorlagen-Bibliothek sparen dir den Start.",
         s2t: "Tagebuch, Fotos und Feedback",
@@ -3092,6 +3095,7 @@ export const de = {
     faq: {
       title: "Häufige Fragen",
       heading: "Häufige Fragen zur Coaching-Software",
+      intro: "Häufige Fragen zur Coaching-Software und zur Fitness-App: Antworten zu Funktionen, Datenschutz, Tarifen und Einrichtung. Deine Frage ist nicht dabei? Schreib uns über das Kontaktformular.",
       items: {
         q1: { q: "Für wen ist die Plattform gedacht?", a: "Für Online-Fitnesscoaches, Personal Trainer, Ernährungscoaches, Fitnessstudios und Coaching-Teams – und für deren Kundinnen und Kunden, die die Kunden-App nutzen." },
         q2: { q: "Brauche ich eine App aus dem App Store?", a: "Nein. Die Plattform läuft im Browser und lässt sich auf Smartphones als App auf dem Startbildschirm installieren – auf Android und iOS." },
@@ -3126,7 +3130,7 @@ export const de = {
       title: "Ratgeber",
       heading: "Ratgeber für Coaches und Selbst-Tracker",
       calorieLink: "Ausführlich erklärt: [Kalorienbedarf berechnen – Grundumsatz, Gesamtumsatz und Kalorienziel](/ratgeber/kalorienbedarf-berechnen)",
-      intro: "Praxiswissen für Coaches und alle, die ihr Training und ihre Ernährung selbst planen.",
+      intro: "Unsere Ratgeber bündeln Praxiswissen für Coaches und Selbst-Tracker, also für alle, die ihr Training und ihre Ernährung selbst planen.",
       breadcrumb: "Brotkrümelnavigation",
       readingTime: "{count} Min. Lesezeit",
       updated: "Aktualisiert am {date}",
@@ -3143,7 +3147,8 @@ export const de = {
       articleMetaTitle: "{title}: Anleitung für {area}",
       articleMetaTitleShort: "{title}: Anleitung",
       areaShort: { "selbst-tracker": "Selbst-Tracker", coach: "Coaches", admin: "Admins" },
-      intro: "Einfache Schritt-für-Schritt-Anleitungen für Selbst-Tracker, Coaches und Admins.",
+      articleLead: "Diese Anleitung für {area} zeigt dir in {count} Schritten, wie es geht.",
+      intro: "Im Hilfe-Center findest du einfache Schritt-für-Schritt-Anleitungen für Selbst-Tracker, Coaches und Admins, jeweils mit Screenshots aus der App.",
       areasTitle: "Wähle deinen Bereich",
       searchLabel: "Hilfe durchsuchen",
       searchPlaceholder: "Wonach suchst du? Zum Beispiel Check-in oder Abo",
@@ -3270,7 +3275,7 @@ export const de = {
   marketing: {
     nav: { features: "Funktionen", pricing: "Preise", faq: "FAQ", about: "Über {product}", login: "Anmelden", start: "Kostenlos testen", portal: "Zum Portal" },
     heroTitle: "Dein gesamtes Coaching. Ein System.",
-    heroSubtitle: "Verwalte deine Kunden, erstelle Trainings- und Ernährungspläne, organisiere Check-ins und dokumentiere Fortschritte – zentral auf einer Plattform.",
+    heroSubtitle: "Coaching-Software und Fitness-Coach-App in einem: Verwalte deine Kunden, erstelle Trainings- und Ernährungspläne, organisiere Check-ins und dokumentiere Fortschritte, zentral auf einer Plattform.",
     ctaPrimary: "Coach-Konto erstellen",
     ctaSecondary: "Funktionen ansehen",
     audiences: "Coaching-Software für Online-Coaches, Personal Trainer, Ernährungscoaches und Teams",

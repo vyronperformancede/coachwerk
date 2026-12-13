@@ -57,7 +57,7 @@ export async function CalculatorPage({ calc, children, extra }: { calc: Calculat
       <section className="mx-auto max-w-6xl px-4 pt-6">
         <p className="flex gap-2 rounded-lg border border-line bg-bg-2 p-4 text-sm text-fg-2"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />{t("calculators.disclaimer")}</p>
       </section>
-      <CalculatorCta />
+      <CalculatorCta calc={calc} />
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-2">
         <div className="space-y-6">
           <div>
@@ -133,7 +133,7 @@ async function RelatedCalculators({ current }: { current: CalculatorKey }) {
  * Aufruf zur kostenlosen Testphase. Gäste sehen den Weg als Selbst-Tracker (falls freigeschaltet) und als Coach;
  * Empfehlungs- und Gutschein-Cookies wertet die Registrierung selbst aus. Angemeldete sehen nichts.
  */
-export async function CalculatorCta() {
+export async function CalculatorCta({ calc }: { calc?: CalculatorKey } = {}) {
   const visitor = await getSiteVisitor();
   if (visitor.member) return null;
   const { t } = await getT();
@@ -146,7 +146,7 @@ export async function CalculatorCta() {
           <>
             <div>
               <h2 className="text-2xl font-semibold tracking-tight">{t("calculators.cta.title")}</h2>
-              <p className="mt-2 max-w-2xl text-fg-2">{t("calculators.cta.text", { product: brand.productName })}</p>
+              <p className="mt-2 max-w-2xl text-fg-2">{t(calc ? (`calculators.${calc}.ctaText` as MessageKey) : "calculators.cta.text", { product: brand.productName })}</p>
               <p className="mt-2 text-xs text-fg-3">{t("calculators.cta.note")}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
