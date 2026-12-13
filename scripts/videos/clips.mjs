@@ -17,13 +17,6 @@ async function resetHabits() {
   await sb.from("habit_logs").delete().eq("client_id", client.id).eq("log_date", new Date().toISOString().slice(0, 10));
 }
 
-/** Fiktive DATEV-Nummern im Demo-Team, damit der DATEV-Knopf aktiv ist (nur lokal). */
-async function prepareInvoiceExport() {
-  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
-  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
-  await sb.from("payment_settings").upsert({ organization_id: cfg.demoOrg, datev_consultant_number: 1001, datev_client_number: 1 }, { onConflict: "organization_id" });
-}
-
 /** Diktat im Demo-Team auf „nur auf dem Gerät“ stellen (nur lokal). */
 async function prepareDictation() {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
