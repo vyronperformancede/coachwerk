@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { ArrowRight, Camera, CalendarCheck, Check, Dumbbell, FileSpreadsheet, LibraryBig, LineChart, ListTodo, Lock, Medal, Megaphone, Mic, Salad, ShoppingCart, UserSearch, Users } from "lucide-react";
+import { ArrowRight, CalendarCheck, Camera, Check, Dumbbell, FileSpreadsheet, LibraryBig, LineChart, ListTodo, Lock, Medal, Megaphone, Mic, Salad, ShoppingCart, Timer, UserSearch, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -27,6 +27,7 @@ const FEATURES = [
   { key: "progress", Icon: LineChart },
   { key: "nutrition", Icon: Salad },
   { key: "mealPhotos", Icon: Camera },
+  { key: "nutritionGoals", Icon: Timer },
   { key: "booking", Icon: ShoppingCart },
   { key: "invoiceExport", Icon: FileSpreadsheet },
   { key: "dictation", Icon: Mic },
@@ -42,13 +43,14 @@ const SELF_FEATURES = [
   { key: "achievements", Icon: Medal, from: "basic" },
   { key: "nutrition", Icon: Salad, from: "plus" },
   { key: "mealPhotos", Icon: Camera, from: "plus" },
+  { key: "nutritionGoals", Icon: Timer, from: "plus" },
   { key: "photos", Icon: Camera, from: "plus" },
   { key: "coachFinder", Icon: UserSearch, from: "premium" },
 ] as const;
 
 /** Funktionen mit Kurzvideo (public/videos/funktionen/<sprache>/<weg>-<funktion>.mp4, erzeugt mit scripts/videos). */
-const VIDEOS = new Set(["coach-clients", "coach-training", "coach-templates", "coach-checkins", "coach-progress", "coach-nutrition", "coach-mealPhotos", "coach-booking", "coach-invoiceExport", "coach-dictation", "coach-privacy", "coach-communication",
-  "self-training", "self-progress", "self-habits", "self-achievements", "self-nutrition", "self-mealPhotos", "self-coachFinder"]);
+const VIDEOS = new Set(["coach-clients", "coach-training", "coach-templates", "coach-checkins", "coach-progress", "coach-nutrition", "coach-mealPhotos", "coach-nutritionGoals", "coach-booking", "coach-invoiceExport", "coach-dictation", "coach-privacy", "coach-communication",
+  "self-training", "self-progress", "self-habits", "self-achievements", "self-nutrition", "self-mealPhotos", "self-nutritionGoals", "self-coachFinder"]);
 
 const AUDIENCES = [
   { key: "onlineCoaches", href: "/fuer-online-coaches" },

@@ -25,6 +25,7 @@ export async function runScheduledJobs() {
   await step("enqueued", async () => { const r = await db.rpc("enqueue_automation_runs"); return r.error ? "error" : r.data; });
   await step("automations", async () => { const r = await db.rpc("process_automation_runs", { p_limit: 500 }); return r.error ? "error" : r.data; });
   await step("broadcasts", async () => { const r = await db.rpc("process_due_broadcasts", { p_limit: 20 }); return r.error ? "error" : r.data; });
+  await step("nutritionTargets", async () => { const r = await db.rpc("generate_nutrition_target_suggestions", { p_limit: 500 }); return r.error ? "error" : r.data; });
   await step("challenges", async () => { const r = await db.rpc("process_challenges"); return r.error ? "error" : r.data; });
   await step("importPurge", async () => { const r = await db.rpc("purge_import_jobs"); return r.error ? "error" : r.data; });
   await step("webhooks", () => deliverWebhooks(100));

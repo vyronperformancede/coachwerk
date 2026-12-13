@@ -8,6 +8,14 @@
 - Feedback diktieren: Mikrofon-Knopf am Check-in-Feedback, vom Inhaber unter Einstellungen → „Diktat (Spracheingabe)“ ein- und ausschaltbar („Nur auf dem Gerät“ oder „Auch über den Browser-Dienst“), mit Datenschutzhinweis vor der ersten Nutzung; kein Audio wird gespeichert
 - Bezahlte Termine (vorbereitet, noch ausgeschaltet): Termintypen mit Preis, Kunden zahlen bei der Buchung über das Stripe-Konto des Coaches; unbezahlte Reservierungen verfallen nach 35 Minuten. Erscheint erst, wenn Online-Zahlungen (Stripe Connect) für das Konto freigeschaltet sind
 
+## [Unreleased] – Ernährungsziele, Fastentimer und Supplements (2026-12-13)
+
+### Neu
+- Eigene Ziele für Trainings- und Ruhetage (Carb Cycling): Trainingstag ist ein geplanter Wochentag oder jeder Tag mit eingetragenem Training; das Tagebuch zeigt „Trainingstag“ bzw. „Ruhetag“ mit passendem Ziel. Coaches setzen die Ziele auch ohne Ernährungsplan in der Kundenakte
+- Adaptives Kalorienziel: einmal pro Woche ein Vorschlag aus eingetragener Zufuhr und Gewichtstrend (höchstens ±250 kcal je Woche, nie unter 1.200 kcal). Selbst-Tracker bestätigen selbst, bei Coach-Kunden bestätigt der Coach; nichts ändert sich ohne Bestätigung
+- Fastentimer mit Protokollen von 12:12 bis 24 h, eigener Dauer, Startzeit-Korrektur und Verlauf; laufendes Fasten auch im Tagebuch
+- Supplement-Plan nach Tageszeit und Wochentagen zum Abhaken; Coaches legen Einträge an und sehen die Einnahme der letzten 7 Tage
+
 ## [Unreleased] – Suche, Profilbilder und Einführungstour (2026-12-12)
 
 ### Neu
