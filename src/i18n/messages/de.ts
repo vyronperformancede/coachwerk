@@ -3142,6 +3142,7 @@ export const de = {
       heading: "Hilfe-Center für Coaches und Kunden",
       articleMetaTitle: "{title}: Anleitung für {area}",
       articleMetaTitleShort: "{title}: Anleitung",
+      areaShort: { "selbst-tracker": "Selbst-Tracker", coach: "Coaches", admin: "Admins" },
       intro: "Einfache Schritt-für-Schritt-Anleitungen für Selbst-Tracker, Coaches und Admins.",
       areasTitle: "Wähle deinen Bereich",
       searchLabel: "Hilfe durchsuchen",

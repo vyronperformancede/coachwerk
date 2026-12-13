@@ -2700,6 +2700,7 @@ export const en: Messages = {
       heading: "Help centre for coaches and clients",
       articleMetaTitle: "{title}: guide for {area}",
       articleMetaTitleShort: "{title}: step-by-step guide",
+      areaShort: { "selbst-tracker": "self-trackers", coach: "coaches", admin: "admins" },
       intro: "Simple step-by-step guides for self-trackers, coaches and admins.",
       areasTitle: "Choose your area",
       searchLabel: "Search help",
