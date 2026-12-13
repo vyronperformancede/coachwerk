@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildDatevCsv, datevDocument, datevPeriod, DATEV_COLUMNS, defaultAccounts, encodeCp1252, invoiceBookings, type InvoiceForExport } from "./datev";
+import { buildDatevCsv, datevDocument, datevPeriod, DATEV_COLUMNS, defaultAccounts, encodeCp1252, invoiceBookings, type CorrectionForExport, type InvoiceForExport } from "./datev";
 
 const inv = (over: Partial<InvoiceForExport> = {}): InvoiceForExport => ({
   number: "RE-00012", issuedAt: "2026-11-03", recipient: "Mia Muster", description: "Online-Coaching November", grossCents: 14900,
@@ -39,6 +39,27 @@ describe("DATEV-Export", () => {
       ["2026-11-05", "RE-00012", 1360, 10000, false],
     ]);
     expect(invoiceBookings([inv()], acc, period, { payments: false })).toHaveLength(1);
+  });
+
+  it("Storno- und Korrekturbelege: Generalumkehr am Stornodatum, Erstattung als Erlösminderung und Auszahlung", () => {
+    const acc = defaultAccounts("SKR03", "standard", 1900);
+    const period = datevPeriod("2026-11")!;
+    const corr = (o: Partial<CorrectionForExport>): CorrectionForExport => ({
+      number: "RK-00001", invoiceNumber: "RE-00013", kind: "cancellation", issuedAt: "2026-11-10", recipient: "Mia Muster", description: "Online-Coaching November",
+      grossCents: 14900, netCents: 12521, taxCents: 2379, taxRateBps: 1900, currency: "EUR", method: null, ...o,
+    });
+    const b = invoiceBookings([inv({ number: "RE-00013", status: "void", paidAt: null })], acc, period, { payments: true }, [
+      corr({}),
+      corr({ number: "RK-00002", invoiceNumber: "RE-00012", kind: "refund", issuedAt: "2026-11-20", grossCents: 5000, method: "bank_transfer" }),
+      corr({ number: "RK-00003", kind: "refund", issuedAt: "2026-12-01", grossCents: 100 }),
+    ]);
+    expect(b.map((x) => [x.date, x.document, x.side, x.account, x.contraAccount, x.amountCents, x.reversal ?? false])).toEqual([
+      ["2026-11-03", "RE-00013", "S", 10000, 8400, 14900, false],
+      ["2026-11-10", "RE-00013", "S", 10000, 8400, 14900, true],
+      ["2026-11-20", "RE-00012", "H", 10000, 8400, 5000, false],
+      ["2026-11-20", "RE-00012", "H", 1200, 10000, 5000, false],
+    ]);
+    expect(b[1].text).toContain("RK-00001");
   });
 
   it("Datei: Kopfzeile mit 31 Feldern, 125 Spalten, Dezimalkomma, DDMM, CRLF", () => {

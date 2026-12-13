@@ -964,6 +964,7 @@ export const helpTr: HelpTexts = {
         "Ödemeyi kaydet, örneğin havale, nakit veya PayPal ile.",
         "Faturayı oluştur. Otomatik olarak sıralı bir numara alır.",
         "Faturalar için gönderen ve banka bilgilerini „Ödeme ayarları“ altında belirlersin.",
+        "Faturalı bir alacağı iptal eder veya iade edersen, kendi numarasıyla otomatik olarak bir iptal faturası veya fatura düzeltmesi oluşur. Bunu „İptal ve düzeltme belgeleri“ altında bulursun; danışanın da faturasının yanında görür.",
       ],
       tips: ["Mali müşavirin için faturaları „Dışa aktar (DATEV/CSV)“ altında dışa aktar.", "Vergi numarası veya KDV kimlik numarası olmadan fatura oluşturulamaz – küçük işletmeler için de (§ 14 UStG)."],
     },
@@ -977,7 +978,7 @@ export const helpTr: HelpTexts = {
         "Dosyayı indir ve mali müşavirine ilet.",
       ],
       tips: [
-        "İptal edilen faturalar, muhasebe doğru kalsın diye ters kayıt olarak görünür.",
+        "İptal ve düzeltme belgeleri dahildir: iptaller iptal tarihinde ters kayıt, iadeler gelir azalışı olarak (ödemelerle birlikte ayrıca ödeme çıkışı olarak).",
         "İlk dışa aktarımı göndermeden önce hesapları bir kez mali müşavirine kontrol ettir.",
       ],
     },

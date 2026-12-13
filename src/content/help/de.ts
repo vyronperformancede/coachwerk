@@ -968,6 +968,7 @@ export const helpDe: HelpTexts = {
         "Wähle Kunde, Betrag, Zeitraum und Fälligkeit.",
         "Erfasse den Zahlungseingang, zum Beispiel per Überweisung, bar oder PayPal.",
         "Erstelle die Rechnung. Sie bekommt automatisch eine fortlaufende Nummer.",
+        "Stornierst oder erstattest du eine Forderung mit Rechnung, entsteht automatisch eine Stornorechnung bzw. Rechnungskorrektur mit eigener Nummer. Du findest sie unter „Storno- und Korrekturbelege“; dein Kunde sieht sie bei seiner Rechnung.",
         "Absender und Bankdaten für Rechnungen legst du unter „Zahlungseinstellungen“ fest.",
       ],
       tips: ["Für die Steuerberatung exportierst du Rechnungen unter „Export (DATEV/CSV)“.", "Ohne Steuernummer oder USt-IdNr. lässt sich keine Rechnung erstellen – auch nicht als Kleinunternehmer (§ 14 UStG)."],
@@ -982,7 +983,7 @@ export const helpDe: HelpTexts = {
         "Lade die Datei herunter und gib sie an deine Steuerberatung weiter.",
       ],
       tips: [
-        "Stornierte Rechnungen erscheinen als Generalumkehr, damit die Buchhaltung stimmt.",
+        "Storno- und Korrekturbelege sind enthalten: Stornos als Generalumkehr am Stornodatum, Erstattungen als Erlösminderung (mit Zahlungen auch als Auszahlung).",
         "Lass die Konten einmal von deiner Steuerberatung prüfen, bevor du den ersten Export weitergibst.",
       ],
     },

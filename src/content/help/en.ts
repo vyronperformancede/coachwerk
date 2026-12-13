@@ -964,6 +964,7 @@ export const helpEn: HelpTexts = {
         "Record the payment, for example by bank transfer, cash or PayPal.",
         "Create the invoice. It gets a running number automatically.",
         "Set sender and bank details for invoices under “Payment settings”.",
+        "If you cancel or refund a charge with an invoice, a cancellation invoice or invoice correction with its own number is created automatically. You find it under “Cancellation and correction documents”; your client sees it with their invoice.",
       ],
       tips: ["For your tax advisor, export invoices under “Export (DATEV/CSV)”.", "Invoices cannot be issued without a tax number or VAT ID – also for small businesses (§ 14 UStG)."],
     },
@@ -977,7 +978,7 @@ export const helpEn: HelpTexts = {
         "Download the file and pass it on to your tax advisor.",
       ],
       tips: [
-        "Voided invoices appear as a reversal entry so your books stay correct.",
+        "Cancellation and correction documents are included: cancellations as a reversal on the cancellation date, refunds as a revenue reduction (with payments also as a payout).",
         "Have your tax advisor check the accounts once before you send the first export.",
       ],
     },

@@ -5,7 +5,7 @@ import { buildDatevCsv, datevPeriod, encodeCp1252, invoiceBookings } from "@/lib
 import { createClient } from "@/lib/supabase/server";
 import { getActiveMembership, getPermissions, getSessionUser } from "@/server/auth";
 import { loadOrgTz } from "@/server/calendar";
-import { loadDatevSettings, loadInvoicesForExport } from "@/server/invoice-export";
+import { loadCorrectionsForExport, loadDatevSettings, loadInvoicesForExport } from "@/server/invoice-export";
 import { rateLimit } from "@/lib/rate-limit";
 
 const noStore = { "Cache-Control": "private, no-store" };
@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
   const [settings, tz] = await Promise.all([loadDatevSettings(membership.organizationId), loadOrgTz(membership.organizationId)]);
   const period = datevPeriod(parsed.data.period, settings.fiscalYearStart);
   if (!period) return new NextResponse("Bad Request", { status: 400, headers: noStore });
-  const invoices = await loadInvoicesForExport(period.from, period.to, tz);
+  const [invoices, corrections] = await Promise.all([loadInvoicesForExport(period.from, period.to, tz), loadCorrectionsForExport(period.from, period.to, tz)]);
 
   if (format === "csv") {
     const rows = invoices.filter((i) => i.issuedAt >= period.from && i.issuedAt <= period.to).map((i) => [
@@ -42,6 +42,13 @@ export async function GET(request: NextRequest) {
       (i.taxCents / 100).toFixed(2).replace(".", ","), (i.grossCents / 100).toFixed(2).replace(".", ","), i.currency, i.status, i.paidAt ?? "", i.method ?? "",
       (i.refundedCents / 100).toFixed(2).replace(".", ","),
     ]);
+    // Storno- und Korrekturbelege als eigene Zeilen mit negativen Beträgen
+    const eur = (c: number) => (c / 100).toFixed(2).replace(".", ",");
+    for (const c of corrections.filter((x) => x.issuedAt >= period.from && x.issuedAt <= period.to)) {
+      rows.push([c.number, c.issuedAt, c.recipient, `${c.kind === "cancellation" ? "Storno" : "Erstattung"} zu ${c.invoiceNumber}: ${c.description}`,
+        eur(-c.netCents), (c.taxRateBps / 100).toString().replace(".", ","), eur(-c.taxCents), eur(-c.grossCents), c.currency,
+        c.kind === "cancellation" ? "storno" : "erstattung", "", c.method ?? "", ""]);
+    }
     const csv = toCsv(["Rechnungsnummer", "Rechnungsdatum", "Empfänger", "Leistung", "Netto", "USt-Satz %", "USt", "Brutto", "Währung", "Status",
       "Bezahlt am", "Zahlart", "Erstattet"], rows);
     return new NextResponse(csv, {
@@ -57,7 +64,7 @@ export async function GET(request: NextRequest) {
   const csv = buildDatevCsv({
     consultantNumber: settings.consultantNumber, clientNumber: settings.clientNumber, accountLength: settings.accountLength, period,
     label: `Rechnungen ${parsed.data.period}`, exportedBy: profile?.full_name ?? "",
-  }, invoiceBookings(invoices, settings.accounts, period, { payments: payments === "1" }));
+  }, invoiceBookings(invoices, settings.accounts, period, { payments: payments === "1" }, corrections));
   return new NextResponse(Buffer.from(encodeCp1252(csv)), {
     headers: {
       ...noStore, "Content-Type": "text/csv; charset=windows-1252",

@@ -187,8 +187,31 @@ export interface InvoiceForExport {
   refundedCents: number;
 }
 
-/** Buchungen aus Rechnungen (Debitor an Erlös) und optional Zahlungseingängen (Geldkonto an Debitor). */
-export function invoiceBookings(invoices: InvoiceForExport[], accounts: DatevAccounts, period: DatevPeriod, opts: { payments: boolean }): DatevBooking[] {
+/** Storno- bzw. Korrekturbeleg (Stornorechnung oder Rechnungskorrektur bei Erstattung). */
+export interface CorrectionForExport {
+  number: string;
+  /** Nummer der Originalrechnung (Belegfeld 1, damit der offene Posten ausgeglichen wird) */
+  invoiceNumber: string;
+  kind: "cancellation" | "refund";
+  /** Belegdatum JJJJ-MM-TT (Zeitzone der Organisation) */
+  issuedAt: string;
+  recipient: string;
+  description: string;
+  /** positiver Bruttobetrag des Belegs */
+  grossCents: number;
+  netCents: number;
+  taxCents: number;
+  taxRateBps: number;
+  currency: string;
+  method: string | null;
+}
+
+/**
+ * Buchungen aus Rechnungen (Debitor an Erlös), optional Zahlungseingängen (Geldkonto an Debitor) und aus
+ * Storno-/Korrekturbelegen: Storno als Generalumkehr der Rechnung am Stornodatum, Erstattung als Erlösminderung
+ * (Erlös an Debitor) und – mit Zahlungen – als Auszahlung (Debitor an Geldkonto).
+ */
+export function invoiceBookings(invoices: InvoiceForExport[], accounts: DatevAccounts, period: DatevPeriod, opts: { payments: boolean }, corrections: CorrectionForExport[] = []): DatevBooking[] {
   const inPeriod = (d: string | null) => Boolean(d && d >= period.from && d <= period.to);
   const out: DatevBooking[] = [];
   for (const inv of invoices) {
@@ -199,14 +222,30 @@ export function invoiceBookings(invoices: InvoiceForExport[], accounts: DatevAcc
         date: inv.issuedAt, document: inv.number, text: label,
       };
       out.push(base);
-      // Stornierte Rechnung: Generalumkehr im selben Zeitraum, damit Erlös und Forderung ausgeglichen sind
-      if (inv.status === "void") out.push({ ...base, reversal: true, text: `Storno ${label}` });
+      // Stornierte Rechnung ohne Stornobeleg (vor Einführung der Belege): Generalumkehr im selben Zeitraum
+      const hasCancellation = corrections.some((c) => c.kind === "cancellation" && c.invoiceNumber === inv.number);
+      if (inv.status === "void" && !hasCancellation) out.push({ ...base, reversal: true, text: `Storno ${label}` });
     }
     if (opts.payments && inv.status !== "void" && inv.paidAt && inPeriod(inv.paidAt)) {
       out.push({
         amountCents: inv.grossCents, side: "S", currency: inv.currency, account: inv.method === "stripe" ? accounts.stripe : accounts.bank,
         contraAccount: accounts.debtor, date: inv.paidAt, document: inv.number, text: `Zahlung ${label}`,
       });
+    }
+  }
+  for (const c of corrections) {
+    if (!inPeriod(c.issuedAt)) continue;
+    const label = `${c.number} ${c.recipient} ${c.description}`.trim();
+    if (c.kind === "cancellation") {
+      out.push({ amountCents: c.grossCents, side: "S", currency: c.currency, account: accounts.debtor, contraAccount: accounts.revenue,
+        date: c.issuedAt, document: c.invoiceNumber, text: `Storno ${label}`, reversal: true });
+    } else {
+      out.push({ amountCents: c.grossCents, side: "H", currency: c.currency, account: accounts.debtor, contraAccount: accounts.revenue,
+        date: c.issuedAt, document: c.invoiceNumber, text: `Erstattung ${label}` });
+      if (opts.payments) {
+        out.push({ amountCents: c.grossCents, side: "H", currency: c.currency, account: c.method === "stripe" ? accounts.stripe : accounts.bank,
+          contraAccount: accounts.debtor, date: c.issuedAt, document: c.invoiceNumber, text: `Auszahlung ${label}` });
+      }
     }
   }
   return out.sort((a, b) => a.date.localeCompare(b.date) || a.document.localeCompare(b.document));

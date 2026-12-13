@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Storno- und Korrekturbelege (2026-12-13)
+
+### Neu
+- Stornieren einer Forderung mit Rechnung erzeugt automatisch eine Stornorechnung, jede Erstattung (manuell oder über Stripe) eine Rechnungskorrektur – mit eigenem Nummernkreis (`RK-…`), eigenem Datum, Verweis auf die Originalrechnung und unveränderlichem Snapshot (Tabelle `invoice_corrections`, Trigger auf `coaching_payments`, Migration 20261213005000).
+- Coach und Kunde sehen die Belege bei der Forderung bzw. Rechnung und können sie drucken/als PDF speichern.
+- DATEV-Export: Storno als Generalumkehr am Stornodatum, Erstattung als Erlösminderung und (mit Zahlungen) als Auszahlung; CSV-Liste enthält die Belege mit negativen Beträgen.
+
 ## [Unreleased] – Übungsnamen und Automationen in Englisch und Türkisch (2026-12-13)
 
 ### Geändert

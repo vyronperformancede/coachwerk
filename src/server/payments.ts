@@ -38,6 +38,26 @@ export async function loadPayment(id: string) {
   return data;
 }
 
+/** Storno- oder Korrekturbeleg (Snapshot wie die Rechnung, Beträge negativ, mit Verweis auf die Originalrechnung). */
+export interface CorrectionSnapshot extends Omit<InvoiceSnapshot, "dueDate" | "bank"> {
+  kind: "cancellation" | "refund";
+  refersTo: { number: string; issuedAt: string };
+}
+
+/** Storno- und Korrekturbelege einer Forderung (RLS: Team mit Zahlungsrecht und die eigene Kundin/der eigene Kunde). */
+export async function loadCorrections(paymentId: string) {
+  const supabase = await createClient();
+  const { data } = await supabase.from("invoice_corrections")
+    .select("id, kind, number, issued_at, gross_cents, currency, document").eq("payment_id", paymentId).order("issued_at");
+  return data ?? [];
+}
+
+export async function loadCorrection(paymentId: string, correctionId: string) {
+  const supabase = await createClient();
+  const { data } = await supabase.from("invoice_corrections").select("id, client_id, document").eq("payment_id", paymentId).eq("id", correctionId).maybeSingle();
+  return data;
+}
+
 export async function loadPaymentSettings(orgId: string) {
   const supabase = await createClient();
   const { data } = await supabase.from("payment_settings").select("*").eq("organization_id", orgId).maybeSingle();
