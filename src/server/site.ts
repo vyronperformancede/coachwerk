@@ -7,7 +7,7 @@ export interface PublicSite {
   headline: string | null; about: string | null; qualifications: string[]; focus_areas: string[]; languages: string[]; formats: string[];
   location_text: string | null; photo_path: string | null; show_prices: boolean; show_contact: boolean;
   seo_title: string | null; seo_description: string | null; noindex: boolean; imprint: string | null; privacy: string | null;
-  packages: { id: string; name: string; description: string | null; billing: string; price_cents: number | null; currency: string; duration_months: number | null }[];
+  packages: { id: string; name: string; description: string | null; billing: string; price_cents: number | null; currency: string; duration_months: number | null; bookable?: boolean }[];
   forms: { slug: string; title: string; booking: boolean }[];
   draft?: boolean;
 }

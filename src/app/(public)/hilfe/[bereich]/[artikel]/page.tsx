@@ -3,18 +3,30 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getT } from "@/i18n/server";
+import type { MessageKey } from "@/i18n/translate";
 import { HelpCrumbs, HelpShot, HelpSteps, HelpTips } from "@/components/help/help-parts";
 import { areaText, articlesOf, articleText, findArticle, groupTitle, isHelpArea, shotSrc } from "@/content/help";
 import { canSeeHelpArea } from "@/server/help";
+import { JsonLd } from "@/components/marketing/sections";
+import { ogLocale } from "@/i18n/config";
+import { brand } from "@/config/brand";
 
 export async function generateMetadata({ params }: PageProps<"/hilfe/[bereich]/[artikel]">): Promise<Metadata> {
   const { bereich, artikel } = await params;
   const meta = findArticle(bereich, artikel);
   if (!meta) return {};
-  const { locale } = await getT();
+  const { t, locale } = await getT();
   const text = articleText(locale, meta.slug);
+  // Eindeutiger Titel mit Suchbegriff „Anleitung“; Bereich nur, solange der Titel kurz genug für Google bleibt (ca. 50 Zeichen plus Marke)
+  const withArea = t("site.help.articleMetaTitle", { title: text.title, area: t(`site.help.areaShort.${meta.area}` as MessageKey) });
+  const short = t("site.help.articleMetaTitleShort", { title: text.title });
+  const title = withArea.length <= 50 ? withArea : short.length <= 50 ? short : text.title;
+  // Sehr kurze Zusammenfassungen um den ersten Schritt ergänzen, aber nicht über ca. 145 Zeichen
+  const extended = text.steps[0] ? `${text.summary} ${text.steps[0]}` : text.summary;
+  const description = text.summary.length < 90 && extended.length <= 145 ? extended : text.summary;
   return {
-    title: text.title, description: text.summary, alternates: { canonical: `/hilfe/${bereich}/${artikel}` },
+    title, description, alternates: { canonical: `/hilfe/${bereich}/${artikel}` },
+    openGraph: { title, description, url: `/hilfe/${bereich}/${artikel}`, type: "article", siteName: brand.productName, locale: ogLocale(locale) },
     robots: bereich === "admin" ? { index: false, follow: false } : undefined,
   };
 }
@@ -31,8 +43,21 @@ export default async function HelpArticlePage({ params }: PageProps<"/hilfe/[ber
   const prev = list[idx - 1], next = list[idx + 1];
   const siblings = list.filter((a) => a.group === meta.group && a.slug !== meta.slug);
   const src = shotSrc(locale, meta);
+  const site = (process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl).replace(/\/$/, "");
   return (
     <div className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:pt-12">
+      {bereich !== "admin" && <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "TechArticle", headline: text.title, description: text.summary, inLanguage: locale, url: `${site}/hilfe/${bereich}/${meta.slug}`,
+            ...(src ? { image: `${site}${src}` } : {}), publisher: { "@type": "Organization", name: brand.company, url: site } },
+          { "@type": "BreadcrumbList", itemListElement: [
+            { "@type": "ListItem", position: 1, name: t("site.help.title"), item: `${site}/hilfe` },
+            { "@type": "ListItem", position: 2, name: area.title, item: `${site}/hilfe/${bereich}` },
+            { "@type": "ListItem", position: 3, name: text.title, item: `${site}/hilfe/${bereich}/${meta.slug}` },
+          ] },
+        ],
+      }} />}
       <HelpCrumbs label={t("site.help.breadcrumb")} items={[{ href: "/hilfe", label: t("site.help.title") }, { href: `/hilfe/${bereich}`, label: area.title }, { label: text.title }]} />
       <div className={src && meta.shot?.device === "desktop" ? "space-y-8" : "grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]"}>
         <article className="min-w-0 max-w-3xl">

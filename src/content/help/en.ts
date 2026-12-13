@@ -150,6 +150,38 @@ export const helpEn: HelpTexts = {
         "You can hide calories and body weight in the nutrition settings.",
       ],
     },
+    "barcode-scannen": {
+      title: "Scan a barcode",
+      summary: "Log packaged food with your camera. Included from the Plus plan.",
+      steps: [
+        "Open “Nutrition” and tap the round plus next to a meal.",
+        "Tap the barcode icon next to the search field.",
+        "Allow camera access the first time. This also works on iPhone.",
+        "Hold the barcode inside the gold frame. It is detected automatically.",
+        "Choose the portion and tap “Add to …”.",
+      ],
+      tips: [
+        "If a product is not found, you can create it yourself with the details from the package.",
+        "Without a camera, type the digits below the barcode by hand.",
+        "The camera image is only analysed on your device and never stored.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Weekly nutrition report",
+      summary: "See at a glance how your week went.",
+      steps: [
+        "Open “Nutrition” and tap the chart icon at the top or “Weekly analysis” further down.",
+        "At the top you see your calories per day. The dashed line is your daily goal.",
+        "Below, the ring shows how your energy is split between protein, carbs and fat.",
+        "The table lists fibre, sugar, salt, water and protein per kilogram of body weight as a daily average.",
+        "Under “Most frequent foods” you see what you ate most this week.",
+        "Use the arrows next to the heading to go to the previous week.",
+      ],
+      tips: [
+        "The average only counts days on which you logged something.",
+        "If a food has no data for sugar or salt, a note appears below.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Meal photos",
       summary: "Photograph your plate right in the food diary. Coached clients get comments from their coach.",
@@ -298,7 +330,7 @@ export const helpEn: HelpTexts = {
         "Weekly reports and assessments: reviews and tests from your coach.",
         "Calendar: see appointments and, if offered, book them yourself.",
         "Documents and courses: guides, videos and learning programs.",
-        "Groups, community and challenges: together with other clients.",
+        "Groups, community and challenges: together with other clients. In the community you can also share photos and videos.",
         "Contract and payments: your agreement and your invoices.",
       ],
       tips: ["You only see areas your coach uses."],
@@ -339,7 +371,7 @@ export const helpEn: HelpTexts = {
       ],
     },
     "einstellungen-kunde": {
-      title: "Settings",
+      title: "Settings in your client account",
       summary: "Language, look, units, notifications and security.",
       steps: [
         "Open “Settings” from the menu.",
@@ -401,7 +433,7 @@ export const helpEn: HelpTexts = {
       tips: ["Menu items with a lock are not in your plan. Tap one to see which plan includes it."],
     },
     "einstellungen-coach": {
-      title: "Settings",
+      title: "Settings in the coach portal",
       summary: "Company details, colour, language, menu and security.",
       steps: [
         "Open “Settings”.",
@@ -579,6 +611,8 @@ export const helpEn: HelpTexts = {
         "Create a food with nutrients per 100 g.",
         "Build a recipe from several ingredients. The nutrients are calculated.",
         "With recipe import you take over a recipe from a website, if you have the rights to it.",
+        "When building plans and recipes, basic foods (German Nutrient Database) and branded products appear while you type. They are marked “Basic” and are added to your foods when you pick them.",
+        "A product is missing? Under “Foods”, use “Search Open Food Facts” by name or barcode and tap “Import”.",
       ],
     },
     "check-ins-einrichten": {
@@ -646,6 +680,21 @@ export const helpEn: HelpTexts = {
         "Under “Settings & snippets” you save texts you write often.",
       ],
     },
+    "rundnachrichten": {
+      title: "Broadcasts",
+      summary: "One message to all clients or a group, right away or scheduled.",
+      steps: [
+        "Open “Messages” and tap “Broadcast”.",
+        "Write your message. With the first-name placeholder (see the hint below the field) you address every client personally.",
+        "Choose the recipients: all your clients or one group.",
+        "Choose “Send now” or “Scheduled” with date and time.",
+        "The history shows how many clients received the message. You can cancel scheduled messages.",
+      ],
+      tips: [
+        "Every client receives the message as a private message in their chat and never sees other recipients.",
+        "Only clients with app access that you coach receive it.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videos and video analysis",
       summary: "Check technique with drawings, angles and voice comments.",
@@ -663,10 +712,11 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Community” and create spaces with rules.",
         "Clients post, comment and vote in polls. You can moderate.",
+        "With “Add photos or videos” you attach up to 4 images or videos to a post. Clients can do this too.",
         "Open “Challenges” and tap “New challenge”, for example steps or workouts.",
         "Clients see an anonymous leaderboard and earn badges.",
       ],
-      tips: ["Challenges about weight loss or calories are not possible on purpose."],
+      tips: ["Challenges about weight loss or calories are not possible on purpose.", "If you hide a post, its photos and videos are hidden from others too."],
     },
     "aufgaben-und-bibliothek": {
       title: "Tasks and library",
@@ -761,6 +811,14 @@ export const helpEn: HelpTexts = {
         "Add your legal notice and privacy policy.",
         "Look at the preview and publish the page.",
         "Enquiries from the contact form go straight to “Leads”.",
+        "Sell packages directly: open “Contracts” → “Packages”, choose a package with a fixed price and tick “Bookable online on the website”.",
+        "First connect your own Stripe account under “Payments” → “Payment settings”. The money goes straight to you.",
+        "“Book now” then appears on your website. Prospects see the contract text, pay and get a link to their account right away.",
+        "Client, active contract, payment and invitation are created automatically. You get a notification, and the booking is listed under “Payments” → “Online bookings”.",
+      ],
+      tips: [
+        "For monthly, quarterly or yearly packages Stripe keeps charging automatically. If you cancel or end the contract, the charges stop too.",
+        "Have your contract text and withdrawal notice checked legally. Store them as the contract template of the package.",
       ],
     },
     "steckbrief-und-anfragen": {

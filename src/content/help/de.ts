@@ -154,6 +154,38 @@ export const helpDe: HelpTexts = {
         "Kalorien und Gewicht kannst du in den Ernährungs-Einstellungen ausblenden.",
       ],
     },
+    "barcode-scannen": {
+      title: "Barcode scannen",
+      summary: "Trage verpackte Lebensmittel mit der Kamera ein. Enthalten ab dem Tarif Plus.",
+      steps: [
+        "Öffne „Ernährung“ und tippe bei einer Mahlzeit auf das runde Plus.",
+        "Tippe neben dem Suchfeld auf das Barcode-Symbol.",
+        "Erlaube beim ersten Mal den Zugriff auf die Kamera. Das klappt auch auf dem iPhone.",
+        "Halte den Strichcode in den goldenen Rahmen. Er wird automatisch erkannt.",
+        "Wähle die Portion und tippe auf „Zu … hinzufügen“.",
+      ],
+      tips: [
+        "Wird ein Produkt nicht gefunden, kannst du es mit den Angaben von der Verpackung selbst anlegen.",
+        "Ohne Kamera gibst du die Ziffern unter dem Strichcode von Hand ein.",
+        "Das Kamerabild wird nur auf deinem Gerät ausgewertet und nicht gespeichert.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Wochenauswertung Ernährung",
+      summary: "Sieh auf einen Blick, wie deine Woche gelaufen ist.",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Diagramm-Symbol oder unten auf „Wochenauswertung“.",
+        "Oben siehst du deine Kalorien je Tag. Die gestrichelte Linie ist dein Tagesziel.",
+        "Darunter zeigt der Ring, wie sich deine Energie auf Protein, Kohlenhydrate und Fett verteilt.",
+        "In der Tabelle stehen Ballaststoffe, Zucker, Salz, Wasser und Protein pro Kilogramm Körpergewicht als Durchschnitt pro Tag.",
+        "Unter „Häufigste Lebensmittel“ siehst du, was du diese Woche am meisten gegessen hast.",
+        "Mit den Pfeilen neben der Überschrift wechselst du zur Vorwoche.",
+      ],
+      tips: [
+        "Der Durchschnitt zählt nur Tage, an denen du etwas eingetragen hast.",
+        "Fehlen bei einem Lebensmittel Angaben wie Zucker oder Salz, steht ein Hinweis darunter.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Mahlzeitenfotos",
       summary: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Betreute Kunden erhalten dazu Kommentare ihres Coaches.",
@@ -302,7 +334,7 @@ export const helpDe: HelpTexts = {
         "Wochenberichte und Leistungstests: Rückblicke und Tests von deinem Coach.",
         "Kalender: Termine ansehen und, wenn angeboten, selbst buchen.",
         "Dokumente und Kurse: Anleitungen, Videos und Lernprogramme.",
-        "Gruppen, Community und Challenges: gemeinsam mit anderen Kunden.",
+        "Gruppen, Community und Challenges: gemeinsam mit anderen Kunden. In der Community kannst du auch Fotos und Videos teilen.",
         "Vertrag und Zahlungen: deine Vereinbarung und deine Rechnungen.",
       ],
       tips: ["Du siehst nur Bereiche, die dein Coach nutzt."],
@@ -343,7 +375,7 @@ export const helpDe: HelpTexts = {
       ],
     },
     "einstellungen-kunde": {
-      title: "Einstellungen",
+      title: "Einstellungen im Kundenkonto",
       summary: "Sprache, Aussehen, Einheiten, Mitteilungen und Sicherheit.",
       steps: [
         "Öffne über das Menü „Einstellungen“.",
@@ -406,7 +438,7 @@ export const helpDe: HelpTexts = {
       tips: ["Menüpunkte mit Schloss sind in deinem Tarif nicht enthalten. Ein Tipp darauf zeigt dir, ab welchem Tarif sie dabei sind."],
     },
     "einstellungen-coach": {
-      title: "Einstellungen",
+      title: "Einstellungen im Coach-Portal",
       summary: "Unternehmensdaten, Farbe, Sprache, Menü und Sicherheit.",
       steps: [
         "Öffne „Einstellungen“.",
@@ -584,6 +616,8 @@ export const helpDe: HelpTexts = {
         "Lege ein Lebensmittel mit Nährwerten pro 100 g an.",
         "Erstelle ein Rezept aus mehreren Zutaten. Die Nährwerte werden berechnet.",
         "Mit dem Rezeptimport übernimmst du ein Rezept von einer Webseite, wenn du die Rechte daran hast.",
+        "Beim Zusammenstellen von Plänen und Rezepten findest du Grundnahrungsmittel (Bundeslebensmittelschlüssel) und Markenprodukte schon beim Tippen. Sie sind mit „Basis“ markiert und werden beim Auswählen übernommen.",
+        "Ein Produkt fehlt? Suche es unter „Lebensmittel“ mit „In Open Food Facts suchen“ per Name oder Barcode und tippe auf „Übernehmen“.",
       ],
     },
     "check-ins-einrichten": {
@@ -651,6 +685,21 @@ export const helpDe: HelpTexts = {
         "Unter „Einstellungen & Bausteine“ speicherst du Texte, die du oft schreibst.",
       ],
     },
+    "rundnachrichten": {
+      title: "Rundnachrichten",
+      summary: "Eine Nachricht an alle Kunden oder eine Gruppe, sofort oder geplant.",
+      steps: [
+        "Öffne „Nachrichten“ und tippe auf „Rundnachricht“.",
+        "Schreib deine Nachricht. Mit dem Platzhalter für den Vornamen (Hinweis unter dem Feld) sprichst du jeden Kunden persönlich an.",
+        "Wähle die Empfänger: alle deine Kunden oder eine Gruppe.",
+        "Wähle „Sofort senden“ oder „Zeitgesteuert“ mit Datum und Uhrzeit.",
+        "Im Verlauf siehst du, wie viele Kunden die Nachricht bekommen haben. Geplante Nachrichten kannst du abbrechen.",
+      ],
+      tips: [
+        "Jeder Kunde bekommt die Nachricht als Einzelnachricht in seinem Chat und sieht keine anderen Empfänger.",
+        "Es erhalten nur Kunden mit App-Zugang, die du betreust.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videos und Videoanalyse",
       summary: "Technik prüfen mit Zeichnungen, Winkeln und Sprachkommentar.",
@@ -668,10 +717,11 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Community“ und lege Bereiche mit Regeln an.",
         "Kunden posten, kommentieren und stimmen in Umfragen ab. Du kannst moderieren.",
+        "Mit „Fotos oder Videos hinzufügen“ hängst du bis zu 4 Bilder oder Videos an einen Beitrag. Kunden können das auch.",
         "Öffne „Challenges“ und tippe auf „Neue Challenge“, zum Beispiel Schritte oder Trainings.",
         "Kunden sehen eine anonyme Rangliste und bekommen Abzeichen.",
       ],
-      tips: ["Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich."],
+      tips: ["Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich.", "Blendest du einen Beitrag aus, sind auch seine Fotos und Videos für andere unsichtbar."],
     },
     "aufgaben-und-bibliothek": {
       title: "Aufgaben und Bibliothek",
@@ -766,6 +816,14 @@ export const helpDe: HelpTexts = {
         "Füge dein Impressum und deine Datenschutzerklärung hinzu.",
         "Schau dir die Vorschau an und veröffentliche die Seite.",
         "Anfragen über das Kontaktformular landen direkt bei „Interessenten“.",
+        "Pakete direkt verkaufen: Öffne „Verträge“ → „Pakete“, wähle ein Paket mit festem Preis und hake „Auf der Website online buchbar“ an.",
+        "Verbinde vorher unter „Zahlungen“ → „Zahlungseinstellungen“ dein eigenes Stripe-Konto. Das Geld geht direkt an dich.",
+        "Auf deiner Website erscheint dann „Jetzt buchen“. Interessenten sehen den Vertragstext, zahlen und bekommen sofort einen Link zu ihrem Konto.",
+        "Kunde, aktiver Vertrag, Zahlung und Einladung entstehen automatisch. Du bekommst einen Hinweis, die Buchung steht unter „Zahlungen“ → „Online-Buchungen“.",
+      ],
+      tips: [
+        "Bei Monats-, Quartals- oder Jahrespaketen bucht Stripe automatisch weiter. Kündigst oder beendest du den Vertrag, endet auch die Abbuchung.",
+        "Lass deinen Vertragstext und deine Widerrufsbelehrung rechtlich prüfen. Hinterlege sie als Vertragsvorlage am Paket.",
       ],
     },
     "steckbrief-und-anfragen": {

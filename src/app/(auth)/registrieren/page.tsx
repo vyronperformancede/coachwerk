@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brand } from "@/config/brand";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { RegisterForm } from "./register-form";
 import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
 import { PromoBanner } from "@/components/billing/promo-banner";
 import { parseProviders } from "@/lib/oauth";
+import { siteMetadata } from "@/lib/site-meta";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return { title: t("pageTitles.signup"), description: t("auth.register.metaDescription", { product: brand.productName }) };
-}
+/** Eine Adresse für Google: ?art=coach|selbst und Empfehlungsparameter zeigen per Canonical auf /registrieren. */
+export const generateMetadata = (): Promise<Metadata> => siteMetadata("signup", "/registrieren");
 
 export default async function RegisterPage({ searchParams }: PageProps<"/registrieren">) {
   const { t } = await getT();

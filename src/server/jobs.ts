@@ -22,6 +22,7 @@ export async function runScheduledJobs() {
   await step("reportDrafts", async () => { const r = await db.rpc("generate_report_drafts"); return r.error ? "error" : r.data; });
   await step("enqueued", async () => { const r = await db.rpc("enqueue_automation_runs"); return r.error ? "error" : r.data; });
   await step("automations", async () => { const r = await db.rpc("process_automation_runs", { p_limit: 500 }); return r.error ? "error" : r.data; });
+  await step("broadcasts", async () => { const r = await db.rpc("process_due_broadcasts", { p_limit: 20 }); return r.error ? "error" : r.data; });
   await step("challenges", async () => { const r = await db.rpc("process_challenges"); return r.error ? "error" : r.data; });
   await step("importPurge", async () => { const r = await db.rpc("purge_import_jobs"); return r.error ? "error" : r.data; });
   await step("webhooks", () => deliverWebhooks(100));
@@ -42,6 +43,14 @@ export async function runScheduledJobs() {
     for (const f of data ?? []) byBucket.set(f.bucket, [...(byBucket.get(f.bucket) ?? []), f.path]);
     for (const [bucket, paths] of byBucket) for (let i = 0; i < paths.length; i += 100) await db.storage.from(bucket).remove(paths.slice(i, i + 100));
     return (data ?? []).length;
+  });
+  await step("communityMedia", async () => {
+    // Medien gelöschter Beiträge und nie veröffentlichte Uploads entfernen
+    const { data, error } = await db.rpc("claim_stale_community_media", { p_limit: 500 });
+    if (error) return "error";
+    const paths = (data ?? []).map((m) => m.path);
+    for (let i = 0; i < paths.length; i += 100) await db.storage.from("community-media").remove(paths.slice(i, i + 100));
+    return paths.length;
   });
   // Für den Systemstatus im Super-Admin-Bereich (nur Zeitpunkt und Schrittstatus, keine Inhalte)
   await db.from("system_settings").upsert({ key: "jobs.last_run", value: { at: new Date().toISOString(), result } as never });

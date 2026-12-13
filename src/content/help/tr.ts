@@ -150,6 +150,38 @@ export const helpTr: HelpTexts = {
         "Kalorileri ve vücut ağırlığını beslenme ayarlarında gizleyebilirsin.",
       ],
     },
+    "barcode-scannen": {
+      title: "Barkod tara",
+      summary: "Paketli besinleri kamerayla kaydet. Plus paketinden itibaren dahildir.",
+      steps: [
+        "„Beslenme“yi aç ve bir öğünün yanındaki yuvarlak artıya dokun.",
+        "Arama alanının yanındaki barkod simgesine dokun.",
+        "İlk seferde kamera erişimine izin ver. iPhone’da da çalışır.",
+        "Barkodu altın renkli çerçevenin içinde tut. Otomatik olarak tanınır.",
+        "Porsiyonu seç ve öğüne ekle.",
+      ],
+      tips: [
+        "Ürün bulunamazsa, ambalajdaki bilgilerle kendin oluşturabilirsin.",
+        "Kamera olmadan barkodun altındaki rakamları elle girersin.",
+        "Kamera görüntüsü yalnızca cihazında değerlendirilir ve kaydedilmez.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Haftalık beslenme değerlendirmesi",
+      summary: "Haftanın nasıl geçtiğini bir bakışta gör.",
+      steps: [
+        "„Beslenme“yi aç ve üstteki grafik simgesine ya da aşağıdaki „Haftalık analiz“e dokun.",
+        "En üstte günlük kalorilerini görürsün. Kesikli çizgi günlük hedefindir.",
+        "Altındaki halka, enerjinin protein, karbonhidrat ve yağa nasıl dağıldığını gösterir.",
+        "Tabloda lif, şeker, tuz, su ve kilogram vücut ağırlığı başına protein günlük ortalama olarak yer alır.",
+        "„En sık yenen besinler“ altında bu hafta en çok ne yediğini görürsün.",
+        "Başlığın yanındaki oklarla önceki haftaya geçersin.",
+      ],
+      tips: [
+        "Ortalama yalnızca bir şey kaydettiğin günleri sayar.",
+        "Bir besinde şeker veya tuz bilgisi yoksa altta bir not görünür.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Öğün fotoğrafları",
       summary: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Koçla çalışan danışanlar koçlarından yorum alır.",
@@ -298,7 +330,7 @@ export const helpTr: HelpTexts = {
         "Haftalık raporlar ve değerlendirmeler: koçundan özetler ve testler.",
         "Takvim: randevuları gör ve sunuluyorsa kendin ayırt.",
         "Belgeler ve kurslar: kılavuzlar, videolar ve öğrenme programları.",
-        "Gruplar, topluluk ve meydan okumalar: diğer danışanlarla birlikte.",
+        "Gruplar, topluluk ve meydan okumalar: diğer danışanlarla birlikte. Toplulukta fotoğraf ve video da paylaşabilirsin.",
         "Sözleşme ve ödemeler: anlaşman ve faturaların.",
       ],
       tips: ["Yalnızca koçunun kullandığı alanları görürsün."],
@@ -339,7 +371,7 @@ export const helpTr: HelpTexts = {
       ],
     },
     "einstellungen-kunde": {
-      title: "Ayarlar",
+      title: "Danışan hesabındaki ayarlar",
       summary: "Dil, görünüm, birimler, bildirimler ve güvenlik.",
       steps: [
         "Menüden „Ayarlar“ı aç.",
@@ -401,7 +433,7 @@ export const helpTr: HelpTexts = {
       tips: ["Kilit simgeli menü öğeleri paketine dahil değildir. Birine dokununca hangi pakette olduğunu görürsün."],
     },
     "einstellungen-coach": {
-      title: "Ayarlar",
+      title: "Koç portalındaki ayarlar",
       summary: "Firma bilgileri, renk, dil, menü ve güvenlik.",
       steps: [
         "„Ayarlar“ı aç.",
@@ -579,6 +611,8 @@ export const helpTr: HelpTexts = {
         "100 g başına besin değerleriyle bir besin oluştur.",
         "Birkaç malzemeden bir tarif oluştur. Besin değerleri hesaplanır.",
         "Tarif içe aktarma ile, hakların varsa, bir web sitesinden tarif alırsın.",
+        "Plan ve tarif oluştururken temel besinler (Alman besin veritabanı BLS) ve markalı ürünler sen yazarken görünür. „Temel“ olarak işaretlidir ve seçtiğinde besinlerine eklenir.",
+        "Bir ürün eksik mi? „Besinler“ altında „Open Food Facts’te ara“ ile ad veya barkodla ara ve „İçe aktar“a dokun.",
       ],
     },
     "check-ins-einrichten": {
@@ -646,6 +680,21 @@ export const helpTr: HelpTexts = {
         "„Ayarlar ve hazır metinler“ altında sık yazdığın metinleri kaydedersin.",
       ],
     },
+    "rundnachrichten": {
+      title: "Toplu mesajlar",
+      summary: "Tüm danışanlara veya bir gruba tek mesaj, hemen ya da planlı.",
+      steps: [
+        "„Mesajlar“ı aç ve „Toplu mesaj“a dokun.",
+        "Mesajını yaz. İlk ad yer tutucusuyla (alanın altındaki ipucuna bak) her danışana kişisel olarak hitap edersin.",
+        "Alıcıları seç: tüm danışanların veya bir grup.",
+        "„Hemen gönder“ veya tarih ve saatle „Zamanlanmış“ seç.",
+        "Geçmişte mesajın kaç danışana ulaştığını görürsün. Planlanmış mesajları iptal edebilirsin.",
+      ],
+      tips: [
+        "Her danışan mesajı kendi sohbetinde kişisel mesaj olarak alır ve diğer alıcıları görmez.",
+        "Yalnızca uygulama erişimi olan ve senin çalıştığın danışanlar alır.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videolar ve video analizi",
       summary: "Tekniği çizimler, açılar ve sesli yorumlarla kontrol et.",
@@ -663,10 +712,11 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Topluluk“u aç ve kurallarıyla alanlar oluştur.",
         "Danışanlar paylaşır, yorum yapar ve anketlerde oy verir. Sen yönetebilirsin.",
+        "„Fotoğraf veya video ekle“ ile bir gönderiye en fazla 4 görsel veya video eklersin. Danışanlar da bunu yapabilir.",
         "„Meydan okumalar“ı aç ve „Yeni meydan okuma“ya dokun, örneğin adım veya antrenman.",
         "Danışanlar anonim bir sıralama görür ve rozet kazanır.",
       ],
-      tips: ["Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir."],
+      tips: ["Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir.", "Bir gönderiyi gizlersen fotoğrafları ve videoları da başkalarına görünmez olur."],
     },
     "aufgaben-und-bibliothek": {
       title: "Görevler ve kütüphane",
@@ -761,6 +811,14 @@ export const helpTr: HelpTexts = {
         "Künyeni ve gizlilik politikanı ekle.",
         "Önizlemeye bak ve sayfayı yayınla.",
         "İletişim formundan gelen talepler doğrudan „Potansiyel danışanlar“a düşer.",
+        "Paketleri doğrudan sat: „Sözleşmeler“ → „Paketler“i aç, sabit fiyatlı bir paket seç ve „Web sitesinde çevrimiçi rezerve edilebilir“ kutusunu işaretle.",
+        "Önce „Ödemeler“ → „Ödeme ayarları“ altında kendi Stripe hesabını bağla. Para doğrudan sana gelir.",
+        "Ardından web sitende „Hemen rezervasyon yap“ görünür. Adaylar sözleşme metnini görür, öder ve hemen hesaplarına bir bağlantı alır.",
+        "Danışan, aktif sözleşme, ödeme ve davet otomatik oluşur. Bir bildirim alırsın; rezervasyon „Ödemeler“ → „Çevrimiçi rezervasyonlar“ altında görünür.",
+      ],
+      tips: [
+        "Aylık, üç aylık veya yıllık paketlerde Stripe otomatik olarak tahsil etmeye devam eder. Sözleşmeyi feshedersen veya sonlandırırsan tahsilat da durur.",
+        "Sözleşme metnini ve cayma bildirimini hukuken kontrol ettir. Bunları pakete sözleşme şablonu olarak ekle.",
       ],
     },
     "steckbrief-und-anfragen": {

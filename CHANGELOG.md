@@ -7,6 +7,44 @@
 - Profilbilder für Kunden: Coach lädt in der Kundenakte hoch, Kunden in ihren Einstellungen; quadratisch zugeschnitten, ohne Standortdaten, privat gespeichert; sichtbar in Kundenliste, Kundenakte, Suche und Menü der Kunden-App
 - Kurze Einführungstour beim ersten Login (Coach, Kunde, Selbst-Tracker): Menü, Suche, Benachrichtigungen, Hilfe und Startliste; überspringbar und in den Einstellungen erneut startbar
 
+## [Unreleased] – Suchmaschinen-Feinschliff nach Onpage-Analyse (2026-12-13)
+
+### Verbessert
+- Eigene Seitentitel und Beschreibungen für Impressum, Datenschutz, AGB, Nutzungsbedingungen, AVV und Registrierung; Titel und Beschreibungen ohne Abschneiden in Google (per Test geprüft)
+- Aussagekräftige Hauptüberschriften auf Funktionen, Preisen, FAQ, Hilfe-Center, Ratgeber und den Zielgruppenseiten
+- Zielgruppenseiten (Online-Coaches, Personal Trainer, Ernährungscoaches) mit ausführlichen Abschnitten, häufigen Fragen und Links zum Ratgeber, in Deutsch, Englisch und Türkisch
+- Hilfe-Anleitungen mit eindeutigen Seitentiteln; Registrierungs-Varianten zeigen Google nur noch eine Adresse
+- Vorschaubilder der Funktionsvideos mit Bildbeschreibung, Ratgeber-Karten mit aussagekräftigen Linktexten
+
+## [Unreleased] – Ratgeber und Suchmaschinen-Optimierung (2026-12-13)
+
+### Neu
+- Ratgeber unter /ratgeber mit vier Artikeln in Deutsch, Englisch und Türkisch: Online-Coaching starten, Coaching-Software auswählen, Kalorienbedarf berechnen, Check-ins im Online-Coaching (mit Inhaltsverzeichnis, häufigen Fragen und Links zu Rechnern und Funktionen); Link im Fußbereich und auf dem Kalorienrechner
+
+### Verbessert
+- Seitentitel und Beschreibungen für Google mit Suchbegriffen (Coaching-Software, Fitness-Coach-App), Überschrift der Startseite mit Suchbegriffen
+- Zusatzdaten für Google: Firma mit Logo, Website, App, Hilfe-Artikel und Ratgeber-Artikel mit Brotkrümelpfad und häufigen Fragen
+- Die Vercel-Adresse wird nicht mehr von Suchmaschinen aufgenommen; Sitemap mit Änderungsdatum und Ratgeber
+- Vorbereitung für den Umzug auf eine eigene Domain (dauerhafte Weiterleitung der alten Adresse)
+
+## [Unreleased] – Pakete direkt auf der Coach-Website buchen (2026-12-12)
+
+### Neu
+- „Jetzt buchen“ auf der Coach-Website: Interessenten wählen ein Paket, lesen den Vertragstext, geben ihre Daten ein und zahlen direkt über das eigene Stripe-Konto des Coaches – als Einmalzahlung oder Abo (monatlich, vierteljährlich, jährlich)
+- Nach der Zahlung entstehen Kunde, aktiver Vertrag, Zahlung und Einladung automatisch; die buchende Person richtet sofort ihr Konto ein und startet ins Onboarding, eine Bestätigungs-E-Mail enthält denselben Link
+- Coaches schalten die Online-Buchung je Paket frei („Auf der Website online buchbar“) und sehen alle Buchungen unter „Zahlungen“ → „Online-Buchungen“
+- Folgezahlungen von Abo-Paketen erscheinen automatisch unter Zahlungen; fehlgeschlagene Abbuchungen melden sich beim Team
+- Kündigen, Beenden oder Verlängern eines online gebuchten Vertrags stellt die Abbuchung in Stripe automatisch passend ein
+- Vor der Zahlung geprüft: freie Plätze im Paket, Kundenlimit des Tarifs, keine Doppelbuchung derselben Adresse
+
+## [Unreleased] – Funktionsseiten, Hilfe und Video zur Ernährung aktualisiert (2026-12-13)
+
+### Neu
+- Funktionsseite: neues Ernährungstagebuch (Lebensmitteldatenbank beim Tippen, Barcode-Scanner, Portionen, Wochenauswertung), Verbesserungen im Workout-Tracker, KI-Assistent für Check-ins (Business) und teilbare Fortschrittskarten; eigener Abschnitt für Selbst-Tracker mit Link zu den kostenlosen Rechnern
+- Startseite: neue Texte und neues Kurzvideo zur Ernährung (Tagebuch und Wochenauswertung) in Deutsch, Englisch und Türkisch
+- Hilfe-Center: neue Anleitungen „Barcode scannen“ und „Wochenauswertung Ernährung“, aktualisierte Screenshots und PDF-Anleitungen
+- Alle öffentlichen Hilfe-Anleitungen stehen jetzt in der Sitemap
+
 ## [Unreleased] – Mahlzeitenfotos im Ernährungstagebuch (2026-12-12)
 
 ### Neu
@@ -24,6 +62,7 @@
 - „Als Vorlage übernehmen“ legt den Plan mit einem Klick als veröffentlichte, frei bearbeitbare Vorlage an – sofort zuweisbar; Lebensmittel werden aus der Grunddatenbank übernommen und bei erneuter Übernahme wiederverwendet
 - „Aus Bibliothek starten“ auf den Seiten Training und Ernährung; der Onboarding-Schritt „Erstes Programm“ führt direkt in die Bibliothek
 - Alle Inhalte in Deutsch, Englisch und Türkisch; neuer Hilfe-Artikel „Vorlagen-Bibliothek“
+
 ## [Unreleased] – Erfolge und Abzeichen (2026-12-12)
 
 ### Neu

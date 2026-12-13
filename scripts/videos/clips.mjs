@@ -2,6 +2,7 @@
 // id = <weg>-<funktion>; die Funktion entspricht den Karten der Startseite (marketing.features / marketing.featuresSelf).
 import { existsSync, readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
+import { berlinDay, localizeNutrition, resetTodayBreakfast, selfClient } from "../help/nutrition-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -13,6 +14,41 @@ async function resetHabits() {
   const uid = users.find((u) => u.email === cfg.self.email)?.id;
   const client = (await sb.from("clients").select("id").eq("user_id", uid).single()).data;
   await sb.from("habit_logs").delete().eq("client_id", client.id).eq("log_date", new Date().toISOString().slice(0, 10));
+}
+
+/** Demo-Website mit online buchbaren Paketen in der Sprache des Clips (nur lokal; Stripe-Konto ist ein Platzhalter). */
+const BOOKING_TEXTS = {
+  de: [["Online-Coaching Premium", "Individueller Trainings- und Ernährungsplan, wöchentlicher Check-in und Chat-Support.", ["Individueller Trainingsplan", "Ernährungsplan", "Wöchentlicher Check-in", "Chat-Support"]],
+       ["Technik-Check", "Videoanalyse von drei Übungen mit schriftlichem Feedback.", ["Videoanalyse", "Schriftliches Feedback"]],
+       "Stärker werden mit Plan", "Ich begleite dich online zu mehr Kraft und einer besseren Ernährung – mit klarem Plan und wöchentlichem Feedback."],
+  en: [["Online Coaching Premium", "Personal training and nutrition plan, weekly check-in and chat support.", ["Personal training plan", "Nutrition plan", "Weekly check-in", "Chat support"]],
+       ["Technique check", "Video analysis of three exercises with written feedback.", ["Video analysis", "Written feedback"]],
+       "Get stronger with a plan", "I coach you online to more strength and better nutrition – with a clear plan and weekly feedback."],
+  tr: [["Online Koçluk Premium", "Kişisel antrenman ve beslenme planı, haftalık check-in ve sohbet desteği.", ["Kişisel antrenman planı", "Beslenme planı", "Haftalık check-in", "Sohbet desteği"]],
+       ["Teknik kontrol", "Üç egzersizin video analizi ve yazılı geri bildirim.", ["Video analizi", "Yazılı geri bildirim"]],
+       "Planla güçlen", "Seni çevrimiçi olarak daha fazla güce ve daha iyi beslenmeye taşıyorum – net bir plan ve haftalık geri bildirimle."],
+};
+async function prepareBooking(locale = "de") {
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: org } = await sb.from("organizations").select("id").eq("slug", "demo-coaching").single();
+  const [p1, p2, headline, about] = BOOKING_TEXTS[locale] ?? BOOKING_TEXTS.de;
+  const ids = ["5eaea3ed-0000-4000-8000-00000000b001", "5eaea3ed-0000-4000-8000-00000000b002"];
+  await sb.from("organization_entitlement_overrides").upsert({ organization_id: org.id, extra_features: ["payments"] });
+  await sb.from("payment_accounts").upsert({ organization_id: org.id, stripe_account_id: "acct_DemoVideoLocal", charges_enabled: true, details_submitted: true });
+  await sb.from("coaching_packages").upsert([
+    { id: ids[0], organization_id: org.id, name: p1[0], description: p1[1], services: p1[2], price_cents: 14900, billing: "monthly", duration_months: 3, min_term_months: 3, notice_days: 30, auto_renew: false, online_booking: true },
+    { id: ids[1], organization_id: org.id, name: p2[0], description: p2[1], services: p2[2], price_cents: 4900, billing: "one_time", duration_months: null, min_term_months: 0, notice_days: 0, auto_renew: false, online_booking: true },
+  ]);
+  await sb.from("coach_sites").upsert({ organization_id: org.id, headline, about, package_ids: ids, imprint: "Demo Coaching\nMusterstraße 1\n10115 Berlin", published: true, formats: ["online"] });
+}
+
+/** Ernährungstagebuch: Frühstück von heute leeren und Lebensmittelnamen auf die Aufnahmesprache umstellen (nur lokal). */
+async function resetNutrition(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  await resetTodayBreakfast(sb, me.id, berlinDay());
+  await localizeNutrition(sb, me.id, locale);
 }
 
 /** Abzeichen des Selbst-Trackers zurücksetzen: Beim Öffnen der Startseite werden sie neu freigeschaltet und als „Neu“ gezeigt (nur lokal). */
@@ -67,10 +103,25 @@ export const CLIPS = [
     { scroll: 420, ms: 2200 }, { wait: 900 },
     { hover: true, target: 'main textarea[name="body"]' }, { wait: 600 }, { scroll: 420, ms: 2000 },
   ] },
+  { id: "coach-booking", feature: "booking", as: "coach", device: "desktop", start: "/coach/demo-coaching", prepare: prepareBooking, steps: [
+    { scroll: 420, ms: 1800 }, { wait: 500 },
+    { hover: true, target: 'main a[href^="/coach/demo-coaching/buchen/"]' }, { wait: 400 },
+    { tap: true, nav: true, from: "/coach/demo-coaching", target: 'main a[href^="/coach/demo-coaching/buchen/"]' }, { wait: 900 },
+    { tap: true, target: "main details summary" }, { wait: 900 },
+    { scroll: 520, ms: 2200 }, { wait: 600 }, { scroll: 600, ms: 2400 },
+  ] },
   { id: "coach-privacy", feature: "privacy", as: "coach", device: "desktop", start: "/app/datenschutz", steps: [
     { scroll: 400, ms: 2000 }, { wait: 600 },
     { tap: true, nav: true, from: "/app/datenschutz", target: 'aside a[href="/app/team"]' }, { wait: 900 },
     { scroll: 400, ms: 2000 },
+  ] },
+  { id: "coach-communication", feature: "communication", as: "coach", device: "desktop", start: "/app/nachrichten", steps: [
+    { hover: true, target: 'a[href="/app/nachrichten/rundnachrichten"]' }, { wait: 300 },
+    { tap: true, nav: true, from: "/app/nachrichten", target: 'a[href="/app/nachrichten/rundnachrichten"]' }, { wait: 800 },
+    { hover: true, target: 'main select[name="audience"]' }, { wait: 500 },
+    { scroll: 480, ms: 2000 }, { wait: 700 },
+    { go: "/app/community/{space}" }, { wait: 500 },
+    { scroll: 620, ms: 2600 }, { wait: 900 }, { scroll: 560, ms: 2200 },
   ] },
   // ---- Selbst-Tracker (Smartphone) ----
   { id: "self-training", feature: "training", as: "self", device: "mobile", start: "/kunde/training", steps: [
@@ -94,11 +145,18 @@ export const CLIPS = [
     { tap: true, nav: true, from: "/kunde", target: 'main a[href="/kunde/erfolge"]' }, { wait: 1200 },
     { scroll: 420, ms: 2000 }, { wait: 600 }, { scroll: 520, ms: 2200 }, { wait: 500 },
   ] },
-  { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", steps: [
-    { scroll: 420, ms: 1800 }, { wait: 400 },
-    { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
-    { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
-    { scroll: -420, ms: 1800 },
+  // Neues Tagebuch: Plus am Frühstück, Suche beim Tippen (Grunddatenbank), Ein-Tipp-Plus, dann Wochenauswertung
+  { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: resetNutrition, steps: [
+    { wait: 700 },
+    { tap: true, target: '[data-testid="slot-breakfast"] button:has(.lucide-plus)' }, { wait: 700 },
+    { type: { de: "Haferfl", en: "oat fl", tr: "yulaf" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
+    { tap: true, target: '[data-testid="slot-breakfast"] button:has(.lucide-plus)' }, { wait: 700 },
+    { type: { de: "Banane", en: "banana", tr: "yumurta" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
+    { scroll: 360, ms: 1600 }, { wait: 700 },
+    { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main a[href^="/kunde/ernaehrung/woche"]' }, { wait: 900 },
+    { scroll: 560, ms: 2400 }, { wait: 500 }, { scroll: 420, ms: 1800 },
   ] },
   { id: "self-mealPhotos", feature: "mealPhotos", as: "self", device: "mobile", start: "/kunde/ernaehrung", steps: [
     { scroll: 360, ms: 1600 }, { wait: 500 },
