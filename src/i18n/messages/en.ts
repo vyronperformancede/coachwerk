@@ -4,12 +4,14 @@ import { enExt } from "./ext/en";
 import { enCalculators } from "./calculators/en";
 import { enWorkspace } from "./workspace/en";
 import { enAchievements } from "./achievements/en";
+import { enLoyalty } from "./loyalty/en";
 
 export const en: Messages = {
   ...enExt,
   calculators: enCalculators,
   workspace: enWorkspace,
   achievements: enAchievements,
+  loyalty: enLoyalty,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -2533,7 +2535,7 @@ export const en: Messages = {
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients|Food log, water, shopping list|Meal photos: clients photograph their plate, you comment right on the photo" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)" },
-        progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard" },
+        progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard|Year in review as a shareable story card for clients and self-trackers" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Notifications in the app, by email and push" },
         business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports" },
         team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial" },
@@ -2633,7 +2635,7 @@ export const en: Messages = {
         yearly: "equals {price} per month, billed once a year",
         coachBadge: "With “Find a coach”",
         plans: {
-          consumer_basic: "For your training: workouts with records and muscle images, measurements, progress charts, habits, cardio and achievement badges.",
+          consumer_basic: "For your training: workouts with records and muscle images, measurements, progress charts, habits, cardio, achievement badges and year in review.",
           consumer_plus: "Everything in Basic plus full nutrition with barcode, recipes, meals and plate photos, progress photos with comparison and reports.",
           consumer_premium: "Everything in Plus plus “Find a coach”: discover matching coaches, send a request and book an intro call.",
         },
@@ -2862,6 +2864,7 @@ export const en: Messages = {
       photos: { title: "Progress photos and reports", text: "Store photos privately, compare them side by side and sum up your progress in a report." },
       mealPhotos: { title: "Meal photos", text: "Photograph your plate right in the food diary. Stored privately, without location data." },
       achievements: { title: "Achievements and badges", text: "Badges for workouts, training weeks in a row, personal bests, habits, cardio and nutrition – with progress towards the next goal." },
+      yearReview: { title: "Year in review", text: "Your year as a story card: workouts, weight moved, personal bests, active days and your favourite exercise – you choose what is shown." },
       coachFinder: { title: "Find a coach", text: "Discover suitable coaches, send a request and book an intro call – your data comes with you if you agree." },
     },
     featuresFrom: { basic: "From Basic", plus: "From Plus", premium: "With Premium" },
@@ -2993,6 +2996,7 @@ export const en: Messages = {
     habits: "Habits",
     sharedHealthData: "Shared health data",
     shareProgress: "Share progress",
+    yearReview: "Year in review",
     editForm: "Edit form",
     nutritionPlan: "Nutrition plan",
     printNutritionPlan: "Print nutrition plan",

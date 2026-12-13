@@ -5684,6 +5684,11 @@ isOneToOne: false
                            },
 "withdraw_contract":
 { Args: { "p_contract": string }; Returns: undefined
+                           },
+"year_in_review":
+{ Args: { "p_client": string,"p_year": number }; Returns: {
+              "label": string,"metric": string,"value": number
+            }[]
                            }
           }
           Enums: {

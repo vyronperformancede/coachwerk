@@ -235,6 +235,21 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["The image is created only on your device. We don't store it."],
     },
+    jahresrueckblick: {
+      title: "Year in review",
+      summary: "Your training year as a story card to share – with workouts, personal bests and your favourite exercise.",
+      steps: [
+        "In December and January, tap “Open year in review” on the home screen or open “Progress” › “Year in review”.",
+        "Choose the year and the format: story or post.",
+        "Pick up to six values, for example workouts, weight moved, personal bests or favourite exercise. Nothing is selected in advance.",
+        "Optional: show your first name as well as a link and QR code.",
+        "Tap “Share” or “Download”.",
+      ],
+      tips: [
+        "Body weight and health values are deliberately left out.",
+        "The image is created only for you. We don't store it.",
+      ],
+    },
     erfolge: {
       title: "Achievements and badges",
       summary: "Collect badges for workouts, streaks, personal bests, habits, cardio, check-ins and nutrition.",
