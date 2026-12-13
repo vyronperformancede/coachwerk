@@ -159,6 +159,29 @@ E2E-Tests laufen lokal (siehe `TESTING.md`).
   eine korrigierende Migration ausrollen, statt Tabellen manuell zu ändern.
 - Wartungsmodus im Super-Admin-Bereich aktivieren, wenn Nutzer während eines Eingriffs informiert werden sollen.
 
+## Domain-Umzug (z. B. auf a-i-1.de)
+
+Ziel: Neue Domain wird die einzige Adresse; die alte (`coachwerk.vyronshop.de`) leitet dauerhaft (301) weiter,
+damit Links und Google-Platzierungen erhalten bleiben. `/api` wird bewusst **nicht** weitergeleitet
+(Stripe-Webhooks und Cron folgen keinen Weiterleitungen) und läuft unter der alten Adresse weiter.
+
+1. Vercel → Projekt → Domains: `a-i-1.de` hinzufügen, `www.a-i-1.de` als Weiterleitung auf `a-i-1.de`.
+   Alte Domain **nicht** entfernen.
+2. DNS beim Registrar: die von Vercel angezeigten Einträge (A-Eintrag für `@`, CNAME für `www`) setzen.
+   MX/SPF/DKIM-Einträge der Postfächer nicht anfassen. Warten, bis Vercel „Valid Configuration“ und ein Zertifikat zeigt.
+3. Supabase → Auth → URL Configuration: Site-URL `https://a-i-1.de`, Redirect-URLs `https://a-i-1.de/**` ergänzen
+   (alte Einträge vorerst behalten). Danach `node scripts/auth-email-templates.mjs --apply` mit neuer `NEXT_PUBLIC_SITE_URL`.
+4. Vercel-Umgebungsvariablen (Production): `NEXT_PUBLIC_SITE_URL=https://a-i-1.de`, `LEGACY_HOSTS=coachwerk.vyronshop.de`,
+   ggf. `MAIL_FROM`. Neu deployen (Redirects werden beim Build erzeugt).
+5. `src/config/brand.ts` → `defaultUrl` auf die neue Domain setzen (Fallback, Open-Food-Facts-User-Agent).
+6. Prüfen: alte Adresse liefert 301 mit Pfad, neue Seite hat Canonical/Sitemap auf neuer Domain, Login, Registrierung,
+   Passwort-Mail, Google-Login, Stripe-Checkout-Rücksprung.
+7. Stripe (Live): Webhook-Endpunkt auf `https://a-i-1.de/api/stripe/webhook` umstellen (Connect-Endpunkt ebenso);
+   bis dahin läuft er über die alte Adresse weiter. Kundenportal-/Branding-Links in Stripe aktualisieren.
+8. Google Search Console: neue Domain als Domain-Property bestätigen, Sitemap einreichen, für die alte Property
+   „Adressänderung“ melden.
+9. Erst jetzt Passkeys aktivieren (RP-ID = neue Domain, siehe Passkey-PR).
+
 ## Go-live-Checkliste
 
 Technik

@@ -6,6 +6,9 @@ import { getT } from "@/i18n/server";
 import { HelpCrumbs, HelpShot, HelpSteps, HelpTips } from "@/components/help/help-parts";
 import { areaText, articlesOf, articleText, findArticle, groupTitle, isHelpArea, shotSrc } from "@/content/help";
 import { canSeeHelpArea } from "@/server/help";
+import { JsonLd } from "@/components/marketing/sections";
+import { ogLocale } from "@/i18n/config";
+import { brand } from "@/config/brand";
 
 export async function generateMetadata({ params }: PageProps<"/hilfe/[bereich]/[artikel]">): Promise<Metadata> {
   const { bereich, artikel } = await params;
@@ -15,6 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/hilfe/[bereich]/[
   const text = articleText(locale, meta.slug);
   return {
     title: text.title, description: text.summary, alternates: { canonical: `/hilfe/${bereich}/${artikel}` },
+    openGraph: { title: text.title, description: text.summary, url: `/hilfe/${bereich}/${artikel}`, type: "article", siteName: brand.productName, locale: ogLocale(locale) },
     robots: bereich === "admin" ? { index: false, follow: false } : undefined,
   };
 }
@@ -31,8 +35,21 @@ export default async function HelpArticlePage({ params }: PageProps<"/hilfe/[ber
   const prev = list[idx - 1], next = list[idx + 1];
   const siblings = list.filter((a) => a.group === meta.group && a.slug !== meta.slug);
   const src = shotSrc(locale, meta);
+  const site = (process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl).replace(/\/$/, "");
   return (
     <div className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:pt-12">
+      {bereich !== "admin" && <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "TechArticle", headline: text.title, description: text.summary, inLanguage: locale, url: `${site}/hilfe/${bereich}/${meta.slug}`,
+            ...(src ? { image: `${site}${src}` } : {}), publisher: { "@type": "Organization", name: brand.company, url: site } },
+          { "@type": "BreadcrumbList", itemListElement: [
+            { "@type": "ListItem", position: 1, name: t("site.help.title"), item: `${site}/hilfe` },
+            { "@type": "ListItem", position: 2, name: area.title, item: `${site}/hilfe/${bereich}` },
+            { "@type": "ListItem", position: 3, name: text.title, item: `${site}/hilfe/${bereich}/${meta.slug}` },
+          ] },
+        ],
+      }} />}
       <HelpCrumbs label={t("site.help.breadcrumb")} items={[{ href: "/hilfe", label: t("site.help.title") }, { href: `/hilfe/${bereich}`, label: area.title }, { label: text.title }]} />
       <div className={src && meta.shot?.device === "desktop" ? "space-y-8" : "grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]"}>
         <article className="min-w-0 max-w-3xl">

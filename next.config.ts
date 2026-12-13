@@ -13,6 +13,24 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+/**
+ * Domain-Umzug: Alte Adressen (LEGACY_HOSTS, kommagetrennt, z. B. "coachwerk.vyronshop.de") leiten dauerhaft (301)
+ * auf NEXT_PUBLIC_SITE_URL weiter – Pfad und Parameter bleiben erhalten. Ausgenommen ist /api: Stripe-Webhooks und
+ * Cron-Aufrufe folgen keiner Weiterleitung. Ohne LEGACY_HOSTS passiert nichts (Wirkung erst nach neuem Deployment).
+ */
+function legacyHostRedirects() {
+  const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+  const hosts = (process.env.LEGACY_HOSTS ?? "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
+  if (!site || !hosts.length) return [];
+  const primary = new URL(site).host;
+  return hosts.filter((h) => h !== primary).map((host) => ({
+    source: "/:path((?!api(?:/|$)).*)",
+    has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
+    destination: `${site}/:path`,
+    statusCode: 301 as const,
+  }));
+}
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   env: { NEXT_PUBLIC_APP_VERSION: pkg.version, NEXT_PUBLIC_BUILD_TIME: buildTime },
@@ -35,6 +53,9 @@ const nextConfig: NextConfig = {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
+  },
+  async redirects() {
+    return legacyHostRedirects();
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

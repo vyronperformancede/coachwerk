@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: `${brand.productName} – ${t("site.meta.home.title")}`, template: `%s · ${brand.shortName}` },
+    title: { default: `${t("site.meta.home.title")} | ${brand.productName}`, template: `%s · ${brand.shortName}` },
     description: t("site.meta.home.description"),
     applicationName: brand.productName,
     manifest: "/manifest.webmanifest",
