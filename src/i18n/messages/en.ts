@@ -3005,6 +3005,7 @@ export const en: Messages = {
     shareProgress: "Share progress",
     yearReview: "Year in review",
     testimonial: "Success story",
+    cancelSubscription: "Cancel subscription",
     editForm: "Edit form",
     nutritionPlan: "Nutrition plan",
     printNutritionPlan: "Print nutrition plan",

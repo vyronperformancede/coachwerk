@@ -1,11 +1,12 @@
 import { getT } from "@/i18n/server";
 import { requireSuperAdmin } from "@/server/auth";
-import { formatMoney, formatNumber } from "@/i18n/format";
+import { formatDate, formatMoney, formatNumber } from "@/i18n/format";
 import { Alert, PageHeader, StatCard } from "@/components/ui/feedback";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
 import { formatBytes, loadPlatformStats } from "@/server/admin";
 import { createClient } from "@/lib/supabase/server";
+import type { MessageKey } from "@/i18n/translate";
 
 export default async function AdminHome() {
   await requireSuperAdmin(); // Layout und Seite rendern parallel – Prüfung auch hier
@@ -13,6 +14,8 @@ export default async function AdminHome() {
   const s = await loadPlatformStats();
   const ref = ((await (await createClient()).rpc("admin_referral_stats")).data ?? null) as { registered: number; qualified: number; rewarded: number; rewardCents: number } | null;
   const n = (v: number) => formatNumber(v, locale);
+  const cancels = ((await (await createClient()).rpc("cancellation_stats", { p_days: 90 })).data ?? null) as
+    { byReason: Record<string, number>; byOutcome: Record<string, number>; comments: { reason: string | null; comment: string; at: string }[] } | null;
   const byPlan = Object.entries(s.subscriptions.byPlan).sort((a, b) => b[1] - a[1]);
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -48,6 +51,40 @@ export default async function AdminHome() {
             ) : <p className="text-sm text-fg-3">{t("admin.logs.empty")}</p>}
           </CardBody>
         </Card>
+        {cancels && (
+          <Card className="md:col-span-2" data-testid="admin-cancellations">
+            <CardHeader title={t("loyalty.cancel.admin.title")} description={t("loyalty.cancel.admin.subtitle")} />
+            <CardBody className="grid gap-6 md:grid-cols-3">
+              {([["reasons", cancels.byReason], ["outcomes", cancels.byOutcome]] as const).map(([k, map]) => (
+                <div key={k}>
+                  <h3 className="text-sm font-medium">{t(`loyalty.cancel.admin.${k}` as MessageKey)}</h3>
+                  {Object.keys(map).length === 0 ? <p className="text-sm text-fg-3">{t("loyalty.cancel.admin.empty")}</p> : (
+                    <ul className="divide-y divide-line text-sm">
+                      {Object.entries(map).sort((a, b) => b[1] - a[1]).map(([key, count]) => (
+                        <li key={key} className="flex justify-between py-1.5">
+                          <span className="text-fg-2">{k === "reasons"
+                            ? (key === "none" ? t("loyalty.cancel.admin.none") : t(`loyalty.cancel.reasons.${key}` as MessageKey))
+                            : t(`loyalty.cancel.admin.outcomeNames.${key}` as MessageKey)}</span>
+                          <span className="tabular-nums">{n(count)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+              <div>
+                <h3 className="text-sm font-medium">{t("loyalty.cancel.admin.comments")}</h3>
+                {cancels.comments.length === 0 ? <p className="text-sm text-fg-3">{t("loyalty.cancel.admin.empty")}</p> : (
+                  <ul className="space-y-2 text-sm">
+                    {cancels.comments.slice(0, 10).map((c, i) => (
+                      <li key={i}><span className="text-xs text-fg-3">{formatDate(c.at, locale)}</span><p className="text-fg-2">{c.comment}</p></li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </CardBody>
+          </Card>
+        )}
         <Card>
           <CardHeader title={t("admin.stats.privacy")} description={n(s.openPrivacyRequests)}
             action={<ButtonLink href="/admin/datenschutz" variant="secondary" size="sm">{t("admin.nav.privacy")}</ButtonLink>} />

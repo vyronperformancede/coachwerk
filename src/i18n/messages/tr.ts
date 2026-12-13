@@ -3009,6 +3009,7 @@ export const tr: Messages = {
     shareProgress: "İlerlemeyi paylaş",
     yearReview: "Yıllık özet",
     testimonial: "Başarı hikâyesi",
+    cancelSubscription: "Aboneliği iptal et",
     editForm: "Formu düzenle",
     nutritionPlan: "Beslenme planı",
     printNutritionPlan: "Beslenme planını yazdır",

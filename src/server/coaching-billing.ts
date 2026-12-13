@@ -19,7 +19,7 @@ async function subscriptionId(db: ReturnType<typeof createServiceClient>, org: s
 }
 
 /** Verbleibendes Kundenguthaben (Cent, positiv) auf die jüngste erfolgreiche Zahlung erstatten und das Guthaben ausbuchen. */
-async function refundCredit(stripe: Stripe, customerId: string, requestId: string): Promise<number> {
+export async function refundCredit(stripe: Stripe, customerId: string, requestId: string): Promise<number> {
   const customer = await stripe.customers.retrieve(customerId);
   if (customer.deleted) return 0;
   const credit = Math.max(0, -(customer.balance ?? 0));

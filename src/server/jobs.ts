@@ -4,6 +4,7 @@ import { sendOutbox } from "@/server/email";
 import { sendPushOutbox } from "@/server/push";
 import { deliverWebhooks } from "@/server/webhooks";
 import { processCoachingBilling } from "@/server/coaching-billing";
+import { resumeDuePauses } from "@/server/subscription-pause";
 import { processReferralRewards, sendTrialReminders } from "@/server/growth";
 
 /**
@@ -28,6 +29,7 @@ export async function runScheduledJobs() {
   await step("importPurge", async () => { const r = await db.rpc("purge_import_jobs"); return r.error ? "error" : r.data; });
   await step("webhooks", () => deliverWebhooks(100));
   await step("coachingBilling", () => processCoachingBilling(20));
+  await step("resumePauses", () => resumeDuePauses(20));
   await step("apiPurge", async () => { const r = await db.rpc("purge_api_data"); return r.error ? "error" : r.data; });
   await step("courseExpiry", async () => { const r = await db.rpc("expire_course_enrollments"); return r.error ? "error" : r.data; });
   await step("trialReminders", () => sendTrialReminders(100));

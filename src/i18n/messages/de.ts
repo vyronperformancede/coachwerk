@@ -3451,6 +3451,7 @@ export const de = {
     shareProgress: "Fortschritt teilen",
     yearReview: "Jahresrückblick",
     testimonial: "Erfolgsgeschichte",
+    cancelSubscription: "Abo kündigen",
     editForm: "Formular bearbeiten",
     nutritionPlan: "Ernährungsplan",
     printNutritionPlan: "Ernährungsplan drucken",

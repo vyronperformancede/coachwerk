@@ -4511,6 +4511,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"subscription_cancellations": {
+                  Row: {
+                    "audience": string,"comment": string | null,"created_at": string,"id": string,"organization_id": string,"outcome": string,"reason": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "audience": string,"comment"?: string | null,"created_at"?: string,"id"?: string,"organization_id": string,"outcome": string,"reason"?: string | null
+                  }
+                  Update: {
+                    "audience"?: string,"comment"?: string | null,"created_at"?: string,"id"?: string,"organization_id"?: string,"outcome"?: string,"reason"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "subscription_cancellations_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"subscription_plans": {
                   Row: {
                     "ai_requests_month": number | null,"api_requests_day": number | null,"archived_at": string | null,"audience": string,"contact_sales": boolean,"created_at": string,"description": string | null,"features": (string)[],"id": string,"is_public": boolean,"key": string,"max_active_clients": number | null,"max_staff": number | null,"name": string,"sort": number,"storage_mb": number | null,"updated_at": string,"video_storage_mb": number | null
@@ -4527,14 +4547,14 @@ isOneToOne: false
                   ]
                 },"subscriptions": {
                   Row: {
-                    "cancel_at_period_end": boolean,"canceled_at": string | null,"created_at": string,"current_period_end": string | null,"id": string,"interval": Database["public"]['Enums']["plan_interval"] | null,"manual_grant": boolean,"manual_note": string | null,"manual_until": string | null,"organization_id": string,"plan_id": string,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created": string | null,"stripe_price_id": string | null,"stripe_subscription_id": string | null,"trial_end": string | null,"updated_at": string
+                    "cancel_at_period_end": boolean,"canceled_at": string | null,"created_at": string,"current_period_end": string | null,"id": string,"interval": Database["public"]['Enums']["plan_interval"] | null,"manual_grant": boolean,"manual_note": string | null,"manual_until": string | null,"organization_id": string,"pause_until": string | null,"plan_id": string,"retention_offer_used_at": string | null,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created": string | null,"stripe_price_id": string | null,"stripe_subscription_id": string | null,"trial_end": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"manual_grant"?: boolean,"manual_note"?: string | null,"manual_until"?: string | null,"organization_id": string,"plan_id": string,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
+                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"manual_grant"?: boolean,"manual_note"?: string | null,"manual_until"?: string | null,"organization_id": string,"pause_until"?: string | null,"plan_id": string,"retention_offer_used_at"?: string | null,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"manual_grant"?: boolean,"manual_note"?: string | null,"manual_until"?: string | null,"organization_id"?: string,"plan_id"?: string,"status"?: Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
+                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"manual_grant"?: boolean,"manual_note"?: string | null,"manual_until"?: string | null,"organization_id"?: string,"pause_until"?: string | null,"plan_id"?: string,"retention_offer_used_at"?: string | null,"status"?: Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -5313,6 +5333,9 @@ isOneToOne: false
                            },
 "cancel_paused_consumer_subscription":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"cancellation_stats":
+{ Args: { "p_days"?: number }; Returns: Json
                            },
 "challenge_leaderboard":
 { Args: { "p_challenge": string }; Returns: {
