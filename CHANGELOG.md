@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Suche, Profilbilder und Einführungstour (2026-12-12)
+
+### Neu
+- Globale Suche im Coach-Portal: „Suchen …“ im Menü, Lupe auf dem Smartphone oder Strg/⌘ + K. Findet Seiten, Kunden (auch per Kundennummer), Interessenten, Trainings- und Ernährungspläne, Übungen, Rezepte und Nachrichten; nur was man ohnehin sehen darf. In der Kunden-App: Seiten und Nachrichten
+- Profilbilder für Kunden: Coach lädt in der Kundenakte hoch, Kunden in ihren Einstellungen; quadratisch zugeschnitten, ohne Standortdaten, privat gespeichert; sichtbar in Kundenliste, Kundenakte, Suche und Menü der Kunden-App
+- Kurze Einführungstour beim ersten Login (Coach, Kunde, Selbst-Tracker): Menü, Suche, Benachrichtigungen, Hilfe und Startliste; überspringbar und in den Einstellungen erneut startbar
+
 ## [Unreleased] – Texte passend zu Seitentiteln (2026-12-13)
 
 ### Verbessert

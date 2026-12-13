@@ -64,9 +64,13 @@ async function resetAchievements() {
 export const CLIPS = [
   // ---- Coaches (Desktop) ----
   { id: "coach-clients", feature: "clients", as: "coach", device: "desktop", start: "/app/kunden", steps: [
-    { hover: true, target: 'main a[href="/app/kunden/neu"]' }, { wait: 500 },
-    { tap: true, nav: true, from: "/app/kunden", target: 'main a[href="/app/kunden/{client}"]' }, { wait: 900 },
-    { scroll: 520, ms: 2200 }, { wait: 900 }, { scroll: -260, ms: 1400 },
+    { hover: true, target: 'main a[href="/app/kunden/neu"]' }, { wait: 400 },
+    // Globale Suche (Strg + K) mit Profilbildern
+    { tap: true, target: 'aside [data-testid="search-open"]' }, { wait: 400 },
+    { type: "Lena", target: '[data-testid="search-input"]' }, { wait: 1300 },
+    { tap: true, nav: true, from: "/app/kunden", target: '[data-testid="search-dialog"] a[data-group="clients"]' }, { wait: 900 },
+    { hover: true, target: 'main [data-testid="avatar-editor"]' }, { wait: 500 },
+    { scroll: 520, ms: 2200 }, { wait: 700 }, { scroll: -260, ms: 1400 },
   ] },
   { id: "coach-training", feature: "training", as: "coach", device: "desktop", start: "/app/training", steps: [
     { tap: true, nav: true, from: "/app/training", target: 'main a[href^="/app/training/"][href*="-"]' }, { wait: 900 },

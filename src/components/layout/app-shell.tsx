@@ -12,6 +12,9 @@ import type { NavItem } from "./nav-config";
 import type { MessageKey } from "@/i18n/translate";
 import { brand } from "@/config/brand";
 import { helpHrefFor } from "@/content/help/registry";
+import { GlobalSearch, SearchButton } from "./global-search";
+import { TourGuide } from "./tour-guide";
+import type { TourKind } from "@/lib/tour";
 
 export const navIcons = { ArrowLeft, BarChart3, Building2, Lock, ScrollText, BookOpen, CreditCard, Wallet, Workflow, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, LifeBuoy, UserPlus, Users, UsersRound, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox, Star, Gift, TicketPercent, Medal, LibraryBig } as const;
 
@@ -119,7 +122,7 @@ function BottomBar({ items }: { items: NavItem[] }) {
   const shown = items.filter((i) => i.bottom && !i.locked).slice(0, 5);
   if (shown.length === 0 || immersive(pathname)) return null;
   return (
-    <nav aria-label={t("client.quick")} className="print:!hidden fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" data-testid="bottom-nav">
+    <nav aria-label={t("client.quick")} data-tour="quick" className="print:!hidden fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" data-testid="bottom-nav">
       <ul className="mx-auto flex max-w-2xl">
         {shown.map((item) => {
           const Icon = navIcons[item.icon as keyof typeof navIcons] ?? LayoutDashboard;
@@ -149,7 +152,7 @@ function BottomBar({ items }: { items: NavItem[] }) {
 function NotificationBell({ href, count }: { href: string; count: number }) {
   const { t } = useT();
   return (
-    <Link href={href} className="relative flex size-11 items-center justify-center rounded-lg text-fg-2 hover:bg-surface hover:text-fg"
+    <Link href={href} data-tour="notifications" className="relative flex size-11 items-center justify-center rounded-lg text-fg-2 hover:bg-surface hover:text-fg"
       aria-label={count > 0 ? `${t("notifications.open")} – ${t("notifications.unread", { count })}` : t("notifications.open")}>
       <Bell className="size-5" aria-hidden />
       {count > 0 && <span className="absolute right-1.5 top-1.5 min-w-4 rounded-full bg-gold px-1 text-center text-[10px] font-semibold leading-4 text-on-gold" aria-hidden>{count > 99 ? "99+" : count}</span>}
@@ -161,7 +164,7 @@ function NotificationBell({ href, count }: { href: string; count: number }) {
 function HelpLink({ pathname }: { pathname: string }) {
   const { t } = useT();
   return (
-    <a href={helpHrefFor(pathname)} target="_blank" rel="noopener" data-testid="page-help"
+    <a href={helpHrefFor(pathname)} target="_blank" rel="noopener" data-testid="page-help" data-tour="help"
       className="flex size-11 items-center justify-center rounded-lg text-fg-2 hover:bg-surface hover:text-fg" title={t("site.help.pageHelp")}>
       <CircleHelp className="size-5" aria-hidden />
       <span className="sr-only">{t("site.help.pageHelp")}</span>
@@ -196,8 +199,16 @@ function PlanBox({ plan, onNavigate }: { plan: ShellPlan; onNavigate?: () => voi
 }
 
 export function AppShell({
-  items, userName, orgName, children, poweredBy, notifications, plan,
-}: { items: NavItem[]; userName: string; orgName: string; children: ReactNode; poweredBy?: boolean; notifications?: { href: string; count: number }; plan?: ShellPlan }) {
+  items, userName, orgName, children, poweredBy, notifications, plan, search, tour, avatarSrc,
+}: {
+  items: NavItem[]; userName: string; orgName: string; children: ReactNode; poweredBy?: boolean; notifications?: { href: string; count: number }; plan?: ShellPlan;
+  /** Globale Suche (Coach-Portal bzw. Kunden-App) */
+  search?: "coach" | "client";
+  /** Einführungstour; `auto`: beim ersten Besuch der Startseite automatisch zeigen */
+  tour?: { kind: TourKind; auto: boolean };
+  /** eigenes Profilbild (signierte URL) */
+  avatarSrc?: string | null;
+}) {
   const { t } = useT();
   const pathname = usePathname();
   // Mobilmenü gilt nur für die Seite, auf der es geöffnet wurde: Seitenwechsel (z. B. Zurück-Taste) schließt es; Escape ebenso
@@ -219,14 +230,15 @@ export function AppShell({
           {notifications && <span className="hidden lg:block"><NotificationBell {...notifications} /></span>}
         </div>
         <p className="mt-4 truncate text-xs font-medium uppercase tracking-wider text-fg-3" title={orgName}>{orgName}</p>
+        {search && <SearchButton variant="sidebar" onOpen={() => setOpen(false)} />}
       </div>
-      <nav aria-label={t("nav.mainNav")} className="flex-1 overflow-y-auto px-3">
+      <nav aria-label={t("nav.mainNav")} data-tour="nav" className="flex-1 overflow-y-auto px-3">
         <NavLinks items={items} onNavigate={() => setOpen(false)} />
       </nav>
       <div className="border-t border-line p-3">
         {plan && <PlanBox plan={plan} onNavigate={() => setOpen(false)} />}
         <div className="flex items-center gap-3 px-2 py-2">
-          <Avatar name={userName} size={32} />
+          <Avatar name={userName} src={avatarSrc} size={32} />
           <span className="min-w-0 flex-1 truncate text-sm">{userName}</span>
           <span className="hidden lg:block"><HelpLink pathname={pathname} /></span>
           <form action="/auth/signout" method="post" onSubmit={async (e) => {
@@ -259,9 +271,10 @@ export function AppShell({
       <header className="print:!hidden sticky top-0 z-30 box-content flex h-14 items-center justify-between border-b border-line bg-bg/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
         <Logo compact />
         <span className="flex items-center gap-1">
+        {search && <SearchButton variant="icon" />}
         <HelpLink pathname={pathname} />
         {notifications && <NotificationBell {...notifications} />}
-        <button type="button" onClick={() => setOpen(true)} className="flex size-11 items-center justify-center rounded-lg text-fg-2 hover:text-fg" aria-expanded={open} aria-controls="mobile-nav">
+        <button type="button" onClick={() => setOpen(true)} data-tour="nav" className="flex size-11 items-center justify-center rounded-lg text-fg-2 hover:text-fg" aria-expanded={open} aria-controls="mobile-nav">
           <Menu className="size-5" aria-hidden />
           <span className="sr-only">{t("common.openMenu")}</span>
         </button>
@@ -283,6 +296,8 @@ export function AppShell({
 
       <main id="main" className={cn("min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-8", hasBottom && "pb-24 lg:pb-8")}>{children}</main>
       <BottomBar items={items} />
+      {search && <GlobalSearch items={items} area={search} />}
+      {tour && <TourGuide kind={tour.kind} auto={tour.auto} />}
     </div>
   );
 }

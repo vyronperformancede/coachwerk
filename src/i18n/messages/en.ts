@@ -2,11 +2,13 @@ import type { Messages } from "./de";
 
 import { enExt } from "./ext/en";
 import { enCalculators } from "./calculators/en";
+import { enWorkspace } from "./workspace/en";
 import { enAchievements } from "./achievements/en";
 
 export const en: Messages = {
   ...enExt,
   calculators: enCalculators,
+  workspace: enWorkspace,
   achievements: enAchievements,
   common: {
     pagination: "Pagination",
@@ -2526,7 +2528,7 @@ export const en: Messages = {
       heading: "Coaching software features",
       intro: "All features of the coaching software and the client app at a glance. Every module described here is live, and we clearly mark anything that is still in progress.",
       groups: {
-        clients: { title: "Clients and CRM", items: "Client profiles with status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups" },
+        clients: { title: "Clients and CRM", items: "Client profiles with profile picture, status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups|Global search across clients, plans, exercises, recipes and messages (Ctrl + K)|Short introductory tour on first login" },
         training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 8 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own" },
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients|Food log, water, shopping list|Meal photos: clients photograph their plate, you comment right on the photo" },
@@ -2839,7 +2841,7 @@ export const en: Messages = {
     featuresTitle: "Everything your coaching needs",
     features: {
       templates: { title: "Template library", text: "Copy ready-made training and nutrition plans with one click and start with your first client right away." },
-      clients: { title: "Client management", text: "Profiles, status, goals, notes and tasks – clearly separated into internal and client-visible." },
+      clients: { title: "Client management", text: "Profiles with photo, status, goals, notes and tasks. One search finds clients, plans and messages instantly." },
       training: { title: "Training plans", text: "Programs with weeks, days and exercises, versioning and a template library with ready-made plans to start right away." },
       checkins: { title: "Check-ins", text: "Custom forms, reminders and structured feedback." },
       progress: { title: "Progress", text: "Measurements, progress photos and trends – stored privately." },

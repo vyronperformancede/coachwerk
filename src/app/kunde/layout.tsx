@@ -14,6 +14,8 @@ import { loadConsumerPlans, loadOrgFeatures } from "@/server/billing";
 import { requiredPlanFor } from "@/lib/plan-features";
 import type { NavItem } from "@/components/layout/nav-config";
 import { loadUnreadNotificationCount } from "@/server/notifications";
+import { signAvatar } from "@/server/avatars";
+import { createClient } from "@/lib/supabase/server";
 import { ACTIVE_REQUEST, loadCoachFinderStatus, loadMyCoachRequest } from "@/server/marketplace";
 
 export default async function ClientLayout({ children }: LayoutProps<"/kunde">) {
@@ -33,6 +35,11 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
     ? await Promise.all([loadConsumerPlans(), loadCoachFinderStatus(), loadMyCoachRequest()])
     : [[], null, selfAccount && membership ? await loadMyCoachRequest() : null];
   const flags = await loadEnabledFlags();
+  // Eigenes Profilbild (Kundenakte im aktiven Bereich)
+  const avatarSrc = membership
+    ? await signAvatar((await (await createClient()).from("clients").select("avatar_file_id").eq("organization_id", membership.organizationId).eq("user_id", user.id).maybeSingle()).data?.avatar_file_id)
+    : null;
+  const tourKind = personal ? "self" : "client";
   // Über „Coach finden“ übernommen, Daten noch nicht ausgewählt: Hinweis im Coach-Bereich
   const importPending = !personal && request?.status === "linked" && request.organizationId === membership?.organizationId && !request.importedAt;
   const { t } = importPending ? await getT() : { t: null };
@@ -52,7 +59,9 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
   return (
     <>
       <BrandStyle accent={membership?.accentColor ?? null} />
-      <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={personal ? brand.productName : (membership?.organizationName ?? brand.productName)} poweredBy notifications={membership ? { href: "/kunde/benachrichtigungen", count: notes } : undefined}>
+      <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={personal ? brand.productName : (membership?.organizationName ?? brand.productName)} poweredBy notifications={membership ? { href: "/kunde/benachrichtigungen", count: notes } : undefined}
+        avatarSrc={avatarSrc} search={membership ? "client" : undefined}
+        tour={membership ? { kind: tourKind, auto: !(profile?.tours_seen ?? []).includes(tourKind) } : undefined}>
         <SystemNoticeGate>
           {importPending && t && request && (
             <Alert className="mb-4">

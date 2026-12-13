@@ -1,0 +1,77 @@
+import type { deWorkspace } from "./de";
+
+type DeepString<T> = { [K in keyof T]: T[K] extends string ? string : DeepString<T[K]> };
+export type WorkspaceMessages = DeepString<typeof deWorkspace>;
+
+export const enWorkspace: WorkspaceMessages = {
+  search: {
+    open: "Search …",
+    label: "Search",
+    shortcut: "Ctrl K",
+    placeholder: "Clients, plans, exercises, recipes, messages …",
+    placeholderClient: "Search pages and messages …",
+    results: "Search results",
+    minChars: "Type at least {count} characters.",
+    empty: "No results for “{q}”.",
+    error: "Search is not available right now. Please try again.",
+    keysHint: "↑ ↓ to select · Enter to open · Esc to close",
+    groups: {
+      pages: "Pages",
+      clients: "Clients",
+      leads: "Leads",
+      programs: "Training plans",
+      exercises: "Exercises",
+      nutritionPlans: "Nutrition plans",
+      recipes: "Recipes",
+      messages: "Messages",
+    },
+    badges: { template: "Template", clientPlan: "Client plan" },
+  },
+  avatar: {
+    title: "Profile picture",
+    upload: "Upload photo",
+    change: "Change photo",
+    remove: "Remove profile picture",
+    saved: "Profile picture saved.",
+    removed: "Profile picture removed.",
+    hintCoach: "JPG, PNG or WebP. Cropped to a square and stored without location data. Visible only to the client and your team.",
+    hintSelf: "JPG, PNG or WebP. Cropped to a square and stored without location data. Visible only to you and your coach.",
+  },
+  tour: {
+    progress: "Step {step} of {total}",
+    start: "Start tour",
+    next: "Next",
+    back: "Back",
+    skip: "Skip",
+    finish: "Let's go",
+    restart: "Start tour",
+    restartTitle: "Introductory tour",
+    restartText: "Shows you the most important areas again in one minute.",
+    coach: {
+      welcome: { title: "Welcome to your coach portal", body: "In one minute we'll show you where to find everything. You can skip the tour at any time and restart it later in the settings." },
+      nav: { title: "The menu", body: "Here you reach clients, training, nutrition, check-ins, messages and all other areas. You can change the order in the settings." },
+      search: { title: "Find anything fast", body: "Search finds clients, training and nutrition plans, exercises, recipes and messages. On a computer you can also open it with Ctrl + K (Mac: ⌘ + K)." },
+      notifications: { title: "Notifications", body: "New check-ins, messages and appointments show up here so you don't miss anything." },
+      help: { title: "Help for every page", body: "The question mark opens the matching guide in the help center, with pictures and step-by-step instructions." },
+      checklist: { title: "Your getting-started list", body: "These steps lead you to your first paying client: complete your profile, add clients, create a training plan and set up check-ins. Finished steps are ticked off automatically." },
+      done: { title: "All set", body: "We recommend starting with the first open item on your list. Good luck with your clients!" },
+    },
+    client: {
+      welcome: { title: "Welcome to your app", body: "Your coach looks after you here. In one minute we'll show you where to find everything." },
+      quick: { title: "Quick access", body: "At the bottom you reach home, training, nutrition, progress and messages with one tap." },
+      nav: { title: "The menu", body: "Here you find all other areas, such as check-ins, appointments, documents and settings." },
+      search: { title: "Search", body: "Quickly find pages and your coach's messages again." },
+      notifications: { title: "Notifications", body: "Here you see your coach's replies, new plans and reminders." },
+      help: { title: "Help", body: "The question mark opens the matching guide in the help center." },
+      done: { title: "Let's go", body: "Start by looking at today's workout or your tasks on the home page. You can restart the tour in the settings at any time." },
+    },
+    self: {
+      welcome: { title: "Welcome to your tracker", body: "In one minute we'll show you how to log training, nutrition and progress." },
+      quick: { title: "Quick access", body: "At the bottom you reach home, training, nutrition and progress with one tap." },
+      nav: { title: "The menu", body: "Here you find habits, activities, your plan and the settings." },
+      checklist: { title: "Your first steps", body: "First workout, first measurement, first habit: finished steps are ticked off automatically." },
+      help: { title: "Help", body: "The question mark opens the matching guide in the help center." },
+      done: { title: "Let's go", body: "We recommend starting with your first workout. You can restart the tour in the settings at any time." },
+    },
+  },
+};

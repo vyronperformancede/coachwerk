@@ -99,6 +99,7 @@ export const helpDe: HelpTexts = {
         "Darunter findest du deine Gewohnheiten und deine letzten Werte.",
         "Unten am Bildschirm ist die Leiste mit Start, Training, Ernährung und Fortschritt.",
         "Alle weiteren Bereiche findest du über das Menü oben rechts.",
+        "Beim ersten Öffnen zeigt dir eine kurze Tour, wo du alles findest. Du kannst sie überspringen und später in den Einstellungen neu starten.",
       ],
     },
     "training-aufzeichnen": {
@@ -323,7 +324,7 @@ export const helpDe: HelpTexts = {
         "Schreibe eine Nachricht oder sende ein Bild, ein Video, eine PDF oder eine Sprachnachricht.",
         "Eine Zahl am Symbol zeigt dir neue Nachrichten an.",
       ],
-      tips: ["Eigene Textnachrichten kannst du 24 Stunden lang bearbeiten."],
+      tips: ["Eigene Textnachrichten kannst du 24 Stunden lang bearbeiten.", "Über die Lupe oben findest du ältere Nachrichten schnell wieder."],
     },
     "weitere-bereiche-kunde": {
       title: "Weitere Bereiche mit Coach",
@@ -378,11 +379,13 @@ export const helpDe: HelpTexts = {
       summary: "Sprache, Aussehen, Einheiten, Mitteilungen und Sicherheit.",
       steps: [
         "Öffne über das Menü „Einstellungen“.",
+        "Ganz oben lädst du unter „Profilbild“ ein Foto von dir hoch. Es sehen nur du und dein Coach.",
         "Ändere Name, Sprache (Deutsch, English, Türkçe), helles oder dunkles Design und Einheiten. Tippe auf „Speichern“.",
         "Unter „Benachrichtigungen“ legst du fest, worüber du per E-Mail oder Push informiert wirst. Auch Ruhezeiten sind möglich.",
         "Unter „Sicherheit“ schaltest du die Anmeldung mit zweitem Faktor (App-Code) ein.",
         "Hier findest du auch deine Kennung (A1-…), die ein Coach zur Übernahme braucht.",
       ],
+      tips: ["Unter „Einführungstour“ kannst du dir die wichtigsten Bereiche jederzeit noch einmal zeigen lassen."],
     },
     "daten-und-datenschutz": {
       title: "Deine Daten exportieren oder löschen",
@@ -402,11 +405,25 @@ export const helpDe: HelpTexts = {
       steps: [
         "Registriere dich mit „Als Coach“ und bestätige deine E-Mail.",
         "Gib den Namen deines Coachings an. Das ist dein Arbeitsbereich.",
+        "Beim ersten Login führt dich eine kurze Tour durch Menü, Suche, Benachrichtigungen, Hilfe und deine Startliste.",
         "Im Dashboard führt dich die Liste „Deine ersten Schritte“: Unternehmensdaten, erster Kunde, erster Plan, Check-ins, Tarif.",
         "Das Dashboard zeigt dir jeden Tag, was zu tun ist: offene Check-ins, Nachrichten, Aufgaben und Termine.",
         "Mit „Dashboard anpassen“ wählst du aus, welche Kacheln du sehen willst.",
       ],
       tips: ["Deine Testphase dauert 7 Tage, ohne Zahlungsdaten, mit allen Funktionen.", "Du kannst dich auch mit „Weiter mit Google“ oder „Weiter mit Apple“ registrieren (wenn angezeigt). Dann brauchst du kein Passwort."],
+    },
+    "suche-und-tour": {
+      title: "Suche und Einführungstour",
+      summary: "Kunden, Pläne, Übungen, Rezepte und Nachrichten mit einer Suche finden.",
+      steps: [
+        "Klicke im Menü auf „Suchen …“ oder tippe auf dem Smartphone oben auf die Lupe.",
+        "Am Computer öffnest du die Suche auch mit Strg + K (Mac: ⌘ + K).",
+        "Gib mindestens zwei Zeichen ein, zum Beispiel einen Namen, eine Übung oder ein Wort aus einer Nachricht.",
+        "Die Treffer sind nach Bereichen sortiert: Seiten, Kunden, Interessenten, Trainingspläne, Übungen, Ernährungspläne, Rezepte und Nachrichten.",
+        "Wähle mit den Pfeiltasten aus und öffne mit Enter, oder tippe den Treffer an.",
+        "Die Einführungstour startest du jederzeit unter Einstellungen › Einführungstour neu.",
+      ],
+      tips: ["Die Suche zeigt nur, was du auch sonst sehen darfst. Assistenten mit Zugriff auf zugewiesene Kunden finden nur diese Kunden.", "Eine Kundennummer (z. B. 1001) findet genau diesen Kunden."],
     },
     "tarif-und-abo": {
       title: "Tarif wählen und Abo verwalten",
@@ -429,6 +446,7 @@ export const helpDe: HelpTexts = {
         "Wähle eine Akzentfarbe für deine Kunden-App.",
         "Unter „Menü-Reihenfolge“ sortierst du das Menü so, wie du es brauchst.",
         "Schalte unter „Sicherheit“ die Anmeldung mit zweitem Faktor ein. Das schützt die Daten deiner Kunden.",
+        "Unter „Einführungstour“ startest du die Tour jederzeit erneut.",
       ],
     },
     "team-und-rechte": {
@@ -460,12 +478,13 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Kunden“ und tippe auf einen Namen. Mit der Suche findest du jeden schnell.",
         "Oben siehst du Status, Coach, Ziele und Coaching-Zeitraum.",
+        "Tippe oben auf den runden Avatar (Kamerasymbol), um ein Profilbild hochzuladen. Mit dem kleinen X entfernst du es wieder.",
         "Weise hier Trainings- und Ernährungspläne sowie Check-ins zu.",
         "Schreibe Notizen. Interne Notizen sieht nur dein Team, geteilte Notizen auch der Kunde.",
         "Lege Aufgaben und Wiedervorlagen an, damit du nichts vergisst.",
         "Über die Reiter öffnest du Fortschritt, Trainingsanalyse, Roadmap, Tests und Gesundheitsdaten.",
       ],
-      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an.", "Unter „Erfolge“ siehst du die zuletzt erreichten Abzeichen des Kunden. Sie schalten sich automatisch frei."],
+      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an.", "Unter „Erfolge“ siehst du die zuletzt erreichten Abzeichen des Kunden. Sie schalten sich automatisch frei.", "Profilbilder werden quadratisch zugeschnitten, ohne Standortdaten gespeichert und sind nur für dein Team und den Kunden sichtbar."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruppen und Sammelaktionen",

@@ -62,6 +62,7 @@ export const helpArticles = [
 
   // ── Coaches ────────────────────────────────────────────────────
   { slug: "coach-loslegen", area: "coach", group: "coach-start", shot: desktop("coach", "/app"), appPaths: ["/app"] },
+  { slug: "suche-und-tour", area: "coach", group: "coach-start" },
   { slug: "tarif-und-abo", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen/abo"), appPaths: ["/app/einstellungen/abo"] },
   { slug: "einstellungen-coach", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen"), appPaths: ["/app/einstellungen", "/app/benachrichtigungen"] },
   { slug: "team-und-rechte", area: "coach", group: "coach-start", shot: desktop("coach", "/app/team"), appPaths: ["/app/team"] },

@@ -4,11 +4,13 @@
  */
 import { deExt } from "./ext/de";
 import { deCalculators } from "./calculators/de";
+import { deWorkspace } from "./workspace/de";
 import { deAchievements } from "./achievements/de";
 
 export const de = {
   ...deExt,
   calculators: deCalculators,
+  workspace: deWorkspace,
   achievements: deAchievements,
     common: {
     pagination: "Seitennavigation",
@@ -2968,7 +2970,7 @@ export const de = {
       heading: "Funktionen der Coaching-Software",
       intro: "Alle Funktionen der Coaching-Software und der Kunden-App im Überblick. Jedes hier beschriebene Modul ist umgesetzt, und was noch in Arbeit ist, kennzeichnen wir offen.",
       groups: {
-        clients: { title: "Kunden und CRM", items: "Kundenprofile mit Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen" },
+        clients: { title: "Kunden und CRM", items: "Kundenprofile mit Profilbild, Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen|Globale Suche über Kunden, Pläne, Übungen, Rezepte und Nachrichten (Strg + K)|Kurze Einführungstour beim ersten Login" },
         training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 8 fertige Trainingspläne zum Sofortstarten (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen" },
         tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Übungen im laufenden Training hinzufügen oder wieder entfernen|Offline-Erfassung mit späterer Synchronisierung – ein begonnenes Training lässt sich jederzeit fortsetzen|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte" },
         nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|4 fertige Ernährungspläne aus der Vorlagen-Bibliothek (z. B. Fettabbau, Muskelaufbau, vegetarisch)|Ernährungstagebuch mit Wochenleiste, Kalorienring, Ein-Tipp-Plus und Portionen wie „1 EL“ oder „1 Scheibe“|Grunddatenbank (Bundeslebensmittelschlüssel 4.0) und rund 240.000 Markenprodukte aus Deutschland und der Türkei schon beim Tippen|Barcode-Scanner, auch auf dem iPhone|Wochenauswertung mit Durchschnitt, Makroverteilung, Ballaststoffen, Zucker, Salz und Wasser|Eigene Lebensmittel und Rezepte mit Nährwertberechnung, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar|Ernährungsprotokoll, Wasser, Einkaufsliste|Mahlzeitenfotos: Kunden fotografieren ihren Teller, du kommentierst direkt am Foto" },
@@ -3281,7 +3283,7 @@ export const de = {
     audiences: "Coaching-Software für Online-Coaches, Personal Trainer, Ernährungscoaches und Teams",
     featuresTitle: "Alles, was dein Coaching braucht",
     features: {
-      clients: { title: "Kundenverwaltung", text: "Profile, Status, Ziele, Notizen und Aufgaben – klar getrennt zwischen intern und kundensichtbar." },
+      clients: { title: "Kundenverwaltung", text: "Profile mit Foto, Status, Ziele, Notizen und Aufgaben. Eine Suche findet Kunden, Pläne und Nachrichten sofort." },
       training: { title: "Trainingsplanung", text: "Programme mit Wochen, Tagen und Übungen, Versionierung und eine Vorlagen-Bibliothek mit fertigen Plänen zum Sofortstarten." },
       templates: { title: "Vorlagen-Bibliothek", text: "Fertige Trainings- und Ernährungspläne mit einem Klick übernehmen und sofort mit dem ersten Kunden starten." },
       checkins: { title: "Check-ins", text: "Eigene Formulare, Erinnerungen und strukturiertes Feedback." },

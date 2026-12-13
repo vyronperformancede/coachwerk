@@ -2,6 +2,7 @@ import type { Messages } from "./de";
 
 import { trExt } from "./ext/tr";
 import { trCalculators } from "./calculators/tr";
+import { trWorkspace } from "./workspace/tr";
 import { trAchievements } from "./achievements/tr";
 
 /**
@@ -11,6 +12,7 @@ import { trAchievements } from "./achievements/tr";
 export const tr: Messages = {
   ...trExt,
   calculators: trCalculators,
+  workspace: trWorkspace,
   achievements: trAchievements,
   common: {
     pagination: "Sayfalama",
@@ -2530,7 +2532,7 @@ export const tr: Messages = {
       heading: "Koçluk yazılımının özellikleri",
       intro: "Koçluk yazılımının ve danışan uygulamasının tüm özellikleri bir bakışta. Burada anlatılan her modül kullanımda; henüz geliştirilmekte olanları açıkça belirtiyoruz.",
       groups: {
-        clients: { title: "Danışanlar ve CRM", items: "Durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler" },
+        clients: { title: "Danışanlar ve CRM", items: "Profil fotoğrafı, durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler|Danışanlar, planlar, egzersizler, tarifler ve mesajlar genelinde arama (Ctrl + K)|İlk girişte kısa tanıtım turu" },
         training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 8 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi" },
         tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Devam eden antrenmana egzersiz ekle veya çıkar|Sonradan senkronizasyonla çevrimdışı kayıt – başlatılan antrenmana her zaman devam edilebilir|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok" },
         nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Şablon kütüphanesinden 4 hazır beslenme planı (ör. yağ kaybı, kas gelişimi, vejetaryen)|Hafta şeridi, kalori halkası, tek dokunuşla ekleme ve „1 yemek kaşığı“ ya da „1 dilim“ gibi porsiyonlarla besin günlüğü|Yazarken temel besin veritabanı (Alman BLS 4.0) ve Almanya ile Türkiye’den yaklaşık 240.000 markalı ürün|iPhone’da da çalışan barkod tarayıcı|Ortalama, makro dağılımı, lif, şeker, tuz ve su içeren haftalık değerlendirme|Besin değeri hesaplamalı kendi besinlerin ve tariflerin, alışveriş listesi|Kalori ve kilo gösterimi danışanlar için kapatılabilir|Besin günlüğü, su, alışveriş listesi|Öğün fotoğrafları: Danışanlar tabaklarını fotoğraflar, sen doğrudan fotoğrafa yorum yaparsın" },
@@ -2843,7 +2845,7 @@ export const tr: Messages = {
     featuresTitle: "Koçluğunun ihtiyaç duyduğu her şey",
     features: {
       templates: { title: "Şablon kütüphanesi", text: "Hazır antrenman ve beslenme planlarını tek tıkla kopyala ve ilk danışanınla hemen başla." },
-      clients: { title: "Danışan yönetimi", text: "Profiller, durum, hedefler, notlar ve görevler – dahili ve danışanın görebileceği şekilde net ayrılmış." },
+      clients: { title: "Danışan yönetimi", text: "Fotoğraflı profiller, durum, hedefler, notlar ve görevler. Tek bir arama danışanları, planları ve mesajları anında bulur." },
       training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, sürümleme ve hemen başlamak için hazır planlar içeren şablon kütüphanesi." },
       checkins: { title: "Check-in'ler", text: "Özel formlar, hatırlatmalar ve yapılandırılmış geri bildirim." },
       progress: { title: "İlerleme", text: "Ölçümler, ilerleme fotoğrafları ve eğilimler – gizli saklanır." },

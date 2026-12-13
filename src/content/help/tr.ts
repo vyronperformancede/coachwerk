@@ -95,6 +95,7 @@ export const helpTr: HelpTexts = {
         "Altında alışkanlıklarını ve son değerlerini bulursun.",
         "Ekranın altında Başlangıç, Antrenman, Beslenme ve İlerleme çubuğu vardır.",
         "Diğer tüm alanlara sağ üstteki menüden ulaşırsın.",
+        "Uygulamayı ilk açtığında kısa bir tur her şeyin nerede olduğunu gösterir. Turu atlayabilir, daha sonra ayarlardan yeniden başlatabilirsin.",
       ],
     },
     "training-aufzeichnen": {
@@ -319,7 +320,7 @@ export const helpTr: HelpTexts = {
         "Bir mesaj yaz ya da resim, video, PDF veya sesli mesaj gönder.",
         "Simgedeki sayı yeni mesajları gösterir.",
       ],
-      tips: ["Kendi metin mesajlarını 24 saat boyunca düzenleyebilirsin."],
+      tips: ["Kendi metin mesajlarını 24 saat boyunca düzenleyebilirsin.", "Eski mesajları üstteki büyüteçle hızla bulursun."],
     },
     "weitere-bereiche-kunde": {
       title: "Koçla birlikte diğer alanlar",
@@ -374,11 +375,13 @@ export const helpTr: HelpTexts = {
       summary: "Dil, görünüm, birimler, bildirimler ve güvenlik.",
       steps: [
         "Menüden „Ayarlar“ı aç.",
+        "En üstte „Profil fotoğrafı“ altında kendi fotoğrafını yükle. Yalnızca sen ve koçun görebilir.",
         "Adını, dili (Deutsch, English, Türkçe), açık veya koyu tasarımı ve birimleri değiştir. „Kaydet“e dokun.",
         "„Bildirimler“ altında e-posta veya anlık bildirimle neler hakkında bilgi alacağını seçersin. Sessiz saatler de mümkündür.",
         "„Güvenlik“ altında ikinci adımlı girişi (uygulama kodu) açarsın.",
         "Burada bir koçun seni eklemek için ihtiyaç duyduğu kimliğini (A1-…) de bulursun.",
       ],
+      tips: ["„Tanıtım turu“ altında en önemli bölümleri istediğin zaman yeniden görebilirsin."],
     },
     "daten-und-datenschutz": {
       title: "Verilerini dışa aktar veya sil",
@@ -397,11 +400,25 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Koç olarak çalışmak istiyorum“ ile kaydol ve e-postanı onayla.",
         "Koçluk işinin adını gir. Bu senin çalışma alanındır.",
+        "İlk girişte kısa bir tur seni menü, arama, bildirimler, yardım ve başlangıç listen boyunca gezdirir.",
         "Panelde „İlk adımların“ listesi sana yol gösterir: firma bilgileri, ilk danışan, ilk plan, check-in'ler, paket.",
         "Panel her gün yapılacakları gösterir: açık check-in'ler, mesajlar, görevler ve randevular.",
         "„Paneli özelleştir“ ile hangi kutucukları görmek istediğini seçersin.",
       ],
       tips: ["Deneme süren 7 gündür, ödeme bilgisi olmadan, tüm özelliklerle.", "„Google ile devam et“ veya „Apple ile devam et“ ile de kayıt olabilirsin (görünüyorsa). O zaman şifreye gerek yok."],
+    },
+    "suche-und-tour": {
+      title: "Arama ve tanıtım turu",
+      summary: "Danışanları, planları, egzersizleri, tarifleri ve mesajları tek bir aramayla bul.",
+      steps: [
+        "Menüde „Ara …“ öğesine tıkla veya akıllı telefonda üstteki büyütece dokun.",
+        "Bilgisayarda aramayı Ctrl + K (Mac: ⌘ + K) ile de açabilirsin.",
+        "En az iki karakter yaz; örneğin bir isim, bir egzersiz veya bir mesajdaki bir kelime.",
+        "Sonuçlar bölümlere göre sıralanır: sayfalar, danışanlar, adaylar, antrenman planları, egzersizler, beslenme planları, tarifler ve mesajlar.",
+        "Ok tuşlarıyla seç ve Enter ile aç ya da sonuca dokun.",
+        "Tanıtım turunu istediğin zaman Ayarlar › Tanıtım turu altından yeniden başlatırsın.",
+      ],
+      tips: ["Arama yalnızca zaten görme yetkin olanları gösterir. Atanmış danışanlara erişimi olan asistanlar yalnızca bu danışanları bulur.", "Bir danışan numarası (ör. 1001) tam olarak o danışanı bulur."],
     },
     "tarif-und-abo": {
       title: "Paket seç ve aboneliğini yönet",
@@ -424,6 +441,7 @@ export const helpTr: HelpTexts = {
         "Danışan uygulaman için bir vurgu rengi seç.",
         "„Menü sırası“ altında menüyü ihtiyacına göre sıralarsın.",
         "„Güvenlik“ altında ikinci adımlı girişi aç. Bu, danışanlarının verilerini korur.",
+        "„Tanıtım turu“ altında turu istediğin zaman yeniden başlatırsın.",
       ],
     },
     "team-und-rechte": {
@@ -455,12 +473,13 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Danışanlar“ı aç ve bir isme dokun. Arama ile herkesi hızla bulursun.",
         "En üstte durumu, koçu, hedefleri ve koçluk dönemini görürsün.",
+        "Profil fotoğrafı yüklemek için üstteki yuvarlak avatara (kamera simgesi) dokun. Küçük X ile tekrar kaldırırsın.",
         "Antrenman ve beslenme planlarını ve check-in'leri buradan ata.",
         "Not yaz. Dahili notları yalnızca ekibin görür, paylaşılan notları danışan da görür.",
         "Hiçbir şeyi unutmamak için görevler ve takip hatırlatmaları oluştur.",
         "Sekmelerle ilerleme, antrenman analizi, yol haritası, değerlendirmeler ve sağlık verilerini açarsın.",
       ],
-      tips: ["Kendi alanlarını, örneğin „Sakatlıklar“, Danışanlar › Alanlar altında oluşturursun.", "„Başarılar“ bölümünde danışanın en son kazandığı rozetleri görürsün. Rozetler otomatik açılır."],
+      tips: ["Kendi alanlarını, örneğin „Sakatlıklar“, Danışanlar › Alanlar altında oluşturursun.", "„Başarılar“ bölümünde danışanın en son kazandığı rozetleri görürsün. Rozetler otomatik açılır.", "Profil fotoğrafları kare olarak kırpılır, konum bilgisi olmadan kaydedilir ve yalnızca ekibin ile danışan tarafından görülebilir."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruplar ve toplu işlemler",
