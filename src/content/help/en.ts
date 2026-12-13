@@ -182,6 +182,68 @@ export const helpEn: HelpTexts = {
         "If a food has no data for sugar or salt, a note appears below.",
       ],
     },
+    "ziele-trainings-ruhetage": {
+      title: "Goals for training and rest days",
+      summary: "Set different calorie and macro goals for training and rest days (carb cycling).",
+      steps: [
+        "Open “Nutrition” and tap the gear icon at the top.",
+        "Enter your calories and macros under “Training days”. Below you see how many calories your macros add up to.",
+        "Under “Planned training days”, pick the weekdays you usually train.",
+        "Open “Rest days (optional)” and enter the values for days without training, for example fewer carbs.",
+        "Tap “Save goals”. Above the calorie ring the diary now shows “Training day” or “Rest day” with the matching goal.",
+      ],
+      tips: [
+        "If you log a workout on another day, that day automatically counts as a training day.",
+        "Empty rest-day fields use the training-day value.",
+        "If your coach has shared a nutrition plan with targets, the plan's values apply.",
+      ],
+    },
+    "adaptives-kalorienziel": {
+      title: "Adaptive calorie goal",
+      summary: "Once a week the app suggests an adjusted calorie goal – based on what you ate and your weight trend.",
+      steps: [
+        "Open “Nutrition”, tap the gear icon and tick “Turn on weekly suggestion”.",
+        "Choose your goal per week, for example “Lose 0.25 kg” or “Maintain weight”, and save.",
+        "Log your meals as completely as possible and weigh yourself several times a week under “Progress”.",
+        "Every Monday a card with the suggestion appears in the diary, for example “2,100 → 1,950 kcal per day”, with the numbers behind it.",
+        "Tap “Apply”, enter your own number with “Apply a different value” or dismiss the suggestion.",
+      ],
+      tips: [
+        "A suggestion needs at least 6 fully logged days within 14 days and at least 3 weigh-ins within 3 weeks.",
+        "A suggestion changes your goal by at most 250 kcal per week and never goes below 1,200 kcal.",
+        "If you work with a coach, your coach confirms the suggestions. You then see a note that they are reviewing it.",
+      ],
+    },
+    "fastentimer": {
+      title: "Fasting timer",
+      summary: "Start your intermittent fast with one tap and see how long is left.",
+      steps: [
+        "Open “Nutrition” and tap the stopwatch icon at the top.",
+        "Choose your fasting goal, for example 16:8 (fast for 16 hours), or enter your own duration.",
+        "Tap “Start fast” when you have finished your last meal. The ring shows the elapsed time, below it the time left and the goal time.",
+        "Forgot to start? Tap “Change start time” and enter the right time.",
+        "Tap “End fast” when you eat again. The history lists every fast and whether you reached your goal.",
+      ],
+      tips: [
+        "While a fast is running, you also see the timer right in the food diary.",
+        "Intermittent fasting is not suitable for everyone, for example during pregnancy, with diabetes or eating disorders. If in doubt, talk to your doctor first.",
+      ],
+    },
+    "supplements": {
+      title: "Supplement plan",
+      summary: "Add your supplements by time of day and tick off what you have taken.",
+      steps: [
+        "Open “Nutrition” and tap the capsule icon at the top.",
+        "Tap “Add supplement” and enter name, amount and time, for example “Creatine, 5 g, after training”.",
+        "Optionally pick weekdays. With nothing selected the supplement is daily.",
+        "Under “Today” you tick off what you have taken. You also see the list at the bottom of the food diary.",
+        "Use “Edit” to change or pause an entry and “Remove” to delete it.",
+      ],
+      tips: [
+        "Entries marked “From coach” were added by your coach. You can tick them off but not change them.",
+        "Food supplements do not replace a balanced diet. If you take medication or have pre-existing conditions, check with a doctor first.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Meal photos",
       summary: "Photograph your plate right in the food diary. Coached clients get comments from their coach.",
@@ -587,6 +649,23 @@ export const helpEn: HelpTexts = {
         "Your client sees the plan, can copy it into the diary and gets a shopping list.",
       ],
       tips: ["You can also set targets only, without any meals."],
+    },
+    "ernaehrungsziele-kunden": {
+      title: "Client nutrition goals, fasting and supplements",
+      summary: "Set goals for training and rest days, confirm weekly calorie suggestions and create a supplement plan.",
+      steps: [
+        "Open the client. In the nutrition section tap “Goals, fasting & supplements”. A “Suggestion open” badge shows that a decision is waiting.",
+        "Under “Daily goals” enter calories and macros for training days, pick the planned training days and open “Rest days” for separate values if needed.",
+        "Tick “Turn on weekly suggestion” and choose the goal per week. Save with “Save goals”.",
+        "On Mondays the suggestion appears on the right with intake, weight trend and estimated expenditure. You get a notification.",
+        "Tap “Apply”, apply a different value or dismiss the suggestion. The client is notified when their goal changes.",
+        "Under “Supplement plan” you add entries the client can tick off. Top right shows the last 7 days' adherence; above it the latest fasts.",
+      ],
+      tips: [
+        "An active nutrition plan with targets takes priority over these daily goals.",
+        "Team members with the “Manage nutrition” permission can make changes. Anyone who can only view the client sees everything read-only.",
+        "Suggestions change the goal by at most 250 kcal per week and never go below 1,200 kcal.",
+      ],
     },
     "mahlzeitenfotos-kommentieren": {
       title: "Comment on meal photos",

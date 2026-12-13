@@ -182,6 +182,68 @@ export const helpTr: HelpTexts = {
         "Bir besinde şeker veya tuz bilgisi yoksa altta bir not görünür.",
       ],
     },
+    "ziele-trainings-ruhetage": {
+      title: "Antrenman ve dinlenme günleri için hedefler",
+      summary: "Antrenman ve dinlenme günleri için farklı kalori ve makro hedefleri belirle (karbonhidrat döngüsü).",
+      steps: [
+        "„Beslenme“yi aç ve üstteki dişli simgesine dokun.",
+        "„Antrenman günleri“ altına kalorilerini ve makrolarını gir. Altında makrolarından kaç kalori çıktığını görürsün.",
+        "„Planlanan antrenman günleri“nde genellikle antrenman yaptığın günleri seç.",
+        "„Dinlenme günleri (isteğe bağlı)“yı aç ve antrenmansız günlerin değerlerini gir, örneğin daha az karbonhidrat.",
+        "„Hedefleri kaydet“e dokun. Günlükte kalori halkasının üstünde artık uygun hedefle „Antrenman günü“ veya „Dinlenme günü“ yazar.",
+      ],
+      tips: [
+        "Başka bir gün antrenman kaydedersen, o gün otomatik olarak antrenman günü sayılır.",
+        "Dinlenme günlerinde boş alanlar antrenman günündeki değeri kullanır.",
+        "Koçun hedef değerleri olan bir beslenme planı paylaştıysa planın değerleri geçerlidir.",
+      ],
+    },
+    "adaptives-kalorienziel": {
+      title: "Uyarlanabilir kalori hedefi",
+      summary: "Uygulama haftada bir, yediklerine ve kilo gidişatına göre uyarlanmış bir kalori hedefi önerir.",
+      steps: [
+        "„Beslenme“yi aç, dişli simgesine dokun ve „Haftalık öneriyi aç“ı işaretle.",
+        "Haftalık hedefini seç, örneğin „0,25 kg ver“ veya „Kiloyu koru“, ve kaydet.",
+        "Öğünlerini olabildiğince eksiksiz kaydet ve „İlerleme“ altında haftada birkaç kez tartıl.",
+        "Her pazartesi günlükte öneriyi ve dayandığı sayıları gösteren bir kart çıkar, örneğin „Günde 2.100 → 1.950 kcal“.",
+        "„Uygula“ya dokun, „Farklı bir değer uygula“ ile kendi sayını gir veya öneriyi reddet.",
+      ],
+      tips: [
+        "Bir öneri için 14 gün içinde en az 6 tam kaydedilmiş gün ve 3 hafta içinde en az 3 kilo kaydı gerekir.",
+        "Bir öneri hedefini haftada en fazla 250 kcal değiştirir ve asla 1.200 kcal'nin altına inmez.",
+        "Bir koçla çalışıyorsan önerileri koçun onaylar. O zaman önerinin incelendiğine dair bir not görürsün.",
+      ],
+    },
+    "fastentimer": {
+      title: "Aralıklı oruç zamanlayıcısı",
+      summary: "Aralıklı orucunu tek dokunuşla başlat ve ne kadar kaldığını gör.",
+      steps: [
+        "„Beslenme“yi aç ve üstteki kronometre simgesine dokun.",
+        "Oruç hedefini seç, örneğin 16:8 (16 saat oruç), veya kendi süreni gir.",
+        "Son öğününü bitirdiğinde „Orucu başlat“a dokun. Halka geçen süreyi, altında kalan süreyi ve hedef saatini gösterir.",
+        "Başlatmayı unuttun mu? „Başlangıç saatini değiştir“e dokun ve doğru saati gir.",
+        "Tekrar yemek yediğinde „Orucu bitir“e dokun. Geçmişte her orucu ve hedefe ulaşıp ulaşmadığını görürsün.",
+      ],
+      tips: [
+        "Bir oruç devam ederken zamanlayıcıyı doğrudan besin günlüğünde de görürsün.",
+        "Aralıklı oruç herkes için uygun değildir, örneğin hamilelikte, diyabette veya yeme bozukluklarında. Emin değilsen önce doktoruna danış.",
+      ],
+    },
+    "supplements": {
+      title: "Takviye planı",
+      summary: "Takviyelerini günün saatine göre ekle ve aldıklarını işaretle.",
+      steps: [
+        "„Beslenme“yi aç ve üstteki kapsül simgesine dokun.",
+        "„Takviye ekle“ye dokun ve ad, miktar ve zamanı gir, örneğin „Kreatin, 5 g, antrenman sonrası“.",
+        "İsteğe bağlı olarak günleri seç. Seçim yoksa takviye her gün geçerlidir.",
+        "„Bugün“ altında aldıklarını işaretlersin. Listeyi besin günlüğünün altında da görürsün.",
+        "„Düzenle“ ile bir kaydı değiştirir veya duraklatır, „Kaldır“ ile silersin.",
+      ],
+      tips: [
+        "„Koçtan“ işaretli kayıtları koçun ekledi. Onları işaretleyebilirsin ama değiştiremezsin.",
+        "Gıda takviyeleri dengeli beslenmenin yerini tutmaz. İlaç kullanıyorsan veya önceden var olan bir hastalığın varsa önce doktoruna danış.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Öğün fotoğrafları",
       summary: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Koçla çalışan danışanlar koçlarından yorum alır.",
@@ -587,6 +649,23 @@ export const helpTr: HelpTexts = {
         "Danışanın planı görür, günlüğüne aktarabilir ve bir alışveriş listesi alır.",
       ],
       tips: ["Öğün olmadan yalnızca hedef değerler de verebilirsin."],
+    },
+    "ernaehrungsziele-kunden": {
+      title: "Danışanın beslenme hedefleri, oruç ve takviyeler",
+      summary: "Antrenman ve dinlenme günleri için hedef belirle, haftalık kalori önerilerini onayla ve takviye planı oluştur.",
+      steps: [
+        "Danışanı aç. Beslenme bölümünde „Hedefler, oruç ve takviyeler“e dokun. „Açık öneri“ etiketi bir kararın beklediğini gösterir.",
+        "„Günlük hedefler“ altına antrenman günleri için kalori ve makroları gir, planlanan antrenman günlerini seç ve gerekirse ayrı değerler için „Dinlenme günleri“ni aç.",
+        "„Haftalık öneriyi aç“ı işaretle ve haftalık hedefi seç. „Hedefleri kaydet“ ile kaydet.",
+        "Pazartesileri sağda alım, kilo eğilimi ve tahmini harcamayla öneri çıkar. Bunun için bildirim alırsın.",
+        "„Uygula“ya dokun, farklı bir değer uygula veya öneriyi reddet. Hedefi değiştiğinde danışan bilgilendirilir.",
+        "„Takviye planı“ altında danışanın işaretleyebileceği kayıtlar eklersin. Sağ üstte son 7 günün alım oranını, üstünde son oruçları görürsün.",
+      ],
+      tips: [
+        "Hedef değerleri olan aktif bir beslenme planı bu günlük hedeflerden önceliklidir.",
+        "„Beslenmeyi yönet“ yetkisi olan ekip üyeleri değişiklik yapabilir. Danışanı yalnızca görebilenler her şeyi salt okunur görür.",
+        "Öneriler hedefi haftada en fazla 250 kcal değiştirir ve asla 1.200 kcal'nin altına inmez.",
+      ],
     },
     "mahlzeitenfotos-kommentieren": {
       title: "Öğün fotoğraflarına yorum yap",
