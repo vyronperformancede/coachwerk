@@ -68,7 +68,7 @@ const STORIES = {
   en: ["After 12 weeks I can do pull-ups for the first time and have much more energy during the day.", "The weekly check-ins keep me on track. I now train regularly and feel much fitter.", "Finally a plan that fits my everyday life – no bans and real progress."],
   tr: ["12 hafta sonra ilk kez barfiks çekebiliyorum ve gün boyu çok daha enerjiğim.", "Haftalık check-in'ler beni motive ediyor. Artık düzenli antrenman yapıyorum ve kendimi çok daha fit hissediyorum.", "Sonunda günlük hayatıma uyan bir plan – yasaklar olmadan ve gerçek ilerlemeyle."],
 };
-async function prepareLoyalty(locale = "de") {
+export async function prepareLoyalty(locale = "de") {
   await prepareBooking(locale);
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const { data: org } = await sb.from("organizations").select("id").eq("slug", "demo-coaching").single();
