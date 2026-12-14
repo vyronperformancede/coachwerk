@@ -316,7 +316,7 @@ export const tr: Messages = {
     },
     navOrder: {
       title: "Menü sırası",
-      description: "Menü öğelerinin kenar çubuğunda ve mobil menüde hangi sırayla görüneceğini seç; ana öğeler ve her menü grubu içinde ayrı ayrı. Yalnızca senin için geçerlidir.",
+      description: "Menü öğelerinin kenar çubuğunda ve mobil menüde hangi sırayla görüneceğini seç; öğeler kendi bölümlerinde, menü grupları bütün olarak. Yalnızca senin için geçerlidir.",
       hint: "Öğeleri sürükle veya oklarla taşı, ardından kaydet.",
       moveUp: "{item} yukarı taşı",
       moveDown: "{item} aşağı taşı",

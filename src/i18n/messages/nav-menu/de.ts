@@ -9,6 +9,8 @@ export const deNavMenu = {
   },
   groupCount: "{count} Punkte",
   groupAttention: "Neues in dieser Gruppe",
+  groupUp: "Gruppe {group} nach oben",
+  groupDown: "Gruppe {group} nach unten",
   helpToggle: "Was ist „{item}“?",
   helpMore: "Mehr in der Hilfe",
   orderSection: "Hauptpunkte",

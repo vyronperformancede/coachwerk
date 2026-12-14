@@ -312,7 +312,7 @@ export const en: Messages = {
     },
     navOrder: {
       title: "Menu order",
-      description: "Choose the order in which menu items appear in the sidebar and the mobile menu, within the main items and each menu group. Applies only to you.",
+      description: "Choose the order in which menu items appear in the sidebar and the mobile menu: items within their section, menu groups as a whole. Applies only to you.",
       hint: "Drag or use the arrows to move items, then save.",
       moveUp: "Move {item} up",
       moveDown: "Move {item} down",

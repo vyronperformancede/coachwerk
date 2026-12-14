@@ -8,7 +8,7 @@ import { useT } from "@/i18n/client";
 import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
-import { navGroups, navHelpKey, type NavGroup, type NavItem } from "./nav-config";
+import { groupsIn, navGroups, navHelpKey, type NavGroup, type NavItem } from "./nav-config";
 import type { MessageKey } from "@/i18n/translate";
 import { brand } from "@/config/brand";
 import { helpHrefFor } from "@/content/help/registry";
@@ -176,7 +176,7 @@ function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => 
   return (
     <>
       <ul className="space-y-0.5">{main.map(row)}</ul>
-      {navGroups.map((g) => {
+      {groupsIn(items).map((g) => {
         const list = items.filter((i) => i.group === g);
         if (list.length === 0) return null;
         const current = list.some((i) => !i.locked && isActive(i.href, pathname));

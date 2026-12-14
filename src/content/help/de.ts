@@ -566,7 +566,7 @@ export const helpDe: HelpTexts = {
         "Neben jedem Punkt steht ein kleines „?“. Am Computer erscheint es, wenn du mit der Maus über den Punkt fährst; auf dem Smartphone ist es immer sichtbar.",
         "Ein Tipp auf das „?“ zeigt direkt darunter eine kurze Erklärung. Über „Mehr in der Hilfe“ öffnest du die passende Anleitung.",
       ],
-      tips: ["Unter Einstellungen › Menü-Reihenfolge sortierst du die Punkte innerhalb jeder Gruppe so, wie du sie brauchst.", "Punkte mit Schloss sind in deinem Tarif nicht enthalten. Auch dort erklärt das „?“, was die Funktion kann."],
+      tips: ["Unter Einstellungen › Menü-Reihenfolge sortierst du die Punkte innerhalb jeder Gruppe und verschiebst ganze Gruppen nach oben oder unten.", "Punkte mit Schloss sind in deinem Tarif nicht enthalten. Auch dort erklärt das „?“, was die Funktion kann."],
     },
     "suche-und-tour": {
       title: "Suche und Einführungstour",
@@ -601,7 +601,7 @@ export const helpDe: HelpTexts = {
         "Öffne „Einstellungen“.",
         "Trage unter Organisation Firmenname, Adresse und Steuernummer ein. Sie erscheinen auf Rechnungen und Verträgen.",
         "Wähle eine Akzentfarbe für deine Kunden-App.",
-        "Unter „Menü-Reihenfolge“ sortierst du die Punkte innerhalb der Hauptpunkte und jeder Menügruppe so, wie du sie brauchst.",
+        "Unter „Menü-Reihenfolge“ sortierst du die Punkte innerhalb der Hauptpunkte und jeder Menügruppe und legst fest, in welcher Reihenfolge die Gruppen erscheinen.",
         "Schalte unter „Sicherheit“ die Anmeldung mit zweitem Faktor ein. Das schützt die Daten deiner Kunden.",
         "Unter „Einführungstour“ startest du die Tour jederzeit erneut.",
       ],

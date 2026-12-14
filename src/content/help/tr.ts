@@ -561,7 +561,7 @@ export const helpTr: HelpTexts = {
         "Her öğenin yanında küçük bir “?” vardır. Bilgisayarda fareyle öğenin üzerine gelince görünür; akıllı telefonda her zaman görünür.",
         "“?” işaretine dokunduğunda hemen altında kısa bir açıklama çıkar. “Yardım merkezinde daha fazlası” ilgili kılavuzu açar.",
       ],
-      tips: ["Ayarlar › Menü sırası altında her gruptaki öğeleri ihtiyacına göre sıralarsın.", "Kilitli öğeler tarifene dahil değildir. Orada da “?” işlevin ne yaptığını açıklar."],
+      tips: ["Ayarlar › Menü sırası altında her gruptaki öğeleri sıralar ve grupların tamamını yukarı veya aşağı taşırsın.", "Kilitli öğeler tarifene dahil değildir. Orada da “?” işlevin ne yaptığını açıklar."],
     },
     "suche-und-tour": {
       title: "Arama ve tanıtım turu",
@@ -596,7 +596,7 @@ export const helpTr: HelpTexts = {
         "„Ayarlar“ı aç.",
         "Organizasyon altında firma adını, adresi ve vergi numarasını gir. Bunlar faturalarda ve sözleşmelerde görünür.",
         "Danışan uygulaman için bir vurgu rengi seç.",
-        "„Menü sırası“ altında ana öğeleri ve her menü grubundaki öğeleri ihtiyacına göre sıralarsın.",
+        "„Menü sırası“ altında ana öğeleri ve her menü grubundaki öğeleri sıralar, grupların hangi sırayla görüneceğini belirlersin.",
         "„Güvenlik“ altında ikinci adımlı girişi aç. Bu, danışanlarının verilerini korur.",
         "„Tanıtım turu“ altında turu istediğin zaman yeniden başlatırsın.",
       ],

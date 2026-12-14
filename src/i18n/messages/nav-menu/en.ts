@@ -10,6 +10,8 @@ export const enNavMenu: Messages["navMenu"] = {
   },
   groupCount: "{count} items",
   groupAttention: "Something new in this group",
+  groupUp: "Move group {group} up",
+  groupDown: "Move group {group} down",
   helpToggle: "What is “{item}”?",
   helpMore: "More in the help center",
   orderSection: "Main items",

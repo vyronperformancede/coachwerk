@@ -55,9 +55,13 @@ test("Coach sortiert die Menüpunkte in den Einstellungen (inkl. gesperrter Modu
   await expect(section.getByText("Standardreihenfolge wiederhergestellt.")).toBeVisible();
   expect((await orderHrefs(card)).slice(0, 2)).toEqual(["/app", "/app/kunden"]);
   await expect(section.getByRole("button", { name: "Standard wiederherstellen" })).toHaveCount(0);
-  // Erneut sortieren und speichern
+  // Erneut sortieren und speichern, dazu die Gruppe „Verwaltung“ ganz nach oben
   while (await nutritionUp.isEnabled()) await nutritionUp.click();
   await card.getByRole("button", { name: "Dashboard nach unten" }).click();
+  const adminUp = card.getByRole("button", { name: "Gruppe Verwaltung nach oben" });
+  while (await adminUp.isEnabled()) await adminUp.click();
+  expect(await card.locator("section").evaluateAll((els) => els.map((e) => e.getAttribute("data-section")))).toEqual(
+    ["main", "admin", "coaching", "content", "sales", "insights", "footer"]);
   await section.getByRole("button", { name: "Speichern", exact: true }).click();
   await expect(section.getByText("Änderungen gespeichert.")).toBeVisible();
 
@@ -65,6 +69,9 @@ test("Coach sortiert die Menüpunkte in den Einstellungen (inkl. gesperrter Modu
   let nav = await openNav(page, mobile);
   expect((await navLabels(nav)).slice(0, 2)).toEqual(["Kunden", "Dashboard"]);
   await openGroup(nav, "Coaching");
+  // Gruppenreihenfolge im Menü
+  expect(await nav.locator("[data-nav-group]").evaluateAll((els) => els.map((e) => e.getAttribute("data-nav-group")))).toEqual(
+    ["admin", "coaching", "content", "sales", "insights"]);
   const coaching = nav.locator('[data-nav-group="coaching"] ul');
   expect((await navLabels(coaching)).slice(0, 2)).toEqual(["Ernährung", "Training"]);
   // Sperre bleibt bestehen
@@ -77,6 +84,7 @@ test("Coach sortiert die Menüpunkte in den Einstellungen (inkl. gesperrter Modu
   await page.goto("/app");
   nav = await openNav(page, mobile);
   expect((await navLabels(nav)).slice(0, 2)).toEqual(["Dashboard", "Kunden"]);
+  expect(await nav.locator("[data-nav-group]").first().getAttribute("data-nav-group")).toBe("coaching");
 });
 
 /** Coach-Menü: Gruppen klappen auf, „?“ zeigt eine Kurzerklärung mit Link ins Hilfe-Center. */

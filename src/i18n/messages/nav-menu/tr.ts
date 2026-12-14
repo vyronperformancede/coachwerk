@@ -10,6 +10,8 @@ export const trNavMenu: Messages["navMenu"] = {
   },
   groupCount: "{count} öğe",
   groupAttention: "Bu grupta yeni bir şey var",
+  groupUp: "{group} grubunu yukarı taşı",
+  groupDown: "{group} grubunu aşağı taşı",
   helpToggle: "“{item}” nedir?",
   helpMore: "Yardım merkezinde daha fazlası",
   orderSection: "Ana öğeler",
