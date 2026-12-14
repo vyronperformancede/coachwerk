@@ -7,6 +7,7 @@ import { deCalculators } from "./calculators/de";
 import { deWorkspace } from "./workspace/de";
 import { deBizTools } from "./biz/de";
 import { deAchievements } from "./achievements/de";
+import { deNavMenu } from "./nav-menu/de";
 import { deTrainingTools } from "./training-tools/de";
 import { deLoyalty } from "./loyalty/de";
 import { deNutriGoals } from "./nutrition-goals/de";
@@ -18,6 +19,7 @@ export const de = {
   workspace: deWorkspace,
   bizTools: deBizTools,
   achievements: deAchievements,
+  navMenu: deNavMenu,
   trainingTools: deTrainingTools,
   loyalty: deLoyalty,
   nutriGoals: deNutriGoals,

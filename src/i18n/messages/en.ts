@@ -5,6 +5,7 @@ import { enCalculators } from "./calculators/en";
 import { enWorkspace } from "./workspace/en";
 import { enBizTools } from "./biz/en";
 import { enAchievements } from "./achievements/en";
+import { enNavMenu } from "./nav-menu/en";
 import { enTrainingTools } from "./training-tools/en";
 import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
@@ -16,6 +17,7 @@ export const en: Messages = {
   workspace: enWorkspace,
   bizTools: enBizTools,
   achievements: enAchievements,
+  navMenu: enNavMenu,
   trainingTools: enTrainingTools,
   loyalty: enLoyalty,
   nutriGoals: enNutriGoals,

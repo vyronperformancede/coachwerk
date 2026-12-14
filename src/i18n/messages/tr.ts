@@ -5,6 +5,7 @@ import { trCalculators } from "./calculators/tr";
 import { trWorkspace } from "./workspace/tr";
 import { trBizTools } from "./biz/tr";
 import { trAchievements } from "./achievements/tr";
+import { trNavMenu } from "./nav-menu/tr";
 import { trTrainingTools } from "./training-tools/tr";
 import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
@@ -20,6 +21,7 @@ export const tr: Messages = {
   workspace: trWorkspace,
   bizTools: trBizTools,
   achievements: trAchievements,
+  navMenu: trNavMenu,
   trainingTools: trTrainingTools,
   loyalty: trLoyalty,
   nutriGoals: trNutriGoals,
