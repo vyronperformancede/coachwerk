@@ -9,7 +9,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, EmptyState, PageHeader, StatCard, type BadgeTone } from "@/components/ui/feedback";
 import { ReferralShare } from "./referral-share";
 
-const tone: Record<string, BadgeTone> = { registered: "neutral", trial: "info", qualified: "warning", rewarded: "success", capped: "neutral" };
+const tone: Record<string, BadgeTone> = { registered: "neutral", trial: "info", qualified: "warning", rewarded: "success", capped: "neutral", ineligible: "neutral" };
 
 /** Empfehlungsseite für Coaches (/app/empfehlen) und Selbst-Tracker (/kunde/empfehlen). */
 export async function ReferralPage({ hasPaidPlan, planHref }: { hasPaidPlan: boolean; planHref: string }) {
@@ -24,10 +24,13 @@ export async function ReferralPage({ hasPaidPlan, planHref }: { hasPaidPlan: boo
       </div>
     );
   }
-  const [{ data: rows }, { data: settings }] = await Promise.all([
+  const [{ data: rows }, { data: settings }, { data: audience }] = await Promise.all([
     supabase.rpc("my_referrals"),
     supabase.rpc("referral_code_bonus", { p_code: code }),
+    supabase.rpc("my_referral_audience"),
   ]);
+  // Coach-Inhaber: nur neue Coaches zählen (Gutschrift geht an die Coach-Organisation)
+  const coach = audience === "coach";
   const list = rows ?? [];
   const rewarded = list.filter((r) => r.status === "rewarded");
   const waiting = list.filter((r) => r.status === "qualified").length;
@@ -36,10 +39,10 @@ export async function ReferralPage({ hasPaidPlan, planHref }: { hasPaidPlan: boo
   const days = typeof settings === "number" ? settings : 14;
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <PageHeader title={t("growth.referral.title")} description={t("growth.referral.subtitle", { product: brand.productName, days })} />
+      <PageHeader title={t("growth.referral.title")} description={t(coach ? "growth.referral.subtitleCoach" : "growth.referral.subtitle", { product: brand.productName, days })} />
       <Card>
         <CardBody>
-          <ReferralShare link={link} shareText={t("growth.referral.shareText", { product: brand.productName, days })} />
+          <ReferralShare link={link} shareText={t(coach ? "growth.referral.shareTextCoach" : "growth.referral.shareText", { product: brand.productName, days })} />
         </CardBody>
       </Card>
       {waiting > 0 && !hasPaidPlan && (
@@ -56,11 +59,11 @@ export async function ReferralPage({ hasPaidPlan, planHref }: { hasPaidPlan: boo
         <CardHeader title={t("growth.referral.howTitle")} />
         <CardBody>
           <ol className="list-decimal space-y-1.5 pl-5 text-sm text-fg-2">
-            <li>{t("growth.referral.how1")}</li>
+            <li>{t(coach ? "growth.referral.how1Coach" : "growth.referral.how1")}</li>
             <li>{t("growth.referral.how2", { days })}</li>
-            <li>{t("growth.referral.how3")}</li>
+            <li>{t(coach ? "growth.referral.how3Coach" : "growth.referral.how3")}</li>
           </ol>
-          <p className="mt-3 text-xs text-fg-3">{t("growth.referral.terms")}</p>
+          <p className="mt-3 text-xs text-fg-3">{t(coach ? "growth.referral.termsCoach" : "growth.referral.terms")}</p>
         </CardBody>
       </Card>
       <Card>
@@ -72,7 +75,12 @@ export async function ReferralPage({ hasPaidPlan, planHref }: { hasPaidPlan: boo
             <ul className="divide-y divide-line text-sm" data-testid="referral-list">
               {list.map((r) => (
                 <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                  <span>{t("growth.referral.registeredOn", { date: formatDate(r.created_at, locale) })}</span>
+                  <span className="min-w-0">
+                    {t("growth.referral.registeredOn", { date: formatDate(r.created_at, locale) })}
+                    {r.status === "ineligible" && r.ineligible_reason && (
+                      <span className="block text-xs text-fg-3">{t(`growth.referral.reason.${r.ineligible_reason}` as MessageKey)}</span>
+                    )}
+                  </span>
                   <span className="flex items-center gap-2">
                     {r.status === "rewarded" && r.reward_cents != null && <span className="text-fg-2">{formatMoney(r.reward_cents, locale, r.reward_currency ?? "EUR")}</span>}
                     <Badge tone={tone[r.status] ?? "neutral"}>{t(`growth.referral.status.${r.status}` as MessageKey)}</Badge>

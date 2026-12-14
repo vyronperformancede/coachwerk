@@ -10,6 +10,11 @@ import type { Locale } from "@/i18n/config";
 export interface Release { date: string; title: string; items: string[] }
 
 const de: Release[] = [
+  { date: "2026-12-14", title: "Fairere Empfehlungen", items: [
+    "Coaches bekommen den Gratismonat nur für neue Coaches mit eigenem Coach-Abo – nicht für Klienten oder Selbst-Tracker.",
+    "Die Gutschrift ist höchstens so hoch wie der Monatsbeitrag der geworbenen Person.",
+    "Empfehlungen, die nicht zählen, siehst du mit Grund in deiner Übersicht.",
+  ] },
   { date: "2026-12-13", title: "Verbesserungen aus dem großen Portal-Test", items: [
     "Formulare behalten deine Eingaben, wenn beim Speichern etwas fehlt.",
     "Mengen mit Komma (z. B. 7,5 g) werden überall richtig gespeichert.",
@@ -88,6 +93,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-14", title: "Fairer referrals", items: [
+    "Coaches earn the free month only for new coaches with their own coach plan, not for clients or self-trackers.",
+    "The credit is at most the monthly fee of the referred person.",
+    "Referrals that do not count are shown with the reason in your overview.",
+  ] },
   { date: "2026-12-13", title: "Improvements from the big portal test", items: [
     "Forms keep what you entered when something is missing on save.",
     "Amounts with decimals (e.g. 7.5 g) are saved correctly everywhere.",
@@ -166,6 +176,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-14", title: "Daha adil tavsiyeler", items: [
+    "Koçlar ücretsiz ayı yalnızca kendi koç paketi olan yeni koçlar için kazanır; danışanlar veya kendi kendine takip edenler için değil.",
+    "Bakiye en fazla tavsiye edilen kişinin aylık ücreti kadardır.",
+    "Sayılmayan tavsiyeler genel bakışında nedeniyle birlikte görünür.",
+  ] },
   { date: "2026-12-13", title: "Büyük portal testinden iyileştirmeler", items: [
     "Kaydederken bir şey eksik olduğunda formlar girdiğin bilgileri korur.",
     "Ondalıklı miktarlar (ör. 7,5 g) her yerde doğru kaydedilir.",

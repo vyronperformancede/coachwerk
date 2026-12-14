@@ -2275,6 +2275,7 @@ export const en: Messages = {
       day3Plan: "Your trial runs until {date}. Then choose a plan and keep working without interruption: {planLink}",
       day6Plan: "To avoid any interruption, choose your plan now: {planLink}\n\nYour data is kept in any case. Without a plan you can still view and export it, but not add new entries.",
       referralTip: "Tip: Recommend {product}. For every referral that subscribes, you get one month free: {link}",
+      referralTipCoach: "Tip: Recommend {product} to other coaches. For every new coach who takes out a coach plan you get one month free: {link}",
     },
     referral: {
       subject: "Your free month at {product}",

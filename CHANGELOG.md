@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Empfehlungen: Coaches nur für neue Coaches (2026-12-14)
+
+### Geändert
+- Geht die Gutschrift an eine Coach-Organisation, zählt nur eine geworbene Coach-Organisation mit Coach-Abo; Selbst-Tracker oder Klienten über den Coach-Link bringen keinen Gratismonat.
+- Missbrauchsschutz: neuer Status `ineligible` mit Grund (`not_coach`, `own_client`, `same_org`, `same_person` – E-Mail normalisiert inkl. +Zusatz/Gmail-Punkte, `same_payment` – gleicher Karten-/SEPA-Fingerabdruck laut Stripe, geprüft im Job vor der Gutschrift).
+- Gutschrift höchstens in Höhe des Monatsbeitrags der geworbenen Organisation (Entscheidung Betreiber, Schalter `reward_cap_to_referred` in `system_settings.referral.program`).
+- Empfehlen-Seite, Hilfe-Center und Erinnerungsmail mit eigenen Texten für Coaches (de/en/tr). Migration 20261214000200. Bereits gutgeschriebene Empfehlungen bleiben unverändert (live gab es keine).
+
 ## [Unreleased] – Demo-Zugang per Link (2026-12-14)
 
 ### Neu

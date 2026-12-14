@@ -509,7 +509,8 @@ export const helpEn: HelpTexts = {
         "Open “Refer a friend” from the menu.",
         "Copy your referral link or share it directly.",
         "Anyone who signs up with your link gets a trial longer than 7 days.",
-        "If that person subscribes, you get one month's fee as credit.",
+        "If that person subscribes, you get one month's fee as credit, at most what they pay per month.",
+        "Your own second accounts and accounts with the same email or payment method do not count.",
       ],
     },
     "einstellungen-kunde": {
@@ -1045,12 +1046,13 @@ export const helpEn: HelpTexts = {
     },
     "empfehlen-coach": {
       title: "Refer other coaches",
-      summary: "Recommend {product} to other coaches and get a month free.",
+      summary: "Recommend {product} to other coaches and get a month free for every new coach.",
       steps: [
         "Open “Refer a friend”.",
         "Copy your link or share it.",
         "New coaches who use your link get a trial longer than 7 days.",
-        "If that person subscribes, you get one month's fee as credit.",
+        "If the new coach takes out a coach plan, you get one month's fee as credit, at most what the new coach pays per month.",
+        "Important: only new coaches count. Your clients, self-trackers, team members and accounts with the same email or payment method do not earn a free month.",
       ],
     },
     "api-und-webhooks": {

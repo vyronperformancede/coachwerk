@@ -513,7 +513,8 @@ export const helpDe: HelpTexts = {
         "Öffne über das Menü „Empfehlen“.",
         "Kopiere deinen Empfehlungslink oder teile ihn direkt.",
         "Wer sich über deinen Link registriert, testet länger als 7 Tage.",
-        "Schließt die Person ein Abo ab, bekommst du einen Monatsbeitrag gutgeschrieben.",
+        "Schließt die Person ein Abo ab, bekommst du einen Monatsbeitrag gutgeschrieben, höchstens so viel, wie sie selbst im Monat zahlt.",
+        "Eigene Zweitkonten und Konten mit gleicher E-Mail oder Zahlungsmethode zählen nicht.",
       ],
     },
     "einstellungen-kunde": {
@@ -1050,12 +1051,13 @@ export const helpDe: HelpTexts = {
     },
     "empfehlen-coach": {
       title: "Kollegen empfehlen",
-      summary: "Empfiehl {product} anderen Coaches und bekomme einen Monat gratis.",
+      summary: "Empfiehl {product} anderen Coaches und bekomme für jeden neuen Coach einen Monat gratis.",
       steps: [
         "Öffne „Empfehlen“.",
         "Kopiere deinen Link oder teile ihn.",
         "Neue Coaches testen über deinen Link länger als 7 Tage.",
-        "Bucht die Person ein Abo, bekommst du einen Monatsbeitrag gutgeschrieben.",
+        "Bucht der neue Coach ein Coach-Abo, bekommst du einen Monatsbeitrag gutgeschrieben, höchstens so viel, wie der neue Coach im Monat zahlt.",
+        "Wichtig: Es zählen nur neue Coaches. Deine Klienten, Selbst-Tracker, Teammitglieder und Konten mit gleicher E-Mail oder Zahlungsmethode bringen keinen Gratismonat.",
       ],
     },
     "api-und-webhooks": {

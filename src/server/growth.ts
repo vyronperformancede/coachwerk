@@ -26,9 +26,16 @@ export async function processReferralRewards(limit = 20) {
   const stripe = getStripe();
   if (!stripe) return { rewarded: 0, skipped: data.length };
   const site = publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
-  let rewarded = 0, failed = 0;
+  let rewarded = 0, failed = 0, ineligible = 0;
   for (const r of data) {
     try {
+      // Missbrauch: gleiche Zahlungsmethode (Karte/SEPA) bei werbender und geworbener Organisation → keine Gutschrift
+      if (r.referred_stripe_customer_id && (await samePaymentMethod(stripe, r.stripe_customer_id, r.referred_stripe_customer_id))) {
+        const { error: e } = await db.rpc("mark_referral_ineligible", { p_id: r.referral_id, p_reason: "same_payment" });
+        if (e) throw new Error("ineligible");
+        ineligible++;
+        continue;
+      }
       const txn = await stripe.customers.createBalanceTransaction(
         r.stripe_customer_id,
         // Negativer Betrag = Guthaben, wird mit den nächsten Rechnungen verrechnet. Beschreibung ohne Personenbezug.
@@ -57,7 +64,25 @@ export async function processReferralRewards(limit = 20) {
       failed++;
     }
   }
-  return { rewarded, failed };
+  return { rewarded, failed, ineligible };
+}
+
+/** Fingerabdrücke der hinterlegten Zahlungsmethoden (Karte, SEPA) – nur zum Vergleich, nicht gespeichert. */
+async function paymentFingerprints(stripe: NonNullable<ReturnType<typeof getStripe>>, customer: string) {
+  const list = await stripe.customers.listPaymentMethods(customer, { limit: 50 });
+  const out = new Set<string>();
+  for (const pm of list.data) {
+    const fp = pm.card?.fingerprint ?? pm.sepa_debit?.fingerprint ?? null;
+    if (fp) out.add(`${pm.type}:${fp}`);
+  }
+  return out;
+}
+
+async function samePaymentMethod(stripe: NonNullable<ReturnType<typeof getStripe>>, a: string, b: string) {
+  if (a === b) return true;
+  const [fa, fb] = await Promise.all([paymentFingerprints(stripe, a), paymentFingerprints(stripe, b)]);
+  for (const fp of fa) if (fb.has(fp)) return true;
+  return false;
 }
 
 /** Erinnerungs-E-Mails an Tag 3 und Tag 6 der Testphase (Inhaber bzw. Selbst-Tracker). */

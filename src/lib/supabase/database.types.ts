@@ -3997,14 +3997,14 @@ isOneToOne: false
                   ]
                 },"platform_referrals": {
                   Row: {
-                    "created_at": string,"id": string,"qualified_at": string | null,"referred_org_id": string | null,"referred_user_id": string,"referrer_user_id": string,"reward_cents": number | null,"reward_currency": string | null,"reward_org_id": string | null,"rewarded_at": string | null,"status": string,"stripe_balance_txn": string | null,"updated_at": string
+                    "created_at": string,"id": string,"ineligible_reason": string | null,"qualified_at": string | null,"referred_org_id": string | null,"referred_user_id": string,"referrer_user_id": string,"reward_cents": number | null,"reward_currency": string | null,"reward_org_id": string | null,"rewarded_at": string | null,"status": string,"stripe_balance_txn": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: string,"qualified_at"?: string | null,"referred_org_id"?: string | null,"referred_user_id": string,"referrer_user_id": string,"reward_cents"?: number | null,"reward_currency"?: string | null,"reward_org_id"?: string | null,"rewarded_at"?: string | null,"status"?: string,"stripe_balance_txn"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"id"?: string,"ineligible_reason"?: string | null,"qualified_at"?: string | null,"referred_org_id"?: string | null,"referred_user_id": string,"referrer_user_id": string,"reward_cents"?: number | null,"reward_currency"?: string | null,"reward_org_id"?: string | null,"rewarded_at"?: string | null,"status"?: string,"stripe_balance_txn"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"qualified_at"?: string | null,"referred_org_id"?: string | null,"referred_user_id"?: string,"referrer_user_id"?: string,"reward_cents"?: number | null,"reward_currency"?: string | null,"reward_org_id"?: string | null,"rewarded_at"?: string | null,"status"?: string,"stripe_balance_txn"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"id"?: string,"ineligible_reason"?: string | null,"qualified_at"?: string | null,"referred_org_id"?: string | null,"referred_user_id"?: string,"referrer_user_id"?: string,"reward_cents"?: number | null,"reward_currency"?: string | null,"reward_org_id"?: string | null,"rewarded_at"?: string | null,"status"?: string,"stripe_balance_txn"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -5701,6 +5701,9 @@ isOneToOne: false
 "mark_payment_failed":
 { Args: { "p_payment": string }; Returns: undefined
                            },
+"mark_referral_ineligible":
+{ Args: { "p_id": string,"p_reason": string }; Returns: undefined
+                           },
 "marketplace_open":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -5731,12 +5734,15 @@ isOneToOne: false
 "my_personal_entitlements":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"my_referral_audience":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "my_referral_code":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "my_referrals":
 { Args: Record<PropertyKey, never>; Returns: {
-              "created_at": string,"id": string,"qualified_at": string,"reward_cents": number,"reward_currency": string,"rewarded_at": string,"status": string
+              "created_at": string,"id": string,"ineligible_reason": string,"qualified_at": string,"reward_cents": number,"reward_currency": string,"rewarded_at": string,"status": string
             }[]
                            },
 "my_signup_pending":
@@ -5849,7 +5855,7 @@ isOneToOne: false
                            },
 "referral_due_rewards":
 { Args: { "p_limit"?: number }; Returns: {
-              "amount_cents": number,"currency": string,"referral_id": string,"referrer_user_id": string,"reward_org_id": string,"stripe_customer_id": string
+              "amount_cents": number,"currency": string,"referral_id": string,"referred_stripe_customer_id": string,"referrer_user_id": string,"reward_org_id": string,"stripe_customer_id": string
             }[]
                            },
 "refresh_nutrition_target_suggestion":
