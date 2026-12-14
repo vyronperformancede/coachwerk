@@ -2593,6 +2593,7 @@ export const en: Messages = {
     },
     features: {
       title: "Features",
+      paths: { label: "Features for" },
       heading: "Coaching software features",
       intro: "All features of the coaching software and the client app at a glance. Every module described here is live, and we clearly mark anything that is still in progress.",
       groups: {

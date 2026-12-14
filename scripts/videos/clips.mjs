@@ -2,7 +2,7 @@
 // id = <weg>-<funktion>; die Funktion entspricht den Karten der Startseite (marketing.features / marketing.featuresSelf).
 import { existsSync, readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
-import { berlinDay, localizeNutrition, resetTodayBreakfast, selfClient } from "../help/nutrition-demo.mjs";
+import { berlinDay, localizeNutrition, resetTodayBreakfast, seedNutrition, selfClient } from "../help/nutrition-demo.mjs";
 import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -134,6 +134,19 @@ async function resetNutrition(locale) {
   const me = await selfClient(sb, cfg.self.email);
   await resetTodayBreakfast(sb, me.id, berlinDay());
   await localizeNutrition(sb, me.id, locale);
+}
+
+/** Kundin Lena (Plan vom Coach): einmalig eine Woche Tagebuch anlegen, Frühstück/Snack von heute leeren (nur lokal). */
+async function resetClientNutrition(locale) {
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const lena = await selfClient(sb, "kundin1@demo.coachwerk.invalid");
+  const { count } = await sb.from("nutrition_logs").select("id", { count: "exact", head: true }).eq("client_id", lena.id).lt("log_date", berlinDay());
+  if (!count) {
+    const uid = (await sb.from("clients").select("user_id").eq("id", lena.id).single()).data.user_id;
+    await seedNutrition(sb, { org: lena.organization_id, clientId: lena.id, userId: uid });
+  }
+  await resetTodayBreakfast(sb, lena.id, berlinDay());
+  await localizeNutrition(sb, lena.id, locale);
 }
 
 /** Abzeichen des Selbst-Trackers zurücksetzen: Beim Öffnen der Startseite werden sie neu freigeschaltet und als „Neu“ gezeigt (nur lokal). */
@@ -307,9 +320,18 @@ export const CLIPS = [
     { tap: true, target: 'main a[href*="metric=steps"]' }, { wait: 1400 },
     { scroll: 400, ms: 1800 },
   ] },
-  { id: "coach-nutrition", feature: "nutrition", as: "coach", device: "desktop", start: "/app/ernaehrung", steps: [
-    { tap: true, nav: true, from: "/app/ernaehrung", target: 'main a[href^="/app/ernaehrung/"][href*="-"]' }, { wait: 900 },
-    { scroll: 520, ms: 2200 }, { wait: 800 }, { scroll: 520, ms: 2200 },
+  // Neues Tagebuch aus Sicht der Kundin mit Plan vom Coach: Trainingstag-Ziel, Suche beim Tippen, Ein-Tipp-Plus, Wochenauswertung
+  { id: "coach-nutrition", feature: "nutrition", as: "client", device: "mobile", start: "/kunde/ernaehrung", prepare: resetClientNutrition, steps: [
+    { wait: 700 }, { scroll: 330, ms: 1500 }, { wait: 600 },
+    { tap: true, target: '[data-testid="slot-breakfast"] button:has(.lucide-plus)' }, { wait: 700 },
+    { type: { de: "Haferfl", en: "oat fl", tr: "yulaf" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
+    { tap: true, target: '[data-testid="slot-breakfast"] button:has(.lucide-plus)' }, { wait: 700 },
+    { type: { de: "Banane", en: "banana", tr: "yumurta" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
+    { scroll: 360, ms: 1600 }, { wait: 700 },
+    { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main a[href^="/kunde/ernaehrung/woche"]' }, { wait: 900 },
+    { scroll: 560, ms: 2400 }, { wait: 500 }, { scroll: 420, ms: 1800 },
   ] },
   { id: "coach-mealPhotos", feature: "mealPhotos", as: "coach", device: "desktop", start: "/app/kunden/{client}", steps: [
     { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href="/app/kunden/{client}/mahlzeitenfotos"]' }, { wait: 1200 },

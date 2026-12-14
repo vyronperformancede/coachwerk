@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – /funktionen mit zwei Wegen, neues Ernährungsvideo (2026-12-14)
+
+### Geändert
+- `/funktionen`: Umschalter „Für Coaches“ / „Für Selbst-Tracker“ wie auf `/preise` (`?fuer=coach|selbst`, nur solange die Selbst-Tracker-Registrierung offen ist; Standard je Besucher wie auf der Preisseite). Selbst-Tracker sehen ihre 12 Funktionen als Karten mit Video, Tarif-Hinweis und Text, darunter die Übersicht. `SELF_FEATURES` liegt jetzt in `src/components/marketing/self-features.ts`.
+- Funktionsvideo „Ernährung“ (Coaches) neu aufgenommen: zeigt jetzt das neue Tagebuch aus Sicht der Kundin mit Plan vom Coach (Trainingstag-Ziel, Suche beim Tippen, Ein-Tipp-Plus, Wochenauswertung) statt nur den Planeditor; 16:9, Hochformat und Reels de/en/tr. Clip als `as: "client"` in `scripts/videos/clips.mjs`.
+
 ## [Unreleased] – Funktionsvideos auf /funktionen (2026-12-14)
 
 ### Geändert

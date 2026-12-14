@@ -32,6 +32,8 @@ const fill = (p) => p.replaceAll("{client}", lena.id).replace("{space}", space?.
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
   self: { email: cfg.self.email, password: cfg.password },
+  // Kundin der Demo (Lena) mit Ernährungsplan vom Coach
+  client: { email: "kundin1@demo.coachwerk.invalid", password: DEMO_PASSWORD },
 };
 const DEVICES = {
   mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },

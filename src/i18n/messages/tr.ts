@@ -2597,6 +2597,7 @@ export const tr: Messages = {
     },
     features: {
       title: "Özellikler",
+      paths: { label: "Özellikler" },
       heading: "Koçluk yazılımının özellikleri",
       intro: "Koçluk yazılımının ve danışan uygulamasının tüm özellikleri bir bakışta. Burada anlatılan her modül kullanımda; henüz geliştirilmekte olanları açıkça belirtiyoruz.",
       groups: {

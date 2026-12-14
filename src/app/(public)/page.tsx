@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { ArrowRight, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, ListTodo, Lock, Medal, Megaphone, Mic, Salad, ShoppingCart, Smile, Sparkles, Timer, TimerReset, UserSearch, Users, CircleHelp } from "lucide-react";
+import { ArrowRight, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingCart, Timer, Users, CircleHelp } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -17,6 +17,7 @@ import { intlTag } from "@/i18n/config";
 import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
 import { FeatureVideo } from "@/components/marketing/feature-video";
 import { FEATURE_VIDEOS } from "@/content/feature-videos";
+import { SELF_FEATURES } from "@/components/marketing/self-features";
 import { loadMarketplaceOpen } from "@/server/marketplace";
 
 export const generateMetadata = () => siteMetadata("home", "/");
@@ -38,22 +39,6 @@ const FEATURES = [
   { key: "communication", Icon: Megaphone },
   { key: "loyalty", Icon: HeartHandshake },
   { key: "menu", Icon: CircleHelp },
-] as const;
-
-/** Funktionen für Selbst-Tracker, jeweils mit dem kleinsten Nutzer-Abo, das sie enthält (siehe Preisseite). */
-const SELF_FEATURES = [
-  { key: "training", Icon: Dumbbell, from: "basic" },
-  { key: "trainingTools", Icon: TimerReset, from: "basic" },
-  { key: "progress", Icon: LineChart, from: "basic" },
-  { key: "habits", Icon: ListTodo, from: "basic" },
-  { key: "achievements", Icon: Medal, from: "basic" },
-  { key: "yearReview", Icon: Sparkles, from: "basic" },
-  { key: "dailyCheck", Icon: Smile, from: "basic" },
-  { key: "nutrition", Icon: Salad, from: "plus" },
-  { key: "mealPhotos", Icon: Camera, from: "plus" },
-  { key: "nutritionGoals", Icon: Timer, from: "plus" },
-  { key: "photos", Icon: Camera, from: "plus" },
-  { key: "coachFinder", Icon: UserSearch, from: "premium" },
 ] as const;
 
 const AUDIENCES = [
