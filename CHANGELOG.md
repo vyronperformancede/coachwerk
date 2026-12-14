@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Neue Adresse a-i-1.de (2026-12-14)
+
+- Portal läuft unter https://a-i-1.de; coachwerk.vyronshop.de leitet dauerhaft (301) weiter (`LEGACY_HOSTS`).
+- Fallback-URL, Auth-Mail-Vorlagen und Open-Food-Facts-User-Agent auf die neue Domain umgestellt.
+
 ## [Unreleased] – /funktionen mit zwei Wegen, neues Ernährungsvideo (2026-12-14)
 
 ### Geändert

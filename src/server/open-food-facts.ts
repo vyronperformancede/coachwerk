@@ -12,7 +12,7 @@ import { mapOffProduct, rankByCountry, type OffFood, type OffLang } from "@/lib/
  */
 const enabled = () => process.env.OPEN_FOOD_FACTS_ENABLED !== "false";
 const base = () => process.env.OPEN_FOOD_FACTS_BASE_URL || "https://world.openfoodfacts.org";
-const UA = "VYRONCoachingSuite/0.1 (+https://coachwerk.vyronshop.de)";
+const UA = "VYRONCoachingSuite/0.1 (+https://a-i-1.de)";
 const FIELDS = "code,product_name,product_name_de,product_name_en,product_name_tr,generic_name,countries_tags,brands,quantity,serving_size,serving_quantity,nutriments,nutrition_data_per";
 
 export type OffResult<T> = { ok: true; data: T } | { ok: false; error: "disabled" | "unreachable" | "not_found" };

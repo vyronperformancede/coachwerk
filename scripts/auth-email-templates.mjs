@@ -13,7 +13,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 // Gemeinsames Layout mit den App-Mails (Node führt TypeScript per Type-Stripping direkt aus)
 import { renderEmail, paragraph, button, link } from "../src/lib/email-layout.ts";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://coachwerk.vyronshop.de";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://a-i-1.de";
 const PRODUCT = "A-I-1 by VYRON";
 const URL = "{{ .ConfirmationURL }}";
 const p = paragraph;
