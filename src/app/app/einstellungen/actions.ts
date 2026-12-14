@@ -1,4 +1,6 @@
 "use server";
+
+import { demoBlocked, isDemoSession } from "@/server/demo";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -51,6 +53,8 @@ export async function updateOrganizationAction(_prev: ActionState, form: FormDat
 }
 
 export async function requestDeletionAction(): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const user = await requireUser();
   const supabase = await createClient();
   // Kunden: Anfrage an jede Organisation, die ihre Coaching-Daten verantwortet (Coach ist Verantwortlicher),
@@ -67,6 +71,7 @@ export async function requestDeletionAction(): Promise<ActionState> {
 }
 
 export async function withdrawConsentAction(form: FormData) {
+  if (await isDemoSession()) return;
   const user = await requireUser();
   const id = z.uuid().safeParse(form.get("id"));
   if (!id.success) return;

@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
@@ -40,6 +42,8 @@ async function requirePersonal() {
 
 /** Nutzer: Coach anfragen (Name, E-Mail und Nachricht gehen mit Einwilligung an den Coach). */
 export async function requestCoachAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const ctx = await requirePersonal();
   if (!ctx) return { error: "errors.forbidden" };
   if (!rateLimit(`coach-request:${ctx.user.id}`, 5, 60_000)) return { error: "errors.rateLimited" };
@@ -153,6 +157,8 @@ export async function endCoachingAction(_prev: ActionState, form: FormData): Pro
 
 /** Nutzer: pausiertes Nutzer-Abo kündigen; das Restguthaben wird anteilig erstattet. */
 export async function cancelPausedSubscriptionAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   await requireClient();
   if (form.get("confirm") !== "on") return { error: "marketplace.request.errors.confirm" };
   const supabase = await createClient();
@@ -171,6 +177,8 @@ export async function cancelPausedSubscriptionAction(_prev: ActionState, form: F
 
 /** Nutzer: Betreuung bewerten bzw. eigene Bewertung ändern (geht jeweils in die Prüfung). */
 export async function submitReviewAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const ctx = await requireClient();
   if (!rateLimit(`coach-review:${ctx.user.id}`, 10, 60_000)) return { error: "errors.rateLimited" };
   const parsed = idSchema.extend({
@@ -202,6 +210,8 @@ export async function deleteReviewAction(_prev: ActionState, form: FormData): Pr
 
 /** Coach: öffentlich auf eine Bewertung antworten (leer = Antwort löschen). */
 export async function replyReviewAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   await requirePermission("organization.manage");
   const parsed = idSchema.extend({ reply: z.string().trim().max(1000).refine((v) => !/[<>]/.test(v)) })
     .safeParse({ id: form.get("id"), reply: form.get("reply") ?? "" });
@@ -215,6 +225,8 @@ export async function replyReviewAction(_prev: ActionState, form: FormData): Pro
 
 /** Coach: Bewertung zur Prüfung melden (z. B. keine echte Betreuung, Beleidigung). Löschen kann nur der Super-Admin. */
 export async function reportReviewAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   await requirePermission("organization.manage");
   const parsed = idSchema.extend({ reason: z.string().trim().min(10).max(1000) }).safeParse({ id: form.get("id"), reason: form.get("reason") ?? "" });
   if (!parsed.success) return { error: "marketplace.request.errors.reason_required" };

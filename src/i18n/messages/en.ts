@@ -8,6 +8,7 @@ import { enAchievements } from "./achievements/en";
 import { enTrainingTools } from "./training-tools/en";
 import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
+import { enDemo } from "./demo/en";
 
 export const en: Messages = {
   ...enExt,
@@ -18,6 +19,7 @@ export const en: Messages = {
   trainingTools: enTrainingTools,
   loyalty: enLoyalty,
   nutriGoals: enNutriGoals,
+  demo: enDemo,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",

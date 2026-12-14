@@ -14,6 +14,7 @@ const adminNav: NavItem[] = [
   { href: "/admin/gutscheine", label: "promo.admin.nav", icon: "TicketPercent" },
   { href: "/admin/steckbriefe", label: "admin.nav.listings", icon: "IdCard" },
   { href: "/admin/bewertungen", label: "admin.nav.reviews", icon: "Star" },
+  { href: "/admin/demo", label: "demo.admin.nav", icon: "Link2" },
   { href: "/admin/system", label: "admin.nav.system", icon: "Settings" },
   { href: "/admin/protokoll", label: "admin.nav.logs", icon: "ScrollText" },
   { href: "/admin/datenschutz", label: "admin.nav.privacy", icon: "Lock" },

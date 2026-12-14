@@ -10,6 +10,7 @@ import { deAchievements } from "./achievements/de";
 import { deTrainingTools } from "./training-tools/de";
 import { deLoyalty } from "./loyalty/de";
 import { deNutriGoals } from "./nutrition-goals/de";
+import { deDemo } from "./demo/de";
 
 export const de = {
   ...deExt,
@@ -20,6 +21,7 @@ export const de = {
   trainingTools: deTrainingTools,
   loyalty: deLoyalty,
   nutriGoals: deNutriGoals,
+  demo: deDemo,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",

@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked, isDemoSession } from "@/server/demo";
+
 import { revalidatePath } from "next/cache";
 import sharp from "sharp";
 import { z } from "zod";
@@ -40,6 +42,8 @@ function listingError(message: string) {
 }
 
 export async function saveListingAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const org = await guard();
   const parsed = z.object({
     headline: opt(120), bio: opt(1500), location_text: opt(120),
@@ -70,6 +74,8 @@ export async function saveListingAction(_prev: ActionState, form: FormData): Pro
 
 /** Foto prüfen, als WebP neu kodieren (Metadaten entfernt) und im öffentlichen Bucket ablegen. */
 export async function uploadListingPhotoAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const org = await guard();
   const file = form.get("file");
   if (!(file instanceof File) || file.size === 0) return { error: "errors.validation" };
@@ -98,6 +104,8 @@ export async function uploadListingPhotoAction(_prev: ActionState, form: FormDat
  * Die Länge (max. 1 Minute) prüft der Browser vor dem Upload; zusätzlich sieht der Super-Admin das Video in der Prüfung.
  */
 export async function confirmListingVideoAction(path: string): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const org = await guard();
   if (!LISTING_VIDEO_PATH.test(path) || !path.startsWith(`${org}/`)) return { error: "errors.validation" };
   const supabase = await createClient();
@@ -119,6 +127,7 @@ export async function confirmListingVideoAction(path: string): Promise<ActionSta
 }
 
 export async function removeListingVideoAction() {
+  if (await isDemoSession()) return;
   const org = await guard();
   const supabase = await createClient();
   const { data: cur } = await supabase.from("coach_listings").select("video_path").eq("organization_id", org).maybeSingle();

@@ -8,6 +8,7 @@ import { trAchievements } from "./achievements/tr";
 import { trTrainingTools } from "./training-tools/tr";
 import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
+import { trDemo } from "./demo/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -22,6 +23,7 @@ export const tr: Messages = {
   trainingTools: trTrainingTools,
   loyalty: trLoyalty,
   nutriGoals: trNutriGoals,
+  demo: trDemo,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",

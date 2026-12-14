@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { z } from "zod";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { requireClient, requirePermission } from "@/server/auth";
@@ -30,6 +32,8 @@ async function ensureCustomer(orgId: string, email: string | undefined): Promise
 }
 
 export async function startCheckoutAction(planKey: string, interval: string): Promise<UrlResult> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { user, membership } = await requirePermission("billing.manage");
   const parsed = z.object({ plan: z.string().regex(/^[a-z0-9_]{2,40}$/), interval: z.enum(["month", "year"]) }).safeParse({ plan: planKey, interval });
   if (!parsed.success) return { ok: false, error: "errors.validation" };
@@ -81,6 +85,8 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
 }
 
 export async function openPortalAction(): Promise<UrlResult> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await requirePermission("billing.manage");
   if (!rateLimit(`portal:${membership.organizationId}`, 10, 60_000)) return { ok: false, error: "errors.rateLimited" };
   const stripe = getStripe();
@@ -106,6 +112,8 @@ export async function openPortalAction(): Promise<UrlResult> {
  * (Vorschau mit anteiliger Berechnung). Die Datenbank folgt erst über den Webhook.
  */
 export async function upgradeSubscriptionAction(planKey: string, interval: string): Promise<UrlResult> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await requirePermission("billing.manage");
   const parsed = z.object({ plan: z.string().regex(/^[a-z0-9_]{2,40}$/), interval: z.enum(["month", "year"]) }).safeParse({ plan: planKey, interval });
   if (!parsed.success) return { ok: false, error: "errors.validation" };
@@ -179,6 +187,8 @@ async function requirePersonal() {
  * Widerrufsfrist beginnt (§ 356 Abs. 4 / § 357a BGB). Abo im flexiblen Abrechnungsmodus (Pausieren bei Coach-Zuordnung).
  */
 export async function startPersonalCheckoutAction(planKey: string, interval: string, waiver: boolean): Promise<UrlResult> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const ctx = await requirePersonal();
   if (!ctx) return { ok: false, error: "errors.forbidden" };
   const parsed = z.object({ plan: z.string().regex(/^consumer_[a-z0-9_]{2,30}$/), interval: z.enum(["month", "year"]), waiver: z.literal(true) })
@@ -227,6 +237,8 @@ export async function startPersonalCheckoutAction(planKey: string, interval: str
 }
 
 export async function openPersonalPortalAction(): Promise<UrlResult> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const ctx = await requirePersonal();
   if (!ctx) return { ok: false, error: "errors.forbidden" };
   const orgId = ctx.membership.organizationId;

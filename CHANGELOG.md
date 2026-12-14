@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Demo-Zugang per Link (2026-12-14)
+
+### Neu
+- Super-Admin `/admin/demo`: je Rolle (Coach, Klient, Selbst-Tracker) ein Anmeldelink ohne Passwort für Präsentationen (`/demo/<token>`). 256-Bit-Token, gespeichert nur als SHA-256-Hash (Tabelle `demo_access_links`, Migration 20261214000100), höchstens ein aktiver Link je Rolle, jederzeit erneuern oder sperren, Nutzungszähler.
+- Der Link meldet nur in Konten an, die ausschließlich in Demo-Organisationen (`is_demo`) Mitglied und keine Plattform-Admins sind; das Konto wird bei jeder Anmeldung neu bestimmt (Links überstehen das Neuaufsetzen der Demo-Daten) und repariert (Demo-Kennzeichen, Sperre aufheben, von Besuchern eingerichtete 2FA-Faktoren entfernen).
+- Demo-Konten tragen `app_metadata.demo` (nur per Service-Role setzbar, steht im JWT). Gesperrt: Abo/Checkout/Kündigung, Gutscheine, Stripe Connect/Zahlungslinks/Erstattungen, Kurskauf, bezahlte Termine, Team- und Kundeneinladungen, API-Schlüssel/Webhooks, Website und Steckbrief, Coach-Anfragen/Bewertungen, Support-Tickets, Löschantrag/Einwilligungswiderruf, Passwort ändern, neue Organisation, KI-Funktionen; 2FA-Bereich ausgeblendet. Zusätzlich in der Datenbank (`private.block_demo_session`) und keine E-Mails aus Demo-Organisationen oder an Demo-Konten (`email_outbox` → cancelled).
+- Hinweisbanner „Demo-Zugang“ in Coach-Portal und Kunden-App (de/en/tr).
+- Demo-Skripte im Repo: `scripts/demo/demo-presentation-seed.mjs` (Coach + Kundin) und neu `scripts/demo/demo-self-tracker-seed.mjs` (Selbst-Tracker „Max Muster“, Premium ohne Stripe).
+
 ## [Unreleased] – Funktionsvideos Storno-Belege und Termine (2026-12-13)
 
 ### Geändert

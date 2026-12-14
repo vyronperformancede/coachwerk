@@ -14,7 +14,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const sp = await searchParams;
   const next = typeof sp.next === "string" ? sp.next : undefined;
   const providers = parseProviders((await (await createClient()).rpc("oauth_providers_enabled")).data);
-  const errorKey = sp.error === "oauth" ? "auth.social.error" : sp.error === "link" ? "auth.social.linkError" : sp.error === "rate" ? "errors.rateLimited" : null;
+  const errorKey = sp.error === "oauth" ? "auth.social.error" : sp.error === "link" ? "auth.social.linkError" : sp.error === "rate" ? "errors.rateLimited" : sp.error === "demo" ? "demo.linkInvalid" : null;
   return (
     <>
       <h1 className="text-xl font-semibold">{t("auth.login.title")}</h1>

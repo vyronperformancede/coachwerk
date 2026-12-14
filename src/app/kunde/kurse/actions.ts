@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -35,6 +37,8 @@ export async function enrollFreeAction(_prev: ActionState, form: FormData): Prom
 
 /** Kaufanfrage → offene Zahlung. Mit aktivem Stripe Connect wird direkt ein Zahlungslink des Coaches erzeugt. */
 export async function purchaseCourseAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { user, membership } = await requireClient();
   const id = uuid.safeParse(form.get("course"));
   if (!id.success) return { error: "errors.validation" };

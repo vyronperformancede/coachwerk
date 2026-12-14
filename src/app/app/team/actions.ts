@@ -1,4 +1,6 @@
 "use server";
+
+import { demoBlocked } from "@/server/demo";
 import { createHash, randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -11,6 +13,8 @@ import type { ActionState } from "@/lib/action-state";
 const TEAM_ROLES = ["coach", "assistant_coach", "staff", "nutrition_coach"] as const;
 
 export async function inviteTeamMemberAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership, user } = await requirePermission("team.manage");
   const parsed = z.object({ email: z.string().trim().toLowerCase().email(), role: z.enum(TEAM_ROLES) })
     .safeParse({ email: form.get("email"), role: form.get("role") });
