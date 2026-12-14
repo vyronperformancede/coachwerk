@@ -17,13 +17,6 @@ async function resetHabits() {
   await sb.from("habit_logs").delete().eq("client_id", client.id).eq("log_date", new Date().toISOString().slice(0, 10));
 }
 
-/** Fiktive DATEV-Nummern im Demo-Team, damit der DATEV-Knopf aktiv ist (nur lokal). */
-async function prepareInvoiceExport() {
-  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
-  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
-  await sb.from("payment_settings").upsert({ organization_id: cfg.demoOrg, datev_consultant_number: 1001, datev_client_number: 1 }, { onConflict: "organization_id" });
-}
-
 /** Diktat im Demo-Team auf „nur auf dem Gerät“ stellen (nur lokal). */
 async function prepareDictation() {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
@@ -237,6 +230,50 @@ async function prepareNutritionGoals(locale, who = "self") {
   await localizeSupplements(sb, locale);
 }
 
+/** Storno- und Korrekturbelege (nur lokal): zwei Forderungen für Lena mit Rechnung; eine storniert, eine bezahlt und teilweise erstattet. */
+const CORRECTION_TEXTS = { de: "Online-Coaching Premium – Dezember", en: "Online Coaching Premium – December", tr: "Online Koçluk Premium – Aralık" };
+async function prepareCorrections(locale = "de") {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const org = cfg.demoOrg;
+  await sb.from("organizations").update({ legal_name: "Demo Coaching", address_line1: "Musterstraße 1", postal_code: "10115", city: "Berlin" }).eq("id", org);
+  await sb.from("payment_settings").upsert({ organization_id: org, tax_mode: "small_business", tax_number: "12/345/67890", iban: "DE02120300000000202051", account_holder: "Demo Coaching", datev_consultant_number: 1001, datev_client_number: 1 }, { onConflict: "organization_id" });
+  const coach = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+  const login = await coach.auth.signInWithPassword({ email: "coach@demo.coachwerk.invalid", password: process.env.DEMO_PASSWORD });
+  if (login.error) throw new Error(`Anmeldung Coach: ${login.error.message}`);
+  const lena = (await sb.from("clients").select("id").eq("organization_id", org).eq("first_name", "Lena").single()).data;
+  const recipient = { name: "Lena Muster", address: "Beispielweg 5", postalCode: "80331", city: "München" };
+  const must = (r, what) => { if (r.error) throw new Error(`${what}: ${r.error.message}`); return r; };
+  const make = async () => {
+    const id = crypto.randomUUID();
+    must(await coach.from("coaching_payments").insert({ id, organization_id: org, client_id: lena.id, description: CORRECTION_TEXTS[locale] ?? CORRECTION_TEXTS.de, amount_cents: 14900 }), "Forderung");
+    must(await coach.rpc("issue_invoice", { p_payment: id, p_recipient: recipient }), "Rechnung");
+    return id;
+  };
+  const voided = await make();
+  must(await coach.rpc("void_payment", { p_payment: voided }), "Storno");
+  const refunded = await make();
+  must(await coach.rpc("record_payment", { p_payment: refunded, p_method: "bank_transfer" }), "Zahlung");
+  must(await coach.rpc("record_refund", { p_payment: refunded, p_amount_cents: 4900 }), "Erstattung");
+  return `/app/zahlungen/${refunded}`;
+}
+
+/** Termin mit Lena für morgen 10:00 (feste ID, nur lokal) – der Clip verschiebt ihn. */
+const DEMO_APPOINTMENT = "5eaea3ed-0000-4000-8000-00000000c001";
+const APPOINTMENT_TITLES = { de: "Check-in per Video", en: "Video check-in", tr: "Görüntülü check-in" };
+async function prepareAppointment(locale = "de") {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const lena = (await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
+  const host = (await sb.from("organization_members").select("user_id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single()).data;
+  const day = new Date(Date.now() + 86400_000).toISOString().slice(0, 10);
+  // 10:00 Berlin (Winterzeit, UTC+1)
+  const start = new Date(`${day}T09:00:00Z`);
+  await sb.from("appointments").delete().eq("id", DEMO_APPOINTMENT);
+  await sb.from("appointments").insert({ id: DEMO_APPOINTMENT, organization_id: cfg.demoOrg, title: APPOINTMENT_TITLES[locale] ?? APPOINTMENT_TITLES.de, kind: "checkin",
+    host_user_id: host.user_id, client_id: lena.id, starts_at: start.toISOString(), ends_at: new Date(start.getTime() + 30 * 60000).toISOString(), location: "video", created_by: host.user_id });
+}
+
 export const CLIPS = [
   // ---- Coaches (Desktop) ----
   { id: "coach-clients", feature: "clients", as: "coach", device: "desktop", start: "/app/kunden", steps: [
@@ -292,12 +329,14 @@ export const CLIPS = [
     { tap: true, target: "main details summary" }, { wait: 900 },
     { scroll: 520, ms: 2200 }, { wait: 600 }, { scroll: 600, ms: 2400 },
   ] },
-  { id: "coach-invoiceExport", feature: "invoiceExport", as: "coach", device: "desktop", start: "/app/zahlungen", prepare: prepareInvoiceExport, steps: [
-    { scroll: 300, ms: 1600 }, { wait: 400 }, { scroll: -300, ms: 1200 },
-    { tap: true, nav: true, from: "/app/zahlungen", target: 'main a[href="/app/zahlungen/export"]' }, { wait: 900 },
+  { id: "coach-invoiceExport", feature: "invoiceExport", as: "coach", device: "desktop", start: prepareCorrections, steps: [
+    { scrollTo: '[data-testid="corrections"]', ms: 2000 }, { wait: 700 },
+    { tap: true, target: '[data-testid="corrections"] a' }, { wait: 1800 },
+    { scroll: 420, ms: 2200 }, { wait: 900 }, { scroll: -420, ms: 1400 },
+    { go: "/app/zahlungen/export" }, { wait: 400 },
     { hover: true, target: 'main input[type="month"]' }, { wait: 500 },
     { hover: true, target: 'main a[href*="format=datev"]' }, { wait: 700 },
-    { scroll: 480, ms: 2200 }, { wait: 900 }, { scroll: 420, ms: 2000 },
+    { scroll: 480, ms: 2200 }, { wait: 900 },
   ] },
   { id: "coach-dictation", feature: "dictation", as: "coach", device: "desktop", start: "/app/check-ins/{checkin}", prepare: prepareDictation, init: fakeSpeech, steps: [
     { scroll: 520, ms: 2000 }, { wait: 400 },
@@ -311,13 +350,19 @@ export const CLIPS = [
     { tap: true, nav: true, from: "/app/datenschutz", target: 'aside a[href="/app/team"]' }, { wait: 900 },
     { scroll: 400, ms: 2000 },
   ] },
-  { id: "coach-communication", feature: "communication", as: "coach", device: "desktop", start: "/app/nachrichten", steps: [
+  { id: "coach-communication", feature: "communication", as: "coach", device: "desktop", start: "/app/nachrichten", prepare: prepareAppointment, steps: [
     { hover: true, target: 'a[href="/app/nachrichten/rundnachrichten"]' }, { wait: 300 },
     { tap: true, nav: true, from: "/app/nachrichten", target: 'a[href="/app/nachrichten/rundnachrichten"]' }, { wait: 800 },
     { hover: true, target: 'main select[name="audience"]' }, { wait: 500 },
     { scroll: 480, ms: 2000 }, { wait: 700 },
     { go: "/app/community/{space}" }, { wait: 500 },
     { scroll: 620, ms: 2600 }, { wait: 900 }, { scroll: 560, ms: 2200 },
+    // Termin verschieben: Kunde wird automatisch benachrichtigt
+    { go: "/app/kalender/5eaea3ed-0000-4000-8000-00000000c001" }, { wait: 600 },
+    { tap: true, target: '[data-testid="appointment-edit"]' }, { wait: 700 },
+    { hover: true, target: '[data-testid="appointment-edit-form"] input[name="start"]' },
+    { eval: () => { const el = document.querySelector('[data-testid="appointment-edit-form"] input[name="start"]'); el.value = el.value.slice(0, 11) + "15:00"; el.dispatchEvent(new Event("input", { bubbles: true })); } }, { wait: 900 },
+    { tap: true, target: '[data-testid="appointment-edit-form"] button[type="submit"]' }, { wait: 2200 },
   ] },
   { id: "coach-loyalty", feature: "loyalty", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareLoyalty, steps: [
     { wait: 600 },

@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Funktionsvideos Storno-Belege und Termine (2026-12-13)
+
+### Geändert
+- Funktionsvideos „Storno-Belege und DATEV-Export“ und „Rundnachrichten, Community und Termine“ neu aufgenommen (16:9, Smartphone, Reels de/en/tr); Startseiten-Karten entsprechend umbenannt. Hilfe-PDFs neu erzeugt.
+
 ## [Unreleased] – Termine bearbeiten und verschieben (2026-12-13)
 
 ### Neu
