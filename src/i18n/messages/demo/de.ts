@@ -8,7 +8,10 @@ export const deDemo = {
     nav: "Demo-Links",
     title: "Demo-Zugang per Link",
     subtitle: "Direkte Anmeldung ohne Passwort in die Demo-Konten – für Präsentationen und Interessenten. Links gelten nur für Konten in Demo-Organisationen.",
-    howTo: "Ein Link wird nur beim Erzeugen angezeigt (gespeichert wird nur eine Prüfsumme). „Neuer Link“ ersetzt den bisherigen sofort, „Sperren“ macht ihn ungültig. Bei jeder Anmeldung werden E-Mail-Adresse, Sperre und Zwei-Faktor des Demo-Kontos zurückgesetzt.",
+    enableShort: "Kurzlink aktivieren",
+    shortActive: "Kurzlink aktiv (ohne Geheimcode – wer die Adresse kennt, kommt in die Demo):",
+    shortCreated: "Kurzlink aktiviert.",
+    howTo: "Ein Link wird nur beim Erzeugen angezeigt (gespeichert wird nur eine Prüfsumme). „Neuer Link“ ersetzt den bisherigen sofort, „Sperren“ macht ihn ungültig. Bei jeder Anmeldung werden E-Mail-Adresse, Sperre und Zwei-Faktor des Demo-Kontos zurückgesetzt. „Kurzlink aktivieren“ schaltet stattdessen eine lesbare Adresse wie /demo-coach frei.",
     roles: {
       coach: "Coach",
       client: "Klient (Kunden-App)",

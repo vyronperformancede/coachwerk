@@ -9,7 +9,10 @@ export const trDemo: DemoMessages = {
     nav: "Demo bağlantıları",
     title: "Bağlantı ile demo erişimi",
     subtitle: "Şifresiz doğrudan demo hesaplarına giriş – sunumlar ve ilgilenenler için. Bağlantılar yalnızca demo organizasyonlarındaki hesaplar için geçerlidir.",
-    howTo: "Bağlantı yalnızca oluşturulduğunda gösterilir (yalnızca bir sağlama değeri saklanır). „Yeni bağlantı“ mevcut olanı hemen değiştirir, „Engelle“ geçersiz kılar. Her girişte demo hesabının e-posta adresi, engeli ve iki adımlı doğrulaması sıfırlanır.",
+    enableShort: "Kısa bağlantıyı etkinleştir",
+    shortActive: "Kısa bağlantı etkin (gizli kod yok – adresi bilen herkes demoya girer):",
+    shortCreated: "Kısa bağlantı etkinleştirildi.",
+    howTo: "Bağlantı yalnızca oluşturulduğunda gösterilir (yalnızca bir sağlama değeri saklanır). „Yeni bağlantı“ mevcut olanı hemen değiştirir, „Engelle“ geçersiz kılar. Her girişte demo hesabının e-posta adresi, engeli ve iki adımlı doğrulaması sıfırlanır. „Kısa bağlantıyı etkinleştir“ bunun yerine /demo-coach gibi okunabilir bir adresi açar.",
     roles: {
       coach: "Koç",
       client: "Danışan (danışan uygulaması)",

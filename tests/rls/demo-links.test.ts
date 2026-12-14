@@ -59,3 +59,12 @@ describe("Demo-Zugang per Link", () => {
     await admin().from("email_outbox").delete().eq("id", ok!.id);
   });
 });
+
+describe("Kurze Demo-Links", () => {
+  it("ohne Token nur als Kurzlink erlaubt", async () => {
+    expect((await admin().from("demo_access_links").insert({ role: "client", token_hash: null })).error).not.toBeNull();
+    const { data, error } = await admin().from("demo_access_links").insert({ role: "client", short: true, token_hash: null, revoked_at: new Date().toISOString() }).select("id").single();
+    expect(error).toBeNull();
+    await admin().from("demo_access_links").delete().eq("id", data!.id);
+  });
+});
