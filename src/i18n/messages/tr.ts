@@ -2279,6 +2279,7 @@ export const tr: Messages = {
       day3Plan: "Deneme süren {date} tarihine kadar sürüyor. Sonra bir paket seç ve kesintisiz devam et: {planLink}",
       day6Plan: "Kesinti olmaması için paketini şimdi seç: {planLink}\n\nVerilerin her durumda korunur. Paket olmadan onları görüntüleyip dışa aktarabilirsin, ancak yeni kayıt ekleyemezsin.",
       referralTip: "İpucu: {product} uygulamasını tavsiye et. Abone olan her tavsiye için bir ay ücretsiz kazanırsın: {link}",
+      referralTipCoach: "İpucu: {product} uygulamasını diğer koçlara tavsiye et. Koç paketi alan her yeni koç için bir ay ücretsiz kazanırsın: {link}",
     },
     referral: {
       subject: "{product} ücretsiz ayın",

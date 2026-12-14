@@ -124,12 +124,14 @@ describe("Gutschrift", () => {
     expect((await admin().from("platform_referrals").select("status").eq("id", refId).single()).data!.status).toBe("qualified");
     expect((await referrer.client.rpc("my_referrals")).data![0].status).toBe("qualified");
 
-    // Werbende Person zahlt Professional → Gutschrift = Monatsbeitrag Professional
+    // Werbende Person zahlt Professional, geworbene Starter → Gutschrift höchstens Monatsbeitrag Starter
     await makePaying(referrerOrg, "professional", 1);
+    const starter = (await admin().from("plan_prices").select("amount_cents, subscription_plans!inner(key)").eq("subscription_plans.key", "starter").eq("interval", "month").eq("is_active", true).single()).data!.amount_cents;
     const rows = await due();
     expect(rows).toHaveLength(1);
     expect(rows[0].reward_org_id).toBe(referrerOrg);
-    expect(rows[0].amount_cents).toBe(4999);
+    expect(rows[0].amount_cents).toBe(Math.min(starter, 4999));
+    expect(rows[0].referred_stripe_customer_id).toMatch(/^cus_/);
 
     const { error } = await admin().rpc("complete_referral_reward", { p_id: refId, p_org: referrerOrg, p_cents: 4999, p_currency: "eur", p_txn: "cbtxn_TEST123" });
     expect(error).toBeNull();
@@ -201,5 +203,102 @@ describe("Erinnerungen in der Testphase", () => {
     const org2 = await newOrg(owner2, "Bezahlt");
     await admin().from("subscriptions").update({ created_at: new Date(Date.now() - 3.1 * 86_400_000).toISOString(), stripe_subscription_id: stripeId("sub") }).eq("organization_id", org2);
     expect(((await admin().rpc("claim_trial_reminders", { p_limit: 500 })).data ?? []).filter((r: { organization_id: string }) => r.organization_id === org2)).toHaveLength(0);
+  });
+});
+
+describe("Coach-Empfehlungen nur für neue Coaches (14.12.2026)", () => {
+  let selfFlag = false;
+  const setSelf = (enabled: boolean) => admin().from("feature_flags").upsert({ key: "signup.self_tracking", description: "Registrierung als Selbst-Tracker", enabled });
+  const status = async (referred: string) =>
+    (await admin().from("platform_referrals").select("status, ineligible_reason").eq("referred_user_id", referred).single()).data!;
+  const run = () => admin().rpc("referral_due_rewards", { p_limit: 200 });
+  const coachReferrer = async (label: string) => {
+    const u = await createUser(label);
+    const org = await newOrg(u, "Coach");
+    await makePaying(org, "business", 1);
+    return { u, org, code: (await u.client.rpc("my_referral_code")).data as string };
+  };
+
+  it("Selbst-Tracker über den Coach-Link bringt keinen Gratismonat; Coach sieht den Grund", async () => {
+    selfFlag = (await admin().from("feature_flags").select("enabled").eq("key", "signup.self_tracking").maybeSingle()).data?.enabled ?? false;
+    await setSelf(true);
+    try {
+      const { u, code } = await coachReferrer("co-self");
+      expect((await u.client.rpc("my_referral_audience")).data).toBe("coach");
+      const referred = await signupWithCode("co-self-b", code, { account_type: "self" });
+      const org = (await referred.client.rpc("create_personal_workspace")).data as string;
+      expect(await trialDays(org)).toBeGreaterThan(13.9); // längerer Test bleibt
+      await makePaying(org, "consumer_basic", 20);
+      await run();
+      expect(await status(referred.id)).toEqual({ status: "ineligible", ineligible_reason: "not_coach" });
+      const mine = (await u.client.rpc("my_referrals")).data!;
+      expect(mine[0]).toMatchObject({ status: "ineligible", ineligible_reason: "not_coach" });
+
+    } finally {
+      await setSelf(selfFlag);
+    }
+  });
+
+  it("neuer Coach mit Coach-Abo zählt", async () => {
+    const { code } = await coachReferrer("co-ok");
+    const referred = await signupWithCode("co-ok-b", code);
+    await makePaying(await newOrg(referred, "Neuer Coach"), "professional", 20);
+    await run();
+    expect(await status(referred.id)).toEqual({ status: "qualified", ineligible_reason: null });
+  });
+
+  it("eigene Klienten zählen nicht, auch wenn sie eine Coach-Organisation anlegen", async () => {
+    const { u, org, code } = await coachReferrer("co-client");
+    const referred = await signupWithCode("co-client-b", code);
+    await admin().from("clients").insert({ organization_id: org, first_name: "Eigener", last_name: "Klient", status: "active", user_id: referred.id });
+    await makePaying(await newOrg(referred, "Klient als Coach"), "starter", 20);
+    await run();
+    expect(await status(referred.id)).toEqual({ status: "ineligible", ineligible_reason: "own_client" });
+    expect((await u.client.rpc("my_referrals")).data![0].status).toBe("ineligible");
+  });
+
+  it("gemeinsame Organisation zählt nicht", async () => {
+    const { org, code } = await coachReferrer("co-team");
+    const referred = await signupWithCode("co-team-b", code);
+    await admin().from("organization_members").insert({ organization_id: org, user_id: referred.id, role: "coach" });
+    await makePaying(await newOrg(referred, "Teamkollege"), "starter", 20);
+    await run();
+    expect((await status(referred.id)).ineligible_reason).toBe("same_org");
+  });
+
+  it("gleiche E-Mail mit +Zusatz zählt nicht", async () => {
+    const referrer = await createUser("co-alias");
+    await makePaying(await newOrg(referrer, "Werbend"), "business", 1);
+    const code = (await referrer.client.rpc("my_referral_code")).data as string;
+    const [local, domain] = referrer.email.split("@");
+    const password = `T3st!${randomUUID()}`;
+    const { data } = await admin().auth.admin.createUser({ email: `${local.toUpperCase()}+zweit@${domain}`, password, email_confirm: true, user_metadata: { full_name: "Alias", referral_code: code } });
+    const c = anon();
+    await c.auth.signInWithPassword({ email: `${local}+zweit@${domain}`, password });
+    const org = (await c.rpc("create_organization", { p_name: "Alias", p_slug: slug("ref") })).data as string;
+    await makePaying(org, "starter", 20);
+    await run();
+    expect((await status(data.user!.id)).ineligible_reason).toBe("same_person");
+  });
+
+  it("Ausschluss durch den Systemjob nur mit Service-Role; Gutgeschriebenes bleibt", async () => {
+    const { u, code } = await coachReferrer("co-pay");
+    const referred = await signupWithCode("co-pay-b", code);
+    await makePaying(await newOrg(referred, "Gleiche Karte"), "starter", 20);
+    await run();
+    const id = (await admin().from("platform_referrals").select("id").eq("referred_user_id", referred.id).single()).data!.id;
+    expect((await u.client.rpc("mark_referral_ineligible", { p_id: id, p_reason: "same_payment" })).error).toBeTruthy();
+    expect((await admin().rpc("mark_referral_ineligible", { p_id: id, p_reason: "same_payment" })).error).toBeNull();
+    expect(await status(referred.id)).toEqual({ status: "ineligible", ineligible_reason: "same_payment" });
+
+    // bereits gutgeschriebene Empfehlung wird nicht nachträglich ausgeschlossen
+    const r2 = await signupWithCode("co-pay-c", code);
+    await makePaying(await newOrg(r2, "Bezahlt"), "starter", 20);
+    await run();
+    const id2 = (await admin().from("platform_referrals").select("id").eq("referred_user_id", r2.id).single()).data!.id;
+    const org = (await admin().from("organization_members").select("organization_id").eq("user_id", u.id).eq("role", "owner").single()).data!.organization_id;
+    await admin().rpc("complete_referral_reward", { p_id: id2, p_org: org, p_cents: 1999, p_currency: "eur", p_txn: "cbtxn_TEST999" });
+    await admin().rpc("mark_referral_ineligible", { p_id: id2, p_reason: "same_payment" });
+    expect((await status(r2.id)).status).toBe("rewarded");
   });
 });

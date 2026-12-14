@@ -509,7 +509,8 @@ export const helpTr: HelpTexts = {
         "Menüden „Tavsiye et“i aç.",
         "Tavsiye bağlantını kopyala ya da doğrudan paylaş.",
         "Bağlantınla kaydolan herkes 7 günden daha uzun dener.",
-        "Bu kişi abone olursa bir aylık ücret hesabına alacak olarak eklenir.",
+        "Bu kişi abone olursa bir aylık ücret hesabına alacak olarak eklenir; en fazla kişinin aylık ödediği tutar kadar.",
+        "Kendi ikinci hesapların ve aynı e-posta veya ödeme yöntemine sahip hesaplar sayılmaz.",
       ],
     },
     "einstellungen-kunde": {
@@ -1045,12 +1046,13 @@ export const helpTr: HelpTexts = {
     },
     "empfehlen-coach": {
       title: "Meslektaşlarını tavsiye et",
-      summary: "{product}'u başka koçlara tavsiye et ve bir ay ücretsiz kazan.",
+      summary: "{product}'u başka koçlara tavsiye et, her yeni koç için bir ay ücretsiz kazan.",
       steps: [
         "„Tavsiye et“i aç.",
         "Bağlantını kopyala ya da paylaş.",
         "Bağlantınla gelen yeni koçlar 7 günden daha uzun dener.",
-        "Bu kişi abone olursa bir aylık ücret hesabına alacak olarak eklenir.",
+        "Yeni koç bir koç paketi alırsa bir aylık ücret hesabına alacak olarak eklenir; en fazla yeni koçun aylık ödediği tutar kadar.",
+        "Önemli: Yalnızca yeni koçlar sayılır. Danışanların, kendi kendine takip edenler, ekip üyeleri ve aynı e-posta veya ödeme yöntemine sahip hesaplar ücretsiz ay kazandırmaz.",
       ],
     },
     "api-und-webhooks": {

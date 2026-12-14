@@ -2720,6 +2720,7 @@ export const de = {
       day3Plan: "Deine Testphase läuft bis {date}. Danach wählst du einen Tarif und arbeitest ohne Unterbrechung weiter: {planLink}",
       day6Plan: "Damit nichts unterbrochen wird, wähle jetzt deinen Tarif: {planLink}\n\nDeine Daten bleiben in jedem Fall erhalten. Ohne Tarif kannst du sie weiter ansehen und exportieren, aber keine neuen Einträge anlegen.",
       referralTip: "Tipp: Empfiehl {product} weiter. Für jede Empfehlung, die ein Abo abschließt, bekommst du einen Monat gratis: {link}",
+      referralTipCoach: "Tipp: Empfiehl {product} anderen Coaches. Für jeden neuen Coach, der ein Coach-Abo abschließt, bekommst du einen Monat gratis: {link}",
     },
     referral: {
       subject: "Dein Gratismonat bei {product}",
