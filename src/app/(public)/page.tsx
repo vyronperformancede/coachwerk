@@ -16,6 +16,7 @@ import { pricesVisible } from "@/server/plan-prices";
 import { intlTag } from "@/i18n/config";
 import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
 import { FeatureVideo } from "@/components/marketing/feature-video";
+import { FEATURE_VIDEOS } from "@/content/feature-videos";
 import { loadMarketplaceOpen } from "@/server/marketplace";
 
 export const generateMetadata = () => siteMetadata("home", "/");
@@ -55,10 +56,6 @@ const SELF_FEATURES = [
   { key: "coachFinder", Icon: UserSearch, from: "premium" },
 ] as const;
 
-/** Funktionen mit Kurzvideo (public/videos/funktionen/<sprache>/<weg>-<funktion>.mp4, erzeugt mit scripts/videos). */
-const VIDEOS = new Set(["coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-checkins", "coach-progress", "coach-nutrition", "coach-mealPhotos", "coach-nutritionGoals", "coach-booking", "coach-invoiceExport", "coach-dictation", "coach-privacy", "coach-communication", "coach-loyalty", "coach-menu",
-  "self-training", "self-trainingTools", "self-photos", "self-progress", "self-habits", "self-achievements", "self-yearReview", "self-dailyCheck", "self-nutrition", "self-mealPhotos", "self-nutritionGoals", "self-coachFinder"]);
-
 const AUDIENCES = [
   { key: "onlineCoaches", href: "/fuer-online-coaches" },
   { key: "personalTrainers", href: "/fuer-personal-trainer" },
@@ -78,7 +75,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
   const referral = visitor.member ? null : await activeReferral();
-  const video = (id: string, title: string) => VIDEOS.has(id) ? (
+  const video = (id: string, title: string) => FEATURE_VIDEOS.has(id) ? (
     <FeatureVideo src={`/videos/funktionen/${locale}/${id}.mp4`} poster={`/videos/funktionen/${locale}/${id}.webp`} title={title}
       playLabel={t("marketing.featureVideo.play")} closeLabel={t("common.close")} note={t("marketing.featureVideo.note")} />
   ) : null;

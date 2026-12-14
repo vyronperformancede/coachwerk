@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Funktionsvideos auf /funktionen (2026-12-14)
+
+### Geändert
+- Seite `/funktionen`: die 28 stummen Funktionsvideos erscheinen jetzt direkt unter der Überschrift des passenden Bereichs („So sieht es aus“, de/en/tr) als kleine Vorschaukacheln, am Smartphone zwei nebeneinander; Klick öffnet das Video im Dialog (schmale Bildschirme im Hochformat). Bisher gab es die Videos nur auf der Startseite.
+- Liste der Videos und Zuordnung zu den Bereichen zentral in `src/content/feature-videos.ts`; Startseite nutzt dieselbe Liste. `FeatureVideo` hat eine kompakte Variante.
+
 ## [Unreleased] – Menügruppen verschiebbar (2026-12-14)
 
 ### Geändert
