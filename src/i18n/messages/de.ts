@@ -3038,6 +3038,7 @@ export const de = {
     },
     features: {
       title: "Funktionen",
+      paths: { label: "Funktionen für" },
       heading: "Funktionen der Coaching-Software",
       intro: "Alle Funktionen der Coaching-Software und der Kunden-App im Überblick. Jedes hier beschriebene Modul ist umgesetzt, und was noch in Arbeit ist, kennzeichnen wir offen.",
       groups: {

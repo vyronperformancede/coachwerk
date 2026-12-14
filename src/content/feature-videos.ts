@@ -11,7 +11,7 @@ export const FEATURE_VIDEOS = new Set([
   "self-dailyCheck", "self-nutrition", "self-mealPhotos", "self-nutritionGoals", "self-coachFinder",
 ]);
 
-/** Zuordnung der Videos zu den Bereichen der Seite /funktionen (site.features.groups.<bereich>). */
+/** Zuordnung der Videos zu den Coach-Bereichen der Seite /funktionen (site.features.groups.<bereich>); Selbst-Tracker-Videos zeigt der Weg „Für Selbst-Tracker“ je Funktion. */
 export const FEATURE_GROUP_VIDEOS: Record<string, readonly string[]> = {
   clients: ["coach-clients", "coach-menu"],
   training: ["coach-training", "coach-templates", "coach-exerciseVideos"],
@@ -22,7 +22,6 @@ export const FEATURE_GROUP_VIDEOS: Record<string, readonly string[]> = {
   communication: ["coach-communication", "coach-loyalty"],
   business: ["coach-booking", "coach-invoiceExport"],
   privacy: ["coach-privacy"],
-  selfTracking: ["self-progress", "self-habits", "self-dailyCheck", "self-nutrition", "self-mealPhotos", "self-nutritionGoals", "self-coachFinder"],
 };
 
 /** Übersetzungsschlüssel des Titels zu einer Video-ID. */
