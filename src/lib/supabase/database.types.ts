@@ -2163,6 +2163,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"demo_access_links": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"last_used_at": string | null,"revoked_at": string | null,"role": string,"token_hash": string,"use_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"last_used_at"?: string | null,"revoked_at"?: string | null,"role": string,"token_hash": string,"use_count"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"last_used_at"?: string | null,"revoked_at"?: string | null,"role"?: string,"token_hash"?: string,"use_count"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"email_outbox": {
                   Row: {
                     "attempts": number,"body": string,"created_at": string,"id": string,"last_error": string | null,"locale": string | null,"next_attempt_at": string,"organization_id": string | null,"run_id": string | null,"sent_at": string | null,"status": string,"subject_key": string,"subject_params": NonNullable<Json>,"to_email": string | null,"to_user_id": string | null

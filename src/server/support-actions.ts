@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -18,6 +20,8 @@ const rpcError = (msg: string) =>
 
 /** Neues Support-Ticket (Team-Mitglieder; Zuordnung zur aktiven Organisation). */
 export async function createTicketAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await requireStaff();
   const parsed = z.object({
     category: z.enum(TICKET_CATEGORIES),
@@ -45,6 +49,8 @@ const withFiles = (form: FormData) => form.get("withFiles") === "1";
 
 /** Antwort des Erstellers. */
 export async function replyTicketAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   await requireUser();
   const parsed = replySchema.safeParse({ ticketId: form.get("ticketId"), body: form.get("body") });
   if (!parsed.success) return { error: "errors.validation" };

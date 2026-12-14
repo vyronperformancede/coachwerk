@@ -1,4 +1,6 @@
 "use server";
+
+import { demoBlocked } from "@/server/demo";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -7,6 +9,8 @@ import { requireUser } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
 
 export async function createOrganizationAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   await requireUser();
   const raw = {
     name: form.get("name"),

@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked, isDemoSession } from "@/server/demo";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -18,6 +20,8 @@ async function manage() {
 const uuid = z.string().uuid();
 
 export async function createApiKeyAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await manage();
   const parsed = z.object({
     name: z.string().trim().min(1).max(80),
@@ -52,6 +56,8 @@ function readEvents(form: FormData) {
 }
 
 export async function createWebhookAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await manage();
   const url = String(form.get("url") ?? "").trim();
   const urlError = checkWebhookUrl(url);
@@ -71,6 +77,8 @@ export async function createWebhookAction(_prev: ActionState, form: FormData): P
 }
 
 export async function updateWebhookAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   await manage();
   const id = uuid.safeParse(form.get("id"));
   const url = String(form.get("url") ?? "").trim();
@@ -88,6 +96,7 @@ export async function updateWebhookAction(_prev: ActionState, form: FormData): P
 }
 
 export async function sendWebhookTestAction(form: FormData) {
+  if (await isDemoSession()) return;
   await manage();
   const id = uuid.safeParse(form.get("id"));
   if (!id.success) return;

@@ -1,3 +1,4 @@
+import { NotInDemo } from "@/components/demo/not-in-demo";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { getActiveMembership, requireUser } from "@/server/auth";
@@ -20,7 +21,7 @@ export default async function SecurityPage({ searchParams }: PageProps<"/sicherh
       {sp.mfa === "admin" && <Alert tone="warning">{t("admin.mfaRequired")}</Alert>}
       <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6 sm:p-8">
         <h1 className="mb-4 text-xl font-semibold">{t("auth.mfa.title")}</h1>
-        <MfaPanel />
+        <NotInDemo><MfaPanel /></NotInDemo>
       </div>
       <p className="text-sm">
         <Link href={sp.mfa === "admin" ? "/admin" : hasOrg ? "/app" : "/onboarding"} className="text-gold underline">

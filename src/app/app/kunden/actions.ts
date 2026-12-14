@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -108,6 +110,8 @@ export async function deleteNoteAction(form: FormData) {
 
 /** Erzeugt einen Einladungslink (Token wird nur gehasht gespeichert). */
 export async function inviteClientAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership, user } = await requirePermission("clients.manage");
   const clientId = z.string().uuid().parse(form.get("clientId"));
   const supabase = await createClient();

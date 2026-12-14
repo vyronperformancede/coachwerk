@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { revalidatePath } from "next/cache";
 import sharp from "sharp";
 import { z } from "zod";
@@ -36,6 +38,8 @@ async function pdfText(bytes: Uint8Array): Promise<string> {
  * der Kunde prüft und bestätigt die Werte selbst (saveExtractedLabResultsAction).
  */
 export async function extractLabReportAction(fileId: string): Promise<LabExtractResult> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { user, membership, clientId } = await requireClient();
   if (!uuid.safeParse(fileId).success) return { ok: false, error: "errors.validation" };
   const state = await labAiState(membership.organizationId, membership.kind === "personal");

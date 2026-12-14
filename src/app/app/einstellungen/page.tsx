@@ -1,3 +1,4 @@
+import { NotInDemo } from "@/components/demo/not-in-demo";
 import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { createClient } from "@/lib/supabase/server";
@@ -122,7 +123,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
       )}
       <Card>
         <CardHeader title={t("auth.mfa.title")} />
-        <CardBody><MfaPanel /></CardBody>
+        <CardBody><NotInDemo><MfaPanel /></NotInDemo></CardBody>
       </Card>
       <Card>
         <CardHeader title={t("settings.privacy")} />

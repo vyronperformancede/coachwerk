@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked, isDemoSession } from "@/server/demo";
+
 import { revalidatePath } from "next/cache";
 import sharp from "sharp";
 import { z } from "zod";
@@ -12,6 +14,8 @@ import type { ActionState } from "@/lib/action-state";
 const opt = (max: number) => z.string().trim().max(max).transform((v) => (v ? v : null));
 
 export async function saveSiteAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await requirePermission("organization.manage");
   const parsed = z.object({
     headline: opt(160), about: opt(6000), location_text: opt(160),
@@ -50,6 +54,8 @@ const KIND = z.enum(["photo", "logo"]);
 
 /** Bild hochladen: Inhalt prüfen, neu als WebP kodieren (Metadaten entfernt), im öffentlichen Bucket ablegen. */
 export async function uploadSiteImageAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await requirePermission("organization.manage");
   const kind = KIND.safeParse(form.get("kind"));
   const file = form.get("file");
@@ -87,6 +93,7 @@ export async function uploadSiteImageAction(_prev: ActionState, form: FormData):
 }
 
 export async function removeSiteImageAction(form: FormData) {
+  if (await isDemoSession()) return;
   const { membership } = await requirePermission("organization.manage");
   const kind = KIND.safeParse(form.get("kind"));
   if (!kind.success) return;

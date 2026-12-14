@@ -1,3 +1,4 @@
+import { NotInDemo } from "@/components/demo/not-in-demo";
 import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { getProfile, requireClient } from "@/server/auth";
@@ -70,7 +71,7 @@ export default async function ClientSettingsPage() {
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
       <Card><CardHeader title={t("workspace.tour.restartTitle")} description={t("workspace.tour.restartText")} action={<TourRestartButton home="/kunde" />} /></Card>
-      <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><MfaPanel /></CardBody></Card>
+      <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><NotInDemo><MfaPanel /></NotInDemo></CardBody></Card>
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
       {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}
     </div>

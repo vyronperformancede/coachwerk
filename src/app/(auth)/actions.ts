@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -137,6 +139,8 @@ export async function forgotPasswordAction(_prev: ActionState, form: FormData): 
 }
 
 export async function resetPasswordAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const password = passwordSchema.safeParse(form.get("password"));
   if (!password.success) return { fieldErrors: { password: "errors.passwordTooShort" } };
   if (form.get("password") !== form.get("passwordConfirm")) return { fieldErrors: { passwordConfirm: "errors.passwordMismatch" } };

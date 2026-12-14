@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -13,6 +15,8 @@ const kindSchema = z.enum(["coach", "self"]);
 
 /** Gutscheincode auf der Abo-Seite eingeben: wird geprüft und bis zum Abschluss gemerkt (Cookie, 30 Tage). */
 export async function applyPromoCodeAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const user = await requireUser();
   const kind = kindSchema.safeParse(form.get("kind"));
   if (!kind.success) return { error: "errors.validation" };

@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -321,6 +323,8 @@ export async function bookAppointmentAction(typeId: string, hostId: string, star
 
 /** Reservierten, noch unbezahlten Termin bezahlen (gültigen Zahlungslink wiederverwenden oder neu erzeugen). */
 export async function payAppointmentAction(id: string): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { user, membership } = await requireClient();
   if (!uuid.safeParse(id).success) return { ok: false, error: "errors.validation" };
   if (!rateLimit(`pay-appt:${user.id}`, 10, 60_000)) return { ok: false, error: "errors.rateLimited" };

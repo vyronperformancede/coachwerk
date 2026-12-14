@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type Stripe from "stripe";
@@ -68,6 +70,8 @@ async function confirmCancellation(db: ReturnType<typeof createServiceClient>, o
 
 /** Abo zum Ende des Abrechnungszeitraums kündigen (während einer Pause: sofort, Restguthaben wird erstattet). */
 export async function cancelSubscriptionAction(audience: Audience, input: { reason?: string; comment?: string }): Promise<Result> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const aud = audienceSchema.parse(audience);
   const orgId = await orgFor(aud);
   if (!orgId) return { ok: false, error: "errors.forbidden" };
@@ -97,6 +101,8 @@ export async function cancelSubscriptionAction(audience: Audience, input: { reas
 
 /** Abo 1–3 Monate pausieren: kein Zugriff in der Pause, Restzeit als Guthaben, danach automatische Fortsetzung. */
 export async function pauseSubscriptionAction(audience: Audience, months: number, input: { reason?: string; comment?: string }): Promise<Result> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const aud = audienceSchema.parse(audience);
   const m = z.number().int().refine((v) => (PAUSE_MONTHS as readonly number[]).includes(v)).safeParse(months);
   if (!m.success) return { ok: false, error: "errors.validation" };
@@ -127,6 +133,8 @@ export async function pauseSubscriptionAction(audience: Audience, months: number
 
 /** Einmaliges Rückhol-Angebot annehmen: Rabatt auf die nächste Monatsrechnung, Abo läuft weiter. */
 export async function acceptRetentionOfferAction(audience: Audience, input: { reason?: string; comment?: string }): Promise<Result> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const aud = audienceSchema.parse(audience);
   const orgId = await orgFor(aud);
   if (!orgId) return { ok: false, error: "errors.forbidden" };
@@ -157,6 +165,8 @@ export async function acceptRetentionOfferAction(audience: Audience, input: { re
 
 /** Pause vorzeitig beenden (Abo läuft ab heute weiter, Guthaben wird mit der ersten Rechnung verrechnet). */
 export async function resumeSubscriptionAction(audience: Audience): Promise<Result> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const aud = audienceSchema.parse(audience);
   const orgId = await orgFor(aud);
   if (!orgId) return { ok: false, error: "errors.forbidden" };
