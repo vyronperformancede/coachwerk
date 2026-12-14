@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Kurze Demo-Links (2026-12-14)
+
+### Neu
+- Lesbare Demo-Adressen ohne Geheimcode: `/demo-coach`, `/demo-klient`, `/demo-selbst`. Je Rolle in `/admin/demo` per „Kurzlink aktivieren“ freischaltbar und sperrbar (Spalte `demo_access_links.short`, Migration 20261214000300); gleiche Schutzregeln wie geheime Links.
+
 ## [Unreleased] – Empfehlungen: Coaches nur für neue Coaches (2026-12-14)
 
 ### Geändert

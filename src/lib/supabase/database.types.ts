@@ -2165,14 +2165,14 @@ isOneToOne: false
                   ]
                 },"demo_access_links": {
                   Row: {
-                    "created_at": string,"created_by": string | null,"id": string,"last_used_at": string | null,"revoked_at": string | null,"role": string,"token_hash": string,"use_count": number
+                    "created_at": string,"created_by": string | null,"id": string,"last_used_at": string | null,"revoked_at": string | null,"role": string,"short": boolean,"token_hash": string | null,"use_count": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"last_used_at"?: string | null,"revoked_at"?: string | null,"role": string,"token_hash": string,"use_count"?: number
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"last_used_at"?: string | null,"revoked_at"?: string | null,"role": string,"short"?: boolean,"token_hash"?: string | null,"use_count"?: number
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"last_used_at"?: string | null,"revoked_at"?: string | null,"role"?: string,"token_hash"?: string,"use_count"?: number
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"last_used_at"?: string | null,"revoked_at"?: string | null,"role"?: string,"short"?: boolean,"token_hash"?: string | null,"use_count"?: number
                   }
                   Relationships: [
                     

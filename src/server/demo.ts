@@ -13,6 +13,9 @@ export type DemoRole = (typeof DEMO_ROLES)[number];
 
 export const DEMO_TARGET: Record<DemoRole, string> = { coach: "/app", client: "/kunde", self: "/kunde" };
 
+/** Kurzadressen (ohne Geheimcode), nur aktiv, wenn für die Rolle ein Kurzlink freigeschaltet ist. */
+export const DEMO_SHORT_PATH: Record<DemoRole, string> = { coach: "/demo-coach", client: "/demo-klient", self: "/demo-selbst" };
+
 /** Token-Format im Link: 43 Zeichen base64url (256 Bit). */
 export const DEMO_TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
 

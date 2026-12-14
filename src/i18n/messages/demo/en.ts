@@ -12,7 +12,10 @@ export const enDemo: DemoMessages = {
     nav: "Demo links",
     title: "Demo access via link",
     subtitle: "Direct sign-in without a password into the demo accounts, for presentations and prospects. Links only work for accounts in demo organisations.",
-    howTo: "A link is shown only when it is created (only a checksum is stored). “New link” replaces the current one immediately, “Revoke” invalidates it. On every sign-in the demo account's email address, lock and two-factor settings are reset.",
+    enableShort: "Enable short link",
+    shortActive: "Short link active (no secret code – anyone who knows the address gets into the demo):",
+    shortCreated: "Short link enabled.",
+    howTo: "A link is shown only when it is created (only a checksum is stored). “New link” replaces the current one immediately, “Revoke” invalidates it. On every sign-in the demo account's email address, lock and two-factor settings are reset. “Enable short link” instead activates a readable address such as /demo-coach.",
     roles: {
       coach: "Coach",
       client: "Client (client app)",
