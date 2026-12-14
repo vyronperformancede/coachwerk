@@ -550,6 +550,19 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["Your trial lasts 7 days, without payment details, with all features.", "You can also sign up with “Continue with Google” or “Continue with Apple” (if shown). Then you don't need a password."],
     },
+    "coach-menue": {
+      title: "Menu and quick explanations",
+      summary: "The menu in groups and the “?” next to each item.",
+      steps: [
+        "Dashboard, Clients, Messages, Check-ins and Calendar are always at the top of the menu.",
+        "Everything else is sorted into groups: Coaching, Content & community, Sales & finance, Insights and Administration.",
+        "Tap a group's name to expand or collapse it. The number shows how many items it contains.",
+        "The group of the page you are on is open automatically. Your device remembers which other groups you keep open.",
+        "There is a small “?” next to each item. On a computer it appears when you hover over the item; on a smartphone it is always visible.",
+        "Tapping the “?” shows a short explanation right below. “More in the help center” opens the matching guide.",
+      ],
+      tips: ["Under Settings › Menu order you sort the items within each group the way you need them.", "Items with a lock are not included in your plan. There, too, the “?” explains what the feature does."],
+    },
     "suche-und-tour": {
       title: "Search and introductory tour",
       summary: "Find clients, plans, exercises, recipes and messages with one search.",
@@ -583,7 +596,7 @@ export const helpEn: HelpTexts = {
         "Open “Settings”.",
         "Under organisation, enter company name, address and tax number. They appear on invoices and contracts.",
         "Choose an accent colour for your client app.",
-        "Under “Menu order” you sort the menu the way you need it.",
+        "Under “Menu order” you sort the items within the main items and each menu group the way you need them.",
         "Under “Security”, turn on sign-in with a second factor. This protects your clients' data.",
         "Under “Introductory tour” you can restart the tour at any time.",
       ],

@@ -28,7 +28,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
   const profile = await getProfile();
   const { t } = await getT();
   const [nav, navDefaults] = await Promise.all([loadCoachNav(), loadDefaultCoachNav()]);
-  const toEntry = (i: (typeof nav)[number]): NavOrderEntry => ({ href: i.href, label: i.label, icon: i.icon, locked: Boolean(i.locked) });
+  const toEntry = (i: (typeof nav)[number]): NavOrderEntry => ({ href: i.href, label: i.label, icon: i.icon, locked: Boolean(i.locked), group: i.group });
   const supabase = await createClient();
   const { data: org } = permissions.has("organization.manage")
     ? await supabase.from("organizations").select("name, legal_name, address_line1, postal_code, city, vat_id, accent_color").eq("id", membership.organizationId).single()

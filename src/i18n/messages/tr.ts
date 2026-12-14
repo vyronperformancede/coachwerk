@@ -5,6 +5,7 @@ import { trCalculators } from "./calculators/tr";
 import { trWorkspace } from "./workspace/tr";
 import { trBizTools } from "./biz/tr";
 import { trAchievements } from "./achievements/tr";
+import { trNavMenu } from "./nav-menu/tr";
 import { trTrainingTools } from "./training-tools/tr";
 import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
@@ -20,6 +21,7 @@ export const tr: Messages = {
   workspace: trWorkspace,
   bizTools: trBizTools,
   achievements: trAchievements,
+  navMenu: trNavMenu,
   trainingTools: trTrainingTools,
   loyalty: trLoyalty,
   nutriGoals: trNutriGoals,
@@ -314,7 +316,7 @@ export const tr: Messages = {
     },
     navOrder: {
       title: "Menü sırası",
-      description: "Menü öğelerinin kenar çubuğunda ve mobil menüde hangi sırayla görüneceğini seç. Yalnızca senin için geçerlidir.",
+      description: "Menü öğelerinin kenar çubuğunda ve mobil menüde hangi sırayla görüneceğini seç; ana öğeler ve her menü grubu içinde ayrı ayrı. Yalnızca senin için geçerlidir.",
       hint: "Öğeleri sürükle veya oklarla taşı, ardından kaydet.",
       moveUp: "{item} yukarı taşı",
       moveDown: "{item} aşağı taşı",
@@ -2606,7 +2608,7 @@ export const tr: Messages = {
         progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Poz yardımı: son fotoğraf kameranın üzerinde yarı saydam durur, zamanlayıcıyla|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet|Danışanlar ilerlemelerini görsel olarak paylaşır (hikâye veya gönderi) – yalnızca kendi seçtikleri|Antrenmanlar, seriler, kişisel rekorlar ve alışkanlıklar için rozetler – sıralama tablosu yok|Danışanlar ve kendi takibini yapanlar için paylaşılabilir hikâye kartı olarak yıllık özet|Ruh hâli, enerji ve uyku için tek dokunuşla günlük sorgu, 14 günlük gidişat ve art arda kötü günlerde uyarı" },
         communication: { title: "İletişim ve randevular", items: "Görseller, sesli mesajlar ve dosyalarla birebir ve grup sohbetleri|Tüm danışanlara veya bir gruba toplu mesajlar, zamanlanmış da olabilir|Fotoğraf, video, anket ve moderasyonlu topluluk|Hazır metinler, hoş geldin ve uzakta mesajları|Müsaitlik, online rezervasyon ve ICS dışa aktarma|Randevuları düzenleme ve erteleme – danışanlara otomatik bildirim|Uygulamada, e-postayla ve push ile bildirimler" },
         business: { title: "İşletme", items: "Başvuru formları, potansiyel danışan süreci ve tavsiye kodları|Dijital onaylı koçluk paketleri ve sözleşmeler|Alacaklar, faturalar, iptal ve düzeltme belgeleri ve ödeme genel bakışı|Kendi koç web sitende „Hemen rezervasyon yap“: ödeme doğrudan kendi Stripe hesabına, danışan, sözleşme ve davet otomatik oluşur|Otomasyonlar, istatistikler ve raporlar|Ay veya mali yıl bazında fatura dışa aktarımı: mali müşavir için DATEV kayıt paketi (SKR03/SKR04) ve CSV listesi|Otomasyon olarak doğum günü ve yıl dönümü tebrikleri|Başarı hikâyeleri: danışanlar kendileri yazar ve onay verir, sen koç web siten için yayınlarsın" },
-        team: { title: "Ekip ve platform", items: "Roller ve ayrıntılı yetkiler|Okundu onaylı belge kütüphanesi|Yüklenebilir web uygulaması olarak danışan uygulaması|Almanca, İngilizce ve Türkçe, metrik ve İngiliz birimleri|Ekran görüntüsü ve PDF ekli destek talepleri" },
+        team: { title: "Ekip ve platform", items: "Roller ve ayrıntılı yetkiler|Okundu onaylı belge kütüphanesi|Yüklenebilir web uygulaması olarak danışan uygulaması|Almanca, İngilizce ve Türkçe, metrik ve İngiliz birimleri|Ekran görüntüsü ve PDF ekli destek talepleri|Her öğe için kısa açıklamalı, gruplara ayrılmış düzenli menü" },
         selfTracking: { title: "Kendi takibini yapanlar için", items: "Antrenman, ölçümler, alışkanlıklar ve kardiyo – koç olmadan|Barkod tarayıcılı ve haftalık değerlendirmeli besin günlüğü (Plus ve üzeri)|Antrenmanda interval zamanlayıcı, plaka hesaplayıcı ve „Egzersizi değiştir“|Poz yardımlı ilerleme fotoğrafları, raporlar ve paylaşılabilir ilerleme kartları|Kayıt gerektirmeyen ücretsiz kalori ihtiyacı, makro ve vücut yağı hesaplayıcıları|Antrenman ve dinlenme günü hedefleri, uyarlanabilir kalori hedefi, oruç zamanlayıcısı ve takviye planı (Plus'tan itibaren)", finder: "Koç bul ve iletişime geç (Premium) – verilerin yalnızca onayınla taşınır", finderSoon: "„Koç bul“ (Premium), yeterli sayıda onaylı koç katıldığında açılır" },
         privacy: { title: "Gizlilik ve güvenlik", items: "Veritabanı düzeyinde müşteri izolasyonu|İki adımlı giriş, gizli dosya depolama, kısa ömürlü indirme bağlantıları|Veri dışa aktarma ve silme talepleri|Ödeme servislerinde, e-posta konularında veya push bildirimlerinde sağlık verisi yok" },
       },
@@ -2929,6 +2931,7 @@ export const tr: Messages = {
       privacy: { title: "Tasarımdan gizlilik", text: "Veritabanı düzeyinde müşteri izolasyonu, yetki yönetimi ve AB barındırmaya hazır mimari." },
       communication: { title: "Toplu mesajlar, topluluk ve randevular", text: "Tüm danışanlara veya bir gruba tek mesaj – hemen ya da planlı. Fotoğraf ve videolu topluluk. Randevuyu ertele, danışana bildirim gider." },
       loyalty: { title: "Danışan bağlılığı", text: "Web siten için başarı hikâyeleri, otomatik doğum günü ve yıl dönümü tebrikleri ve danışanlarının günlük durumu tek bakışta." },
+      menu: { title: "Açıklamalı, düzenli menü", text: "En önemli öğeler hep en üstte, gerisi açılabilir gruplarda. Her öğenin yanındaki “?” ne işe yaradığını kısaca açıklar." },
     },
     featuresPaths: { label: "Özellikler", coach: "Koçlar için", selbst: "Kendi takibini yapanlar için" },
     featuresTitleSelf: "Antrenmanının ihtiyaç duyduğu her şey",

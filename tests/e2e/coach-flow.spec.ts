@@ -829,7 +829,13 @@ test("Interessenten: Formular, öffentliche Bewerbung mit Empfehlung, Erstgespr�
   test.skip(info.project.name !== "desktop");
   await login(page, coachEmail);
   await expect(page).toHaveURL(/\/app$/);
-  await page.getByRole("navigation", { name: "Hauptnavigation" }).getByRole("link", { name: "Interessenten" }).click();
+  const mainNav = page.getByRole("navigation", { name: "Hauptnavigation" });
+  const sales = mainNav.getByRole("button", { name: /^Vertrieb & Finanzen/ });
+  await expect(async () => {
+    if ((await sales.getAttribute("aria-expanded")) !== "true") await sales.click();
+    await expect(sales).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+  }).toPass();
+  await mainNav.getByRole("link", { name: "Interessenten" }).click();
   await expect(page.getByRole("heading", { name: "Interessenten", exact: true })).toBeVisible();
 
   // Formular mit Auswahlfrage und Erstgespräch

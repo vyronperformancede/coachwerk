@@ -5,6 +5,7 @@ import { enCalculators } from "./calculators/en";
 import { enWorkspace } from "./workspace/en";
 import { enBizTools } from "./biz/en";
 import { enAchievements } from "./achievements/en";
+import { enNavMenu } from "./nav-menu/en";
 import { enTrainingTools } from "./training-tools/en";
 import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
@@ -16,6 +17,7 @@ export const en: Messages = {
   workspace: enWorkspace,
   bizTools: enBizTools,
   achievements: enAchievements,
+  navMenu: enNavMenu,
   trainingTools: enTrainingTools,
   loyalty: enLoyalty,
   nutriGoals: enNutriGoals,
@@ -310,7 +312,7 @@ export const en: Messages = {
     },
     navOrder: {
       title: "Menu order",
-      description: "Choose the order in which menu items appear in the sidebar and the mobile menu. Applies only to you.",
+      description: "Choose the order in which menu items appear in the sidebar and the mobile menu, within the main items and each menu group. Applies only to you.",
       hint: "Drag or use the arrows to move items, then save.",
       moveUp: "Move {item} up",
       moveDown: "Move {item} down",
@@ -2602,7 +2604,7 @@ export const en: Messages = {
         progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Pose guide: the last photo lies semi-transparent over the camera, with self-timer|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard|Year in review as a shareable story card for clients and self-trackers|Daily one-tap check of mood, energy and sleep with a 14-day trend and a hint after several bad days" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Edit and reschedule appointments – clients are notified automatically|Notifications in the app, by email and push" },
         business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices, cancellation and correction documents and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports|Invoice export per month or fiscal year: DATEV booking batch (SKR03/SKR04) and CSV list for your tax advisor|Birthday and anniversary greetings as automations|Success stories: clients write and consent themselves, you approve them for your coach website" },
-        team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial|Support tickets with screenshots and PDF attachments" },
+        team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial|Support tickets with screenshots and PDF attachments|Clear menu in groups with a short explanation for every item" },
         selfTracking: { title: "For self-trackers", items: "Training, measurements, habits and cardio – no coach needed|Food diary with barcode scanner and weekly report (Plus and up)|Interval timer, plate calculator and “Swap exercise” during workouts|Progress photos with pose guide, reports and shareable progress cards|Free fitness calculators for calorie needs, macros and body fat, no sign-up|Training and rest-day goals, adaptive calorie goal, fasting timer and supplement plan (from Plus)", finder: "Find and contact a coach (Premium) – your data only moves with your consent", finderSoon: "“Find a coach” (Premium) opens as soon as enough verified coaches have joined" },
         privacy: { title: "Privacy and security", items: "Tenant isolation at database level|Two-factor sign-in, private file storage, short-lived download links|Data export and deletion requests|No health data in payment services, email subjects or push notifications" },
       },
@@ -2925,6 +2927,7 @@ export const en: Messages = {
       privacy: { title: "Privacy by design", text: "Tenant isolation at database level, permission management and EU-hosting-ready architecture." },
       communication: { title: "Broadcasts, community and appointments", text: "One message to all clients or a group – right away or scheduled. Community with photos and videos. Reschedule appointments, the client is notified." },
       loyalty: { title: "Client retention", text: "Success stories for your website, automatic birthday and anniversary greetings and your clients' daily check at a glance." },
+      menu: { title: "A clear menu with explanations", text: "The most important items always at the top, the rest in groups you can expand. A “?” next to each item briefly explains what it is for." },
     },
     featuresPaths: { label: "Features for", coach: "For coaches", selbst: "For self-trackers" },
     featuresTitleSelf: "Everything your training needs",
