@@ -17,7 +17,7 @@ export interface HelpShot {
   /** Seite; Platzhalter {client}, {program}, {checkin}, {nutritionPlan} löst das Aufnahmeskript auf. */
   path: string;
   device: "mobile" | "desktop";
-  /** Optional: Element (CSS-Selektor), das vor der Aufnahme in die Bildmitte gescrollt wird. */
+  /** Optional: Element (CSS-Selektor), das vor der Aufnahme in die Bildmitte gescrollt wird; mit Präfix „click:“ wird es angeklickt. */
   focus?: string;
 }
 
@@ -72,6 +72,7 @@ export const helpArticles = [
   // ── Coaches ────────────────────────────────────────────────────
   { slug: "coach-loslegen", area: "coach", group: "coach-start", shot: desktop("coach", "/app"), appPaths: ["/app"] },
   { slug: "suche-und-tour", area: "coach", group: "coach-start" },
+  { slug: "coach-menue", area: "coach", group: "coach-start", shot: desktop("coach", "/app/vorlagen", "click:[aria-controls='nav-help--app-vorlagen']") },
   { slug: "tarif-und-abo", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen/abo"), appPaths: ["/app/einstellungen/abo"] },
   { slug: "einstellungen-coach", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen"), appPaths: ["/app/einstellungen", "/app/benachrichtigungen"] },
   { slug: "team-und-rechte", area: "coach", group: "coach-start", shot: desktop("coach", "/app/team"), appPaths: ["/app/team"] },

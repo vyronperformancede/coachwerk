@@ -110,7 +110,9 @@ if (!pdfOnly) {
         // Pfad mit #anker: Abschnitt an den oberen Rand scrollen (z. B. Übungsvideo weiter unten auf der Seite)
         const hash = a.shot.path.split("#")[1];
         if (hash) { await page.locator(`#${hash}`).evaluate((e) => e.scrollIntoView({ block: "start" })); await page.waitForTimeout(400); }
-        if (a.shot.focus) { await page.locator(a.shot.focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(300); }
+        // focus "click:<Selektor>": Element anklicken (z. B. „?“ im Menü), sonst nur in die Bildmitte scrollen
+        if (a.shot.focus?.startsWith("click:")) { await page.locator(a.shot.focus.slice(6)).first().click(); await page.waitForTimeout(500); }
+        else if (a.shot.focus) { await page.locator(a.shot.focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(300); }
         const png = await page.screenshot({ animations: "disabled", caret: "hide" });
         const out = `public/hilfe/${locale}/${a.slug}.webp`;
         writeFileSync(out, await sharp(png).webp({ quality: device === "mobile" ? 72 : 78 }).toBuffer());

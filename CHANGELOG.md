@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Coach-Menü mit Gruppen und Kurzerklärungen (2026-12-14)
+
+### Geändert
+- Coach-Menü: 5 feste Hauptpunkte (Dashboard, Kunden, Nachrichten, Check-ins, Kalender), 5 aufklappbare Gruppen (Coaching, Inhalte & Community, Vertrieb & Finanzen, Auswertung, Verwaltung), Support und Einstellungen unten. Gruppe der aktuellen Seite offen, geöffnete Gruppen je Gerät in `localStorage` (`cw-nav-groups`). Feld `group` in `nav-config.ts`.
+- „?“ neben jedem Coach-Menüpunkt: Kurzerklärung klappt unter dem Punkt auf (kein seitliches Scrollen), Link „Mehr in der Hilfe“ via `helpHrefFor`. Am Computer erst beim Überfahren sichtbar (`pointer-fine`), am Smartphone immer. Texte `navMenu.*` in de/en/tr.
+- Menü-Reihenfolge in den Einstellungen nach Abschnitten; verschoben wird innerhalb eines Abschnitts. Bestehende `profiles.nav_order` gelten weiter (keine Migration).
+- Hilfe-Center: neuer Artikel „Menü und Kurzerklärungen“ (de/en/tr), Screenshot-Skript kann per `click:` ein Element vor der Aufnahme anklicken.
+
 ## [Unreleased] – Kurze Demo-Links (2026-12-14)
 
 ### Neu

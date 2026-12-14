@@ -550,6 +550,19 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Deneme süren 7 gündür, ödeme bilgisi olmadan, tüm özelliklerle.", "„Google ile devam et“ veya „Apple ile devam et“ ile de kayıt olabilirsin (görünüyorsa). O zaman şifreye gerek yok."],
     },
+    "coach-menue": {
+      title: "Menü ve kısa açıklamalar",
+      summary: "Gruplara ayrılmış menü ve her öğenin yanındaki “?”.",
+      steps: [
+        "Menünün en üstünde her zaman Panel, Danışanlar, Mesajlar, Check-in'ler ve Takvim bulunur.",
+        "Diğer her şey gruplara ayrılmıştır: Koçluk, İçerik ve topluluk, Satış ve finans, Analiz ve Yönetim.",
+        "Bir grubu açmak veya kapatmak için adına dokun. Sayı, grupta kaç öğe olduğunu gösterir.",
+        "Bulunduğun sayfanın grubu otomatik olarak açıktır. Diğer hangi grupları açık bıraktığını cihazın hatırlar.",
+        "Her öğenin yanında küçük bir “?” vardır. Bilgisayarda fareyle öğenin üzerine gelince görünür; akıllı telefonda her zaman görünür.",
+        "“?” işaretine dokunduğunda hemen altında kısa bir açıklama çıkar. “Yardım merkezinde daha fazlası” ilgili kılavuzu açar.",
+      ],
+      tips: ["Ayarlar › Menü sırası altında her gruptaki öğeleri ihtiyacına göre sıralarsın.", "Kilitli öğeler tarifene dahil değildir. Orada da “?” işlevin ne yaptığını açıklar."],
+    },
     "suche-und-tour": {
       title: "Arama ve tanıtım turu",
       summary: "Danışanları, planları, egzersizleri, tarifleri ve mesajları tek bir aramayla bul.",
@@ -583,7 +596,7 @@ export const helpTr: HelpTexts = {
         "„Ayarlar“ı aç.",
         "Organizasyon altında firma adını, adresi ve vergi numarasını gir. Bunlar faturalarda ve sözleşmelerde görünür.",
         "Danışan uygulaman için bir vurgu rengi seç.",
-        "„Menü sırası“ altında menüyü ihtiyacına göre sıralarsın.",
+        "„Menü sırası“ altında ana öğeleri ve her menü grubundaki öğeleri ihtiyacına göre sıralarsın.",
         "„Güvenlik“ altında ikinci adımlı girişi aç. Bu, danışanlarının verilerini korur.",
         "„Tanıtım turu“ altında turu istediğin zaman yeniden başlatırsın.",
       ],

@@ -375,6 +375,18 @@ export const CLIPS = [
     { go: "/app/automatisierungen" }, { wait: 400 },
     { scroll: 520, ms: 2200 }, { wait: 1500 },
   ] },
+  // Menü: Gruppen aufklappen, „?“ zeigt die Kurzerklärung, Reihenfolge in den Einstellungen
+  { id: "coach-menu", feature: "menu", as: "coach", device: "desktop", start: "/app", steps: [
+    { eval: () => localStorage.removeItem("cw-nav-groups") }, { go: "/app" }, { wait: 900 },
+    { tap: true, target: '[data-nav-group="coaching"] > button' }, { wait: 700 },
+    { hover: true, target: 'li:has(> div > a[href="/app/vorlagen"])' }, { wait: 500 },
+    { tap: true, target: '[aria-controls="nav-help--app-vorlagen"]' }, { wait: 2600 },
+    { tap: true, target: '[data-nav-group="sales"] > button' }, { wait: 700 },
+    { hover: true, target: 'li:has(> div > a[href="/app/vertraege"])' }, { wait: 500 },
+    { tap: true, target: '[aria-controls="nav-help--app-vertraege"]' }, { wait: 2600 },
+    { go: "/app/einstellungen" }, { wait: 400 },
+    { scrollTo: '[data-testid="nav-order"]', ms: 2200 }, { wait: 1800 },
+  ] },
   { id: "coach-exerciseVideos", feature: "exerciseVideos", as: "coach", device: "desktop", start: prepareExerciseVideo, steps: [
     { scroll: 760, ms: 2400 }, { wait: 400 },
     { tap: true, target: '[data-testid="exercise-video-manager"] video' }, { wait: 3200 },
