@@ -497,7 +497,7 @@ export const de = {
     },
     navOrder: {
       title: "Menü-Reihenfolge",
-      description: "Lege fest, in welcher Reihenfolge die Menüpunkte links und im mobilen Menü erscheinen – jeweils innerhalb der Hauptpunkte und jeder Menügruppe. Gilt nur für dich.",
+      description: "Lege fest, in welcher Reihenfolge die Menüpunkte links und im mobilen Menü erscheinen – Punkte innerhalb ihres Abschnitts, Menügruppen als Ganzes. Gilt nur für dich.",
       hint: "Ziehen oder mit den Pfeilen verschieben, dann speichern.",
       moveUp: "{item} nach oben",
       moveDown: "{item} nach unten",

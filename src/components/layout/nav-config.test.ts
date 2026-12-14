@@ -3,7 +3,8 @@ import { de } from "@/i18n/messages/de";
 import { en } from "@/i18n/messages/en";
 import { tr } from "@/i18n/messages/tr";
 import { applyNavOrder } from "@/lib/nav-order";
-import { bySection, coachNav, navGroups, navHelpKey, sectionOf } from "./nav-config";
+import { bySection, coachNav, groupOrderFrom, groupToken, groupsIn, navGroups, navHelpKey, sectionOf } from "./nav-config";
+import { isNavPath } from "@/lib/nav-order";
 
 const lookup = (dict: unknown, key: string) => key.split(".").reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], dict);
 
@@ -34,6 +35,17 @@ describe("Coach-Menü: Gruppen und Kurzerklärungen", () => {
     expect(main.indexOf("/app")).toBeGreaterThan(main.indexOf("/app/kunden"));
     const coaching = result.filter((i) => sectionOf(i) === "coaching").map((i) => i.href);
     expect(coaching[0]).toBe("/app/ernaehrung");
+    expect(result.at(-1)!.href).toBe("/app/einstellungen");
+  });
+  it("Gruppen lassen sich verschieben; Platzhalter-Pfade passen zum gespeicherten Format", () => {
+    for (const g of navGroups) expect(isNavPath(groupToken(g))).toBe(true);
+    expect(groupOrderFrom(null)).toEqual([...navGroups]);
+    const order = [groupToken("sales"), "/app", groupToken("admin"), groupToken("sales"), "/app/menue-gruppe/gibtsnicht"];
+    const groups = groupOrderFrom(order);
+    expect(groups).toEqual(["sales", "admin", "coaching", "content", "insights"]);
+    const result = bySection(applyNavOrder(coachNav, order), groups);
+    expect(groupsIn(result)).toEqual(groups);
+    expect(sectionOf(result[0])).toBe("main");
     expect(result.at(-1)!.href).toBe("/app/einstellungen");
   });
 });

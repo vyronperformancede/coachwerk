@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { bySection, coachNav, type NavItem } from "@/components/layout/nav-config";
+import { bySection, coachNav, groupOrderFrom, type NavItem } from "@/components/layout/nav-config";
 import { requiredPlanFor } from "@/lib/plan-features";
 import { applyNavOrder } from "@/lib/nav-order";
 import { getProfile, requireStaff } from "@/server/auth";
@@ -15,7 +15,7 @@ import { loadEnabledFlags } from "@/server/flags";
 export const loadCoachNav = cache(async (): Promise<NavItem[]> => {
   const [profile, items] = await Promise.all([getProfile(), loadDefaultCoachNav()]);
   // Reihenfolge gilt innerhalb der Abschnitte (Hauptpunkte, Gruppen, unten)
-  return bySection(applyNavOrder(items, profile?.nav_order));
+  return bySection(applyNavOrder(items, profile?.nav_order), groupOrderFrom(profile?.nav_order));
 });
 
 /** Wie loadCoachNav, aber in Standardreihenfolge (für „Standard wiederherstellen“). */

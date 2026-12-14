@@ -8,9 +8,28 @@ export type NavSection = NavGroup | "footer";
 export const navSections = ["main", ...navGroups, "footer"] as const;
 export const sectionOf = (item: { group?: NavSection }): (typeof navSections)[number] => item.group ?? "main";
 
-/** Sortiert Menüpunkte stabil nach Abschnitt (Reihenfolge innerhalb bleibt erhalten). */
-export function bySection<T extends { group?: NavSection }>(items: readonly T[]): T[] {
-  return navSections.flatMap((s) => items.filter((i) => sectionOf(i) === s));
+/**
+ * Gespeicherte Gruppen-Reihenfolge: Platzhalter-Pfade in `profiles.nav_order` (passen zum Pfadformat der Spalte,
+ * keine echte Seite). Fehlende Gruppen folgen in Standardreihenfolge.
+ */
+export const GROUP_TOKEN_PREFIX = "/app/menue-gruppe/";
+export const groupToken = (g: NavGroup) => `${GROUP_TOKEN_PREFIX}${g}`;
+export function groupOrderFrom(order: readonly string[] | null | undefined): NavGroup[] {
+  const saved = (order ?? []).filter((h) => h.startsWith(GROUP_TOKEN_PREFIX)).map((h) => h.slice(GROUP_TOKEN_PREFIX.length))
+    .filter((g, i, a): g is NavGroup => (navGroups as readonly string[]).includes(g) && a.indexOf(g) === i);
+  return [...saved, ...navGroups.filter((g) => !saved.includes(g))];
+}
+
+/** Sortiert Menüpunkte stabil nach Abschnitt (Reihenfolge innerhalb bleibt erhalten); Gruppen optional in eigener Reihenfolge. */
+export function bySection<T extends { group?: NavSection }>(items: readonly T[], groups: readonly NavGroup[] = navGroups): T[] {
+  return (["main", ...groups, "footer"] as const).flatMap((s) => items.filter((i) => sectionOf(i) === s));
+}
+
+/** Reihenfolge der Gruppen, wie sie in einer (bereits sortierten) Liste vorkommen. */
+export function groupsIn(items: readonly { group?: NavSection }[]): NavGroup[] {
+  const seen: NavGroup[] = [];
+  for (const i of items) if (i.group && i.group !== "footer" && !seen.includes(i.group)) seen.push(i.group);
+  return seen;
 }
 
 /** Schlüssel der Kurzerklärung hinter dem „?“ (navMenu.help.<label ohne "nav.">). */

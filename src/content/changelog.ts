@@ -13,7 +13,7 @@ const de: Release[] = [
   { date: "2026-12-14", title: "Übersichtlicheres Coach-Menü", items: [
     "Das Menü ist in Gruppen sortiert: oben die wichtigsten Punkte, darunter Coaching, Inhalte & Community, Vertrieb & Finanzen, Auswertung und Verwaltung zum Aufklappen.",
     "Ein kleines „?“ neben jedem Punkt erklärt kurz, was sich dahinter verbirgt – mit Link zur passenden Anleitung.",
-    "Die eigene Reihenfolge bleibt: Du sortierst die Punkte innerhalb jeder Gruppe in den Einstellungen.",
+    "Die eigene Reihenfolge bleibt: Du sortierst die Punkte innerhalb jeder Gruppe und die Gruppen selbst in den Einstellungen.",
   ] },
   { date: "2026-12-14", title: "Fairere Empfehlungen", items: [
     "Coaches bekommen den Gratismonat nur für neue Coaches mit eigenem Coach-Abo – nicht für Klienten oder Selbst-Tracker.",
@@ -101,7 +101,7 @@ const en: Release[] = [
   { date: "2026-12-14", title: "A clearer coach menu", items: [
     "The menu is sorted into groups: the most important items at the top, below them Coaching, Content & community, Sales & finance, Insights and Administration to expand.",
     "A small “?” next to each item briefly explains what it is – with a link to the matching guide.",
-    "Your own order stays: you sort the items within each group in the settings.",
+    "Your own order stays: you sort the items within each group and the groups themselves in the settings.",
   ] },
   { date: "2026-12-14", title: "Fairer referrals", items: [
     "Coaches earn the free month only for new coaches with their own coach plan, not for clients or self-trackers.",
@@ -189,7 +189,7 @@ const tr: Release[] = [
   { date: "2026-12-14", title: "Daha anlaşılır koç menüsü", items: [
     "Menü gruplara ayrıldı: en üstte en önemli öğeler, altında açılabilir Koçluk, İçerik ve topluluk, Satış ve finans, Analiz ve Yönetim grupları.",
     "Her öğenin yanındaki küçük “?” arkasında ne olduğunu kısaca açıklar – ilgili kılavuza bağlantıyla.",
-    "Kendi sıralaman korunur: öğeleri ayarlarda her grubun içinde sıralarsın.",
+    "Kendi sıralaman korunur: ayarlarda her grubun içindeki öğeleri ve grupların kendisini sıralarsın.",
   ] },
   { date: "2026-12-14", title: "Daha adil tavsiyeler", items: [
     "Koçlar ücretsiz ayı yalnızca kendi koç paketi olan yeni koçlar için kazanır; danışanlar veya kendi kendine takip edenler için değil.",

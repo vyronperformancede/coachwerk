@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Menügruppen verschiebbar (2026-12-14)
+
+### Geändert
+- Einstellungen › Menü-Reihenfolge: ganze Menügruppen nach oben/unten verschieben. Gespeichert als Platzhalter-Pfade `/app/menue-gruppe/<gruppe>` in `profiles.nav_order` (passt zur bestehenden Prüfung der Spalte, keine Migration); Seitenleiste und mobiles Menü übernehmen die Reihenfolge.
+
 ## [Unreleased] – Coach-Menü mit Gruppen und Kurzerklärungen (2026-12-14)
 
 ### Geändert

@@ -561,7 +561,7 @@ export const helpEn: HelpTexts = {
         "There is a small “?” next to each item. On a computer it appears when you hover over the item; on a smartphone it is always visible.",
         "Tapping the “?” shows a short explanation right below. “More in the help center” opens the matching guide.",
       ],
-      tips: ["Under Settings › Menu order you sort the items within each group the way you need them.", "Items with a lock are not included in your plan. There, too, the “?” explains what the feature does."],
+      tips: ["Under Settings › Menu order you sort the items within each group and move whole groups up or down.", "Items with a lock are not included in your plan. There, too, the “?” explains what the feature does."],
     },
     "suche-und-tour": {
       title: "Search and introductory tour",
@@ -596,7 +596,7 @@ export const helpEn: HelpTexts = {
         "Open “Settings”.",
         "Under organisation, enter company name, address and tax number. They appear on invoices and contracts.",
         "Choose an accent colour for your client app.",
-        "Under “Menu order” you sort the items within the main items and each menu group the way you need them.",
+        "Under “Menu order” you sort the items within the main items and each menu group and choose the order in which the groups appear.",
         "Under “Security”, turn on sign-in with a second factor. This protects your clients' data.",
         "Under “Introductory tour” you can restart the tour at any time.",
       ],
