@@ -39,11 +39,19 @@ export function OAuthButtons({ providers, next, accountType, className = "" }: {
           </a>
         ))}
       </div>
-      <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wide text-fg-3" aria-hidden>
-        <span className="h-px flex-1 bg-line" />
-        {t("auth.social.divider")}
-        <span className="h-px flex-1 bg-line" />
-      </div>
+      <AuthDivider />
+    </div>
+  );
+}
+
+/** Trenner „oder mit E-Mail“ zwischen Schnellanmeldung (Google/Apple/Passkey) und Formular. */
+export function AuthDivider() {
+  const { t } = useT();
+  return (
+    <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wide text-fg-3" aria-hidden>
+      <span className="h-px flex-1 bg-line" />
+      {t("auth.social.divider")}
+      <span className="h-px flex-1 bg-line" />
     </div>
   );
 }

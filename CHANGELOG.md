@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Anmeldung mit Face ID per Passkey (2026-12-15)
+
+### Neu
+- Anmeldung ohne Passwort mit Passkey: Face ID, Touch ID, Fingerabdruck oder Windows Hello. Schaltfläche „Mit Face ID / Passkey anmelden“ auf der Anmeldeseite; auf dem iPhone schlägt auch das E-Mail-Feld den gespeicherten Passkey vor
+- Passkeys verwalten in den Einstellungen von Coaches und Kunden: hinzufügen mit automatischem Gerätenamen, Liste mit Datum und letzter Nutzung, entfernen
+- Ein Passkey ersetzt nur das Passwort: Wer die Zwei-Faktor-Anmeldung nutzt, gibt danach weiterhin den Code ein. Fingerabdruck und Gesicht verlassen nie das Gerät
+- Hilfe-Center-Artikel für Selbst-Tracker und Coaches, Funktionsseite und Datenschutzerklärung ergänzt
+
+
 ## [Unreleased] – Neue Adresse a-i-1.de (2026-12-14)
 
 - Portal läuft unter https://a-i-1.de; coachwerk.vyronshop.de leitet dauerhaft (301) weiter (`LEGACY_HOSTS`).

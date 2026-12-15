@@ -521,10 +521,25 @@ export const helpTr: HelpTexts = {
         "En üstte „Profil fotoğrafı“ altında kendi fotoğrafını yükle. Yalnızca sen ve koçun görebilir.",
         "Adını, dili (Deutsch, English, Türkçe), açık veya koyu tasarımı ve birimleri değiştir. „Kaydet“e dokun.",
         "„Bildirimler“ altında e-posta veya anlık bildirimle neler hakkında bilgi alacağını seçersin. Sessiz saatler de mümkündür.",
-        "„Güvenlik“ altında ikinci adımlı girişi (uygulama kodu) açarsın.",
+        "„Güvenlik“ altında ikinci adımlı girişi (uygulama kodu) açarsın. „Passkey'ler“ altında Face ID veya parmak izi ile girişi ayarlarsın.",
         "Burada bir koçun seni eklemek için ihtiyaç duyduğu kimliğini (A1-…) de bulursun.",
       ],
       tips: ["„Tanıtım turu“ altında en önemli bölümleri istediğin zaman yeniden görebilirsin."],
+    },
+    "face-id-anmeldung": {
+      title: "Face ID veya parmak izi ile giriş",
+      summary: "Şifresiz giriş yap: Face ID, Touch ID, parmak izi veya Windows Hello ile bir passkey kullanarak.",
+      steps: [
+        "Bir kez her zamanki gibi e-posta ve şifrenle giriş yap.",
+        "„Ayarlar“ı aç ve „Passkey'ler (Face ID / parmak izi)“ altında „Bu cihaza passkey ekle“ye dokun.",
+        "Face ID, parmak izi veya cihaz PIN'i ile onayla. Passkey listede görünür.",
+        "Bir dahaki sefere giriş sayfasında „Face ID / passkey ile giriş yap“a dokun. iPhone'da e-posta alanı da passkey'i önerir.",
+      ],
+      tips: [
+        "Her cihazda ayrı bir passkey oluştur. iCloud Anahtar Zinciri veya Google senkronizasyonu ile çoğu zaman diğer cihazlarında da hazırdır.",
+        "2FA etkinse ardından kodu yine de soracağız.",
+        "Cihazını mı kaybettin? Passkey'i ayarlardan kaldır. Şifren çalışmaya devam eder.",
+      ],
     },
     "daten-und-datenschutz": {
       title: "Verilerini dışa aktar veya sil",
@@ -597,8 +612,22 @@ export const helpTr: HelpTexts = {
         "Organizasyon altında firma adını, adresi ve vergi numarasını gir. Bunlar faturalarda ve sözleşmelerde görünür.",
         "Danışan uygulaman için bir vurgu rengi seç.",
         "„Menü sırası“ altında ana öğeleri ve her menü grubundaki öğeleri sıralar, grupların hangi sırayla görüneceğini belirlersin.",
-        "„Güvenlik“ altında ikinci adımlı girişi aç. Bu, danışanlarının verilerini korur.",
+        "„Güvenlik“ altında ikinci adımlı girişi aç. Bu, danışanlarının verilerini korur. „Passkey'ler“ altında bundan sonra Face ID veya parmak izi ile giriş yaparsın.",
         "„Tanıtım turu“ altında turu istediğin zaman yeniden başlatırsın.",
+      ],
+    },
+    "face-id-anmeldung-coach": {
+      title: "Face ID veya parmak izi ile oturum açma",
+      summary: "Passkey'ler şifrenin yerini alır, hem senin hem de danışanların için.",
+      steps: [
+        "„Ayarlar“ı aç ve „Passkey'ler (Face ID / parmak izi)“ altında „Bu cihaza passkey ekle“ye dokun.",
+        "Face ID, parmak izi, Windows Hello veya cihaz PIN'i ile onayla.",
+        "Sonrasında giriş sayfasında „Face ID / passkey ile giriş yap“ı kullan.",
+        "Danışanların da passkey'lerini uygulamalarının ayarlarında aynı şekilde oluşturur.",
+      ],
+      tips: [
+        "Passkey yalnızca şifrenin yerini alır. 2FA etkinse kod yine de istenir.",
+        "Parmak izi ve yüz asla cihazdan çıkmaz. Yalnızca açık bir anahtar saklanır.",
       ],
     },
     "team-und-rechte": {

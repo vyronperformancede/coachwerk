@@ -67,7 +67,7 @@ async function login(ctx, as) {
   await page.goto("/login");
   await page.getByLabel("E-Mail-Adresse").fill(ACCOUNTS[as].email);
   await page.getByLabel("Passwort").fill(ACCOUNTS[as].password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByRole("button", { name: "Anmelden", exact: true }).click();
   await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 20_000 });
   await page.close();
 }
@@ -105,6 +105,7 @@ async function runStep(page, step, mobile, locale) {
   if (step.eval) return page.evaluate(step.eval);
   if (step.scroll) return smoothScroll(page, step.scroll, step.ms ?? 1600);
   if (step.go) { await page.goto(fill(step.go)); await settle(page); return; }
+  if (step.run) { await step.run(page); await settle(page); return; }
   // Weich zu einem Element scrollen (oberer Rand mit etwas Abstand)
   if (step.scrollTo) {
     const dy = await page.locator(fill(step.scrollTo)).first().evaluate((el) => el.getBoundingClientRect().top - 90);
@@ -189,6 +190,7 @@ for (const [k, list] of groups) {
       if (clip.prepare) await clip.prepare(locale);
       const start = typeof clip.start === "function" ? await clip.start(locale) : fill(clip.start);
       const page = await ctx.newPage();
+      if (clip.setup) await clip.setup(page);
       // Optionales Seiten-Skript je Clip (z. B. simulierte Spracheingabe), läuft vor dem App-Code
       if (clip.init) await page.addInitScript(clip.init, locale);
       await page.goto(start);

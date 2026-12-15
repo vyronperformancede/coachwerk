@@ -10,6 +10,11 @@ import type { Locale } from "@/i18n/config";
 export interface Release { date: string; title: string; items: string[] }
 
 const de: Release[] = [
+  { date: "2026-12-15", title: "Anmelden mit Face ID", items: [
+    "Melde dich ohne Passwort an: mit Face ID, Touch ID, Fingerabdruck oder Windows Hello.",
+    "Einmal in den Einstellungen unter „Passkeys“ einrichten, dann auf der Anmeldeseite „Mit Face ID / Passkey anmelden“ tippen.",
+    "Fingerabdruck und Gesicht verlassen nie dein Gerät. Mit Zwei-Faktor-Anmeldung fragen wir den Code weiterhin ab.",
+  ] },
   { date: "2026-12-14", title: "Übersichtlicheres Coach-Menü", items: [
     "Das Menü ist in Gruppen sortiert: oben die wichtigsten Punkte, darunter Coaching, Inhalte & Community, Vertrieb & Finanzen, Auswertung und Verwaltung zum Aufklappen.",
     "Ein kleines „?“ neben jedem Punkt erklärt kurz, was sich dahinter verbirgt – mit Link zur passenden Anleitung.",
@@ -98,6 +103,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-15", title: "Sign in with Face ID", items: [
+    "Sign in without a password: with Face ID, Touch ID, fingerprint or Windows Hello.",
+    "Set it up once in your settings under “Passkeys”, then tap “Sign in with Face ID / passkey” on the sign-in page.",
+    "Your fingerprint and face never leave your device. With two-factor sign-in we still ask for the code.",
+  ] },
   { date: "2026-12-14", title: "A clearer coach menu", items: [
     "The menu is sorted into groups: the most important items at the top, below them Coaching, Content & community, Sales & finance, Insights and Administration to expand.",
     "A small “?” next to each item briefly explains what it is – with a link to the matching guide.",
@@ -186,6 +196,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-15", title: "Face ID ile giriş", items: [
+    "Şifresiz giriş yap: Face ID, Touch ID, parmak izi veya Windows Hello ile.",
+    "Ayarlarda „Passkey'ler“ altında bir kez kur, sonra giriş sayfasında „Face ID / passkey ile giriş yap“a dokun.",
+    "Parmak izin ve yüzün asla cihazından çıkmaz. İki adımlı giriş etkinse kodu yine de soracağız.",
+  ] },
   { date: "2026-12-14", title: "Daha anlaşılır koç menüsü", items: [
     "Menü gruplara ayrıldı: en üstte en önemli öğeler, altında açılabilir Koçluk, İçerik ve topluluk, Satış ve finans, Analiz ve Yönetim grupları.",
     "Her öğenin yanındaki küçük “?” arkasında ne olduğunu kısaca açıklar – ilgili kılavuza bağlantıyla.",

@@ -18,7 +18,7 @@ test("Super-Admin legt Zusatzpaket und Einführungspreis an; die Organisation si
   await page.goto("/login");
   await page.getByLabel("E-Mail-Adresse").fill(sa.email);
   await page.getByLabel("Passwort").fill(sa.password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByRole("button", { name: "Anmelden", exact: true }).click();
   await page.getByLabel("Bestätigungscode").fill(sa.totp());
   await page.getByRole("button", { name: "Bestätigen" }).click();
   await expect(page).not.toHaveURL(/\/login/);

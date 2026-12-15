@@ -35,7 +35,7 @@ test("Coach-Registrierung, Verifizierung und Onboarding", async ({ page }, info)
   await page.goto("/login");
   await page.getByLabel("E-Mail-Adresse").fill(coachEmail);
   await page.getByLabel("Passwort").fill(password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByRole("button", { name: "Anmelden", exact: true }).click();
   await expect(page.getByText("Bitte bestätige zuerst deine E-Mail-Adresse.")).toBeVisible();
 
   const link = await latestLinkFor(coachEmail);
@@ -54,7 +54,7 @@ test("Kunde anlegen, Notiz, Aufgabe und Einladung", async ({ page }, info) => {
   await page.goto("/login");
   await page.getByLabel("E-Mail-Adresse").fill(coachEmail);
   await page.getByLabel("Passwort").fill(password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByRole("button", { name: "Anmelden", exact: true }).click();
   await expect(page).toHaveURL(/\/app$/);
 
   await page.goto("/app/kunden/neu");
@@ -157,7 +157,7 @@ test("Super-Admin ohne Organisation richtet 2FA auf /sicherheit ein", async ({ p
   await page.goto("/login");
   await page.getByLabel("E-Mail-Adresse").fill(sa.email);
   await page.getByLabel("Passwort").fill(sa.password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByRole("button", { name: "Anmelden", exact: true }).click();
   await expect(page).not.toHaveURL(/\/login/);
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/sicherheit\?mfa=admin/);
@@ -178,7 +178,7 @@ test("Super-Admin: 2FA-Pflicht, Organisationen, Benutzersperre und Ankündigung"
   await page.goto("/login");
   await page.getByLabel("E-Mail-Adresse").fill(sa.email);
   await page.getByLabel("Passwort").fill(sa.password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByRole("button", { name: "Anmelden", exact: true }).click();
   await expect(page).toHaveURL(/\/login\/mfa/);
   await page.getByLabel("Bestätigungscode").fill(sa.totp());
   await page.getByRole("button", { name: "Bestätigen" }).click();
@@ -215,7 +215,7 @@ test("Super-Admin: 2FA-Pflicht, Organisationen, Benutzersperre und Ankündigung"
     await p2.goto("/login");
     await p2.getByLabel("E-Mail-Adresse").fill(victim.email);
     await p2.getByLabel("Passwort").fill(victim.password);
-    await p2.getByRole("button", { name: "Anmelden" }).click();
+    await p2.getByRole("button", { name: "Anmelden", exact: true }).click();
     await expect(p2.getByText("Dieses Konto ist gesperrt. Bitte wende dich an den Support.")).toBeVisible();
     await login(p2, coachEmail);
     await expect(p2).toHaveURL(/\/app/);
@@ -283,7 +283,7 @@ async function login(page: import("@playwright/test").Page, email: string) {
     await page.goto("/login");
     await page.getByLabel("E-Mail-Adresse").fill(email);
     await page.getByLabel("Passwort").fill(password);
-    await page.getByRole("button", { name: "Anmelden" }).click();
+    await page.getByRole("button", { name: "Anmelden", exact: true }).click();
     // Das Login-Limit (30/min je IP) ist gewollt; die serielle Suite meldet sich oft an → einmal abwarten
     const limited = page.getByText("Zu viele Versuche. Bitte warte einen Moment.");
     const outcome = await Promise.race([
@@ -1337,7 +1337,7 @@ test("Anamnesebogen, Betreuung und Support-Ticket mit Antwort des Plattform-Supp
   await page.goto("/login");
   await page.getByLabel("E-Mail-Adresse").fill(sa.email);
   await page.getByLabel("Passwort").fill(sa.password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByRole("button", { name: "Anmelden", exact: true }).click();
   await page.getByLabel("Bestätigungscode").fill(sa.totp());
   await page.getByRole("button", { name: "Bestätigen" }).click();
   await expect(page).not.toHaveURL(/\/login/);

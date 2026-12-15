@@ -77,10 +77,11 @@ async function mealPhoto(session, orgId, clientId, uploader, date, slot, note, c
 await removeOld();
 const password = `Help-${randomBytes(9).toString("base64url")}`;
 
-// Schalter für Selbst-Tracker, Empfehlungen und „Coach finden“ (lokal)
+// Schalter für Selbst-Tracker, Empfehlungen, „Coach finden“ und Passkeys (lokal)
 must(await admin.from("feature_flags").upsert([
   { key: "signup.self_tracking", description: "Registrierung als Selbst-Tracker", enabled: true },
   { key: "referral.program", description: "Empfehlungsprogramm", enabled: true },
+  { key: "auth.passkey", description: "Anmeldung mit Passkey", enabled: true },
 ]), "Feature Flags");
 must(await admin.from("system_settings").upsert({ key: "marketplace.min_listings", value: { count: 1 } }), "Mindestzahl Steckbriefe (lokal)");
 

@@ -6,6 +6,8 @@ import { Logo } from "@/components/brand/logo";
 import { Alert } from "@/components/ui/feedback";
 import { MfaPanel } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { PasskeyPanel } from "@/components/auth/passkey";
+import { createClient } from "@/lib/supabase/server";
 
 export const generateMetadata = () => pageMetadata("security", { robots: { index: false } });
 
@@ -15,6 +17,7 @@ export default async function SecurityPage({ searchParams }: PageProps<"/sicherh
   const sp = await searchParams;
   const { t } = await getT();
   const hasOrg = !!(await getActiveMembership("staff"));
+  const passkeyEnabled = (await (await createClient()).rpc("passkey_login_enabled")).data === true;
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 px-4 py-10">
       <Logo />
@@ -23,6 +26,12 @@ export default async function SecurityPage({ searchParams }: PageProps<"/sicherh
         <h1 className="mb-4 text-xl font-semibold">{t("auth.mfa.title")}</h1>
         <NotInDemo><MfaPanel /></NotInDemo>
       </div>
+      {passkeyEnabled && (
+        <div id="passkeys" className="rounded-[var(--radius-card)] border border-line bg-surface p-6 sm:p-8">
+          <h2 className="mb-4 text-xl font-semibold">{t("auth.passkey.title")}</h2>
+          <NotInDemo><PasskeyPanel /></NotInDemo>
+        </div>
+      )}
       <p className="text-sm">
         <Link href={sp.mfa === "admin" ? "/admin" : hasOrg ? "/app" : "/onboarding"} className="text-gold underline">
           {t("common.next")}
