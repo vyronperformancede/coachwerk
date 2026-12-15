@@ -73,6 +73,11 @@ Food search primarily uses data stored with us: basic foods from the German Nutr
 
 Sources and licences: Open Food Facts (openfoodfacts.org), © Open Food Facts contributors, licensed under the Open Database License (ODbL) 1.0. Our extract is a derivative database and is also licensed under the ODbL; we provide it on request to {{email}}. Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0. Karlsruhe. Nutritional information without guarantee.
 
+## 11a. Running routes and maps
+If you import a GPX file (e.g. from Strava, Garmin or your watch), your browser analyses the file; the file itself is not uploaded. We store the analysis (distance, times, heart rate, elevation, kilometre splits) and a simplified route. On request (default: 200 m), start and finish are removed before the route is saved so that, for example, your home address cannot be recognised. Only you and – if you are coached – your coach or authorised team members can see the data. The legal basis is performance of the contract (Art. 6(1)(b) GDPR) and, for health data such as heart rate, your consent (Art. 9(2)(a) GDPR).
+
+To display the map, your browser loads map tiles from the servers of the OpenStreetMap Foundation (St John's Innovation Centre, Cowley Road, Cambridge, CB4 0WS, United Kingdom). Your IP address and the requested map area are transmitted, but not your running data. An adequacy decision of the EU Commission exists for the United Kingdom. The legal basis is our legitimate interest in displaying a map (Art. 6(1)(f) GDPR). Map data © OpenStreetMap contributors, ODbL licence.
+
 ## 12. Recipients and processors
 We use the following service providers, with whom data processing agreements are in place:
 

@@ -73,6 +73,11 @@ Besin araması öncelikle bizde saklanan verileri kullanır: Max Rubner Enstitü
 
 Kaynaklar ve lisanslar: Open Food Facts (openfoodfacts.org), © Open Food Facts katkıda bulunanları, Open Database License (ODbL) 1.0 lisansı. Alıntımız türetilmiş bir veritabanıdır ve aynı şekilde ODbL lisansı altındadır; talep üzerine {{email}} adresinden sağlarız. Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0. Karlsruhe. Besin değerleri garanti edilmez.
 
+## 11a. Koşu rotaları ve haritalar
+Bir GPX dosyası içe aktarırsan (ör. Strava, Garmin veya saatinden), dosyayı tarayıcın analiz eder; dosyanın kendisi yüklenmez. Analizi (mesafe, süreler, nabız, irtifa, kilometre splitleri) ve sadeleştirilmiş bir rotayı saklarız. İstersen (varsayılan: 200 m) başlangıç ve bitiş, rota kaydedilmeden önce kaldırılır; böylece örneğin ev adresin anlaşılmaz. Verileri yalnızca sen ve – koçluk alıyorsan – koçun veya yetkili ekip üyeleri görebilir. Hukuki dayanak sözleşmenin ifasıdır (GDPR md. 6/1-b), nabız gibi sağlık verilerinde ise rızandır (GDPR md. 9/2-a).
+
+Haritayı göstermek için tarayıcın OpenStreetMap Foundation sunucularından (St John's Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Birleşik Krallık) harita parçaları yükler. Bu sırada IP adresin ve istenen harita bölümü iletilir, koşu verilerin iletilmez. Birleşik Krallık için AB Komisyonu'nun yeterlilik kararı bulunmaktadır. Hukuki dayanak harita gösterimine ilişkin meşru menfaatimizdir (GDPR md. 6/1-f). Harita verileri © OpenStreetMap katkıda bulunanlar, ODbL lisansı.
+
 ## 12. Alıcılar ve veri işleyenler
 Veri işleme sözleşmeleri yaptığımız aşağıdaki hizmet sağlayıcıları kullanırız:
 

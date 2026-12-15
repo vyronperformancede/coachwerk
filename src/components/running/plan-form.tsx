@@ -30,13 +30,9 @@ export function RunningPlanForm({ clientId, today, initial, afterSave }: { clien
   const [race, setRace] = useState<RaceKey>(initial?.race ?? "10k");
   const [raceDate, setRaceDate] = useState(initial?.raceDate ?? defaultRaceDate("10k", today));
   const [touchedDate, setTouchedDate] = useState(!!initial);
+  const [level, setLevel] = useState<Level>(initial?.level ?? "beginner");
   const [days, setDays] = useState<number[]>(initial?.days ?? [2, 4, 7]);
   const [longDay, setLongDay] = useState(initial?.longDay ?? 7);
-  const [prev, setPrev] = useState(state);
-  if (prev !== state) {
-    setPrev(state);
-    if (state.ok) router.push(afterSave);
-  }
 
   const toggleDay = (d: number) => {
     const next = days.includes(d) ? days.filter((x) => x !== d) : days.length >= 5 ? days : [...days, d].sort((a, b) => a - b);
@@ -64,10 +60,10 @@ export function RunningPlanForm({ clientId, today, initial, afterSave }: { clien
         </div>
       </fieldset>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label={t("running.plan.form.level")}>
+        <Field label={t("running.plan.form.level")} hint={t(`running.levelHints.${level}` as MessageKey)}>
           {(p) => (
-            <Select {...p} name="level" defaultValue={initial?.level ?? "beginner"}>
-              {LEVELS.map((l) => <option key={l} value={l}>{t(`running.levels.${l}` as MessageKey)} – {t(`running.levelHints.${l}` as MessageKey)}</option>)}
+            <Select {...p} name="level" value={level} onChange={(e) => setLevel(e.target.value as Level)}>
+              {LEVELS.map((l) => <option key={l} value={l}>{t(`running.levels.${l}` as MessageKey)}</option>)}
             </Select>
           )}
         </Field>
@@ -84,7 +80,7 @@ export function RunningPlanForm({ clientId, today, initial, afterSave }: { clien
       </div>
       <p className="text-xs text-fg-3">
         {t("running.plan.form.weeksInfo", { weeks: TEMPLATES[race].weeks, peak: `${peak.beginner[1]}–${peak.advanced[1]}` })}
-        {start < today && ` · ${t("running.plan.form.pastWarning", { date: formatDate(start, locale) })}`}
+        {!initial && start < today && ` · ${t("running.plan.form.pastWarning", { date: formatDate(start, locale) })}`}
       </p>
       <fieldset className="space-y-2">
         <legend className="text-sm font-medium">{t("running.plan.form.days")}</legend>

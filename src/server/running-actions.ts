@@ -2,6 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient, requirePermission } from "@/server/auth";
@@ -160,7 +161,7 @@ export async function saveRunningPlanAction(_prev: ActionState, form: FormData):
     : await supabase.from("running_plans").insert({ id: randomUUID(), organization_id: orgId, client_id: clientId, created_by: userId, ...values });
   if (error) return { error: "errors.forbidden" };
   revalidateRunning(clientId);
-  return { ok: true, message: "running.plan.saved" };
+  redirect(p.clientId ? `/app/kunden/${clientId}/laufen` : "/kunde/laufen");
 }
 
 export async function deleteRunningPlanAction(form: FormData) {

@@ -134,6 +134,39 @@ export const helpEn: HelpTexts = {
         "The screen stays on while the timer runs. Turn off the beeps with the speaker icon.",
       ],
     },
+    "laufplan": {
+      title: "Running plan: 5K to marathon",
+      summary: "Pick your goal and training days – the plan builds week by week up to race day.",
+      steps: [
+        "Open “Running” in the menu (or “Running” under “Training”) and tap “Start a running plan”.",
+        "Choose your goal – 5K (8 weeks), 10K (10), half marathon (12) or marathon (16) – and your level.",
+        "Enter race day. The plan counts back from that day, with recovery weeks and a taper before the race.",
+        "Choose 3 to 5 training days and the day for the long run. Optional: a goal time, so you get matching paces for each session.",
+        "The overview shows the current week with easy runs, tempo runs, intervals and the long run. Tap “Log” on a session once you've run it.",
+        "Below you see weekly distance for the last 12 weeks, your personal bests (1 km to marathon) and a race prediction.",
+      ],
+      tips: [
+        "Without a goal time we calculate paces from your prediction as soon as you've logged a run of 3 km or more.",
+        "If you have a coach, they can also create or adjust the plan.",
+        "The plans are general templates. Only increase your training when you feel healthy.",
+      ],
+    },
+    "lauf-gpx-import": {
+      title: "Log a run and import GPX",
+      summary: "Log runs by hand or upload a GPX file from Strava, Garmin or your watch – with map, elevation profile and kilometre splits.",
+      steps: [
+        "Open “Running” and tap “Log a run” or “Import GPX”.",
+        "For GPX: export the run in your app (e.g. Strava: activity › “Export GPX”, Garmin Connect: gear › “Export to GPX”) and choose the file.",
+        "Distance, time, heart rate, elevation and date are filled in. Check the values and pick the matching session from your running plan if needed.",
+        "Choose how much of start and finish is hidden on the map (recommended: 200 m) and tap “Save run”.",
+        "The run view shows the route on the map, the elevation profile and the pace for every kilometre.",
+      ],
+      tips: [
+        "The GPX file stays on your device. Only the analysis and a simplified route are saved.",
+        "Without GPX you enter distance and time yourself (e.g. 25:30 or 1:52:10) – the pace is calculated right away.",
+        "The map comes from OpenStreetMap.",
+      ],
+    },
     "verlauf-und-rekorde": {
       title: "History and records",
       summary: "Here you see all past workouts and your best results.",
@@ -739,6 +772,21 @@ export const helpEn: HelpTexts = {
         "Open an exercise for instructions, common mistakes and the muscle image.",
         "With “Create custom exercise” you add your own exercises, also with a video link.",
         "In every exercise you can upload your own technique video and set alternatives (see “Your own exercise videos and alternatives”).",
+      ],
+    },
+    "lauftraining-kunden": {
+      title: "Your clients' running",
+      summary: "Give clients a running plan from 5K to marathon and see runs, weekly distance, personal bests and GPX routes.",
+      steps: [
+        "Open the client file and click “Running” at the top.",
+        "Without a plan, click “Start a running plan”: choose goal, level, race day, training days and optionally a goal time, then “Save plan”.",
+        "The sessions appear in your client's app right away – with target paces if a goal time is set.",
+        "The overview shows which sessions are done or missed, weekly distance, personal bests and the race prediction.",
+        "Click a run for map, elevation profile and kilometre splits (with GPX import).",
+      ],
+      tips: [
+        "Change or end the plan: “View whole plan” › “Adjust plan”. Logged runs are kept.",
+        "You can still plan single cardio sessions under “Activities” in the client file.",
       ],
     },
     "eigene-uebungsvideos": {

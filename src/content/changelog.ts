@@ -10,6 +10,12 @@ import type { Locale } from "@/i18n/config";
 export interface Release { date: string; title: string; items: string[] }
 
 const de: Release[] = [
+  { date: "2026-12-15", title: "Lauftraining bis zum Marathon", items: [
+    "Laufpläne für 5 km, 10 km, Halbmarathon und Marathon: Ziel, Wettkampftag und Trainingstage wählen – mit Zieltempos aus deiner Zielzeit.",
+    "Läufe mit Distanz, Zeit, Pace und Puls eintragen; Wochenkilometer, Bestzeiten und Wettkampfprognose auf einen Blick.",
+    "GPX-Import aus Strava, Garmin oder deiner Uhr: Strecke auf der Karte (OpenStreetMap), Höhenprofil und Kilometer-Splits. Start und Ziel werden auf Wunsch ausgeblendet.",
+    "Coaches legen Laufpläne in der Kundenakte an und sehen alle Läufe ihrer Kunden.",
+  ] },
   { date: "2026-12-15", title: "Anmelden mit Face ID", items: [
     "Melde dich ohne Passwort an: mit Face ID, Touch ID, Fingerabdruck oder Windows Hello.",
     "Einmal in den Einstellungen unter „Passkeys“ einrichten, dann auf der Anmeldeseite „Mit Face ID / Passkey anmelden“ tippen.",
@@ -103,6 +109,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-15", title: "Running up to the marathon", items: [
+    "Running plans for 5K, 10K, half marathon and marathon: choose goal, race day and training days – with target paces from your goal time.",
+    "Log runs with distance, time, pace and heart rate; weekly distance, personal bests and race prediction at a glance.",
+    "GPX import from Strava, Garmin or your watch: route on the map (OpenStreetMap), elevation profile and kilometre splits. Start and finish can be hidden.",
+    "Coaches create running plans in the client file and see all their clients' runs.",
+  ] },
   { date: "2026-12-15", title: "Sign in with Face ID", items: [
     "Sign in without a password: with Face ID, Touch ID, fingerprint or Windows Hello.",
     "Set it up once in your settings under “Passkeys”, then tap “Sign in with Face ID / passkey” on the sign-in page.",
@@ -196,6 +208,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-15", title: "Maratona kadar koşu", items: [
+    "5 km, 10 km, yarı maraton ve maraton için koşu planları: hedefi, yarış gününü ve antrenman günlerini seç – hedef sürenden hesaplanan tempolarla.",
+    "Mesafe, süre, tempo ve nabızla koşu ekle; haftalık kilometre, kişisel rekorlar ve yarış tahmini bir bakışta.",
+    "Strava, Garmin veya saatinden GPX içe aktarma: haritada rota (OpenStreetMap), yükseklik profili ve kilometre splitleri. Başlangıç ve bitiş istenirse gizlenir.",
+    "Koçlar danışan dosyasında koşu planı oluşturur ve danışanlarının tüm koşularını görür.",
+  ] },
   { date: "2026-12-15", title: "Face ID ile giriş", items: [
     "Şifresiz giriş yap: Face ID, Touch ID, parmak izi veya Windows Hello ile.",
     "Ayarlarda „Passkey'ler“ altında bir kez kur, sonra giriş sayfasında „Face ID / passkey ile giriş yap“a dokun.",

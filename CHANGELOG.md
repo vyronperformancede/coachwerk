@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Lauftraining bis Marathon (2026-12-15)
+
+### Neu
+- Laufpläne 5 km (8 Wochen), 10 km (10), Halbmarathon (12), Marathon (16) in zwei Stufen; Einheiten (locker, lang, Tempo, Intervalle, Regeneration, Wettkampf) werden aus Vorlage, Wettkampftag und 3–5 Trainingstagen berechnet (`src/lib/running/plans.ts`), mit Entlastungswochen und Tapering. Zieltempos aus Zielzeit oder Prognose (Riegel)
+- Seite „Laufen“ (`/kunde/laufen`) für Kunden und Selbst-Tracker: Planwoche mit Status, Wochenkilometer (12 Wochen), Bestzeiten (1 km bis Marathon), Wettkampfprognose, Laufliste; Lauf eintragen mit Pace-Vorschau und Zuordnung zur Planeinheit
+- GPX-Import im Browser (Datei verlässt das Gerät nicht): Distanz, Bewegungszeit, Höhenmeter, Puls, km-Splits, schnellste Abschnitte; Karte mit Leaflet/OpenStreetMap (CSP `img-src tile.openstreetmap.org`), Höhenprofil, Start/Ziel standardmäßig um 200 m gekürzt
+- Coach: „Lauftraining“ in der Kundenakte (`/app/kunden/<id>/laufen`), Plan anlegen/ändern mit `training.manage`
+- Migration `20261215000200_running`: `running_plans`, `activity_tracks`, Laufspalten an `activities` (Rollen-Schutz erweitert), RLS-, Unit- und E2E-Tests
+- Startseite, /funktionen, /preise-Texte, Hilfe-Center (3 Anleitungen), Neuerungen, Funktionsvideos de/en/tr
+
 ## [Unreleased] – Anmeldung mit Face ID per Passkey (2026-12-15)
 
 ### Neu

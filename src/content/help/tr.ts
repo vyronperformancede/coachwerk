@@ -134,6 +134,39 @@ export const helpTr: HelpTexts = {
         "Zamanlayıcı çalışırken ekran açık kalır. Sesli sinyalleri hoparlör simgesiyle kapatabilirsin.",
       ],
     },
+    "laufplan": {
+      title: "Koşu planı: 5 km'den maratona",
+      summary: "Hedefini ve antrenman günlerini seç – plan yarış gününe kadar haftadan haftaya artar.",
+      steps: [
+        "Menüde „Koşu“yu aç (veya „Antrenman“ altında „Koşu antrenmanı“) ve „Koşu planı başlat“a dokun.",
+        "Hedefini seç – 5 km (8 hafta), 10 km (10), yarı maraton (12) veya maraton (16) – ve seviyeni belirle.",
+        "Yarış gününü gir. Plan bu günden geriye doğru, dinlenme haftaları ve yarış öncesi azaltma ile hesaplanır.",
+        "3 ile 5 antrenman günü ve uzun koşu gününü seç. İsteğe bağlı: hedef süre – böylece her antrenman için uygun tempoları görürsün.",
+        "Genel bakışta hafif koşular, tempo koşuları, intervaller ve uzun koşu ile güncel haftayı görürsün. Koştuktan sonra antrenmanda „Ekle“ye dokun.",
+        "Altında son 12 haftanın haftalık kilometresi, kişisel rekorların (1 km'den maratona) ve yarış tahmini yer alır.",
+      ],
+      tips: [
+        "Hedef süre yoksa, en az 3 km'lik bir koşu eklediğin anda temponları tahmininden hesaplarız.",
+        "Bir koçun varsa planı o da oluşturabilir veya düzenleyebilir.",
+        "Planlar genel şablonlardır. Yalnızca kendini sağlıklı hissettiğinde artır.",
+      ],
+    },
+    "lauf-gpx-import": {
+      title: "Koşu ekle ve GPX içe aktar",
+      summary: "Koşuları elle ekle veya Strava, Garmin ya da saatinden bir GPX dosyası yükle – harita, yükseklik profili ve kilometre splitleri ile.",
+      steps: [
+        "„Koşu“yu aç ve „Koşu ekle“ veya „GPX içe aktar“a dokun.",
+        "GPX için: Koşuyu uygulamandan dışa aktar (ör. Strava: aktivite › „GPX dışa aktar“, Garmin Connect: dişli › „GPX olarak dışa aktar“) ve dosyayı seç.",
+        "Mesafe, süre, nabız, irtifa ve tarih otomatik doldurulur. Değerleri kontrol et, gerekirse koşu planından uygun antrenmanı seç.",
+        "Haritada başlangıç ve bitişin ne kadarının gizleneceğini seç (önerilen: 200 m) ve „Koşuyu kaydet“e dokun.",
+        "Koşu görünümünde rotayı haritada, yükseklik profilini ve her kilometrenin temposunu görürsün.",
+      ],
+      tips: [
+        "GPX dosyası cihazında kalır. Yalnızca analiz ve sadeleştirilmiş bir rota kaydedilir.",
+        "GPX olmadan mesafe ve süreyi (ör. 25:30 veya 1:52:10) kendin girersin – tempo hemen hesaplanır.",
+        "Harita OpenStreetMap'ten gelir.",
+      ],
+    },
     "verlauf-und-rekorde": {
       title: "Geçmiş ve rekorlar",
       summary: "Burada tüm eski antrenmanlarını ve en iyi sonuçlarını görürsün.",
@@ -739,6 +772,21 @@ export const helpTr: HelpTexts = {
         "Uygulama, sık yapılan hatalar ve kas görseli için bir egzersizi aç.",
         "„Kendi egzersizini oluştur“ ile video bağlantısıyla birlikte kendi egzersizlerini eklersin.",
         "Her egzersize kendi teknik videonu yükleyebilir ve alternatifler belirleyebilirsin (bkz. „Kendi egzersiz videoların ve alternatifler“).",
+      ],
+    },
+    "lauftraining-kunden": {
+      title: "Danışanlarının koşu antrenmanı",
+      summary: "Danışanlarına 5 km'den maratona koşu planı ver; koşuları, haftalık kilometreyi, kişisel rekorları ve GPX rotalarını gör.",
+      steps: [
+        "Danışan dosyasını aç ve üstte „Koşu antrenmanı“na tıkla.",
+        "Plan yoksa „Koşu planı başlat“a tıkla: hedef, seviye, yarış günü, antrenman günleri ve isteğe bağlı hedef süreyi seç, sonra „Planı kaydet“.",
+        "Antrenmanlar danışanının uygulamasında hemen görünür – hedef süre girildiyse hedef tempolarla.",
+        "Genel bakışta tamamlanan veya kaçırılan antrenmanları, haftalık kilometreyi, kişisel rekorları ve yarış tahminini görürsün.",
+        "Harita, yükseklik profili ve kilometre splitleri için bir koşuya tıkla (GPX içe aktarmada).",
+      ],
+      tips: [
+        "Planı değiştir veya bitir: „Tüm planı gör“ › „Planı düzenle“. Eklenen koşular kalır.",
+        "Tek tek kardiyo antrenmanlarını danışan dosyasında „Aktiviteler“ altında planlamaya devam edebilirsin.",
       ],
     },
     "eigene-uebungsvideos": {

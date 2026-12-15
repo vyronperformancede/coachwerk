@@ -19,7 +19,7 @@ const LOOP = [
   [48.17420, 11.56270], [48.17180, 11.56200], [48.16970, 11.55960], [48.16850, 11.55560], [48.16900, 11.55120],
   [48.16990, 11.54800], [48.17160, 11.54560], [48.17360, 11.54480],
 ];
-const HILL = { lat: 48.16935, lng: 11.55290, height: 48, radius: 230 };
+const HILL = { lat: 48.16935, lng: 11.55290, height: 40, radius: 380 };
 
 function catmull(p0, p1, p2, p3, t) {
   const t2 = t * t, t3 = t2 * t;
@@ -38,7 +38,7 @@ function loopPoints() {
   }
   return out;
 }
-const LOOP_PTS = loopPoints();
+const LOOP_PTS = loopPoints().map(([lat, lng]) => [48.1728 + (lat - 48.1730) * 0.8 - 0.0006, 11.5525 + (lng - 11.5525) * 0.85]);
 
 /** Deterministischer Zufall (gleiche Daten bei jedem Lauf des Skripts). */
 function rng(seed) {
@@ -157,6 +157,13 @@ export async function seedRunning(admin, { org, clientId, userId, planBy = userI
   must(await admin.from("activities").insert(rows), "Läufe");
   if (tracks.length) must(await admin.from("activity_tracks").insert(tracks), "Strecken");
   return { planId, runs: rows.length, gpxRuns: tracks.length, sessions };
+}
+
+/** Name des Wettkampfs in der Sprache der Aufnahme. */
+export async function localizeRunning(admin, locale) {
+  for (const [, name] of Object.entries(RACE_NAMES)) {
+    await admin.from("running_plans").update({ race_name: RACE_NAMES[locale] ?? RACE_NAMES.de }).eq("race_name", name);
+  }
 }
 
 // Direkt aufgerufen: Beispiel-GPX schreiben (z. B. für E2E-Tests und Funktionsvideos)
