@@ -7,6 +7,7 @@ import { trBizTools } from "./biz/tr";
 import { trAchievements } from "./achievements/tr";
 import { trNavMenu } from "./nav-menu/tr";
 import { trTrainingTools } from "./training-tools/tr";
+import { trRunning } from "./running/tr";
 import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
 import { trDemo } from "./demo/tr";
@@ -23,6 +24,7 @@ export const tr: Messages = {
   achievements: trAchievements,
   navMenu: trNavMenu,
   trainingTools: trTrainingTools,
+  running: trRunning,
   loyalty: trLoyalty,
   nutriGoals: trNutriGoals,
   demo: trDemo,
@@ -165,7 +167,7 @@ export const tr: Messages = {
     roadmap: "Yol haritası",
     feedback: "Geri bildirim",
     dashboard: "Panel", clients: "Danışanlar", leads: "Potansiyel danışanlar", contracts: "Sözleşmeler", contract: "Sözleşme", training: "Antrenman", nutrition: "Beslenme",
-    checkins: "Check-in'ler", habits: "Alışkanlıklar", activities: "Kardiyo", progress: "İlerleme", messages: "Mesajlar", calendar: "Takvim", tasks: "Görevler",
+    checkins: "Check-in'ler", habits: "Alışkanlıklar", activities: "Kardiyo", running: "Koşu", progress: "İlerleme", messages: "Mesajlar", calendar: "Takvim", tasks: "Görevler",
     documents: "Belgeler",
     library: "Kütüphane", exercises: "Egzersizler", workout: "Antrenman", payments: "Ödemeler", automations: "Otomasyonlar", reports: "Raporlar", privacyRequests: "Gizlilik", support: "Destek", mainNav: "Ana gezinme", team: "Ekip",
     live: "Canlı antrenman", website: "Web sitesi", courses: "Kurslar ve programlar", studio: "Stüdyo ve giriş", labValues: "Laboratuvar değerleri", cycle: "Döngü",
@@ -3123,6 +3125,9 @@ export const tr: Messages = {
     coachingPackages: "Koçluk paketleri",
     coachRequest: "Koç talebi",
     cardio: "Kardiyo",
+    running: "Koşu",
+    runningPlan: "Koşu planı",
+    run: "Koşu",
     libraryItem: "Kütüphane öğesi",
     library: "Kütüphane",
     reviews: "Değerlendirmeler",

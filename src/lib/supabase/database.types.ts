@@ -39,14 +39,14 @@ export type Database = {
                   ]
                 },"activities": {
                   Row: {
-                    "activity_type": string,"avg_heart_rate": number | null,"client_id": string,"coach_note": string | null,"created_at": string,"created_by": string | null,"custom_type": string | null,"distance_km": number | null,"duration_min": number | null,"id": string,"notes": string | null,"organization_id": string,"performed_on": string | null,"planned_by": string | null,"planned_date": string | null,"rpe": number | null,"status": string,"steps": number | null,"target_distance_km": number | null,"target_duration_min": number | null,"updated_at": string
+                    "activity_type": string,"avg_heart_rate": number | null,"best_efforts": Json | null,"client_id": string,"coach_note": string | null,"created_at": string,"created_by": string | null,"custom_type": string | null,"distance_km": number | null,"duration_min": number | null,"duration_s": number | null,"elevation_gain_m": number | null,"id": string,"max_heart_rate": number | null,"notes": string | null,"organization_id": string,"performed_on": string | null,"plan_session": string | null,"planned_by": string | null,"planned_date": string | null,"rpe": number | null,"run_kind": string | null,"running_plan_id": string | null,"source": string,"status": string,"steps": number | null,"target_distance_km": number | null,"target_duration_min": number | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "activity_type": string,"avg_heart_rate"?: number | null,"client_id": string,"coach_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_type"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"id": string,"notes"?: string | null,"organization_id": string,"performed_on"?: string | null,"planned_by"?: string | null,"planned_date"?: string | null,"rpe"?: number | null,"status"?: string,"steps"?: number | null,"target_distance_km"?: number | null,"target_duration_min"?: number | null,"updated_at"?: string
+                    "activity_type": string,"avg_heart_rate"?: number | null,"best_efforts"?: Json | null,"client_id": string,"coach_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_type"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"duration_s"?: number | null,"elevation_gain_m"?: number | null,"id": string,"max_heart_rate"?: number | null,"notes"?: string | null,"organization_id": string,"performed_on"?: string | null,"plan_session"?: string | null,"planned_by"?: string | null,"planned_date"?: string | null,"rpe"?: number | null,"run_kind"?: string | null,"running_plan_id"?: string | null,"source"?: string,"status"?: string,"steps"?: number | null,"target_distance_km"?: number | null,"target_duration_min"?: number | null,"updated_at"?: string
                   }
                   Update: {
-                    "activity_type"?: string,"avg_heart_rate"?: number | null,"client_id"?: string,"coach_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_type"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"id"?: string,"notes"?: string | null,"organization_id"?: string,"performed_on"?: string | null,"planned_by"?: string | null,"planned_date"?: string | null,"rpe"?: number | null,"status"?: string,"steps"?: number | null,"target_distance_km"?: number | null,"target_duration_min"?: number | null,"updated_at"?: string
+                    "activity_type"?: string,"avg_heart_rate"?: number | null,"best_efforts"?: Json | null,"client_id"?: string,"coach_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_type"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"duration_s"?: number | null,"elevation_gain_m"?: number | null,"id"?: string,"max_heart_rate"?: number | null,"notes"?: string | null,"organization_id"?: string,"performed_on"?: string | null,"plan_session"?: string | null,"planned_by"?: string | null,"planned_date"?: string | null,"rpe"?: number | null,"run_kind"?: string | null,"running_plan_id"?: string | null,"source"?: string,"status"?: string,"steps"?: number | null,"target_distance_km"?: number | null,"target_duration_min"?: number | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -57,6 +57,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "activities_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "activities_running_plan_id_fkey"
+      columns: ["running_plan_id"]
+isOneToOne: false
+      referencedRelation: "running_plans"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"activity_tracks": {
+                  Row: {
+                    "activity_id": string,"client_id": string,"created_at": string,"organization_id": string,"privacy_trim_m": number,"profile": Json | null,"splits": Json | null,"track": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activity_id": string,"client_id": string,"created_at"?: string,"organization_id": string,"privacy_trim_m"?: number,"profile"?: Json | null,"splits"?: Json | null,"track": NonNullable<Json>
+                  }
+                  Update: {
+                    "activity_id"?: string,"client_id"?: string,"created_at"?: string,"organization_id"?: string,"privacy_trim_m"?: number,"profile"?: Json | null,"splits"?: Json | null,"track"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "activity_tracks_activity_id_fkey"
+      columns: ["activity_id"]
+isOneToOne: true
+      referencedRelation: "activities"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "activity_tracks_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "activity_tracks_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
@@ -4419,6 +4457,32 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "permissions"
       referencedColumns: ["key"]
+    }
+                  ]
+                },"running_plans": {
+                  Row: {
+                    "client_id": string,"created_at": string,"created_by": string | null,"days": (number)[],"goal_time_s": number | null,"id": string,"level": string,"long_day": number,"organization_id": string,"race": string,"race_date": string,"race_name": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"created_by"?: string | null,"days": (number)[],"goal_time_s"?: number | null,"id": string,"level": string,"long_day": number,"organization_id": string,"race": string,"race_date": string,"race_name"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"created_by"?: string | null,"days"?: (number)[],"goal_time_s"?: number | null,"id"?: string,"level"?: string,"long_day"?: number,"organization_id"?: string,"race"?: string,"race_date"?: string,"race_name"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "running_plans_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "running_plans_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
     }
                   ]
                 },"saved_meals": {

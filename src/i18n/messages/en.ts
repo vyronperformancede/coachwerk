@@ -7,6 +7,7 @@ import { enBizTools } from "./biz/en";
 import { enAchievements } from "./achievements/en";
 import { enNavMenu } from "./nav-menu/en";
 import { enTrainingTools } from "./training-tools/en";
+import { enRunning } from "./running/en";
 import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
 import { enDemo } from "./demo/en";
@@ -19,6 +20,7 @@ export const en: Messages = {
   achievements: enAchievements,
   navMenu: enNavMenu,
   trainingTools: enTrainingTools,
+  running: enRunning,
   loyalty: enLoyalty,
   nutriGoals: enNutriGoals,
   demo: enDemo,
@@ -161,7 +163,7 @@ export const en: Messages = {
     roadmap: "Roadmap",
     feedback: "Feedback",
     dashboard: "Dashboard", clients: "Clients", leads: "Leads", contracts: "Contracts", contract: "Contract", training: "Training", nutrition: "Nutrition",
-    checkins: "Check-ins", habits: "Habits", activities: "Cardio", progress: "Progress", messages: "Messages", calendar: "Calendar", tasks: "Tasks",
+    checkins: "Check-ins", habits: "Habits", activities: "Cardio", running: "Running", progress: "Progress", messages: "Messages", calendar: "Calendar", tasks: "Tasks",
     documents: "Documents",
     library: "Library", exercises: "Exercises", workout: "Workout", payments: "Payments", automations: "Automations", reports: "Reports", privacyRequests: "Privacy", support: "Support", mainNav: "Main navigation", team: "Team",
     live: "Live training", website: "Website", courses: "Courses & programs", studio: "Studio & check-in", labValues: "Lab values", cycle: "Cycle",
@@ -3119,6 +3121,9 @@ export const en: Messages = {
     coachingPackages: "Coaching packages",
     coachRequest: "Coach request",
     cardio: "Cardio",
+    running: "Running",
+    runningPlan: "Running plan",
+    run: "Run",
     libraryItem: "Library item",
     library: "Library",
     reviews: "Reviews",

@@ -9,6 +9,7 @@ import { deBizTools } from "./biz/de";
 import { deAchievements } from "./achievements/de";
 import { deNavMenu } from "./nav-menu/de";
 import { deTrainingTools } from "./training-tools/de";
+import { deRunning } from "./running/de";
 import { deLoyalty } from "./loyalty/de";
 import { deNutriGoals } from "./nutrition-goals/de";
 import { deDemo } from "./demo/de";
@@ -21,6 +22,7 @@ export const de = {
   achievements: deAchievements,
   navMenu: deNavMenu,
   trainingTools: deTrainingTools,
+  running: deRunning,
   loyalty: deLoyalty,
   nutriGoals: deNutriGoals,
   demo: deDemo,
@@ -240,6 +242,7 @@ export const de = {
     checkins: "Check-ins",
     habits: "Gewohnheiten",
     activities: "Cardio",
+    running: "Laufen",
     progress: "Fortschritt",
     messages: "Nachrichten",
     calendar: "Kalender",
@@ -3568,6 +3571,9 @@ export const de = {
     coachingPackages: "Coaching-Pakete",
     coachRequest: "Coach-Anfrage",
     cardio: "Cardio",
+    running: "Laufen",
+    runningPlan: "Laufplan",
+    run: "Lauf",
     libraryItem: "Bibliothekseintrag",
     library: "Bibliothek",
     reviews: "Bewertungen",

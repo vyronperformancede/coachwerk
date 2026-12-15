@@ -111,6 +111,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         {permissions.has("progress.view") && <ButtonLink href={`/app/kunden/${client.id}/fortschritt`} variant="secondary">{t("progress.open")}</ButtonLink>}
         {permissions.has("progress.view") && features.has("reports") && <ButtonLink href={`/app/kunden/${client.id}/bericht`} variant="secondary">{t("reports.client.link")}</ButtonLink>}
         <ButtonLink href={`/app/kunden/${client.id}/roadmap`} variant="secondary">{t("nav.roadmap")}</ButtonLink>
+        {permissions.has("progress.view") && <ButtonLink href={`/app/kunden/${client.id}/laufen`} variant="secondary">{t("running.open")}</ButtonLink>}
         {permissions.has("progress.view") && <ButtonLink href={`/app/berichte/neu?kunde=${client.id}`} variant="secondary">{t("weeklyReports.new")}</ButtonLink>}
         {(permissions.has("training.manage") || permissions.has("progress.view")) && <ButtonLink href={`/app/kunden/${client.id}/assessments`} variant="secondary">{t("nav.assessments")}</ButtonLink>}
         {permissions.has("training.manage") && <ButtonLink href={`/app/videoanalyse/neu?kunde=${client.id}`} variant="secondary">{t("videoAnalysis.new")}</ButtonLink>}
