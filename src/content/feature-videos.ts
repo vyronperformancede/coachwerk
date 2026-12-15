@@ -4,18 +4,18 @@
  * aus marketing.features (Coach) bzw. marketing.featuresSelf (Selbst-Tracker) ist.
  */
 export const FEATURE_VIDEOS = new Set([
-  "coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-checkins", "coach-progress",
+  "coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits", "coach-checkins", "coach-progress",
   "coach-nutrition", "coach-mealPhotos", "coach-nutritionGoals", "coach-booking", "coach-invoiceExport", "coach-dictation",
   "coach-privacy", "coach-communication", "coach-loyalty", "coach-menu",
-  "self-training", "self-trainingTools", "self-running", "self-photos", "self-progress", "self-habits", "self-achievements", "self-yearReview",
+  "self-training", "self-trainingTools", "self-running", "self-circuits", "self-photos", "self-progress", "self-habits", "self-achievements", "self-yearReview",
   "self-dailyCheck", "self-nutrition", "self-mealPhotos", "self-nutritionGoals", "self-coachFinder", "self-passkey",
 ]);
 
 /** Zuordnung der Videos zu den Coach-Bereichen der Seite /funktionen (site.features.groups.<bereich>); Selbst-Tracker-Videos zeigt der Weg „Für Selbst-Tracker“ je Funktion. */
 export const FEATURE_GROUP_VIDEOS: Record<string, readonly string[]> = {
   clients: ["coach-clients", "coach-menu"],
-  training: ["coach-training", "coach-templates", "coach-exerciseVideos", "coach-running"],
-  tracker: ["self-training", "self-trainingTools", "self-running"],
+  training: ["coach-training", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits"],
+  tracker: ["self-training", "self-trainingTools", "self-circuits", "self-running"],
   nutrition: ["coach-nutrition", "coach-mealPhotos", "coach-nutritionGoals"],
   checkins: ["coach-checkins", "coach-dictation"],
   progress: ["coach-progress", "self-photos", "self-achievements", "self-yearReview"],

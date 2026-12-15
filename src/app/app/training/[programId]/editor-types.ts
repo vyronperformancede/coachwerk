@@ -1,4 +1,5 @@
 import type { ProgramStructure, SetType } from "@/lib/validation/training";
+import type { CircuitConfig } from "@/lib/workout/circuit";
 
 export interface EditorExercise {
   key: string;
@@ -27,6 +28,8 @@ export interface EditorDay {
   name: string;
   is_rest: boolean;
   notes: string;
+  /** Zirkel (AMRAP/EMOM/klassisch) je Übungsgruppe; Mitglieder = Übungen mit gleichem group_key */
+  circuits: CircuitConfig[];
   exercises: EditorExercise[];
 }
 
@@ -37,6 +40,10 @@ export interface EditorWeek {
   is_deload: boolean;
   days: EditorDay[];
 }
+
+/** Zirkel, zu dem eine Übung gehört (über den Gruppen-Schlüssel). */
+export const circuitOf = (d: Pick<EditorDay, "circuits">, e: Pick<EditorExercise, "group_key">) =>
+  e.group_key ? d.circuits.find((c) => c.key === e.group_key) ?? null : null;
 
 export const newKey = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : Math.random().toString(36).slice(2));
 
@@ -53,14 +60,16 @@ export function toStructure(weeks: EditorWeek[]): ProgramStructure {
         name: d.name || null,
         is_rest: d.is_rest,
         notes: d.notes || null,
+        // Nur Zirkel mit mindestens einer Übung speichern
+        circuits: d.is_rest ? [] : d.circuits.filter((c) => d.exercises.some((e) => e.group_key === c.key)),
         exercises: d.is_rest
           ? []
           : d.exercises.map((e) => ({
               exercise_id: e.exercise_id,
               group_key: e.group_key || null,
               set_type: e.set_type,
-              warmup_sets: e.warmup_sets,
-              sets: e.sets,
+              warmup_sets: circuitOf(d, e) ? 0 : e.warmup_sets,
+              sets: circuitOf(d, e) ? Math.min(20, circuitOf(d, e)!.rounds) : e.sets,
               reps_min: e.reps_min,
               reps_max: e.reps_max,
               weight_kg: e.weight_kg,
@@ -77,7 +86,7 @@ export function toStructure(weeks: EditorWeek[]): ProgramStructure {
 }
 
 export function cloneDay(d: EditorDay, day_index = d.day_index): EditorDay {
-  return { ...d, key: newKey(), day_index, exercises: d.exercises.map((e) => ({ ...e, key: newKey() })) };
+  return { ...d, key: newKey(), day_index, circuits: d.circuits.map((c) => ({ ...c })), exercises: d.exercises.map((e) => ({ ...e, key: newKey() })) };
 }
 
 export function cloneWeek(w: EditorWeek): EditorWeek {

@@ -138,6 +138,23 @@ export const helpDe: HelpTexts = {
         "Der Bildschirm bleibt an, solange der Timer läuft. Signaltöne kannst du mit dem Lautsprecher-Symbol ausschalten.",
       ],
     },
+    "zirkeltraining": {
+      title: "Zirkeltraining mit AMRAP und EMOM",
+      summary: "Die App führt dich Runde für Runde durch deinen Zirkel – mit Timer, Signaltönen und Vibration.",
+      steps: [
+        "Hat dein Coach einen Zirkel geplant, siehst du im Training oben eine goldene Karte „Zirkel A“. Tippe auf „Zirkel starten“.",
+        "Ohne Plan: Öffne „Training“ und starte unter „Zirkel-Vorlagen“ einen fertigen Zirkel – oder starte ein freies Training, füge Übungen hinzu und tippe auf „Zirkel bilden“.",
+        "Beim Bilden wählst du die Übungen und die Art: Zirkel (feste Runden mit Pausen), AMRAP (so viele Runden wie möglich im Zeitlimit) oder EMOM (jede Minute eine Übung).",
+        "Oben steht groß „Runde 1 von 3“ und die aktuelle Übung. Bei Wiederholungen tippst du auf „Erledigt“, bei Zeitvorgaben läuft die Zeit von selbst ab.",
+        "Danach startet die Pause automatisch. Die letzten drei Sekunden piepen, beim Wechsel vibriert das Handy. Pausen kannst du überspringen.",
+        "Am Ende siehst du Gesamtzeit, geschaffte Runden und Rundenzeiten. Gewicht und Wiederholungen jeder Runde stehen als Sätze in der Liste und lassen sich anpassen.",
+      ],
+      tips: [
+        "AMRAP: Die Uhr läuft weiter, auch wenn du kurz verschnaufst. Gezählt werden Runden und Übungen der angefangenen Runde.",
+        "EMOM: Bist du vor Ablauf des Intervalls fertig, tippe auf „Erledigt“ – die Restzeit ist Pause.",
+        "Du kannst den Zirkel pausieren, das Fenster schließen und später fortsetzen. Der Ablauf bleibt gespeichert, auch offline.",
+      ],
+    },
     "laufplan": {
       title: "Laufplan: 5 km bis Marathon",
       summary: "Wähle dein Ziel und deine Trainingstage – der Plan steigert sich Woche für Woche bis zum Wettkampftag.",
@@ -777,6 +794,22 @@ export const helpDe: HelpTexts = {
         "Öffne eine Übung für Ausführung, typische Fehler und das Muskelbild.",
         "Mit „Eigene Übung anlegen“ ergänzt du eigene Übungen, auch mit Video-Link.",
         "In jeder Übung lädst du ein eigenes Technik-Video hoch und legst Alternativen fest (siehe „Eigene Übungsvideos und Alternativen“).",
+      ],
+    },
+    "zirkel-im-plan": {
+      title: "Zirkel, AMRAP und EMOM im Trainingsplan",
+      summary: "Fasse Übungen eines Tages zu einem Zirkel zusammen und sieh die Ergebnisse deiner Kunden in der Kundenakte.",
+      steps: [
+        "Öffne unter „Training“ einen Plan im Entwurf und füge dem Tag die Übungen hinzu.",
+        "Klicke unter den Übungen auf „Zirkel anlegen“. Alle Übungen ohne Gruppe kommen direkt in den Zirkel, mit den Häkchen änderst du die Auswahl.",
+        "Wähle die Art: Zirkel (Runden, Pause zwischen Übungen und nach jeder Runde), AMRAP (Zeitlimit in Minuten) oder EMOM (Intervall in Sekunden und Runden).",
+        "Pro Übung legst du Wiederholungen und Gewicht fest. Trägst du eine Zeit ein (z. B. 40 s), läuft die Übung beim Kunden automatisch nach Zeit ab.",
+        "Unter dem Zirkel siehst du die ungefähre Dauer. Plan veröffentlichen und zuweisen wie gewohnt.",
+        "Ergebnisse siehst du in der Kundenakte unter „Letzte Trainings“: geschaffte Runden, Gesamtzeit und Rundenzeiten.",
+      ],
+      tips: [
+        "In der Vorlagen-Bibliothek findest du vier fertige Zirkel-Pläne: Ganzkörper zu Hause, AMRAP mit Kettlebell, EMOM Athletik und Studio-Zirkel an Maschinen.",
+        "Kunden können im freien Training auch selbst Zirkel bilden oder die Zirkel-Vorlagen starten.",
       ],
     },
     "lauftraining-kunden": {

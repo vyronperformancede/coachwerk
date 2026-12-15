@@ -134,6 +134,23 @@ export const helpEn: HelpTexts = {
         "The screen stays on while the timer runs. Turn off the beeps with the speaker icon.",
       ],
     },
+    "zirkeltraining": {
+      title: "Circuit training with AMRAP and EMOM",
+      summary: "The app guides you through your circuit round by round – with a timer, beeps and vibration.",
+      steps: [
+        "If your coach planned a circuit, you see a gold “Circuit A” card at the top of your workout. Tap “Start circuit”.",
+        "Without a plan: open “Training” and start a ready-made circuit under “Circuit templates” – or start a free workout, add exercises and tap “Build circuit”.",
+        "When building, pick the exercises and the type: circuit (fixed rounds with rests), AMRAP (as many rounds as possible within a time cap) or EMOM (one exercise every minute).",
+        "At the top you see “Round 1 of 3” and the current exercise in large type. For reps you tap “Done”, timed exercises run down by themselves.",
+        "The rest then starts automatically. The last three seconds beep and your phone vibrates on every switch. You can skip rests.",
+        "At the end you see the total time, completed rounds and round times. Weight and reps for every round are listed as sets and can be adjusted.",
+      ],
+      tips: [
+        "AMRAP: the clock keeps running even when you catch your breath. Rounds and the exercises of the started round are counted.",
+        "EMOM: if you finish before the interval ends, tap “Done” – the time left is rest.",
+        "You can pause the circuit, close the window and resume later. Your progress stays saved, even offline.",
+      ],
+    },
     "laufplan": {
       title: "Running plan: 5K to marathon",
       summary: "Pick your goal and training days – the plan builds week by week up to race day.",
@@ -772,6 +789,22 @@ export const helpEn: HelpTexts = {
         "Open an exercise for instructions, common mistakes and the muscle image.",
         "With “Create custom exercise” you add your own exercises, also with a video link.",
         "In every exercise you can upload your own technique video and set alternatives (see “Your own exercise videos and alternatives”).",
+      ],
+    },
+    "zirkel-im-plan": {
+      title: "Circuits, AMRAP and EMOM in the training plan",
+      summary: "Group exercises of a day into a circuit and see your clients' results in the client file.",
+      steps: [
+        "Under “Training”, open a plan in draft and add the exercises to the day.",
+        "Below the exercises, click “Add circuit”. All exercises without a group go straight into the circuit, use the checkboxes to change the selection.",
+        "Choose the type: circuit (rounds, rest between exercises and after each round), AMRAP (time cap in minutes) or EMOM (interval in seconds and rounds).",
+        "Set reps and weight for each exercise. If you enter a time (e.g. 40 s), the exercise runs on time for your client automatically.",
+        "Below the circuit you see the approximate duration. Publish and assign the plan as usual.",
+        "You find the results in the client file under “Recent workouts”: completed rounds, total time and round times.",
+      ],
+      tips: [
+        "The template library has four ready-made circuit plans: full body at home, AMRAP with kettlebell, EMOM athletic and gym machine circuit.",
+        "Clients can also build their own circuits in a free workout or start the circuit templates.",
       ],
     },
     "lauftraining-kunden": {

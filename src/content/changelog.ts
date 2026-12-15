@@ -10,6 +10,12 @@ import type { Locale } from "@/i18n/config";
 export interface Release { date: string; title: string; items: string[] }
 
 const de: Release[] = [
+  { date: "2026-12-15", title: "Zirkeltraining mit AMRAP und EMOM", items: [
+    "Coaches fassen Übungen im Plan zu einem Zirkel zusammen: klassisch mit Runden und Pausen, AMRAP (so viele Runden wie möglich) oder EMOM (jede Minute eine Übung).",
+    "Im Training führt dich die App Runde für Runde: aktuelle und nächste Übung groß im Blick, Pausen starten automatisch, mit Signaltönen und Vibration.",
+    "Am Ende siehst du Gesamtzeit, geschaffte Runden und Rundenzeiten – dein Coach auch, direkt in der Kundenakte.",
+    "Selbst-Tracker bilden eigene Zirkel im freien Training oder starten eine der neuen Zirkel-Vorlagen.",
+  ] },
   { date: "2026-12-15", title: "Lauftraining bis zum Marathon", items: [
     "Laufpläne für 5 km, 10 km, Halbmarathon und Marathon: Ziel, Wettkampftag und Trainingstage wählen – mit Zieltempos aus deiner Zielzeit.",
     "Läufe mit Distanz, Zeit, Pace und Puls eintragen; Wochenkilometer, Bestzeiten und Wettkampfprognose auf einen Blick.",
@@ -109,6 +115,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-15", title: "Circuit training with AMRAP and EMOM", items: [
+    "Coaches group exercises in the plan into a circuit: classic with rounds and rests, AMRAP (as many rounds as possible) or EMOM (one exercise every minute).",
+    "During the workout the app guides you round by round: current and next exercise in large type, rests start automatically, with beeps and vibration.",
+    "At the end you see the total time, completed rounds and round times – and so does your coach, right in the client file.",
+    "Self-trackers build their own circuits in a free workout or start one of the new circuit templates.",
+  ] },
   { date: "2026-12-15", title: "Running up to the marathon", items: [
     "Running plans for 5K, 10K, half marathon and marathon: choose goal, race day and training days – with target paces from your goal time.",
     "Log runs with distance, time, pace and heart rate; weekly distance, personal bests and race prediction at a glance.",
@@ -208,6 +220,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-15", title: "AMRAP ve EMOM ile devre antrenmanı", items: [
+    "Koçlar plandaki egzersizleri bir devrede toplar: tur ve dinlenmeli klasik devre, AMRAP (mümkün olduğunca çok tur) veya EMOM (her dakika bir egzersiz).",
+    "Antrenman sırasında uygulama seni tur tur yönlendirir: güncel ve sıradaki egzersiz büyük gösterilir, dinlenmeler otomatik başlar, sesli sinyal ve titreşimle.",
+    "Sonunda toplam süreyi, tamamlanan turları ve tur sürelerini görürsün – koçun da doğrudan danışan dosyasında görür.",
+    "Kendi takibini yapanlar serbest antrenmanda kendi devrelerini oluşturur veya yeni devre şablonlarından birini başlatır.",
+  ] },
   { date: "2026-12-15", title: "Maratona kadar koşu", items: [
     "5 km, 10 km, yarı maraton ve maraton için koşu planları: hedefi, yarış gününü ve antrenman günlerini seç – hedef sürenden hesaplanan tempolarla.",
     "Mesafe, süre, tempo ve nabızla koşu ekle; haftalık kilometre, kişisel rekorlar ve yarış tahmini bir bakışta.",

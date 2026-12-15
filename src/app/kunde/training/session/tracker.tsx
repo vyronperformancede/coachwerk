@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Disc3, ExternalLink, Pause, PersonStanding, Play, Plus, Repeat, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff } from "lucide-react";
+import { Check, Disc3, ExternalLink, Pause, PersonStanding, Play, Plus, Repeat, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff, Workflow } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -15,8 +15,11 @@ import { getLocalSession, putLocalSession } from "@/lib/offline/workout-store";
 import { muscleImageUrl } from "@/lib/training/muscle-images";
 import {
   activeSeconds, applyRecords, formatDuration, recordsBroken, sessionStats,
-  type KnownRecords, type TrackerExercise, type TrackerSet, type TrackerState,
+  type KnownRecords, type TrackerCircuit, type TrackerExercise, type TrackerSet, type TrackerState,
 } from "@/lib/workout/tracker-model";
+import { circuitSummary, circuitTitle, nextCircuitKey, resultText, type CircuitConfig, type CircuitResult, type CircuitRun } from "@/lib/workout/circuit";
+import { CircuitRunner, type CircuitMark } from "@/components/training/circuit-runner";
+import { CircuitCreator } from "@/components/training/circuit-creator";
 import { IntervalTimer } from "@/components/training/interval-timer";
 import { PlateCalculator } from "@/components/training/plate-calculator";
 import { SwapSheet, type SwapVideo } from "@/components/training/swap-sheet";
@@ -62,6 +65,8 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   const [videoOpen, setVideoOpen] = useState<string | null>(null);
   const [swapKey, setSwapKey] = useState<string | null>(null);
   const [tool, setTool] = useState<"timer" | { plates: string } | null>(null);
+  const [circuitOpen, setCircuitOpen] = useState<string | null>(null);
+  const [creatingCircuit, setCreatingCircuit] = useState(false);
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const immediateRef = useRef(false);
   const lastPersisted = useRef(0);
@@ -182,6 +187,69 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
     setMusclesOpen((k) => (k === key ? null : k));
   };
 
+  /** Zirkel-Ablauf speichern und abgeschlossene Runden als Sätze abhaken (ein Satz je Runde). */
+  const commitCircuit = (key: string, run: CircuitRun | null, marks: CircuitMark[], result: CircuitResult | null) => {
+    mutate((st) => {
+      const members = st.exercises.filter((e) => e.group_key === key && !e.skipped);
+      const at = new Date().toISOString();
+      const exercises = st.exercises.map((e) => {
+        const idx = members.indexOf(e);
+        const mine = idx < 0 ? [] : marks.filter((m) => m.ex === idx);
+        if (!mine.length) return e;
+        let sets = [...e.sets];
+        for (const m of mine) {
+          const work = sets.filter((x) => x.set_type !== "warmup");
+          while (work.length <= m.round && sets.length < 30) {
+            const added = emptySet(work.at(-1) ?? sets.at(-1));
+            sets = [...sets, added];
+            work.push(added);
+          }
+          const target = work[m.round];
+          if (!target) continue;
+          sets = sets.map((x) => (x.id === target.id
+            ? { ...x, completed: true, completed_at: x.completed_at ?? at, duration_seconds: x.duration_seconds ?? e.work_seconds ?? null }
+            : x));
+        }
+        return { ...e, sets };
+      });
+      const circuits = (st.circuits ?? []).map((c) => (c.key === key
+        ? { ...c, run, result: run === null ? null : (result ?? c.result) }
+        : c));
+      return { ...st, exercises, circuits };
+    }, { immediate: !!result });
+  };
+
+  /** Zirkel aus Übungen des laufenden Trainings bilden: ein Satz je Runde, Arbeitszeit optional. */
+  const createCircuit = (config: Omit<CircuitConfig, "key">, keys: string[], workSeconds: number | null) => {
+    mutate((st) => {
+      const key = nextCircuitKey([...(st.circuits ?? []).map((c) => c.key), ...st.exercises.map((e) => e.group_key).filter(Boolean)]);
+      const rounds = config.mode === "amrap" ? 1 : config.rounds;
+      const deleted: string[] = [];
+      const exercises = st.exercises.map((e) => {
+        if (!keys.includes(e.key)) return e;
+        const done = e.sets.filter((x) => x.completed);
+        const open = e.sets.filter((x) => !x.completed && x.set_type !== "warmup");
+        let sets = [...done, ...open].slice(0, Math.max(rounds, done.length));
+        while (sets.length < rounds) sets = [...sets, emptySet(sets.at(-1) ?? e.sets.at(-1))];
+        deleted.push(...e.sets.filter((x) => !sets.includes(x)).map((x) => x.id));
+        const timeOnly = !e.measure.includes("reps");
+        return { ...e, group_key: key, sets, work_seconds: workSeconds ?? (timeOnly ? (e.sets.find((x) => x.duration_seconds)?.duration_seconds ?? null) : null) };
+      });
+      const circuit: TrackerCircuit = { ...config, key, run: null, result: null };
+      return { ...st, exercises, deletedSetIds: [...st.deletedSetIds, ...deleted], circuits: [...(st.circuits ?? []), circuit] };
+    });
+    setCreatingCircuit(false);
+  };
+
+  const dissolveCircuit = (key: string) => {
+    mutate((st) => ({
+      ...st,
+      circuits: (st.circuits ?? []).filter((c) => c.key !== key),
+      exercises: st.exercises.map((e) => (e.group_key === key ? { ...e, group_key: "", work_seconds: null } : e)),
+    }));
+    setCircuitOpen(null);
+  };
+
   if (missing) {
     return (
       <div className="mx-auto max-w-xl space-y-4">
@@ -208,6 +276,12 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
           <Stat label={t("workout.totalReps")} value={stats.reps} />
           <Stat label={t("workout.volume")} value={`${stats.volume} kg`} />
         </Card>
+        {(state.circuits ?? []).filter((c) => c.result).map((c) => (
+          <Card key={c.key} className="p-4 text-sm" data-testid="circuit-summary">
+            <p className="font-medium text-gold">{circuitTitle(t as never, c)}</p>
+            <p className="mt-1">{resultText(t as never, c.result!, c.rounds)}</p>
+          </Card>
+        ))}
         {pendingSync && <Alert tone="warning">{t("workout.offline")}</Alert>}
         <div className="flex gap-2">
           <Link href="/kunde/training" className={buttonClasses("primary")}>{t("workout.title")}</Link>
@@ -301,8 +375,28 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
           const showDist = ex.measure.includes("distance");
           const video = ex.exercise_id ? videos[ex.exercise_id] : undefined;
           let workIdx = 0;
+          const circuit = ex.group_key ? state.circuits?.find((c) => c.key === ex.group_key) : undefined;
+          const firstOfCircuit = circuit && state.exercises.findIndex((e) => e.group_key === circuit.key) === exIndex;
+          const circuitMembers = circuit ? state.exercises.filter((e) => e.group_key === circuit.key && !e.skipped) : [];
           return (
             <li key={ex.key}>
+              {circuit && firstOfCircuit && (
+                <Card className="mb-2 border-gold/50 bg-gold/5 p-4" data-testid={`circuit-head-${circuit.key}`}>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <h2 className="font-semibold text-gold">{circuitTitle(t as never, circuit)}</h2>
+                      <p className="text-xs text-fg-2">{circuitSummary(t as never, circuit, circuitMembers.length)}</p>
+                      {circuit.result && <p className="text-sm font-medium" data-testid="circuit-head-result">{resultText(t as never, circuit.result, circuit.rounds)}</p>}
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      <Button size="sm" data-testid="circuit-open" disabled={circuitMembers.length === 0} onClick={() => setCircuitOpen(circuit.key)}>
+                        <Play className="size-4" aria-hidden />{circuit.run && circuit.run.finishedAt === null ? t("circuit.tracker.resume") : circuit.result ? t("circuit.result.title") : t("circuit.tracker.start")}
+                      </Button>
+                      {!circuit.run && <Button size="sm" variant="ghost" onClick={() => dissolveCircuit(circuit.key)}>{t("circuit.tracker.dissolve")}</Button>}
+                    </div>
+                  </div>
+                </Card>
+              )}
               <Card className={cn("p-4", ex.skipped && "opacity-60")} data-testid={`exercise-${exIndex}`}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -435,9 +529,15 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
         })}
       </ol>
 
-      <Button variant="secondary" className="mt-4 w-full" onClick={() => setPicker({ mode: "add" })}>
-        <Plus className="size-4" aria-hidden />{t("workout.addExercise")}
-      </Button>
+      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        <Button variant="secondary" className="w-full" onClick={() => setPicker({ mode: "add" })}>
+          <Plus className="size-4" aria-hidden />{t("workout.addExercise")}
+        </Button>
+        <Button variant="secondary" className="w-full" data-testid="circuit-build" disabled={state.exercises.filter((e) => !e.group_key && !e.skipped).length < 2}
+          onClick={() => setCreatingCircuit(true)}>
+          <Workflow className="size-4" aria-hidden />{t("circuit.tracker.create")}
+        </Button>
+      </div>
 
       {restEnd && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gold/40 bg-surface/95 p-3 backdrop-blur" role="timer" aria-live="polite">
@@ -468,6 +568,18 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
         }}
       />
 
+      {(() => {
+        const c = circuitOpen ? state.circuits?.find((x) => x.key === circuitOpen) : undefined;
+        return (
+          <ToolDialog open={!!c} onClose={() => setCircuitOpen(null)} title={c ? circuitTitle(t as never, c) : t("circuit.tracker.start")}>
+            {c && <CircuitRunner circuit={c} exercises={state.exercises.filter((e) => e.group_key === c.key && !e.skipped)}
+              onCommit={(run, marks, result) => commitCircuit(c.key, run, marks, result)} />}
+          </ToolDialog>
+        );
+      })()}
+      <ToolDialog open={creatingCircuit} onClose={() => setCreatingCircuit(false)} title={t("circuit.tracker.create")}>
+        <CircuitCreator exercises={state.exercises.filter((e) => !e.group_key && !e.skipped)} onCreate={createCircuit} />
+      </ToolDialog>
       <ToolDialog open={tool === "timer"} onClose={() => setTool(null)} title={t("trainingTools.timer.title")} keepMounted>
         <IntervalTimer compact />
       </ToolDialog>

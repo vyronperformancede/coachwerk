@@ -17,7 +17,7 @@ const MODES: TimerMode[] = ["emom", "amrap", "tabata", "custom"];
 type WakeLock = { release: () => Promise<void> };
 
 /** Kurze Signaltöne über Web Audio (kein Audio-Download, funktioniert offline). */
-function useBeeper(enabled: boolean) {
+export function useBeeper(enabled: boolean) {
   const ctx = useRef<AudioContext | null>(null);
   const unlock = useCallback(() => {
     if (ctx.current || typeof window === "undefined") return;

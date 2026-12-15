@@ -1,4 +1,5 @@
 import type { SetType, WorkoutSync } from "@/lib/validation/training";
+import type { CircuitConfig, CircuitResult, CircuitRun } from "./circuit";
 
 export interface TrackerSet {
   id: string;
@@ -24,12 +25,17 @@ export interface TrackerExercise {
   original_name?: string | null;
   planned_exercise_id: string | null;
   group_key: string;
+  /** Zirkel: Arbeitszeit je Durchgang in Sekunden (null = nach Wiederholungen, wartet auf „Erledigt“) */
+  work_seconds?: number | null;
   rest_seconds: number | null;
   target: string;
   notes: string;
   skipped: boolean;
   sets: TrackerSet[];
 }
+
+/** Zirkel im Training: Einstellungen + lokaler Ablauf (nur auf dem Gerät) + Ergebnis (wird synchronisiert). */
+export type TrackerCircuit = CircuitConfig & { run: CircuitRun | null; result: CircuitResult | null };
 
 export type SessionStatus = "in_progress" | "paused" | "completed" | "abandoned";
 
@@ -46,6 +52,8 @@ export interface TrackerState {
   perceived_exertion: number | null;
   notes: string;
   exercises: TrackerExercise[];
+  /** Zirkel (fehlt bei älteren Offline-Ständen) */
+  circuits?: TrackerCircuit[];
   deletedSetIds: string[];
   /** Lokaler Änderungszeitpunkt (ms) und letzter erfolgreicher Sync. */
   updatedAt: number;
@@ -131,6 +139,7 @@ export function toSyncPayload(state: TrackerState): WorkoutSync {
       paused_seconds: Math.min(86400, Math.max(0, Math.round(state.paused_seconds))),
       perceived_exertion: state.perceived_exertion,
       notes: state.notes ? state.notes.slice(0, 4000) : null,
+      circuit_results: (state.circuits ?? []).flatMap((c) => (c.result ? [c.result] : [])).slice(0, 8),
     },
     sets: state.exercises.flatMap((ex, order) =>
       ex.sets.map((s, i) => ({

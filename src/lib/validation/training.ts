@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { circuitListSchema, circuitResultSchema } from "@/lib/workout/circuit";
 
 export const MUSCLES = ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"] as const;
 export const EQUIPMENTS = ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"] as const;
@@ -39,6 +40,8 @@ export const programDaySchema = z.object({
   name: optText(80),
   is_rest: z.boolean().default(false),
   notes: optText(2000),
+  /** Zirkel-Einstellungen je Übungsgruppe (group_key) */
+  circuits: circuitListSchema.default([]),
   exercises: z.array(plannedExerciseSchema).max(40),
 });
 
@@ -118,6 +121,7 @@ export const workoutSyncSchema = z.object({
     paused_seconds: z.number().int().min(0).max(86400),
     perceived_exertion: z.number().int().min(1).max(10).nullable(),
     notes: z.string().max(4000).nullable(),
+    circuit_results: z.array(circuitResultSchema).max(8).default([]),
   }),
   sets: z.array(workoutSetSyncSchema).max(400),
   deletedSetIds: z.array(z.string().uuid()).max(400),

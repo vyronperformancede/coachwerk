@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { berlinDay, localizeNutrition, resetTodayBreakfast, seedNutrition, selfClient } from "../help/nutrition-demo.mjs";
 import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
+import { localizeCircuits, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -32,6 +33,27 @@ async function prepareRunning(locale, who) {
     planBy = (await sb.from("organization_members").select("user_id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single()).data.user_id;
   }
   await seedRunning(sb, { org: client.organization_id, clientId: client.id, userId: client.user_id, planBy: planBy ?? client.user_id, locale });
+}
+
+/**
+ * Zirkeltraining: Zirkel-Plan (Entwurf) des Coaches auf „klassisch“ zurücksetzen, Zirkel-Ergebnisse für Lena und die
+ * Selbst-Trackerin anlegen, Namen je Sprache; offene Trainings der Selbst-Trackerin schließen. Gibt die Programm-ID zurück.
+ */
+async function prepareCircuits(locale, who) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const coachUserId = (await sb.from("organization_members").select("user_id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single()).data.user_id;
+  const pid = await seedCircuitProgram(sb, { org: cfg.demoOrg, coachUserId });
+  const versions = (await sb.from("workout_program_versions").select("id").eq("program_id", pid)).data.map((v) => v.id);
+  const weeks = (await sb.from("workout_weeks").select("id").in("version_id", versions)).data.map((w) => w.id);
+  await sb.from("workout_days").update({ circuits: [{ key: "A", mode: "circuit", rounds: 3, rest_exercise_s: 15, rest_round_s: 90, time_cap_s: null, interval_s: null }] }).in("week_id", weeks);
+  const uid = (await sb.auth.admin.listUsers({ perPage: 1000 })).data.users.find((u) => u.email === cfg.self.email)?.id;
+  const self = (await sb.from("clients").select("id, organization_id").eq("user_id", uid).single()).data;
+  const lena = (await sb.from("clients").select("id, organization_id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
+  for (const c of [self, lena]) await seedCircuitSessions(sb, { org: c.organization_id, clientId: c.id });
+  if (who === "self") await sb.from("workout_sessions").delete().eq("client_id", self.id).in("status", ["in_progress", "paused"]);
+  await localizeCircuits(sb, locale);
+  return pid;
 }
 
 /** Passkeys des Selbst-Trackers entfernen, damit jede Sprache mit leerer Liste beginnt (nur lokal). */
@@ -462,7 +484,28 @@ export const CLIPS = [
     { tap: true, nav: true, from: "/app/kunden/{client}/laufen", target: 'main [data-testid="run-list"] li:has(svg.lucide-map-pin) a' }, { wait: 3000 },
     { scroll: 560, ms: 2200 }, { wait: 800 }, { scroll: 520, ms: 2000 }, { wait: 600 },
   ] },
+  // Planbauer: Zirkel mit Art Zirkel/AMRAP/EMOM → Kundenakte mit Zirkel-Ergebnissen und Rundenzeiten
+  { id: "coach-circuits", feature: "circuits", as: "coach", device: "desktop", start: async (l) => `/app/training/${await prepareCircuits(l, "coach")}`, steps: [
+    { wait: 500 }, { scrollTo: '[data-testid="circuit-A"]', ms: 2000 }, { wait: 1200 },
+    { tap: true, target: '[data-testid="circuit-A"] [role="radio"]:nth-child(2)' }, { wait: 1800 },
+    { tap: true, target: '[data-testid="circuit-A"] [role="radio"]:nth-child(3)' }, { wait: 1800 },
+    { tap: true, target: '[data-testid="circuit-A"] [role="radio"]:nth-child(1)' }, { wait: 2600 },
+    { go: "/app/kunden/{client}" }, { wait: 400 },
+    { scrollTo: '[data-testid="coach-circuit-result"]', ms: 2400 }, { wait: 3200 },
+  ] },
   // ---- Selbst-Tracker (Smartphone) ----
+  // Zirkel-Vorlage starten → geführter Ablauf: Übung, Erledigt, Pause mit Countdown, nächste Übung → Sätze abgehakt
+  { id: "self-circuits", feature: "circuits", as: "self", device: "mobile", start: async (l) => { await prepareCircuits(l, "self"); return "/kunde/training"; }, steps: [
+    { wait: 500 }, { scrollTo: '[data-testid="circuit-presets"]', ms: 1800 }, { wait: 900 },
+    { tap: true, nav: true, from: "/kunde/training", target: 'main a[href*="preset=zirkel-studio-maschinen"]' }, { wait: 1200 },
+    { tap: true, target: '[data-testid="circuit-open"]' }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] [data-testid="circuit-go"]' }, { wait: 2200 },
+    { tap: true, target: 'dialog[open] [data-testid="circuit-done"]' }, { wait: 3000 },
+    { tap: true, target: 'dialog[open] [data-testid="circuit-runner"] button:has(svg.lucide-skip-forward)' }, { wait: 2000 },
+    { tap: true, target: 'dialog[open] [data-testid="circuit-done"]' }, { wait: 2600 },
+    { tap: true, target: 'dialog[open] button[aria-label]:has(svg.lucide-x)' }, { wait: 900 },
+    { scroll: 420, ms: 2000 }, { wait: 1200 },
+  ] },
   { id: "self-training", feature: "training", as: "self", device: "mobile", start: "/kunde/training", steps: [
     { scroll: 240, ms: 1400 }, { wait: 300 },
     { tap: true, nav: true, from: "/kunde/training", target: 'main a[href^="/kunde/training/verlauf/"]' }, { wait: 900 },
