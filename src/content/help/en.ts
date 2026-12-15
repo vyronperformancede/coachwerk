@@ -139,7 +139,7 @@ export const helpEn: HelpTexts = {
       summary: "The app guides you through your circuit round by round – with a timer, beeps and vibration.",
       steps: [
         "If your coach planned a circuit, you see a gold “Circuit A” card at the top of your workout. Tap “Start circuit”.",
-        "Without a plan: open “Training” and start a ready-made circuit under “Circuit templates” – or start a free workout, add exercises and tap “Build circuit”.",
+        "Without a plan: open “Training” and tap a circuit under “Circuit templates” – you see all exercises with reps or time and start it with “Start”. Build and save your own circuits under “My circuits”, or build one on the spot in a free workout with “Build circuit”.",
         "When building, pick the exercises and the type: circuit (fixed rounds with rests), AMRAP (as many rounds as possible within a time cap) or EMOM (one exercise every minute).",
         "At the top you see “Round 1 of 3” and the current exercise in large type. For reps you tap “Done”, timed exercises run down by themselves.",
         "The rest then starts automatically. The last three seconds beep and your phone vibrates on every switch. You can skip rests.",
@@ -149,6 +149,23 @@ export const helpEn: HelpTexts = {
         "AMRAP: the clock keeps running even when you catch your breath. Rounds and the exercises of the started round are counted.",
         "EMOM: if you finish before the interval ends, tap “Done” – the time left is rest.",
         "You can pause the circuit, close the window and resume later. Your progress stays saved, even offline.",
+      ],
+    },
+    "eigene-zirkel": {
+      title: "Build and save your own circuits",
+      summary: "Put together a circuit from any exercises, save it and start it again anytime.",
+      steps: [
+        "Open “Training” and tap “Build your own circuit” under “My circuits”.",
+        "Enter a name and choose the type: circuit (fixed rounds with rests), AMRAP (time cap) or EMOM (interval).",
+        "Set rounds and rests, or the time cap or interval.",
+        "Tap “Add exercise” and pick at least two exercises. For each exercise choose reps, seconds or no target. Use the arrows to change the order.",
+        "Tap “Save and start” – or just “Save”. The circuit shows up under “My circuits”.",
+        "Tap a circuit there to see its exercises, start it or edit it.",
+      ],
+      tips: [
+        "Exercises with seconds count down automatically in the circuit; for reps you tap “Done”.",
+        "You can save up to 30 circuits. Delete one under “Edit”.",
+        "If you have a coach, they can see your own circuits and your results.",
       ],
     },
     "laufplan": {

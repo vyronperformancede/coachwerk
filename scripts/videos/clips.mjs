@@ -5,7 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { berlinDay, localizeNutrition, resetTodayBreakfast, seedNutrition, selfClient } from "../help/nutrition-demo.mjs";
 import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
-import { localizeCircuits, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
+import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -52,6 +52,7 @@ async function prepareCircuits(locale, who) {
   const lena = (await sb.from("clients").select("id, organization_id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
   for (const c of [self, lena]) await seedCircuitSessions(sb, { org: c.organization_id, clientId: c.id });
   if (who === "self") await sb.from("workout_sessions").delete().eq("client_id", self.id).in("status", ["in_progress", "paused"]);
+  await seedOwnCircuit(sb, { org: self.organization_id, clientId: self.id, userId: uid, locale });
   await localizeCircuits(sb, locale);
   return pid;
 }
@@ -496,7 +497,10 @@ export const CLIPS = [
   // ---- Selbst-Tracker (Smartphone) ----
   // Zirkel-Vorlage starten → geführter Ablauf: Übung, Erledigt, Pause mit Countdown, nächste Übung → Sätze abgehakt
   { id: "self-circuits", feature: "circuits", as: "self", device: "mobile", start: async (l) => { await prepareCircuits(l, "self"); return "/kunde/training"; }, steps: [
-    { wait: 500 }, { scrollTo: '[data-testid="circuit-presets"]', ms: 1800 }, { wait: 900 },
+    { wait: 500 }, { scrollTo: '[data-testid="own-circuits"]', ms: 1800 }, { wait: 600 },
+    { tap: true, target: '[data-testid="own-circuit-item"] summary' }, { wait: 2200 },
+    { scrollTo: '[data-testid="circuit-presets"]', ms: 1600 }, { wait: 600 },
+    { tap: true, target: '[data-testid="circuit-preset-item"]:has(a[href*="preset=zirkel-studio-maschinen"]) summary' }, { wait: 2000 },
     { tap: true, nav: true, from: "/kunde/training", target: 'main a[href*="preset=zirkel-studio-maschinen"]' }, { wait: 1200 },
     { tap: true, target: '[data-testid="circuit-open"]' }, { wait: 1300 },
     { tap: true, target: 'dialog[open] [data-testid="circuit-go"]' }, { wait: 2200 },

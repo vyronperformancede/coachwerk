@@ -139,7 +139,7 @@ export const helpTr: HelpTexts = {
       summary: "Uygulama seni devrende tur tur yönlendirir – zamanlayıcı, sesli sinyal ve titreşimle.",
       steps: [
         "Koçun bir devre planladıysa antrenmanın üstünde altın renkli „Devre A“ kartını görürsün. „Devreyi başlat“a dokun.",
-        "Plan yoksa: „Antrenman“ı aç ve „Devre şablonları“ altından hazır bir devre başlat – ya da serbest antrenman başlat, egzersiz ekle ve „Devre oluştur“a dokun.",
+        "Plan yoksa: „Antrenman“ı aç ve „Devre şablonları“ altında bir devreye dokun – tüm egzersizleri tekrar veya süreyle görür ve „Başlat“ ile başlatırsın. Kendi devrelerini „Devrelerim“ altında oluşturup kaydedersin; anlık olarak serbest antrenmanda „Devre oluştur“ ile de olur.",
         "Oluştururken egzersizleri ve türü seçersin: devre (dinlenmeli sabit turlar), AMRAP (süre sınırında mümkün olduğunca çok tur) veya EMOM (her dakika bir egzersiz).",
         "Üstte büyük harflerle „Tur 1 / 3“ ve güncel egzersiz yazar. Tekrarlarda „Tamam“a dokunursun, süreli egzersizler kendiliğinden işler.",
         "Ardından dinlenme otomatik başlar. Son üç saniye bip sesi verir, her geçişte telefon titrer. Dinlenmeleri atlayabilirsin.",
@@ -149,6 +149,23 @@ export const helpTr: HelpTexts = {
         "AMRAP: Kısa bir nefeslenmede bile saat işlemeye devam eder. Turlar ve başlanan turun egzersizleri sayılır.",
         "EMOM: Aralık bitmeden işin biterse „Tamam“a dokun – kalan süre dinlenmedir.",
         "Devreyi duraklatabilir, pencereyi kapatıp sonra devam edebilirsin. İlerlemen çevrim dışı bile kayıtlı kalır.",
+      ],
+    },
+    "eigene-zirkel": {
+      title: "Kendi devreni oluştur ve kaydet",
+      summary: "İstediğin egzersizlerden bir devre oluştur, kaydet ve istediğin zaman yeniden başlat.",
+      steps: [
+        "„Antrenman“ı aç ve „Devrelerim“ altında „Kendi devreni oluştur“a dokun.",
+        "Bir ad gir ve türü seç: Devre (sabit turlar ve dinlenmeler), AMRAP (süre sınırı) veya EMOM (aralık).",
+        "Turları ve dinlenmeleri ya da süre sınırını veya aralığı belirle.",
+        "„Egzersiz ekle“ye dokun ve en az iki egzersiz seç. Her egzersiz için tekrar, saniye veya hedefsiz seç. Sırayı oklarla değiştirirsin.",
+        "„Kaydet ve başlat“a – ya da sadece „Kaydet“e dokun. Devre „Devrelerim“ altında görünür.",
+        "Orada bir devreye dokunarak egzersizleri görür, başlatır veya düzenlersin.",
+      ],
+      tips: [
+        "Saniyeli egzersizlerde süre devrede otomatik işler, tekrarlarda „Tamam“a dokunursun.",
+        "En fazla 30 devre kaydedebilirsin. Silmek için „Düzenle“yi kullan.",
+        "Bir koçun varsa kendi devrelerini ve sonuçlarını görebilir.",
       ],
     },
     "laufplan": {

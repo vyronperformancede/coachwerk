@@ -971,6 +971,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_circuits": {
+                  Row: {
+                    "client_id": string,"config": NonNullable<Json>,"created_at": string,"created_by": string | null,"exercises": NonNullable<Json>,"id": string,"name": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"config": NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"exercises": NonNullable<Json>,"id": string,"name": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"exercises"?: NonNullable<Json>,"id"?: string,"name"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_circuits_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_circuits_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_group_members": {
                   Row: {
                     "client_id": string,"group_id": string,"organization_id": string

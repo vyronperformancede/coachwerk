@@ -10,6 +10,10 @@ import type { Locale } from "@/i18n/config";
 export interface Release { date: string; title: string; items: string[] }
 
 const de: Release[] = [
+  { date: "2026-12-15", title: "Eigene Zirkel speichern", items: [
+    "Unter „Meine Zirkel“ baust du dir eigene Zirkel aus beliebigen Übungen – mit Wiederholungen oder Zeit je Übung – und startest sie jederzeit wieder.",
+    "Zirkel-Vorlagen lassen sich aufklappen: Du siehst alle Übungen, bevor du startest.",
+  ] },
   { date: "2026-12-15", title: "Zirkeltraining mit AMRAP und EMOM", items: [
     "Coaches fassen Übungen im Plan zu einem Zirkel zusammen: klassisch mit Runden und Pausen, AMRAP (so viele Runden wie möglich) oder EMOM (jede Minute eine Übung).",
     "Im Training führt dich die App Runde für Runde: aktuelle und nächste Übung groß im Blick, Pausen starten automatisch, mit Signaltönen und Vibration.",
@@ -115,6 +119,10 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-15", title: "Save your own circuits", items: [
+    "Under “My circuits” you build your own circuits from any exercises – with reps or time per exercise – and start them again anytime.",
+    "Circuit templates can be expanded: you see all exercises before you start.",
+  ] },
   { date: "2026-12-15", title: "Circuit training with AMRAP and EMOM", items: [
     "Coaches group exercises in the plan into a circuit: classic with rounds and rests, AMRAP (as many rounds as possible) or EMOM (one exercise every minute).",
     "During the workout the app guides you round by round: current and next exercise in large type, rests start automatically, with beeps and vibration.",
@@ -220,6 +228,10 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-15", title: "Kendi devrelerini kaydet", items: [
+    "„Devrelerim“ altında istediğin egzersizlerden kendi devrelerini oluşturursun – egzersiz başına tekrar veya süreyle – ve istediğin zaman yeniden başlatırsın.",
+    "Devre şablonları açılabilir: Başlamadan önce tüm egzersizleri görürsün.",
+  ] },
   { date: "2026-12-15", title: "AMRAP ve EMOM ile devre antrenmanı", items: [
     "Koçlar plandaki egzersizleri bir devrede toplar: tur ve dinlenmeli klasik devre, AMRAP (mümkün olduğunca çok tur) veya EMOM (her dakika bir egzersiz).",
     "Antrenman sırasında uygulama seni tur tur yönlendirir: güncel ve sıradaki egzersiz büyük gösterilir, dinlenmeler otomatik başlar, sesli sinyal ve titreşimle.",

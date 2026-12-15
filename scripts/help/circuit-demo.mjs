@@ -11,7 +11,20 @@ const NAMES = {
   amrap: { de: "AMRAP 15 – Kettlebell", en: "AMRAP 15 – kettlebell", tr: "AMRAP 15 – kettlebell" },
   circuit: { de: "Maschinen-Zirkel A", en: "Machine circuit A", tr: "Makine devresi A" },
   emom: { de: "EMOM 20 – Athletik", en: "EMOM 20 – athletic", tr: "EMOM 20 – atletik" },
+  own: { de: "Bauch-Zirkel", en: "Core circuit", tr: "Karın devresi" },
 };
+
+/** Ein eigener, gespeicherter Zirkel („Meine Zirkel“) für den Selbst-Tracker; ersetzt vorhandene eigene Zirkel. */
+export async function seedOwnCircuit(admin, { org, clientId, userId, locale = "de" }) {
+  const ex = await ids(admin, ["bicycle-crunch", "plank", "mountain-climber", "glute-bridge"]);
+  await admin.from("client_circuits").delete().eq("client_id", clientId);
+  const list = [["bicycle-crunch", 20, null], ["plank", null, 40], ["mountain-climber", null, 30], ["glute-bridge", 15, null]]
+    .filter(([slug]) => ex[slug]).map(([slug, reps, seconds]) => ({ exercise_id: ex[slug], reps, seconds }));
+  must(await admin.from("client_circuits").insert({
+    id: randomUUID(), organization_id: org, client_id: clientId, created_by: userId, name: NAMES.own[locale],
+    config: { key: "A", mode: "circuit", rounds: 3, rest_exercise_s: 15, rest_round_s: 60, time_cap_s: null, interval_s: null }, exercises: list,
+  }), "own circuit");
+}
 
 async function ids(admin, slugs) {
   const rows = must(await admin.from("exercises").select("id, slug").is("organization_id", null).in("slug", slugs), "exercises");
@@ -81,6 +94,7 @@ export async function localizeCircuits(admin, locale) {
     const weeks = must(await admin.from("workout_weeks").select("id").in("version_id", versions), "weeks").map((w) => w.id);
     await admin.from("workout_days").update({ name: NAMES.day[locale] }).in("week_id", weeks);
   }
+  for (const l of ["de", "en", "tr"]) await admin.from("client_circuits").update({ name: NAMES.own[locale] }).eq("name", NAMES.own[l]);
   for (const k of ["amrap", "circuit", "emom"]) {
     for (const l of ["de", "en", "tr"]) await admin.from("workout_sessions").update({ title: NAMES[k][locale] }).eq("title", NAMES[k][l]);
   }

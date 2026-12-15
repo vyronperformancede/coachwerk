@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { History, Play } from "lucide-react";
+import { ChevronDown, History, Pencil, Play, Plus } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { prescription } from "@/lib/workout/prescription";
-import { circuitSummary, plannedSeconds } from "@/lib/workout/circuit";
+import { circuitSummary, parseCircuits, plannedSeconds, type CircuitConfig } from "@/lib/workout/circuit";
+import { ownTarget, parseOwnExercises } from "@/lib/workout/own-circuit";
+import { exerciseName } from "@/lib/exercise-name";
 import { circuitPresets } from "@/content/templates/circuits";
 import { requireClient } from "@/server/auth";
 import { isoDateInTz, loadTodayPlan } from "@/server/training";
@@ -32,8 +34,47 @@ export default async function ClientTrainingPage() {
     supabase.from("workout_sessions").select("id, title, finished_at").eq("client_id", clientId).eq("status", "completed")
       .order("finished_at", { ascending: false }).limit(3),
   ]);
+  const presetSlugs = [...new Set(circuitPresets.flatMap((p) => p.day.exercises.map((e) => e.slug)))];
+  const [{ data: libRows }, { data: ownRows }] = await Promise.all([
+    supabase.from("exercises").select("slug, name_de, name_en").is("organization_id", null).in("slug", presetSlugs),
+    supabase.from("client_circuits").select("id, name, config, exercises").eq("client_id", clientId).order("updated_at", { ascending: false }).limit(30),
+  ]);
+  const ownIds = [...new Set((ownRows ?? []).flatMap((o) => parseOwnExercises(o.exercises).map((e) => e.exercise_id)))];
+  const { data: ownEx } = ownIds.length ? await supabase.from("exercises").select("id, name_de, name_en").in("id", ownIds) : { data: [] as { id: string; name_de: string; name_en: string | null }[] };
   const { assignment, todayIdx, todayDay } = today_;
   const plan = today_.plan ? { ...today_.plan, weekLabel: today_.plan.weekLabel ?? t("training.editor.week", { n: today_.plan.weekIndex + 1 }) } : null;
+
+  const line = (c: CircuitConfig, secs: number | null, fallbackMin: number | null, count: number) => {
+    const minutes = secs ? Math.round(secs / 60) : fallbackMin;
+    return `${c.mode === "circuit" ? `${t("circuit.modes.circuit")} · ` : ""}${circuitSummary(t as never, c, count)}${minutes && c.mode === "circuit" ? ` · ${t("circuit.presets.minutes", { minutes })}` : ""}`;
+  };
+  const presetList = circuitPresets.flatMap((p) => {
+    const c = p.day.circuits?.[0];
+    if (!c) return [];
+    const members = p.day.exercises.filter((e) => !e.group || e.group === c.key);
+    const secs = plannedSeconds(c, members.map((e) => e.seconds ?? null));
+    return [{
+      id: p.id, name: p.day.name[locale], line: line(c, secs, p.template.minutes, members.length), notes: p.day.notes?.[locale] ?? "",
+      items: members.map((e) => {
+        const x = libRows?.find((l) => l.slug === e.slug);
+        const reps = e.reps ? (e.reps[0] === e.reps[1] ? `${e.reps[0]}` : `${e.reps[0]}–${e.reps[1]}`) : null;
+        return { name: x ? exerciseName(x, locale) : e.slug, target: e.seconds ? t("circuit.tracker.seconds", { seconds: e.seconds }) : reps ? t("circuit.tracker.reps", { reps }) : "" };
+      }),
+    }];
+  });
+  const ownList = (ownRows ?? []).flatMap((o) => {
+    const c = parseCircuits([o.config])[0];
+    if (!c) return [];
+    const list = parseOwnExercises(o.exercises);
+    const secs = plannedSeconds(c, list.map((e) => e.seconds));
+    return [{
+      id: o.id, name: o.name, line: line(c, secs, null, list.length),
+      items: list.map((e) => {
+        const x = ownEx?.find((y) => y.id === e.exercise_id);
+        return { name: x ? exerciseName(x, locale) : "–", target: ownTarget(t, e) };
+      }),
+    }];
+  });
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -116,27 +157,60 @@ export default async function ClientTrainingPage() {
         <ButtonLink href="/kunde/laufen" variant="secondary">{t("running.trainingLink")}</ButtonLink>
       </div>
 
+      <Card data-testid="own-circuits">
+        <CardHeader title={t("circuit.own.title")} description={t("circuit.own.listLead")} />
+        {ownList.length > 0 && (
+          <ul className="divide-y divide-line border-b border-line">
+            {ownList.map((o) => (
+              <li key={o.id}>
+                <details className="group" data-testid="own-circuit-item">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 [&::-webkit-details-marker]:hidden">
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium [overflow-wrap:anywhere]">{o.name}</p>
+                      <p className="text-xs text-fg-3">{o.line}</p>
+                    </div>
+                    <ChevronDown className="size-4 shrink-0 text-fg-3 transition-transform group-open:rotate-180" aria-hidden />
+                  </summary>
+                  <div className="space-y-3 px-4 pb-4">
+                    <ExerciseList items={o.items} />
+                    <div className="grid grid-cols-2 gap-2">
+                      <ButtonLink href={`/kunde/training/session?own=${o.id}`} size="sm"><Play className="size-4" aria-hidden />{t("circuit.presets.start")}</ButtonLink>
+                      <ButtonLink href={`/kunde/training/zirkel/${o.id}`} size="sm" variant="secondary"><Pencil className="size-4" aria-hidden />{t("circuit.own.edit")}</ButtonLink>
+                    </div>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        )}
+        <CardBody>
+          <ButtonLink href="/kunde/training/zirkel/neu" variant="secondary" className="w-full"><Plus className="size-4" aria-hidden />{t("circuit.own.new")}</ButtonLink>
+        </CardBody>
+      </Card>
+
       <Card data-testid="circuit-presets">
         <CardHeader title={t("circuit.presets.title")} description={t("circuit.presets.lead")} />
         <ul className="divide-y divide-line">
-          {circuitPresets.map((p) => {
-            const c = p.day.circuits?.[0];
-            const secs = c ? plannedSeconds(c, p.day.exercises.filter((e) => e.group === c.key).map((e) => e.seconds ?? null)) : null;
-            const minutes = secs ? Math.round(secs / 60) : p.template.minutes;
-            return (
-              <li key={p.id} className="flex min-h-14 items-center justify-between gap-3 px-4 py-2">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium [overflow-wrap:anywhere]">{p.day.name[locale]}</p>
-                  <p className="text-xs text-fg-3">
-                    {c ? `${c.mode === "circuit" ? `${t("circuit.modes.circuit")} · ` : ""}${circuitSummary(t as never, c, p.day.exercises.length)} · ` : ""}{t("circuit.presets.minutes", { minutes })}
-                  </p>
+          {presetList.map((p) => (
+            <li key={p.id}>
+              <details className="group" data-testid="circuit-preset-item">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 [&::-webkit-details-marker]:hidden">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium [overflow-wrap:anywhere]">{p.name}</p>
+                    <p className="text-xs text-fg-3">{p.line}</p>
+                  </div>
+                  <ChevronDown className="size-4 shrink-0 text-fg-3 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <div className="space-y-3 px-4 pb-4">
+                  {p.notes && <p className="text-xs text-fg-2">{p.notes}</p>}
+                  <ExerciseList items={p.items} />
+                  <ButtonLink href={`/kunde/training/session?preset=${encodeURIComponent(p.id)}`} size="sm" className="w-full">
+                    <Play className="size-4" aria-hidden />{t("circuit.presets.start")}
+                  </ButtonLink>
                 </div>
-                <Link href={`/kunde/training/session?preset=${encodeURIComponent(p.id)}`} className={buttonClasses("secondary", "sm")}>
-                  <Play className="size-4" aria-hidden />{t("circuit.presets.start")}
-                </Link>
-              </li>
-            );
-          })}
+              </details>
+            </li>
+          ))}
         </ul>
       </Card>
 
@@ -155,5 +229,18 @@ export default async function ClientTrainingPage() {
         </Card>
       )}
     </div>
+  );
+}
+
+function ExerciseList({ items }: { items: { name: string; target: string }[] }) {
+  return (
+    <ol className="space-y-1 text-sm" data-testid="circuit-exercise-list">
+      {items.map((it, i) => (
+        <li key={i} className="flex justify-between gap-3">
+          <span className="min-w-0 [overflow-wrap:anywhere]">{i + 1}. {it.name}</span>
+          {it.target && <span className="shrink-0 text-fg-3 tabular-nums">{it.target}</span>}
+        </li>
+      ))}
+    </ol>
   );
 }
