@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -12,8 +13,9 @@ import { saveNutritionSettingsAction } from "../actions";
 export function SettingsForm({ values }: { values: { hide_calories: boolean; hide_body_weight: boolean; preferences: string; allergies: string } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveNutritionSettingsAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action}>
+    <form {...keep}>
       <Card className="space-y-4 p-4">
         <FormError error={state.error} />
         {state.ok && state.message && <p role="status" className="text-sm text-success">{t(state.message as MessageKey)}</p>}

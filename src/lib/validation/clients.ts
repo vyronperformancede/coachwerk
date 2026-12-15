@@ -27,8 +27,9 @@ export const clientSchema = z
     coaching_start: optionalDate,
     coaching_end: optionalDate,
     follow_up_at: optionalDate,
+    birth_date: optionalDate.refine((v) => v === null || (v >= "1900-01-01" && v <= new Date().toISOString().slice(0, 10)), "date"),
     goals: optionalText(4000),
-    training_experience: z.enum(EXPERIENCE).optional().or(z.literal("").transform(() => undefined)),
+    training_experience: z.enum(EXPERIENCE).optional().or(z.literal("").transform(() => null)), // "Keine Angabe" setzt zurück (null), statt das Feld auszulassen
     tags: z
       .string()
       .optional()

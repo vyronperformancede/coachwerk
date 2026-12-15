@@ -1,33 +1,24 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { getT } from "@/i18n/server";
+import { intlTag } from "@/i18n/config";
 import { PageIntro } from "@/components/marketing/sections";
 import { siteMetadata } from "@/lib/site-meta";
+import { CHANGELOG } from "@/content/changelog";
 
 export const generateMetadata = () => siteMetadata("changelog", "/neuerungen");
 
-/** Öffentliche Fassung von CHANGELOG.md: nur Überschriften und Punkte, ohne interne Testangaben. */
-async function loadReleases() {
-  const md = await readFile(path.join(process.cwd(), "CHANGELOG.md"), "utf8");
-  const releases: { title: string; items: string[] }[] = [];
-  for (const line of md.split("\n")) {
-    if (line.startsWith("## ")) releases.push({ title: line.slice(3).replace(/^\[Unreleased\]\s*–\s*/, ""), items: [] });
-    else if (line.startsWith("- ") && releases.length && !/\b(RLS|E2E|Unit|Tests?|Migration)\b/i.test(line)) releases.at(-1)!.items.push(line.slice(2));
-  }
-  return releases.filter((r) => r.items.length);
-}
-
+/** Öffentliche Neuerungen in der Sprache der Besucher (Inhalt: src/content/changelog.ts; CHANGELOG.md bleibt technisch). */
 export default async function ChangelogPage() {
-  const { t } = await getT();
-  const releases = await loadReleases();
+  const { t, locale } = await getT();
+  const date = new Intl.DateTimeFormat(intlTag(locale), { dateStyle: "long", timeZone: "UTC" });
   return (
     <>
       <PageIntro title={t("site.changelog.title")} intro={t("site.changelog.intro")} />
       <section className="mx-auto max-w-3xl space-y-8 px-4 pb-16">
-        {releases.map((r) => (
-          <article key={r.title}>
-            <h2 className="text-lg font-semibold">{r.title}</h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-fg-2">{r.items.map((i) => <li key={i}>{i.replace(/`/g, "")}</li>)}</ul>
+        {CHANGELOG[locale].map((r) => (
+          <article key={`${r.date}-${r.title}`}>
+            <p className="text-xs uppercase tracking-wider text-fg-3"><time dateTime={r.date}>{date.format(new Date(`${r.date}T00:00:00Z`))}</time></p>
+            <h2 className="mt-1 text-lg font-semibold">{r.title}</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-fg-2">{r.items.map((i) => <li key={i}>{i}</li>)}</ul>
           </article>
         ))}
       </section>

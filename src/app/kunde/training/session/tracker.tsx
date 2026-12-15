@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Pause, PersonStanding, Play, Plus, Repeat, SkipForward, Timer, Trash2, Trophy, WifiOff } from "lucide-react";
+import { Check, Disc3, ExternalLink, Pause, PersonStanding, Play, Plus, Repeat, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -17,7 +17,11 @@ import {
   activeSeconds, applyRecords, formatDuration, recordsBroken, sessionStats,
   type KnownRecords, type TrackerExercise, type TrackerSet, type TrackerState,
 } from "@/lib/workout/tracker-model";
-import { searchExercisesForClientAction } from "../actions";
+import { IntervalTimer } from "@/components/training/interval-timer";
+import { PlateCalculator } from "@/components/training/plate-calculator";
+import { SwapSheet, type SwapVideo } from "@/components/training/swap-sheet";
+import { ToolDialog } from "@/components/training/tool-dialog";
+import { exerciseSwapSuggestionsAction, searchExercisesForClientAction } from "../actions";
 import { syncSession } from "../sync";
 
 export type PreviousPerformance = Record<string, { session: string; sets: { set_index: number; weight_kg: number | null; reps: number | null; duration_seconds: number | null; distance_m: number | null }[] }>;
@@ -31,12 +35,14 @@ const emptySet = (prev?: TrackerSet): TrackerSet => ({
   duration_seconds: prev?.duration_seconds ?? null, distance_m: prev?.distance_m ?? null, completed: false, completed_at: null,
 });
 
-export function WorkoutTracker({ sessionId, serverState, template, previous, records }: {
+export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos }: {
   sessionId: string | null;
   serverState: TrackerState | null;
   template: Omit<TrackerState, "id" | "started_at" | "updatedAt"> | null;
   previous: PreviousPerformance;
   records: KnownRecords;
+  /** Technik-Videos je Übung (eigenes Video der Organisation oder hinterlegter Link) */
+  videos: Record<string, SwapVideo>;
 }) {
   const { t, locale } = useT();
   const [musclesOpen, setMusclesOpen] = useState<string | null>(null);
@@ -52,6 +58,10 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   const [picker, setPicker] = useState<{ mode: "add" } | { mode: "replace"; key: string } | null>(null);
   const [confirm, setConfirm] = useState<"finish" | "abandon" | null>(null);
   const [removeKey, setRemoveKey] = useState<string | null>(null);
+  const [videos, setVideos] = useState<Record<string, SwapVideo>>(initialVideos);
+  const [videoOpen, setVideoOpen] = useState<string | null>(null);
+  const [swapKey, setSwapKey] = useState<string | null>(null);
+  const [tool, setTool] = useState<"timer" | { plates: string } | null>(null);
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const immediateRef = useRef(false);
   const lastPersisted = useRef(0);
@@ -208,6 +218,13 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   }
 
   const paused = state.status === "paused";
+  // Scheiben-Rechner: Gewicht in den ersten offenen Arbeitssatz der Übung übernehmen
+  const plateEx = tool !== null && tool !== "timer" ? state.exercises.find((e) => e.key === tool.plates) : undefined;
+  const plateSet = plateEx?.sets.find((x) => !x.completed && x.set_type !== "warmup") ?? plateEx?.sets.find((x) => !x.completed);
+  const applyPlates = (kg: number) => {
+    if (plateEx && plateSet) updateSet(plateEx.key, plateSet.id, { weight_kg: kg });
+    setTool(null);
+  };
 
   return (
     <div className="mx-auto max-w-2xl pb-40">
@@ -228,6 +245,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                 : { ...s, status: "paused", paused_at: new Date().toISOString() }, { immediate: true })}>
               {paused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
             </Button>
+            <Button size="sm" variant="ghost" data-testid="tracker-timer" aria-label={t("trainingTools.timer.open")} onClick={() => setTool("timer")}><TimerReset className="size-4" aria-hidden /></Button>
             <Button size="sm" onClick={() => setConfirm("finish")}>{t("workout.finish")}</Button>
           </div>
         </div>
@@ -281,23 +299,25 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
           const showReps = ex.measure.includes("reps");
           const showTime = ex.measure.includes("time");
           const showDist = ex.measure.includes("distance");
+          const video = ex.exercise_id ? videos[ex.exercise_id] : undefined;
           let workIdx = 0;
           return (
             <li key={ex.key}>
               <Card className={cn("p-4", ex.skipped && "opacity-60")} data-testid={`exercise-${exIndex}`}>
                 <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h2 className="font-semibold">{ex.group_key && <span className="mr-1 text-gold">{ex.group_key}</span>}{ex.name}</h2>
+                  <div className="min-w-0">
+                    <h2 className="font-semibold [overflow-wrap:anywhere]">{ex.group_key && <span className="mr-1 text-gold">{ex.group_key}</span>}{ex.name}</h2>
+                    {ex.original_name && <p className="text-xs text-fg-3">{t("trainingTools.swap.original", { name: ex.original_name })}</p>}
                     {ex.target && <p className="text-xs text-fg-3">{t("workout.target")}: {ex.target}</p>}
                     {ex.notes && <p className="text-xs text-fg-3">{t("workout.exerciseNote")}: {ex.notes}</p>}
                   </div>
-                  <div className="flex">
+                  <div className="flex shrink-0 flex-wrap justify-end">
                     {muscleImageUrl(ex.slug, locale) && (
                       <Button size="sm" variant="ghost" aria-label={t("training.muscleImageShow")} aria-expanded={musclesOpen === ex.key}
                         onClick={() => setMusclesOpen((k) => (k === ex.key ? null : ex.key))}><PersonStanding className="size-4" aria-hidden /></Button>
                     )}
-                    <Button size="sm" variant="ghost" aria-label={t("workout.replace")} disabled={ex.sets.some((s) => s.completed)}
-                      onClick={() => setPicker({ mode: "replace", key: ex.key })}><Repeat className="size-4" aria-hidden /></Button>
+                    <Button size="sm" variant="ghost" data-testid="swap-open" aria-label={t("trainingTools.swap.button")} disabled={ex.sets.some((s) => s.completed)}
+                      onClick={() => (ex.exercise_id ? setSwapKey(ex.key) : setPicker({ mode: "replace", key: ex.key }))}><Repeat className="size-4" aria-hidden /></Button>
                     <Button size="sm" variant="ghost" aria-label={t("workout.skip")} aria-pressed={ex.skipped}
                       onClick={() => updateEx(ex.key, (e) => ({ ...e, skipped: !e.skipped }))}><SkipForward className="size-4" aria-hidden /></Button>
                     <Button size="sm" variant="ghost" aria-label={t("workout.removeExercise")}
@@ -308,6 +328,28 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                       }}><Trash2 className="size-4" aria-hidden /></Button>
                   </div>
                 </div>
+                {(video || showWeight) && !ex.skipped && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {video && (video.kind === "upload" ? (
+                      <Button size="sm" variant="secondary" aria-expanded={videoOpen === ex.key} onClick={() => setVideoOpen((k) => (k === ex.key ? null : ex.key))}>
+                        <Video className="size-4" aria-hidden />{videoOpen === ex.key ? t("trainingTools.video.hide") : t("trainingTools.video.show")}
+                      </Button>
+                    ) : (
+                      <a href={video.src} target="_blank" rel="noopener noreferrer nofollow" className={buttonClasses("secondary", "sm")}>
+                        <ExternalLink className="size-4" aria-hidden />{t("trainingTools.video.show")}
+                      </a>
+                    ))}
+                    {showWeight && (
+                      <Button size="sm" variant="secondary" data-testid="plates-open" onClick={() => setTool({ plates: ex.key })}>
+                        <Disc3 className="size-4" aria-hidden />{t("trainingTools.plates.open")}
+                      </Button>
+                    )}
+                  </div>
+                )}
+                {videoOpen === ex.key && video?.kind === "upload" && (
+                  <video src={video.src} controls playsInline autoPlay muted preload="metadata" aria-label={t("trainingTools.video.playerLabel", { name: ex.name })}
+                    className="mt-3 aspect-video w-full rounded-lg border border-line bg-black" />
+                )}
                 {removeKey === ex.key && (
                   <div className="mt-3 space-y-2 rounded-lg border border-danger/50 p-3" role="alertdialog" aria-labelledby={`rm-${ex.key}`}>
                     <p id={`rm-${ex.key}`} className="text-sm">{t("workout.removeExerciseConfirm", { name: ex.name })}</p>
@@ -411,6 +453,28 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
         </div>
       )}
 
+      <SwapSheet
+        exercise={(() => { const e = swapKey ? state.exercises.find((x) => x.key === swapKey) : null; return e ? { id: e.exercise_id, name: e.original_name ?? e.name } : null; })()}
+        onClose={() => setSwapKey(null)}
+        load={exerciseSwapSuggestionsAction}
+        onSearchAll={() => { const k = swapKey; setSwapKey(null); if (k) setPicker({ mode: "replace", key: k }); }}
+        onPick={(hit, v) => {
+          const k = swapKey;
+          setSwapKey(null);
+          if (!k) return;
+          if (v) setVideos((m) => ({ ...m, [hit.id]: v }));
+          updateEx(k, (e) => ({ ...e, exercise_id: hit.id, name: hit.name, measure: hit.measure, slug: hit.slug ?? null, original_name: e.original_name ?? e.name }));
+          setVideoOpen(null);
+        }}
+      />
+
+      <ToolDialog open={tool === "timer"} onClose={() => setTool(null)} title={t("trainingTools.timer.title")} keepMounted>
+        <IntervalTimer compact />
+      </ToolDialog>
+      <ToolDialog open={tool !== null && tool !== "timer"} onClose={() => setTool(null)} title={t("trainingTools.plates.title")}>
+        {plateEx && <PlateCalculator initialKg={plateSet?.weight_kg ?? plateEx.sets.at(-1)?.weight_kg ?? null} onUse={plateSet ? applyPlates : undefined} />}
+      </ToolDialog>
+
       <ExercisePicker
         open={picker !== null}
         onClose={() => setPicker(null)}
@@ -421,7 +485,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
         }, {}) : undefined}
         onPick={(hit: PickerHit) => {
           if (picker?.mode === "replace") {
-            updateEx(picker.key, (e) => ({ ...e, exercise_id: hit.id, name: hit.name, measure: hit.measure, slug: hit.slug ?? null, planned_exercise_id: e.planned_exercise_id }));
+            updateEx(picker.key, (e) => ({ ...e, exercise_id: hit.id, name: hit.name, measure: hit.measure, slug: hit.slug ?? null, planned_exercise_id: e.planned_exercise_id, original_name: e.original_name ?? e.name }));
             setPicker(null);
           } else {
             mutate((s) => ({

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import Link from "next/link";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
@@ -16,10 +17,11 @@ const TOPICS = ["general", "sales", "support", "privacy", "feedback", "feature"]
 export function ContactForm() {
   const { t } = useT();
   const [state, action, pending] = useActionState(submitContactAction, initialState);
+  const keep = useKeepForm(action, state);
   if (state.ok) return <Alert tone="success">{t(state.message as MessageKey)}</Alert>;
   const d = state.data ?? {};
   return (
-    <form action={action} className="space-y-4" aria-label={t("site.contact.title")}>
+    <form {...keep} className="space-y-4" aria-label={t("site.contact.title")}>
       <FormError error={state.error} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t("site.contact.name")}>{(p) => <Input {...p} name="name" required minLength={2} maxLength={120} autoComplete="name" defaultValue={d.name} />}</Field>

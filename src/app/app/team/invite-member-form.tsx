@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
@@ -11,9 +12,10 @@ import { inviteTeamMemberAction } from "./actions";
 export function InviteMemberForm() {
   const { t } = useT();
   const [state, action, pending] = useActionState(inviteTeamMemberAction, initialState);
+  const keep = useKeepForm(action, state);
   const fe = useFieldError(state.fieldErrors);
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       <FormError error={state.error} />
       {state.ok && state.data?.link && (
         <Alert tone="success" title={t("clients.inviteLink")}>

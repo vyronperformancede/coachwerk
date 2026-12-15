@@ -7,10 +7,10 @@ import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { FormError } from "@/components/ui/form-message";
-import { initialState } from "@/lib/action-state";
+import { initialState, type ActionState } from "@/lib/action-state";
 import {
   addExceptionAction, archiveAppointmentTypeAction, createAppointmentAction, deleteExceptionAction,
-  saveAppointmentTypeAction, saveAvailabilityAction, setAppointmentStatusAction,
+  saveAppointmentTypeAction, saveAvailabilityAction, setAppointmentStatusAction, updateAppointmentAction,
 } from "@/server/calendar-actions";
 
 const KINDS = ["coaching_call", "training", "checkin", "consultation", "custom"] as const;
@@ -90,7 +90,7 @@ export function AppointmentForm({ types, hosts, clients, me, canChooseHost, defa
   );
 }
 
-export function AppointmentTypeForm() {
+export function AppointmentTypeForm({ paymentsReady = false, currency = "EUR" }: { paymentsReady?: boolean; currency?: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveAppointmentTypeAction, initialState);
   const ref = useRef<HTMLFormElement>(null);
@@ -114,7 +114,12 @@ export function AppointmentTypeForm() {
         <Field label={t("calendar.types.minNotice")}>{(p) => <Input {...p} type="number" name="minNotice" min={0} max={720} defaultValue={24} />}</Field>
         <Field label={t("calendar.types.cancelNotice")}>{(p) => <Input {...p} type="number" name="cancelNotice" min={0} max={720} defaultValue={24} />}</Field>
         <Field label={t("calendar.types.maxDays")}>{(p) => <Input {...p} type="number" name="maxDays" min={1} max={365} defaultValue={60} />}</Field>
+        <Field label={t("bizTools.paidAppointments.price", { currency })} optionalLabel={t("common.optional")} hint={t("bizTools.paidAppointments.priceHint")}
+          error={state.fieldErrors?.price ? t(state.fieldErrors.price as MessageKey) : undefined}>
+          {(p) => <Input {...p} name="price" inputMode="decimal" maxLength={20} placeholder="0,00" />}
+        </Field>
       </div>
+      {!paymentsReady && <p className="text-xs text-fg-3">{t("bizTools.paidAppointments.notReadyHint")}</p>}
       <Field label={t("calendar.types.description")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="description" rows={2} maxLength={1000} />}</Field>
       <Checkbox name="clientBookable" defaultChecked label={t("calendar.types.clientBookable")} />
       <div className="flex justify-end"><Button type="submit" variant="secondary" loading={pending}>{t("calendar.types.add")}</Button></div>
@@ -240,5 +245,63 @@ export function AppointmentStatusControls({ id, status, inSeries, isPast }: { id
         </div>
       )}
     </div>
+  );
+}
+
+export interface EditableAppointment {
+  id: string; title: string; kind: string; start: string; duration: number; location: string;
+  locationDetail: string; meetingUrl: string; description: string; hasClient: boolean;
+}
+
+export function AppointmentEditForm({ appt }: { appt: EditableAppointment }) {
+  const { t } = useT();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [state, action, pending] = useActionState(async (prev: ActionState, form: FormData) => {
+    const r = await updateAppointmentAction(prev, form);
+    if (r.ok) { setOpen(false); router.refresh(); }
+    return r;
+  }, initialState);
+  const fe = state.fieldErrors ?? {};
+  const err = (k: string) => (fe[k] ? t(fe[k] as MessageKey) : undefined);
+  if (!open) {
+    return (
+      <div className="space-y-2">
+        {state.ok && state.message && <p role="status" className="text-sm text-success">{t(state.message as MessageKey)}</p>}
+        <Button variant="secondary" size="sm" data-testid="appointment-edit" onClick={() => setOpen(true)}>{t("calendar.detail.edit")}</Button>
+      </div>
+    );
+  }
+  return (
+    <form action={action} className="space-y-4 rounded-lg border border-line p-3" data-testid="appointment-edit-form">
+      <h2 className="text-base font-semibold">{t("calendar.detail.editTitle")}</h2>
+      {appt.hasClient && <p className="text-sm text-fg-2">{t("calendar.detail.editHint")}</p>}
+      <FormError error={state.error} />
+      <input type="hidden" name="id" value={appt.id} />
+      <Field label={t("calendar.fields.title")} error={err("title")}>{(p) => <Input {...p} name="title" maxLength={120} required defaultValue={appt.title} />}</Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label={t("calendar.fields.start")} error={err("start")}>{(p) => <Input {...p} type="datetime-local" name="start" required defaultValue={appt.start} />}</Field>
+        <Field label={t("calendar.fields.duration")} error={err("duration")}>{(p) => <Input {...p} type="number" name="duration" min={5} max={720} step={5} required defaultValue={appt.duration} />}</Field>
+        <Field label={t("calendar.fields.kind")}>{(p) => (
+          <Select {...p} name="kind" defaultValue={appt.kind}>
+            {KINDS.map((k) => <option key={k} value={k}>{t(`calendar.kinds.${k}`)}</option>)}
+          </Select>
+        )}</Field>
+        <Field label={t("calendar.fields.location")}>{(p) => (
+          <Select {...p} name="location" defaultValue={appt.location}>
+            {LOCATIONS.map((l) => <option key={l} value={l}>{t(`calendar.locations.${l}`)}</option>)}
+          </Select>
+        )}</Field>
+      </div>
+      <Field label={t("calendar.fields.locationDetail")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="locationDetail" maxLength={300} defaultValue={appt.locationDetail} />}</Field>
+      <Field label={t("calendar.fields.meetingUrl")} hint={t("calendar.fields.meetingUrlHint")} error={err("meetingUrl")} optionalLabel={t("common.optional")}>
+        {(p) => <Input {...p} type="url" name="meetingUrl" maxLength={500} placeholder="https://" pattern="https://.*" defaultValue={appt.meetingUrl} />}
+      </Field>
+      <Field label={t("calendar.fields.description")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="description" rows={3} maxLength={2000} defaultValue={appt.description} />}</Field>
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button variant="ghost" size="sm" onClick={() => setOpen(false)}>{t("common.cancel")}</Button>
+        <Button type="submit" size="sm" loading={pending}>{t("calendar.detail.save")}</Button>
+      </div>
+    </form>
   );
 }

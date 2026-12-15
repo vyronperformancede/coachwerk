@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState, useTransition } from "react";
 import { Copy, Link2 } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -32,11 +33,12 @@ export function PaymentForm({ clients, contracts, defaults }: {
   const { t } = useT();
   const editing = Boolean(defaults.id);
   const [state, action, pending] = useActionState(editing ? updatePaymentAction : createPaymentAction, initialState);
+  const keep = useKeepForm(action, state);
   const fe = useFieldError(state.fieldErrors);
   const [clientId, setClientId] = useState(defaults.clientId ?? "");
   const clientContracts = (contracts ?? []).filter((c) => c.client_id === clientId);
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       {editing && <input type="hidden" name="id" value={defaults.id} />}
       <FormError error={state.error} />
       <Saved state={state} />
@@ -73,8 +75,9 @@ export function PaymentForm({ clients, contracts, defaults }: {
 export function RecordPaymentForm({ id, today }: { id: string; today: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(recordPaymentAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-4" aria-label={t("payments.actions.record")}>
+    <form {...keep} className="space-y-4" aria-label={t("payments.actions.record")}>
       <input type="hidden" name="id" value={id} />
       <FormError error={state.error} />
       <div className="grid gap-4 sm:grid-cols-3">
@@ -92,8 +95,9 @@ export function RecordPaymentForm({ id, today }: { id: string; today: string }) 
 export function RefundForm({ id, stripe }: { id: string; stripe: boolean }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(refundPaymentAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="flex flex-wrap items-end gap-3" aria-label={t("payments.actions.refund")}>
+    <form {...keep} className="flex flex-wrap items-end gap-3" aria-label={t("payments.actions.refund")}>
       <input type="hidden" name="id" value={id} />
       <div className="w-full"><FormError error={state.error} /><Saved state={state} /></div>
       <Field label={`${t("payments.fields.refundAmount")} (EUR)`}>{(p) => <Input {...p} name="amount" required inputMode="decimal" className="w-40" />}</Field>
@@ -105,8 +109,9 @@ export function RefundForm({ id, stripe }: { id: string; stripe: boolean }) {
 export function InvoiceForm({ id, defaults }: { id: string; defaults: { name: string; address?: string; postalCode?: string; city?: string; country?: string } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(issueInvoiceAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-4" aria-label={t("payments.invoice.issue")}>
+    <form {...keep} className="space-y-4" aria-label={t("payments.invoice.issue")}>
       <input type="hidden" name="id" value={id} />
       <FormError error={state.error} />
       <p className="text-sm text-fg-2">{t("payments.invoice.issueHint")}</p>
@@ -206,10 +211,11 @@ export interface SettingsValues {
 export function PaymentSettingsForm({ initial }: { initial: SettingsValues }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(savePaymentSettingsAction, initialState);
+  const keep = useKeepForm(action, state);
   const fe = useFieldError(state.fieldErrors);
   const [mode, setMode] = useState(initial.tax_mode);
   return (
-    <form action={action} className="space-y-6">
+    <form {...keep} className="space-y-6">
       <FormError error={state.error} />
       <Saved state={state} />
       <fieldset className="space-y-4">
@@ -229,7 +235,7 @@ export function PaymentSettingsForm({ initial }: { initial: SettingsValues }) {
             </Select>
           )}</Field>
           <Field label={t("payments.settings.taxRate")}>{(p) => <Input {...p} name="tax_rate" inputMode="decimal" defaultValue={initial.tax_rate} readOnly={mode !== "standard"} />}</Field>
-          <Field label={t("payments.settings.taxNumber")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="tax_number" maxLength={40} defaultValue={initial.tax_number} />}</Field>
+          <Field label={t("payments.settings.taxNumber")} hint={t("payments.settings.taxNumberHint")}>{(p) => <Input {...p} name="tax_number" maxLength={40} defaultValue={initial.tax_number} />}</Field>
         </div>
         <Field label={t("payments.settings.footer")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="invoice_footer" rows={3} maxLength={2000} defaultValue={initial.invoice_footer} />}</Field>
       </fieldset>

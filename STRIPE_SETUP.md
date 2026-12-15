@@ -164,7 +164,11 @@ gesendet. Alle Ereignisse hatten die API-Version `2026-11-18.endive`.
 - Zusätzlich erforderlich: `STRIPE_CONNECT_ENABLED=true` und `STRIPE_CONNECT_WEBHOOK_SECRET` (eigener Endpunkt
   `https://<domain>/api/stripe/connect-webhook`, Typ „Connected accounts“). Ereignisse: `account.updated`,
   `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`,
-  `checkout.session.expired`, `charge.refunded`.
+  `checkout.session.expired`, `charge.refunded`, `invoice.paid`, `invoice.payment_failed` (die beiden letzten für
+  online gebuchte Abo-Pakete, „Jetzt buchen“ auf der Coach-Website).
+- „Jetzt buchen“: Checkout auf dem Konto des Coaches (Einmalzahlung oder Abo), Metadaten nur `package_booking_id`,
+  Produktname = Paketname, E-Mail für den Beleg. Ohne Webhook gleicht die Bestätigungsseite die Sitzung direkt mit
+  Stripe ab. Voraussetzung im Stripe-Plattformkonto: Connect aktiviert (Sandbox und Live getrennt).
 - Sicherheit: Eine Zahlung wird nur bestätigt, wenn das sendende Konto zur Organisation der Forderung gehört und der
   Betrag übereinstimmt. An Stripe gehen nur Betrag, Währung, „Coaching“ bzw. Rechnungsnummer und die Forderungs-ID.
 - ⚖️ Vor Aktivierung prüfen: rechtliche Rolle der Plattform, Haftung, Zahlungsflüsse, steuerliche Behandlung,

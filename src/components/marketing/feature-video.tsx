@@ -11,30 +11,45 @@ interface Props {
   playLabel: string;
   closeLabel: string;
   note: string;
+  /** Kleine Kachel mit Titel darunter (z. B. mehrere Videos nebeneinander auf /funktionen). */
+  compact?: boolean;
 }
 
 /**
  * Vorschaubild einer Funktion; ein Klick öffnet das stumme Kurzvideo in einem Dialog.
  * Das Video wird erst beim Öffnen geladen; auf schmalen Bildschirmen im Hochformat.
  */
-export function FeatureVideo({ src, poster, title, playLabel, closeLabel, note }: Props) {
+export function FeatureVideo({ src, poster, title, playLabel, closeLabel, note, compact = false }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<null | "wide" | "tall">(null);
   const show = () => { setOpen(matchMedia("(max-width: 639px)").matches ? "tall" : "wide"); ref.current?.showModal(); };
   const close = () => { ref.current?.close(); };
   return (
     <>
-      <button type="button" onClick={show} data-testid="feature-video"
-        className="group relative mb-4 block aspect-video w-full overflow-hidden rounded-lg border border-line bg-bg focus-visible:outline-2 focus-visible:outline-gold">
-        {/* eslint-disable-next-line @next/next/no-img-element -- statisches Vorschaubild, bereits passend skaliert */}
-        <img src={poster} alt="" loading="lazy" decoding="async" className="size-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
-        <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/10">
-          <span className="flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-medium text-on-gold shadow-lg">
-            <Play className="size-4 fill-current" aria-hidden />{playLabel}
+      {compact ? (
+        <button type="button" onClick={show} data-testid="feature-video" aria-label={`${playLabel}: ${title}`}
+          className="group block w-full min-w-0 text-left focus-visible:outline-2 focus-visible:outline-gold">
+          <span className="relative block aspect-video overflow-hidden rounded-lg border border-line bg-bg">
+            {/* eslint-disable-next-line @next/next/no-img-element -- statisches Vorschaubild, bereits passend skaliert */}
+            <img src={poster} alt="" loading="lazy" decoding="async" className="size-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
+            <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/10">
+              <span className="flex size-10 items-center justify-center rounded-full bg-gold text-on-gold shadow-lg"><Play className="size-4 fill-current" aria-hidden /></span>
+            </span>
           </span>
-        </span>
-        <span className="sr-only">: {title}</span>
-      </button>
+          <span className="mt-1.5 block text-xs leading-snug text-fg-2 group-hover:text-fg">{title}</span>
+        </button>
+      ) : (
+        <button type="button" onClick={show} data-testid="feature-video"
+          className="group relative mb-4 block aspect-video w-full overflow-hidden rounded-lg border border-line bg-bg focus-visible:outline-2 focus-visible:outline-gold">
+          {/* eslint-disable-next-line @next/next/no-img-element -- statisches Vorschaubild, bereits passend skaliert */}
+          <img src={poster} alt={title} loading="lazy" decoding="async" className="size-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
+          <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/10">
+            <span className="flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-medium text-on-gold shadow-lg">
+              <Play className="size-4 fill-current" aria-hidden />{playLabel}
+            </span>
+          </span>
+        </button>
+      )}
       <dialog ref={ref} onClose={() => setOpen(null)} aria-label={title}
         className="m-auto w-[min(1100px,calc(100vw-1rem))] rounded-xl max-sm:w-[min(calc((100dvh-9rem)*9/16),calc(100vw-1rem))] border border-line bg-surface p-0 text-fg backdrop:bg-black/80">
         <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-2">

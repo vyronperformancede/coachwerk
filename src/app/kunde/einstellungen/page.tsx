@@ -1,3 +1,4 @@
+import { NotInDemo } from "@/components/demo/not-in-demo";
 import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { getProfile, requireClient } from "@/server/auth";
@@ -15,11 +16,15 @@ import { AiConsentForm } from "@/components/ai/ai-settings-forms";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { AvatarEditor } from "@/components/clients/avatar-editor";
+import { signAvatar } from "@/server/avatars";
+import { TourRestartButton } from "@/components/layout/tour-restart";
+import { BirthdayForm } from "@/components/loyalty/birthday-form";
 
 export const generateMetadata = () => pageMetadata("settings");
 
 export default async function ClientSettingsPage() {
-  const [profile, { clientId, membership }] = await Promise.all([getProfile(), requireClient()]);
+  const [profile, { clientId, membership, firstName, lastName, avatarFileId }] = await Promise.all([getProfile(), requireClient()]);
   const { t } = await getT();
   const [code, orgSlug] = await Promise.all([loadMyReferral(clientId), loadOrgSlug(membership.organizationId)]);
   const personal = membership.kind === "personal";
@@ -30,10 +35,15 @@ export default async function ClientSettingsPage() {
     && Boolean((await supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle()).data?.enabled);
   const aiConsented = aiOffered && profile ? Boolean((await supabase.from("consent_records").select("id, consent_documents!inner(kind)")
     .eq("user_id", profile.id).eq("consent_documents.kind", "ai_processing").eq("granted", true).is("withdrawn_at", null).limit(1)).data?.length) : false;
+  const avatarSrc = await signAvatar(avatarFileId);
+  const birthDate = personal ? null : (await supabase.from("clients").select("birth_date").eq("id", clientId).maybeSingle()).data?.birth_date ?? null;
   const referralUrl = code && orgSlug ? `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/bewerbung/${orgSlug}?ref=${code}` : null;
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader title={t("settings.title")} />
+      <Card><CardHeader title={t("workspace.avatar.title")} /><CardBody>
+        <AvatarEditor clientId={clientId} name={profile?.full_name || `${firstName} ${lastName ?? ""}`.trim()} src={avatarSrc} self />
+      </CardBody></Card>
       <Card><CardHeader title={t("settings.profile")} /><CardBody>
         <ProfileForm initial={{ full_name: profile?.full_name ?? "", locale: profile?.locale ?? "de", theme: profile?.theme ?? "dark", unit_system: profile?.unit_system ?? "metric" }} />
       </CardBody></Card>
@@ -50,6 +60,11 @@ export default async function ClientSettingsPage() {
           <code className="break-all text-sm text-gold">{referralUrl}</code><CopyLinkButton url={referralUrl} />
         </CardBody></Card>
       )}
+      {!personal && (
+        <Card><CardHeader title={t("loyalty.birthday.title")} description={t("loyalty.birthday.text")} /><CardBody>
+          <BirthdayForm value={birthDate} />
+        </CardBody></Card>
+      )}
       {!personal && <Card><CardHeader title={t("anamnesis.title")} description={t("anamnesis.settingsText")} action={<ButtonLink href="/kunde/anamnese" variant="secondary" size="sm">{t("anamnesis.open")}</ButtonLink>} /></Card>}
       {aiOffered && (
         <Card id="ki-einwilligung"><CardHeader title={t("ai.consent.title")} description={t("ai.consent.text")} /><CardBody>
@@ -57,8 +72,9 @@ export default async function ClientSettingsPage() {
         </CardBody></Card>
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
-      <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><MfaPanel /></CardBody></Card>
-      {passkeyEnabled && <Card id="passkeys"><CardHeader title={t("auth.passkey.title")} /><CardBody><PasskeyPanel /></CardBody></Card>}
+      <Card><CardHeader title={t("workspace.tour.restartTitle")} description={t("workspace.tour.restartText")} action={<TourRestartButton home="/kunde" />} /></Card>
+      <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><NotInDemo><MfaPanel /></NotInDemo></CardBody></Card>
+      {passkeyEnabled && <Card id="passkeys"><CardHeader title={t("auth.passkey.title")} /><CardBody><NotInDemo><PasskeyPanel /></NotInDemo></CardBody></Card>}
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
       {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}
     </div>

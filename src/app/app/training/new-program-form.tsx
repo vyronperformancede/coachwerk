@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { Plus } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -13,13 +14,14 @@ export function NewProgramForm({ template }: { template: boolean }) {
   const { t } = useT();
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState(createProgramAction, initialState);
+  const keep = useKeepForm(action, state);
   const label = template ? t("training.newTemplate") : t("training.newProgram");
   if (!open) {
     return <div className="mb-4"><Button onClick={() => setOpen(true)}><Plus className="size-4" aria-hidden />{label}</Button></div>;
   }
   return (
     <Card className="mb-4 p-4">
-      <form action={action} className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+      <form {...keep} className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
         <input type="hidden" name="template" value={template ? "1" : "0"} />
         <FormError error={state.error} />
         <Field label={t("training.name")} error={state.fieldErrors?.name ? t("errors.nameRequired") : undefined}>

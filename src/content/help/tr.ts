@@ -5,12 +5,12 @@ export const helpTr: HelpTexts = {
   areas: {
     "selbst-tracker": {
       title: "Kendi takibini yapanlar ve danışanlar",
-      intro: "Antrenmanını kendisi takip eden herkes ve bir koçla çalışan danışanlar için.",
+      intro: "Antrenmanını kendisi takip eden herkes ve bir koçla çalışan danışanlar için rehberler: antrenman, beslenme, ilerleme, mesajlar ve aboneliğin.",
       short: "Antrenman, beslenme, ilerleme ve aboneliğin – adım adım.",
     },
     coach: {
       title: "Koçlar ve ekipler",
-      intro: "Danışanlarınla çalışmak için gereken her şey: kurulumdan faturaya kadar.",
+      intro: "Koçlar ve ekipler için rehberler: danışanlarınla çalışmak için gereken her şey, kurulumdan planlara ve check-in'lere, oradan faturaya kadar.",
       short: "Danışanlar, planlar, check-in'ler, randevular ve işin – basitçe anlatıldı.",
     },
     admin: {
@@ -95,6 +95,7 @@ export const helpTr: HelpTexts = {
         "Altında alışkanlıklarını ve son değerlerini bulursun.",
         "Ekranın altında Başlangıç, Antrenman, Beslenme ve İlerleme çubuğu vardır.",
         "Diğer tüm alanlara sağ üstteki menüden ulaşırsın.",
+        "Uygulamayı ilk açtığında kısa bir tur her şeyin nerede olduğunu gösterir. Turu atlayabilir, daha sonra ayarlardan yeniden başlatabilirsin.",
       ],
     },
     "training-aufzeichnen": {
@@ -113,6 +114,24 @@ export const helpTr: HelpTexts = {
         "Antrenmanı duraklatıp sonra devam edebilirsin.",
         "Yanlışlıkla egzersiz mi ekledin? Egzersizin sağ üstündeki çöp kutusuna dokun.",
         "Devam eden antrenmandan çıkarsan „Antrenman“ altında „Antrenmana devam et“ ile geri dönersin.",
+        "Alet dolu mu? Egzersizi iki okla değiştir. Koçun bir video eklediyse onu egzersizde „Teknik videosu“ altında bulursun.",
+      ],
+    },
+    "trainings-werkzeuge": {
+      title: "Interval zamanlayıcı, plaka hesaplayıcı ve egzersiz değiştirme",
+      summary: "Antrenmanın için üç yardımcı: EMOM, AMRAP ve Tabata zamanlayıcısı, taraf başına plakalar ve yedek egzersizler.",
+      steps: [
+        "Interval zamanlayıcı: „Antrenman“ı aç ve „Interval zamanlayıcı“ya dokun – ya da antrenman sırasında üstteki saat simgesine.",
+        "EMOM, AMRAP, Tabata veya kendi aralıklarını seç, tur ve süreleri ayarla ve „Başlat“a dokun. Önce kısa bir geri sayım çalışır.",
+        "AMRAP'ta her turdan sonra „Tur +1“e dokun. Her aşamanın son üç saniyesi bip sesi verir, aşama değişince telefon titrer.",
+        "Plaka hesaplayıcı: Ağırlıklı bir egzersizde „Plaka hesaplayıcı“ya dokun. Hedef ağırlığı gir ve barı seç.",
+        "Her tarafa hangi plakaların takılacağını görürsün. „Ağırlığı kullan“ ağırlığı bir sonraki açık sete yazar.",
+        "Egzersizi değiştir: Egzersizdeki iki oka dokun. Üstte koçunun önerileri, altta benzer egzersizler var. Değiştirmek için birine dokun.",
+      ],
+      tips: [
+        "Egzersizde henüz hiçbir set işaretlenmemişse değiştirebilirsin. Altında başta planlanan egzersiz görünür.",
+        "Plaka hesaplayıcıda salonunda hangi plakaların olduğunu seç. Seçimin kaydedilir.",
+        "Zamanlayıcı çalışırken ekran açık kalır. Sesli sinyalleri hoparlör simgesiyle kapatabilirsin.",
       ],
     },
     "verlauf-und-rekorde": {
@@ -149,6 +168,117 @@ export const helpTr: HelpTexts = {
         "Kalorileri ve vücut ağırlığını beslenme ayarlarında gizleyebilirsin.",
       ],
     },
+    "barcode-scannen": {
+      title: "Barkod tara",
+      summary: "Paketli besinleri kamerayla kaydet. Plus paketinden itibaren dahildir.",
+      steps: [
+        "„Beslenme“yi aç ve bir öğünün yanındaki yuvarlak artıya dokun.",
+        "Arama alanının yanındaki barkod simgesine dokun.",
+        "İlk seferde kamera erişimine izin ver. iPhone’da da çalışır.",
+        "Barkodu altın renkli çerçevenin içinde tut. Otomatik olarak tanınır.",
+        "Porsiyonu seç ve öğüne ekle.",
+      ],
+      tips: [
+        "Ürün bulunamazsa, ambalajdaki bilgilerle kendin oluşturabilirsin.",
+        "Kamera olmadan barkodun altındaki rakamları elle girersin.",
+        "Kamera görüntüsü yalnızca cihazında değerlendirilir ve kaydedilmez.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Haftalık beslenme değerlendirmesi",
+      summary: "Haftanın nasıl geçtiğini bir bakışta gör.",
+      steps: [
+        "„Beslenme“yi aç ve üstteki grafik simgesine ya da aşağıdaki „Haftalık analiz“e dokun.",
+        "En üstte günlük kalorilerini görürsün. Kesikli çizgi günlük hedefindir.",
+        "Altındaki halka, enerjinin protein, karbonhidrat ve yağa nasıl dağıldığını gösterir.",
+        "Tabloda lif, şeker, tuz, su ve kilogram vücut ağırlığı başına protein günlük ortalama olarak yer alır.",
+        "„En sık yenen besinler“ altında bu hafta en çok ne yediğini görürsün.",
+        "Başlığın yanındaki oklarla önceki haftaya geçersin.",
+      ],
+      tips: [
+        "Ortalama yalnızca bir şey kaydettiğin günleri sayar.",
+        "Bir besinde şeker veya tuz bilgisi yoksa altta bir not görünür.",
+      ],
+    },
+    "ziele-trainings-ruhetage": {
+      title: "Antrenman ve dinlenme günleri için hedefler",
+      summary: "Antrenman ve dinlenme günleri için farklı kalori ve makro hedefleri belirle (karbonhidrat döngüsü).",
+      steps: [
+        "„Beslenme“yi aç ve üstteki dişli simgesine dokun.",
+        "„Antrenman günleri“ altına kalorilerini ve makrolarını gir. Altında makrolarından kaç kalori çıktığını görürsün.",
+        "„Planlanan antrenman günleri“nde genellikle antrenman yaptığın günleri seç.",
+        "„Dinlenme günleri (isteğe bağlı)“yı aç ve antrenmansız günlerin değerlerini gir, örneğin daha az karbonhidrat.",
+        "„Hedefleri kaydet“e dokun. Günlükte kalori halkasının üstünde artık uygun hedefle „Antrenman günü“ veya „Dinlenme günü“ yazar.",
+      ],
+      tips: [
+        "Başka bir gün antrenman kaydedersen, o gün otomatik olarak antrenman günü sayılır.",
+        "Dinlenme günlerinde boş alanlar antrenman günündeki değeri kullanır.",
+        "Koçun hedef değerleri olan bir beslenme planı paylaştıysa planın değerleri geçerlidir.",
+      ],
+    },
+    "adaptives-kalorienziel": {
+      title: "Uyarlanabilir kalori hedefi",
+      summary: "Uygulama haftada bir, yediklerine ve kilo gidişatına göre uyarlanmış bir kalori hedefi önerir.",
+      steps: [
+        "„Beslenme“yi aç, dişli simgesine dokun ve „Haftalık öneriyi aç“ı işaretle.",
+        "Haftalık hedefini seç, örneğin „0,25 kg ver“ veya „Kiloyu koru“, ve kaydet.",
+        "Öğünlerini olabildiğince eksiksiz kaydet ve „İlerleme“ altında haftada birkaç kez tartıl.",
+        "Her pazartesi günlükte öneriyi ve dayandığı sayıları gösteren bir kart çıkar, örneğin „Günde 2.100 → 1.950 kcal“.",
+        "„Uygula“ya dokun, „Farklı bir değer uygula“ ile kendi sayını gir veya öneriyi reddet.",
+      ],
+      tips: [
+        "Bir öneri için 14 gün içinde en az 6 tam kaydedilmiş gün ve 3 hafta içinde en az 3 kilo kaydı gerekir.",
+        "Bir öneri hedefini haftada en fazla 250 kcal değiştirir ve asla 1.200 kcal'nin altına inmez.",
+        "Bir koçla çalışıyorsan önerileri koçun onaylar. O zaman önerinin incelendiğine dair bir not görürsün.",
+      ],
+    },
+    "fastentimer": {
+      title: "Aralıklı oruç zamanlayıcısı",
+      summary: "Aralıklı orucunu tek dokunuşla başlat ve ne kadar kaldığını gör.",
+      steps: [
+        "„Beslenme“yi aç ve üstteki kronometre simgesine dokun.",
+        "Oruç hedefini seç, örneğin 16:8 (16 saat oruç), veya kendi süreni gir.",
+        "Son öğününü bitirdiğinde „Orucu başlat“a dokun. Halka geçen süreyi, altında kalan süreyi ve hedef saatini gösterir.",
+        "Başlatmayı unuttun mu? „Başlangıç saatini değiştir“e dokun ve doğru saati gir.",
+        "Tekrar yemek yediğinde „Orucu bitir“e dokun. Geçmişte her orucu ve hedefe ulaşıp ulaşmadığını görürsün.",
+      ],
+      tips: [
+        "Bir oruç devam ederken zamanlayıcıyı doğrudan besin günlüğünde de görürsün.",
+        "Aralıklı oruç herkes için uygun değildir, örneğin hamilelikte, diyabette veya yeme bozukluklarında. Emin değilsen önce doktoruna danış.",
+      ],
+    },
+    "supplements": {
+      title: "Takviye planı",
+      summary: "Takviyelerini günün saatine göre ekle ve aldıklarını işaretle.",
+      steps: [
+        "„Beslenme“yi aç ve üstteki kapsül simgesine dokun.",
+        "„Takviye ekle“ye dokun ve ad, miktar ve zamanı gir, örneğin „Kreatin, 5 g, antrenman sonrası“.",
+        "İsteğe bağlı olarak günleri seç. Seçim yoksa takviye her gün geçerlidir.",
+        "„Bugün“ altında aldıklarını işaretlersin. Listeyi besin günlüğünün altında da görürsün.",
+        "„Düzenle“ ile bir kaydı değiştirir veya duraklatır, „Kaldır“ ile silersin.",
+      ],
+      tips: [
+        "„Koçtan“ işaretli kayıtları koçun ekledi. Onları işaretleyebilirsin ama değiştiremezsin.",
+        "Gıda takviyeleri dengeli beslenmenin yerini tutmaz. İlaç kullanıyorsan veya önceden var olan bir hastalığın varsa önce doktoruna danış.",
+      ],
+    },
+    mahlzeitenfotos: {
+      title: "Öğün fotoğrafları",
+      summary: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Koçla çalışan danışanlar koçlarından yorum alır.",
+      steps: [
+        "„Beslenme“yi aç ve üstte günü seç.",
+        "Bir öğünde, örneğin Öğle yemeğinde, artı işaretinin yanındaki kamera simgesine dokun.",
+        "Fotoğraf çek veya galeriden seç. Fotoğraf otomatik olarak küçültülür ve kaydedilir.",
+        "Fotoğraf öğünün altında küçük bir resim olarak görünür. Büyük görmek için üzerine dokun.",
+        "Açılan fotoğrafta not ekleyebilir, örneğin „restoran, yarım porsiyon“, veya fotoğrafı başka bir öğüne taşıyabilirsin.",
+        "Bir koçun varsa yorumlarını doğrudan fotoğrafta görür ve „Fotoğrafla ilgili mesaj“ alanından yanıt verebilirsin. Yeni yorumları zil simgesi bildirir.",
+        "„Fotoğrafı sil“ ve „Gerçekten sil“ ile fotoğrafı yorumlarıyla birlikte kaldırırsın.",
+      ],
+      tips: [
+        "Fotoğraflar gizlidir. Yalnızca sen ve seni takip eden ekip görebilir. Konum ve diğer meta veriler kaldırılır.",
+        "Fotoğraf bir kaydın yerini tutmaz: Kalori ve besin değerleri yalnızca yemeği de girersen sayılır.",
+      ],
+    },
     messwerte: {
       title: "Kilo ve ölçüleri kaydet",
       summary: "Kilo, çevre ölçüleri, uyku veya adımları nasıl kaydedersin ve gidişatını nasıl görürsün.",
@@ -167,6 +297,7 @@ export const helpTr: HelpTexts = {
       steps: [
         "„İlerleme“yi aç ve ilerleme fotoğraflarına kadar kaydır.",
         "Önden, yandan veya arkadan bir fotoğraf yükle.",
+        "Ya da „Poz yardımıyla fotoğraf çek“e dokun: Bu görünümdeki son fotoğrafın kameranın üzerinde yarı saydam durur. Ona göre dur, zamanlayıcıyı kullan ve „Fotoğrafı kaydet“e dokun.",
         "Yan yana karşılaştırmak için iki fotoğraf seç.",
       ],
       tips: [
@@ -184,6 +315,36 @@ export const helpTr: HelpTexts = {
         "„Paylaş“a veya „İndir“e dokun.",
       ],
       tips: ["Görsel yalnızca senin cihazında oluşturulur. Biz onu saklamayız."],
+    },
+    jahresrueckblick: {
+      title: "Yıllık özet",
+      summary: "Antrenman yılın paylaşmak için bir hikâye kartı olarak – antrenmanlar, kişisel rekorlar ve favori egzersizinle.",
+      steps: [
+        "Aralık ve ocak aylarında ana sayfada „Yıllık özeti aç“a dokun ya da „İlerleme“ › „Yıllık özet“i aç.",
+        "Yılı ve formatı seç: hikâye veya gönderi.",
+        "Görünecek en fazla altı değer seç, örneğin antrenmanlar, kaldırılan ağırlık, kişisel rekorlar veya favori egzersiz. Hiçbir şey önceden seçili değildir.",
+        "İsteğe bağlı: adını, bağlantıyı ve QR kodunu göster.",
+        "„Paylaş“a veya „İndir“e dokun.",
+      ],
+      tips: [
+        "Vücut ağırlığı ve sağlık değerleri bilerek dahil edilmez.",
+        "Görsel yalnızca senin için oluşturulur. Biz onu saklamayız.",
+      ],
+    },
+    erfolge: {
+      title: "Başarılar ve rozetler",
+      summary: "Antrenmanlar, seriler, kişisel rekorlar, alışkanlıklar, kardiyo, check-in'ler ve beslenme için rozet topla.",
+      steps: [
+        "Menüden „Başarılar“ı aç ya da „İlerleme“ sayfasındaki „Başarılar“ düğmesine dokun.",
+        "Her kart bir alanı gösterir, örneğin antrenmanlar ya da art arda antrenman haftaları.",
+        "Altın çubuk bir sonraki rozete ne kadar yaklaştığını gösterir.",
+        "Ne zaman kazandığını görmek için bir rozete dokun.",
+        "Yeni rozetler ana sayfanda ve bildirim olarak görünür.",
+      ],
+      tips: [
+        "Rozetler hep seninle kalır. Ara versen de hiçbirini kaybetmezsin.",
+        "Vücut ağırlığı ve sağlık değerleri bilerek sayılmaz; sıralama tablosu da yoktur.",
+      ],
     },
     gewohnheiten: {
       title: "Alışkanlıklar",
@@ -218,6 +379,7 @@ export const helpTr: HelpTexts = {
         "Koç sana tanışma görüşmesi için bir tarih önerir. Bildirim alırsın.",
       ],
       tips: [
+        "Henüz yeterli onaylı koç yoksa „Koç bul“ „Yakında“ gösterir. Yeterli sayıya ulaşıldığında liste otomatik olarak görünür.",
         "Aynı anda yalnızca bir koça talep gönderebilirsin.",
         "Koç yalnızca adını, e-postanı ve mesajını görür. Takip verilerini ancak ikiniz de onaylayınca görür.",
       ],
@@ -255,7 +417,7 @@ export const helpTr: HelpTexts = {
         "Bir mesaj yaz ya da resim, video, PDF veya sesli mesaj gönder.",
         "Simgedeki sayı yeni mesajları gösterir.",
       ],
-      tips: ["Kendi metin mesajlarını 24 saat boyunca düzenleyebilirsin."],
+      tips: ["Kendi metin mesajlarını 24 saat boyunca düzenleyebilirsin.", "Eski mesajları üstteki büyüteçle hızla bulursun."],
     },
     "weitere-bereiche-kunde": {
       title: "Koçla birlikte diğer alanlar",
@@ -265,7 +427,7 @@ export const helpTr: HelpTexts = {
         "Haftalık raporlar ve değerlendirmeler: koçundan özetler ve testler.",
         "Takvim: randevuları gör ve sunuluyorsa kendin ayırt.",
         "Belgeler ve kurslar: kılavuzlar, videolar ve öğrenme programları.",
-        "Gruplar, topluluk ve meydan okumalar: diğer danışanlarla birlikte.",
+        "Gruplar, topluluk ve meydan okumalar: diğer danışanlarla birlikte. Toplulukta fotoğraf ve video da paylaşabilirsin.",
         "Sözleşme ve ödemeler: anlaşman ve faturaların.",
       ],
       tips: ["Yalnızca koçunun kullandığı alanları görürsün."],
@@ -280,6 +442,50 @@ export const helpTr: HelpTexts = {
         "Her değerlendirmeyi görünür olmadan önce kontrol ederiz.",
       ],
     },
+    tagesform: {
+      title: "Tek dokunuşla günlük durum",
+      summary: "Ruh hâlini, enerjini ve uykunu her gün tek dokunuşla kaydet.",
+      steps: [
+        "Ana sayfada „Bugün nasılsın?“ kartını bulursun.",
+        "Her satırda uygun yüze dokun: çok kötüden çok iyiye.",
+        "Aynı yüze tekrar dokunmak değeri kaldırır.",
+        "„İlerleme“ altında son 14 günü görürsün.",
+      ],
+      tips: [
+        "Sorgu isteğe bağlıdır. Bir koç seninle çalışıyorsa değerlerini görür ve birkaç gün kötü geçtiğinde tepki verebilir.",
+        "Değerler asla anlık bildirimlerde veya e-postalarda görünmez.",
+      ],
+    },
+    erfolgsgeschichten: {
+      title: "Başarı hikâyeleri",
+      summary: "Danışanlar hikâyelerini kendileri yazar, sen koç web sitende gösterirsin.",
+      steps: [
+        "Danışan dosyasını aç ve „Başarı hikâyeleri“ altında „Başarı hikâyesi iste“ye dokun. Danışana bildirim gider.",
+        "Danışan metnini yazar, adının nasıl görüneceğini seçer ve yayına onay verir.",
+        "„Web sitesi“ altında gönderilen tüm hikâyeleri görürsün. „Yayınla“ veya „Gizle“ye dokun.",
+        "Yayınlanan hikâyeler, web siten yayındaysa koç web sitende görünür.",
+      ],
+      tips: [
+        "Metni değiştiremezsin. Böylece yorumlar gerçek kalır.",
+        "Danışan metnini değiştirirse yeniden onaylayana kadar kaybolur. Geri çekerse hemen silinir.",
+        "Otomatik iste: „Otomasyonlar“ içinde „Başarı hikâyesi iste“ eylemini kullan, örneğin koçluk yıl dönümünde.",
+      ],
+    },
+    "kunden-binden": {
+      title: "Danışan bağlılığı: günlük durum, doğum günü ve yıl dönümü",
+      summary: "Danışanlarının nasıl olduğunu gör ve otomatik olarak tebrik et.",
+      steps: [
+        "Danışan dosyasındaki „Günlük durum“ son 14 günün ruh hâli, enerji ve uyku değerlerini gösterir. Danışanlar bunları isteğe bağlı olarak ana sayfalarında işaretler.",
+        "Art arda birkaç kötü gün mü var? Bir uyarı görünür. Kısa bir mesaj çoğu zaman çok iyi gelir.",
+        "Danışan dosyasında „Doğum günü“ alanına tarihi gir. Danışanlar bunu ayarlarında kendileri de ekleyebilir.",
+        "„Otomasyonlar“ı aç ve „Doğum günü tebriği“ ile „Koçluk yıl dönümü“nü aç. Metinleri uyarlayabilirsin.",
+        "Yıl dönümü metnine koçluk başlangıcından bu yana geçen yıl sayısını ekleyebilirsin. Bunun için yer tutucuyu düzenleyici metin alanının altında gösterir.",
+      ],
+      tips: [
+        "Tebrikler en erken saat 8'de gönderilir ve sessiz saatlerine uyar.",
+        "29 Şubat'ta doğanlar diğer yıllarda tebriklerini 28 Şubat'ta alır.",
+      ],
+    },
     "abo-verwalten": {
       title: "Abonelik seç ve yönet",
       summary: "Basic, Plus veya Premium: aboneliğini nasıl seçersin, kupon kullanırsın veya iptal edersin.",
@@ -288,7 +494,8 @@ export const helpTr: HelpTexts = {
         "Aylık veya yıllık seç, sonra paketini seç.",
         "Kupon kodun var mı? „Kupon kodu“ alanına gir.",
         "„Ücretli abone ol“a dokun ve Stripe üzerinden güvenle öde.",
-        "Paket değiştirmek, ödeme yöntemini değiştirmek veya iptal etmek için „Aboneliği yönet“e dokun.",
+        "Paket veya ödeme yöntemini değiştirmek için „Aboneliği yönet“e dokun.",
+        "İptal etmek için „Sözleşmeleri burada iptal et“e dokun ve „Şimdi iptal et“ ile onayla. Onay e-posta ile gelir. İstersen bunun yerine 1 ila 3 ay duraklatabilirsin.",
       ],
       tips: [
         "Basic: antrenman, ölçümler, alışkanlıklar, kardiyo. Plus: ek olarak beslenme, fotoğraflar ve raporlar. Premium: ek olarak „Koç bul“.",
@@ -302,19 +509,22 @@ export const helpTr: HelpTexts = {
         "Menüden „Tavsiye et“i aç.",
         "Tavsiye bağlantını kopyala ya da doğrudan paylaş.",
         "Bağlantınla kaydolan herkes 7 günden daha uzun dener.",
-        "Bu kişi abone olursa bir aylık ücret hesabına alacak olarak eklenir.",
+        "Bu kişi abone olursa bir aylık ücret hesabına alacak olarak eklenir; en fazla kişinin aylık ödediği tutar kadar.",
+        "Kendi ikinci hesapların ve aynı e-posta veya ödeme yöntemine sahip hesaplar sayılmaz.",
       ],
     },
     "einstellungen-kunde": {
-      title: "Ayarlar",
+      title: "Danışan hesabındaki ayarlar",
       summary: "Dil, görünüm, birimler, bildirimler ve güvenlik.",
       steps: [
         "Menüden „Ayarlar“ı aç.",
+        "En üstte „Profil fotoğrafı“ altında kendi fotoğrafını yükle. Yalnızca sen ve koçun görebilir.",
         "Adını, dili (Deutsch, English, Türkçe), açık veya koyu tasarımı ve birimleri değiştir. „Kaydet“e dokun.",
         "„Bildirimler“ altında e-posta veya anlık bildirimle neler hakkında bilgi alacağını seçersin. Sessiz saatler de mümkündür.",
         "„Güvenlik“ altında ikinci adımlı girişi (uygulama kodu) açarsın. „Passkey'ler“ altında Face ID veya parmak izi ile girişi ayarlarsın.",
         "Burada bir koçun seni eklemek için ihtiyaç duyduğu kimliğini (A1-…) de bulursun.",
       ],
+      tips: ["„Tanıtım turu“ altında en önemli bölümleri istediğin zaman yeniden görebilirsin."],
     },
     "face-id-anmeldung": {
       title: "Face ID veya parmak izi ile giriş",
@@ -348,11 +558,38 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Koç olarak çalışmak istiyorum“ ile kaydol ve e-postanı onayla.",
         "Koçluk işinin adını gir. Bu senin çalışma alanındır.",
+        "İlk girişte kısa bir tur seni menü, arama, bildirimler, yardım ve başlangıç listen boyunca gezdirir.",
         "Panelde „İlk adımların“ listesi sana yol gösterir: firma bilgileri, ilk danışan, ilk plan, check-in'ler, paket.",
         "Panel her gün yapılacakları gösterir: açık check-in'ler, mesajlar, görevler ve randevular.",
         "„Paneli özelleştir“ ile hangi kutucukları görmek istediğini seçersin.",
       ],
       tips: ["Deneme süren 7 gündür, ödeme bilgisi olmadan, tüm özelliklerle.", "„Google ile devam et“ veya „Apple ile devam et“ ile de kayıt olabilirsin (görünüyorsa). O zaman şifreye gerek yok."],
+    },
+    "coach-menue": {
+      title: "Menü ve kısa açıklamalar",
+      summary: "Gruplara ayrılmış menü ve her öğenin yanındaki “?”.",
+      steps: [
+        "Menünün en üstünde her zaman Panel, Danışanlar, Mesajlar, Check-in'ler ve Takvim bulunur.",
+        "Diğer her şey gruplara ayrılmıştır: Koçluk, İçerik ve topluluk, Satış ve finans, Analiz ve Yönetim.",
+        "Bir grubu açmak veya kapatmak için adına dokun. Sayı, grupta kaç öğe olduğunu gösterir.",
+        "Bulunduğun sayfanın grubu otomatik olarak açıktır. Diğer hangi grupları açık bıraktığını cihazın hatırlar.",
+        "Her öğenin yanında küçük bir “?” vardır. Bilgisayarda fareyle öğenin üzerine gelince görünür; akıllı telefonda her zaman görünür.",
+        "“?” işaretine dokunduğunda hemen altında kısa bir açıklama çıkar. “Yardım merkezinde daha fazlası” ilgili kılavuzu açar.",
+      ],
+      tips: ["Ayarlar › Menü sırası altında her gruptaki öğeleri sıralar ve grupların tamamını yukarı veya aşağı taşırsın.", "Kilitli öğeler tarifene dahil değildir. Orada da “?” işlevin ne yaptığını açıklar."],
+    },
+    "suche-und-tour": {
+      title: "Arama ve tanıtım turu",
+      summary: "Danışanları, planları, egzersizleri, tarifleri ve mesajları tek bir aramayla bul.",
+      steps: [
+        "Menüde „Ara …“ öğesine tıkla veya akıllı telefonda üstteki büyütece dokun.",
+        "Bilgisayarda aramayı Ctrl + K (Mac: ⌘ + K) ile de açabilirsin.",
+        "En az iki karakter yaz; örneğin bir isim, bir egzersiz veya bir mesajdaki bir kelime.",
+        "Sonuçlar bölümlere göre sıralanır: sayfalar, danışanlar, adaylar, antrenman planları, egzersizler, beslenme planları, tarifler ve mesajlar.",
+        "Ok tuşlarıyla seç ve Enter ile aç ya da sonuca dokun.",
+        "Tanıtım turunu istediğin zaman Ayarlar › Tanıtım turu altından yeniden başlatırsın.",
+      ],
+      tips: ["Arama yalnızca zaten görme yetkin olanları gösterir. Atanmış danışanlara erişimi olan asistanlar yalnızca bu danışanları bulur.", "Bir danışan numarası (ör. 1001) tam olarak o danışanı bulur."],
     },
     "tarif-und-abo": {
       title: "Paket seç ve aboneliğini yönet",
@@ -361,20 +598,22 @@ export const helpTr: HelpTexts = {
         "„Ayarlar“ı, sonra „Abonelik“i aç. Ya da menünün altındaki paket kutusuna dokun.",
         "Aylık veya yıllık seç. Aktif paketin işaretlidir.",
         "İstediğin paketin düğmesine dokun ve Stripe üzerinden öde.",
-        "Yükseltme, faturalar, ödeme yöntemi ve iptal „Aboneliği yönet“ altındadır.",
+        "Yükseltme, faturalar ve ödeme yöntemi „Aboneliği yönet“ altındadır.",
+        "İptal etmek için „Sözleşmeleri burada iptal et“e dokun ve „Şimdi iptal et“ ile onayla. Onay e-posta ile gelir. Alternatif olarak 1 ila 3 ay duraklatabilirsin.",
         "Kupon kodunu ödemeden önce „Kupon kodu“ alanına gir.",
       ],
       tips: ["Kilit simgeli menü öğeleri paketine dahil değildir. Birine dokununca hangi pakette olduğunu görürsün."],
     },
     "einstellungen-coach": {
-      title: "Ayarlar",
+      title: "Koç portalındaki ayarlar",
       summary: "Firma bilgileri, renk, dil, menü ve güvenlik.",
       steps: [
         "„Ayarlar“ı aç.",
         "Organizasyon altında firma adını, adresi ve vergi numarasını gir. Bunlar faturalarda ve sözleşmelerde görünür.",
         "Danışan uygulaman için bir vurgu rengi seç.",
-        "„Menü sırası“ altında menüyü ihtiyacına göre sıralarsın.",
+        "„Menü sırası“ altında ana öğeleri ve her menü grubundaki öğeleri sıralar, grupların hangi sırayla görüneceğini belirlersin.",
         "„Güvenlik“ altında ikinci adımlı girişi aç. Bu, danışanlarının verilerini korur. „Passkey'ler“ altında bundan sonra Face ID veya parmak izi ile giriş yaparsın.",
+        "„Tanıtım turu“ altında turu istediğin zaman yeniden başlatırsın.",
       ],
     },
     "face-id-anmeldung-coach": {
@@ -420,12 +659,13 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Danışanlar“ı aç ve bir isme dokun. Arama ile herkesi hızla bulursun.",
         "En üstte durumu, koçu, hedefleri ve koçluk dönemini görürsün.",
+        "Profil fotoğrafı yüklemek için üstteki yuvarlak avatara (kamera simgesi) dokun. Küçük X ile tekrar kaldırırsın.",
         "Antrenman ve beslenme planlarını ve check-in'leri buradan ata.",
         "Not yaz. Dahili notları yalnızca ekibin görür, paylaşılan notları danışan da görür.",
         "Hiçbir şeyi unutmamak için görevler ve takip hatırlatmaları oluştur.",
         "Sekmelerle ilerleme, antrenman analizi, yol haritası, değerlendirmeler ve sağlık verilerini açarsın.",
       ],
-      tips: ["Kendi alanlarını, örneğin „Sakatlıklar“, Danışanlar › Alanlar altında oluşturursun."],
+      tips: ["Kendi alanlarını, örneğin „Sakatlıklar“, Danışanlar › Alanlar altında oluşturursun.", "„Başarılar“ bölümünde danışanın en son kazandığı rozetleri görürsün. Rozetler otomatik açılır.", "Profil fotoğrafları kare olarak kırpılır, konum bilgisi olmadan kaydedilir ve yalnızca ekibin ile danışan tarafından görülebilir."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruplar ve toplu işlemler",
@@ -474,6 +714,22 @@ export const helpTr: HelpTexts = {
         "Değişiklikler yeni bir sürüm olarak kaydedilir. Danışan onları ancak yayınladıktan sonra görür.",
       ],
     },
+    "vorlagen-bibliothek": {
+      title: "Şablon kütüphanesi: hazır planları kullan",
+      summary: "Hazır bir antrenman veya beslenme planıyla hemen başla ve onu uyarla.",
+      steps: [
+        "Menüde „Şablon kütüphanesi“ni aç veya „Antrenman“ bölümünde „Kütüphaneden başla“ya dokun.",
+        "Üstte „Antrenman planları“ veya „Beslenme planları“nı seç.",
+        "Bir plan aç. Egzersizler, setler ve dinlenmelerle tüm günleri ya da miktar ve besin değerleriyle tüm öğünleri görürsün.",
+        "„Şablon olarak kullan“a dokun. Plan artık şablonlarında ve zaten yayınlanmış durumda.",
+        "Planı uyarla veya doğrudan danışan profilinde ata.",
+      ],
+      tips: [
+        "Kütüphane Professional tarifinden itibaren dahildir; beslenme planları için tarifinde beslenme de olmalı.",
+        "Beslenme planları genel örneklerdir. Kalori ve miktarları her zaman kişiye göre ayarla.",
+        "Bir şablonu birden çok kez kullanabilirsin, örneğin farklı varyasyonlar için.",
+      ],
+    },
     uebungsbibliothek: {
       title: "Egzersiz kütüphanesi",
       summary: "Açıklamalı ve kas görselli 250'den fazla egzersiz – ve kendi egzersizlerin.",
@@ -482,6 +738,23 @@ export const helpTr: HelpTexts = {
         "Ada göre ara ya da kas grubuna ve ekipmana göre filtrele.",
         "Uygulama, sık yapılan hatalar ve kas görseli için bir egzersizi aç.",
         "„Kendi egzersizini oluştur“ ile video bağlantısıyla birlikte kendi egzersizlerini eklersin.",
+        "Her egzersize kendi teknik videonu yükleyebilir ve alternatifler belirleyebilirsin (bkz. „Kendi egzersiz videoların ve alternatifler“).",
+      ],
+    },
+    "eigene-uebungsvideos": {
+      title: "Kendi egzersiz videoların ve alternatifler",
+      summary: "Tekniği kendi videonla göster ve danışanların bir egzersizi neyle değiştirebileceğini belirle.",
+      steps: [
+        "„Antrenman“ı, ardından „Egzersiz kütüphanesi“ni aç ve bir egzersiz seç – kendi egzersizin ya da kütüphaneden.",
+        "„Kendi egzersiz videon“ altında „Video yükle“ye dokun ve bir video seç (MP4, MOV veya WebM, en fazla 50 MB).",
+        "Yüklemeden sonra danışanların videoyu antrenmanda doğrudan egzersizin yanında „Teknik videosu“ altında görür.",
+        "„Danışanlar için alternatifler“ altında yerine geçebilecek egzersizleri ekle, örneğin squat yerine leg press.",
+        "Bir danışan antrenmanda egzersizi değiştirdiğinde önce senin alternatiflerini, sonra benzer egzersizleri görür.",
+      ],
+      tips: [
+        "Yeni bir video eskisinin yerini alır. „Videoyu sil“ onu tamamen kaldırır.",
+        "Videoları yalnızca ekibin ve danışanların görür. Paketinin depolama alanından düşülür.",
+        "Alternatifler iki yönde de geçerlidir: Squat'a alternatif olarak leg press, leg press'te de squat'ı önerir.",
       ],
     },
     trainingsanalyse: {
@@ -518,6 +791,38 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Öğün olmadan yalnızca hedef değerler de verebilirsin."],
     },
+    "ernaehrungsziele-kunden": {
+      title: "Danışanın beslenme hedefleri, oruç ve takviyeler",
+      summary: "Antrenman ve dinlenme günleri için hedef belirle, haftalık kalori önerilerini onayla ve takviye planı oluştur.",
+      steps: [
+        "Danışanı aç. Beslenme bölümünde „Hedefler, oruç ve takviyeler“e dokun. „Açık öneri“ etiketi bir kararın beklediğini gösterir.",
+        "„Günlük hedefler“ altına antrenman günleri için kalori ve makroları gir, planlanan antrenman günlerini seç ve gerekirse ayrı değerler için „Dinlenme günleri“ni aç.",
+        "„Haftalık öneriyi aç“ı işaretle ve haftalık hedefi seç. „Hedefleri kaydet“ ile kaydet.",
+        "Pazartesileri sağda alım, kilo eğilimi ve tahmini harcamayla öneri çıkar. Bunun için bildirim alırsın.",
+        "„Uygula“ya dokun, farklı bir değer uygula veya öneriyi reddet. Hedefi değiştiğinde danışan bilgilendirilir.",
+        "„Takviye planı“ altında danışanın işaretleyebileceği kayıtlar eklersin. Sağ üstte son 7 günün alım oranını, üstünde son oruçları görürsün.",
+      ],
+      tips: [
+        "Hedef değerleri olan aktif bir beslenme planı bu günlük hedeflerden önceliklidir.",
+        "„Beslenmeyi yönet“ yetkisi olan ekip üyeleri değişiklik yapabilir. Danışanı yalnızca görebilenler her şeyi salt okunur görür.",
+        "Öneriler hedefi haftada en fazla 250 kcal değiştirir ve asla 1.200 kcal'nin altına inmez.",
+      ],
+    },
+    "mahlzeitenfotos-kommentieren": {
+      title: "Öğün fotoğraflarına yorum yap",
+      summary: "Danışanlarının tabak fotoğraflarına bak ve doğrudan fotoğrafa kısa geri bildirim ver.",
+      steps: [
+        "Bir danışan öğün fotoğrafı yüklediğinde zil simgesi seni bilgilendirir (danışan ve gün başına en fazla bir kez).",
+        "Danışanı aç. Beslenme bölümünde en yeni fotoğrafları görürsün; altın nokta yorumsuz fotoğrafları gösterir.",
+        "„Tüm öğün fotoğrafları“na dokun. Son 60 günün fotoğrafları öğün ve danışan notuyla birlikte güne göre sıralanır.",
+        "Yorumunu fotoğrafın altındaki alana yaz ve „Yorum yap“a dokun. Danışan bilgilendirilir ve yorumu fotoğrafta görür.",
+        "Danışan yanıt verirse yanıt yorumunun altında görünür ve sana bildirim gelir.",
+      ],
+      tips: [
+        "„Beslenmeyi yönet“ yetkisine sahip ekip üyeleri yorum yapabilir. Danışanı yalnızca görebilenler fotoğrafları yorum alanı olmadan görür.",
+        "Fotoğrafları yalnızca danışan silebilir. Kendi yorumlarını çöp kutusu simgesiyle kaldırırsın.",
+      ],
+    },
     "lebensmittel-und-rezepte": {
       title: "Besinler ve tarifler",
       summary: "Planların için kendi besinlerin ve tariflerin.",
@@ -526,6 +831,8 @@ export const helpTr: HelpTexts = {
         "100 g başına besin değerleriyle bir besin oluştur.",
         "Birkaç malzemeden bir tarif oluştur. Besin değerleri hesaplanır.",
         "Tarif içe aktarma ile, hakların varsa, bir web sitesinden tarif alırsın.",
+        "Plan ve tarif oluştururken temel besinler (Alman besin veritabanı BLS) ve markalı ürünler sen yazarken görünür. „Temel“ olarak işaretlidir ve seçtiğinde besinlerine eklenir.",
+        "Bir ürün eksik mi? „Besinler“ altında „Open Food Facts’te ara“ ile ad veya barkodla ara ve „İçe aktar“a dokun.",
       ],
     },
     "check-ins-einrichten": {
@@ -549,6 +856,20 @@ export const helpTr: HelpTexts = {
         "„Tamamla“ya dokun. Danışana bildirim gider.",
       ],
       tips: ["Business paketinde yapay zekâ asistanı sana bir taslakla yardım eder."],
+    },
+    diktieren: {
+      title: "Geri bildirimi sesle yaz",
+      summary: "Check-in geri bildirimini yazmak yerine söyle.",
+      steps: [
+        "Sahipler sesli girişi „Ayarlar“ → „Dikte (sesle giriş)“ altında açar: yalnızca cihazda veya tarayıcının konuşma hizmetiyle.",
+        "Bir check-in aç ve geri bildirim alanının yanındaki mikrofona dokun.",
+        "İlk seferde gizlilik notunu oku ve onayla.",
+        "Geri bildirimini söyle. Metin alana yazılır, sonra düzenleyebilirsin.",
+      ],
+      tips: [
+        "„Yalnızca bu cihazda“ üçüncü taraflara ses göndermez, ancak yalnızca bunu sunan tarayıcılarda çalışır (örneğin güncel Chrome).",
+        "Tarayıcının konuşma hizmeti kullanılıyorsa dikte ederken sağlık verilerinden bahsetmemeye çalış.",
+      ],
     },
     "ki-assistent": {
       title: "Check-in'ler için yapay zekâ asistanı",
@@ -593,6 +914,21 @@ export const helpTr: HelpTexts = {
         "„Ayarlar ve hazır metinler“ altında sık yazdığın metinleri kaydedersin.",
       ],
     },
+    "rundnachrichten": {
+      title: "Toplu mesajlar",
+      summary: "Tüm danışanlara veya bir gruba tek mesaj, hemen ya da planlı.",
+      steps: [
+        "„Mesajlar“ı aç ve „Toplu mesaj“a dokun.",
+        "Mesajını yaz. İlk ad yer tutucusuyla (alanın altındaki ipucuna bak) her danışana kişisel olarak hitap edersin.",
+        "Alıcıları seç: tüm danışanların veya bir grup.",
+        "„Hemen gönder“ veya tarih ve saatle „Zamanlanmış“ seç.",
+        "Geçmişte mesajın kaç danışana ulaştığını görürsün. Planlanmış mesajları iptal edebilirsin.",
+      ],
+      tips: [
+        "Her danışan mesajı kendi sohbetinde kişisel mesaj olarak alır ve diğer alıcıları görmez.",
+        "Yalnızca uygulama erişimi olan ve senin çalıştığın danışanlar alır.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videolar ve video analizi",
       summary: "Tekniği çizimler, açılar ve sesli yorumlarla kontrol et.",
@@ -610,10 +946,11 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Topluluk“u aç ve kurallarıyla alanlar oluştur.",
         "Danışanlar paylaşır, yorum yapar ve anketlerde oy verir. Sen yönetebilirsin.",
+        "„Fotoğraf veya video ekle“ ile bir gönderiye en fazla 4 görsel veya video eklersin. Danışanlar da bunu yapabilir.",
         "„Meydan okumalar“ı aç ve „Yeni meydan okuma“ya dokun, örneğin adım veya antrenman.",
         "Danışanlar anonim bir sıralama görür ve rozet kazanır.",
       ],
-      tips: ["Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir."],
+      tips: ["Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir.", "Bir gönderiyi gizlersen fotoğrafları ve videoları da başkalarına görünmez olur."],
     },
     "aufgaben-und-bibliothek": {
       title: "Görevler ve kütüphane",
@@ -634,7 +971,9 @@ export const helpTr: HelpTexts = {
         "Adım ekle: mesaj, e-posta, bildirim veya görev. Bekleme süreleri ve koşullar mümkündür.",
         "Akışı deneme çalıştırmasıyla test et. Sonra aç.",
         "„Günlük“ altında neyin ne zaman olduğunu görürsün.",
+        "Doğum günü ve koçluk yıl dönümü için hazır şablonlar da var. „Başarı hikâyesi iste“ eylemi otomatik olarak danışan yorumu ister.",
       ],
+      tips: ["Şablonların değiştirilmemiş varsayılan metinleri otomatik olarak danışanının dilinde gönderilir (Almanca, İngilizce veya Türkçe). Kendi metinlerin yazdığın gibi gönderilir."],
     },
     kalender: {
       title: "Takvim ve randevular",
@@ -644,8 +983,10 @@ export const helpTr: HelpTexts = {
         "Her hafta günü için müsaitliğini gir.",
         "Randevu oluştur, seri olarak da.",
         "Bir tür çevrimiçi ayırtılabiliyorsa danışanlar boş saatleri kendileri ayırtabilir.",
+        "Randevudaki “Düzenle” ile saati, süreyi, yeri veya notu değiştirirsin. Bir danışan randevusunu ertelersen danışanına otomatik bildirim gider.",
         "Sonra randevunun gerçekleşip gerçekleşmediğini işaretle.",
       ],
+      tips: ["Hesabın için çevrim içi ödemeler açıldığında bir randevu türüne fiyat verebilirsin. Danışanlar o zaman rezervasyon sırasında öder."],
     },
     "vertraege-und-pakete": {
       title: "Paketler ve sözleşmeler",
@@ -667,6 +1008,22 @@ export const helpTr: HelpTexts = {
         "Ödemeyi kaydet, örneğin havale, nakit veya PayPal ile.",
         "Faturayı oluştur. Otomatik olarak sıralı bir numara alır.",
         "Faturalar için gönderen ve banka bilgilerini „Ödeme ayarları“ altında belirlersin.",
+        "Faturalı bir alacağı iptal eder veya iade edersen, kendi numarasıyla otomatik olarak bir iptal faturası veya fatura düzeltmesi oluşur. Bunu „İptal ve düzeltme belgeleri“ altında bulursun; danışanın da faturasının yanında görür.",
+      ],
+      tips: ["Mali müşavirin için faturaları „Dışa aktar (DATEV/CSV)“ altında dışa aktar.", "Vergi numarası veya KDV kimlik numarası olmadan fatura oluşturulamaz – küçük işletmeler için de (§ 14 UStG)."],
+    },
+    rechnungsexport: {
+      title: "Faturaları dışa aktar (DATEV ve CSV)",
+      summary: "Bir ayın veya yılın faturalarını mali müşavirine ya da muhasebene ilet.",
+      steps: [
+        "„Ödemeler“i aç ve „Dışa aktar (DATEV/CSV)“ öğesine dokun.",
+        "Ay veya mali yıl ile formatı seç: DATEV kayıt paketi ya da basit CSV listesi.",
+        "DATEV için danışman ve müşteri numaranı bir kez gir. Hesap planı ve hesaplar SKR03 ve SKR04 için önceden doldurulmuştur.",
+        "Dosyayı indir ve mali müşavirine ilet.",
+      ],
+      tips: [
+        "İptal ve düzeltme belgeleri dahildir: iptaller iptal tarihinde ters kayıt, iadeler gelir azalışı olarak (ödemelerle birlikte ayrıca ödeme çıkışı olarak).",
+        "İlk dışa aktarımı göndermeden önce hesapları bir kez mali müşavirine kontrol ettir.",
       ],
     },
     kurse: {
@@ -708,6 +1065,14 @@ export const helpTr: HelpTexts = {
         "Künyeni ve gizlilik politikanı ekle.",
         "Önizlemeye bak ve sayfayı yayınla.",
         "İletişim formundan gelen talepler doğrudan „Potansiyel danışanlar“a düşer.",
+        "Paketleri doğrudan sat: „Sözleşmeler“ → „Paketler“i aç, sabit fiyatlı bir paket seç ve „Web sitesinde çevrimiçi rezerve edilebilir“ kutusunu işaretle.",
+        "Önce „Ödemeler“ → „Ödeme ayarları“ altında kendi Stripe hesabını bağla. Para doğrudan sana gelir.",
+        "Ardından web sitende „Hemen rezervasyon yap“ görünür. Adaylar sözleşme metnini görür, öder ve hemen hesaplarına bir bağlantı alır.",
+        "Danışan, aktif sözleşme, ödeme ve davet otomatik oluşur. Bir bildirim alırsın; rezervasyon „Ödemeler“ → „Çevrimiçi rezervasyonlar“ altında görünür.",
+      ],
+      tips: [
+        "Aylık, üç aylık veya yıllık paketlerde Stripe otomatik olarak tahsil etmeye devam eder. Sözleşmeyi feshedersen veya sonlandırırsan tahsilat da durur.",
+        "Sözleşme metnini ve cayma bildirimini hukuken kontrol ettir. Bunları pakete sözleşme şablonu olarak ekle.",
       ],
     },
     "steckbrief-und-anfragen": {
@@ -723,12 +1088,13 @@ export const helpTr: HelpTexts = {
     },
     "empfehlen-coach": {
       title: "Meslektaşlarını tavsiye et",
-      summary: "{product}'u başka koçlara tavsiye et ve bir ay ücretsiz kazan.",
+      summary: "{product}'u başka koçlara tavsiye et, her yeni koç için bir ay ücretsiz kazan.",
       steps: [
         "„Tavsiye et“i aç.",
         "Bağlantını kopyala ya da paylaş.",
         "Bağlantınla gelen yeni koçlar 7 günden daha uzun dener.",
-        "Bu kişi abone olursa bir aylık ücret hesabına alacak olarak eklenir.",
+        "Yeni koç bir koç paketi alırsa bir aylık ücret hesabına alacak olarak eklenir; en fazla yeni koçun aylık ödediği tutar kadar.",
+        "Önemli: Yalnızca yeni koçlar sayılır. Danışanların, kendi kendine takip edenler, ekip üyeleri ve aynı e-posta veya ödeme yöntemine sahip hesaplar ücretsiz ay kazandırmaz.",
       ],
     },
     "api-und-webhooks": {
@@ -759,6 +1125,7 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Destek“i aç.",
         "Yeni bir talep oluştur ve sorununu anlat.",
+        "Gerekirse en fazla beş resim veya PDF ekle, örneğin hatanın ekran görüntüsünü.",
         "Cevap verdiğimizde bir mesaj alırsın.",
       ],
       tips: ["Lütfen talepte danışanlarının sağlık verilerini gönderme."],
@@ -864,6 +1231,7 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Destek“i aç. Cevap bekleyen talepler işaretlidir.",
         "Bir talebi aç, cevapla ve her şey çözülünce kapat.",
+        "Talepteki ekleri tek tıkla açarsın. Kısa süreliğine korumalı bir bağlantıyla yüklenirler.",
         "„İletişim talepleri“ altında iletişim formundan gelen mesajları görürsün.",
         "Tamamlanan talepleri düzenli olarak sil.",
       ],

@@ -17,6 +17,8 @@ export interface HelpShot {
   /** Seite; Platzhalter {client}, {program}, {checkin}, {nutritionPlan} löst das Aufnahmeskript auf. */
   path: string;
   device: "mobile" | "desktop";
+  /** Optional: Element (CSS-Selektor), das vor der Aufnahme in die Bildmitte gescrollt wird; mit Präfix „click:“ wird es angeklickt. */
+  focus?: string;
 }
 
 export interface HelpArticleMeta {
@@ -27,7 +29,7 @@ export interface HelpArticleMeta {
   appPaths?: string[];
 }
 
-const m = (device: HelpShot["device"]) => (as: HelpShot["as"], path: string): HelpShot => ({ as, path, device });
+const m = (device: HelpShot["device"]) => (as: HelpShot["as"], path: string, focus?: string): HelpShot => (focus ? { as, path, device, focus } : { as, path, device });
 const mobile = m("mobile");
 const desktop = m("desktop");
 
@@ -38,11 +40,22 @@ export const helpArticles = [
   { slug: "app-installieren", area: "selbst-tracker", group: "self-start", shot: mobile("self", "/kunde") },
   { slug: "startseite", area: "selbst-tracker", group: "self-start", shot: mobile("self", "/kunde"), appPaths: ["/kunde"] },
   { slug: "training-aufzeichnen", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training"), appPaths: ["/kunde/training"] },
+  { slug: "trainings-werkzeuge", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/timer"), appPaths: ["/kunde/training/timer"] },
   { slug: "verlauf-und-rekorde", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/rekorde"), appPaths: ["/kunde/training/verlauf", "/kunde/training/rekorde"] },
   { slug: "ernaehrung-eintragen", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung"), appPaths: ["/kunde/ernaehrung"] },
+  { slug: "barcode-scannen", area: "selbst-tracker", group: "self-nutrition" },
+  { slug: "ernaehrungswoche", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/woche"), appPaths: ["/kunde/ernaehrung/woche"] },
+  { slug: "mahlzeitenfotos", area: "selbst-tracker", group: "self-nutrition", shot: mobile("client", "/kunde/ernaehrung") },
+  { slug: "ziele-trainings-ruhetage", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/einstellungen"), appPaths: ["/kunde/ernaehrung/einstellungen"] },
+  { slug: "adaptives-kalorienziel", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung") },
+  { slug: "fastentimer", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/fasten"), appPaths: ["/kunde/ernaehrung/fasten"] },
+  { slug: "supplements", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/supplements"), appPaths: ["/kunde/ernaehrung/supplements"] },
   { slug: "messwerte", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt"), appPaths: ["/kunde/fortschritt"] },
   { slug: "fortschrittsfotos", area: "selbst-tracker", group: "self-progress" },
   { slug: "fortschritt-teilen", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt/teilen"), appPaths: ["/kunde/fortschritt/teilen"] },
+  { slug: "jahresrueckblick", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/jahresrueckblick"), appPaths: ["/kunde/jahresrueckblick"] },
+  { slug: "erfolge", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/erfolge"), appPaths: ["/kunde/erfolge"] },
+  { slug: "tagesform", area: "selbst-tracker", group: "self-daily", shot: mobile("self", "/kunde", "[data-testid=daily-check]") },
   { slug: "gewohnheiten", area: "selbst-tracker", group: "self-daily", shot: mobile("self", "/kunde/gewohnheiten"), appPaths: ["/kunde/gewohnheiten"] },
   { slug: "cardio", area: "selbst-tracker", group: "self-daily", shot: mobile("self", "/kunde/aktivitaeten"), appPaths: ["/kunde/aktivitaeten"] },
   { slug: "coach-finden", area: "selbst-tracker", group: "self-coach", shot: mobile("self", "/kunde/coach-finden"), appPaths: ["/kunde/coach-finden"] },
@@ -59,6 +72,8 @@ export const helpArticles = [
 
   // ── Coaches ────────────────────────────────────────────────────
   { slug: "coach-loslegen", area: "coach", group: "coach-start", shot: desktop("coach", "/app"), appPaths: ["/app"] },
+  { slug: "suche-und-tour", area: "coach", group: "coach-start" },
+  { slug: "coach-menue", area: "coach", group: "coach-start", shot: desktop("coach", "/app/vorlagen", "click:[aria-controls='nav-help--app-vorlagen']") },
   { slug: "tarif-und-abo", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen/abo"), appPaths: ["/app/einstellungen/abo"] },
   { slug: "einstellungen-coach", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen"), appPaths: ["/app/einstellungen", "/app/benachrichtigungen"] },
   { slug: "face-id-anmeldung-coach", area: "coach", group: "coach-start", shot: desktop("guest", "/login") },
@@ -69,28 +84,37 @@ export const helpArticles = [
   { slug: "datenimport", area: "coach", group: "coach-clients", shot: desktop("coach", "/app/import"), appPaths: ["/app/import", "/app/kunden/import"] },
   { slug: "interessenten", area: "coach", group: "coach-clients", shot: desktop("coach", "/app/interessenten"), appPaths: ["/app/interessenten"] },
   { slug: "trainingsplan-erstellen", area: "coach", group: "coach-training", shot: desktop("coach", "/app/training/{program}"), appPaths: ["/app/training"] },
+  { slug: "vorlagen-bibliothek", area: "coach", group: "coach-training", shot: desktop("coach", "/app/vorlagen/ganzkoerper-einsteiger-studio"), appPaths: ["/app/vorlagen", "/app/vorlagen/[slug]"] },
   { slug: "uebungsbibliothek", area: "coach", group: "coach-training", shot: desktop("coach", "/app/training/uebungen"), appPaths: ["/app/training/uebungen"] },
+  { slug: "eigene-uebungsvideos", area: "coach", group: "coach-training", shot: desktop("coach", "/app/training/uebungen/{squat}#uebungsvideo") },
   { slug: "trainingsanalyse", area: "coach", group: "coach-training", shot: desktop("coach", "/app/kunden/{client}/training-analyse"), appPaths: ["/app/kunden/[id]/training-analyse"] },
   { slug: "live-training", area: "coach", group: "coach-training", shot: desktop("coach", "/app/live"), appPaths: ["/app/live"] },
   { slug: "ernaehrungsplan", area: "coach", group: "coach-nutrition", shot: desktop("coach", "/app/ernaehrung/{nutritionPlan}"), appPaths: ["/app/ernaehrung"] },
+  { slug: "ernaehrungsziele-kunden", area: "coach", group: "coach-nutrition", shot: desktop("coach", "/app/kunden/{client}/ernaehrungsziele"), appPaths: ["/app/kunden/[id]/ernaehrungsziele"] },
+  { slug: "mahlzeitenfotos-kommentieren", area: "coach", group: "coach-nutrition", shot: desktop("coach", "/app/kunden/{client}/mahlzeitenfotos"), appPaths: ["/app/kunden/[id]/mahlzeitenfotos"] },
   { slug: "lebensmittel-und-rezepte", area: "coach", group: "coach-nutrition", shot: desktop("coach", "/app/ernaehrung/rezepte"), appPaths: ["/app/ernaehrung/lebensmittel", "/app/ernaehrung/rezepte"] },
   { slug: "check-ins-einrichten", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/check-ins?tab=templates"), appPaths: ["/app/check-ins/vorlagen"] },
   { slug: "check-ins-pruefen", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/check-ins/{checkin}"), appPaths: ["/app/check-ins"] },
   { slug: "ki-assistent", area: "coach", group: "coach-checkins" },
+  { slug: "diktieren", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/einstellungen", "#diktat") },
   { slug: "fortschritt-und-berichte", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/kunden/{client}/fortschritt"), appPaths: ["/app/kunden/[id]/fortschritt", "/app/berichte"] },
   { slug: "roadmap-und-tests", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/assessments"), appPaths: ["/app/assessments", "/app/roadmap-vorlagen", "/app/kunden/[id]/roadmap", "/app/kunden/[id]/assessments"] },
   { slug: "nachrichten-coach", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/nachrichten"), appPaths: ["/app/nachrichten"] },
+  { slug: "rundnachrichten", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/nachrichten/rundnachrichten"), appPaths: ["/app/nachrichten/rundnachrichten"] },
   { slug: "videos-und-videoanalyse", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/videos"), appPaths: ["/app/videos", "/app/videoanalyse"] },
-  { slug: "community-und-challenges", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/challenges"), appPaths: ["/app/community", "/app/challenges"] },
+  { slug: "community-und-challenges", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/community/{space}"), appPaths: ["/app/community", "/app/challenges"] },
   { slug: "aufgaben-und-bibliothek", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/aufgaben"), appPaths: ["/app/aufgaben", "/app/bibliothek"] },
   { slug: "automatisierungen", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/automatisierungen"), appPaths: ["/app/automatisierungen"] },
   { slug: "kalender", area: "coach", group: "coach-business", shot: desktop("coach", "/app/kalender"), appPaths: ["/app/kalender"] },
   { slug: "vertraege-und-pakete", area: "coach", group: "coach-business", shot: desktop("coach", "/app/vertraege/pakete"), appPaths: ["/app/vertraege"] },
   { slug: "zahlungen-und-rechnungen", area: "coach", group: "coach-business", shot: desktop("coach", "/app/zahlungen"), appPaths: ["/app/zahlungen"] },
+  { slug: "rechnungsexport", area: "coach", group: "coach-business", shot: desktop("coach", "/app/zahlungen/export"), appPaths: ["/app/zahlungen/export"] },
   { slug: "kurse", area: "coach", group: "coach-business", shot: desktop("coach", "/app/kurse"), appPaths: ["/app/kurse"] },
   { slug: "studio", area: "coach", group: "coach-business", shot: desktop("coach", "/app/studio"), appPaths: ["/app/studio"] },
   { slug: "statistiken-und-kundenbindung", area: "coach", group: "coach-business", shot: desktop("coach", "/app/statistiken"), appPaths: ["/app/statistiken", "/app/kundenbindung"] },
   { slug: "website", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/website"), appPaths: ["/app/website"] },
+  { slug: "erfolgsgeschichten", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/website", "[data-testid=site-testimonials]") },
+  { slug: "kunden-binden", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kunden/{client}", "[data-testid=daily-check-history]") },
   { slug: "steckbrief-und-anfragen", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/steckbrief"), appPaths: ["/app/steckbrief", "/app/anfragen"] },
   { slug: "empfehlen-coach", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/empfehlen"), appPaths: ["/app/empfehlen"] },
   { slug: "api-und-webhooks", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/integrationen"), appPaths: ["/app/integrationen"] },

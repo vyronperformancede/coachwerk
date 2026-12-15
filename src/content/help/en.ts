@@ -5,12 +5,12 @@ export const helpEn: HelpTexts = {
   areas: {
     "selbst-tracker": {
       title: "Self-trackers and clients",
-      intro: "For everyone who tracks their own training, and for clients of a coach.",
+      intro: "Guides for everyone who tracks their own training and for clients of a coach: training, nutrition, progress, messages and subscription.",
       short: "Training, nutrition, progress and your plan – step by step.",
     },
     coach: {
       title: "Coaches and teams",
-      intro: "Everything you need to work with your clients: from setup to billing.",
+      intro: "Guides for coaches and teams: everything you need to work with your clients, from setup, plans and check-ins to billing.",
       short: "Clients, plans, check-ins, appointments and business – explained simply.",
     },
     admin: {
@@ -95,6 +95,7 @@ export const helpEn: HelpTexts = {
         "Below you find your habits and your latest values.",
         "At the bottom of the screen is the bar with Home, Training, Nutrition and Progress.",
         "You reach all other areas through the menu at the top right.",
+        "The first time you open the app, a short tour shows you where everything is. You can skip it and restart it later in the settings.",
       ],
     },
     "training-aufzeichnen": {
@@ -113,6 +114,24 @@ export const helpEn: HelpTexts = {
         "You can pause a workout and continue later.",
         "Added an exercise by mistake? Tap the bin at the top right of the exercise.",
         "If you leave a running workout, go to “Training” and tap “Continue workout” to get it back.",
+        "Machine taken? Swap the exercise with the two arrows. If your coach added a video, you'll find it on the exercise under “Technique video”.",
+      ],
+    },
+    "trainings-werkzeuge": {
+      title: "Interval timer, plate calculator and swapping exercises",
+      summary: "Three helpers for your workout: a timer for EMOM, AMRAP and Tabata, plates per side and fallback exercises.",
+      steps: [
+        "Interval timer: open “Training” and tap “Interval timer” – or, during a workout, the clock icon at the top.",
+        "Choose EMOM, AMRAP, Tabata or custom intervals, set rounds and times and tap “Start”. A short countdown runs first.",
+        "For AMRAP, tap “Round +1” after each round. The last three seconds of each phase beep, and your phone vibrates when the phase changes.",
+        "Plate calculator: on an exercise with weight, tap “Plate calculator”. Enter the target weight and choose the bar.",
+        "You'll see which plates go on each side. “Use this weight” puts the weight into the next open set.",
+        "Swap exercise: tap the two arrows on the exercise. Your coach's suggestions are at the top, similar exercises below. Tap one to swap.",
+      ],
+      tips: [
+        "You can swap as long as no set of that exercise is ticked off. The original exercise is shown underneath.",
+        "Set which plates your gym has in the plate calculator. Your choice is saved.",
+        "The screen stays on while the timer runs. Turn off the beeps with the speaker icon.",
       ],
     },
     "verlauf-und-rekorde": {
@@ -149,6 +168,117 @@ export const helpEn: HelpTexts = {
         "You can hide calories and body weight in the nutrition settings.",
       ],
     },
+    "barcode-scannen": {
+      title: "Scan a barcode",
+      summary: "Log packaged food with your camera. Included from the Plus plan.",
+      steps: [
+        "Open “Nutrition” and tap the round plus next to a meal.",
+        "Tap the barcode icon next to the search field.",
+        "Allow camera access the first time. This also works on iPhone.",
+        "Hold the barcode inside the gold frame. It is detected automatically.",
+        "Choose the portion and tap “Add to …”.",
+      ],
+      tips: [
+        "If a product is not found, you can create it yourself with the details from the package.",
+        "Without a camera, type the digits below the barcode by hand.",
+        "The camera image is only analysed on your device and never stored.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Weekly nutrition report",
+      summary: "See at a glance how your week went.",
+      steps: [
+        "Open “Nutrition” and tap the chart icon at the top or “Weekly analysis” further down.",
+        "At the top you see your calories per day. The dashed line is your daily goal.",
+        "Below, the ring shows how your energy is split between protein, carbs and fat.",
+        "The table lists fibre, sugar, salt, water and protein per kilogram of body weight as a daily average.",
+        "Under “Most frequent foods” you see what you ate most this week.",
+        "Use the arrows next to the heading to go to the previous week.",
+      ],
+      tips: [
+        "The average only counts days on which you logged something.",
+        "If a food has no data for sugar or salt, a note appears below.",
+      ],
+    },
+    "ziele-trainings-ruhetage": {
+      title: "Goals for training and rest days",
+      summary: "Set different calorie and macro goals for training and rest days (carb cycling).",
+      steps: [
+        "Open “Nutrition” and tap the gear icon at the top.",
+        "Enter your calories and macros under “Training days”. Below you see how many calories your macros add up to.",
+        "Under “Planned training days”, pick the weekdays you usually train.",
+        "Open “Rest days (optional)” and enter the values for days without training, for example fewer carbs.",
+        "Tap “Save goals”. Above the calorie ring the diary now shows “Training day” or “Rest day” with the matching goal.",
+      ],
+      tips: [
+        "If you log a workout on another day, that day automatically counts as a training day.",
+        "Empty rest-day fields use the training-day value.",
+        "If your coach has shared a nutrition plan with targets, the plan's values apply.",
+      ],
+    },
+    "adaptives-kalorienziel": {
+      title: "Adaptive calorie goal",
+      summary: "Once a week the app suggests an adjusted calorie goal – based on what you ate and your weight trend.",
+      steps: [
+        "Open “Nutrition”, tap the gear icon and tick “Turn on weekly suggestion”.",
+        "Choose your goal per week, for example “Lose 0.25 kg” or “Maintain weight”, and save.",
+        "Log your meals as completely as possible and weigh yourself several times a week under “Progress”.",
+        "Every Monday a card with the suggestion appears in the diary, for example “2,100 → 1,950 kcal per day”, with the numbers behind it.",
+        "Tap “Apply”, enter your own number with “Apply a different value” or dismiss the suggestion.",
+      ],
+      tips: [
+        "A suggestion needs at least 6 fully logged days within 14 days and at least 3 weigh-ins within 3 weeks.",
+        "A suggestion changes your goal by at most 250 kcal per week and never goes below 1,200 kcal.",
+        "If you work with a coach, your coach confirms the suggestions. You then see a note that they are reviewing it.",
+      ],
+    },
+    "fastentimer": {
+      title: "Fasting timer",
+      summary: "Start your intermittent fast with one tap and see how long is left.",
+      steps: [
+        "Open “Nutrition” and tap the stopwatch icon at the top.",
+        "Choose your fasting goal, for example 16:8 (fast for 16 hours), or enter your own duration.",
+        "Tap “Start fast” when you have finished your last meal. The ring shows the elapsed time, below it the time left and the goal time.",
+        "Forgot to start? Tap “Change start time” and enter the right time.",
+        "Tap “End fast” when you eat again. The history lists every fast and whether you reached your goal.",
+      ],
+      tips: [
+        "While a fast is running, you also see the timer right in the food diary.",
+        "Intermittent fasting is not suitable for everyone, for example during pregnancy, with diabetes or eating disorders. If in doubt, talk to your doctor first.",
+      ],
+    },
+    "supplements": {
+      title: "Supplement plan",
+      summary: "Add your supplements by time of day and tick off what you have taken.",
+      steps: [
+        "Open “Nutrition” and tap the capsule icon at the top.",
+        "Tap “Add supplement” and enter name, amount and time, for example “Creatine, 5 g, after training”.",
+        "Optionally pick weekdays. With nothing selected the supplement is daily.",
+        "Under “Today” you tick off what you have taken. You also see the list at the bottom of the food diary.",
+        "Use “Edit” to change or pause an entry and “Remove” to delete it.",
+      ],
+      tips: [
+        "Entries marked “From coach” were added by your coach. You can tick them off but not change them.",
+        "Food supplements do not replace a balanced diet. If you take medication or have pre-existing conditions, check with a doctor first.",
+      ],
+    },
+    mahlzeitenfotos: {
+      title: "Meal photos",
+      summary: "Photograph your plate right in the food diary. Coached clients get comments from their coach.",
+      steps: [
+        "Open “Nutrition” and pick the day at the top.",
+        "At a meal, for example Lunch, tap the camera icon next to the plus.",
+        "Take a photo or choose one from your library. It is resized and saved automatically.",
+        "The photo appears as a small image below the meal. Tap it to see it large.",
+        "In the opened photo you can add a note, for example “restaurant, half portion”, or move the photo to another meal.",
+        "If you have a coach, you see their comments right on the photo and can reply under “Message about this photo”. The bell tells you about new comments.",
+        "Use “Delete photo” and “Really delete” to remove the photo together with its comments.",
+      ],
+      tips: [
+        "Photos are private. Only you and your coaching team can see them. Location and other metadata are removed.",
+        "A photo does not replace an entry: calories and nutrients only count if you also log the food.",
+      ],
+    },
     messwerte: {
       title: "Log weight and measurements",
       summary: "How to record weight, measurements, sleep or steps and see your trend.",
@@ -167,6 +297,7 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Progress” and scroll to the progress photos.",
         "Upload a photo from the front, side or back.",
+        "Or tap “Take photo with pose guide”: your last photo of this view lies semi-transparent over the camera. Line yourself up, use the self-timer and tap “Save photo”.",
         "Pick two photos to compare them side by side.",
       ],
       tips: [
@@ -184,6 +315,36 @@ export const helpEn: HelpTexts = {
         "Tap “Share” or “Download”.",
       ],
       tips: ["The image is created only on your device. We don't store it."],
+    },
+    jahresrueckblick: {
+      title: "Year in review",
+      summary: "Your training year as a story card to share – with workouts, personal bests and your favourite exercise.",
+      steps: [
+        "In December and January, tap “Open year in review” on the home screen or open “Progress” › “Year in review”.",
+        "Choose the year and the format: story or post.",
+        "Pick up to six values, for example workouts, weight moved, personal bests or favourite exercise. Nothing is selected in advance.",
+        "Optional: show your first name as well as a link and QR code.",
+        "Tap “Share” or “Download”.",
+      ],
+      tips: [
+        "Body weight and health values are deliberately left out.",
+        "The image is created only for you. We don't store it.",
+      ],
+    },
+    erfolge: {
+      title: "Achievements and badges",
+      summary: "Collect badges for workouts, streaks, personal bests, habits, cardio, check-ins and nutrition.",
+      steps: [
+        "Open “Achievements” from the menu, or tap “Achievements” on the “Progress” page.",
+        "Each card shows one area, for example workouts or training weeks in a row.",
+        "The gold bar shows how close you are to the next badge.",
+        "Tap a badge to see when you earned it.",
+        "New badges appear on your home screen and as a notification.",
+      ],
+      tips: [
+        "Badges stay yours. You don't lose any after a break.",
+        "Body weight and health values deliberately don't count, and there is no leaderboard.",
+      ],
     },
     gewohnheiten: {
       title: "Habits",
@@ -218,6 +379,7 @@ export const helpEn: HelpTexts = {
         "The coach suggests a date for a first call. You'll get a notification.",
       ],
       tips: [
+        "While there are too few verified coaches, “Find a coach” shows “Coming soon”. The list appears automatically once there are enough.",
         "You can only contact one coach at a time.",
         "The coach only sees your name, your email and your message. Your tracking data is shared only when you both agree.",
       ],
@@ -255,7 +417,7 @@ export const helpEn: HelpTexts = {
         "Write a message or send a picture, video, PDF or voice message.",
         "A number on the icon shows new messages.",
       ],
-      tips: ["You can edit your own text messages for 24 hours."],
+      tips: ["You can edit your own text messages for 24 hours.", "Use the magnifier at the top to find older messages quickly."],
     },
     "weitere-bereiche-kunde": {
       title: "More areas with a coach",
@@ -265,7 +427,7 @@ export const helpEn: HelpTexts = {
         "Weekly reports and assessments: reviews and tests from your coach.",
         "Calendar: see appointments and, if offered, book them yourself.",
         "Documents and courses: guides, videos and learning programs.",
-        "Groups, community and challenges: together with other clients.",
+        "Groups, community and challenges: together with other clients. In the community you can also share photos and videos.",
         "Contract and payments: your agreement and your invoices.",
       ],
       tips: ["You only see areas your coach uses."],
@@ -280,6 +442,50 @@ export const helpEn: HelpTexts = {
         "We check every review before it becomes visible.",
       ],
     },
+    tagesform: {
+      title: "Daily check in one tap",
+      summary: "Log mood, energy and sleep every day with one tap each.",
+      steps: [
+        "On the home screen you'll find “How are you today?”.",
+        "Tap the matching face in each row: from very bad to very good.",
+        "Tap the same face again to remove the value.",
+        "Under “Progress” you see the last 14 days.",
+      ],
+      tips: [
+        "The check is optional. If a coach supports you, they see your values and can react when you've had several bad days.",
+        "The values never appear in push notifications or emails.",
+      ],
+    },
+    erfolgsgeschichten: {
+      title: "Success stories",
+      summary: "Clients write their own story, you show it on your coach website.",
+      steps: [
+        "Open the client profile and tap “Ask for a success story” under “Success stories”. The client gets a notification.",
+        "The client writes their text, chooses how their name appears and consents to publication.",
+        "Under “Website” you see all submitted stories. Tap “Publish” or “Hide”.",
+        "Published stories appear on your coach website once the website is published.",
+      ],
+      tips: [
+        "You can't edit the text. That keeps the voices genuine.",
+        "If the client changes their text, it disappears until you approve it again. If they withdraw it, it is deleted immediately.",
+        "Ask automatically: use the “Ask for a success story” action in “Automations”, for example on the coaching anniversary.",
+      ],
+    },
+    "kunden-binden": {
+      title: "Client retention: daily check, birthday and anniversary",
+      summary: "See how your clients are doing and congratulate them automatically.",
+      steps: [
+        "In the client profile, “Daily check” shows mood, energy and sleep for the last 14 days. Clients tap them on their home screen if they want to.",
+        "Several bad days in a row? A hint appears. A short message often works wonders.",
+        "Enter the date under “Birthday” in the client profile. Clients can also add it themselves in their settings.",
+        "Open “Automations” and switch on “Birthday greeting” and “Coaching anniversary”. You can adjust the texts.",
+        "In the anniversary text you can insert the number of years since the coaching start. The editor shows the placeholder below the text field.",
+      ],
+      tips: [
+        "Greetings go out at 8 am at the earliest and respect your quiet hours.",
+        "People born on 29 February get their greeting on 28 February in other years.",
+      ],
+    },
     "abo-verwalten": {
       title: "Choose and manage your plan",
       summary: "Basic, Plus or Premium: how to choose your plan, use a promo code or cancel.",
@@ -288,7 +494,8 @@ export const helpEn: HelpTexts = {
         "Choose monthly or yearly and then your plan.",
         "Have a promo code? Enter it in the “Promo code” field.",
         "Tap “Subscribe with obligation to pay” and pay securely via Stripe.",
-        "To change plan, change payment method or cancel, tap “Manage subscription”.",
+        "To change plan or payment method, tap “Manage subscription”.",
+        "To cancel, tap “Cancel contracts here” and confirm with “Cancel now”. You get a confirmation by email. If you like, you can pause for 1 to 3 months instead.",
       ],
       tips: [
         "Basic: training, measurements, habits, cardio. Plus: also nutrition, photos and reports. Premium: also “Find a coach”.",
@@ -302,19 +509,22 @@ export const helpEn: HelpTexts = {
         "Open “Refer a friend” from the menu.",
         "Copy your referral link or share it directly.",
         "Anyone who signs up with your link gets a trial longer than 7 days.",
-        "If that person subscribes, you get one month's fee as credit.",
+        "If that person subscribes, you get one month's fee as credit, at most what they pay per month.",
+        "Your own second accounts and accounts with the same email or payment method do not count.",
       ],
     },
     "einstellungen-kunde": {
-      title: "Settings",
+      title: "Settings in your client account",
       summary: "Language, look, units, notifications and security.",
       steps: [
         "Open “Settings” from the menu.",
+        "At the very top, upload a photo of yourself under “Profile picture”. Only you and your coach can see it.",
         "Change your name, language (Deutsch, English, Türkçe), light or dark design and units. Tap “Save”.",
         "Under “Notifications” you choose what you hear about by email or push. Quiet hours are possible too.",
         "Under “Security” you turn on sign-in with a second factor (app code). Under “Passkeys” you set up sign-in with Face ID or fingerprint.",
         "Here you also find your ID (A1-…), which a coach needs to add you.",
       ],
+      tips: ["Under “Introductory tour” you can have the most important areas shown to you again at any time."],
     },
     "face-id-anmeldung": {
       title: "Sign in with Face ID or fingerprint",
@@ -348,11 +558,38 @@ export const helpEn: HelpTexts = {
       steps: [
         "Sign up with “Work as a coach” and confirm your email.",
         "Enter the name of your coaching business. This is your workspace.",
+        "On your first login, a short tour guides you through the menu, search, notifications, help and your getting-started list.",
         "On the dashboard, the list “Your first steps” guides you: company details, first client, first plan, check-ins, plan.",
         "Every day the dashboard shows what needs doing: open check-ins, messages, tasks and appointments.",
         "With “Customise dashboard” you choose which tiles you want to see.",
       ],
       tips: ["Your trial lasts 7 days, without payment details, with all features.", "You can also sign up with “Continue with Google” or “Continue with Apple” (if shown). Then you don't need a password."],
+    },
+    "coach-menue": {
+      title: "Menu and quick explanations",
+      summary: "The menu in groups and the “?” next to each item.",
+      steps: [
+        "Dashboard, Clients, Messages, Check-ins and Calendar are always at the top of the menu.",
+        "Everything else is sorted into groups: Coaching, Content & community, Sales & finance, Insights and Administration.",
+        "Tap a group's name to expand or collapse it. The number shows how many items it contains.",
+        "The group of the page you are on is open automatically. Your device remembers which other groups you keep open.",
+        "There is a small “?” next to each item. On a computer it appears when you hover over the item; on a smartphone it is always visible.",
+        "Tapping the “?” shows a short explanation right below. “More in the help center” opens the matching guide.",
+      ],
+      tips: ["Under Settings › Menu order you sort the items within each group and move whole groups up or down.", "Items with a lock are not included in your plan. There, too, the “?” explains what the feature does."],
+    },
+    "suche-und-tour": {
+      title: "Search and introductory tour",
+      summary: "Find clients, plans, exercises, recipes and messages with one search.",
+      steps: [
+        "Click “Search …” in the menu, or tap the magnifier at the top on your smartphone.",
+        "On a computer you can also open search with Ctrl + K (Mac: ⌘ + K).",
+        "Type at least two characters, for example a name, an exercise or a word from a message.",
+        "Results are grouped by area: pages, clients, leads, training plans, exercises, nutrition plans, recipes and messages.",
+        "Select with the arrow keys and open with Enter, or tap the result.",
+        "You can restart the introductory tour at any time under Settings › Introductory tour.",
+      ],
+      tips: ["Search only shows what you are allowed to see anyway. Assistants with access to assigned clients only find those clients.", "A client number (e.g. 1001) finds exactly that client."],
     },
     "tarif-und-abo": {
       title: "Choose a plan and manage your subscription",
@@ -361,20 +598,22 @@ export const helpEn: HelpTexts = {
         "Open “Settings” and then “Subscription”. Or tap the plan box at the bottom of the menu.",
         "Choose monthly or yearly. Your active plan is marked.",
         "Tap the button of the plan you want and pay via Stripe.",
-        "Upgrades, invoices, payment method and cancellation are under “Manage subscription”.",
+        "Upgrades, invoices and payment method are under “Manage subscription”.",
+        "To cancel, tap “Cancel contracts here” and confirm with “Cancel now”. You get a confirmation by email. Alternatively you can pause for 1 to 3 months.",
         "Enter a promo code in the “Promo code” field before you pay.",
       ],
       tips: ["Menu items with a lock are not in your plan. Tap one to see which plan includes it."],
     },
     "einstellungen-coach": {
-      title: "Settings",
+      title: "Settings in the coach portal",
       summary: "Company details, colour, language, menu and security.",
       steps: [
         "Open “Settings”.",
         "Under organisation, enter company name, address and tax number. They appear on invoices and contracts.",
         "Choose an accent colour for your client app.",
-        "Under “Menu order” you sort the menu the way you need it.",
+        "Under “Menu order” you sort the items within the main items and each menu group and choose the order in which the groups appear.",
         "Under “Security”, turn on sign-in with a second factor. This protects your clients' data. Under “Passkeys” you can sign in with Face ID or fingerprint from now on.",
+        "Under “Introductory tour” you can restart the tour at any time.",
       ],
     },
     "face-id-anmeldung-coach": {
@@ -420,12 +659,13 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Clients” and tap a name. The search finds anyone quickly.",
         "At the top you see status, coach, goals and coaching period.",
+        "Tap the round avatar at the top (camera icon) to upload a profile picture. The small X removes it again.",
         "Assign training and nutrition plans and check-ins here.",
         "Write notes. Internal notes are only for your team, shared notes are seen by the client too.",
         "Create tasks and follow-ups so you don't forget anything.",
         "The tabs open progress, training analysis, roadmap, assessments and health data.",
       ],
-      tips: ["Create your own fields, for example “Injuries”, under Clients › Fields."],
+      tips: ["Create your own fields, for example “Injuries”, under Clients › Fields.", "Under “Achievements” you see the client's most recent badges. They unlock automatically.", "Profile pictures are cropped to a square, stored without location data and only visible to your team and the client."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Groups and bulk actions",
@@ -474,6 +714,22 @@ export const helpEn: HelpTexts = {
         "Changes are saved as a new version. The client sees them only after you publish.",
       ],
     },
+    "vorlagen-bibliothek": {
+      title: "Template library: use ready-made plans",
+      summary: "Start right away with a ready-made training or nutrition plan and adjust it.",
+      steps: [
+        "Open “Template library” in the menu or tap “Start from library” under “Training”.",
+        "Choose “Training plans” or “Nutrition plans” at the top.",
+        "Open a plan. You see every day with exercises, sets and rest, or every meal with amounts and nutrition values.",
+        "Tap “Use as template”. The plan is now in your templates and already published.",
+        "Adjust the plan or assign it directly in the client profile.",
+      ],
+      tips: [
+        "The library is included from the Professional plan; nutrition plans also need nutrition in your plan.",
+        "Nutrition plans are general examples. Always adjust calories and amounts to the person.",
+        "You can use a template several times, for example for different variations.",
+      ],
+    },
     uebungsbibliothek: {
       title: "Exercise library",
       summary: "Over 250 exercises with instructions and muscle images – plus your own.",
@@ -482,6 +738,23 @@ export const helpEn: HelpTexts = {
         "Search by name or filter by muscle group and equipment.",
         "Open an exercise for instructions, common mistakes and the muscle image.",
         "With “Create custom exercise” you add your own exercises, also with a video link.",
+        "In every exercise you can upload your own technique video and set alternatives (see “Your own exercise videos and alternatives”).",
+      ],
+    },
+    "eigene-uebungsvideos": {
+      title: "Your own exercise videos and alternatives",
+      summary: "Show the technique with your own video and decide what clients can swap an exercise for.",
+      steps: [
+        "Open “Training”, then “Exercise library”, and choose an exercise – your own or from the library.",
+        "Under “Your own exercise video”, tap “Upload video” and pick a video (MP4, MOV or WebM, up to 50 MB).",
+        "Once uploaded, your clients see the video during their workout right next to the exercise under “Technique video”.",
+        "Under “Alternatives for clients”, add exercises that work as a replacement, for example leg press instead of squat.",
+        "When a client swaps the exercise during a workout, they see your alternatives first, then similar exercises.",
+      ],
+      tips: [
+        "A new video replaces the old one. “Delete video” removes it completely.",
+        "Only your team and your clients can see the videos. They count towards your plan's storage.",
+        "Alternatives work both ways: leg press as an alternative to the squat also suggests the squat for the leg press.",
       ],
     },
     trainingsanalyse: {
@@ -518,6 +791,38 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["You can also set targets only, without any meals."],
     },
+    "ernaehrungsziele-kunden": {
+      title: "Client nutrition goals, fasting and supplements",
+      summary: "Set goals for training and rest days, confirm weekly calorie suggestions and create a supplement plan.",
+      steps: [
+        "Open the client. In the nutrition section tap “Goals, fasting & supplements”. A “Suggestion open” badge shows that a decision is waiting.",
+        "Under “Daily goals” enter calories and macros for training days, pick the planned training days and open “Rest days” for separate values if needed.",
+        "Tick “Turn on weekly suggestion” and choose the goal per week. Save with “Save goals”.",
+        "On Mondays the suggestion appears on the right with intake, weight trend and estimated expenditure. You get a notification.",
+        "Tap “Apply”, apply a different value or dismiss the suggestion. The client is notified when their goal changes.",
+        "Under “Supplement plan” you add entries the client can tick off. Top right shows the last 7 days' adherence; above it the latest fasts.",
+      ],
+      tips: [
+        "An active nutrition plan with targets takes priority over these daily goals.",
+        "Team members with the “Manage nutrition” permission can make changes. Anyone who can only view the client sees everything read-only.",
+        "Suggestions change the goal by at most 250 kcal per week and never go below 1,200 kcal.",
+      ],
+    },
+    "mahlzeitenfotos-kommentieren": {
+      title: "Comment on meal photos",
+      summary: "Look at your clients' plate photos and give short feedback right on the photo.",
+      steps: [
+        "When a client uploads a meal photo, the bell tells you (at most once per client and day).",
+        "Open the client. In the nutrition section you see the latest photos; a gold dot marks photos without a comment.",
+        "Tap “All meal photos”. Photos from the last 60 days are sorted by day, with the meal and the client's note.",
+        "Write your comment in the field below the photo and tap “Comment”. The client is notified and sees the comment on the photo.",
+        "If the client replies, the reply appears below your comment and you get a notification.",
+      ],
+      tips: [
+        "Team members with the “Manage nutrition” permission can comment. Anyone who may only view the client sees the photos without a comment field.",
+        "Only the client can delete photos. Remove your own comments with the trash icon.",
+      ],
+    },
     "lebensmittel-und-rezepte": {
       title: "Foods and recipes",
       summary: "Your own foods and recipes for your plans.",
@@ -526,6 +831,8 @@ export const helpEn: HelpTexts = {
         "Create a food with nutrients per 100 g.",
         "Build a recipe from several ingredients. The nutrients are calculated.",
         "With recipe import you take over a recipe from a website, if you have the rights to it.",
+        "When building plans and recipes, basic foods (German Nutrient Database) and branded products appear while you type. They are marked “Basic” and are added to your foods when you pick them.",
+        "A product is missing? Under “Foods”, use “Search Open Food Facts” by name or barcode and tap “Import”.",
       ],
     },
     "check-ins-einrichten": {
@@ -549,6 +856,20 @@ export const helpEn: HelpTexts = {
         "Tap “Complete”. The client gets a notification.",
       ],
       tips: ["With the Business plan, the AI assistant helps you with a draft."],
+    },
+    diktieren: {
+      title: "Dictate feedback",
+      summary: "Speak your check-in feedback instead of typing it.",
+      steps: [
+        "Owners turn on dictation under “Settings” → “Dictation (speech input)”: on the device only or via the browser's speech service.",
+        "Open a check-in and tap the microphone next to the feedback field.",
+        "Read the privacy notice and confirm it the first time.",
+        "Speak your feedback. The text appears in the field and you can still edit it.",
+      ],
+      tips: [
+        "“On this device only” sends no audio to third parties, but only works in browsers that offer it (for example current Chrome).",
+        "Avoid mentioning health data while dictating when the browser's speech service is used.",
+      ],
     },
     "ki-assistent": {
       title: "AI assistant for check-ins",
@@ -593,6 +914,21 @@ export const helpEn: HelpTexts = {
         "Under “Settings & snippets” you save texts you write often.",
       ],
     },
+    "rundnachrichten": {
+      title: "Broadcasts",
+      summary: "One message to all clients or a group, right away or scheduled.",
+      steps: [
+        "Open “Messages” and tap “Broadcast”.",
+        "Write your message. With the first-name placeholder (see the hint below the field) you address every client personally.",
+        "Choose the recipients: all your clients or one group.",
+        "Choose “Send now” or “Scheduled” with date and time.",
+        "The history shows how many clients received the message. You can cancel scheduled messages.",
+      ],
+      tips: [
+        "Every client receives the message as a private message in their chat and never sees other recipients.",
+        "Only clients with app access that you coach receive it.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videos and video analysis",
       summary: "Check technique with drawings, angles and voice comments.",
@@ -610,10 +946,11 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Community” and create spaces with rules.",
         "Clients post, comment and vote in polls. You can moderate.",
+        "With “Add photos or videos” you attach up to 4 images or videos to a post. Clients can do this too.",
         "Open “Challenges” and tap “New challenge”, for example steps or workouts.",
         "Clients see an anonymous leaderboard and earn badges.",
       ],
-      tips: ["Challenges about weight loss or calories are not possible on purpose."],
+      tips: ["Challenges about weight loss or calories are not possible on purpose.", "If you hide a post, its photos and videos are hidden from others too."],
     },
     "aufgaben-und-bibliothek": {
       title: "Tasks and library",
@@ -634,7 +971,9 @@ export const helpEn: HelpTexts = {
         "Add steps: message, email, notification or task. Waiting times and conditions are possible.",
         "Test the flow with the dry run. Then switch it on.",
         "Under “Log” you see what happened and when.",
+        "Ready-made templates also exist for birthdays and coaching anniversaries. The “Ask for a success story” action asks for a client testimonial automatically.",
       ],
+      tips: ["Unchanged default texts of the templates are sent automatically in your client's language (German, English or Turkish). Your own texts are sent exactly as you write them."],
     },
     kalender: {
       title: "Calendar and appointments",
@@ -644,8 +983,10 @@ export const helpEn: HelpTexts = {
         "Enter your availability for each weekday.",
         "Create appointments, also as a series.",
         "If a type can be booked online, clients can book free slots themselves.",
+        "Use “Edit” in the appointment to change time, duration, place or note. If you reschedule a client appointment, your client is notified automatically.",
         "Later, mark whether the appointment took place.",
       ],
+      tips: ["Once online payments are enabled for your account, you can give an appointment type a price. Clients then pay right when booking."],
     },
     "vertraege-und-pakete": {
       title: "Packages and contracts",
@@ -667,6 +1008,22 @@ export const helpEn: HelpTexts = {
         "Record the payment, for example by bank transfer, cash or PayPal.",
         "Create the invoice. It gets a running number automatically.",
         "Set sender and bank details for invoices under “Payment settings”.",
+        "If you cancel or refund a charge with an invoice, a cancellation invoice or invoice correction with its own number is created automatically. You find it under “Cancellation and correction documents”; your client sees it with their invoice.",
+      ],
+      tips: ["For your tax advisor, export invoices under “Export (DATEV/CSV)”.", "Invoices cannot be issued without a tax number or VAT ID – also for small businesses (§ 14 UStG)."],
+    },
+    rechnungsexport: {
+      title: "Export invoices (DATEV and CSV)",
+      summary: "Hand your invoices for a month or year to your tax advisor or bookkeeper.",
+      steps: [
+        "Open “Payments” and tap “Export (DATEV/CSV)”.",
+        "Choose a month or fiscal year and the format: DATEV booking batch or a simple CSV list.",
+        "For DATEV, enter your consultant and client number once. Chart and accounts are prefilled for SKR03 and SKR04.",
+        "Download the file and pass it on to your tax advisor.",
+      ],
+      tips: [
+        "Cancellation and correction documents are included: cancellations as a reversal on the cancellation date, refunds as a revenue reduction (with payments also as a payout).",
+        "Have your tax advisor check the accounts once before you send the first export.",
       ],
     },
     kurse: {
@@ -708,6 +1065,14 @@ export const helpEn: HelpTexts = {
         "Add your legal notice and privacy policy.",
         "Look at the preview and publish the page.",
         "Enquiries from the contact form go straight to “Leads”.",
+        "Sell packages directly: open “Contracts” → “Packages”, choose a package with a fixed price and tick “Bookable online on the website”.",
+        "First connect your own Stripe account under “Payments” → “Payment settings”. The money goes straight to you.",
+        "“Book now” then appears on your website. Prospects see the contract text, pay and get a link to their account right away.",
+        "Client, active contract, payment and invitation are created automatically. You get a notification, and the booking is listed under “Payments” → “Online bookings”.",
+      ],
+      tips: [
+        "For monthly, quarterly or yearly packages Stripe keeps charging automatically. If you cancel or end the contract, the charges stop too.",
+        "Have your contract text and withdrawal notice checked legally. Store them as the contract template of the package.",
       ],
     },
     "steckbrief-und-anfragen": {
@@ -723,12 +1088,13 @@ export const helpEn: HelpTexts = {
     },
     "empfehlen-coach": {
       title: "Refer other coaches",
-      summary: "Recommend {product} to other coaches and get a month free.",
+      summary: "Recommend {product} to other coaches and get a month free for every new coach.",
       steps: [
         "Open “Refer a friend”.",
         "Copy your link or share it.",
         "New coaches who use your link get a trial longer than 7 days.",
-        "If that person subscribes, you get one month's fee as credit.",
+        "If the new coach takes out a coach plan, you get one month's fee as credit, at most what the new coach pays per month.",
+        "Important: only new coaches count. Your clients, self-trackers, team members and accounts with the same email or payment method do not earn a free month.",
       ],
     },
     "api-und-webhooks": {
@@ -759,6 +1125,7 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Support”.",
         "Create a new ticket and describe your question.",
+        "If needed, attach up to five images or PDFs, for example a screenshot of the error.",
         "You get a message as soon as we reply.",
       ],
       tips: ["Please don't send us your clients' health data in a ticket."],
@@ -864,6 +1231,7 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Support”. Tickets waiting for a reply are marked.",
         "Open a ticket, reply and close it when everything is solved.",
+        "Open attachments in a ticket with one click. They load briefly through a protected link.",
         "Under “Contact requests” you see messages from the contact form.",
         "Delete finished requests regularly.",
       ],

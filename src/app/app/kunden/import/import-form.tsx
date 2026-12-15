@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useRef } from "react";
 import { useT } from "@/i18n/client";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { importClientsAction } from "../actions";
 export function ImportForm() {
   const { t } = useT();
   const [state, action, pending] = useActionState(importClientsAction, initialState);
+  const keep = useKeepForm(action, state);
   const modeRef = useRef<HTMLInputElement>(null);
   if (state.data?.imported) {
     return (
@@ -20,7 +22,7 @@ export function ImportForm() {
     );
   }
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       <input ref={modeRef} type="hidden" name="mode" value="preview" />
       <FormError error={state.error} />
       <label htmlFor="csv" className="block text-sm font-medium">CSV</label>

@@ -102,7 +102,7 @@ export const workoutSetSyncSchema = z.object({
   duration_seconds: z.number().int().min(0).max(86400).nullable(),
   distance_m: z.number().int().min(0).max(1000000).nullable(),
   completed: z.boolean(),
-  completed_at: z.string().datetime().nullable(),
+  completed_at: z.string().datetime({ offset: true }).nullable(),
   notes: z.string().max(500).nullable(),
 });
 
@@ -113,8 +113,8 @@ export const workoutSyncSchema = z.object({
     workout_day_id: z.string().uuid().nullable(),
     title: z.string().min(1).max(120),
     status: z.enum(["in_progress", "paused", "completed", "abandoned"]),
-    started_at: z.string().datetime(),
-    finished_at: z.string().datetime().nullable(),
+    started_at: z.string().datetime({ offset: true }),
+    finished_at: z.string().datetime({ offset: true }).nullable(),
     paused_seconds: z.number().int().min(0).max(86400),
     perceived_exertion: z.number().int().min(1).max(10).nullable(),
     notes: z.string().max(4000).nullable(),

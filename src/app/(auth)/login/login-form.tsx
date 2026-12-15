@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import Link from "next/link";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
@@ -11,8 +12,9 @@ import { loginAction } from "../actions";
 export function LoginForm({ next, passkeyAutofill = false }: { next?: string; passkeyAutofill?: boolean }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(loginAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-4" noValidate>
+    <form {...keep} className="space-y-4" noValidate>
       <input type="hidden" name="next" value={next ?? ""} />
       <FormError error={state.error} />
       <Field label={t("auth.login.email")}>

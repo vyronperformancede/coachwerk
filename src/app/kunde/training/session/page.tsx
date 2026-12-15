@@ -7,8 +7,10 @@ import { prescription } from "@/lib/workout/prescription";
 import { librarySlug } from "@/lib/training/muscle-images";
 import type { KnownRecords, TrackerExercise, TrackerState } from "@/lib/workout/tracker-model";
 import { requireClient } from "@/server/auth";
+import { loadExerciseVideos } from "@/server/exercise-videos";
 import { WorkoutTracker, type PreviousPerformance } from "./tracker";
 import { pageMetadata } from "@/lib/page-meta";
+import { exerciseName, snapshotExerciseName } from "@/lib/exercise-name";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -17,7 +19,7 @@ const n = (v: number | string | null) => (v === null ? null : Number(v));
 
 export default async function SessionPage({ searchParams }: PageProps<"/kunde/training/session">) {
   const { clientId } = await requireClient();
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const sp = await searchParams;
   const supabase = await createClient();
 
@@ -36,7 +38,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       const { data: planned } = plannedIds.length
         ? await supabase.from("workout_exercises").select("*").in("id", plannedIds)
         : { data: [] as never[] };
-      const { data: exInfo } = await supabase.from("exercises").select("id, measure, slug, organization_id").in("id", [...new Set((sets ?? []).map((x) => x.exercise_id).filter((x): x is string => !!x))]);
+      const { data: exInfo } = await supabase.from("exercises").select("id, name_de, name_en, measure, slug, organization_id").in("id", [...new Set((sets ?? []).map((x) => x.exercise_id).filter((x): x is string => !!x))]);
       const exercises: TrackerExercise[] = [];
       for (const row of sets ?? []) {
         let ex = exercises[row.exercise_order];
@@ -46,7 +48,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
           ex = exercises[row.exercise_order] = {
             key: `${row.exercise_order}-${row.exercise_id ?? row.exercise_name}`,
             exercise_id: row.exercise_id,
-            name: row.exercise_name,
+            name: snapshotExerciseName(row.exercise_name, info, locale),
             measure: info?.measure ?? "reps_weight",
             slug: info ? librarySlug(info) : null,
             planned_exercise_id: row.planned_exercise_id,
@@ -74,7 +76,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   } else if (dayId.success) {
     const { data: day } = await supabase
       .from("workout_days")
-      .select("id, name, day_index, workout_exercises(*, exercises(name_de, measure, slug, organization_id))")
+      .select("id, name, day_index, workout_exercises(*, exercises(name_de, name_en, measure, slug, organization_id))")
       .eq("id", dayId.data)
       .maybeSingle();
     if (!day) notFound();
@@ -88,7 +90,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
           duration_seconds: p.duration_seconds, distance_m: p.distance_m, completed: false, completed_at: null,
         });
         return {
-          key: `${i}-${p.id}`, exercise_id: p.exercise_id, name: p.exercises?.name_de ?? "–", measure: p.exercises?.measure ?? "reps_weight",
+          key: `${i}-${p.id}`, exercise_id: p.exercise_id, name: exerciseName(p.exercises, locale), measure: p.exercises?.measure ?? "reps_weight",
           slug: p.exercises ? librarySlug(p.exercises) : null,
           planned_exercise_id: p.id, group_key: p.group_key ?? "", rest_seconds: p.rest_seconds, target: prescription(presc, t), notes: p.notes ?? "",
           skipped: false,
@@ -133,8 +135,11 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
     }
   }
 
+  const videos = await loadExerciseVideos(supabase, exerciseIds);
+
   return (
     <WorkoutTracker
+      videos={videos}
       sessionId={sessionId.success ? sessionId.data : null}
       serverState={serverState}
       template={template}

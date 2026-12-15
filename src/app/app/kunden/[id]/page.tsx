@@ -27,7 +27,15 @@ import { ClientDailyPanel } from "@/components/daily/client-daily-panel";
 import { ClientContractPanel } from "@/components/contracts/client-contract-panel";
 import { ClientPaymentsPanel } from "@/components/payments/client-payments-panel";
 import { loadOrgFeatures } from "@/server/billing";
+import { loadOrgTz } from "@/server/calendar";
+import { ClientAchievementsPanel } from "@/components/achievements/client-achievements-panel";
+import { DailyCheckHistory } from "@/components/loyalty/daily-check-history";
+import { isoDateInTz } from "@/lib/training-schedule";
+import { requestTime } from "@/lib/time";
+import { ClientTestimonialPanel } from "@/components/loyalty/client-testimonial-panel";
 import { pageMetadata } from "@/lib/page-meta";
+import { AvatarEditor } from "@/components/clients/avatar-editor";
+import { signAvatar } from "@/server/avatars";
 
 export const generateMetadata = () => pageMetadata("client");
 
@@ -70,6 +78,8 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
     .map((a) => (a.organization_members as unknown as { profiles: { full_name: string } | null } | null)?.profiles?.full_name)
     .filter(Boolean);
 
+  const avatarSrc = await signAvatar(client.avatar_file_id);
+  const orgTz = await loadOrgTz(membership.organizationId);
   const { count: healthShares } = await supabase.from("health_shares").select("id", { count: "exact", head: true }).eq("client_id", client.id);
   return (
     <div className="space-y-6">
@@ -77,7 +87,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
       {limitHit && <Alert tone="warning">{t("billing.errors.limitClients")}</Alert>}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
-          <Avatar name={`${client.first_name} ${client.last_name}`} size={56} />
+          {canManage
+            ? <AvatarEditor clientId={client.id} name={`${client.first_name} ${client.last_name}`} src={avatarSrc} compact />
+            : <Avatar name={`${client.first_name} ${client.last_name}`} src={avatarSrc} size={56} />}
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">{client.first_name} {client.last_name}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-fg-2">
@@ -144,6 +156,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
           {(permissions.has("training.manage") || permissions.has("nutrition.manage") || permissions.has("checkins.manage") || permissions.has("progress.view")) && (
             <ClientDailyPanel clientId={client.id} canEdit={permissions.has("training.manage") || permissions.has("nutrition.manage") || permissions.has("checkins.manage")} />
           )}
+          {(permissions.has("training.manage") || permissions.has("progress.view")) && (
+            <DailyCheckHistory clientId={client.id} today={isoDateInTz(new Date(requestTime()), orgTz)} forCoach />
+          )}
 
           <Card>
             <CardHeader title={t("clients.notes")} />
@@ -180,6 +195,8 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         </div>
 
         <div className="min-w-0 space-y-6">
+          {permissions.has("progress.view") && <ClientAchievementsPanel clientId={client.id} tz={orgTz} />}
+          <ClientTestimonialPanel clientId={client.id} linked={Boolean(client.user_id)} tz={orgTz} />
           {canManage && (
             <Card>
               <CardHeader title={t("clients.invite")} />

@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { useT } from "@/i18n/client";
 import { locales } from "@/i18n/config";
@@ -23,11 +24,12 @@ export function slugify(input: string) {
 export function OrgForm() {
   const { t, locale } = useT();
   const [state, action, pending] = useActionState(createOrganizationAction, initialState);
+  const keep = useKeepForm(action, state);
   const fe = useFieldError(state.fieldErrors);
   const [slug, setSlug] = useState(state.data?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(false);
   return (
-    <form action={action} className="space-y-5" noValidate>
+    <form {...keep} className="space-y-5" noValidate>
       {state.error && !state.fieldErrors && <FormError error={state.error} />}
       <Field label={t("onboarding.orgName")} error={fe("name")}>
         {(p) => (

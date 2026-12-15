@@ -1,11 +1,13 @@
 import { formatDate, formatMoney, formatNumber } from "@/i18n/format";
 import type { Locale } from "@/i18n/config";
 import type { TranslateFn } from "@/i18n/translate";
-import type { InvoiceSnapshot } from "@/server/payments";
+import type { CorrectionSnapshot, InvoiceSnapshot } from "@/server/payments";
 import { PrintButton } from "@/components/ui/print-button";
 
 /** Rechnung aus dem unveränderlichen Snapshot (Druckansicht, „Als PDF speichern“ im Browser). */
-export function InvoiceView({ inv, status, t, locale, showDraftNotice }: { inv: InvoiceSnapshot; status: string; t: TranslateFn; locale: Locale; showDraftNotice?: boolean }) {
+export function InvoiceView({ inv, status, t, locale, showDraftNotice }: { inv: InvoiceSnapshot | CorrectionSnapshot; status: string; t: TranslateFn; locale: Locale; showDraftNotice?: boolean }) {
+  // Storno- bzw. Korrekturbeleg: eigener Titel, Verweis auf die Originalrechnung, keine Zahlungsangaben
+  const correction = "kind" in inv ? inv : null;
   const money = (c: number) => formatMoney(c, locale, inv.currency);
   const period = inv.servicePeriod.start
     ? `${formatDate(inv.servicePeriod.start, locale)}${inv.servicePeriod.end ? ` – ${formatDate(inv.servicePeriod.end, locale)}` : ""}`
@@ -30,17 +32,22 @@ export function InvoiceView({ inv, status, t, locale, showDraftNotice }: { inv: 
         {inv.recipient.country && <p>{inv.recipient.country}</p>}
       </div>
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-xl font-semibold">{t("payments.invoice.title")} {inv.number}</h1>
-        {status === "void" && <span className="text-lg font-bold text-danger">{t("payments.invoice.voided")}</span>}
-        {["paid", "partially_refunded", "refunded"].includes(status) && <span className="font-semibold text-success">{t("payments.invoice.paid")}</span>}
+        <h1 className="text-xl font-semibold">{correction ? t(`payments.corrections.${correction.kind}`) : t("payments.invoice.title")} {inv.number}</h1>
+        {!correction && status === "void" && <span className="text-lg font-bold text-danger">{t("payments.invoice.voided")}</span>}
+        {!correction && ["paid", "partially_refunded", "refunded"].includes(status) && <span className="font-semibold text-success">{t("payments.invoice.paid")}</span>}
       </div>
+      {correction && (
+        <p className="mb-4 font-medium" data-testid="correction-ref">
+          {t("payments.corrections.refersTo", { number: correction.refersTo.number, date: formatDate(correction.refersTo.issuedAt, locale) })}
+        </p>
+      )}
       <dl className="mb-6 grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-4">
-        <dt className="text-fg-3 print:text-black">{t("payments.invoice.number")}</dt><dd>{inv.number}</dd>
-        <dt className="text-fg-3 print:text-black">{t("payments.invoice.date")}</dt><dd>{formatDate(inv.issuedAt, locale)}</dd>
+        <dt className="text-fg-3 print:text-black">{t(correction ? "payments.corrections.number" : "payments.invoice.number")}</dt><dd>{inv.number}</dd>
+        <dt className="text-fg-3 print:text-black">{t(correction ? "payments.corrections.date" : "payments.invoice.date")}</dt><dd>{formatDate(inv.issuedAt, locale)}</dd>
         <dt className="text-fg-3 print:text-black">{t("payments.invoice.customerNo")}</dt><dd>{inv.recipient.clientNumber}</dd>
-        {inv.dueDate && <><dt className="text-fg-3 print:text-black">{t("payments.invoice.due")}</dt><dd>{formatDate(inv.dueDate, locale)}</dd></>}
+        {"dueDate" in inv && inv.dueDate && <><dt className="text-fg-3 print:text-black">{t("payments.invoice.due")}</dt><dd>{formatDate(inv.dueDate, locale)}</dd></>}
       </dl>
-      <p className="mb-4 text-xs">{period ? `${t("payments.invoice.servicePeriod")}: ${period}` : t("payments.invoice.serviceDate")}</p>
+      <p className="mb-4 text-xs">{period ? `${t("payments.invoice.servicePeriod")}: ${period}` : t(correction ? "payments.corrections.serviceDate" : "payments.invoice.serviceDate")}</p>
       <table className="mb-4 w-full border-collapse">
         <thead><tr className="border-b border-line text-left text-xs text-fg-3 print:text-black">
           <th className="py-2 pr-2 font-medium">{t("payments.invoice.position")}</th>
@@ -67,7 +74,8 @@ export function InvoiceView({ inv, status, t, locale, showDraftNotice }: { inv: 
         <div className="flex justify-between border-t border-line pt-1 font-semibold"><dt>{t("payments.invoice.total")}</dt><dd className="tabular-nums">{money(inv.grossCents)}</dd></div>
       </dl>
       {inv.taxMode === "small_business" && <p className="mt-4 text-xs">{t("payments.invoice.smallBusiness")}</p>}
-      {inv.bank && (
+      {correction && <p className="mt-4 text-xs">{t(correction.kind === "cancellation" ? "payments.corrections.cancellationNote" : "payments.corrections.refundNote")}</p>}
+      {"bank" in inv && inv.bank && (
         <div className="mt-6 text-xs">
           <p>{t("payments.invoice.payTo")}</p>
           <p>{inv.bank.holder} · IBAN {inv.bank.iban}{inv.bank.bic ? ` · BIC ${inv.bank.bic}` : ""}{inv.bank.bankName ? ` · ${inv.bank.bankName}` : ""}</p>

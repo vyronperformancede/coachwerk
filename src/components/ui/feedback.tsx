@@ -77,8 +77,14 @@ export function PageHeader({ title, description, actions }: { title: ReactNode; 
   );
 }
 
-export function Avatar({ name, size = 36 }: { name: string; size?: number }) {
+export function Avatar({ name, size = 36, src }: { name: string; size?: number; src?: string | null }) {
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("") || "?";
+  if (src) {
+    // Signierte, kurzlebige URL aus dem privaten Speicher (kein next/image: keine Zwischenspeicherung auf dem Server)
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={src} alt="" width={size} height={size} decoding="async" data-testid="avatar-image"
+      className="inline-block shrink-0 rounded-full border border-gold/30 bg-bg-2 object-cover" style={{ width: size, height: size }} aria-hidden />;
+  }
   return (
     <span className="inline-flex shrink-0 items-center justify-center rounded-full border border-gold/30 bg-bg-2 font-medium text-gold"
       style={{ width: size, height: size, fontSize: size * 0.38 }} aria-hidden>

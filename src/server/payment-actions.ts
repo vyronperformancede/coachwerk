@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -128,6 +130,8 @@ export async function deletePaymentAction(id: string): Promise<Simple> {
 
 /** Erstattung: manuelle Zahlungen werden dokumentiert, Stripe-Zahlungen auf dem Konto des Coaches erstattet. */
 export async function refundPaymentAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await managePayments();
   const id = uuid.safeParse(form.get("id"));
   const amount = parseMoney(form.get("amount"));
@@ -173,6 +177,8 @@ export async function issueInvoiceAction(_prev: ActionState, form: FormData): Pr
 }
 
 export async function savePaymentSettingsAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await managePayments();
   const opt = (max: number) => z.string().trim().max(max).optional().transform((v) => v || null);
   const parsed = z.object({
@@ -205,6 +211,8 @@ export async function savePaymentSettingsAction(_prev: ActionState, form: FormDa
 
 /** Eigenes Stripe-Konto des Coaching-Unternehmens anlegen bzw. Onboarding fortsetzen. */
 export async function connectStripeAction(): Promise<Simple> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await managePayments();
   const stripe = getStripe();
   if (!stripe || !connectConfig().enabled) return { ok: false, error: "payments.errors.connectDisabled" };
@@ -235,6 +243,8 @@ export async function connectStripeAction(): Promise<Simple> {
 }
 
 export async function refreshConnectAction(): Promise<Simple> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await managePayments();
   const stripe = getStripe();
   if (!stripe || !connectConfig().enabled) return { ok: false, error: "payments.errors.connectDisabled" };
@@ -254,6 +264,8 @@ export async function refreshConnectAction(): Promise<Simple> {
 
 /** Zahlungslink (Stripe Checkout als Direct Charge auf dem Konto des Coaches). Keine Coaching-Inhalte an Stripe. */
 export async function createPaymentLinkAction(id: string): Promise<Simple> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership } = await managePayments();
   if (!uuid.safeParse(id).success) return { ok: false, error: "errors.validation" };
   const stripe = getStripe();

@@ -22,7 +22,7 @@ export const brand = {
   poweredBy: "Powered by A-I-1 by VYRON",
   company: "VYRON",
   /** Vorgesehene Produktionsdomain (über NEXT_PUBLIC_SITE_URL überschreibbar) */
-  defaultUrl: "https://coachwerk.vyronshop.de",
+  defaultUrl: "https://a-i-1.de",
   themeColor: "#080808",
   gold: "#CFAE5A",
   /** Logo-Grafiken (aus dem Branding-Paket, proportional verkleinert) mit Pixelmaßen */

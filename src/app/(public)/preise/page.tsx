@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { loadMarketplaceOpen } from "@/server/marketplace";
 import { Check, Lock, Minus } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatMoney, formatNumber } from "@/i18n/format";
@@ -36,7 +37,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/preise">
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   return (
     <>
-      <PageIntro title={t("site.pricing.title")} intro={t(selfTracking ? "site.pricing.introPaths" : "site.pricing.intro")}>
+      <PageIntro title={t("site.pricing.heading")} intro={t(selfTracking ? "site.pricing.introPaths" : "site.pricing.intro")}>
         {selfTracking && (
           <nav aria-label={t("site.pricing.paths.label")} className="mt-8 inline-flex rounded-full border border-line bg-surface p-1" data-testid="pricing-paths">
             {(["coach", "selbst"] as const).map((k) => (
@@ -178,7 +179,7 @@ async function CoachPlans({ t, locale, visitor }: { t: T; locale: Locale; visito
 
 /** Nutzer-Abos (Selbst-Tracker): Monat/Jahr-Umschalter, drei Tarife, Vergleich und Fragen. Preise nur aus der Datenbank. */
 async function ConsumerPlans({ t, locale, visitor }: { t: T; locale: Locale; visitor: SiteVisitor }) {
-  const [plans, visible] = await Promise.all([loadConsumerPlans(), pricesVisible()]);
+  const [plans, visible, finderOpen] = await Promise.all([loadConsumerPlans(), pricesVisible(), loadMarketplaceOpen()]);
   const price = (p: (typeof plans)[number], iv: "month" | "year") =>
     visible ? p.plan_prices.find((x) => x.interval === iv && x.is_active && x.amount_cents != null && x.stripe_price_id) : undefined;
   const money = (row: { amount_cents: number | null; currency: string }) => formatMoney(row.amount_cents!, locale, row.currency);
@@ -228,20 +229,20 @@ async function ConsumerPlans({ t, locale, visitor }: { t: T; locale: Locale; vis
                 className={cn("relative flex flex-col rounded-[var(--radius-card)] border bg-surface p-6", highlight(p) ? "border-gold/70 ring-1 ring-gold/30" : "border-line")}>
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-lg font-semibold">{p.name}</h2>
-                  {highlight(p) && <Badge tone="gold">{t("site.pricing.self.coachBadge")}</Badge>}
+                  {highlight(p) && <Badge tone="gold">{t(finderOpen ? "site.pricing.self.coachBadge" : "site.pricing.self.coachBadgeSoon")}</Badge>}
                 </div>
                 <div className="mt-3 min-h-[5.5rem]">
                   {priceBlock(p, "month")}
                   {priceBlock(p, "year")}
                 </div>
-                <p className="mt-3 text-sm text-fg-2">{CONSUMER_TEXTS.has(p.key) ? t(`site.pricing.self.plans.${p.key}` as MessageKey) : p.description}</p>
+                <p className="mt-3 text-sm text-fg-2">{CONSUMER_TEXTS.has(p.key) ? t(`site.pricing.self.plans.${p.key}${p.key === "consumer_premium" && !finderOpen ? "_soon" : ""}` as MessageKey) : p.description}</p>
                 <ul className="mt-4 space-y-2 text-sm">
                   {CONSUMER_FEATURES.map((f) => {
                     const has = p.features.includes(f);
                     return (
                       <li key={f} className={has ? "flex gap-2" : "flex gap-2 text-fg-3"}>
                         {has ? <Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden /> : <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />}
-                        <span>{t(`billing.features.${f}` as MessageKey)}<span className="sr-only"> – {t(has ? "site.pricing.included" : "site.pricing.notIncluded")}</span></span>
+                        <span>{t(`billing.features.${f}` as MessageKey)}{f === "coach_finder" && has && !finderOpen && <> ({t("marketing.featuresFrom.soon")})</>}<span className="sr-only"> – {t(has ? "site.pricing.included" : "site.pricing.notIncluded")}</span></span>
                       </li>
                     );
                   })}

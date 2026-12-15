@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
@@ -10,8 +11,9 @@ import { verifyMfaAction } from "../../actions";
 export function MfaForm({ next }: { next?: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(verifyMfaAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-4">
+    <form {...keep} className="space-y-4">
       <input type="hidden" name="next" value={next ?? ""} />
       <FormError error={state.error} />
       <Field label={t("auth.mfa.code")}>

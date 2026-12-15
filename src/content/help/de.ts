@@ -8,12 +8,12 @@ export const helpDe: HelpTexts = {
   areas: {
     "selbst-tracker": {
       title: "Selbst-Tracker und Kunden",
-      intro: "Für alle, die ihr Training selbst festhalten, und für Kundinnen und Kunden eines Coaches.",
+      intro: "Anleitungen für alle, die ihr Training selbst festhalten, und für Kundinnen und Kunden eines Coaches: Training, Ernährung, Fortschritt, Nachrichten und Abo.",
       short: "Training, Ernährung, Fortschritt und dein Abo – Schritt für Schritt.",
     },
     coach: {
       title: "Coaches und Teams",
-      intro: "Alles, was du für die Arbeit mit deinen Kunden brauchst: von der Einrichtung bis zur Abrechnung.",
+      intro: "Anleitungen für Coaches und Teams: alles, was du für die Arbeit mit deinen Kunden brauchst, von der Einrichtung über Pläne und Check-ins bis zur Abrechnung.",
       short: "Kunden, Pläne, Check-ins, Termine und Geschäft – einfach erklärt.",
     },
     admin: {
@@ -99,6 +99,7 @@ export const helpDe: HelpTexts = {
         "Darunter findest du deine Gewohnheiten und deine letzten Werte.",
         "Unten am Bildschirm ist die Leiste mit Start, Training, Ernährung und Fortschritt.",
         "Alle weiteren Bereiche findest du über das Menü oben rechts.",
+        "Beim ersten Öffnen zeigt dir eine kurze Tour, wo du alles findest. Du kannst sie überspringen und später in den Einstellungen neu starten.",
       ],
     },
     "training-aufzeichnen": {
@@ -117,6 +118,24 @@ export const helpDe: HelpTexts = {
         "Du kannst ein Training pausieren und später fortsetzen.",
         "Übung aus Versehen hinzugefügt? Tippe bei der Übung auf den Mülleimer oben rechts.",
         "Verlässt du ein laufendes Training, holst du es unter „Training“ mit „Training fortsetzen“ zurück.",
+        "Gerät belegt? Tausche die Übung mit den zwei Pfeilen. Hat dein Coach ein Video hinterlegt, findest du es bei der Übung unter „Technik-Video“.",
+      ],
+    },
+    "trainings-werkzeuge": {
+      title: "Intervall-Timer, Scheiben-Rechner und Übung tauschen",
+      summary: "Drei Helfer für dein Training: Timer für EMOM, AMRAP und Tabata, Scheiben pro Seite und Ausweich-Übungen.",
+      steps: [
+        "Intervall-Timer: Öffne „Training“ und tippe auf „Intervall-Timer“ – oder im laufenden Training oben auf das Uhr-Symbol.",
+        "Wähle EMOM, AMRAP, Tabata oder eigene Intervalle, stelle Runden und Zeiten ein und tippe auf „Start“. Vor dem Start zählt ein Vorlauf herunter.",
+        "Bei AMRAP tippst du nach jeder Runde auf „Runde +1“. Die letzten drei Sekunden jeder Phase piepen, beim Wechsel vibriert das Handy.",
+        "Scheiben-Rechner: Tippe bei einer Übung mit Gewicht auf „Scheiben-Rechner“. Gib das Zielgewicht ein und wähle die Stange.",
+        "Du siehst, welche Scheiben auf jede Seite gehören. Mit „Gewicht übernehmen“ landet das Gewicht im nächsten offenen Satz.",
+        "Übung tauschen: Tippe bei der Übung auf die zwei Pfeile. Oben stehen die Vorschläge deines Coaches, darunter ähnliche Übungen. Tippe auf eine, um zu tauschen.",
+      ],
+      tips: [
+        "Tauschen geht, solange bei der Übung noch kein Satz abgehakt ist. Darunter steht dann, was ursprünglich geplant war.",
+        "Stell im Scheiben-Rechner ein, welche Scheiben dein Studio hat. Die Auswahl bleibt gespeichert.",
+        "Der Bildschirm bleibt an, solange der Timer läuft. Signaltöne kannst du mit dem Lautsprecher-Symbol ausschalten.",
       ],
     },
     "verlauf-und-rekorde": {
@@ -153,6 +172,117 @@ export const helpDe: HelpTexts = {
         "Kalorien und Gewicht kannst du in den Ernährungs-Einstellungen ausblenden.",
       ],
     },
+    "barcode-scannen": {
+      title: "Barcode scannen",
+      summary: "Trage verpackte Lebensmittel mit der Kamera ein. Enthalten ab dem Tarif Plus.",
+      steps: [
+        "Öffne „Ernährung“ und tippe bei einer Mahlzeit auf das runde Plus.",
+        "Tippe neben dem Suchfeld auf das Barcode-Symbol.",
+        "Erlaube beim ersten Mal den Zugriff auf die Kamera. Das klappt auch auf dem iPhone.",
+        "Halte den Strichcode in den goldenen Rahmen. Er wird automatisch erkannt.",
+        "Wähle die Portion und tippe auf „Zu … hinzufügen“.",
+      ],
+      tips: [
+        "Wird ein Produkt nicht gefunden, kannst du es mit den Angaben von der Verpackung selbst anlegen.",
+        "Ohne Kamera gibst du die Ziffern unter dem Strichcode von Hand ein.",
+        "Das Kamerabild wird nur auf deinem Gerät ausgewertet und nicht gespeichert.",
+      ],
+    },
+    "ernaehrungswoche": {
+      title: "Wochenauswertung Ernährung",
+      summary: "Sieh auf einen Blick, wie deine Woche gelaufen ist.",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Diagramm-Symbol oder unten auf „Wochenauswertung“.",
+        "Oben siehst du deine Kalorien je Tag. Die gestrichelte Linie ist dein Tagesziel.",
+        "Darunter zeigt der Ring, wie sich deine Energie auf Protein, Kohlenhydrate und Fett verteilt.",
+        "In der Tabelle stehen Ballaststoffe, Zucker, Salz, Wasser und Protein pro Kilogramm Körpergewicht als Durchschnitt pro Tag.",
+        "Unter „Häufigste Lebensmittel“ siehst du, was du diese Woche am meisten gegessen hast.",
+        "Mit den Pfeilen neben der Überschrift wechselst du zur Vorwoche.",
+      ],
+      tips: [
+        "Der Durchschnitt zählt nur Tage, an denen du etwas eingetragen hast.",
+        "Fehlen bei einem Lebensmittel Angaben wie Zucker oder Salz, steht ein Hinweis darunter.",
+      ],
+    },
+    "ziele-trainings-ruhetage": {
+      title: "Ziele für Trainings- und Ruhetage",
+      summary: "Leg andere Kalorien- und Makroziele für Trainings- und Ruhetage fest (Carb Cycling).",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Zahnrad.",
+        "Trag unter „Trainingstage“ deine Kalorien und Makros ein. Darunter siehst du, wie viele Kalorien sich aus den Makros ergeben.",
+        "Wähle bei „Geplante Trainingstage“ die Wochentage, an denen du normalerweise trainierst.",
+        "Öffne „Ruhetage (optional)“ und trag dort die Werte für trainingsfreie Tage ein, zum Beispiel weniger Kohlenhydrate.",
+        "Tippe auf „Ziele speichern“. Im Tagebuch steht jetzt über dem Kalorienring „Trainingstag“ oder „Ruhetag“ mit dem passenden Ziel.",
+      ],
+      tips: [
+        "Trägst du an einem anderen Tag ein Training ein, zählt dieser Tag automatisch als Trainingstag.",
+        "Leere Felder bei den Ruhetagen übernehmen den Wert vom Trainingstag.",
+        "Hat dein Coach dir einen Ernährungsplan mit Zielwerten freigegeben, gelten die Werte aus dem Plan.",
+      ],
+    },
+    "adaptives-kalorienziel": {
+      title: "Adaptives Kalorienziel",
+      summary: "Einmal pro Woche schlägt die App ein angepasstes Kalorienziel vor – aus dem, was du gegessen hast, und deinem Gewichtsverlauf.",
+      steps: [
+        "Öffne „Ernährung“, tippe auf das Zahnrad und setze den Haken bei „Wöchentlichen Vorschlag aktivieren“.",
+        "Wähle dein Ziel pro Woche, zum Beispiel „0,25 kg abnehmen“ oder „Gewicht halten“, und speichere.",
+        "Trag deine Mahlzeiten möglichst vollständig ein und wiege dich mehrmals pro Woche unter „Fortschritt“.",
+        "Jeden Montag erscheint im Tagebuch eine Karte mit dem Vorschlag, zum Beispiel „2.100 → 1.950 kcal pro Tag“, und den Zahlen, auf denen er beruht.",
+        "Tippe auf „Übernehmen“, gib mit „Anderen Wert übernehmen“ eine eigene Zahl ein oder verwirf den Vorschlag.",
+      ],
+      tips: [
+        "Für einen Vorschlag brauchst du in 14 Tagen mindestens 6 vollständig eingetragene Tage und in 3 Wochen mindestens 3 Gewichtseinträge.",
+        "Ein Vorschlag ändert dein Ziel höchstens um 250 kcal pro Woche und geht nie unter 1.200 kcal.",
+        "Bist du bei einem Coach, bestätigt dein Coach die Vorschläge. Du siehst dann den Hinweis, dass er den Vorschlag prüft.",
+      ],
+    },
+    "fastentimer": {
+      title: "Fastentimer",
+      summary: "Starte dein Intervallfasten mit einem Tipp und sieh, wie lange es noch dauert.",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Stoppuhr-Symbol.",
+        "Wähle dein Fastenziel, zum Beispiel 16:8 (16 Stunden fasten), oder trag eine eigene Dauer ein.",
+        "Tippe auf „Fasten starten“, wenn du deine letzte Mahlzeit beendet hast. Der Ring zeigt die vergangene Zeit, darunter Restzeit und Zielzeitpunkt.",
+        "Hast du vergessen zu starten, tippe auf „Startzeit ändern“ und trag die richtige Uhrzeit ein.",
+        "Tippe auf „Fasten beenden“, wenn du wieder isst. Im Verlauf siehst du jedes Fasten und ob du dein Ziel erreicht hast.",
+      ],
+      tips: [
+        "Läuft ein Fasten, siehst du den Timer auch direkt im Ernährungstagebuch.",
+        "Intervallfasten ist nicht für alle geeignet, etwa nicht in der Schwangerschaft, bei Diabetes oder Essstörungen. Sprich im Zweifel vorher mit deiner Ärztin oder deinem Arzt.",
+      ],
+    },
+    "supplements": {
+      title: "Supplement-Plan",
+      summary: "Leg deine Supplements nach Tageszeit an und hake ab, was du genommen hast.",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Kapsel-Symbol.",
+        "Tippe auf „Supplement hinzufügen“ und trag Name, Menge und Zeitpunkt ein, zum Beispiel „Kreatin, 5 g, nach dem Training“.",
+        "Wähle optional die Wochentage. Ohne Auswahl gilt das Supplement täglich.",
+        "Unter „Heute“ hakst du ab, was du genommen hast. Die Liste siehst du auch unten im Ernährungstagebuch.",
+        "Mit „Bearbeiten“ änderst oder pausierst du einen Eintrag, mit „Entfernen“ löschst du ihn.",
+      ],
+      tips: [
+        "Einträge mit „Vom Coach“ hat dein Coach angelegt. Du kannst sie abhaken, aber nicht ändern.",
+        "Nahrungsergänzungsmittel ersetzen keine ausgewogene Ernährung. Kläre die Einnahme bei Medikamenten oder Vorerkrankungen vorher ärztlich ab.",
+      ],
+    },
+    mahlzeitenfotos: {
+      title: "Mahlzeitenfotos",
+      summary: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Betreute Kunden erhalten dazu Kommentare ihres Coaches.",
+      steps: [
+        "Öffne „Ernährung“ und wähle oben den Tag.",
+        "Tippe bei der Mahlzeit, zum Beispiel Mittagessen, auf das Kamera-Symbol neben dem Plus.",
+        "Nimm ein Foto auf oder wähle eines aus deiner Mediathek. Es wird automatisch verkleinert und gespeichert.",
+        "Das Foto erscheint als kleines Bild unter der Mahlzeit. Tippe darauf, um es groß zu sehen.",
+        "Im geöffneten Foto kannst du eine Notiz ergänzen, zum Beispiel „Restaurant, halbe Portion“, oder das Foto einer anderen Mahlzeit zuordnen.",
+        "Hast du einen Coach, siehst du seine Kommentare direkt am Foto und kannst unter „Nachricht zum Foto“ antworten. Neue Kommentare meldet dir die Glocke.",
+        "Über „Foto löschen“ und „Wirklich löschen“ entfernst du das Foto samt Kommentaren.",
+      ],
+      tips: [
+        "Fotos sind privat. Sichtbar sind sie nur für dich und dein betreuendes Team. Aufnahmeort und andere Metadaten werden entfernt.",
+        "Ein Foto ersetzt keinen Eintrag: Kalorien und Nährwerte zählen nur, wenn du das Essen auch einträgst.",
+      ],
+    },
     messwerte: {
       title: "Gewicht und Maße eintragen",
       summary: "So hältst du Gewicht, Umfänge, Schlaf oder Schritte fest und siehst deinen Verlauf.",
@@ -171,6 +301,7 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Fortschritt“ und scrolle zu den Fortschrittsbildern.",
         "Lade ein Foto von vorne, von der Seite oder von hinten hoch.",
+        "Oder tippe auf „Mit Posen-Hilfe fotografieren“: Dein letztes Foto dieser Ansicht liegt halb durchsichtig über der Kamera. Stell dich passend hin, nutze den Selbstauslöser und tippe auf „Foto speichern“.",
         "Wähle zwei Fotos aus, um sie nebeneinander zu vergleichen.",
       ],
       tips: [
@@ -188,6 +319,36 @@ export const helpDe: HelpTexts = {
         "Tippe auf „Teilen“ oder „Herunterladen“.",
       ],
       tips: ["Das Bild entsteht nur auf deinem Gerät. Wir speichern es nicht."],
+    },
+    jahresrueckblick: {
+      title: "Jahresrückblick",
+      summary: "Dein Trainingsjahr als Story-Karte zum Teilen – mit Trainings, Bestleistungen und deiner Lieblingsübung.",
+      steps: [
+        "Tippe im Dezember und Januar auf der Startseite auf „Jahresrückblick ansehen“ oder öffne „Fortschritt“ › „Jahresrückblick“.",
+        "Wähle das Jahr und das Format: Story oder Beitrag.",
+        "Wähle bis zu sechs Werte, zum Beispiel Trainings, bewegtes Gewicht, Bestleistungen oder Lieblingsübung. Nichts ist vorausgewählt.",
+        "Optional: Vornamen sowie Link und QR-Code zeigen.",
+        "Tippe auf „Teilen“ oder „Herunterladen“.",
+      ],
+      tips: [
+        "Körpergewicht und Gesundheitswerte sind bewusst nicht dabei.",
+        "Das Bild wird nur für dich erstellt. Wir speichern es nicht.",
+      ],
+    },
+    erfolge: {
+      title: "Erfolge und Abzeichen",
+      summary: "Sammle Abzeichen für Trainings, Serien, Bestleistungen, Gewohnheiten, Cardio, Check-ins und Ernährung.",
+      steps: [
+        "Öffne über das Menü „Erfolge“ oder unter „Fortschritt“ den Knopf „Erfolge“.",
+        "Jede Karte zeigt einen Bereich, zum Beispiel Trainings oder Trainingswochen in Folge.",
+        "Der goldene Balken zeigt, wie weit du bis zum nächsten Abzeichen bist.",
+        "Tippe auf ein Abzeichen, um zu sehen, wann du es erreicht hast.",
+        "Neue Abzeichen erscheinen auf deiner Startseite und als Benachrichtigung.",
+      ],
+      tips: [
+        "Abzeichen bleiben dir. Auch nach einer Pause verlierst du keines.",
+        "Körpergewicht und Gesundheitswerte zählen bewusst nicht, und es gibt keine Rangliste.",
+      ],
     },
     gewohnheiten: {
       title: "Gewohnheiten",
@@ -222,6 +383,7 @@ export const helpDe: HelpTexts = {
         "Der Coach schlägt dir einen Termin für ein Kennenlernen vor. Du wirst benachrichtigt.",
       ],
       tips: [
+        "Sind noch zu wenige geprüfte Coaches dabei, zeigt „Coach finden“ „Bald verfügbar“. Die Liste erscheint automatisch, sobald es genug sind.",
         "Du kannst immer nur einen Coach gleichzeitig anfragen.",
         "Der Coach sieht nur deinen Namen, deine E-Mail und deine Nachricht. Deine Tracking-Daten sieht er erst, wenn ihr beide zustimmt.",
       ],
@@ -259,7 +421,7 @@ export const helpDe: HelpTexts = {
         "Schreibe eine Nachricht oder sende ein Bild, ein Video, eine PDF oder eine Sprachnachricht.",
         "Eine Zahl am Symbol zeigt dir neue Nachrichten an.",
       ],
-      tips: ["Eigene Textnachrichten kannst du 24 Stunden lang bearbeiten."],
+      tips: ["Eigene Textnachrichten kannst du 24 Stunden lang bearbeiten.", "Über die Lupe oben findest du ältere Nachrichten schnell wieder."],
     },
     "weitere-bereiche-kunde": {
       title: "Weitere Bereiche mit Coach",
@@ -269,7 +431,7 @@ export const helpDe: HelpTexts = {
         "Wochenberichte und Leistungstests: Rückblicke und Tests von deinem Coach.",
         "Kalender: Termine ansehen und, wenn angeboten, selbst buchen.",
         "Dokumente und Kurse: Anleitungen, Videos und Lernprogramme.",
-        "Gruppen, Community und Challenges: gemeinsam mit anderen Kunden.",
+        "Gruppen, Community und Challenges: gemeinsam mit anderen Kunden. In der Community kannst du auch Fotos und Videos teilen.",
         "Vertrag und Zahlungen: deine Vereinbarung und deine Rechnungen.",
       ],
       tips: ["Du siehst nur Bereiche, die dein Coach nutzt."],
@@ -284,6 +446,50 @@ export const helpDe: HelpTexts = {
         "Wir prüfen jede Bewertung, bevor sie sichtbar wird.",
       ],
     },
+    tagesform: {
+      title: "Tagesform mit einem Tipp",
+      summary: "Stimmung, Energie und Schlaf jeden Tag mit je einem Tipp festhalten.",
+      steps: [
+        "Auf der Startseite findest du „Wie geht's dir heute?“.",
+        "Tippe in jeder Zeile auf das passende Gesicht: von sehr schlecht bis sehr gut.",
+        "Nochmal auf dasselbe Gesicht tippen entfernt den Wert wieder.",
+        "Unter „Fortschritt“ siehst du den Verlauf der letzten 14 Tage.",
+      ],
+      tips: [
+        "Die Abfrage ist freiwillig. Betreut dich ein Coach, sieht er deine Werte und kann reagieren, wenn es dir mehrere Tage schlecht geht.",
+        "Die Werte erscheinen nie in Push-Nachrichten oder E-Mails.",
+      ],
+    },
+    erfolgsgeschichten: {
+      title: "Erfolgsgeschichten",
+      summary: "Kunden schreiben ihre Geschichte selbst, du zeigst sie auf deiner Coach-Website.",
+      steps: [
+        "Öffne die Kundenakte und tippe bei „Erfolgsgeschichten“ auf „Um Erfolgsgeschichte bitten“. Der Kunde bekommt eine Benachrichtigung.",
+        "Der Kunde schreibt seinen Text, wählt, wie sein Name erscheint, und willigt in die Veröffentlichung ein.",
+        "Unter „Website“ siehst du alle eingereichten Geschichten. Tippe auf „Veröffentlichen“ oder „Ausblenden“.",
+        "Veröffentlichte Geschichten erscheinen auf deiner Coach-Website, sobald die Website veröffentlicht ist.",
+      ],
+      tips: [
+        "Den Text kannst du nicht ändern. So bleiben die Stimmen echt.",
+        "Ändert der Kunde seinen Text, verschwindet er bis zur neuen Freigabe. Zieht er ihn zurück, wird er sofort gelöscht.",
+        "Automatisch fragen: Nutze in „Automatisierungen“ die Aktion „Um Erfolgsgeschichte bitten“, zum Beispiel beim Coaching-Jubiläum.",
+      ],
+    },
+    "kunden-binden": {
+      title: "Kunden binden: Tagesform, Geburtstag und Jubiläum",
+      summary: "Sieh, wie es deinen Kunden geht, und gratuliere automatisch.",
+      steps: [
+        "In der Kundenakte zeigt „Tagesform“ Stimmung, Energie und Schlaf der letzten 14 Tage. Kunden tippen sie freiwillig auf ihrer Startseite an.",
+        "Mehrere schlechte Tage in Folge? Dann erscheint ein Hinweis. Eine kurze Nachricht wirkt oft Wunder.",
+        "Trage in der Kundenakte unter „Geburtstag“ das Datum ein. Kunden können es auch selbst in ihren Einstellungen eintragen.",
+        "Öffne „Automatisierungen“ und schalte „Geburtstagsgruß“ und „Coaching-Jubiläum“ ein. Die Texte kannst du anpassen.",
+        "Im Jubiläumstext kannst du die Anzahl der Jahre seit dem Coaching-Start einsetzen. Den Platzhalter dafür zeigt dir der Editor unter dem Textfeld.",
+      ],
+      tips: [
+        "Grüße gehen frühestens um 8 Uhr raus und beachten deine Ruhezeiten.",
+        "Am 29. Februar Geborene bekommen ihren Gruß in anderen Jahren am 28. Februar.",
+      ],
+    },
     "abo-verwalten": {
       title: "Abo wählen und verwalten",
       summary: "Basic, Plus oder Premium: So wählst du dein Abo, löst einen Gutschein ein oder kündigst.",
@@ -292,7 +498,8 @@ export const helpDe: HelpTexts = {
         "Wähle monatlich oder jährlich und dann deinen Tarif.",
         "Hast du einen Gutscheincode? Gib ihn im Feld „Gutscheincode“ ein.",
         "Tippe auf „Zahlungspflichtig abonnieren“ und bezahle sicher über Stripe.",
-        "Tarif wechseln, Zahlungsart ändern oder kündigen: Tippe auf „Abo verwalten“.",
+        "Tarif wechseln oder Zahlungsart ändern: Tippe auf „Abo verwalten“.",
+        "Kündigen: Tippe auf „Verträge hier kündigen“ und bestätige mit „Jetzt kündigen“. Die Bestätigung kommt per E-Mail. Auf Wunsch kannst du stattdessen 1 bis 3 Monate pausieren.",
       ],
       tips: [
         "Basic: Training, Messwerte, Gewohnheiten, Cardio. Plus: dazu Ernährung, Fotos und Berichte. Premium: dazu „Coach finden“.",
@@ -306,19 +513,22 @@ export const helpDe: HelpTexts = {
         "Öffne über das Menü „Empfehlen“.",
         "Kopiere deinen Empfehlungslink oder teile ihn direkt.",
         "Wer sich über deinen Link registriert, testet länger als 7 Tage.",
-        "Schließt die Person ein Abo ab, bekommst du einen Monatsbeitrag gutgeschrieben.",
+        "Schließt die Person ein Abo ab, bekommst du einen Monatsbeitrag gutgeschrieben, höchstens so viel, wie sie selbst im Monat zahlt.",
+        "Eigene Zweitkonten und Konten mit gleicher E-Mail oder Zahlungsmethode zählen nicht.",
       ],
     },
     "einstellungen-kunde": {
-      title: "Einstellungen",
+      title: "Einstellungen im Kundenkonto",
       summary: "Sprache, Aussehen, Einheiten, Mitteilungen und Sicherheit.",
       steps: [
         "Öffne über das Menü „Einstellungen“.",
+        "Ganz oben lädst du unter „Profilbild“ ein Foto von dir hoch. Es sehen nur du und dein Coach.",
         "Ändere Name, Sprache (Deutsch, English, Türkçe), helles oder dunkles Design und Einheiten. Tippe auf „Speichern“.",
         "Unter „Benachrichtigungen“ legst du fest, worüber du per E-Mail oder Push informiert wirst. Auch Ruhezeiten sind möglich.",
         "Unter „Sicherheit“ schaltest du die Anmeldung mit zweitem Faktor (App-Code) ein. Unter „Passkeys“ richtest du die Anmeldung mit Face ID oder Fingerabdruck ein.",
         "Hier findest du auch deine Kennung (A1-…), die ein Coach zur Übernahme braucht.",
       ],
+      tips: ["Unter „Einführungstour“ kannst du dir die wichtigsten Bereiche jederzeit noch einmal zeigen lassen."],
     },
     "face-id-anmeldung": {
       title: "Mit Face ID oder Fingerabdruck anmelden",
@@ -353,11 +563,38 @@ export const helpDe: HelpTexts = {
       steps: [
         "Registriere dich mit „Als Coach“ und bestätige deine E-Mail.",
         "Gib den Namen deines Coachings an. Das ist dein Arbeitsbereich.",
+        "Beim ersten Login führt dich eine kurze Tour durch Menü, Suche, Benachrichtigungen, Hilfe und deine Startliste.",
         "Im Dashboard führt dich die Liste „Deine ersten Schritte“: Unternehmensdaten, erster Kunde, erster Plan, Check-ins, Tarif.",
         "Das Dashboard zeigt dir jeden Tag, was zu tun ist: offene Check-ins, Nachrichten, Aufgaben und Termine.",
         "Mit „Dashboard anpassen“ wählst du aus, welche Kacheln du sehen willst.",
       ],
       tips: ["Deine Testphase dauert 7 Tage, ohne Zahlungsdaten, mit allen Funktionen.", "Du kannst dich auch mit „Weiter mit Google“ oder „Weiter mit Apple“ registrieren (wenn angezeigt). Dann brauchst du kein Passwort."],
+    },
+    "coach-menue": {
+      title: "Menü und Kurzerklärungen",
+      summary: "Das Menü in Gruppen und das „?“ neben jedem Punkt.",
+      steps: [
+        "Oben im Menü stehen immer Dashboard, Kunden, Nachrichten, Check-ins und Kalender.",
+        "Alles Weitere ist in Gruppen sortiert: Coaching, Inhalte & Community, Vertrieb & Finanzen, Auswertung und Verwaltung.",
+        "Tippe auf den Namen einer Gruppe, um sie auf- oder zuzuklappen. Die Zahl zeigt, wie viele Punkte darin stecken.",
+        "Die Gruppe der Seite, auf der du gerade bist, ist automatisch offen. Welche Gruppen du sonst offen lässt, merkt sich dein Gerät.",
+        "Neben jedem Punkt steht ein kleines „?“. Am Computer erscheint es, wenn du mit der Maus über den Punkt fährst; auf dem Smartphone ist es immer sichtbar.",
+        "Ein Tipp auf das „?“ zeigt direkt darunter eine kurze Erklärung. Über „Mehr in der Hilfe“ öffnest du die passende Anleitung.",
+      ],
+      tips: ["Unter Einstellungen › Menü-Reihenfolge sortierst du die Punkte innerhalb jeder Gruppe und verschiebst ganze Gruppen nach oben oder unten.", "Punkte mit Schloss sind in deinem Tarif nicht enthalten. Auch dort erklärt das „?“, was die Funktion kann."],
+    },
+    "suche-und-tour": {
+      title: "Suche und Einführungstour",
+      summary: "Kunden, Pläne, Übungen, Rezepte und Nachrichten mit einer Suche finden.",
+      steps: [
+        "Klicke im Menü auf „Suchen …“ oder tippe auf dem Smartphone oben auf die Lupe.",
+        "Am Computer öffnest du die Suche auch mit Strg + K (Mac: ⌘ + K).",
+        "Gib mindestens zwei Zeichen ein, zum Beispiel einen Namen, eine Übung oder ein Wort aus einer Nachricht.",
+        "Die Treffer sind nach Bereichen sortiert: Seiten, Kunden, Interessenten, Trainingspläne, Übungen, Ernährungspläne, Rezepte und Nachrichten.",
+        "Wähle mit den Pfeiltasten aus und öffne mit Enter, oder tippe den Treffer an.",
+        "Die Einführungstour startest du jederzeit unter Einstellungen › Einführungstour neu.",
+      ],
+      tips: ["Die Suche zeigt nur, was du auch sonst sehen darfst. Assistenten mit Zugriff auf zugewiesene Kunden finden nur diese Kunden.", "Eine Kundennummer (z. B. 1001) findet genau diesen Kunden."],
     },
     "tarif-und-abo": {
       title: "Tarif wählen und Abo verwalten",
@@ -366,20 +603,22 @@ export const helpDe: HelpTexts = {
         "Öffne „Einstellungen“ und dann „Abo“. Oder tippe unten im Menü auf die Tarif-Box.",
         "Wähle monatlich oder jährlich. Der aktive Tarif ist markiert.",
         "Tippe beim gewünschten Tarif auf den Button und bezahle über Stripe.",
-        "Upgrade, Rechnungen, Zahlungsart und Kündigung findest du unter „Abo verwalten“.",
+        "Upgrade, Rechnungen und Zahlungsart findest du unter „Abo verwalten“.",
+        "Kündigen: Tippe auf „Verträge hier kündigen“ und bestätige mit „Jetzt kündigen“. Die Bestätigung kommt per E-Mail. Alternativ kannst du 1 bis 3 Monate pausieren.",
         "Einen Gutscheincode gibst du vor dem Bezahlen im Feld „Gutscheincode“ ein.",
       ],
       tips: ["Menüpunkte mit Schloss sind in deinem Tarif nicht enthalten. Ein Tipp darauf zeigt dir, ab welchem Tarif sie dabei sind."],
     },
     "einstellungen-coach": {
-      title: "Einstellungen",
+      title: "Einstellungen im Coach-Portal",
       summary: "Unternehmensdaten, Farbe, Sprache, Menü und Sicherheit.",
       steps: [
         "Öffne „Einstellungen“.",
         "Trage unter Organisation Firmenname, Adresse und Steuernummer ein. Sie erscheinen auf Rechnungen und Verträgen.",
         "Wähle eine Akzentfarbe für deine Kunden-App.",
-        "Unter „Menü-Reihenfolge“ sortierst du das Menü so, wie du es brauchst.",
+        "Unter „Menü-Reihenfolge“ sortierst du die Punkte innerhalb der Hauptpunkte und jeder Menügruppe und legst fest, in welcher Reihenfolge die Gruppen erscheinen.",
         "Schalte unter „Sicherheit“ die Anmeldung mit zweitem Faktor ein. Das schützt die Daten deiner Kunden. Unter „Passkeys“ meldest du dich künftig mit Face ID oder Fingerabdruck an.",
+        "Unter „Einführungstour“ startest du die Tour jederzeit erneut.",
       ],
     },
     "face-id-anmeldung-coach": {
@@ -425,12 +664,13 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Kunden“ und tippe auf einen Namen. Mit der Suche findest du jeden schnell.",
         "Oben siehst du Status, Coach, Ziele und Coaching-Zeitraum.",
+        "Tippe oben auf den runden Avatar (Kamerasymbol), um ein Profilbild hochzuladen. Mit dem kleinen X entfernst du es wieder.",
         "Weise hier Trainings- und Ernährungspläne sowie Check-ins zu.",
         "Schreibe Notizen. Interne Notizen sieht nur dein Team, geteilte Notizen auch der Kunde.",
         "Lege Aufgaben und Wiedervorlagen an, damit du nichts vergisst.",
         "Über die Reiter öffnest du Fortschritt, Trainingsanalyse, Roadmap, Tests und Gesundheitsdaten.",
       ],
-      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an."],
+      tips: ["Eigene Felder, zum Beispiel „Verletzungen“, legst du unter Kunden › Felder an.", "Unter „Erfolge“ siehst du die zuletzt erreichten Abzeichen des Kunden. Sie schalten sich automatisch frei.", "Profilbilder werden quadratisch zugeschnitten, ohne Standortdaten gespeichert und sind nur für dein Team und den Kunden sichtbar."],
     },
     "gruppen-und-sammelaktionen": {
       title: "Gruppen und Sammelaktionen",
@@ -479,6 +719,22 @@ export const helpDe: HelpTexts = {
         "Änderungen werden als neue Version gespeichert. Der Kunde sieht sie erst nach dem Veröffentlichen.",
       ],
     },
+    "vorlagen-bibliothek": {
+      title: "Vorlagen-Bibliothek: fertige Pläne nutzen",
+      summary: "Starte sofort mit einem fertigen Trainings- oder Ernährungsplan und passe ihn an.",
+      steps: [
+        "Öffne „Vorlagen-Bibliothek“ im Menü oder tippe bei „Training“ auf „Aus Bibliothek starten“.",
+        "Wähle oben „Trainingspläne“ oder „Ernährungspläne“.",
+        "Öffne einen Plan. Du siehst alle Tage mit Übungen, Sätzen und Pausen bzw. alle Mahlzeiten mit Mengen und Nährwerten.",
+        "Tippe auf „Als Vorlage übernehmen“. Der Plan liegt jetzt bei deinen Vorlagen und ist schon veröffentlicht.",
+        "Passe den Plan an oder weise ihn direkt in der Kundenakte zu.",
+      ],
+      tips: [
+        "Die Bibliothek ist ab dem Tarif Professional enthalten, Ernährungspläne brauchen zusätzlich Ernährung im Tarif.",
+        "Ernährungspläne sind allgemeine Beispiele. Passe Kalorien und Mengen immer an die Person an.",
+        "Du kannst eine Vorlage mehrmals übernehmen, zum Beispiel für verschiedene Varianten.",
+      ],
+    },
     uebungsbibliothek: {
       title: "Übungsbibliothek",
       summary: "Über 250 Übungen mit Anleitung und Muskelbild – und deine eigenen.",
@@ -487,6 +743,23 @@ export const helpDe: HelpTexts = {
         "Suche nach Namen oder filtere nach Muskelgruppe und Equipment.",
         "Öffne eine Übung für Ausführung, typische Fehler und das Muskelbild.",
         "Mit „Eigene Übung anlegen“ ergänzt du eigene Übungen, auch mit Video-Link.",
+        "In jeder Übung lädst du ein eigenes Technik-Video hoch und legst Alternativen fest (siehe „Eigene Übungsvideos und Alternativen“).",
+      ],
+    },
+    "eigene-uebungsvideos": {
+      title: "Eigene Übungsvideos und Alternativen",
+      summary: "Zeig die Technik mit deinem eigenen Video und lege fest, womit Kunden eine Übung tauschen können.",
+      steps: [
+        "Öffne „Training“, dann „Übungsbibliothek“, und wähle eine Übung – eigene oder aus der Bibliothek.",
+        "Unter „Eigenes Übungsvideo“ tippst du auf „Video hochladen“ und wählst ein Video (MP4, MOV oder WebM, höchstens 50 MB).",
+        "Nach dem Hochladen sehen deine Kunden das Video im Training direkt bei der Übung unter „Technik-Video“.",
+        "Unter „Alternativen für Kunden“ fügst du Übungen hinzu, die als Ersatz passen, zum Beispiel Beinpresse statt Kniebeuge.",
+        "Tauscht ein Kunde die Übung im Training, sieht er deine Alternativen zuerst, danach ähnliche Übungen.",
+      ],
+      tips: [
+        "Ein neues Video ersetzt das alte. Mit „Video löschen“ entfernst du es ganz.",
+        "Videos sehen nur dein Team und deine Kunden. Sie zählen zum Speicher deines Tarifs.",
+        "Alternativen gelten in beide Richtungen: Beinpresse als Alternative zur Kniebeuge schlägt auch die Kniebeuge bei der Beinpresse vor.",
       ],
     },
     trainingsanalyse: {
@@ -523,6 +796,38 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Du kannst auch nur Zielwerte vorgeben, ganz ohne Mahlzeiten."],
     },
+    "ernaehrungsziele-kunden": {
+      title: "Ernährungsziele, Fasten und Supplements beim Kunden",
+      summary: "Setz Ziele für Trainings- und Ruhetage, bestätige wöchentliche Kalorienvorschläge und leg einen Supplement-Plan an.",
+      steps: [
+        "Öffne den Kunden. Im Bereich Ernährung tippst du auf „Ziele, Fasten & Supplements“. Ein Hinweis „Vorschlag offen“ zeigt, dass eine Entscheidung ansteht.",
+        "Trag unter „Tagesziele“ Kalorien und Makros für Trainingstage ein, wähle die geplanten Trainingstage und öffne bei Bedarf „Ruhetage“ für eigene Werte.",
+        "Setz den Haken bei „Wöchentlichen Vorschlag aktivieren“ und wähle das Ziel pro Woche. Speichere mit „Ziele speichern“.",
+        "Montags erscheint rechts der Vorschlag mit Zufuhr, Gewichtstrend und geschätztem Verbrauch. Du erhältst dazu eine Benachrichtigung.",
+        "Tippe auf „Übernehmen“, übernimm einen anderen Wert oder verwirf den Vorschlag. Der Kunde wird benachrichtigt, wenn sich sein Ziel ändert.",
+        "Unter „Supplement-Plan“ legst du Einträge an, die der Kunde abhaken kann. Oben rechts siehst du die Einnahme der letzten 7 Tage, darüber die letzten Fasten.",
+      ],
+      tips: [
+        "Ein aktiver Ernährungsplan mit Zielwerten hat Vorrang vor diesen Tageszielen.",
+        "Ändern können Teammitglieder mit dem Recht „Ernährung verwalten“. Wer den Kunden nur sehen darf, sieht alles ohne Bearbeiten.",
+        "Vorschläge ändern das Ziel höchstens um 250 kcal pro Woche und gehen nie unter 1.200 kcal.",
+      ],
+    },
+    "mahlzeitenfotos-kommentieren": {
+      title: "Mahlzeitenfotos kommentieren",
+      summary: "Sieh dir die Tellerfotos deiner Kunden an und gib kurzes Feedback direkt am Foto.",
+      steps: [
+        "Lädt ein Kunde ein Mahlzeitenfoto hoch, meldet dir die Glocke das (höchstens einmal pro Kunde und Tag).",
+        "Öffne den Kunden. Im Bereich Ernährung siehst du die neuesten Fotos, ein goldener Punkt markiert Fotos ohne Kommentar.",
+        "Tippe auf „Alle Mahlzeitenfotos“. Die Fotos der letzten 60 Tage stehen nach Tagen sortiert, mit Mahlzeit und Notiz des Kunden.",
+        "Schreibe deinen Kommentar ins Feld unter dem Foto und tippe auf „Kommentieren“. Der Kunde wird benachrichtigt und sieht den Kommentar am Foto.",
+        "Antwortet der Kunde, erscheint die Antwort unter deinem Kommentar und du erhältst einen Hinweis.",
+      ],
+      tips: [
+        "Kommentieren können Teammitglieder mit dem Recht „Ernährung verwalten“. Wer den Kunden nur sehen darf, sieht die Fotos ohne Kommentarfeld.",
+        "Fotos löschen kann nur der Kunde selbst. Eigene Kommentare entfernst du über das Papierkorb-Symbol.",
+      ],
+    },
     "lebensmittel-und-rezepte": {
       title: "Lebensmittel und Rezepte",
       summary: "Eigene Lebensmittel und Rezepte für deine Pläne.",
@@ -531,6 +836,8 @@ export const helpDe: HelpTexts = {
         "Lege ein Lebensmittel mit Nährwerten pro 100 g an.",
         "Erstelle ein Rezept aus mehreren Zutaten. Die Nährwerte werden berechnet.",
         "Mit dem Rezeptimport übernimmst du ein Rezept von einer Webseite, wenn du die Rechte daran hast.",
+        "Beim Zusammenstellen von Plänen und Rezepten findest du Grundnahrungsmittel (Bundeslebensmittelschlüssel) und Markenprodukte schon beim Tippen. Sie sind mit „Basis“ markiert und werden beim Auswählen übernommen.",
+        "Ein Produkt fehlt? Suche es unter „Lebensmittel“ mit „In Open Food Facts suchen“ per Name oder Barcode und tippe auf „Übernehmen“.",
       ],
     },
     "check-ins-einrichten": {
@@ -554,6 +861,20 @@ export const helpDe: HelpTexts = {
         "Tippe auf „Abschließen“. Der Kunde wird benachrichtigt.",
       ],
       tips: ["Mit dem Business-Tarif hilft dir der KI-Assistent mit einem Entwurf."],
+    },
+    diktieren: {
+      title: "Feedback diktieren",
+      summary: "Sprich dein Check-in-Feedback ein, statt es zu tippen.",
+      steps: [
+        "Inhaber schalten die Spracheingabe unter „Einstellungen“ → „Diktat (Spracheingabe)“ ein: nur auf dem Gerät oder über den Sprachdienst des Browsers.",
+        "Öffne einen Check-in und tippe neben dem Feedbackfeld auf das Mikrofon.",
+        "Lies den Datenschutzhinweis und bestätige ihn beim ersten Mal.",
+        "Sprich dein Feedback. Der Text erscheint im Feld, du kannst ihn danach noch bearbeiten.",
+      ],
+      tips: [
+        "„Nur auf dem Gerät“ schickt keine Audiodaten an Dritte, klappt aber nur in Browsern, die das anbieten (zum Beispiel aktuelles Chrome).",
+        "Nenne beim Diktieren möglichst keine Gesundheitsdaten, wenn der Sprachdienst des Browsers genutzt wird.",
+      ],
     },
     "ki-assistent": {
       title: "KI-Assistent für Check-ins",
@@ -598,6 +919,21 @@ export const helpDe: HelpTexts = {
         "Unter „Einstellungen & Bausteine“ speicherst du Texte, die du oft schreibst.",
       ],
     },
+    "rundnachrichten": {
+      title: "Rundnachrichten",
+      summary: "Eine Nachricht an alle Kunden oder eine Gruppe, sofort oder geplant.",
+      steps: [
+        "Öffne „Nachrichten“ und tippe auf „Rundnachricht“.",
+        "Schreib deine Nachricht. Mit dem Platzhalter für den Vornamen (Hinweis unter dem Feld) sprichst du jeden Kunden persönlich an.",
+        "Wähle die Empfänger: alle deine Kunden oder eine Gruppe.",
+        "Wähle „Sofort senden“ oder „Zeitgesteuert“ mit Datum und Uhrzeit.",
+        "Im Verlauf siehst du, wie viele Kunden die Nachricht bekommen haben. Geplante Nachrichten kannst du abbrechen.",
+      ],
+      tips: [
+        "Jeder Kunde bekommt die Nachricht als Einzelnachricht in seinem Chat und sieht keine anderen Empfänger.",
+        "Es erhalten nur Kunden mit App-Zugang, die du betreust.",
+      ],
+    },
     "videos-und-videoanalyse": {
       title: "Videos und Videoanalyse",
       summary: "Technik prüfen mit Zeichnungen, Winkeln und Sprachkommentar.",
@@ -615,10 +951,11 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Community“ und lege Bereiche mit Regeln an.",
         "Kunden posten, kommentieren und stimmen in Umfragen ab. Du kannst moderieren.",
+        "Mit „Fotos oder Videos hinzufügen“ hängst du bis zu 4 Bilder oder Videos an einen Beitrag. Kunden können das auch.",
         "Öffne „Challenges“ und tippe auf „Neue Challenge“, zum Beispiel Schritte oder Trainings.",
         "Kunden sehen eine anonyme Rangliste und bekommen Abzeichen.",
       ],
-      tips: ["Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich."],
+      tips: ["Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich.", "Blendest du einen Beitrag aus, sind auch seine Fotos und Videos für andere unsichtbar."],
     },
     "aufgaben-und-bibliothek": {
       title: "Aufgaben und Bibliothek",
@@ -639,7 +976,9 @@ export const helpDe: HelpTexts = {
         "Füge Schritte hinzu: Nachricht, E-Mail, Benachrichtigung oder Aufgabe. Wartezeiten und Bedingungen sind möglich.",
         "Teste den Ablauf mit dem Probelauf. Danach schaltest du ihn ein.",
         "Unter „Protokoll“ siehst du, was wann passiert ist.",
+        "Fertige Vorlagen gibt es auch für Geburtstag und Coaching-Jubiläum. Mit der Aktion „Um Erfolgsgeschichte bitten“ fragst du automatisch nach einer Kundenstimme.",
       ],
+      tips: ["Unveränderte Standardtexte der Vorlagen gehen automatisch in der Sprache deines Kunden raus (Deutsch, Englisch oder Türkisch). Eigene Texte werden so verschickt, wie du sie schreibst."],
     },
     kalender: {
       title: "Kalender und Termine",
@@ -649,8 +988,10 @@ export const helpDe: HelpTexts = {
         "Trage deine Verfügbarkeit pro Wochentag ein.",
         "Lege Termine an, auch als Serie.",
         "Ist ein Termintyp online buchbar, können Kunden selbst freie Zeiten buchen.",
+        "Über „Bearbeiten“ im Termin änderst du Zeit, Dauer, Ort oder Hinweis. Verschiebst du einen Kundentermin, wird dein Kunde automatisch benachrichtigt.",
         "Markiere später, ob der Termin stattgefunden hat.",
       ],
+      tips: ["Sobald Online-Zahlungen für dein Konto freigeschaltet sind, kannst du einem Termintyp einen Preis geben. Kunden zahlen dann direkt bei der Buchung."],
     },
     "vertraege-und-pakete": {
       title: "Pakete und Verträge",
@@ -671,7 +1012,23 @@ export const helpDe: HelpTexts = {
         "Wähle Kunde, Betrag, Zeitraum und Fälligkeit.",
         "Erfasse den Zahlungseingang, zum Beispiel per Überweisung, bar oder PayPal.",
         "Erstelle die Rechnung. Sie bekommt automatisch eine fortlaufende Nummer.",
+        "Stornierst oder erstattest du eine Forderung mit Rechnung, entsteht automatisch eine Stornorechnung bzw. Rechnungskorrektur mit eigener Nummer. Du findest sie unter „Storno- und Korrekturbelege“; dein Kunde sieht sie bei seiner Rechnung.",
         "Absender und Bankdaten für Rechnungen legst du unter „Zahlungseinstellungen“ fest.",
+      ],
+      tips: ["Für die Steuerberatung exportierst du Rechnungen unter „Export (DATEV/CSV)“.", "Ohne Steuernummer oder USt-IdNr. lässt sich keine Rechnung erstellen – auch nicht als Kleinunternehmer (§ 14 UStG)."],
+    },
+    rechnungsexport: {
+      title: "Rechnungen exportieren (DATEV und CSV)",
+      summary: "Gib deine Rechnungen pro Monat oder Jahr an Steuerberatung oder Buchhaltung weiter.",
+      steps: [
+        "Öffne „Zahlungen“ und tippe auf „Export (DATEV/CSV)“.",
+        "Wähle Monat oder Geschäftsjahr und das Format: DATEV-Buchungsstapel oder einfache CSV-Liste.",
+        "Für DATEV trägst du einmalig Berater- und Mandantennummer ein. Kontenrahmen und Konten sind für SKR03 und SKR04 vorbelegt.",
+        "Lade die Datei herunter und gib sie an deine Steuerberatung weiter.",
+      ],
+      tips: [
+        "Storno- und Korrekturbelege sind enthalten: Stornos als Generalumkehr am Stornodatum, Erstattungen als Erlösminderung (mit Zahlungen auch als Auszahlung).",
+        "Lass die Konten einmal von deiner Steuerberatung prüfen, bevor du den ersten Export weitergibst.",
       ],
     },
     kurse: {
@@ -713,6 +1070,14 @@ export const helpDe: HelpTexts = {
         "Füge dein Impressum und deine Datenschutzerklärung hinzu.",
         "Schau dir die Vorschau an und veröffentliche die Seite.",
         "Anfragen über das Kontaktformular landen direkt bei „Interessenten“.",
+        "Pakete direkt verkaufen: Öffne „Verträge“ → „Pakete“, wähle ein Paket mit festem Preis und hake „Auf der Website online buchbar“ an.",
+        "Verbinde vorher unter „Zahlungen“ → „Zahlungseinstellungen“ dein eigenes Stripe-Konto. Das Geld geht direkt an dich.",
+        "Auf deiner Website erscheint dann „Jetzt buchen“. Interessenten sehen den Vertragstext, zahlen und bekommen sofort einen Link zu ihrem Konto.",
+        "Kunde, aktiver Vertrag, Zahlung und Einladung entstehen automatisch. Du bekommst einen Hinweis, die Buchung steht unter „Zahlungen“ → „Online-Buchungen“.",
+      ],
+      tips: [
+        "Bei Monats-, Quartals- oder Jahrespaketen bucht Stripe automatisch weiter. Kündigst oder beendest du den Vertrag, endet auch die Abbuchung.",
+        "Lass deinen Vertragstext und deine Widerrufsbelehrung rechtlich prüfen. Hinterlege sie als Vertragsvorlage am Paket.",
       ],
     },
     "steckbrief-und-anfragen": {
@@ -728,12 +1093,13 @@ export const helpDe: HelpTexts = {
     },
     "empfehlen-coach": {
       title: "Kollegen empfehlen",
-      summary: "Empfiehl {product} anderen Coaches und bekomme einen Monat gratis.",
+      summary: "Empfiehl {product} anderen Coaches und bekomme für jeden neuen Coach einen Monat gratis.",
       steps: [
         "Öffne „Empfehlen“.",
         "Kopiere deinen Link oder teile ihn.",
         "Neue Coaches testen über deinen Link länger als 7 Tage.",
-        "Bucht die Person ein Abo, bekommst du einen Monatsbeitrag gutgeschrieben.",
+        "Bucht der neue Coach ein Coach-Abo, bekommst du einen Monatsbeitrag gutgeschrieben, höchstens so viel, wie der neue Coach im Monat zahlt.",
+        "Wichtig: Es zählen nur neue Coaches. Deine Klienten, Selbst-Tracker, Teammitglieder und Konten mit gleicher E-Mail oder Zahlungsmethode bringen keinen Gratismonat.",
       ],
     },
     "api-und-webhooks": {
@@ -764,6 +1130,7 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Support“.",
         "Erstelle ein neues Ticket und beschreibe dein Anliegen.",
+        "Hänge bei Bedarf bis zu fünf Bilder oder PDFs an, zum Beispiel einen Screenshot des Fehlers.",
         "Du bekommst eine Nachricht, sobald wir antworten.",
       ],
       tips: ["Schicke uns bitte keine Gesundheitsdaten deiner Kunden im Ticket."],
@@ -870,6 +1237,7 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Support“. Tickets, die auf Antwort warten, sind markiert.",
         "Öffne ein Ticket, antworte und schließe es, wenn alles geklärt ist.",
+        "Anhänge im Ticket öffnest du mit einem Klick. Sie werden nur kurz über einen geschützten Link geladen.",
         "Unter „Kontaktanfragen“ siehst du Nachrichten aus dem Kontaktformular.",
         "Lösche erledigte Anfragen regelmäßig.",
       ],

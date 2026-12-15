@@ -127,7 +127,7 @@ export function ItemPicker({ open, onClose, onPick, search, resolve, title }: {
             {preview ? (
               <>
                 {sel.kind === "food" && mode === "serving" && <span>{t("nutrition.editor.equals", { amount: `${String(amount).replace(".", ",")} ${sel.unit}` })} · </span>}
-                {preview.kcal ?? "?"} kcal · P {preview.protein_g ?? "?"} · KH {preview.carbs_g ?? "?"} · F {preview.fat_g ?? "?"}
+                {preview.kcal ?? "?"} kcal · {t("nutrition.abbr.protein")} {preview.protein_g ?? "?"} · {t("nutrition.abbr.carbs")} {preview.carbs_g ?? "?"} · {t("nutrition.abbr.fat")} {preview.fat_g ?? "?"}
               </>
             ) : <span className="text-danger">{t("nutrition.editor.invalidAmount")}</span>}
           </p>

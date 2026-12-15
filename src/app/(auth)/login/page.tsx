@@ -22,6 +22,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
     : sp.error === "link" ? "auth.social.linkError"
     : sp.error === "rate" ? "errors.rateLimited"
     : sp.error === "passkey" ? "auth.passkey.loginFailed"
+    : sp.error === "demo" ? "demo.linkInvalid"
     : null;
   return (
     <>

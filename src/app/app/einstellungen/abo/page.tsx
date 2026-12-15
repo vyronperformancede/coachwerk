@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatMoney, formatNumber } from "@/i18n/format";
@@ -106,6 +107,11 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
             )}
             <p className="text-sm text-fg-2">{t("billing.portalHint")}</p>
             <PortalButton disabled={!cfg.configured || !ent?.hasStripe} />
+            {hasLiveSubscription && (!ent?.cancelAtPeriodEnd || status === "paused") && (
+              <Link href="/app/einstellungen/abo/kuendigen" className="block text-sm text-fg-3 underline hover:text-fg" data-testid="cancel-link">
+                {status === "paused" ? t("loyalty.cancel.managePause") : t("loyalty.cancel.link")}
+              </Link>
+            )}
           </CardBody>
         </Card>
         <Card>

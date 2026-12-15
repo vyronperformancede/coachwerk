@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -13,8 +14,9 @@ import { deleteAnalysisAction, saveAnalysisAction } from "@/app/app/videos/actio
 export function AnalysisMetaForm({ id, title, summary }: { id: string; title: string; summary: string | null }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveAnalysisAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <input type="hidden" name="id" value={id} />
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}

@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -13,7 +15,7 @@ import { requirePermission, requireStaff } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
 import { planLimitError } from "@/lib/plan-limits";
 
-const CLIENT_FIELDS = ["first_name", "last_name", "email", "phone", "coaching_start", "coaching_end", "follow_up_at", "goals", "training_experience", "tags"] as const;
+const CLIENT_FIELDS = ["first_name", "last_name", "email", "phone", "coaching_start", "coaching_end", "follow_up_at", "birth_date", "goals", "training_experience", "tags"] as const;
 
 function readClientForm(form: FormData) {
   return Object.fromEntries(CLIENT_FIELDS.map((k) => [k, (form.get(k) as string | null) ?? undefined]));
@@ -108,6 +110,8 @@ export async function deleteNoteAction(form: FormData) {
 
 /** Erzeugt einen Einladungslink (Token wird nur gehasht gespeichert). */
 export async function inviteClientAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership, user } = await requirePermission("clients.manage");
   const clientId = z.string().uuid().parse(form.get("clientId"));
   const supabase = await createClient();

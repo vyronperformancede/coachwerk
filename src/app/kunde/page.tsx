@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { OnboardingChecklist } from "@/components/growth/onboarding-checklist";
 import { InstallHint } from "@/components/pwa/install-hint";
-import { ClipboardCheck, Dumbbell, ListTodo, Play, Salad, Scale } from "lucide-react";
+import { ClipboardCheck, Dumbbell, ListTodo, Play, Salad, Scale, Sparkles } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -13,7 +13,11 @@ import { loadTodayPlan } from "@/server/training";
 import { loadNutritionStructure, dayForWeekday } from "@/server/nutrition";
 import { loadHabits } from "@/server/daily";
 import { countClientLibraryOpen } from "@/server/library";
+import { loadUnseenAchievements } from "@/server/achievements";
+import { BadgeIcon, badgeName } from "@/components/achievements/badge";
+import { ACHIEVEMENT_METRICS, type AchievementMetric } from "@/lib/achievements";
 import { isDone, isDueOn } from "@/lib/habits";
+import { isReviewSeason, yearOptions } from "@/lib/progress/year-review";
 import { nextDueDate } from "@/lib/checkins/questions";
 import { isoDateInTz, weekdayIndex } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
@@ -24,6 +28,7 @@ import { Alert, EmptyState } from "@/components/ui/feedback";
 import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { ClientTaskList } from "./task-list";
 import { pageMetadata } from "@/lib/page-meta";
+import { DailyCheckCard } from "@/components/loyalty/daily-check-card";
 
 export const generateMetadata = () => pageMetadata("home");
 
@@ -45,11 +50,12 @@ export default async function ClientHome() {
   const tz = await loadOrgTz(membership.organizationId);
   const today = isoDateInTz(new Date(requestTime()), tz);
   const features = await loadOrgFeatures(membership.organizationId);
+  const { data: testimonial } = membership.kind === "personal" ? { data: null } : await supabase.from("client_testimonials").select("status").eq("client_id", me.id).maybeSingle();
 
   const [
     { data: tasks }, { data: notes }, { data: openCheckins }, { data: pendingContract }, { data: schedules },
     { data: settings }, { data: weights }, { data: openSession }, { data: doneToday },
-    nextAppts, unread, plan, habits, docs, { data: anamnesisForm }, { data: anamnesis },
+    nextAppts, unread, plan, habits, docs, { data: anamnesisForm }, { data: anamnesis }, unseenAchievements,
   ] = await Promise.all([
     supabase.from("tasks").select("id, title, status, due_at").eq("client_id", me.id).eq("audience", "client").in("status", ["open", "in_progress"]).order("due_at", { nullsFirst: false }).limit(5),
     supabase.from("client_notes").select("id, body, created_at").eq("client_id", me.id).eq("visibility", "shared").order("created_at", { ascending: false }).limit(3),
@@ -67,7 +73,10 @@ export default async function ClientHome() {
     countClientLibraryOpen(membership.organizationId, me.id),
     supabase.from("onboarding_forms").select("enabled").eq("organization_id", membership.organizationId).maybeSingle(),
     supabase.from("onboarding_responses").select("id").eq("client_id", me.id).maybeSingle(),
+    loadUnseenAchievements(me.id),
   ]);
+  const { data: dailyToday } = await supabase.from("daily_checks").select("mood, energy, sleep").eq("client_id", me.id).eq("log_date", today).maybeSingle();
+  const newAchievements = unseenAchievements.filter((a): a is { metric: AchievementMetric; threshold: number; tier: number } => (ACHIEVEMENT_METRICS as readonly string[]).includes(a.metric));
   // Persönlicher Bereich eines Selbst-Trackers: keine Coach-Hinweise (Anamnese, Pläne, Aufgaben)
   const personal = membership.kind === "personal";
   const personalPlan = personal ? await loadPersonalEntitlements() : null;
@@ -130,6 +139,33 @@ export default async function ClientHome() {
       )}
       {personal && <OnboardingChecklist orgId={membership.organizationId} kind="personal" />}
 
+      {newAchievements.length > 0 && (
+        <Link href="/kunde/erfolge" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="achievement-banner">
+          <BadgeIcon metric={newAchievements[0].metric} badge={{ tier: newAchievements[0].tier, unlockedAt: "new" }} size="sm" />
+          <span className="min-w-0 flex-1 font-medium">
+            {newAchievements.length === 1
+              ? t("achievements.bannerOne", { name: badgeName(t, locale, newAchievements[0].metric, newAchievements[0].threshold) })
+              : t("achievements.bannerMany", { count: newAchievements.length })}
+          </span>
+          <span className="shrink-0 text-gold">{t("achievements.bannerCta")}</span>
+        </Link>
+      )}
+      {testimonial?.status === "requested" && (
+        <Link href="/kunde/erfolgsgeschichte" className="flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="testimonial-banner">
+          <span>{t("loyalty.testimonials.banner")}</span>
+          <span className="shrink-0 text-gold">{t("loyalty.testimonials.bannerCta")}</span>
+        </Link>
+      )}
+      {isReviewSeason(today) && (
+        <Link href="/kunde/jahresrueckblick" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="year-review-teaser">
+          <Sparkles className="size-5 shrink-0 text-gold" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium">{t("loyalty.yearReview.teaser.title", { year: yearOptions(today).defaultYear })}</span>
+            <span className="block text-fg-2">{t("loyalty.yearReview.teaser.text")}</span>
+            <span className="mt-1 block font-medium text-gold">{t("loyalty.yearReview.teaser.cta")}</span>
+          </span>
+        </Link>
+      )}
       {anamnesisOpen && (
         <Link href="/kunde/anamnese" className="flex min-h-12 items-center rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold">
           {t("anamnesis.homeBanner")}
@@ -160,6 +196,8 @@ export default async function ClientHome() {
           </Link>
         ))}
       </nav>
+
+      <DailyCheckCard key={today} initial={{ mood: dailyToday?.mood ?? null, energy: dailyToday?.energy ?? null, sleep: dailyToday?.sleep ?? null }} />
 
       <Card>
         <CardHeader title={t("client.todayTraining")} description={plan.assignment?.workout_programs?.name ?? undefined} />

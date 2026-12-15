@@ -2,12 +2,14 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { DEFAULT_RULE, PROGRESSION_METHODS, type ProgressionMethod, type ProgressionRule, type SessionRow, type SetRow } from "@/lib/training/analytics";
 import { loadTodayPlan } from "@/server/training";
+import { getLocale } from "@/i18n/server";
+import { snapshotExerciseName } from "@/lib/exercise-name";
 
 const MAX_SETS = 20000;
 
 /** Dokumentierte Einheiten und Sätze eines Kunden in einem Zeitraum (RLS: nur berechtigte Personen). */
 export async function loadTrainingData(clientId: string, from: string, to: string): Promise<{ sessions: SessionRow[]; sets: SetRow[]; truncated: boolean }> {
-  const supabase = await createClient();
+  const [supabase, locale] = await Promise.all([createClient(), getLocale()]);
   const toExcl = new Date(`${to}T00:00:00Z`);
   toExcl.setUTCDate(toExcl.getUTCDate() + 1);
   const { data: sess } = await supabase.from("workout_sessions")
@@ -25,11 +27,12 @@ export async function loadTrainingData(clientId: string, from: string, to: strin
   // In Blöcken laden (URL-Länge), Reihenfolge über Einheit
   for (let i = 0; i < ids.length && sets.length < MAX_SETS; i += 150) {
     const { data } = await supabase.from("workout_sets")
-      .select("session_id, exercise_id, exercise_name, set_type, weight_kg, reps, rpe, rir, completed, exercises(primary_muscle)")
+      .select("session_id, exercise_id, exercise_name, set_type, weight_kg, reps, rpe, rir, completed, exercises(primary_muscle, name_de, name_en)")
       .in("session_id", ids.slice(i, i + 150)).limit(MAX_SETS);
     for (const r of data ?? []) {
       sets.push({
-        sessionId: r.session_id, startedAt: started.get(r.session_id)!, exerciseId: r.exercise_id, exerciseName: r.exercise_name,
+        sessionId: r.session_id, startedAt: started.get(r.session_id)!, exerciseId: r.exercise_id,
+        exerciseName: snapshotExerciseName(r.exercise_name, r.exercises as { name_de: string; name_en: string | null } | null, locale),
         muscle: (r.exercises as { primary_muscle: string } | null)?.primary_muscle ?? null, setType: r.set_type,
         weightKg: r.weight_kg == null ? null : Number(r.weight_kg), reps: r.reps, rpe: r.rpe == null ? null : Number(r.rpe), rir: r.rir, completed: r.completed,
       });

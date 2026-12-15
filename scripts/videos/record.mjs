@@ -25,11 +25,15 @@ const LOCALES = arg("locales") ?? ["de", "en", "tr"];
 
 const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const lena = (await admin.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
-const fill = (p) => p.replace("{client}", lena.id);
+const space = (await admin.from("community_spaces").select("id").eq("organization_id", cfg.demoOrg).eq("name", "Alle Kunden").maybeSingle()).data;
+const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.id).eq("status", "submitted").limit(1).maybeSingle()).data;
+const fill = (p) => p.replaceAll("{client}", lena.id).replace("{space}", space?.id ?? "").replace("{checkin}", checkin?.id ?? "");
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
   self: { email: cfg.self.email, password: cfg.password },
+  // Kundin der Demo (Lena) mit Ernährungsplan vom Coach
+  client: { email: "kundin1@demo.coachwerk.invalid", password: DEMO_PASSWORD },
 };
 const DEVICES = {
   mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
@@ -96,11 +100,17 @@ async function pointAt(page, loc, mobile) {
   return { x, y };
 }
 
-async function runStep(page, step, mobile) {
+async function runStep(page, step, mobile, locale) {
   if (step.wait) return sleep(step.wait);
+  if (step.eval) return page.evaluate(step.eval);
   if (step.scroll) return smoothScroll(page, step.scroll, step.ms ?? 1600);
   if (step.go) { await page.goto(fill(step.go)); await settle(page); return; }
   if (step.run) { await step.run(page); await settle(page); return; }
+  // Weich zu einem Element scrollen (oberer Rand mit etwas Abstand)
+  if (step.scrollTo) {
+    const dy = await page.locator(fill(step.scrollTo)).first().evaluate((el) => el.getBoundingClientRect().top - 90);
+    return smoothScroll(page, dy, step.ms ?? 1800);
+  }
   const loc = typeof step.target === "string" ? page.locator(fill(step.target)).first() : page.getByRole(step.target.role, { name: step.target.name, exact: false }).first();
   if (step.tap || step.hover) {
     await pointAt(page, loc, mobile);
@@ -109,17 +119,18 @@ async function runStep(page, step, mobile) {
     await sleep(180);
     await loc.click();
     if (mobile) setTimeout(() => page.evaluate(() => window.__curShow(false)).catch(() => {}), 500);
-    if (step.nav) { await page.waitForURL((u) => u.pathname !== step.from, { timeout: 15_000 }).catch(() => {}); await settle(page); }
+    if (step.nav) { await page.waitForURL((u) => u.pathname !== fill(step.from), { timeout: 15_000 }).catch(() => {}); await settle(page); }
     return;
   }
   if (step.type) {
     await pointAt(page, loc, mobile);
     await loc.click();
-    await loc.pressSequentially(step.type, { delay: 90 });
+    // Suchbegriff je Sprache: { de: "Hafer", en: "oat", tr: "yulaf" }
+    await loc.pressSequentially(typeof step.type === "string" ? step.type : step.type[locale] ?? step.type.de, { delay: 110 });
   }
 }
 
-async function record(page, clip, out) {
+async function record(page, clip, out, locale) {
   const mobile = clip.device === "mobile";
   const cdp = await page.context().newCDPSession(page);
   const dir = `${out}.frames`; rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
@@ -134,7 +145,7 @@ async function record(page, clip, out) {
   await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: Math.round(vp.viewport.width * vp.deviceScaleFactor), maxHeight: Math.round(vp.viewport.height * vp.deviceScaleFactor) });
   const t0 = Date.now() / 1000;
   await sleep(700);
-  for (const step of clip.steps) await runStep(page, step, mobile);
+  for (const step of clip.steps) await runStep(page, step, mobile, locale);
   await sleep(1200);
   const t1 = Date.now() / 1000;
   await cdp.send("Page.stopScreencast");
@@ -164,8 +175,11 @@ for (const [k, list] of groups) {
   const [as, device] = k.split("|");
   // Der Screencast liefert nur mit erzwungenem Skalierungsfaktor Bilder in voller Geräteauflösung
   const browser = await chromium.launch({ ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
-    args: [`--force-device-scale-factor=${DEVICES[device].deviceScaleFactor}`] });
-  const ctx = await browser.newContext({ ...DEVICES[device], baseURL: BASE });
+    args: [`--force-device-scale-factor=${DEVICES[device].deviceScaleFactor}`,
+      // Kamera für die Posen-Hilfe: fiktives Bild aus scripts/videos/demo-media.py statt echter Kamera
+      "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream",
+      ...(existsSync(".tmp/videos/demo/pose-camera.y4m") ? ["--use-file-for-fake-video-capture=.tmp/videos/demo/pose-camera.y4m"] : [])] });
+  const ctx = await browser.newContext({ ...DEVICES[device], baseURL: BASE, permissions: ["camera"] });
   await ctx.addInitScript(POINTER);
   await ctx.addCookies([{ name: "cw_locale", value: "de", domain: host, path: "/" }, { name: "cw_theme", value: "dark", domain: host, path: "/" }]);
   await login(ctx, as);
@@ -173,13 +187,16 @@ for (const [k, list] of groups) {
     await ctx.addCookies([{ name: "cw_locale", value: locale, domain: host, path: "/" }]);
     mkdirSync(`.tmp/videos/rec/${locale}`, { recursive: true });
     for (const clip of list) {
-      if (clip.prepare) await clip.prepare();
+      if (clip.prepare) await clip.prepare(locale);
+      const start = typeof clip.start === "function" ? await clip.start(locale) : fill(clip.start);
       const page = await ctx.newPage();
       if (clip.setup) await clip.setup(page);
-      await page.goto(fill(clip.start));
+      // Optionales Seiten-Skript je Clip (z. B. simulierte Spracheingabe), läuft vor dem App-Code
+      if (clip.init) await page.addInitScript(clip.init, locale);
+      await page.goto(start);
       await settle(page);
       const out = `.tmp/videos/rec/${locale}/${clip.id}.mp4`;
-      try { await record(page, clip, out); console.log(`✓ ${out}`); }
+      try { await record(page, clip, out, locale); console.log(`✓ ${out}`); }
       catch (e) { console.error(`✗ ${out}: ${e.message}`); }
       await page.close();
     }

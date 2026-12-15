@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -70,9 +71,10 @@ export interface OverrideValues {
 export function OverridesForm({ orgId, values }: { orgId: string; values: OverrideValues | null }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveOverridesAction, initialState);
+  const keep = useKeepForm(action, state);
   const num = (v: number | null | undefined) => (v == null ? "" : String(v));
   return (
-    <form action={action} className="space-y-3" aria-label={t("admin.orgs.overrides")}>
+    <form {...keep} className="space-y-3" aria-label={t("admin.orgs.overrides")}>
       <input type="hidden" name="org" value={orgId} />
       <Result state={state} />
       <p className="text-xs text-fg-3">{t("admin.orgs.overridesHint")}</p>
@@ -101,8 +103,9 @@ export interface NoticeValues { maintenance: boolean; maintenanceMessage: string
 export function SystemNoticeForm({ values }: { values: NoticeValues }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveSystemNoticeAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3" aria-label={t("admin.system.noticeTitle")}>
+    <form {...keep} className="space-y-3" aria-label={t("admin.system.noticeTitle")}>
       <Result state={state} />
       <Checkbox name="maintenance" defaultChecked={values.maintenance} label={t("admin.system.maintenance")} />
       <p className="-mt-2 text-xs text-fg-3">{t("admin.system.maintenanceHint")}</p>
@@ -124,8 +127,9 @@ export function SystemNoticeForm({ values }: { values: NoticeValues }) {
 export function FeatureFlagForm({ flag }: { flag?: { key: string; description: string; enabled: boolean } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveFeatureFlagAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="grid items-end gap-3 sm:grid-cols-[1fr_2fr_auto_auto]" aria-label={flag?.key ?? t("admin.flags.add")}>
+    <form {...keep} className="grid items-end gap-3 sm:grid-cols-[1fr_2fr_auto_auto]" aria-label={flag?.key ?? t("admin.flags.add")}>
       <div className="sm:col-span-4"><Result state={state} /></div>
       {flag ? (
         <><input type="hidden" name="key" value={flag.key} /><p className="font-mono text-sm text-fg sm:pb-3">{flag.key}</p></>
@@ -142,8 +146,9 @@ export function FeatureFlagForm({ flag }: { flag?: { key: string; description: s
 export function PrivacyStatusForm({ id, status }: { id: string; status: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(updatePrivacyRequestAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="flex flex-wrap items-center gap-2">
+    <form {...keep} className="flex flex-wrap items-center gap-2">
       <input type="hidden" name="id" value={id} />
       <Select name="status" defaultValue={status} aria-label={t("admin.privacy.status")} className="w-44">
         {(["open", "in_progress", "completed", "rejected"] as const).map((s) => <option key={s} value={s}>{t(`admin.privacy.statuses.${s}`)}</option>)}
@@ -157,8 +162,9 @@ export function PrivacyStatusForm({ id, status }: { id: string; status: string }
 export function ContactStatusForm({ id, status }: { id: string; status: string }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(updateContactRequestAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="flex flex-wrap items-center gap-2">
+    <form {...keep} className="flex flex-wrap items-center gap-2">
       <input type="hidden" name="id" value={id} />
       <Select name="status" defaultValue={status} aria-label={t("admin.contact.status")} className="w-44">
         {(["new", "in_progress", "done", "spam"] as const).map((s) => <option key={s} value={s}>{t(`admin.contact.statuses.${s}`)}</option>)}

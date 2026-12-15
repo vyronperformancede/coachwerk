@@ -1,5 +1,6 @@
 "use client";
 
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useMemo } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -20,13 +21,14 @@ export interface NotificationPrefs {
 export function NotificationPreferencesForm({ prefs }: { prefs: NotificationPrefs }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveNotificationPreferencesAction, initialState);
+  const keep = useKeepForm(action, state, { resetOnSuccess: false });
   const zones = useMemo(() => {
     const list = typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : [];
     return list.includes(prefs.timezone) ? list : [prefs.timezone, ...list];
   }, [prefs.timezone]);
   const on = (c: string, ch: "email" | "push") => prefs.channels[c]?.[ch] ?? true;
   return (
-    <form action={action} className="space-y-4" aria-label={t("notifications.prefs.title")}>
+    <form {...keep} className="space-y-4" aria-label={t("notifications.prefs.title")}>
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}
       <p className="text-sm text-fg-2">{t("notifications.prefs.intro")}</p>

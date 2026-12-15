@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { endAssignmentAction } from "@/app/app/training/actions";
 import { AssignProgramForm } from "./assign-program-form";
+import { exerciseName } from "@/lib/exercise-name";
 
 /** Trainingsbereich auf der Kunden-Detailseite (Zuweisung, letzte Trainings, Rekorde). */
 export async function ClientTrainingPanel({ clientId, canManage }: { clientId: string; canManage: boolean }) {
@@ -22,7 +23,7 @@ export async function ClientTrainingPanel({ clientId, canManage }: { clientId: s
       : Promise.resolve({ data: [] as { id: string; name: string; is_template: boolean; client_id: string | null }[] }),
     supabase.from("workout_sessions").select("id, title, status, started_at, finished_at").eq("client_id", clientId)
       .in("status", ["completed", "in_progress", "paused"]).order("started_at", { ascending: false }).limit(5),
-    supabase.from("personal_records").select("kind, value, weight_kg, reps, achieved_at, exercises(name_de)").eq("client_id", clientId)
+    supabase.from("personal_records").select("kind, value, weight_kg, reps, achieved_at, exercises(name_de, name_en)").eq("client_id", clientId)
       .eq("kind", "e1rm").order("value", { ascending: false }).limit(6),
   ]);
   const today = new Date().toISOString().slice(0, 10);
@@ -81,7 +82,7 @@ export async function ClientTrainingPanel({ clientId, canManage }: { clientId: s
             <ul className="space-y-1 text-sm">
               {prs.map((p, i) => (
                 <li key={i} className="flex justify-between gap-2">
-                  <span>{p.exercises?.name_de}</span>
+                  <span>{exerciseName(p.exercises, locale)}</span>
                   <span className="tabular-nums text-fg-2">{Number(p.value)} kg <span className="text-fg-3">({Number(p.weight_kg)} × {p.reps})</span></span>
                 </li>
               ))}

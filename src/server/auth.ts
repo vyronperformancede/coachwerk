@@ -52,11 +52,13 @@ export const getMemberships = cache(async (): Promise<Membership[]> => {
   const user = await getSessionUser();
   if (!user) return [];
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("organization_members")
     .select("id, role, organization_id, organizations!inner(name, slug, accent_color, status, kind)")
     .eq("user_id", user.id)
     .eq("status", "active");
+  // Bei Datenbankfehler nicht „keine Organisation“ annehmen (würde bestehende Coaches ins Onboarding schicken).
+  if (error) throw new Error("memberships_unavailable");
   return (data ?? [])
     .filter((m) => m.organizations.status === "active")
     .map((m) => ({
@@ -121,12 +123,12 @@ export const requireClient = cache(async () => {
   const supabase = await createClient();
   const { data: me } = await supabase
     .from("clients")
-    .select("id, first_name")
+    .select("id, first_name, last_name, avatar_file_id")
     .eq("organization_id", membership.organizationId)
     .eq("user_id", user.id)
     .maybeSingle();
   if (!me) redirect("/kunde");
-  return { user, membership, clientId: me.id, firstName: me.first_name };
+  return { user, membership, clientId: me.id, firstName: me.first_name, lastName: me.last_name, avatarFileId: me.avatar_file_id };
 });
 
 /**

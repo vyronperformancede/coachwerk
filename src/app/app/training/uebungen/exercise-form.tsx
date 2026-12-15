@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -30,9 +31,10 @@ export interface ExerciseFormValues {
 export function ExerciseForm({ values }: { values?: ExerciseFormValues }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveExerciseAction, initialState);
+  const keep = useKeepForm(action, state);
   const fe = (k: string) => (state.fieldErrors?.[k] ? t(state.fieldErrors[k] as MessageKey) : undefined);
   return (
-    <form action={action}>
+    <form {...keep}>
       {values?.id && <input type="hidden" name="id" value={values.id} />}
       <Card className="space-y-4 p-4 sm:p-6">
         <FormError error={state.error} />

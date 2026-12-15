@@ -8,6 +8,7 @@ import { requireClient } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/feedback";
 import { pageMetadata } from "@/lib/page-meta";
+import { exerciseName } from "@/lib/exercise-name";
 
 export const generateMetadata = () => pageMetadata("records");
 
@@ -17,13 +18,13 @@ export default async function RecordsPage() {
   const supabase = await createClient();
   const { data: prs } = await supabase
     .from("personal_records")
-    .select("exercise_id, kind, value, weight_kg, reps, achieved_at, exercises(name_de)")
+    .select("exercise_id, kind, value, weight_kg, reps, achieved_at, exercises(name_de, name_en)")
     .eq("client_id", clientId)
     .order("achieved_at", { ascending: false })
     .limit(400);
   const byExercise = new Map<string, { name: string; rows: NonNullable<typeof prs> }>();
   for (const p of prs ?? []) {
-    const g = byExercise.get(p.exercise_id) ?? { name: p.exercises?.name_de ?? "–", rows: [] };
+    const g = byExercise.get(p.exercise_id) ?? { name: exerciseName(p.exercises, locale), rows: [] };
     g.rows.push(p);
     byExercise.set(p.exercise_id, g);
   }

@@ -323,7 +323,7 @@ test("Öffentliche Website: Seiten, SEO, Tarifvergleich mit freigegebenen Preise
   expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain("FAQPage");
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/preise");
-  expect(sitemap).not.toContain("/app");
+  expect(sitemap).not.toMatch(/<loc>https?:\/\/[^/<]+\/app(\/|<)/);
   expect((await page.request.get("/robots.txt")).ok()).toBe(true);
   expect((await page.request.get("/opengraph-image")).headers()["content-type"]).toContain("image/png");
 
@@ -829,7 +829,13 @@ test("Interessenten: Formular, öffentliche Bewerbung mit Empfehlung, Erstgespr�
   test.skip(info.project.name !== "desktop");
   await login(page, coachEmail);
   await expect(page).toHaveURL(/\/app$/);
-  await page.getByRole("navigation", { name: "Hauptnavigation" }).getByRole("link", { name: "Interessenten" }).click();
+  const mainNav = page.getByRole("navigation", { name: "Hauptnavigation" });
+  const sales = mainNav.getByRole("button", { name: /^Vertrieb & Finanzen/ });
+  await expect(async () => {
+    if ((await sales.getAttribute("aria-expanded")) !== "true") await sales.click();
+    await expect(sales).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+  }).toPass();
+  await mainNav.getByRole("link", { name: "Interessenten" }).click();
   await expect(page.getByRole("heading", { name: "Interessenten", exact: true })).toBeVisible();
 
   // Formular mit Auswahlfrage und Erstgespräch
@@ -1011,6 +1017,8 @@ test("Zahlungen: Forderung, Rechnung, Zahlungseingang, Kunde sieht Rechnung und 
   await expect(page.getByText("Änderungen gespeichert.")).toBeVisible();
   await page.goto("/app/zahlungen/einstellungen");
   await page.getByLabel("Umsatzsteuer").selectOption("small_business");
+  // Pflicht auch für Kleinunternehmer (§ 14 UStG)
+  await page.getByLabel("Steuernummer", { exact: true }).fill("12/345/67890");
   await page.getByLabel(/^Kontoinhaber/).fill("Synthetisch Coaching");
   await page.getByLabel(/^IBAN/).fill("DE02 1203 0000 0000 2020 51");
   await page.getByRole("button", { name: "Speichern" }).click();

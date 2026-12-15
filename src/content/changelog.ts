@@ -1,0 +1,291 @@
+import type { Locale } from "@/i18n/config";
+
+/**
+ * Öffentliche Seite „Neuerungen“ (/neuerungen) in allen Sprachen.
+ * CHANGELOG.md bleibt das technische Änderungsprotokoll für Entwickler; hier stehen nur
+ * nutzersichtbare Neuerungen, ohne interne Begriffe (Pfade, Tabellen, Rollen wie „Super-Admin“).
+ * Jede Sprache hat dieselben Einträge in derselben Reihenfolge (Unit-Test prüft das).
+ * Neue Funktionen: Eintrag oben ergänzen – in de, en und tr.
+ */
+export interface Release { date: string; title: string; items: string[] }
+
+const de: Release[] = [
+  { date: "2026-12-15", title: "Anmelden mit Face ID", items: [
+    "Melde dich ohne Passwort an: mit Face ID, Touch ID, Fingerabdruck oder Windows Hello.",
+    "Einmal in den Einstellungen unter „Passkeys“ einrichten, dann auf der Anmeldeseite „Mit Face ID / Passkey anmelden“ tippen.",
+    "Fingerabdruck und Gesicht verlassen nie dein Gerät. Mit Zwei-Faktor-Anmeldung fragen wir den Code weiterhin ab.",
+  ] },
+  { date: "2026-12-14", title: "Übersichtlicheres Coach-Menü", items: [
+    "Das Menü ist in Gruppen sortiert: oben die wichtigsten Punkte, darunter Coaching, Inhalte & Community, Vertrieb & Finanzen, Auswertung und Verwaltung zum Aufklappen.",
+    "Ein kleines „?“ neben jedem Punkt erklärt kurz, was sich dahinter verbirgt – mit Link zur passenden Anleitung.",
+    "Die eigene Reihenfolge bleibt: Du sortierst die Punkte innerhalb jeder Gruppe und die Gruppen selbst in den Einstellungen.",
+  ] },
+  { date: "2026-12-14", title: "Fairere Empfehlungen", items: [
+    "Coaches bekommen den Gratismonat nur für neue Coaches mit eigenem Coach-Abo – nicht für Klienten oder Selbst-Tracker.",
+    "Die Gutschrift ist höchstens so hoch wie der Monatsbeitrag der geworbenen Person.",
+    "Empfehlungen, die nicht zählen, siehst du mit Grund in deiner Übersicht.",
+  ] },
+  { date: "2026-12-13", title: "Verbesserungen aus dem großen Portal-Test", items: [
+    "Formulare behalten deine Eingaben, wenn beim Speichern etwas fehlt.",
+    "Mengen mit Komma (z. B. 7,5 g) werden überall richtig gespeichert.",
+    "Fortgesetzte Trainings werden zuverlässig gespeichert.",
+    "Selbst-Tracker kündigen ihr Abo direkt über die Kündigungsseite und bekommen sofort eine Bestätigung per E-Mail.",
+    "Übungsnamen und automatische Nachrichten erscheinen auf Englisch und Türkisch – Nachrichten in der Sprache des Kunden.",
+  ] },
+  { date: "2026-12-13", title: "Kunden binden", items: [
+    "Erfolgsgeschichten deiner Kunden auf deiner Coach-Website.",
+    "Pausieren statt kündigen: Abos lassen sich für einige Monate ruhen lassen.",
+    "Automatische Geburtstags- und Jubiläumsgrüße.",
+    "Tägliche Tagesform deiner Kunden auf einen Blick.",
+  ] },
+  { date: "2026-12-13", title: "Trainings-Werkzeuge", items: [
+    "Coaches laden eigene Übungsvideos hoch.",
+    "Übung im Training tauschen, wenn ein Gerät belegt ist.",
+    "Intervall-Timer für EMOM, AMRAP und Tabata sowie ein Scheiben-Rechner.",
+    "Posen-Hilfe für vergleichbare Fortschrittsfotos.",
+  ] },
+  { date: "2026-12-13", title: "Ernährungsziele, Fastentimer und Supplements", items: [
+    "Eigene Ziele für Trainings- und Ruhetage.",
+    "Adaptives Kalorienziel auf Basis deines Gewichtsverlaufs.",
+    "Fastentimer und Supplement-Plan.",
+  ] },
+  { date: "2026-12-13", title: "Werkzeuge fürs Coaching-Geschäft", items: [
+    "Rechnungen als DATEV-Export für die Buchhaltung.",
+    "Anhänge in Support-Anfragen.",
+    "Notizen per Sprache diktieren.",
+    "Storno- und Korrekturbelege mit eigener Nummer entstehen automatisch beim Stornieren oder Erstatten – auch im DATEV-Export.",
+    "Termine lassen sich direkt bearbeiten und verschieben – dein Kunde wird automatisch benachrichtigt.",
+  ] },
+  { date: "2026-12-13", title: "Jahresrückblick und Ratgeber", items: [
+    "Persönlicher Jahresrückblick mit Trainings, Fortschritt und Erfolgen.",
+    "Neue Ratgeber-Artikel rund um Online-Coaching, Kalorienbedarf und Check-ins.",
+  ] },
+  { date: "2026-12-12", title: "Suche, Profilbilder und Einführungstour", items: [
+    "Globale Suche mit Strg+K bzw. ⌘+K.",
+    "Profilbilder für Kunden.",
+    "Kurze Einführungstour beim ersten Anmelden.",
+  ] },
+  { date: "2026-12-12", title: "Rundnachrichten und Community", items: [
+    "Rundnachrichten an alle oder ausgewählte Kunden, auch geplant.",
+    "Fotos und Videos in Community-Beiträgen.",
+  ] },
+  { date: "2026-12-12", title: "Ernährung und Vorlagen", items: [
+    "Mahlzeitenfotos im Ernährungstagebuch, die dein Coach kommentieren kann.",
+    "Vorlagen-Bibliothek mit fertigen Trainings- und Ernährungsplänen.",
+  ] },
+  { date: "2026-12-12", title: "Motivation und Wachstum", items: [
+    "Erfolge und Abzeichen für Kunden und Selbst-Tracker.",
+    "Teilbare Fortschrittskarten.",
+    "Empfehlungsprogramm und Gutscheincodes.",
+    "Pakete direkt auf der Coach-Website buchen (sobald der Coach Online-Zahlungen aktiviert hat).",
+  ] },
+  { date: "2026-12-12", title: "Hilfe-Center, Sprachen und Rechner", items: [
+    "Hilfe-Center mit Anleitungen zum Lesen und als PDF.",
+    "Die App gibt es auf Deutsch, Englisch und Türkisch.",
+    "Kostenlose Fitness-Rechner für Kalorienbedarf, Makros und Körperfett – ohne Anmeldung.",
+    "Kurze Funktionsvideos auf der Startseite.",
+  ] },
+  { date: "2026-12-11", title: "Selbst-Tracker und Coach finden", items: [
+    "Training, Ernährung und Fortschritt auch ohne Coach festhalten – mit den Abos Basic, Plus und Premium und 7 Tagen kostenlos testen.",
+    "Coaches stellen sich mit einem geprüften Steckbrief vor; Selbst-Tracker fragen an und vereinbaren einen Kennenlerntermin.",
+    "Nach der Zusage nimmst du deine bisherigen Daten mit – nur die Bereiche, denen du zustimmst.",
+    "Bewertungen von betreuten Kunden, vor der Veröffentlichung geprüft.",
+    "Muskelbilder zu den Übungen.",
+  ] },
+  { date: "2026-12-10", title: "Start von A-I-1", items: [
+    "Kundenverwaltung, Interessenten, Verträge, Pakete und Rechnungen.",
+    "Trainings- und Ernährungspläne, Workout-Tracker mit Offline-Speicherung.",
+    "Check-ins, Fortschritt mit Messwerten und Fotos, Gewohnheiten und Aktivitäten.",
+    "Nachrichten, Kalender, Dokumente, Gruppen, Kurse und Automatisierungen.",
+    "Kunden-App zum Installieren auf dem Smartphone, mit Benachrichtigungen.",
+    "Datenschutz-Funktionen wie Datenexport und Löschung sowie Anmeldung mit zweitem Faktor.",
+  ] },
+];
+
+const en: Release[] = [
+  { date: "2026-12-15", title: "Sign in with Face ID", items: [
+    "Sign in without a password: with Face ID, Touch ID, fingerprint or Windows Hello.",
+    "Set it up once in your settings under “Passkeys”, then tap “Sign in with Face ID / passkey” on the sign-in page.",
+    "Your fingerprint and face never leave your device. With two-factor sign-in we still ask for the code.",
+  ] },
+  { date: "2026-12-14", title: "A clearer coach menu", items: [
+    "The menu is sorted into groups: the most important items at the top, below them Coaching, Content & community, Sales & finance, Insights and Administration to expand.",
+    "A small “?” next to each item briefly explains what it is – with a link to the matching guide.",
+    "Your own order stays: you sort the items within each group and the groups themselves in the settings.",
+  ] },
+  { date: "2026-12-14", title: "Fairer referrals", items: [
+    "Coaches earn the free month only for new coaches with their own coach plan, not for clients or self-trackers.",
+    "The credit is at most the monthly fee of the referred person.",
+    "Referrals that do not count are shown with the reason in your overview.",
+  ] },
+  { date: "2026-12-13", title: "Improvements from the big portal test", items: [
+    "Forms keep what you entered when something is missing on save.",
+    "Amounts with decimals (e.g. 7.5 g) are saved correctly everywhere.",
+    "Resumed workouts are saved reliably.",
+    "Self-trackers cancel their subscription directly via the cancellation page and get an email confirmation right away.",
+    "Exercise names and automatic messages appear in English and Turkish – messages in the client's language.",
+  ] },
+  { date: "2026-12-13", title: "Client retention", items: [
+    "Your clients' success stories on your coach website.",
+    "Pause instead of cancel: subscriptions can rest for a few months.",
+    "Automatic birthday and anniversary greetings.",
+    "Your clients' daily check at a glance.",
+  ] },
+  { date: "2026-12-13", title: "Training tools", items: [
+    "Coaches upload their own exercise videos.",
+    "Swap an exercise during a workout when equipment is taken.",
+    "Interval timer for EMOM, AMRAP and Tabata plus a plate calculator.",
+    "Pose guide for comparable progress photos.",
+  ] },
+  { date: "2026-12-13", title: "Nutrition goals, fasting timer and supplements", items: [
+    "Separate goals for training and rest days.",
+    "Adaptive calorie goal based on your weight trend.",
+    "Fasting timer and supplement plan.",
+  ] },
+  { date: "2026-12-13", title: "Tools for your coaching business", items: [
+    "Invoices as a DATEV export for your accountant.",
+    "Attachments in support requests.",
+    "Dictate notes by voice.",
+    "Cancellation and correction documents with their own number are created automatically on cancellation or refund – also in the DATEV export.",
+    "Edit and reschedule appointments directly – your client is notified automatically.",
+  ] },
+  { date: "2026-12-13", title: "Year in review and guides", items: [
+    "Personal year in review with workouts, progress and achievements.",
+    "New guide articles on online coaching, calorie needs and check-ins.",
+  ] },
+  { date: "2026-12-12", title: "Search, profile pictures and intro tour", items: [
+    "Global search with Ctrl+K or ⌘+K.",
+    "Profile pictures for clients.",
+    "Short intro tour on first sign-in.",
+  ] },
+  { date: "2026-12-12", title: "Broadcasts and community", items: [
+    "Broadcast messages to all or selected clients, also scheduled.",
+    "Photos and videos in community posts.",
+  ] },
+  { date: "2026-12-12", title: "Nutrition and templates", items: [
+    "Meal photos in the food diary that your coach can comment on.",
+    "Template library with ready-made training and nutrition plans.",
+  ] },
+  { date: "2026-12-12", title: "Motivation and growth", items: [
+    "Achievements and badges for clients and self-trackers.",
+    "Shareable progress cards.",
+    "Referral program and discount codes.",
+    "Book packages directly on the coach website (once the coach has enabled online payments).",
+  ] },
+  { date: "2026-12-12", title: "Help center, languages and calculators", items: [
+    "Help center with guides to read online and as PDF.",
+    "The app is available in German, English and Turkish.",
+    "Free fitness calculators for calorie needs, macros and body fat – no sign-up.",
+    "Short feature videos on the home page.",
+  ] },
+  { date: "2026-12-11", title: "Self-trackers and Find a coach", items: [
+    "Track training, nutrition and progress without a coach – with the Basic, Plus and Premium plans and a 7-day free trial.",
+    "Coaches present themselves with a verified profile; self-trackers send a request and book an intro call.",
+    "After agreeing, you take your previous data with you – only the areas you consent to.",
+    "Reviews from coached clients, checked before they are published.",
+    "Muscle images for exercises.",
+  ] },
+  { date: "2026-12-10", title: "Launch of A-I-1", items: [
+    "Client management, leads, contracts, packages and invoices.",
+    "Training and nutrition plans, workout tracker that also works offline.",
+    "Check-ins, progress with measurements and photos, habits and activities.",
+    "Messages, calendar, documents, groups, courses and automations.",
+    "Client app to install on your phone, with notifications.",
+    "Privacy features such as data export and deletion, plus two-factor sign-in.",
+  ] },
+];
+
+const tr: Release[] = [
+  { date: "2026-12-15", title: "Face ID ile giriş", items: [
+    "Şifresiz giriş yap: Face ID, Touch ID, parmak izi veya Windows Hello ile.",
+    "Ayarlarda „Passkey'ler“ altında bir kez kur, sonra giriş sayfasında „Face ID / passkey ile giriş yap“a dokun.",
+    "Parmak izin ve yüzün asla cihazından çıkmaz. İki adımlı giriş etkinse kodu yine de soracağız.",
+  ] },
+  { date: "2026-12-14", title: "Daha anlaşılır koç menüsü", items: [
+    "Menü gruplara ayrıldı: en üstte en önemli öğeler, altında açılabilir Koçluk, İçerik ve topluluk, Satış ve finans, Analiz ve Yönetim grupları.",
+    "Her öğenin yanındaki küçük “?” arkasında ne olduğunu kısaca açıklar – ilgili kılavuza bağlantıyla.",
+    "Kendi sıralaman korunur: ayarlarda her grubun içindeki öğeleri ve grupların kendisini sıralarsın.",
+  ] },
+  { date: "2026-12-14", title: "Daha adil tavsiyeler", items: [
+    "Koçlar ücretsiz ayı yalnızca kendi koç paketi olan yeni koçlar için kazanır; danışanlar veya kendi kendine takip edenler için değil.",
+    "Bakiye en fazla tavsiye edilen kişinin aylık ücreti kadardır.",
+    "Sayılmayan tavsiyeler genel bakışında nedeniyle birlikte görünür.",
+  ] },
+  { date: "2026-12-13", title: "Büyük portal testinden iyileştirmeler", items: [
+    "Kaydederken bir şey eksik olduğunda formlar girdiğin bilgileri korur.",
+    "Ondalıklı miktarlar (ör. 7,5 g) her yerde doğru kaydedilir.",
+    "Devam ettirilen antrenmanlar güvenilir şekilde kaydedilir.",
+    "Kendi takibini yapanlar aboneliklerini doğrudan iptal sayfasından iptal eder ve hemen e-posta ile onay alır.",
+    "Egzersiz adları ve otomatik mesajlar İngilizce ve Türkçe görünür – mesajlar danışanın dilinde.",
+  ] },
+  { date: "2026-12-13", title: "Danışan bağlılığı", items: [
+    "Danışanlarının başarı hikâyeleri koç web sitende.",
+    "İptal yerine duraklat: abonelikler birkaç ay dinlendirilebilir.",
+    "Otomatik doğum günü ve yıl dönümü tebrikleri.",
+    "Danışanlarının günlük durumu tek bakışta.",
+  ] },
+  { date: "2026-12-13", title: "Antrenman araçları", items: [
+    "Koçlar kendi egzersiz videolarını yükler.",
+    "Bir alet doluysa antrenman sırasında egzersizi değiştir.",
+    "EMOM, AMRAP ve Tabata için interval zamanlayıcı ve plaka hesaplayıcı.",
+    "Karşılaştırılabilir ilerleme fotoğrafları için poz yardımı.",
+  ] },
+  { date: "2026-12-13", title: "Beslenme hedefleri, oruç zamanlayıcısı ve takviyeler", items: [
+    "Antrenman ve dinlenme günleri için ayrı hedefler.",
+    "Kilo gidişatına göre uyarlanan kalori hedefi.",
+    "Oruç zamanlayıcısı ve takviye planı.",
+  ] },
+  { date: "2026-12-13", title: "Koçluk işin için araçlar", items: [
+    "Muhasebe için faturaların DATEV dışa aktarımı.",
+    "Destek taleplerinde ekler.",
+    "Notları sesle dikte et.",
+    "İptal veya iadede kendi numarasıyla iptal ve düzeltme belgeleri otomatik oluşur – DATEV dışa aktarımında da.",
+    "Randevuları doğrudan düzenle ve ertele – danışanına otomatik bildirim gider.",
+  ] },
+  { date: "2026-12-13", title: "Yıllık özet ve rehberler", items: [
+    "Antrenmanlar, ilerleme ve başarılarla kişisel yıllık özet.",
+    "Online koçluk, kalori ihtiyacı ve check-in'ler hakkında yeni rehber yazıları.",
+  ] },
+  { date: "2026-12-12", title: "Arama, profil fotoğrafları ve tanıtım turu", items: [
+    "Ctrl+K veya ⌘+K ile genel arama.",
+    "Danışanlar için profil fotoğrafları.",
+    "İlk girişte kısa tanıtım turu.",
+  ] },
+  { date: "2026-12-12", title: "Toplu mesajlar ve topluluk", items: [
+    "Tüm veya seçili danışanlara toplu mesaj, zamanlanmış olarak da.",
+    "Topluluk gönderilerinde fotoğraf ve videolar.",
+  ] },
+  { date: "2026-12-12", title: "Beslenme ve şablonlar", items: [
+    "Koçunun yorum yapabileceği, besin günlüğünde öğün fotoğrafları.",
+    "Hazır antrenman ve beslenme planlarıyla şablon kütüphanesi.",
+  ] },
+  { date: "2026-12-12", title: "Motivasyon ve büyüme", items: [
+    "Danışanlar ve kendi takibini yapanlar için başarılar ve rozetler.",
+    "Paylaşılabilir ilerleme kartları.",
+    "Tavsiye programı ve indirim kodları.",
+    "Paketleri doğrudan koç web sitesinden satın al (koç online ödemeyi etkinleştirdiğinde).",
+  ] },
+  { date: "2026-12-12", title: "Yardım merkezi, diller ve hesaplayıcılar", items: [
+    "Çevrimiçi okunabilen ve PDF olarak sunulan kılavuzlarla yardım merkezi.",
+    "Uygulama Almanca, İngilizce ve Türkçe olarak kullanılabilir.",
+    "Kalori ihtiyacı, makrolar ve vücut yağı için ücretsiz fitness hesaplayıcıları – kayıt gerekmez.",
+    "Ana sayfada kısa özellik videoları.",
+  ] },
+  { date: "2026-12-11", title: "Kendi takibini yapanlar ve Koç bul", items: [
+    "Antrenman, beslenme ve ilerlemeyi koç olmadan da takip et – Basic, Plus ve Premium abonelikleri ve 7 günlük ücretsiz deneme ile.",
+    "Koçlar onaylı bir profille kendini tanıtır; kendi takibini yapanlar talep gönderir ve tanışma görüşmesi planlar.",
+    "Anlaşmadan sonra önceki verilerini yanında götürürsün – yalnızca onay verdiğin alanları.",
+    "Koçluk alan danışanlardan, yayından önce kontrol edilen değerlendirmeler.",
+    "Egzersizler için kas görselleri.",
+  ] },
+  { date: "2026-12-10", title: "A-I-1'in başlangıcı", items: [
+    "Danışan yönetimi, potansiyel danışanlar, sözleşmeler, paketler ve faturalar.",
+    "Antrenman ve beslenme planları, çevrimdışı da çalışan antrenman takibi.",
+    "Check-in'ler, ölçüm ve fotoğraflarla ilerleme, alışkanlıklar ve aktiviteler.",
+    "Mesajlar, takvim, belgeler, gruplar, kurslar ve otomasyonlar.",
+    "Telefona yüklenebilen, bildirimli danışan uygulaması.",
+    "Veri dışa aktarma ve silme gibi gizlilik özellikleri ile iki aşamalı giriş.",
+  ] },
+];
+
+export const CHANGELOG: Record<Locale, Release[]> = { de, en, tr };

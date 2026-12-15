@@ -13,6 +13,8 @@ import { createHmac } from "node:crypto";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { createClient } from "@supabase/supabase-js";
+import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
+import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -26,8 +28,8 @@ const LOCALES = ["de", "en", "tr"];
 
 // Registry ohne TypeScript-Build lesen: Einträge per Regex aus der Quelldatei
 const src = readFileSync("src/content/help/registry.ts", "utf8");
-const articles = [...src.matchAll(/\{ slug: "([^"]+)", area: "([^"]+)", group: "[^"]+"(?:, shot: (mobile|desktop)\("([^"]+)", "([^"]+)"\))?/g)]
-  .map(([, slug, area, device, as, path]) => ({ slug, area, shot: device ? { device, as, path } : null }));
+const articles = [...src.matchAll(/\{ slug: "([^"]+)", area: "([^"]+)", group: "[^"]+"(?:, shot: (mobile|desktop)\("([^"]+)", "([^"]+)"(?:, "([^"]+)")?\))?/g)]
+  .map(([, slug, area, device, as, path, focus]) => ({ slug, area, shot: device ? { device, as, path, focus } : null }));
 
 function base32(s) { const a = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; let bits = ""; for (const c of s.replace(/=+$/, "").toUpperCase()) bits += a.indexOf(c).toString(2).padStart(5, "0"); const out = []; for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2)); return Buffer.from(out); }
 function totp(secret) { const ctr = Buffer.alloc(8); ctr.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000))); const h = createHmac("sha1", base32(secret)).update(ctr).digest(); const o = h[h.length - 1] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1_000_000).padStart(6, "0"); }
@@ -39,7 +41,10 @@ const lena = (await admin.from("clients").select("id").eq("organization_id", dem
 const program = (await admin.from("workout_programs").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
 const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.id).eq("status", "submitted").limit(1).single()).data;
 const nplan = (await admin.from("nutrition_plans").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
-const fill = (p) => p.replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+const jana = await selfClient(admin, cfg.self.email);
+const space = (await admin.from("community_spaces").select("id").eq("organization_id", demoOrg).eq("name", "Alle Kunden").maybeSingle()).data;
+const squat = (await admin.from("exercises").select("id").is("organization_id", null).eq("slug", "back-squat").single()).data;
+const fill = (p) => p.replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -77,7 +82,7 @@ const setLocale = (ctx, locale, theme = "dark") => ctx.addCookies([{ name: "cw_l
 
 async function settle(page) {
   await page.waitForLoadState("networkidle").catch(() => {});
-  await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))); });
+  await page.evaluate(async () => { await document.fonts.ready; document.querySelectorAll("img[loading=lazy]").forEach((i) => { i.loading = "eager"; }); await Promise.all([...document.images].map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))); });
   await page.waitForTimeout(400);
 }
 
@@ -94,15 +99,20 @@ if (!pdfOnly) {
     const page = await ctx.newPage();
     for (const locale of LOCALES) {
       await setLocale(ctx, locale);
+      await localizeNutrition(admin, jana.id, locale);
+      await localizeSupplements(admin, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
-        // Gleiche URL mit Anker würde sonst nicht neu laden (Sprache bliebe alt)
+        // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)
         if (a.shot.path.includes("#")) await page.goto("about:blank");
         await page.goto(fill(a.shot.path));
         await settle(page);
-        // Anker (#abschnitt): Abschnitt unter die Kopfzeile scrollen
+        // Pfad mit #anker: Abschnitt an den oberen Rand scrollen (z. B. Übungsvideo weiter unten auf der Seite)
         const hash = a.shot.path.split("#")[1];
-        if (hash) { await page.evaluate((id) => { const el = document.getElementById(id); if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - 80); }, hash); await page.waitForTimeout(300); }
+        if (hash) { await page.locator(`#${hash}`).evaluate((e) => e.scrollIntoView({ block: "start" })); await page.waitForTimeout(400); }
+        // focus "click:<Selektor>": Element anklicken (z. B. „?“ im Menü), sonst nur in die Bildmitte scrollen
+        if (a.shot.focus?.startsWith("click:")) { await page.locator(a.shot.focus.slice(6)).first().click(); await page.waitForTimeout(500); }
+        else if (a.shot.focus) { await page.locator(a.shot.focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(300); }
         const png = await page.screenshot({ animations: "disabled", caret: "hide" });
         const out = `public/hilfe/${locale}/${a.slug}.webp`;
         writeFileSync(out, await sharp(png).webp({ quality: device === "mobile" ? 72 : 78 }).toBuffer());

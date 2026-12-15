@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { ArrowRight, Camera, CalendarCheck, Check, Dumbbell, LineChart, ListTodo, Lock, Salad, UserSearch, Users } from "lucide-react";
+import { ArrowRight, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingCart, Timer, Users, CircleHelp } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -16,31 +16,30 @@ import { pricesVisible } from "@/server/plan-prices";
 import { intlTag } from "@/i18n/config";
 import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
 import { FeatureVideo } from "@/components/marketing/feature-video";
+import { FEATURE_VIDEOS } from "@/content/feature-videos";
+import { SELF_FEATURES } from "@/components/marketing/self-features";
+import { loadMarketplaceOpen } from "@/server/marketplace";
 
 export const generateMetadata = () => siteMetadata("home", "/");
 
 const FEATURES = [
   { key: "clients", Icon: Users },
   { key: "training", Icon: Dumbbell },
+  { key: "templates", Icon: LibraryBig },
+  { key: "exerciseVideos", Icon: Clapperboard },
   { key: "checkins", Icon: CalendarCheck },
   { key: "progress", Icon: LineChart },
   { key: "nutrition", Icon: Salad },
+  { key: "mealPhotos", Icon: Camera },
+  { key: "nutritionGoals", Icon: Timer },
+  { key: "booking", Icon: ShoppingCart },
+  { key: "invoiceExport", Icon: FileSpreadsheet },
+  { key: "dictation", Icon: Mic },
   { key: "privacy", Icon: Lock },
+  { key: "communication", Icon: Megaphone },
+  { key: "loyalty", Icon: HeartHandshake },
+  { key: "menu", Icon: CircleHelp },
 ] as const;
-
-/** Funktionen für Selbst-Tracker, jeweils mit dem kleinsten Nutzer-Abo, das sie enthält (siehe Preisseite). */
-const SELF_FEATURES = [
-  { key: "training", Icon: Dumbbell, from: "basic" },
-  { key: "progress", Icon: LineChart, from: "basic" },
-  { key: "habits", Icon: ListTodo, from: "basic" },
-  { key: "nutrition", Icon: Salad, from: "plus" },
-  { key: "photos", Icon: Camera, from: "plus" },
-  { key: "coachFinder", Icon: UserSearch, from: "premium" },
-] as const;
-
-/** Funktionen mit Kurzvideo (public/videos/funktionen/<sprache>/<weg>-<funktion>.mp4, erzeugt mit scripts/videos). */
-const VIDEOS = new Set(["coach-clients", "coach-training", "coach-checkins", "coach-progress", "coach-nutrition", "coach-privacy",
-  "self-training", "self-progress", "self-habits", "self-nutrition", "self-coachFinder"]);
 
 const AUDIENCES = [
   { key: "onlineCoaches", href: "/fuer-online-coaches" },
@@ -56,12 +55,12 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const [{ t, locale }, visitor, supabase, sp] = await Promise.all([getT(), getSiteVisitor(), createClient(), searchParams]);
   // Zwei Registrierungswege erst, wenn die Selbst-Tracker-Registrierung freigeschaltet ist
   const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
-  const fromPrice = selfTracking ? await lowestConsumerPrice(locale) : null;
+  const [fromPrice, finderOpen] = selfTracking ? await Promise.all([lowestConsumerPrice(locale), loadMarketplaceOpen()]) : [null, false];
   const fuer = typeof sp.fuer === "string" ? sp.fuer : null;
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
   const referral = visitor.member ? null : await activeReferral();
-  const video = (id: string, title: string) => VIDEOS.has(id) ? (
+  const video = (id: string, title: string) => FEATURE_VIDEOS.has(id) ? (
     <FeatureVideo src={`/videos/funktionen/${locale}/${id}.mp4`} poster={`/videos/funktionen/${locale}/${id}.webp`} title={title}
       playLabel={t("marketing.featureVideo.play")} closeLabel={t("common.close")} note={t("marketing.featureVideo.note")} />
   ) : null;
@@ -70,15 +69,21 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "SoftwareApplication", name: brand.productName, applicationCategory: "BusinessApplication", operatingSystem: "Web, Android, iOS", url: site, publisher: { "@type": "Organization", name: brand.company } },
-          { "@type": "Organization", name: brand.company, url: site },
+          { "@type": "Organization", "@id": `${site}/#organization`, name: brand.company, url: site, logo: `${site}${brand.icons.png512}` },
+          { "@type": "WebSite", "@id": `${site}/#website`, name: brand.productName, alternateName: brand.shortName, url: site, inLanguage: locale, publisher: { "@id": `${site}/#organization` } },
+          { "@type": "SoftwareApplication", name: brand.productName, alternateName: brand.shortName, description: t("site.meta.home.description"), applicationCategory: "BusinessApplication",
+            operatingSystem: "Web, Android, iOS", url: site, inLanguage: locale, image: `${site}/opengraph-image`,
+            featureList: FEATURES.map((f) => t(`marketing.features.${f.key}.title`)), publisher: { "@id": `${site}/#organization` } },
         ],
       }} />
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-24">
         <div>
         <ReferralNotice referral={referral} className="mb-6 max-w-2xl" />
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-gold">{t(selfTracking ? "site.home.paths.eyebrow" : "marketing.audiences")}</p>
-        <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{t("marketing.heroTitle")}</h1>
+        {/* Die Zeile über dem Slogan ist Teil der Überschrift: Sie trägt die Suchbegriffe (Coaching-Software, Fitness-App) */}
+        <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          <span className="mb-4 block text-xs font-medium uppercase leading-normal tracking-[0.25em] text-gold">{t(selfTracking ? "site.home.paths.eyebrow" : "marketing.audiences")}</span>
+          {t("marketing.heroTitle")}
+        </h1>
         <p className="mt-5 max-w-2xl text-lg text-fg-2">{t("marketing.heroSubtitle")}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           {visitor.member
@@ -112,7 +117,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
                   <p className="mt-1 text-sm text-fg-2">{t(`site.home.paths.${k}.text`)}</p>
                   <ul className="mt-4 space-y-2 text-sm">
                     {(["p1", "p2", "p3"] as const).map((pt) => (
-                      <li key={pt} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />{t(`site.home.paths.${k}.${pt}`)}</li>
+                      <li key={pt} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />{t(k === "self" && pt === "p3" && !finderOpen ? "site.home.paths.self.p3Soon" : `site.home.paths.${k}.${pt}`)}</li>
                     ))}
                   </ul>
                   <p className="mt-4 text-sm text-fg-2">{t(`site.home.paths.${k}.trial`)}</p>
@@ -150,7 +155,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
                     {video(`self-${key}`, t(`marketing.featuresSelf.${key}.title`))}
                     <div className="flex items-start justify-between gap-2">
                       <Icon className="size-5 text-gold" aria-hidden />
-                      <Badge tone={from === "basic" ? "neutral" : "gold"}>{t(`marketing.featuresFrom.${from}`)}</Badge>
+                      <Badge tone={from === "basic" ? "neutral" : "gold"}>{t(key === "coachFinder" && !finderOpen ? "marketing.featuresFrom.soon" : `marketing.featuresFrom.${from}`)}</Badge>
                     </div>
                     <h3 className="mt-3 font-semibold">{t(`marketing.featuresSelf.${key}.title`)}</h3>
                     <p className="mt-1 text-sm text-fg-2">{t(`marketing.featuresSelf.${key}.text`)}</p>

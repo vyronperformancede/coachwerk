@@ -1,5 +1,6 @@
 "use client";
 
+import { NumberInput } from "@/components/ui/number-input";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Copy, Plus, Trash2 } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -204,8 +205,8 @@ export function NutritionBuilder({ versionId, initial }: { versionId: string; in
                             <span className="min-w-36 flex-1 text-sm">{i.ref.name}{i.ref.kind === "recipe" && <span className="ml-1 text-xs text-gold">({t("nutrition.editor.recipeBadge")})</span>}</span>
                             <label className="flex items-center gap-1 text-sm">
                               <span className="sr-only">{t("nutrition.amount")} {i.ref.name}</span>
-                              <Input className="h-10 w-20" inputMode="decimal" value={i.amount}
-                                onChange={(e) => { const v = Number(e.target.value.replace(",", ".")); if (v > 0 && v <= 10000) updateMeal(m.key, (x) => ({ ...x, items: x.items.map((y) => y.key === i.key ? { ...y, amount: v } : y) })); }} />
+                              <NumberInput className="h-10 w-20" value={i.amount} min={0.01} max={10000}
+                                onValue={(v) => updateMeal(m.key, (x) => ({ ...x, items: x.items.map((y) => y.key === i.key ? { ...y, amount: v } : y) }))} />
                               <span className="text-fg-3">{i.ref.kind === "food" ? i.ref.unit : t("nutrition.serving")}</span>
                             </label>
                             <span className="w-24 text-right text-xs tabular-nums text-fg-3">{n.kcal ?? "?"} kcal · P {n.protein_g ?? "?"}</span>
@@ -232,7 +233,7 @@ export function NutritionBuilder({ versionId, initial }: { versionId: string; in
                     </ul>
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                       <Button size="sm" variant="secondary" onClick={() => setPicker(m.key)} disabled={m.items.length >= 40}><Plus className="size-4" aria-hidden />{t("nutrition.editor.addItem")}</Button>
-                      <span className="text-xs tabular-nums text-fg-3">{Math.round(mt.values.kcal)}{mt.incomplete.kcal ? "*" : ""} kcal · P {Math.round(mt.values.protein_g)} · KH {Math.round(mt.values.carbs_g)} · F {Math.round(mt.values.fat_g)}</span>
+                      <span className="text-xs tabular-nums text-fg-3">{Math.round(mt.values.kcal)}{mt.incomplete.kcal ? "*" : ""} kcal · {t("nutrition.abbr.protein")} {Math.round(mt.values.protein_g)} · {t("nutrition.abbr.carbs")} {Math.round(mt.values.carbs_g)} · {t("nutrition.abbr.fat")} {Math.round(mt.values.fat_g)}</span>
                     </div>
                   </Card>
                 </li>

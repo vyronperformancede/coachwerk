@@ -14,7 +14,7 @@ export default async function FaqPage() {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) }} />
-      <PageIntro title={t("site.faq.title")} />
+      <PageIntro title={t("site.faq.heading")} intro={t("site.faq.intro")} />
       <section className="mx-auto max-w-3xl space-y-3 px-4 pb-16">
         {items.map((i) => (
           <details key={i.q} className="group rounded-[var(--radius-card)] border border-line bg-surface p-4 open:border-gold/40">

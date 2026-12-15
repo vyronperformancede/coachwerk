@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, type ReactNode } from "react";
+import { useActionState, type ReactNode } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { initialState, type ActionState } from "@/lib/action-state";
@@ -8,6 +8,7 @@ import { Button } from "./button";
 import { Alert } from "./feedback";
 import { FormError } from "./form-message";
 import { cn } from "./cn";
+import { useKeepForm } from "./use-keep-form";
 
 /**
  * Formular für eine Server Action mit Fehler-/Erfolgsmeldung. Felder können serverseitig gerendert
@@ -20,10 +21,10 @@ export function ActionForm({ action, submitLabel, children, className, resetOnSu
 }) {
   const { t } = useT();
   const [state, formAction, pending] = useActionState(action, initialState);
-  const ref = useRef<HTMLFormElement>(null);
-  useEffect(() => { if (state.ok && resetOnSuccess) ref.current?.reset(); }, [state, resetOnSuccess]);
+  // Eingaben bleiben bei Fehlern erhalten; geleert wird nur nach Erfolg und nur mit resetOnSuccess.
+  const form = useKeepForm(formAction, state, { resetOnSuccess: !!resetOnSuccess });
   return (
-    <form ref={ref} action={formAction} className={cn("space-y-3", className)}>
+    <form {...form} className={cn("space-y-3", className)}>
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey, state.data)}</Alert>}

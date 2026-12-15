@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Check, Lock } from "lucide-react";
 import { getT } from "@/i18n/server";
@@ -55,6 +56,11 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
             </p>
           )}
           {ent?.hasCustomer && <ConsumerPortalButton />}
+          {ent?.hasCustomer && (ent.status === "paused" || (ent.active && !ent.cancelAtPeriodEnd)) && (
+            <Link href="/kunde/abo/kuendigen" className="block text-sm text-fg-3 underline hover:text-fg" data-testid="cancel-link">
+              {ent.status === "paused" ? t("loyalty.cancel.managePause") : t("loyalty.cancel.link")}
+            </Link>
+          )}
         </CardBody>
       </Card>
 

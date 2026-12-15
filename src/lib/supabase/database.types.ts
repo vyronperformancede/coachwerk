@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "activities": {
+            "achievement_definitions": {
+                  Row: {
+                    "key": string,"metric": string,"sort_order": number,"threshold": number,"tier": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "key": string,"metric": string,"sort_order": number,"threshold": number,"tier": number
+                  }
+                  Update: {
+                    "key"?: string,"metric"?: string,"sort_order"?: number,"threshold"?: number,"tier"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"activities": {
                   Row: {
                     "activity_type": string,"avg_heart_rate": number | null,"client_id": string,"coach_note": string | null,"created_at": string,"created_by": string | null,"custom_type": string | null,"distance_km": number | null,"duration_min": number | null,"id": string,"notes": string | null,"organization_id": string,"performed_on": string | null,"planned_by": string | null,"planned_date": string | null,"rpe": number | null,"status": string,"steps": number | null,"target_distance_km": number | null,"target_duration_min": number | null,"updated_at": string
                   }
@@ -157,14 +171,14 @@ isOneToOne: false
                   ]
                 },"appointment_types": {
                   Row: {
-                    "archived_at": string | null,"buffer_min": number,"cancel_notice_hours": number,"client_bookable": boolean,"created_at": string,"description": string | null,"duration_min": number,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"max_days_ahead": number,"min_notice_hours": number,"name": string,"organization_id": string,"updated_at": string
+                    "archived_at": string | null,"buffer_min": number,"cancel_notice_hours": number,"client_bookable": boolean,"created_at": string,"currency": string,"description": string | null,"duration_min": number,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"max_days_ahead": number,"min_notice_hours": number,"name": string,"organization_id": string,"price_cents": number | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"buffer_min"?: number,"cancel_notice_hours"?: number,"client_bookable"?: boolean,"created_at"?: string,"description"?: string | null,"duration_min": number,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"max_days_ahead"?: number,"min_notice_hours"?: number,"name": string,"organization_id": string,"updated_at"?: string
+                    "archived_at"?: string | null,"buffer_min"?: number,"cancel_notice_hours"?: number,"client_bookable"?: boolean,"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_min": number,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"max_days_ahead"?: number,"min_notice_hours"?: number,"name": string,"organization_id": string,"price_cents"?: number | null,"updated_at"?: string
                   }
                   Update: {
-                    "archived_at"?: string | null,"buffer_min"?: number,"cancel_notice_hours"?: number,"client_bookable"?: boolean,"created_at"?: string,"description"?: string | null,"duration_min"?: number,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"max_days_ahead"?: number,"min_notice_hours"?: number,"name"?: string,"organization_id"?: string,"updated_at"?: string
+                    "archived_at"?: string | null,"buffer_min"?: number,"cancel_notice_hours"?: number,"client_bookable"?: boolean,"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_min"?: number,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"max_days_ahead"?: number,"min_notice_hours"?: number,"name"?: string,"organization_id"?: string,"price_cents"?: number | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -177,14 +191,14 @@ isOneToOne: false
                   ]
                 },"appointments": {
                   Row: {
-                    "blocked_until": string,"booked_by_client": boolean,"buffer_min": number,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"description": string | null,"ends_at": string,"host_user_id": string,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"lead_id": string | null,"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"meeting_url": string | null,"organization_id": string,"series_id": string | null,"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"title": string,"type_id": string | null,"updated_at": string
+                    "blocked_until": string,"booked_by_client": boolean,"buffer_min": number,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"description": string | null,"ends_at": string,"host_user_id": string,"id": string,"kind": Database["public"]['Enums']["appointment_kind"],"lead_id": string | null,"location": Database["public"]['Enums']["appointment_location"],"location_detail": string | null,"meeting_url": string | null,"organization_id": string,"payment_hold_until": string | null,"payment_id": string | null,"series_id": string | null,"starts_at": string,"status": Database["public"]['Enums']["appointment_status"],"title": string,"type_id": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at": string,"host_user_id": string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"lead_id"?: string | null,"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id": string,"series_id"?: string | null,"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"title": string,"type_id"?: string | null,"updated_at"?: string
+                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at": string,"host_user_id": string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"lead_id"?: string | null,"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id": string,"payment_hold_until"?: string | null,"payment_id"?: string | null,"series_id"?: string | null,"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"],"title": string,"type_id"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at"?: string,"host_user_id"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"lead_id"?: string | null,"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id"?: string,"series_id"?: string | null,"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"title"?: string,"type_id"?: string | null,"updated_at"?: string
+                    "blocked_until"?: string,"booked_by_client"?: boolean,"buffer_min"?: number,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"ends_at"?: string,"host_user_id"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["appointment_kind"],"lead_id"?: string | null,"location"?: Database["public"]['Enums']["appointment_location"],"location_detail"?: string | null,"meeting_url"?: string | null,"organization_id"?: string,"payment_hold_until"?: string | null,"payment_id"?: string | null,"series_id"?: string | null,"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"title"?: string,"type_id"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -204,6 +218,12 @@ isOneToOne: false
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appointments_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: false
+      referencedRelation: "coaching_payments"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "appointments_type_id_fkey"
@@ -881,6 +901,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_achievements": {
+                  Row: {
+                    "achievement_key": string,"client_id": string,"organization_id": string,"seen_at": string | null,"unlocked_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "achievement_key": string,"client_id": string,"organization_id": string,"seen_at"?: string | null,"unlocked_at"?: string
+                  }
+                  Update: {
+                    "achievement_key"?: string,"client_id"?: string,"organization_id"?: string,"seen_at"?: string | null,"unlocked_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_achievements_achievement_key_fkey"
+      columns: ["achievement_key"]
+isOneToOne: false
+      referencedRelation: "achievement_definitions"
+      referencedColumns: ["key"]
+    },{
+      foreignKeyName: "client_achievements_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_achievements_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_group_members": {
                   Row: {
                     "client_id": string,"group_id": string,"organization_id": string
@@ -961,14 +1013,14 @@ isOneToOne: false
                   ]
                 },"client_nutrition_settings": {
                   Row: {
-                    "allergies": string | null,"allergies_consent_at": string | null,"carbs_goal_g": number | null,"client_id": string,"fat_goal_g": number | null,"hide_body_weight": boolean,"hide_calories": boolean,"kcal_goal": number | null,"organization_id": string,"preferences": string | null,"protein_goal_g": number | null,"updated_at": string
+                    "adaptive_enabled": boolean,"allergies": string | null,"allergies_consent_at": string | null,"carbs_goal_g": number | null,"client_id": string,"fat_goal_g": number | null,"goals_set_by_staff": boolean,"hide_body_weight": boolean,"hide_calories": boolean,"kcal_goal": number | null,"organization_id": string,"preferences": string | null,"protein_goal_g": number | null,"rest_carbs_goal_g": number | null,"rest_fat_goal_g": number | null,"rest_kcal_goal": number | null,"rest_protein_goal_g": number | null,"training_weekdays": (number)[],"updated_at": string,"weekly_rate_kg": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "allergies"?: string | null,"allergies_consent_at"?: string | null,"carbs_goal_g"?: number | null,"client_id": string,"fat_goal_g"?: number | null,"hide_body_weight"?: boolean,"hide_calories"?: boolean,"kcal_goal"?: number | null,"organization_id": string,"preferences"?: string | null,"protein_goal_g"?: number | null,"updated_at"?: string
+                    "adaptive_enabled"?: boolean,"allergies"?: string | null,"allergies_consent_at"?: string | null,"carbs_goal_g"?: number | null,"client_id": string,"fat_goal_g"?: number | null,"goals_set_by_staff"?: boolean,"hide_body_weight"?: boolean,"hide_calories"?: boolean,"kcal_goal"?: number | null,"organization_id": string,"preferences"?: string | null,"protein_goal_g"?: number | null,"rest_carbs_goal_g"?: number | null,"rest_fat_goal_g"?: number | null,"rest_kcal_goal"?: number | null,"rest_protein_goal_g"?: number | null,"training_weekdays"?: (number)[],"updated_at"?: string,"weekly_rate_kg"?: number
                   }
                   Update: {
-                    "allergies"?: string | null,"allergies_consent_at"?: string | null,"carbs_goal_g"?: number | null,"client_id"?: string,"fat_goal_g"?: number | null,"hide_body_weight"?: boolean,"hide_calories"?: boolean,"kcal_goal"?: number | null,"organization_id"?: string,"preferences"?: string | null,"protein_goal_g"?: number | null,"updated_at"?: string
+                    "adaptive_enabled"?: boolean,"allergies"?: string | null,"allergies_consent_at"?: string | null,"carbs_goal_g"?: number | null,"client_id"?: string,"fat_goal_g"?: number | null,"goals_set_by_staff"?: boolean,"hide_body_weight"?: boolean,"hide_calories"?: boolean,"kcal_goal"?: number | null,"organization_id"?: string,"preferences"?: string | null,"protein_goal_g"?: number | null,"rest_carbs_goal_g"?: number | null,"rest_fat_goal_g"?: number | null,"rest_kcal_goal"?: number | null,"rest_protein_goal_g"?: number | null,"training_weekdays"?: (number)[],"updated_at"?: string,"weekly_rate_kg"?: number
                   }
                   Relationships: [
                     {
@@ -1043,19 +1095,51 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"clients": {
+                },"client_testimonials": {
                   Row: {
-                    "archived_at": string | null,"avatar_path": string | null,"client_number": number,"coaching_end": string | null,"coaching_start": string | null,"created_at": string,"created_by": string | null,"custom_fields": NonNullable<Json>,"email": string | null,"first_name": string,"follow_up_at": string | null,"goals": string | null,"home_location_id": string | null,"id": string,"is_demo": boolean,"last_activity_at": string | null,"last_name": string,"organization_id": string,"package_id": string | null,"phone": string | null,"status": Database["public"]['Enums']["client_status"],"tags": (string)[],"training_experience": string | null,"updated_at": string,"user_id": string | null
+                    "body": string | null,"client_id": string,"consent_at": string | null,"created_at": string,"display_name": string | null,"id": string,"name_mode": string | null,"organization_id": string,"published_at": string | null,"requested_at": string | null,"requested_by": string | null,"status": string,"submitted_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"avatar_path"?: string | null,"client_number"?: number,"coaching_end"?: string | null,"coaching_start"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_fields"?: NonNullable<Json>,"email"?: string | null,"first_name": string,"follow_up_at"?: string | null,"goals"?: string | null,"home_location_id"?: string | null,"id"?: string,"is_demo"?: boolean,"last_activity_at"?: string | null,"last_name"?: string,"organization_id": string,"package_id"?: string | null,"phone"?: string | null,"status"?: Database["public"]['Enums']["client_status"],"tags"?: (string)[],"training_experience"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                    "body"?: string | null,"client_id": string,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"name_mode"?: string | null,"organization_id": string,"published_at"?: string | null,"requested_at"?: string | null,"requested_by"?: string | null,"status"?: string,"submitted_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "archived_at"?: string | null,"avatar_path"?: string | null,"client_number"?: number,"coaching_end"?: string | null,"coaching_start"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_fields"?: NonNullable<Json>,"email"?: string | null,"first_name"?: string,"follow_up_at"?: string | null,"goals"?: string | null,"home_location_id"?: string | null,"id"?: string,"is_demo"?: boolean,"last_activity_at"?: string | null,"last_name"?: string,"organization_id"?: string,"package_id"?: string | null,"phone"?: string | null,"status"?: Database["public"]['Enums']["client_status"],"tags"?: (string)[],"training_experience"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                    "body"?: string | null,"client_id"?: string,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"name_mode"?: string | null,"organization_id"?: string,"published_at"?: string | null,"requested_at"?: string | null,"requested_by"?: string | null,"status"?: string,"submitted_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "client_testimonials_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_testimonials_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"clients": {
+                  Row: {
+                    "archived_at": string | null,"avatar_file_id": string | null,"avatar_path": string | null,"birth_date": string | null,"client_number": number,"coaching_end": string | null,"coaching_start": string | null,"created_at": string,"created_by": string | null,"custom_fields": NonNullable<Json>,"email": string | null,"first_name": string,"follow_up_at": string | null,"goals": string | null,"home_location_id": string | null,"id": string,"is_demo": boolean,"last_activity_at": string | null,"last_name": string,"organization_id": string,"package_id": string | null,"phone": string | null,"status": Database["public"]['Enums']["client_status"],"tags": (string)[],"training_experience": string | null,"updated_at": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"avatar_file_id"?: string | null,"avatar_path"?: string | null,"birth_date"?: string | null,"client_number"?: number,"coaching_end"?: string | null,"coaching_start"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_fields"?: NonNullable<Json>,"email"?: string | null,"first_name": string,"follow_up_at"?: string | null,"goals"?: string | null,"home_location_id"?: string | null,"id"?: string,"is_demo"?: boolean,"last_activity_at"?: string | null,"last_name"?: string,"organization_id": string,"package_id"?: string | null,"phone"?: string | null,"status"?: Database["public"]['Enums']["client_status"],"tags"?: (string)[],"training_experience"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"avatar_file_id"?: string | null,"avatar_path"?: string | null,"birth_date"?: string | null,"client_number"?: number,"coaching_end"?: string | null,"coaching_start"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_fields"?: NonNullable<Json>,"email"?: string | null,"first_name"?: string,"follow_up_at"?: string | null,"goals"?: string | null,"home_location_id"?: string | null,"id"?: string,"is_demo"?: boolean,"last_activity_at"?: string | null,"last_name"?: string,"organization_id"?: string,"package_id"?: string | null,"phone"?: string | null,"status"?: Database["public"]['Enums']["client_status"],"tags"?: (string)[],"training_experience"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "clients_avatar_file_id_fkey"
+      columns: ["avatar_file_id"]
+isOneToOne: false
+      referencedRelation: "files"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "clients_home_location_id_fkey"
       columns: ["home_location_id"]
 isOneToOne: false
@@ -1219,14 +1303,14 @@ isOneToOne: true
                   ]
                 },"coaching_contracts": {
                   Row: {
-                    "accepted_at": string | null,"accepted_by": string | null,"auto_renew": boolean,"billing": Database["public"]['Enums']["billing_interval"],"body": string | null,"body_sha256": string | null,"cancel_effective_date": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string,"created_at": string,"created_by": string | null,"currency": string,"end_date": string | null,"ended_at": string | null,"id": string,"individual_terms": string | null,"lead_id": string | null,"min_term_end": string | null,"notice_days": number,"organization_id": string,"package_id": string | null,"price_cents": number | null,"renewal_months": number | null,"sent_at": string | null,"services": (string)[],"start_date": string,"status": Database["public"]['Enums']["contract_status"],"template_id": string | null,"template_version": number | null,"title": string,"trial_days": number,"updated_at": string
+                    "accepted_at": string | null,"accepted_by": string | null,"auto_renew": boolean,"billing": Database["public"]['Enums']["billing_interval"],"body": string | null,"body_sha256": string | null,"cancel_effective_date": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string,"created_at": string,"created_by": string | null,"currency": string,"end_date": string | null,"ended_at": string | null,"id": string,"individual_terms": string | null,"lead_id": string | null,"min_term_end": string | null,"notice_days": number,"organization_id": string,"package_id": string | null,"price_cents": number | null,"renewal_months": number | null,"sent_at": string | null,"services": (string)[],"start_date": string,"status": Database["public"]['Enums']["contract_status"],"stripe_subscription_id": string | null,"template_id": string | null,"template_version": number | null,"title": string,"trial_days": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "accepted_at"?: string | null,"accepted_by"?: string | null,"auto_renew"?: boolean,"billing": Database["public"]['Enums']["billing_interval"],"body"?: string | null,"body_sha256"?: string | null,"cancel_effective_date"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id": string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"end_date"?: string | null,"ended_at"?: string | null,"id"?: string,"individual_terms"?: string | null,"lead_id"?: string | null,"min_term_end"?: string | null,"notice_days"?: number,"organization_id": string,"package_id"?: string | null,"price_cents"?: number | null,"renewal_months"?: number | null,"sent_at"?: string | null,"services"?: (string)[],"start_date": string,"status"?: Database["public"]['Enums']["contract_status"],"template_id"?: string | null,"template_version"?: number | null,"title": string,"trial_days"?: number,"updated_at"?: string
+                    "accepted_at"?: string | null,"accepted_by"?: string | null,"auto_renew"?: boolean,"billing": Database["public"]['Enums']["billing_interval"],"body"?: string | null,"body_sha256"?: string | null,"cancel_effective_date"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id": string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"end_date"?: string | null,"ended_at"?: string | null,"id"?: string,"individual_terms"?: string | null,"lead_id"?: string | null,"min_term_end"?: string | null,"notice_days"?: number,"organization_id": string,"package_id"?: string | null,"price_cents"?: number | null,"renewal_months"?: number | null,"sent_at"?: string | null,"services"?: (string)[],"start_date": string,"status"?: Database["public"]['Enums']["contract_status"],"stripe_subscription_id"?: string | null,"template_id"?: string | null,"template_version"?: number | null,"title": string,"trial_days"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "accepted_at"?: string | null,"accepted_by"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"body"?: string | null,"body_sha256"?: string | null,"cancel_effective_date"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"end_date"?: string | null,"ended_at"?: string | null,"id"?: string,"individual_terms"?: string | null,"lead_id"?: string | null,"min_term_end"?: string | null,"notice_days"?: number,"organization_id"?: string,"package_id"?: string | null,"price_cents"?: number | null,"renewal_months"?: number | null,"sent_at"?: string | null,"services"?: (string)[],"start_date"?: string,"status"?: Database["public"]['Enums']["contract_status"],"template_id"?: string | null,"template_version"?: number | null,"title"?: string,"trial_days"?: number,"updated_at"?: string
+                    "accepted_at"?: string | null,"accepted_by"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"body"?: string | null,"body_sha256"?: string | null,"cancel_effective_date"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"end_date"?: string | null,"ended_at"?: string | null,"id"?: string,"individual_terms"?: string | null,"lead_id"?: string | null,"min_term_end"?: string | null,"notice_days"?: number,"organization_id"?: string,"package_id"?: string | null,"price_cents"?: number | null,"renewal_months"?: number | null,"sent_at"?: string | null,"services"?: (string)[],"start_date"?: string,"status"?: Database["public"]['Enums']["contract_status"],"stripe_subscription_id"?: string | null,"template_id"?: string | null,"template_version"?: number | null,"title"?: string,"trial_days"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1263,14 +1347,14 @@ isOneToOne: false
                   ]
                 },"coaching_packages": {
                   Row: {
-                    "archived_at": string | null,"auto_renew": boolean,"billing": Database["public"]['Enums']["billing_interval"],"created_at": string,"currency": string,"description": string | null,"duration_months": number | null,"id": string,"is_active": boolean,"max_clients": number | null,"min_term_months": number,"name": string,"notice_days": number,"organization_id": string,"price_cents": number | null,"renewal_months": number | null,"services": (string)[],"template_id": string | null,"trial_days": number,"updated_at": string
+                    "archived_at": string | null,"auto_renew": boolean,"billing": Database["public"]['Enums']["billing_interval"],"created_at": string,"currency": string,"description": string | null,"duration_months": number | null,"id": string,"is_active": boolean,"max_clients": number | null,"min_term_months": number,"name": string,"notice_days": number,"online_booking": boolean,"organization_id": string,"price_cents": number | null,"renewal_months": number | null,"services": (string)[],"template_id": string | null,"trial_days": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_months"?: number | null,"id"?: string,"is_active"?: boolean,"max_clients"?: number | null,"min_term_months"?: number,"name": string,"notice_days"?: number,"organization_id": string,"price_cents"?: number | null,"renewal_months"?: number | null,"services"?: (string)[],"template_id"?: string | null,"trial_days"?: number,"updated_at"?: string
+                    "archived_at"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_months"?: number | null,"id"?: string,"is_active"?: boolean,"max_clients"?: number | null,"min_term_months"?: number,"name": string,"notice_days"?: number,"online_booking"?: boolean,"organization_id": string,"price_cents"?: number | null,"renewal_months"?: number | null,"services"?: (string)[],"template_id"?: string | null,"trial_days"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "archived_at"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_months"?: number | null,"id"?: string,"is_active"?: boolean,"max_clients"?: number | null,"min_term_months"?: number,"name"?: string,"notice_days"?: number,"organization_id"?: string,"price_cents"?: number | null,"renewal_months"?: number | null,"services"?: (string)[],"template_id"?: string | null,"trial_days"?: number,"updated_at"?: string
+                    "archived_at"?: string | null,"auto_renew"?: boolean,"billing"?: Database["public"]['Enums']["billing_interval"],"created_at"?: string,"currency"?: string,"description"?: string | null,"duration_months"?: number | null,"id"?: string,"is_active"?: boolean,"max_clients"?: number | null,"min_term_months"?: number,"name"?: string,"notice_days"?: number,"online_booking"?: boolean,"organization_id"?: string,"price_cents"?: number | null,"renewal_months"?: number | null,"services"?: (string)[],"template_id"?: string | null,"trial_days"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1289,14 +1373,14 @@ isOneToOne: false
                   ]
                 },"coaching_payments": {
                   Row: {
-                    "amount_cents": number,"checkout_expires_at": string | null,"checkout_url": string | null,"client_id": string,"contract_id": string | null,"course_id": string | null,"created_at": string,"created_by": string | null,"currency": string,"description": string,"due_date": string | null,"failure_count": number,"id": string,"invoice": Json | null,"invoice_issued_at": string | null,"invoice_number": string | null,"method": Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at": string | null,"reference": string | null,"refunded_cents": number,"service_period_end": string | null,"service_period_start": string | null,"status": Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id": string | null,"stripe_payment_intent_id": string | null,"updated_at": string
+                    "amount_cents": number,"checkout_expires_at": string | null,"checkout_url": string | null,"client_id": string,"contract_id": string | null,"course_id": string | null,"created_at": string,"created_by": string | null,"currency": string,"description": string,"due_date": string | null,"failure_count": number,"id": string,"invoice": Json | null,"invoice_issued_at": string | null,"invoice_number": string | null,"method": Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at": string | null,"reference": string | null,"refunded_cents": number,"service_period_end": string | null,"service_period_start": string | null,"status": Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id": string | null,"stripe_invoice_id": string | null,"stripe_payment_intent_id": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_cents": number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id": string,"contract_id"?: string | null,"course_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description": string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
+                    "amount_cents": number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id": string,"contract_id"?: string | null,"course_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description": string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id": string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_invoice_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "amount_cents"?: number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id"?: string,"contract_id"?: string | null,"course_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id"?: string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
+                    "amount_cents"?: number,"checkout_expires_at"?: string | null,"checkout_url"?: string | null,"client_id"?: string,"contract_id"?: string | null,"course_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string,"due_date"?: string | null,"failure_count"?: number,"id"?: string,"invoice"?: Json | null,"invoice_issued_at"?: string | null,"invoice_number"?: string | null,"method"?: Database["public"]['Enums']["payment_method"] | null,"organization_id"?: string,"paid_at"?: string | null,"reference"?: string | null,"refunded_cents"?: number,"service_period_end"?: string | null,"service_period_start"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_invoice_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1368,6 +1452,38 @@ isOneToOne: false
       columns: ["post_id"]
 isOneToOne: false
       referencedRelation: "community_posts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"community_media": {
+                  Row: {
+                    "created_at": string,"detached_at": string | null,"height": number | null,"id": string,"kind": string,"mime_type": string,"organization_id": string,"path": string,"position": number,"post_id": string | null,"size_bytes": number,"space_id": string,"status": string,"uploaded_by": string | null,"width": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"detached_at"?: string | null,"height"?: number | null,"id": string,"kind": string,"mime_type": string,"organization_id": string,"path": string,"position"?: number,"post_id"?: string | null,"size_bytes": number,"space_id": string,"status"?: string,"uploaded_by"?: string | null,"width"?: number | null
+                  }
+                  Update: {
+                    "created_at"?: string,"detached_at"?: string | null,"height"?: number | null,"id"?: string,"kind"?: string,"mime_type"?: string,"organization_id"?: string,"path"?: string,"position"?: number,"post_id"?: string | null,"size_bytes"?: number,"space_id"?: string,"status"?: string,"uploaded_by"?: string | null,"width"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_media_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_media_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "community_posts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_media_space_id_fkey"
+      columns: ["space_id"]
+isOneToOne: false
+      referencedRelation: "community_spaces"
       referencedColumns: ["id"]
     }
                   ]
@@ -2021,6 +2137,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"daily_checks": {
+                  Row: {
+                    "client_id": string,"created_at": string,"energy": number | null,"log_date": string,"mood": number | null,"organization_id": string,"sleep": number | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"energy"?: number | null,"log_date": string,"mood"?: number | null,"organization_id": string,"sleep"?: number | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"energy"?: number | null,"log_date"?: string,"mood"?: number | null,"organization_id"?: string,"sleep"?: number | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "daily_checks_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "daily_checks_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"demo_access_links": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"last_used_at": string | null,"revoked_at": string | null,"role": string,"short": boolean,"token_hash": string | null,"use_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"last_used_at"?: string | null,"revoked_at"?: string | null,"role": string,"short"?: boolean,"token_hash"?: string | null,"use_count"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"last_used_at"?: string | null,"revoked_at"?: string | null,"role"?: string,"short"?: boolean,"token_hash"?: string | null,"use_count"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"email_outbox": {
                   Row: {
                     "attempts": number,"body": string,"created_at": string,"id": string,"last_error": string | null,"locale": string | null,"next_attempt_at": string,"organization_id": string | null,"run_id": string | null,"sent_at": string | null,"status": string,"subject_key": string,"subject_params": NonNullable<Json>,"to_email": string | null,"to_user_id": string | null
@@ -2083,14 +2239,14 @@ isOneToOne: false
                   ]
                 },"exercise_alternatives": {
                   Row: {
-                    "alternative_id": string,"exercise_id": string,"organization_id": string | null
+                    "alternative_id": string,"created_at": string,"exercise_id": string,"id": string,"organization_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "alternative_id": string,"exercise_id": string,"organization_id"?: string | null
+                    "alternative_id": string,"created_at"?: string,"exercise_id": string,"id"?: string,"organization_id"?: string | null
                   }
                   Update: {
-                    "alternative_id"?: string,"exercise_id"?: string,"organization_id"?: string | null
+                    "alternative_id"?: string,"created_at"?: string,"exercise_id"?: string,"id"?: string,"organization_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -2115,14 +2271,14 @@ isOneToOne: false
                   ]
                 },"exercise_media": {
                   Row: {
-                    "created_at": string,"exercise_id": string,"id": string,"kind": string,"organization_id": string | null,"sort_order": number,"storage_path": string | null,"title": string | null,"url": string | null
+                    "created_at": string,"exercise_id": string,"id": string,"kind": string,"mime_type": string | null,"organization_id": string | null,"size_bytes": number | null,"sort_order": number,"status": string,"storage_path": string | null,"title": string | null,"uploaded_by": string | null,"url": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"exercise_id": string,"id"?: string,"kind": string,"organization_id"?: string | null,"sort_order"?: number,"storage_path"?: string | null,"title"?: string | null,"url"?: string | null
+                    "created_at"?: string,"exercise_id": string,"id"?: string,"kind": string,"mime_type"?: string | null,"organization_id"?: string | null,"size_bytes"?: number | null,"sort_order"?: number,"status"?: string,"storage_path"?: string | null,"title"?: string | null,"uploaded_by"?: string | null,"url"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"exercise_id"?: string,"id"?: string,"kind"?: string,"organization_id"?: string | null,"sort_order"?: number,"storage_path"?: string | null,"title"?: string | null,"url"?: string | null
+                    "created_at"?: string,"exercise_id"?: string,"id"?: string,"kind"?: string,"mime_type"?: string | null,"organization_id"?: string | null,"size_bytes"?: number | null,"sort_order"?: number,"status"?: string,"storage_path"?: string | null,"title"?: string | null,"uploaded_by"?: string | null,"url"?: string | null
                   }
                   Relationships: [
                     {
@@ -2153,6 +2309,32 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "exercises_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"fasting_sessions": {
+                  Row: {
+                    "client_id": string,"created_at": string,"ended_at": string | null,"id": string,"organization_id": string,"started_at": string,"target_hours": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"ended_at"?: string | null,"id": string,"organization_id": string,"started_at": string,"target_hours": number
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"ended_at"?: string | null,"id"?: string,"organization_id"?: string,"started_at"?: string,"target_hours"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fasting_sessions_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fasting_sessions_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
@@ -2506,6 +2688,38 @@ isOneToOne: false
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"invoice_corrections": {
+                  Row: {
+                    "client_id": string,"created_at": string,"currency": string,"document": NonNullable<Json>,"gross_cents": number,"id": string,"issued_at": string,"kind": Database["public"]['Enums']["invoice_correction_kind"],"net_cents": number,"number": string,"organization_id": string,"payment_id": string,"tax_cents": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"currency": string,"document": NonNullable<Json>,"gross_cents": number,"id"?: string,"issued_at"?: string,"kind": Database["public"]['Enums']["invoice_correction_kind"],"net_cents": number,"number": string,"organization_id": string,"payment_id": string,"tax_cents": number
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"currency"?: string,"document"?: NonNullable<Json>,"gross_cents"?: number,"id"?: string,"issued_at"?: string,"kind"?: Database["public"]['Enums']["invoice_correction_kind"],"net_cents"?: number,"number"?: string,"organization_id"?: string,"payment_id"?: string,"tax_cents"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invoice_corrections_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invoice_corrections_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invoice_corrections_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: false
+      referencedRelation: "coaching_payments"
       referencedColumns: ["id"]
     }
                   ]
@@ -2913,6 +3127,70 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"meal_photo_comments": {
+                  Row: {
+                    "author_id": string | null,"body": string,"client_id": string,"created_at": string,"id": string,"is_staff": boolean,"organization_id": string,"photo_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"body": string,"client_id": string,"created_at"?: string,"id"?: string,"is_staff"?: boolean,"organization_id": string,"photo_id": string
+                  }
+                  Update: {
+                    "author_id"?: string | null,"body"?: string,"client_id"?: string,"created_at"?: string,"id"?: string,"is_staff"?: boolean,"organization_id"?: string,"photo_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "meal_photo_comments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meal_photo_comments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meal_photo_comments_photo_id_fkey"
+      columns: ["photo_id"]
+isOneToOne: false
+      referencedRelation: "meal_photos"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"meal_photos": {
+                  Row: {
+                    "client_id": string,"coach_commented_at": string | null,"created_at": string,"created_by": string | null,"file_id": string,"id": string,"log_date": string,"note": string | null,"organization_id": string,"slot": Database["public"]['Enums']["meal_slot"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"coach_commented_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"file_id": string,"id": string,"log_date": string,"note"?: string | null,"organization_id": string,"slot"?: Database["public"]['Enums']["meal_slot"]
+                  }
+                  Update: {
+                    "client_id"?: string,"coach_commented_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"file_id"?: string,"id"?: string,"log_date"?: string,"note"?: string | null,"organization_id"?: string,"slot"?: Database["public"]['Enums']["meal_slot"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "meal_photos_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meal_photos_file_id_fkey"
+      columns: ["file_id"]
+isOneToOne: true
+      referencedRelation: "files"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meal_photos_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"meals": {
                   Row: {
                     "day_id": string,"id": string,"name": string | null,"notes": string | null,"organization_id": string,"slot": Database["public"]['Enums']["meal_slot"],"sort_order": number,"time_hint": string | null
@@ -2971,6 +3249,32 @@ isOneToOne: false
       referencedColumns: ["key"]
     }
                   ]
+                },"message_broadcasts": {
+                  Row: {
+                    "audience": string,"body": string,"created_at": string,"created_by": string,"group_id": string | null,"id": string,"organization_id": string,"recipient_count": number,"scheduled_at": string,"sent_at": string | null,"skipped_count": number,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "audience": string,"body": string,"created_at"?: string,"created_by": string,"group_id"?: string | null,"id"?: string,"organization_id": string,"recipient_count"?: number,"scheduled_at"?: string,"sent_at"?: string | null,"skipped_count"?: number,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "audience"?: string,"body"?: string,"created_at"?: string,"created_by"?: string,"group_id"?: string | null,"id"?: string,"organization_id"?: string,"recipient_count"?: number,"scheduled_at"?: string,"sent_at"?: string | null,"skipped_count"?: number,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "message_broadcasts_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "client_groups"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "message_broadcasts_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"message_snippets": {
                   Row: {
                     "body": string,"created_at": string,"id": string,"organization_id": string,"owner_id": string | null,"title": string,"updated_at": string
@@ -2993,17 +3297,23 @@ isOneToOne: false
                   ]
                 },"messages": {
                   Row: {
-                    "body": string | null,"conversation_id": string,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"file_id": string | null,"id": string,"kind": Database["public"]['Enums']["message_kind"],"link_id": string | null,"link_type": Database["public"]['Enums']["message_link_type"] | null,"organization_id": string,"reply_to_id": string | null,"sender_id": string | null,"system_key": string | null
+                    "body": string | null,"broadcast_id": string | null,"conversation_id": string,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"file_id": string | null,"id": string,"kind": Database["public"]['Enums']["message_kind"],"link_id": string | null,"link_type": Database["public"]['Enums']["message_link_type"] | null,"organization_id": string,"reply_to_id": string | null,"sender_id": string | null,"system_key": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "body"?: string | null,"conversation_id": string,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"file_id"?: string | null,"id": string,"kind"?: Database["public"]['Enums']["message_kind"],"link_id"?: string | null,"link_type"?: Database["public"]['Enums']["message_link_type"] | null,"organization_id": string,"reply_to_id"?: string | null,"sender_id"?: string | null,"system_key"?: string | null
+                    "body"?: string | null,"broadcast_id"?: string | null,"conversation_id": string,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"file_id"?: string | null,"id": string,"kind"?: Database["public"]['Enums']["message_kind"],"link_id"?: string | null,"link_type"?: Database["public"]['Enums']["message_link_type"] | null,"organization_id": string,"reply_to_id"?: string | null,"sender_id"?: string | null,"system_key"?: string | null
                   }
                   Update: {
-                    "body"?: string | null,"conversation_id"?: string,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"file_id"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["message_kind"],"link_id"?: string | null,"link_type"?: Database["public"]['Enums']["message_link_type"] | null,"organization_id"?: string,"reply_to_id"?: string | null,"sender_id"?: string | null,"system_key"?: string | null
+                    "body"?: string | null,"broadcast_id"?: string | null,"conversation_id"?: string,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"file_id"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["message_kind"],"link_id"?: string | null,"link_type"?: Database["public"]['Enums']["message_link_type"] | null,"organization_id"?: string,"reply_to_id"?: string | null,"sender_id"?: string | null,"system_key"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "messages_broadcast_id_fkey"
+      columns: ["broadcast_id"]
+isOneToOne: false
+      referencedRelation: "message_broadcasts"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "messages_conversation_id_fkey"
       columns: ["conversation_id"]
 isOneToOne: false
@@ -3263,6 +3573,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"nutrition_target_suggestions": {
+                  Row: {
+                    "applied_kcal": number | null,"avg_intake_kcal": number | null,"client_id": string,"created_at": string,"current_kcal": number | null,"decided_at": string | null,"decided_by": string | null,"estimated_tdee_kcal": number | null,"id": string,"logged_days": number,"organization_id": string,"reason": string | null,"status": string,"suggested_kcal": number | null,"week_start": string,"weekly_rate_kg": number,"weigh_ins": number,"weight_trend_kg_week": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "applied_kcal"?: number | null,"avg_intake_kcal"?: number | null,"client_id": string,"created_at"?: string,"current_kcal"?: number | null,"decided_at"?: string | null,"decided_by"?: string | null,"estimated_tdee_kcal"?: number | null,"id"?: string,"logged_days"?: number,"organization_id": string,"reason"?: string | null,"status"?: string,"suggested_kcal"?: number | null,"week_start": string,"weekly_rate_kg"?: number,"weigh_ins"?: number,"weight_trend_kg_week"?: number | null
+                  }
+                  Update: {
+                    "applied_kcal"?: number | null,"avg_intake_kcal"?: number | null,"client_id"?: string,"created_at"?: string,"current_kcal"?: number | null,"decided_at"?: string | null,"decided_by"?: string | null,"estimated_tdee_kcal"?: number | null,"id"?: string,"logged_days"?: number,"organization_id"?: string,"reason"?: string | null,"status"?: string,"suggested_kcal"?: number | null,"week_start"?: string,"weekly_rate_kg"?: number,"weigh_ins"?: number,"weight_trend_kg_week"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "nutrition_target_suggestions_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "nutrition_target_suggestions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"onboarding_forms": {
                   Row: {
                     "ask_restrictions": boolean,"enabled": boolean,"intro": string | null,"organization_id": string,"updated_at": string
@@ -3337,14 +3673,14 @@ isOneToOne: false
                   ]
                 },"organization_ai_settings": {
                   Row: {
-                    "changed_at": string,"changed_by": string | null,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"terms_version": number
+                    "changed_at": string,"changed_by": string | null,"dictation_mode": string,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"terms_version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"terms_version"?: number
                   }
                   Update: {
-                    "changed_at"?: string,"changed_by"?: string | null,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"terms_version"?: number
                   }
                   Relationships: [
                     {
@@ -3441,6 +3777,50 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"package_bookings": {
+                  Row: {
+                    "adult_confirmed": boolean,"amount_cents": number,"billing": Database["public"]['Enums']["billing_interval"],"browser_secret_hash": string,"client_id": string | null,"contract_body": string,"contract_id": string | null,"contract_sha256": string,"created_at": string,"currency": string,"early_start_requested": boolean,"email": string,"error": string | null,"first_name": string,"id": string,"invitation_sent": boolean,"last_name": string,"locale": string,"organization_id": string,"package_id": string | null,"package_name": string,"paid_at": string | null,"payment_id": string | null,"phone": string | null,"privacy_consent_at": string,"provisioned_at": string | null,"status": string,"stripe_checkout_session_id": string | null,"stripe_subscription_id": string | null,"terms_accepted_at": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "adult_confirmed": boolean,"amount_cents": number,"billing": Database["public"]['Enums']["billing_interval"],"browser_secret_hash": string,"client_id"?: string | null,"contract_body": string,"contract_id"?: string | null,"contract_sha256": string,"created_at"?: string,"currency": string,"early_start_requested"?: boolean,"email": string,"error"?: string | null,"first_name": string,"id"?: string,"invitation_sent"?: boolean,"last_name"?: string,"locale"?: string,"organization_id": string,"package_id"?: string | null,"package_name": string,"paid_at"?: string | null,"payment_id"?: string | null,"phone"?: string | null,"privacy_consent_at": string,"provisioned_at"?: string | null,"status"?: string,"stripe_checkout_session_id"?: string | null,"stripe_subscription_id"?: string | null,"terms_accepted_at": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "adult_confirmed"?: boolean,"amount_cents"?: number,"billing"?: Database["public"]['Enums']["billing_interval"],"browser_secret_hash"?: string,"client_id"?: string | null,"contract_body"?: string,"contract_id"?: string | null,"contract_sha256"?: string,"created_at"?: string,"currency"?: string,"early_start_requested"?: boolean,"email"?: string,"error"?: string | null,"first_name"?: string,"id"?: string,"invitation_sent"?: boolean,"last_name"?: string,"locale"?: string,"organization_id"?: string,"package_id"?: string | null,"package_name"?: string,"paid_at"?: string | null,"payment_id"?: string | null,"phone"?: string | null,"privacy_consent_at"?: string,"provisioned_at"?: string | null,"status"?: string,"stripe_checkout_session_id"?: string | null,"stripe_subscription_id"?: string | null,"terms_accepted_at"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "package_bookings_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "package_bookings_contract_id_fkey"
+      columns: ["contract_id"]
+isOneToOne: false
+      referencedRelation: "coaching_contracts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "package_bookings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "package_bookings_package_id_fkey"
+      columns: ["package_id"]
+isOneToOne: false
+      referencedRelation: "coaching_packages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "package_bookings_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: false
+      referencedRelation: "coaching_payments"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"payment_accounts": {
                   Row: {
                     "charges_enabled": boolean,"created_at": string,"details_submitted": boolean,"livemode": boolean,"organization_id": string,"payouts_enabled": boolean,"stripe_account_id": string,"updated_at": string
@@ -3463,14 +3843,14 @@ isOneToOne: true
                   ]
                 },"payment_settings": {
                   Row: {
-                    "account_holder": string | null,"bank_name": string | null,"bic": string | null,"created_at": string,"iban": string | null,"invoice_footer": string | null,"invoice_prefix": string,"next_invoice_number": number,"organization_id": string,"payment_terms_days": number,"tax_mode": string,"tax_number": string | null,"tax_rate_bps": number,"updated_at": string
+                    "account_holder": string | null,"bank_name": string | null,"bic": string | null,"correction_prefix": string,"created_at": string,"datev_account_length": number,"datev_bank_account": number | null,"datev_chart": string,"datev_client_number": number | null,"datev_consultant_number": number | null,"datev_debtor_account": number | null,"datev_fiscal_year_start": number,"datev_revenue_account": number | null,"datev_stripe_account": number | null,"iban": string | null,"invoice_footer": string | null,"invoice_prefix": string,"next_correction_number": number,"next_invoice_number": number,"organization_id": string,"payment_terms_days": number,"tax_mode": string,"tax_number": string | null,"tax_rate_bps": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "account_holder"?: string | null,"bank_name"?: string | null,"bic"?: string | null,"created_at"?: string,"iban"?: string | null,"invoice_footer"?: string | null,"invoice_prefix"?: string,"next_invoice_number"?: number,"organization_id": string,"payment_terms_days"?: number,"tax_mode"?: string,"tax_number"?: string | null,"tax_rate_bps"?: number,"updated_at"?: string
+                    "account_holder"?: string | null,"bank_name"?: string | null,"bic"?: string | null,"correction_prefix"?: string,"created_at"?: string,"datev_account_length"?: number,"datev_bank_account"?: number | null,"datev_chart"?: string,"datev_client_number"?: number | null,"datev_consultant_number"?: number | null,"datev_debtor_account"?: number | null,"datev_fiscal_year_start"?: number,"datev_revenue_account"?: number | null,"datev_stripe_account"?: number | null,"iban"?: string | null,"invoice_footer"?: string | null,"invoice_prefix"?: string,"next_correction_number"?: number,"next_invoice_number"?: number,"organization_id": string,"payment_terms_days"?: number,"tax_mode"?: string,"tax_number"?: string | null,"tax_rate_bps"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "account_holder"?: string | null,"bank_name"?: string | null,"bic"?: string | null,"created_at"?: string,"iban"?: string | null,"invoice_footer"?: string | null,"invoice_prefix"?: string,"next_invoice_number"?: number,"organization_id"?: string,"payment_terms_days"?: number,"tax_mode"?: string,"tax_number"?: string | null,"tax_rate_bps"?: number,"updated_at"?: string
+                    "account_holder"?: string | null,"bank_name"?: string | null,"bic"?: string | null,"correction_prefix"?: string,"created_at"?: string,"datev_account_length"?: number,"datev_bank_account"?: number | null,"datev_chart"?: string,"datev_client_number"?: number | null,"datev_consultant_number"?: number | null,"datev_debtor_account"?: number | null,"datev_fiscal_year_start"?: number,"datev_revenue_account"?: number | null,"datev_stripe_account"?: number | null,"iban"?: string | null,"invoice_footer"?: string | null,"invoice_prefix"?: string,"next_correction_number"?: number,"next_invoice_number"?: number,"organization_id"?: string,"payment_terms_days"?: number,"tax_mode"?: string,"tax_number"?: string | null,"tax_rate_bps"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -3617,14 +3997,14 @@ isOneToOne: false
                   ]
                 },"platform_referrals": {
                   Row: {
-                    "created_at": string,"id": string,"qualified_at": string | null,"referred_org_id": string | null,"referred_user_id": string,"referrer_user_id": string,"reward_cents": number | null,"reward_currency": string | null,"reward_org_id": string | null,"rewarded_at": string | null,"status": string,"stripe_balance_txn": string | null,"updated_at": string
+                    "created_at": string,"id": string,"ineligible_reason": string | null,"qualified_at": string | null,"referred_org_id": string | null,"referred_user_id": string,"referrer_user_id": string,"reward_cents": number | null,"reward_currency": string | null,"reward_org_id": string | null,"rewarded_at": string | null,"status": string,"stripe_balance_txn": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: string,"qualified_at"?: string | null,"referred_org_id"?: string | null,"referred_user_id": string,"referrer_user_id": string,"reward_cents"?: number | null,"reward_currency"?: string | null,"reward_org_id"?: string | null,"rewarded_at"?: string | null,"status"?: string,"stripe_balance_txn"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"id"?: string,"ineligible_reason"?: string | null,"qualified_at"?: string | null,"referred_org_id"?: string | null,"referred_user_id": string,"referrer_user_id": string,"reward_cents"?: number | null,"reward_currency"?: string | null,"reward_org_id"?: string | null,"rewarded_at"?: string | null,"status"?: string,"stripe_balance_txn"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"qualified_at"?: string | null,"referred_org_id"?: string | null,"referred_user_id"?: string,"referrer_user_id"?: string,"reward_cents"?: number | null,"reward_currency"?: string | null,"reward_org_id"?: string | null,"rewarded_at"?: string | null,"status"?: string,"stripe_balance_txn"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"id"?: string,"ineligible_reason"?: string | null,"qualified_at"?: string | null,"referred_org_id"?: string | null,"referred_user_id"?: string,"referrer_user_id"?: string,"reward_cents"?: number | null,"reward_currency"?: string | null,"reward_org_id"?: string | null,"rewarded_at"?: string | null,"status"?: string,"stripe_balance_txn"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -3663,14 +4043,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "account_locked_at": string | null,"account_type": string | null,"avatar_path": string | null,"created_at": string,"dashboard_widgets": (string)[] | null,"display_name": string | null,"full_name": string,"id": string,"is_adult_confirmed": boolean,"locale": string,"nav_order": (string)[] | null,"public_code": string,"theme": string,"timezone": string,"unit_system": string,"updated_at": string
+                    "account_locked_at": string | null,"account_type": string | null,"avatar_path": string | null,"created_at": string,"dashboard_widgets": (string)[] | null,"display_name": string | null,"full_name": string,"id": string,"is_adult_confirmed": boolean,"locale": string,"nav_order": (string)[] | null,"public_code": string,"theme": string,"timezone": string,"tours_seen": (string)[],"unit_system": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "account_locked_at"?: string | null,"account_type"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id": string,"is_adult_confirmed"?: boolean,"locale"?: string,"nav_order"?: (string)[] | null,"public_code": string,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
+                    "account_locked_at"?: string | null,"account_type"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id": string,"is_adult_confirmed"?: boolean,"locale"?: string,"nav_order"?: (string)[] | null,"public_code": string,"theme"?: string,"timezone"?: string,"tours_seen"?: (string)[],"unit_system"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "account_locked_at"?: string | null,"account_type"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id"?: string,"is_adult_confirmed"?: boolean,"locale"?: string,"nav_order"?: (string)[] | null,"public_code"?: string,"theme"?: string,"timezone"?: string,"unit_system"?: string,"updated_at"?: string
+                    "account_locked_at"?: string | null,"account_type"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"dashboard_widgets"?: (string)[] | null,"display_name"?: string | null,"full_name"?: string,"id"?: string,"is_adult_confirmed"?: boolean,"locale"?: string,"nav_order"?: (string)[] | null,"public_code"?: string,"theme"?: string,"timezone"?: string,"tours_seen"?: (string)[],"unit_system"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -4209,6 +4589,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"subscription_cancellations": {
+                  Row: {
+                    "audience": string,"comment": string | null,"created_at": string,"id": string,"organization_id": string,"outcome": string,"reason": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "audience": string,"comment"?: string | null,"created_at"?: string,"id"?: string,"organization_id": string,"outcome": string,"reason"?: string | null
+                  }
+                  Update: {
+                    "audience"?: string,"comment"?: string | null,"created_at"?: string,"id"?: string,"organization_id"?: string,"outcome"?: string,"reason"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "subscription_cancellations_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"subscription_plans": {
                   Row: {
                     "ai_requests_month": number | null,"api_requests_day": number | null,"archived_at": string | null,"audience": string,"contact_sales": boolean,"created_at": string,"description": string | null,"features": (string)[],"id": string,"is_public": boolean,"key": string,"max_active_clients": number | null,"max_staff": number | null,"name": string,"sort": number,"storage_mb": number | null,"updated_at": string,"video_storage_mb": number | null
@@ -4225,14 +4625,14 @@ isOneToOne: false
                   ]
                 },"subscriptions": {
                   Row: {
-                    "cancel_at_period_end": boolean,"canceled_at": string | null,"created_at": string,"current_period_end": string | null,"id": string,"interval": Database["public"]['Enums']["plan_interval"] | null,"manual_grant": boolean,"manual_note": string | null,"manual_until": string | null,"organization_id": string,"plan_id": string,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created": string | null,"stripe_price_id": string | null,"stripe_subscription_id": string | null,"trial_end": string | null,"updated_at": string
+                    "cancel_at_period_end": boolean,"canceled_at": string | null,"created_at": string,"current_period_end": string | null,"id": string,"interval": Database["public"]['Enums']["plan_interval"] | null,"manual_grant": boolean,"manual_note": string | null,"manual_until": string | null,"organization_id": string,"pause_until": string | null,"plan_id": string,"retention_offer_used_at": string | null,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created": string | null,"stripe_price_id": string | null,"stripe_subscription_id": string | null,"trial_end": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"manual_grant"?: boolean,"manual_note"?: string | null,"manual_until"?: string | null,"organization_id": string,"plan_id": string,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
+                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"manual_grant"?: boolean,"manual_note"?: string | null,"manual_until"?: string | null,"organization_id": string,"pause_until"?: string | null,"plan_id": string,"retention_offer_used_at"?: string | null,"status": Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"manual_grant"?: boolean,"manual_note"?: string | null,"manual_until"?: string | null,"organization_id"?: string,"plan_id"?: string,"status"?: Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
+                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: Database["public"]['Enums']["plan_interval"] | null,"manual_grant"?: boolean,"manual_note"?: string | null,"manual_until"?: string | null,"organization_id"?: string,"pause_until"?: string | null,"plan_id"?: string,"retention_offer_used_at"?: string | null,"status"?: Database["public"]['Enums']["subscription_status"],"stripe_event_created"?: string | null,"stripe_price_id"?: string | null,"stripe_subscription_id"?: string | null,"trial_end"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -4246,6 +4646,90 @@ isOneToOne: true
       columns: ["plan_id"]
 isOneToOne: false
       referencedRelation: "subscription_plans"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"supplement_intakes": {
+                  Row: {
+                    "client_id": string,"intake_date": string,"item_id": string,"organization_id": string,"taken_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"intake_date": string,"item_id": string,"organization_id": string,"taken_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"intake_date"?: string,"item_id"?: string,"organization_id"?: string,"taken_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "supplement_intakes_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "supplement_intakes_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "supplement_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "supplement_intakes_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"supplement_items": {
+                  Row: {
+                    "active": boolean,"by_staff": boolean,"client_id": string,"created_at": string,"created_by": string | null,"dose": string | null,"id": string,"name": string,"notes": string | null,"organization_id": string,"sort_order": number,"timing": string,"weekdays": (number)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"by_staff"?: boolean,"client_id": string,"created_at"?: string,"created_by"?: string | null,"dose"?: string | null,"id": string,"name": string,"notes"?: string | null,"organization_id": string,"sort_order"?: number,"timing"?: string,"weekdays"?: (number)[]
+                  }
+                  Update: {
+                    "active"?: boolean,"by_staff"?: boolean,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"dose"?: string | null,"id"?: string,"name"?: string,"notes"?: string | null,"organization_id"?: string,"sort_order"?: number,"timing"?: string,"weekdays"?: (number)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "supplement_items_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "supplement_items_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"support_attachments": {
+                  Row: {
+                    "created_at": string,"file_name": string,"id": string,"message_id": string | null,"mime_type": string,"path": string,"size_bytes": number,"status": string,"ticket_id": string | null,"uploaded_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"file_name": string,"id": string,"message_id"?: string | null,"mime_type": string,"path": string,"size_bytes": number,"status"?: string,"ticket_id"?: string | null,"uploaded_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"file_name"?: string,"id"?: string,"message_id"?: string | null,"mime_type"?: string,"path"?: string,"size_bytes"?: number,"status"?: string,"ticket_id"?: string | null,"uploaded_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_attachments_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "support_messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_attachments_ticket_id_fkey"
+      columns: ["ticket_id"]
+isOneToOne: false
+      referencedRelation: "support_tickets"
       referencedColumns: ["id"]
     }
                   ]
@@ -4835,6 +5319,11 @@ isOneToOne: false
 "accept_invitation":
 { Args: { "p_confirm_adult"?: boolean,"p_token": string }; Returns: string
                            },
+"achievement_progress":
+{ Args: { "p_client": string }; Returns: {
+              "metric": string,"value": number
+            }[]
+                           },
 "add_conversation_members":
 { Args: { "p_client_ids": (string)[],"p_conv": string,"p_staff_ids": (string)[] }; Returns: undefined
                            },
@@ -4931,6 +5420,15 @@ isOneToOne: false
               "display_name": string,"user_id": string
             }[]
                            },
+"bookable_package":
+{ Args: { "p_package": string,"p_slug": string }; Returns: Json
+                           },
+"broadcast_recipient_count":
+{ Args: { "p_audience": string,"p_group": string,"p_org": string }; Returns: number
+                           },
+"cancel_broadcast":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "cancel_class_booking":
 { Args: { "p_class": string }; Returns: undefined
                            },
@@ -4939,6 +5437,9 @@ isOneToOne: false
                            },
 "cancel_paused_consumer_subscription":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"cancellation_stats":
+{ Args: { "p_days"?: number }; Returns: Json
                            },
 "challenge_leaderboard":
 { Args: { "p_challenge": string }; Returns: {
@@ -4960,9 +5461,24 @@ isOneToOne: false
               "category": string,"id": string,"link": string,"locale": string,"subscriptions": Json,"user_id": string
             }[]
                            },
+"claim_stale_community_media":
+{ Args: { "p_limit"?: number }; Returns: {
+              "path": string
+            }[]
+                           },
+"claim_stale_exercise_videos":
+{ Args: { "p_limit"?: number }; Returns: {
+              "path": string
+            }[]
+                           },
 "claim_stale_pending_files":
 { Args: { "p_limit"?: number }; Returns: {
               "bucket": string,"id": string,"path": string
+            }[]
+                           },
+"claim_stale_support_attachments":
+{ Args: { "p_limit"?: number }; Returns: {
+              "path": string
             }[]
                            },
 "claim_trial_reminders":
@@ -5041,6 +5557,9 @@ isOneToOne: false
               "completed": boolean,"is_quiz": boolean,"lesson_id": string,"lesson_position": number,"lesson_title": string,"module_id": string,"module_position": number,"module_title": string,"unlock_at": string,"unlocked": boolean
             }[]
                            },
+"create_broadcast":
+{ Args: { "p_audience": string,"p_body": string,"p_group": string,"p_org": string,"p_scheduled_at": string }; Returns: string
+                           },
 "create_checkin_token":
 { Args: { "p_hash": string,"p_org": string }; Returns: string
                            },
@@ -5063,10 +5582,13 @@ isOneToOne: false
 { Args: { "p_program": string }; Returns: string
                            },
 "create_support_ticket":
-{ Args: { "p_body": string,"p_category": string,"p_org": string,"p_priority": string,"p_subject": string }; Returns: string
+{ Args: { "p_body": string,"p_category": string,"p_message"?: string,"p_org": string,"p_priority": string,"p_subject": string }; Returns: string
                            },
 "create_workout_program":
 { Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
+                           },
+"decide_nutrition_target_suggestion":
+{ Args: { "p_accept": boolean,"p_id": string,"p_kcal"?: number }; Returns: undefined
                            },
 "decide_training_adjustment":
 { Args: { "p_decision": string,"p_kind": string,"p_method": string,"p_note"?: string,"p_reason": string,"p_reps_max"?: number,"p_reps_min"?: number,"p_weight"?: number,"p_workout_exercise": string }; Returns: string
@@ -5124,6 +5646,9 @@ isOneToOne: false
 "generate_due_checkins":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"generate_nutrition_target_suggestions":
+{ Args: { "p_limit"?: number }; Returns: number
+                           },
 "generate_report_drafts":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -5161,6 +5686,9 @@ isOneToOne: false
 "log_event":
 { Args: { "p_action": string,"p_entity_id"?: string,"p_entity_type": string,"p_metadata"?: Json,"p_org": string }; Returns: undefined
                            },
+"mark_achievements_seen":
+{ Args: { "p_client": string }; Returns: undefined
+                           },
 "mark_all_notifications_read":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
@@ -5172,6 +5700,12 @@ isOneToOne: false
                            },
 "mark_payment_failed":
 { Args: { "p_payment": string }; Returns: undefined
+                           },
+"mark_referral_ineligible":
+{ Args: { "p_id": string,"p_reason": string }; Returns: undefined
+                           },
+"marketplace_open":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "my_account_locked":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -5200,12 +5734,15 @@ isOneToOne: false
 "my_personal_entitlements":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"my_referral_audience":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "my_referral_code":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "my_referrals":
 { Args: Record<PropertyKey, never>; Returns: {
-              "created_at": string,"id": string,"qualified_at": string,"reward_cents": number,"reward_currency": string,"rewarded_at": string,"status": string
+              "created_at": string,"id": string,"ineligible_reason": string,"qualified_at": string,"reward_cents": number,"reward_currency": string,"rewarded_at": string,"status": string
             }[]
                            },
 "my_signup_pending":
@@ -5216,6 +5753,9 @@ isOneToOne: false
               "conversation_id": string,"unread": number
             }[]
                            },
+"notify_payment_failed":
+{ Args: { "p_contract": string }; Returns: undefined
+                           },
 "nutrition_version_on":
 { Args: { "p_date": string,"p_plan": string }; Returns: string
                            },
@@ -5224,6 +5764,9 @@ isOneToOne: false
                            },
 "org_coach_reviews":
 { Args: { "p_org": string }; Returns: Json
+                           },
+"org_online_payments_ready":
+{ Args: { "p_org": string }; Returns: boolean
                            },
 "org_report":
 { Args: { "p_from": string,"p_org": string,"p_to": string }; Returns: Json
@@ -5258,6 +5801,9 @@ isOneToOne: false
 "process_contract_lifecycle":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"process_due_broadcasts":
+{ Args: { "p_limit"?: number }; Returns: number
+                           },
 "program_version_on":
 { Args: { "p_date": string,"p_program": string }; Returns: string
                            },
@@ -5267,8 +5813,16 @@ isOneToOne: false
 "propose_request_slot":
 { Args: { "p_meeting_url": string,"p_minutes": number,"p_note": string,"p_request": string,"p_starts": string }; Returns: undefined
                            },
+"provision_package_booking":
+{ Args: { "p_amount_cents": number,"p_booking": string,"p_invite_hash": string,"p_invoice"?: string,"p_payment_intent"?: string,"p_session": string,"p_subscription"?: string }; Returns: Json
+                           },
 "public_coach_site":
 { Args: { "p_slug": string }; Returns: Json
+                           },
+"public_coach_testimonials":
+{ Args: { "p_slug": string }; Returns: {
+              "body": string,"display_name": string,"published_at": string
+            }[]
                            },
 "public_lead_form":
 { Args: { "p_form_slug": string,"p_org_slug": string }; Returns: Json
@@ -5304,11 +5858,17 @@ isOneToOne: false
                            },
 "referral_due_rewards":
 { Args: { "p_limit"?: number }; Returns: {
-              "amount_cents": number,"currency": string,"referral_id": string,"referrer_user_id": string,"reward_org_id": string,"stripe_customer_id": string
+              "amount_cents": number,"currency": string,"referral_id": string,"referred_stripe_customer_id": string,"referrer_user_id": string,"reward_org_id": string,"stripe_customer_id": string
             }[]
+                           },
+"refresh_nutrition_target_suggestion":
+{ Args: { "p_client": string }; Returns: string
                            },
 "register_push_subscription":
 { Args: { "p_auth": string,"p_endpoint": string,"p_label"?: string,"p_p256dh": string }; Returns: undefined
+                           },
+"release_unpaid_appointments":
+{ Args: { "p_limit"?: number }; Returns: number
                            },
 "remove_conversation_member":
 { Args: { "p_conv": string,"p_user": string }; Returns: undefined
@@ -5323,7 +5883,7 @@ isOneToOne: false
 { Args: { "p_reply": string,"p_review": string }; Returns: undefined
                            },
 "reply_support_ticket":
-{ Args: { "p_body": string,"p_ticket": string }; Returns: boolean
+{ Args: { "p_body": string,"p_message"?: string,"p_ticket": string }; Returns: boolean
                            },
 "report_coach_review":
 { Args: { "p_reason": string,"p_review": string }; Returns: undefined
@@ -5336,6 +5896,9 @@ isOneToOne: false
                            },
 "request_course_purchase":
 { Args: { "p_course": string }; Returns: string
+                           },
+"request_testimonial":
+{ Args: { "p_client": string }; Returns: string
                            },
 "respond_request_slot":
 { Args: { "p_accept": boolean,"p_request": string }; Returns: undefined
@@ -5374,11 +5937,29 @@ isOneToOne: false
 "send_webhook_test":
 { Args: { "p_endpoint": string }; Returns: string
                            },
+"set_client_avatar":
+{ Args: { "p_client": string,"p_file": string }; Returns: string
+                           },
+"set_client_nutrition_goals":
+{ Args: { "p_client": string,"p_goals": Json }; Returns: undefined
+                           },
 "set_conversation_muted":
 { Args: { "p_conv": string,"p_muted": boolean }; Returns: undefined
                            },
+"set_daily_check":
+{ Args: { "p_client": string,"p_day"?: string,"p_kind": string,"p_value": number }; Returns: undefined
+                           },
+"set_own_birth_date":
+{ Args: { "p_client": string,"p_date": string }; Returns: undefined
+                           },
+"set_testimonial_status":
+{ Args: { "p_id": string,"p_status": string }; Returns: undefined
+                           },
 "staff_set_booking":
 { Args: { "p_class": string,"p_client": string,"p_status": string }; Returns: undefined
+                           },
+"start_package_booking":
+{ Args: { "p_adult": boolean,"p_contract_body": string,"p_early_start": boolean,"p_email": string,"p_first_name": string,"p_last_name": string,"p_locale": string,"p_package": string,"p_phone": string,"p_privacy": boolean,"p_secret_hash": string,"p_slug": string,"p_terms": boolean }; Returns: string
                            },
 "studio_check_in":
 { Args: { "p_class"?: string,"p_hash": string,"p_location": string }; Returns: Json
@@ -5406,6 +5987,12 @@ isOneToOne: false
 "submit_site_contact":
 { Args: { "p_email": string,"p_first_name": string,"p_last_name": string,"p_message": string,"p_phone": string,"p_privacy_consent": boolean,"p_slug": string }; Returns: undefined
                            },
+"submit_testimonial":
+{ Args: { "p_body": string,"p_client": string,"p_consent": boolean,"p_name_mode": string }; Returns: undefined
+                           },
+"sync_achievements":
+{ Args: { "p_client": string }; Returns: number
+                           },
 "sync_due_checkins":
 { Args: { "p_client": string }; Returns: number
                            },
@@ -5420,10 +6007,18 @@ isOneToOne: false
                            },
 "withdraw_contract":
 { Args: { "p_contract": string }; Returns: undefined
+                           },
+"withdraw_testimonial":
+{ Args: { "p_client": string }; Returns: undefined
+                           },
+"year_in_review":
+{ Args: { "p_client": string,"p_year": number }; Returns: {
+              "label": string,"metric": string,"value": number
+            }[]
                            }
           }
           Enums: {
-            "appointment_kind": "training"|"checkin"|"coaching_call"|"consultation"|"custom","appointment_location": "in_person"|"video"|"phone","appointment_status": "scheduled"|"cancelled"|"completed"|"no_show","automation_run_status": "pending"|"running"|"done"|"skipped"|"failed","automation_trigger": "client_joined"|"invitation_pending"|"checkin_due"|"checkin_overdue"|"plan_assigned"|"plan_starts"|"contract_ending"|"appointment_upcoming"|"payment_failed"|"coaching_completed"|"client_inactive","billing_interval": "one_time"|"monthly"|"quarterly"|"yearly","checkin_question_kind": "number"|"scale"|"short_text"|"long_text"|"yes_no"|"single_choice"|"multi_choice"|"photo"|"file","checkin_status": "open"|"submitted"|"reviewed"|"completed","client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","contract_status": "draft"|"pending"|"active"|"cancelled"|"ended"|"void","conversation_kind": "direct"|"group"|"announcement","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","file_purpose": "checkin"|"checkin_feedback"|"progress_photo"|"message"|"document"|"video_analysis"|"screen_recording"|"lab_report","food_unit": "g"|"ml","lead_status": "new"|"contacted"|"call_scheduled"|"offer_sent"|"won"|"rejected"|"waitlist","library_audience": "all_clients"|"selected"|"team","library_kind": "file"|"article"|"link"|"video","library_status": "draft"|"published"|"archived","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","message_kind": "text"|"voice"|"image"|"video"|"file"|"system","message_link_type": "workout_program"|"nutrition_plan"|"checkin","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","payment_method": "stripe"|"bank_transfer"|"cash"|"card_terminal"|"paypal"|"other","payment_status": "open"|"paid"|"failed"|"refunded"|"partially_refunded"|"void","plan_interval": "month"|"year","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"canceled"|"incomplete"|"incomplete_expired"|"paused"|"expired"
+            "appointment_kind": "training"|"checkin"|"coaching_call"|"consultation"|"custom","appointment_location": "in_person"|"video"|"phone","appointment_status": "scheduled"|"cancelled"|"completed"|"no_show","automation_run_status": "pending"|"running"|"done"|"skipped"|"failed","automation_trigger": "client_joined"|"invitation_pending"|"checkin_due"|"checkin_overdue"|"plan_assigned"|"plan_starts"|"contract_ending"|"appointment_upcoming"|"payment_failed"|"coaching_completed"|"client_inactive"|"client_birthday"|"coaching_anniversary","billing_interval": "one_time"|"monthly"|"quarterly"|"yearly","checkin_question_kind": "number"|"scale"|"short_text"|"long_text"|"yes_no"|"single_choice"|"multi_choice"|"photo"|"file","checkin_status": "open"|"submitted"|"reviewed"|"completed","client_status": "prospect"|"invited"|"onboarding"|"active"|"paused"|"cancelled"|"completed"|"archived","contract_status": "draft"|"pending"|"active"|"cancelled"|"ended"|"void","conversation_kind": "direct"|"group"|"announcement","equipment_type": "barbell"|"dumbbell"|"cable"|"machine"|"bodyweight"|"kettlebell"|"band"|"smith_machine"|"trx"|"other","exercise_measure": "reps_weight"|"reps"|"time"|"distance"|"time_distance","file_purpose": "checkin"|"checkin_feedback"|"progress_photo"|"message"|"document"|"video_analysis"|"screen_recording"|"lab_report"|"meal_photo"|"avatar","food_unit": "g"|"ml","invoice_correction_kind": "cancellation"|"refund","lead_status": "new"|"contacted"|"call_scheduled"|"offer_sent"|"won"|"rejected"|"waitlist","library_audience": "all_clients"|"selected"|"team","library_kind": "file"|"article"|"link"|"video","library_status": "draft"|"published"|"archived","meal_slot": "breakfast"|"lunch"|"dinner"|"snack"|"pre_workout"|"post_workout"|"other","member_status": "invited"|"active"|"suspended"|"removed","message_kind": "text"|"voice"|"image"|"video"|"file"|"system","message_link_type": "workout_program"|"nutrition_plan"|"checkin","muscle_group": "chest"|"back"|"shoulders"|"biceps"|"triceps"|"forearms"|"quadriceps"|"hamstrings"|"glutes"|"calves"|"abs"|"full_body"|"mobility"|"cardio"|"rehab_general","org_role": "owner"|"coach"|"assistant_coach"|"staff"|"nutrition_coach"|"client"|"prospect","org_status": "active"|"suspended"|"deleted","payment_method": "stripe"|"bank_transfer"|"cash"|"card_terminal"|"paypal"|"other","payment_status": "open"|"paid"|"failed"|"refunded"|"partially_refunded"|"void","plan_interval": "month"|"year","set_type": "warmup"|"work"|"drop"|"cluster"|"rest_pause"|"amrap"|"backoff","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"canceled"|"incomplete"|"incomplete_expired"|"paused"|"expired"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -5543,7 +6138,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "appointment_kind": ["training", "checkin", "coaching_call", "consultation", "custom"],"appointment_location": ["in_person", "video", "phone"],"appointment_status": ["scheduled", "cancelled", "completed", "no_show"],"automation_run_status": ["pending", "running", "done", "skipped", "failed"],"automation_trigger": ["client_joined", "invitation_pending", "checkin_due", "checkin_overdue", "plan_assigned", "plan_starts", "contract_ending", "appointment_upcoming", "payment_failed", "coaching_completed", "client_inactive"],"billing_interval": ["one_time", "monthly", "quarterly", "yearly"],"checkin_question_kind": ["number", "scale", "short_text", "long_text", "yes_no", "single_choice", "multi_choice", "photo", "file"],"checkin_status": ["open", "submitted", "reviewed", "completed"],"client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"contract_status": ["draft", "pending", "active", "cancelled", "ended", "void"],"conversation_kind": ["direct", "group", "announcement"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"file_purpose": ["checkin", "checkin_feedback", "progress_photo", "message", "document", "video_analysis", "screen_recording", "lab_report"],"food_unit": ["g", "ml"],"lead_status": ["new", "contacted", "call_scheduled", "offer_sent", "won", "rejected", "waitlist"],"library_audience": ["all_clients", "selected", "team"],"library_kind": ["file", "article", "link", "video"],"library_status": ["draft", "published", "archived"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"message_kind": ["text", "voice", "image", "video", "file", "system"],"message_link_type": ["workout_program", "nutrition_plan", "checkin"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"payment_method": ["stripe", "bank_transfer", "cash", "card_terminal", "paypal", "other"],"payment_status": ["open", "paid", "failed", "refunded", "partially_refunded", "void"],"plan_interval": ["month", "year"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "canceled", "incomplete", "incomplete_expired", "paused", "expired"]
+            "appointment_kind": ["training", "checkin", "coaching_call", "consultation", "custom"],"appointment_location": ["in_person", "video", "phone"],"appointment_status": ["scheduled", "cancelled", "completed", "no_show"],"automation_run_status": ["pending", "running", "done", "skipped", "failed"],"automation_trigger": ["client_joined", "invitation_pending", "checkin_due", "checkin_overdue", "plan_assigned", "plan_starts", "contract_ending", "appointment_upcoming", "payment_failed", "coaching_completed", "client_inactive", "client_birthday", "coaching_anniversary"],"billing_interval": ["one_time", "monthly", "quarterly", "yearly"],"checkin_question_kind": ["number", "scale", "short_text", "long_text", "yes_no", "single_choice", "multi_choice", "photo", "file"],"checkin_status": ["open", "submitted", "reviewed", "completed"],"client_status": ["prospect", "invited", "onboarding", "active", "paused", "cancelled", "completed", "archived"],"contract_status": ["draft", "pending", "active", "cancelled", "ended", "void"],"conversation_kind": ["direct", "group", "announcement"],"equipment_type": ["barbell", "dumbbell", "cable", "machine", "bodyweight", "kettlebell", "band", "smith_machine", "trx", "other"],"exercise_measure": ["reps_weight", "reps", "time", "distance", "time_distance"],"file_purpose": ["checkin", "checkin_feedback", "progress_photo", "message", "document", "video_analysis", "screen_recording", "lab_report", "meal_photo", "avatar"],"food_unit": ["g", "ml"],"invoice_correction_kind": ["cancellation", "refund"],"lead_status": ["new", "contacted", "call_scheduled", "offer_sent", "won", "rejected", "waitlist"],"library_audience": ["all_clients", "selected", "team"],"library_kind": ["file", "article", "link", "video"],"library_status": ["draft", "published", "archived"],"meal_slot": ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"],"member_status": ["invited", "active", "suspended", "removed"],"message_kind": ["text", "voice", "image", "video", "file", "system"],"message_link_type": ["workout_program", "nutrition_plan", "checkin"],"muscle_group": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"],"org_role": ["owner", "coach", "assistant_coach", "staff", "nutrition_coach", "client", "prospect"],"org_status": ["active", "suspended", "deleted"],"payment_method": ["stripe", "bank_transfer", "cash", "card_terminal", "paypal", "other"],"payment_status": ["open", "paid", "failed", "refunded", "partially_refunded", "void"],"plan_interval": ["month", "year"],"set_type": ["warmup", "work", "drop", "cluster", "rest_pause", "amrap", "backoff"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "canceled", "incomplete", "incomplete_expired", "paused", "expired"]
           }
         }
 } as const

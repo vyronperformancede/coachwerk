@@ -14,6 +14,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, PageHeader } from "@/components/ui/feedback";
 import { LiveTracker } from "./tracker";
 import { pageMetadata } from "@/lib/page-meta";
+import { snapshotExerciseName } from "@/lib/exercise-name";
 
 export const generateMetadata = () => pageMetadata("liveTraining");
 
@@ -37,13 +38,13 @@ export default async function LiveSessionPage({ params }: PageProps<"/app/live/[
     ? await supabase.from("workout_sets").select("*").in("session_id", ids).order("exercise_order").order("set_index")
     : { data: [] as never[] };
   const exIds = [...new Set((sets ?? []).map((s) => s.exercise_id).filter((x): x is string => !!x))];
-  const { data: exInfo } = exIds.length ? await supabase.from("exercises").select("id, measure").in("id", exIds) : { data: [] as { id: string; measure: string }[] };
+  const { data: exInfo } = exIds.length ? await supabase.from("exercises").select("id, name_de, name_en, measure").in("id", exIds) : { data: [] as { id: string; name_de: string; name_en: string | null; measure: string }[] };
 
   const athletes = (sessions ?? []).map((s) => {
     const exercises: TrackerExercise[] = [];
     for (const row of (sets ?? []).filter((x) => x.session_id === s.id)) {
       const ex = exercises[row.exercise_order] ??= {
-        key: `${row.exercise_order}-${row.exercise_id ?? row.exercise_name}`, exercise_id: row.exercise_id, name: row.exercise_name,
+        key: `${row.exercise_order}-${row.exercise_id ?? row.exercise_name}`, exercise_id: row.exercise_id, name: snapshotExerciseName(row.exercise_name, exInfo?.find((x) => x.id === row.exercise_id), locale),
         measure: exInfo?.find((x) => x.id === row.exercise_id)?.measure ?? "reps_weight", planned_exercise_id: row.planned_exercise_id,
         group_key: "", rest_seconds: null, target: "", notes: "", skipped: false, sets: [],
       };

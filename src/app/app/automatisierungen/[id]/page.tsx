@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Select } from "@/components/ui/form";
 import { AutomationForm } from "@/components/automations/automation-forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { automationDisplayName } from "@/lib/automations/system-names";
 
 export const generateMetadata = () => pageMetadata("automation");
 
@@ -51,7 +52,7 @@ export default async function AutomationPage({ params, searchParams }: PageProps
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <Link href="/app/automatisierungen" className="inline-flex min-h-11 items-center gap-1 text-sm text-fg-2 hover:text-fg"><ArrowLeft className="size-4" aria-hidden />{t("automations.title")}</Link>
-      <PageHeader title={a.name} description={t(`automations.triggers.${a.trigger}`)} />
+      <PageHeader title={automationDisplayName(a, t)} description={t(`automations.triggers.${a.trigger}`)} />
       {sp.gespeichert === "1" && <Alert tone="success">{t("automations.saved")}</Alert>}
       <Card><CardBody>
         <AutomationForm groups={groups ?? []} initial={{

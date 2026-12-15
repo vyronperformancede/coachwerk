@@ -11,6 +11,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Badge, PageHeader } from "@/components/ui/feedback";
 import { AutomationToggle, QuietHoursForm } from "@/components/automations/automation-forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { automationDisplayName } from "@/lib/automations/system-names";
 
 export const generateMetadata = () => pageMetadata("automations");
 
@@ -39,9 +40,9 @@ export default async function AutomationsPage() {
               const actions = a.actions as unknown as AutomationAction[];
               return (
                 <li key={a.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
-                  <AutomationToggle id={a.id} enabled={a.enabled} label={a.name} />
+                  <AutomationToggle id={a.id} enabled={a.enabled} label={automationDisplayName(a, t)} />
                   <Link href={`/app/automatisierungen/${a.id}`} className="min-w-0 flex-1 hover:text-gold">
-                    <span className="block text-sm font-medium">{a.name}</span>
+                    <span className="block text-sm font-medium">{automationDisplayName(a, t)}</span>
                     <span className="block text-xs text-fg-3">
                       {t(`automations.triggers.${a.trigger}`)}
                       {cfg && ` · ${(a.config as Record<string, number>)[cfg.key] ?? cfg.default} ${t(`automations.config.${cfg.key}`)}`}

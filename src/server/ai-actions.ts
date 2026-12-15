@@ -1,5 +1,7 @@
 "use server";
 
+import { demoBlocked } from "@/server/demo";
+
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
@@ -27,6 +29,8 @@ function shift(iso: string, days: number) {
  * Es wird nichts gespeichert oder versendet; der Coach übernimmt Texte selbst.
  */
 export async function generateCheckinAssistAction(checkinId: string): Promise<CheckinAssistResult> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
   const { membership, user } = await requirePermission("checkins.manage");
   if (!z.string().uuid().safeParse(checkinId).success) return { ok: false, error: "errors.validation" };
   const orgId = membership.organizationId;

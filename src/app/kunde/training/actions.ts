@@ -6,6 +6,10 @@ import { librarySlug } from "@/lib/training/muscle-images";
 import { requireClient } from "@/server/auth";
 import { workoutSyncSchema } from "@/lib/validation/training";
 import { rateLimit } from "@/lib/rate-limit";
+import { z } from "zod";
+import { loadExerciseVideos, type ExerciseVideo } from "@/server/exercise-videos";
+import { getLocale } from "@/i18n/server";
+import { exerciseName } from "@/lib/exercise-name";
 
 export type SyncResult = { ok: true; syncedAt: number } | { ok: false; error: string };
 
@@ -50,15 +54,50 @@ export interface ClientExerciseHit { id: string; name: string; measure: string; 
 /** Übungssuche für freies Training / Übung ersetzen (Bibliothek + Übungen der eigenen Organisation). */
 export async function searchExercisesForClientAction(query: string, muscle: string | null): Promise<ClientExerciseHit[]> {
   const { membership } = await requireClient();
-  const supabase = await createClient();
+  const [supabase, locale] = await Promise.all([createClient(), getLocale()]);
   let req = supabase
     .from("exercises")
-    .select("id, name_de, slug, primary_muscle, equipment, measure, organization_id")
+    .select("id, name_de, name_en, slug, primary_muscle, equipment, measure, organization_id")
     .is("archived_at", null)
     .or(`organization_id.is.null,organization_id.eq.${membership.organizationId}`);
   const q = query.replace(/[,()*%\\:"']/g, " ").trim().slice(0, 60);
   if (q) req = req.or(`name_de.ilike.%${q}%,name_en.ilike.%${q}%`);
   if (muscle && /^[a-z_]{2,20}$/.test(muscle)) req = req.eq("primary_muscle", muscle as "chest");
-  const { data } = await req.order("name_de").limit(40);
-  return (data ?? []).map((e) => ({ id: e.id, name: e.name_de, measure: e.measure, primary_muscle: e.primary_muscle, equipment: e.equipment, custom: e.organization_id !== null, slug: librarySlug(e) }));
+  const { data } = await req.order(locale === "de" ? "name_de" : "name_en").limit(40);
+  return (data ?? []).map((e) => ({ id: e.id, name: exerciseName(e, locale), measure: e.measure, primary_muscle: e.primary_muscle, equipment: e.equipment, custom: e.organization_id !== null, slug: librarySlug(e) }));
+}
+
+export interface SwapSuggestions { coach: ClientExerciseHit[]; similar: ClientExerciseHit[]; videos: Record<string, ExerciseVideo> }
+
+/**
+ * Vorschläge für „Übung tauschen“: zuerst die vom Coach hinterlegten Alternativen (in beide Richtungen),
+ * dann ähnliche Übungen (gleicher Hauptmuskel und gleiche Erfassungsart, bevorzugt gleiches Equipment).
+ */
+export async function exerciseSwapSuggestionsAction(exerciseId: string): Promise<SwapSuggestions> {
+  const { membership } = await requireClient();
+  const empty: SwapSuggestions = { coach: [], similar: [], videos: {} };
+  if (!z.string().uuid().safeParse(exerciseId).success) return empty;
+  const [supabase, locale] = await Promise.all([createClient(), getLocale()]);
+  const orgFilter = `organization_id.is.null,organization_id.eq.${membership.organizationId}`;
+  const { data: base } = await supabase.from("exercises").select("id, primary_muscle, equipment, measure").eq("id", exerciseId).maybeSingle();
+  if (!base) return empty;
+  const { data: pairs } = await supabase.from("exercise_alternatives").select("exercise_id, alternative_id")
+    .or(`exercise_id.eq.${exerciseId},alternative_id.eq.${exerciseId}`).or(orgFilter).limit(40);
+  const coachIds = [...new Set((pairs ?? []).map((p) => (p.exercise_id === exerciseId ? p.alternative_id : p.exercise_id)))].filter((id) => id !== exerciseId);
+  const cols = "id, name_de, name_en, slug, primary_muscle, equipment, measure, organization_id";
+  const [{ data: coachRows }, { data: similarRows }] = await Promise.all([
+    coachIds.length ? supabase.from("exercises").select(cols).in("id", coachIds).is("archived_at", null).or(orgFilter) : Promise.resolve({ data: [] as never[] }),
+    supabase.from("exercises").select(cols).eq("primary_muscle", base.primary_muscle).eq("measure", base.measure).is("archived_at", null)
+      .or(orgFilter).neq("id", exerciseId).order("name_de").limit(40),
+  ]);
+  const hit = (e: NonNullable<typeof coachRows>[number]): ClientExerciseHit => ({
+    id: e.id, name: exerciseName(e, locale), measure: e.measure, primary_muscle: e.primary_muscle, equipment: e.equipment, custom: e.organization_id !== null, slug: librarySlug(e),
+  });
+  const coach = (coachRows ?? []).map(hit).sort((a, b) => a.name.localeCompare(b.name));
+  const taken = new Set(coach.map((c) => c.id));
+  const similar = (similarRows ?? []).filter((e) => !taken.has(e.id))
+    .sort((a, b) => Number(a.equipment !== base.equipment) - Number(b.equipment !== base.equipment))
+    .slice(0, 8).map(hit);
+  const videos = await loadExerciseVideos(supabase, [...coach, ...similar].map((e) => e.id));
+  return { coach, similar, videos };
 }

@@ -9,10 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { addDaysIso } from "@/lib/calendar";
-import { bookAppointmentAction, clientCancelAction, clientRescheduleAction, loadSlotsAction } from "@/server/calendar-actions";
+import { bookAppointmentAction, clientCancelAction, clientRescheduleAction, loadSlotsAction, payAppointmentAction } from "@/server/calendar-actions";
 import { intlTag } from "@/i18n/config";
+import { formatMoney } from "@/i18n/format";
 
-interface BookType { id: string; name: string; duration_min: number; description: string | null; cancel_notice_hours: number }
+interface BookType { id: string; name: string; duration_min: number; description: string | null; cancel_notice_hours: number; price_cents?: number | null; currency?: string }
 
 function useFormatters(tz: string) {
   const { locale } = useT();
@@ -99,7 +100,7 @@ export function SlotPicker({ typeId, hostId, tz, today, value, onChange, load }:
 }
 
 export function BookingWidget({ types, hosts, tz, today }: { types: BookType[]; hosts: { user_id: string; display_name: string }[]; tz: string; today: string }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const router = useRouter();
   const f = useFormatters(tz);
   const [typeId, setTypeId] = useState(types[0]?.id ?? "");
@@ -116,7 +117,7 @@ export function BookingWidget({ types, hosts, tz, today }: { types: BookType[]; 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t("calendar.book.type")}>{(p) => (
           <Select {...p} value={typeId} onChange={(e) => { setTypeId(e.target.value); setSlot(null); }}>
-            {types.map((x) => <option key={x.id} value={x.id}>{x.name} · {t("calendar.types.minutes", { n: x.duration_min })}</option>)}
+            {types.map((x) => <option key={x.id} value={x.id}>{x.name} · {t("calendar.types.minutes", { n: x.duration_min })}{x.price_cents != null ? ` · ${formatMoney(x.price_cents, locale, x.currency)}` : ""}</option>)}
           </Select>
         )}</Field>
         {hosts.length > 1 && (
@@ -132,7 +133,9 @@ export function BookingWidget({ types, hosts, tz, today }: { types: BookType[]; 
       {slot && (
         <div className="space-y-3 rounded-lg border border-gold/40 p-3">
           <p className="text-sm font-medium">{t("calendar.book.selected", { time: f.full(slot) })}</p>
-          <p className="text-xs text-fg-3">{t("calendar.client.cancelHint", { hours: type?.cancel_notice_hours ?? 24 })}</p>
+          {type?.price_cents != null
+            ? <p className="text-sm text-fg-2">{t("bizTools.paidAppointments.payNotice", { price: formatMoney(type.price_cents, locale, type.currency) })}</p>
+            : <p className="text-xs text-fg-3">{t("calendar.client.cancelHint", { hours: type?.cancel_notice_hours ?? 24 })}</p>}
           <Field label={t("calendar.book.note")}>{(p) => <Textarea {...p} rows={2} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} />}</Field>
           {error && <p role="alert" className="text-sm text-danger">{t(error as MessageKey)}</p>}
           <div className="flex justify-end">
@@ -140,11 +143,40 @@ export function BookingWidget({ types, hosts, tz, today }: { types: BookType[]; 
               setError(undefined);
               const r = await bookAppointmentAction(typeId, hostId, slot, note);
               if (!r.ok) { setError(r.error); setSlot(null); return; }
+              // Bezahlter Termin: weiter zum Stripe-Checkout des Coaches (Rückkehr nach /kunde/kalender)
+              if (r.checkoutUrl) { window.location.assign(r.checkoutUrl); return; }
               router.push(`/kunde/kalender?gebucht=1`);
-            })}>{t("calendar.book.confirm")}</Button>
+            })}>{type?.price_cents != null ? t("bizTools.paidAppointments.bookAndPay") : t("calendar.book.confirm")}</Button>
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Reservierter, noch unbezahlter Termin: bezahlen oder Reservierung aufheben. */
+export function PendingPaymentActions({ id, holdUntil, tz }: { id: string; holdUntil: string; tz: string }) {
+  const { t } = useT();
+  const router = useRouter();
+  const f = useFormatters(tz);
+  const [error, setError] = useState<string>();
+  const [busy, start] = useTransition();
+  return (
+    <div className="space-y-2 rounded-lg border border-gold/40 p-3">
+      <p className="text-sm">{t("bizTools.paidAppointments.pendingText", { time: f.time(holdUntil) })}</p>
+      {error && <p role="alert" className="text-sm text-danger">{t(error as MessageKey)}</p>}
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" loading={busy} onClick={() => start(async () => {
+          setError(undefined);
+          const r = await payAppointmentAction(id);
+          if (!r.ok) { setError(r.error); return; }
+          window.location.assign(r.url);
+        })}>{t("bizTools.paidAppointments.payNow")}</Button>
+        <Button variant="ghost" size="sm" loading={busy} onClick={() => start(async () => {
+          const r = await clientCancelAction(id, "");
+          if (!r.ok) setError(r.error); else router.refresh();
+        })}>{t("bizTools.paidAppointments.release")}</Button>
+      </div>
     </div>
   );
 }

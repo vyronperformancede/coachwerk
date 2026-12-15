@@ -8,6 +8,7 @@ import { requireStaff } from "@/server/auth";
 import { Card } from "@/components/ui/card";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { BulkBar } from "@/components/clients/crm-forms";
+import { signAvatars } from "@/server/avatars";
 import { Alert, Avatar, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Input, Select } from "@/components/ui/form";
 import { ClientStatusBadge } from "@/components/clients/status-badge";
@@ -30,7 +31,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/kund
 
   let req = supabase
     .from("clients")
-    .select("id, client_number, first_name, last_name, email, status, coaching_end, tags, user_id", { count: "exact" });
+    .select("id, client_number, first_name, last_name, email, status, coaching_end, tags, user_id, avatar_file_id", { count: "exact" });
   const { data: groups } = await supabase.from("client_groups").select("id, name").eq("organization_id", membership.organizationId).order("name");
   if (groupFilter) {
     const { data: gm } = await supabase.from("client_group_members").select("client_id").eq("group_id", groupFilter).limit(5000);
@@ -50,6 +51,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/kund
   const from = (query.page - 1) * PAGE_SIZE;
   const { data: clients, count } = await req.range(from, from + PAGE_SIZE - 1);
   const pages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
+  const avatars = await signAvatars((clients ?? []).map((c) => c.avatar_file_id), supabase);
   const canManage = permissions.has("clients.manage");
 
   const qs = (patch: Record<string, string | number | undefined>) => {
@@ -134,7 +136,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/kund
                     )}
                     <td className="px-5 py-3">
                       <Link href={`/app/kunden/${c.id}`} className="flex items-center gap-3 font-medium text-fg hover:text-gold">
-                        <Avatar name={`${c.first_name} ${c.last_name}`} size={32} />
+                        <Avatar name={`${c.first_name} ${c.last_name}`} src={c.avatar_file_id ? avatars.get(c.avatar_file_id) : null} size={32} />
                         <span className="min-w-0">
                           <span className="block truncate">{c.first_name} {c.last_name}</span>
                           {c.email && <span className="block truncate text-xs font-normal text-fg-3">{c.email}</span>}

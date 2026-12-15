@@ -10,7 +10,7 @@ import type { ActionState } from "@/lib/action-state";
 /** Persönliche Dashboard-Anordnung speichern (nur eigenes Profil, RLS). Leere Eingabe mit reset = Standard. */
 export async function saveDashboardWidgetsAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const { user } = await requireStaff();
-  const reset = form.get("reset") === "1";
+  const reset = form.get("resetLayout") === "1";
   const parsed = z.array(z.enum(ALL_WIDGETS)).max(ALL_WIDGETS.length).safeParse(form.getAll("widget"));
   if (!parsed.success) return { error: "errors.validation" };
   const supabase = await createClient();

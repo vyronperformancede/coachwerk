@@ -1,12 +1,246 @@
 # Changelog
 
-## [Unreleased] – Anmeldung mit Face ID per Passkey (2026-12-12)
+## [Unreleased] – Anmeldung mit Face ID per Passkey (2026-12-15)
 
 ### Neu
 - Anmeldung ohne Passwort mit Passkey: Face ID, Touch ID, Fingerabdruck oder Windows Hello. Schaltfläche „Mit Face ID / Passkey anmelden“ auf der Anmeldeseite; auf dem iPhone schlägt auch das E-Mail-Feld den gespeicherten Passkey vor
 - Passkeys verwalten in den Einstellungen von Coaches und Kunden: hinzufügen mit automatischem Gerätenamen, Liste mit Datum und letzter Nutzung, entfernen
 - Ein Passkey ersetzt nur das Passwort: Wer die Zwei-Faktor-Anmeldung nutzt, gibt danach weiterhin den Code ein. Fingerabdruck und Gesicht verlassen nie das Gerät
 - Hilfe-Center-Artikel für Selbst-Tracker und Coaches, Funktionsseite und Datenschutzerklärung ergänzt
+
+
+## [Unreleased] – Neue Adresse a-i-1.de (2026-12-14)
+
+- Portal läuft unter https://a-i-1.de; coachwerk.vyronshop.de leitet dauerhaft (301) weiter (`LEGACY_HOSTS`).
+- Fallback-URL, Auth-Mail-Vorlagen und Open-Food-Facts-User-Agent auf die neue Domain umgestellt.
+
+## [Unreleased] – /funktionen mit zwei Wegen, neues Ernährungsvideo (2026-12-14)
+
+### Geändert
+- `/funktionen`: Umschalter „Für Coaches“ / „Für Selbst-Tracker“ wie auf `/preise` (`?fuer=coach|selbst`, nur solange die Selbst-Tracker-Registrierung offen ist; Standard je Besucher wie auf der Preisseite). Selbst-Tracker sehen ihre 12 Funktionen als Karten mit Video, Tarif-Hinweis und Text, darunter die Übersicht. `SELF_FEATURES` liegt jetzt in `src/components/marketing/self-features.ts`.
+- Funktionsvideo „Ernährung“ (Coaches) neu aufgenommen: zeigt jetzt das neue Tagebuch aus Sicht der Kundin mit Plan vom Coach (Trainingstag-Ziel, Suche beim Tippen, Ein-Tipp-Plus, Wochenauswertung) statt nur den Planeditor; 16:9, Hochformat und Reels de/en/tr. Clip als `as: "client"` in `scripts/videos/clips.mjs`.
+
+## [Unreleased] – Funktionsvideos auf /funktionen (2026-12-14)
+
+### Geändert
+- Seite `/funktionen`: die 28 stummen Funktionsvideos erscheinen jetzt direkt unter der Überschrift des passenden Bereichs („So sieht es aus“, de/en/tr) als kleine Vorschaukacheln, am Smartphone zwei nebeneinander; Klick öffnet das Video im Dialog (schmale Bildschirme im Hochformat). Bisher gab es die Videos nur auf der Startseite.
+- Liste der Videos und Zuordnung zu den Bereichen zentral in `src/content/feature-videos.ts`; Startseite nutzt dieselbe Liste. `FeatureVideo` hat eine kompakte Variante.
+
+## [Unreleased] – Menügruppen verschiebbar (2026-12-14)
+
+### Geändert
+- Einstellungen › Menü-Reihenfolge: ganze Menügruppen nach oben/unten verschieben. Gespeichert als Platzhalter-Pfade `/app/menue-gruppe/<gruppe>` in `profiles.nav_order` (passt zur bestehenden Prüfung der Spalte, keine Migration); Seitenleiste und mobiles Menü übernehmen die Reihenfolge.
+
+## [Unreleased] – Coach-Menü mit Gruppen und Kurzerklärungen (2026-12-14)
+
+### Geändert
+- Coach-Menü: 5 feste Hauptpunkte (Dashboard, Kunden, Nachrichten, Check-ins, Kalender), 5 aufklappbare Gruppen (Coaching, Inhalte & Community, Vertrieb & Finanzen, Auswertung, Verwaltung), Support und Einstellungen unten. Gruppe der aktuellen Seite offen, geöffnete Gruppen je Gerät in `localStorage` (`cw-nav-groups`). Feld `group` in `nav-config.ts`.
+- „?“ neben jedem Coach-Menüpunkt: Kurzerklärung klappt unter dem Punkt auf (kein seitliches Scrollen), Link „Mehr in der Hilfe“ via `helpHrefFor`. Am Computer erst beim Überfahren sichtbar (`pointer-fine`), am Smartphone immer. Texte `navMenu.*` in de/en/tr.
+- Menü-Reihenfolge in den Einstellungen nach Abschnitten; verschoben wird innerhalb eines Abschnitts. Bestehende `profiles.nav_order` gelten weiter (keine Migration).
+- Hilfe-Center: neuer Artikel „Menü und Kurzerklärungen“ (de/en/tr), Screenshot-Skript kann per `click:` ein Element vor der Aufnahme anklicken.
+
+## [Unreleased] – Kurze Demo-Links (2026-12-14)
+
+### Neu
+- Lesbare Demo-Adressen ohne Geheimcode: `/demo-coach`, `/demo-klient`, `/demo-selbst`. Je Rolle in `/admin/demo` per „Kurzlink aktivieren“ freischaltbar und sperrbar (Spalte `demo_access_links.short`, Migration 20261214000300); gleiche Schutzregeln wie geheime Links.
+
+## [Unreleased] – Empfehlungen: Coaches nur für neue Coaches (2026-12-14)
+
+### Geändert
+- Geht die Gutschrift an eine Coach-Organisation, zählt nur eine geworbene Coach-Organisation mit Coach-Abo; Selbst-Tracker oder Klienten über den Coach-Link bringen keinen Gratismonat.
+- Missbrauchsschutz: neuer Status `ineligible` mit Grund (`not_coach`, `own_client`, `same_org`, `same_person` – E-Mail normalisiert inkl. +Zusatz/Gmail-Punkte, `same_payment` – gleicher Karten-/SEPA-Fingerabdruck laut Stripe, geprüft im Job vor der Gutschrift).
+- Gutschrift höchstens in Höhe des Monatsbeitrags der geworbenen Organisation (Entscheidung Betreiber, Schalter `reward_cap_to_referred` in `system_settings.referral.program`).
+- Empfehlen-Seite, Hilfe-Center und Erinnerungsmail mit eigenen Texten für Coaches (de/en/tr). Migration 20261214000200. Bereits gutgeschriebene Empfehlungen bleiben unverändert (live gab es keine).
+
+## [Unreleased] – Demo-Zugang per Link (2026-12-14)
+
+### Neu
+- Super-Admin `/admin/demo`: je Rolle (Coach, Klient, Selbst-Tracker) ein Anmeldelink ohne Passwort für Präsentationen (`/demo/<token>`). 256-Bit-Token, gespeichert nur als SHA-256-Hash (Tabelle `demo_access_links`, Migration 20261214000100), höchstens ein aktiver Link je Rolle, jederzeit erneuern oder sperren, Nutzungszähler.
+- Der Link meldet nur in Konten an, die ausschließlich in Demo-Organisationen (`is_demo`) Mitglied und keine Plattform-Admins sind; das Konto wird bei jeder Anmeldung neu bestimmt (Links überstehen das Neuaufsetzen der Demo-Daten) und repariert (Demo-Kennzeichen, Sperre aufheben, von Besuchern eingerichtete 2FA-Faktoren entfernen).
+- Demo-Konten tragen `app_metadata.demo` (nur per Service-Role setzbar, steht im JWT). Gesperrt: Abo/Checkout/Kündigung, Gutscheine, Stripe Connect/Zahlungslinks/Erstattungen, Kurskauf, bezahlte Termine, Team- und Kundeneinladungen, API-Schlüssel/Webhooks, Website und Steckbrief, Coach-Anfragen/Bewertungen, Support-Tickets, Löschantrag/Einwilligungswiderruf, Passwort ändern, neue Organisation, KI-Funktionen; 2FA-Bereich ausgeblendet. Zusätzlich in der Datenbank (`private.block_demo_session`) und keine E-Mails aus Demo-Organisationen oder an Demo-Konten (`email_outbox` → cancelled).
+- Hinweisbanner „Demo-Zugang“ in Coach-Portal und Kunden-App (de/en/tr).
+- Demo-Skripte im Repo: `scripts/demo/demo-presentation-seed.mjs` (Coach + Kundin) und neu `scripts/demo/demo-self-tracker-seed.mjs` (Selbst-Tracker „Max Muster“, Premium ohne Stripe).
+
+## [Unreleased] – Funktionsvideos Storno-Belege und Termine (2026-12-13)
+
+### Geändert
+- Funktionsvideos „Storno-Belege und DATEV-Export“ und „Rundnachrichten, Community und Termine“ neu aufgenommen (16:9, Smartphone, Reels de/en/tr); Startseiten-Karten entsprechend umbenannt. Hilfe-PDFs neu erzeugt.
+
+## [Unreleased] – Termine bearbeiten und verschieben (2026-12-13)
+
+### Neu
+- Coaches bearbeiten geplante Termine direkt in der Terminansicht (Titel, Art, Beginn, Dauer, Ort, Videolink, Hinweis); Überschneidungen werden abgelehnt.
+- Wird ein Kundentermin von jemand anderem als dem Kunden verschoben, bekommt der Kunde eine Benachrichtigung `client.appointment_moved` (Trigger auf `appointments.starts_at`, Migration 20261213005100).
+
+## [Unreleased] – Storno- und Korrekturbelege (2026-12-13)
+
+### Neu
+- Stornieren einer Forderung mit Rechnung erzeugt automatisch eine Stornorechnung, jede Erstattung (manuell oder über Stripe) eine Rechnungskorrektur – mit eigenem Nummernkreis (`RK-…`), eigenem Datum, Verweis auf die Originalrechnung und unveränderlichem Snapshot (Tabelle `invoice_corrections`, Trigger auf `coaching_payments`, Migration 20261213005000).
+- Coach und Kunde sehen die Belege bei der Forderung bzw. Rechnung und können sie drucken/als PDF speichern.
+- DATEV-Export: Storno als Generalumkehr am Stornodatum, Erstattung als Erlösminderung und (mit Zahlungen) als Auszahlung; CSV-Liste enthält die Belege mit negativen Beträgen.
+
+## [Unreleased] – Übungsnamen und Automationen in Englisch und Türkisch (2026-12-13)
+
+### Geändert
+- Übungsnamen erscheinen in der Sprache der Oberfläche (Englisch auch für Türkisch): Bibliothek, Plan-Editor, Training, Übungssuche, Rekorde, Verlauf, Live-Modus, Trainingsanalyse inkl. CSV, Bericht. Gespeicherte Satz-Namen werden über die Übungs-ID übersetzt, solange sie dem Bibliotheksnamen entsprechen (`src/lib/exercise-name.ts`).
+- System-Automatisierungen zeigen übersetzte Namen, solange der Coach sie nicht umbenannt hat; unveränderte Standardtexte gehen in der Sprache der Kundin/des Kunden raus, E-Mails tragen deren Sprache (Migration 20261213004900).
+
+## [Unreleased] – Entscheidungen aus dem Portal-Test (2026-12-13)
+
+### Geändert
+- „Coach finden“: Solange weniger freigegebene Coaches als die Mindestanzahl da sind, zeigt die App „Bald verfügbar“ statt den Menüpunkt zu verstecken; Preis-, Start- und Funktionsseite bewerben „Coach finden“ dann nur als „folgt bald“ (neue öffentliche RPC `marketplace_open`, Migration 20261213004700).
+- Rechnungen brauchen jetzt immer eine Steuernummer oder USt-IdNr., auch bei Kleinunternehmern (§ 14 Abs. 4 Nr. 2 UStG; Migration 20261213004800).
+- Kündigungsseite `/kuendigung`: eigener Abschnitt für Selbst-Tracker mit Button „Verträge hier kündigen“ (§ 312k BGB); Kündigungen werden sofort per E-Mail bestätigt.
+- `/neuerungen` gibt es jetzt auf Deutsch, Englisch und Türkisch, nutzerfreundlich formuliert (`src/content/changelog.ts`); dieses technische Protokoll bleibt intern.
+
+## [Unreleased] – Fehlerbehebungen aus dem Portal-Test (2026-12-13)
+
+### Behoben
+- Tarif-Verwaltung (Super-Admin): Beim Speichern eines Coach-Tarifs ging die Funktion „Coach-Marktplatz“ verloren (fehlte in der Auswahl); jetzt werden alle Funktionen angeboten
+- Formulare behalten bei einem Fehler die Eingaben (vorher leerte React das Formular, z. B. bei Rundnachrichten, Terminen, Verträgen, Lektionen, Gewohnheiten, Aktivitäten, Leistungstests)
+- Einstellungen: Sprache, Darstellung, Einheiten und Benachrichtigungen springen nach dem Speichern nicht mehr auf alte Werte zurück (ein zweites Speichern hat die erste Änderung überschrieben)
+- Aktivität erfassen: eine zweite Aktivität wird nicht mehr mit falscher Art gespeichert
+- Benachrichtigungen zeigen Zahlen und Namen statt Platzhaltern wie „{count}“
+- Training abschließen: der Button zum Verwerfen heißt „Verwerfen“ statt ein zweites „Abbrechen“
+- Chat in der Kunden-App: Das Eingabefeld liegt am Handy nicht mehr hinter der unteren Leiste
+- Vertrags-Druckansicht scrollt am Handy nicht mehr seitlich
+- Datenbankfehler zeigen eine Fehlerseite statt Schlössern/Upgrade-Hinweisen, einer Weiterleitung ins Onboarding oder „Seite nicht gefunden“ auf der Coach-Website
+- Fastentimer zeigt Start- und Zielzeit in Ortszeit statt UTC
+- Fortschrittsdiagramm: der höchste Wert liegt nicht mehr außerhalb der Achse
+- Dashboard: „Standard wiederherstellen“ aktualisiert die Ansicht sofort
+- Zahlenfelder (Ernährungsplan-Menge, Rezept-Portionen/Zutaten, Intervall-Timer) springen beim Tippen nicht mehr auf das Minimum, Komma wird verstanden
+- Intervall-Timer im Training läuft weiter, wenn der Dialog geschlossen wird
+- Kontolöschung beantragen braucht eine Bestätigung
+- Selbst-Tracker sehen Coach-Seiten (Nachrichten, Check-ins, Kalender …) auch per Direktaufruf nicht mehr
+- Kundenakte: „Trainingserfahrung: keine Angabe“ wird gespeichert
+- Fortschrittskarte: Datenschutzhinweis korrigiert (das Bild wird für dich erzeugt, nicht gespeichert)
+- Training: Ein fortgesetztes Training (nach „Training fortsetzen“, Neuladen oder auf einem anderen Gerät) ließ sich nicht mehr speichern oder abschließen und blieb dauerhaft „offen“. Zeitstempel aus der Datenbank (`+00:00`) werden jetzt angenommen; gilt auch für den Live-Modus
+
+## [Unreleased] – Kunden binden: Erfolgsgeschichten, Kündigen mit Pause, Geburtstag, Tagesform (2026-12-13)
+
+### Neu
+- Erfolgsgeschichten: Coach bittet in der Kundenakte (oder per Automatisierung) um eine Geschichte; der Kunde schreibt sie selbst unter `/kunde/erfolgsgeschichte`, wählt die Namensanzeige und willigt ein. Der Coach veröffentlicht oder blendet aus (ohne Textänderung), veröffentlichte Stimmen erscheinen auf der Coach-Website mit Hinweis zur Herkunft. Jede Änderung braucht eine neue Freigabe, Zurückziehen löscht sofort
+- Abo kündigen (Coach-Abo und Selbst-Tracker-Abo): „Jetzt kündigen“ mit einem Klick (§ 312k BGB), freiwilliger Grund und Kommentar; alternativ 1–3 Monate pausieren (Restzeit als Guthaben, automatische Fortsetzung) oder einmalig 50 % Rabatt auf die nächste Monatsrechnung (nur Monatsabos, einmal je Konto); Auswertung der Gründe im Super-Admin-Dashboard
+- Automatisierungen: neue Auslöser „Geburtstag des Kunden“ und „Coaching-Jubiläum (jährlich)“ mit ausgeschalteten Vorlagen, neue Aktion „Um Erfolgsgeschichte bitten“, Platzhalter {jahre}. Geburtstag in der Kundenakte oder vom Kunden selbst in den Einstellungen
+- Tägliche Ein-Tipp-Abfrage „Wie geht's dir heute?“ (Stimmung, Energie, Schlaf, je 1–5) auf der Startseite der Kunden-App; 14-Tage-Verlauf unter Fortschritt und in der Kundenakte, Hinweis für den Coach bei mehreren schlechten Tagen
+- Startseite, Funktionen, Preise-Text, Hilfe-Artikel (Tagesform, Erfolgsgeschichten, Kunden binden, Abo kündigen) und Funktionsvideos in Deutsch, Englisch und Türkisch
+- Sicherheit: Migrationen `20261213004200`–`20261213004600`, RLS-Tests für Erfolgsgeschichten, Kündigungen, Geburtstag/Jubiläum und Tagesform
+
+## [Unreleased] – Trainings-Werkzeuge (2026-12-13)
+
+### Neu
+- Eigene Übungsvideos: Coaches laden zu jeder Übung (auch aus der Bibliothek) ein eigenes Technik-Video hoch; Kunden sehen es im Training direkt bei der Übung. Privat gespeichert, zählt zum Speicher des Tarifs
+- Übung tauschen im Training: Vorschläge des Coaches zuerst, danach ähnliche Übungen mit demselben Hauptmuskel; Coaches legen Alternativen je Übung fest
+- Intervall-Timer für EMOM, AMRAP, Tabata und eigene Intervalle mit Vorlauf, Signaltönen, Vibration und Bildschirm-an; im Training und unter „Training“ → „Intervall-Timer“
+- Scheiben-Rechner im Training: welche Scheiben auf jede Seite der Stange gehören, mit wählbarer Stange, Verschlüssen und vorhandenen Scheiben; Gewicht mit einem Tipp übernehmen
+- Posen-Hilfe für Fortschrittsfotos: Das letzte Foto der Ansicht liegt halb durchsichtig über dem Kamerabild, mit Selbstauslöser; das Kamerabild bleibt auf dem Gerät
+
+## [Unreleased] – Werkzeuge fürs Coaching-Geschäft (2026-12-13)
+
+### Neu
+- Rechnungsexport unter Zahlungen → „Export (DATEV/CSV)“: Rechnungen eines Monats oder Geschäftsjahres als DATEV-Buchungsstapel (EXTF 700, SKR03/SKR04, Windows-1252) oder als CSV-Liste; Stornos als Generalumkehr, Zahlungseingänge optional; Berater-/Mandantennummer und Konten in den DATEV-Einstellungen
+- Dateianhänge an Support-Tickets: bis zu fünf Bilder oder PDFs je Nachricht (je 4 MB), Bilder ohne Metadaten neu gespeichert, privat abgelegt, Download nur über kurze Links; nicht abgeschickte Uploads werden automatisch gelöscht
+- Feedback diktieren: Mikrofon-Knopf am Check-in-Feedback, vom Inhaber unter Einstellungen → „Diktat (Spracheingabe)“ ein- und ausschaltbar („Nur auf dem Gerät“ oder „Auch über den Browser-Dienst“), mit Datenschutzhinweis vor der ersten Nutzung; kein Audio wird gespeichert
+- Bezahlte Termine (vorbereitet, noch ausgeschaltet): Termintypen mit Preis, Kunden zahlen bei der Buchung über das Stripe-Konto des Coaches; unbezahlte Reservierungen verfallen nach 35 Minuten. Erscheint erst, wenn Online-Zahlungen (Stripe Connect) für das Konto freigeschaltet sind
+
+## [Unreleased] – Jahresrückblick (2026-12-13)
+
+### Neu
+- „Jahresrückblick“ in der Kunden-App für Selbst-Tracker und betreute Kunden: das Trainingsjahr als Story- (9:16) oder Beitragskarte (1:1) zum Teilen
+- Bis zu sechs Werte: Trainings, Trainingsstunden, bewegtes Gewicht, neue Bestleistungen, längste Serie an Trainingswochen, aktive Tage, Gewohnheiten, Cardio-Einheiten und -Strecke, Ernährungstage, Check-ins, neue Abzeichen sowie die Lieblingsübung
+- Nichts ist vorausgewählt; kein Körpergewicht, keine Gesundheitswerte; optional Vorname sowie Link und QR-Code
+- Laufendes Jahr und Vorjahr wählbar; im Dezember und Januar Hinweis auf der Startseite
+- Hilfe-Artikel, Startseite, Funktionen und Funktionsvideo in Deutsch, Englisch und Türkisch
+- Sicherheit: Werte nur in der Datenbank aus den eigenen Einträgen (`year_in_review`, nur für die Person selbst), Migration `20261213004100_year_in_review.sql`, RLS-Tests
+
+## [Unreleased] – Ernährungsziele, Fastentimer und Supplements (2026-12-13)
+
+### Neu
+- Eigene Ziele für Trainings- und Ruhetage (Carb Cycling): Trainingstag ist ein geplanter Wochentag oder jeder Tag mit eingetragenem Training; das Tagebuch zeigt „Trainingstag“ bzw. „Ruhetag“ mit passendem Ziel. Coaches setzen die Ziele auch ohne Ernährungsplan in der Kundenakte
+- Adaptives Kalorienziel: einmal pro Woche ein Vorschlag aus eingetragener Zufuhr und Gewichtstrend (höchstens ±250 kcal je Woche, nie unter 1.200 kcal). Selbst-Tracker bestätigen selbst, bei Coach-Kunden bestätigt der Coach; nichts ändert sich ohne Bestätigung
+- Fastentimer mit Protokollen von 12:12 bis 24 h, eigener Dauer, Startzeit-Korrektur und Verlauf; laufendes Fasten auch im Tagebuch
+- Supplement-Plan nach Tageszeit und Wochentagen zum Abhaken; Coaches legen Einträge an und sehen die Einnahme der letzten 7 Tage
+
+## [Unreleased] – Suche, Profilbilder und Einführungstour (2026-12-12)
+
+### Neu
+- Globale Suche im Coach-Portal: „Suchen …“ im Menü, Lupe auf dem Smartphone oder Strg/⌘ + K. Findet Seiten, Kunden (auch per Kundennummer), Interessenten, Trainings- und Ernährungspläne, Übungen, Rezepte und Nachrichten; nur was man ohnehin sehen darf. In der Kunden-App: Seiten und Nachrichten
+- Profilbilder für Kunden: Coach lädt in der Kundenakte hoch, Kunden in ihren Einstellungen; quadratisch zugeschnitten, ohne Standortdaten, privat gespeichert; sichtbar in Kundenliste, Kundenakte, Suche und Menü der Kunden-App
+- Kurze Einführungstour beim ersten Login (Coach, Kunde, Selbst-Tracker): Menü, Suche, Benachrichtigungen, Hilfe und Startliste; überspringbar und in den Einstellungen erneut startbar
+
+## [Unreleased] – Texte passend zu Seitentiteln (2026-12-13)
+
+### Verbessert
+- Einleitungstexte auf Startseite, Funktionen, FAQ, Hilfe-Center, Ratgeber, Rechnern und Zielgruppenseiten greifen die Begriffe aus Seitentitel und Überschrift auf, in Deutsch, Englisch und Türkisch
+- Jede Hilfe-Anleitung nennt unter der Überschrift, für wen sie gedacht ist und wie viele Schritte sie hat
+- Die drei Rechner haben eigene Hinweistexte zur App statt eines gemeinsamen Textblocks
+
+## [Unreleased] – Suchmaschinen-Feinschliff nach Onpage-Analyse (2026-12-13)
+
+### Verbessert
+- Eigene Seitentitel und Beschreibungen für Impressum, Datenschutz, AGB, Nutzungsbedingungen, AVV und Registrierung; Titel und Beschreibungen ohne Abschneiden in Google (per Test geprüft)
+- Aussagekräftige Hauptüberschriften auf Funktionen, Preisen, FAQ, Hilfe-Center, Ratgeber und den Zielgruppenseiten
+- Zielgruppenseiten (Online-Coaches, Personal Trainer, Ernährungscoaches) mit ausführlichen Abschnitten, häufigen Fragen und Links zum Ratgeber, in Deutsch, Englisch und Türkisch
+- Hilfe-Anleitungen mit eindeutigen Seitentiteln; Registrierungs-Varianten zeigen Google nur noch eine Adresse
+- Vorschaubilder der Funktionsvideos mit Bildbeschreibung, Ratgeber-Karten mit aussagekräftigen Linktexten
+
+## [Unreleased] – Ratgeber und Suchmaschinen-Optimierung (2026-12-13)
+
+### Neu
+- Ratgeber unter /ratgeber mit vier Artikeln in Deutsch, Englisch und Türkisch: Online-Coaching starten, Coaching-Software auswählen, Kalorienbedarf berechnen, Check-ins im Online-Coaching (mit Inhaltsverzeichnis, häufigen Fragen und Links zu Rechnern und Funktionen); Link im Fußbereich und auf dem Kalorienrechner
+
+### Verbessert
+- Seitentitel und Beschreibungen für Google mit Suchbegriffen (Coaching-Software, Fitness-Coach-App), Überschrift der Startseite mit Suchbegriffen
+- Zusatzdaten für Google: Firma mit Logo, Website, App, Hilfe-Artikel und Ratgeber-Artikel mit Brotkrümelpfad und häufigen Fragen
+- Die Vercel-Adresse wird nicht mehr von Suchmaschinen aufgenommen; Sitemap mit Änderungsdatum und Ratgeber
+- Vorbereitung für den Umzug auf eine eigene Domain (dauerhafte Weiterleitung der alten Adresse)
+
+## [Unreleased] – Pakete direkt auf der Coach-Website buchen (2026-12-12)
+
+### Neu
+- „Jetzt buchen“ auf der Coach-Website: Interessenten wählen ein Paket, lesen den Vertragstext, geben ihre Daten ein und zahlen direkt über das eigene Stripe-Konto des Coaches – als Einmalzahlung oder Abo (monatlich, vierteljährlich, jährlich)
+- Nach der Zahlung entstehen Kunde, aktiver Vertrag, Zahlung und Einladung automatisch; die buchende Person richtet sofort ihr Konto ein und startet ins Onboarding, eine Bestätigungs-E-Mail enthält denselben Link
+- Coaches schalten die Online-Buchung je Paket frei („Auf der Website online buchbar“) und sehen alle Buchungen unter „Zahlungen“ → „Online-Buchungen“
+- Folgezahlungen von Abo-Paketen erscheinen automatisch unter Zahlungen; fehlgeschlagene Abbuchungen melden sich beim Team
+- Kündigen, Beenden oder Verlängern eines online gebuchten Vertrags stellt die Abbuchung in Stripe automatisch passend ein
+- Vor der Zahlung geprüft: freie Plätze im Paket, Kundenlimit des Tarifs, keine Doppelbuchung derselben Adresse
+
+## [Unreleased] – Funktionsseiten, Hilfe und Video zur Ernährung aktualisiert (2026-12-13)
+
+### Neu
+- Funktionsseite: neues Ernährungstagebuch (Lebensmitteldatenbank beim Tippen, Barcode-Scanner, Portionen, Wochenauswertung), Verbesserungen im Workout-Tracker, KI-Assistent für Check-ins (Business) und teilbare Fortschrittskarten; eigener Abschnitt für Selbst-Tracker mit Link zu den kostenlosen Rechnern
+- Startseite: neue Texte und neues Kurzvideo zur Ernährung (Tagebuch und Wochenauswertung) in Deutsch, Englisch und Türkisch
+- Hilfe-Center: neue Anleitungen „Barcode scannen“ und „Wochenauswertung Ernährung“, aktualisierte Screenshots und PDF-Anleitungen
+- Alle öffentlichen Hilfe-Anleitungen stehen jetzt in der Sitemap
+
+## [Unreleased] – Mahlzeitenfotos im Ernährungstagebuch (2026-12-12)
+
+### Neu
+- Kunden und Selbst-Tracker fotografieren ihren Teller direkt im Ernährungstagebuch (Kamera-Symbol an jeder Mahlzeit) oder wählen ein Bild aus der Mediathek; Notiz und Mahlzeit lassen sich nachträglich ändern
+- Coaches sehen die Fotos in der Kundenakte (Bereich Ernährung, eigene Seite „Mahlzeitenfotos“ mit den letzten 60 Tagen), kommentieren direkt am Foto, Kunden antworten; Fotos ohne Kommentar sind markiert
+- Benachrichtigungen ohne Inhalte: Coach höchstens einmal pro Kunde und Tag bei neuen Fotos, Kunde bei neuem Kommentar
+- Datenschutz: Fotos liegen privat (Abruf nur über kurzlebige Links), werden im Browser verkleinert und auf dem Server ohne Metadaten wie Aufnahmeort neu gespeichert; nur der Kunde selbst kann Fotos löschen
+- Hilfe-Center: zwei neue Anleitungen (Selbst-Tracker/Kunden und Coach) in Deutsch, Englisch und Türkisch
+
+## [Unreleased] – Vorlagen-Bibliothek für Coaches (2026-12-12)
+
+### Neu
+- Vorlagen-Bibliothek im Coach-Portal (Menü „Vorlagen-Bibliothek“, ab Professional): 8 fertige Trainingspläne (Ganzkörper Einsteiger im Studio und zuhause, Oberkörper/Unterkörper, Push/Pull/Beine, 4-Wochen-Kraftblock mit Entlastungswoche, Fettabbau-Zirkel mit Ausdauer, Unterkörper- und Po-Fokus, Mobilität und Rücken) und 4 Ernährungspläne (Fettabbau 1.800 kcal, Muskelaufbau 3.000 kcal mit Trainings- und Ruhetag, vegetarisch 2.000 kcal, mediterran 2.100 kcal)
+- Vorschau jedes Plans mit allen Tagen, Übungen, Sätzen und Pausen bzw. Mahlzeiten, Mengen und aus der Grunddatenbank berechneten Nährwerten
+- „Als Vorlage übernehmen“ legt den Plan mit einem Klick als veröffentlichte, frei bearbeitbare Vorlage an – sofort zuweisbar; Lebensmittel werden aus der Grunddatenbank übernommen und bei erneuter Übernahme wiederverwendet
+- „Aus Bibliothek starten“ auf den Seiten Training und Ernährung; der Onboarding-Schritt „Erstes Programm“ führt direkt in die Bibliothek
+- Alle Inhalte in Deutsch, Englisch und Türkisch; neuer Hilfe-Artikel „Vorlagen-Bibliothek“
+
+## [Unreleased] – Erfolge und Abzeichen (2026-12-12)
+
+### Neu
+- „Erfolge“ in der Kunden-App für Selbst-Tracker und betreute Kunden: 55 Abzeichen in 10 Bereichen – Trainings, Trainingswochen in Folge, Bestleistungen, bewegtes Gewicht, Gewohnheiten, Cardio-Einheiten und -Strecke, Check-ins, Tage im Ernährungstagebuch und Tagebuch-Serie
+- Fortschrittsbalken zum nächsten Abzeichen, Datum je erreichtem Abzeichen, „Neu“-Markierung
+- Hinweis auf der Startseite und eine Benachrichtigung, sobald neue Abzeichen erreicht sind
+- Kundenakte: Coaches sehen die zuletzt erreichten Abzeichen ihrer Kunden
+- Abzeichen bleiben dauerhaft; kein Körpergewicht, keine Gesundheitswerte, keine Rangliste
+- Hilfe-Artikel, Startseite, Funktionen und Funktionsvideo in Deutsch, Englisch und Türkisch
+- Sicherheit: Freischalten nur in der Datenbank aus den eigenen Einträgen, Migration `20261212006000_achievements.sql`, RLS-Tests
 
 ## [Unreleased] – Trainings-Tracking verbessert (2026-12-12)
 

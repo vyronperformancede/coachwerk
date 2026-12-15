@@ -2,12 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Download, Video } from "lucide-react";
 import { getT } from "@/i18n/server";
-import { formatDateTime } from "@/i18n/format";
+import { formatDateTime, formatMoney } from "@/i18n/format";
 import { requirePermission } from "@/server/auth";
 import { loadAppointment, loadHosts, loadOrgTz } from "@/server/calendar";
 import { Card, CardBody } from "@/components/ui/card";
 import { Badge } from "@/components/ui/feedback";
-import { AppointmentStatusControls } from "@/components/calendar/calendar-forms";
+import { AppointmentEditForm, AppointmentStatusControls } from "@/components/calendar/calendar-forms";
+import { utcToZonedInput } from "@/lib/calendar";
 import { timeRange } from "@/components/calendar/appointment-card";
 import { requestTime } from "@/lib/time";
 import { intlTag } from "@/i18n/config";
@@ -46,7 +47,17 @@ export default async function AppointmentPage({ params }: PageProps<"/app/kalend
           {a.description && <div className="sm:col-span-2"><dt className="text-fg-3">{t("calendar.detail.note")}</dt><dd className="whitespace-pre-wrap">{a.description}</dd></div>}
           {a.status === "cancelled" && a.cancelled_at && (
             <div className="sm:col-span-2"><dt className="text-fg-3">{t("calendar.detail.cancelledInfo", { date: formatDateTime(a.cancelled_at, locale, tz) })}</dt>
-              {a.cancel_reason && <dd>{t("calendar.detail.reasonLabel")}: {a.cancel_reason}</dd>}</div>
+              {a.cancel_reason && <dd>{t("calendar.detail.reasonLabel")}: {a.cancel_reason === "payment_timeout" ? t("bizTools.paidAppointments.timeoutReason") : a.cancel_reason}</dd>}</div>
+          )}
+          {a.payment_id && a.coaching_payments && (
+            <div className="sm:col-span-2"><dt className="text-fg-3">{t("bizTools.paidAppointments.paymentLabel")}</dt>
+              <dd className="flex flex-wrap items-center gap-2">
+                {formatMoney(a.coaching_payments.amount_cents, locale, a.coaching_payments.currency)}
+                <Badge tone={a.payment_hold_until ? "warning" : a.coaching_payments.status === "paid" ? "success" : "neutral"}>
+                  {a.payment_hold_until ? t("bizTools.paidAppointments.pending") : t(`payments.statuses.${a.coaching_payments.status}`)}
+                </Badge>
+                <Link href={`/app/zahlungen/${a.payment_id}`} className="text-gold hover:underline">{t("bizTools.paidAppointments.openPayment")}</Link>
+              </dd></div>
           )}
         </dl>
         <div className="flex flex-wrap gap-2 text-xs">
@@ -59,6 +70,13 @@ export default async function AppointmentPage({ params }: PageProps<"/app/kalend
           )}
           <a href={`/api/calendar/ics?id=${a.id}`} className="inline-flex items-center gap-1.5 text-gold hover:underline"><Download className="size-4" aria-hidden />{t("calendar.detail.ics")}</a>
         </div>
+        {a.status === "scheduled" && (
+          <AppointmentEditForm appt={{
+            id: a.id, title: a.title, kind: a.kind, start: utcToZonedInput(new Date(a.starts_at), tz),
+            duration: Math.max(5, Math.round((new Date(a.ends_at).getTime() - new Date(a.starts_at).getTime()) / 60000)),
+            location: a.location, locationDetail: a.location_detail ?? "", meetingUrl: a.meeting_url ?? "", description: a.description ?? "", hasClient: Boolean(a.client_id),
+          }} />
+        )}
         <AppointmentStatusControls id={a.id} status={a.status} inSeries={Boolean(a.series_id)} isPast={new Date(a.starts_at).getTime() < requestTime()} />
       </CardBody></Card>
     </div>

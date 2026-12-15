@@ -101,7 +101,10 @@ describe("Rechnungen", () => {
     await ownerA.client.from("organizations").update({ legal_name: "Zahlung A GmbH", address_line1: "Coachweg 2", postal_code: "54321", city: "Teststadt" }).eq("id", orgA);
     expect((await ownerA.client.rpc("issue_invoice", { p_payment: p1.id, p_recipient: recipient })).error?.message).toMatch(/tax_id_missing/);
     expect((await coachA.client.from("payment_settings").insert({ organization_id: orgA, tax_number: "12/345/67890" })).error).not.toBeNull();
-    expect((await ownerA.client.from("payment_settings").insert({ organization_id: orgA, tax_number: "12/345/67890", iban: "DE02120300000000202051", account_holder: "Zahlung A GmbH" })).error).toBeNull();
+    // Auch Kleinunternehmer brauchen Steuernummer oder USt-IdNr. (§ 14 Abs. 4 Nr. 2 UStG)
+    expect((await ownerA.client.from("payment_settings").insert({ organization_id: orgA, tax_mode: "small_business" })).error).toBeNull();
+    expect((await ownerA.client.rpc("issue_invoice", { p_payment: p1.id, p_recipient: recipient })).error?.message).toMatch(/tax_id_missing/);
+    expect((await ownerA.client.from("payment_settings").update({ tax_mode: "standard", tax_number: "12/345/67890", iban: "DE02120300000000202051", account_holder: "Zahlung A GmbH" }).eq("organization_id", orgA)).error).toBeNull();
     expect((await ownerA.client.rpc("issue_invoice", { p_payment: p1.id, p_recipient: { ...recipient, address: "" } })).error?.message).toMatch(/recipient_incomplete/);
     expect((await coachA.client.rpc("issue_invoice", { p_payment: p1.id, p_recipient: recipient })).error).not.toBeNull();
     const n1 = await ownerA.client.rpc("issue_invoice", { p_payment: p1.id, p_recipient: { ...recipient, evil: "x" } });
@@ -123,6 +126,29 @@ describe("Rechnungen", () => {
     expect((await clientA.client.from("payment_settings").select("iban").eq("organization_id", orgA)).data).toEqual([{ iban: "DE02120300000000202051" }]);
     expect((await ownerB.client.from("payment_settings").select("iban").eq("organization_id", orgA)).data).toEqual([]);
     expect((await coachA.client.from("payment_settings").update({ iban: "DE89370400440532013000" }).eq("organization_id", orgA).select("iban")).data ?? []).toEqual([]);
+  });
+});
+
+describe("Storno- und Korrekturbelege", () => {
+  it("Storno und Erstattung erzeugen eigene, unveränderliche Belege mit eigener Nummer", async () => {
+    const byNo = async (n: string) => (await admin().from("coaching_payments").select("id").eq("organization_id", orgA).eq("invoice_number", n).single()).data!.id;
+    const p1 = await byNo("RE-00001");
+    const p2 = await byNo("RE-00002");
+    expect((await ownerA.client.rpc("void_payment", { p_payment: p1 })).error).toBeNull();
+    expect((await ownerA.client.rpc("record_payment", { p_payment: p2, p_method: "bank_transfer" })).error).toBeNull();
+    expect((await ownerA.client.rpc("record_refund", { p_payment: p2, p_amount_cents: 2000 })).error).toBeNull();
+    const rows = (await clientA.client.from("invoice_corrections").select("kind, number, gross_cents, net_cents, tax_cents, document").eq("organization_id", orgA).order("number")).data!;
+    expect(rows.map((r) => [r.kind, r.number, r.gross_cents, r.net_cents, r.tax_cents])).toEqual([
+      ["cancellation", "RK-00001", 11900, 10000, 1900],
+      ["refund", "RK-00002", 2000, 1681, 319],
+    ]);
+    expect(rows[0].document).toMatchObject({ kind: "cancellation", number: "RK-00001", refersTo: { number: "RE-00001" }, grossCents: -11900, issuer: { name: "Zahlung A GmbH" } });
+    expect(rows[0].document).not.toHaveProperty("bank");
+    // Fremde sehen nichts; niemand legt Belege an oder setzt den Nummernkreis zurück
+    expect((await ownerB.client.from("invoice_corrections").select("id").eq("organization_id", orgA)).data).toEqual([]);
+    expect((await ownerA.client.from("invoice_corrections").insert({ organization_id: orgA, payment_id: p1, client_id: p1, kind: "refund", number: "X", gross_cents: 1, net_cents: 1, tax_cents: 0, currency: "EUR", document: {} })).error).not.toBeNull();
+    expect((await ownerA.client.from("invoice_corrections").update({ gross_cents: 1 }).eq("number", "RK-00001").select("id")).data ?? []).toEqual([]);
+    expect((await ownerA.client.from("payment_settings").update({ next_correction_number: 1 }).eq("organization_id", orgA)).error).not.toBeNull();
   });
 });
 

@@ -20,7 +20,7 @@ export default async function PublicLayout({ children }: { children: React.React
   const localeNames = Object.fromEntries(locales.map((l) => [l, t(`common.localeNames.${l}`)])) as Record<(typeof locales)[number], string>;
   const localeProps = { current: locale, label: t("site.nav.language"), names: localeNames };
   const footer = [
-    { title: t("site.nav.product"), links: [...main, { href: "/rechner", label: t("calculators.navLabel") }, { href: "/neuerungen", label: t("site.nav.changelog") }, { href: "/status", label: t("site.nav.status") }] },
+    { title: t("site.nav.product"), links: [...main, { href: "/rechner", label: t("calculators.navLabel") }, { href: "/ratgeber", label: t("site.nav.guides") }, { href: "/neuerungen", label: t("site.nav.changelog") }, { href: "/status", label: t("site.nav.status") }] },
     { title: t("site.nav.audiences"), links: [
       { href: "/fuer-online-coaches", label: t("site.audiences.onlineCoaches.title") },
       { href: "/fuer-personal-trainer", label: t("site.audiences.personalTrainers.title") },
@@ -55,7 +55,7 @@ export default async function PublicLayout({ children }: { children: React.React
         </div>
       </header>
       <PromoBanner />
-      <div className="flex-1">{children}</div>
+      <main id="inhalt" className="flex-1">{children}</main>
       <footer className="border-t border-line bg-bg-2">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-fg-2 sm:grid-cols-2 lg:grid-cols-5">
           <div>

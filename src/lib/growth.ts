@@ -23,7 +23,7 @@ export function stepHref(key: OnboardingStepKey): string {
   switch (key) {
     case "profile": return "/app/einstellungen#organisation";
     case "firstClient": return "/app/kunden/neu";
-    case "firstProgram": return "/app/training";
+    case "firstProgram": return "/app/vorlagen";
     case "checkins": return "/app/check-ins";
     case "workout": return "/kunde/training";
     case "measurement": return "/kunde/fortschritt";
@@ -73,6 +73,6 @@ export function trialReminderEmail(t: TranslateFn, i: TrialReminderInput): { sub
     parts.push(t("emails.trial.allDone"));
   }
   parts.push(t(i.stage === 3 ? "emails.trial.day3Plan" : "emails.trial.day6Plan", vars));
-  if (i.referral) parts.push(t("emails.trial.referralTip", { product: i.product, link: `${site}${base}/empfehlen` }));
+  if (i.referral) parts.push(t(i.kind === "personal" ? "emails.trial.referralTip" : "emails.trial.referralTipCoach", { product: i.product, link: `${site}${base}/empfehlen` }));
   return { subjectKey: "emails.trial.subject", body: parts.join("\n\n") };
 }

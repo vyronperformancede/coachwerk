@@ -52,3 +52,22 @@ describe("parseFlow", () => {
     expect(splitWait(5)).toEqual({ amount: 5, unit: "hours" });
   });
 });
+
+describe("Anzeigenamen der System-Automatisierungen", () => {
+  const t = ((k: string) => `T:${k}`) as never;
+  it("übersetzt unveränderte Standardnamen, eigene Namen bleiben", async () => {
+    const { automationDisplayName } = await import("./system-names");
+    expect(automationDisplayName({ name: "Geburtstagsgruß", trigger: "client_birthday", is_system: true }, t)).toBe("T:automations.systemNames.client_birthday");
+    expect(automationDisplayName({ name: "Mein Gruß", trigger: "client_birthday", is_system: true }, t)).toBe("Mein Gruß");
+    expect(automationDisplayName({ name: "Geburtstagsgruß", trigger: "client_birthday", is_system: false }, t)).toBe("Geburtstagsgruß");
+  });
+});
+
+describe("Standardnamen passen zur Datenbank-Vorlage", () => {
+  it("jeder Name steht so in der Seed-Funktion", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { SYSTEM_AUTOMATION_NAMES } = await import("./system-names");
+    const sql = readFileSync("supabase/migrations/20261213004500_birthday_anniversary.sql", "utf8");
+    for (const [trigger, name] of Object.entries(SYSTEM_AUTOMATION_NAMES)) expect(sql).toContain(`'${trigger}', '${name}'`);
+  });
+});

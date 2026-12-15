@@ -53,6 +53,14 @@ function promoRedirect(request: NextRequest): NextResponse | null {
   return res;
 }
 
+/** Eigene Produktionsdomain (NEXT_PUBLIC_SITE_URL); lokal (localhost) und ohne Konfiguration gilt jeder Host als eigen. */
+function isPrimaryHost(host: string | null): boolean {
+  const site = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!site || !host) return true;
+  const primary = new URL(site).host;
+  return host === primary || host.startsWith("localhost") || host.startsWith("127.0.0.1");
+}
+
 export async function proxy(request: NextRequest) {
   const promo = promoRedirect(request);
   if (promo) return promo;
@@ -61,6 +69,8 @@ export async function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);
+  // Pfad für Layouts (z. B. Kunden-App: Coach-Seiten im persönlichen Bereich eines Selbst-Trackers sperren)
+  requestHeaders.set("x-pathname", request.nextUrl.pathname);
 
   const next = () => NextResponse.next({ request: { headers: requestHeaders } });
   let response = next();
@@ -87,6 +97,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
   response.headers.set("Content-Security-Policy", csp);
+  // Vorschau-/Vercel-Adressen nicht indexieren: Inhalte sollen nur unter der eigenen Domain in Google erscheinen
+  if (!isPrimaryHost(request.headers.get("host"))) response.headers.set("X-Robots-Tag", "noindex, nofollow");
   if (isProtected || path.startsWith("/api")) {
     response.headers.set("Cache-Control", "private, no-store");
     response.headers.set("X-Robots-Tag", "noindex, nofollow");

@@ -1,4 +1,5 @@
 "use client";
+import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
@@ -13,8 +14,9 @@ import { decideAdjustmentAction, saveProgressionRuleAction } from "./actions";
 export function RuleForm({ clientId, rule }: { clientId: string; rule: ProgressionRule & { scope: string } }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(saveProgressionRuleAction, initialState);
+  const keep = useKeepForm(action, state);
   return (
-    <form action={action} className="space-y-3">
+    <form {...keep} className="space-y-3">
       <input type="hidden" name="clientId" value={clientId} />
       <FormError error={state.error} />
       {state.ok && state.message && <Alert tone="success">{t(state.message as MessageKey)}</Alert>}
@@ -47,9 +49,10 @@ export function AdjustmentForm(props: {
 }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(decideAdjustmentAction, initialState);
+  const keep = useKeepForm(action, state);
   if (state.ok && state.message) return <Alert tone="success">{t(state.message as MessageKey)}</Alert>;
   return (
-    <form action={action} className="space-y-3 rounded-lg border border-line p-3">
+    <form {...keep} className="space-y-3 rounded-lg border border-line p-3">
       {(["clientId", "workoutExerciseId", "kind", "method", "reason"] as const).map((k) => (
         <input key={k} type="hidden" name={k} value={props[k]} />
       ))}

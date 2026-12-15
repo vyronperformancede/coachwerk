@@ -1,6 +1,7 @@
 import "server-only";
 import type Stripe from "stripe";
 import { createServiceClient } from "@/lib/supabase/server";
+import { expireBookingSession, provisionFromSession, recordSubscriptionInvoice } from "@/server/package-booking";
 
 /**
  * Verarbeitung verifizierter Stripe-Connect-Events (Zahlungsebene B, Konten der Coaches).
@@ -47,9 +48,15 @@ export async function handleConnectEvent(event: Stripe.Event): Promise<{ status:
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {
         const s = event.data.object;
+        if (s.metadata?.package_booking_id) { result = await provisionFromSession(s, event.account); break; }
         if (s.payment_status !== "paid") break;
         const p = await paymentForAccount(db, event.account, { session: s.id });
-        if (!p || !["open", "failed"].includes(p.status) || s.amount_total !== p.amount_cents) break;
+        if (!p || s.amount_total !== p.amount_cents) break;
+        // Bezahlter Termin, dessen Reservierung schon abgelaufen ist (z. B. verzögerte Zahlart): trotzdem verbuchen –
+        // die Datenbank stellt den Termin wieder her oder weist das Team auf die nötige Erstattung hin.
+        const lateAppointment = p.status === "void"
+          && Boolean((await db.from("appointments").select("id").eq("payment_id", p.id).limit(1)).data?.length);
+        if (!["open", "failed"].includes(p.status) && !lateAppointment) break;
         await db.from("coaching_payments").update({
           status: "paid", method: "stripe", paid_at: new Date(event.created * 1000).toISOString(), stripe_payment_intent_id: idOf(s.payment_intent),
           checkout_url: null, checkout_expires_at: null,
@@ -59,6 +66,12 @@ export async function handleConnectEvent(event: Stripe.Event): Promise<{ status:
         break;
       }
       case "checkout.session.async_payment_failed": {
+        if (event.data.object.metadata?.package_booking_id) {
+          const { data } = await db.from("package_bookings").update({ status: "failed", error: "payment_failed" })
+            .eq("id", event.data.object.metadata.package_booking_id).eq("stripe_checkout_session_id", event.data.object.id).eq("status", "pending").select("id");
+          result = data?.length ? "processed" : "ignored";
+          break;
+        }
         const p = await paymentForAccount(db, event.account, { session: event.data.object.id });
         if (!p || p.status !== "open") break;
         await db.from("coaching_payments").update({ status: "failed", checkout_url: null, checkout_expires_at: null }).eq("id", p.id);
@@ -67,12 +80,19 @@ export async function handleConnectEvent(event: Stripe.Event): Promise<{ status:
         break;
       }
       case "checkout.session.expired": {
+        if (event.data.object.metadata?.package_booking_id) { result = await expireBookingSession(event.data.object, event.account); break; }
         const p = await paymentForAccount(db, event.account, { session: event.data.object.id });
         if (!p) break;
         await db.from("coaching_payments").update({ checkout_url: null, checkout_expires_at: null }).eq("id", p.id).eq("stripe_checkout_session_id", event.data.object.id);
         result = "processed";
         break;
       }
+      case "invoice.paid":
+        result = await recordSubscriptionInvoice(event.data.object, event.account, true);
+        break;
+      case "invoice.payment_failed":
+        result = await recordSubscriptionInvoice(event.data.object, event.account, false);
+        break;
       case "charge.refunded": {
         const c = event.data.object;
         const p = await paymentForAccount(db, event.account, { intent: idOf(c.payment_intent) ?? undefined });

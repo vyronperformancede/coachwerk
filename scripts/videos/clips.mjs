@@ -2,6 +2,8 @@
 // id = <weg>-<funktion>; die Funktion entspricht den Karten der Startseite (marketing.features / marketing.featuresSelf).
 import { existsSync, readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
+import { berlinDay, localizeNutrition, resetTodayBreakfast, seedNutrition, selfClient } from "../help/nutrition-demo.mjs";
+import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -38,16 +40,297 @@ async function passkeyDevice(page) {
   });
 }
 
+/** Diktat im Demo-Team auf „nur auf dem Gerät“ stellen (nur lokal). */
+async function prepareDictation() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await sb.from("organization_ai_settings").upsert({ organization_id: cfg.demoOrg, dictation_mode: "local" }, { onConflict: "organization_id" });
+}
+
+/**
+ * Simulierte Spracheingabe für das stumme Video: ersetzt die Spracherkennung des Browsers durch eine Attrappe,
+ * die einen festen Beispielsatz Wort für Wort „erkennt“. Läuft nur im Aufnahme-Browser.
+ */
+function fakeSpeech(locale) {
+  const TEXT = {
+    de: "Starke Woche, Lena! Deine Kniebeugen sehen sauber aus. Nächste Woche steigern wir um zweieinhalb Kilo.",
+    en: "Strong week, Lena! Your squats look clean. Next week we add two and a half kilos.",
+    tr: "Harika bir hafta, Lena! Squat tekniğin temiz görünüyor. Gelecek hafta iki buçuk kilo ekliyoruz.",
+  }[locale] ?? "";
+  class FakeRecognition {
+    static available() { return Promise.resolve("available"); }
+    static install() { return Promise.resolve(true); }
+    start() {
+      const words = TEXT.split(" "); let i = 0;
+      const ev = (t, fin) => { const r = [{ transcript: t }]; r.isFinal = fin; return { resultIndex: 0, results: [r] }; };
+      this.timer = setInterval(() => {
+        i++;
+        if (i <= words.length) this.onresult?.(ev(words.slice(0, i).join(" "), false));
+        else { clearInterval(this.timer); this.onresult?.(ev(TEXT, true)); setTimeout(() => this.onend?.(), 400); }
+      }, 230);
+    }
+    stop() { clearInterval(this.timer); this.onend?.(); }
+    abort() { this.stop(); }
+  }
+  // Datenschutzhinweis in jeder Sprache zeigen
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith("aio.dictation")) localStorage.removeItem(k); } catch {}
+  // Die App fragt die Erkennung auf dem Gerät nur in offiziellen Chrome-/Edge-Builds ab
+  Object.defineProperty(navigator, "userAgentData", { get: () => ({ brands: [{ brand: "Google Chrome", version: "158" }], mobile: false, platform: "Linux" }) });
+  window.SpeechRecognition = FakeRecognition;
+  window.webkitSpeechRecognition = FakeRecognition;
+}
+
+/** Demo-Website mit online buchbaren Paketen in der Sprache des Clips (nur lokal; Stripe-Konto ist ein Platzhalter). */
+const BOOKING_TEXTS = {
+  de: [["Online-Coaching Premium", "Individueller Trainings- und Ernährungsplan, wöchentlicher Check-in und Chat-Support.", ["Individueller Trainingsplan", "Ernährungsplan", "Wöchentlicher Check-in", "Chat-Support"]],
+       ["Technik-Check", "Videoanalyse von drei Übungen mit schriftlichem Feedback.", ["Videoanalyse", "Schriftliches Feedback"]],
+       "Stärker werden mit Plan", "Ich begleite dich online zu mehr Kraft und einer besseren Ernährung – mit klarem Plan und wöchentlichem Feedback."],
+  en: [["Online Coaching Premium", "Personal training and nutrition plan, weekly check-in and chat support.", ["Personal training plan", "Nutrition plan", "Weekly check-in", "Chat support"]],
+       ["Technique check", "Video analysis of three exercises with written feedback.", ["Video analysis", "Written feedback"]],
+       "Get stronger with a plan", "I coach you online to more strength and better nutrition – with a clear plan and weekly feedback."],
+  tr: [["Online Koçluk Premium", "Kişisel antrenman ve beslenme planı, haftalık check-in ve sohbet desteği.", ["Kişisel antrenman planı", "Beslenme planı", "Haftalık check-in", "Sohbet desteği"]],
+       ["Teknik kontrol", "Üç egzersizin video analizi ve yazılı geri bildirim.", ["Video analizi", "Yazılı geri bildirim"]],
+       "Planla güçlen", "Seni çevrimiçi olarak daha fazla güce ve daha iyi beslenmeye taşıyorum – net bir plan ve haftalık geri bildirimle."],
+};
+async function prepareBooking(locale = "de") {
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: org } = await sb.from("organizations").select("id").eq("slug", "demo-coaching").single();
+  const [p1, p2, headline, about] = BOOKING_TEXTS[locale] ?? BOOKING_TEXTS.de;
+  const ids = ["5eaea3ed-0000-4000-8000-00000000b001", "5eaea3ed-0000-4000-8000-00000000b002"];
+  await sb.from("organization_entitlement_overrides").upsert({ organization_id: org.id, extra_features: ["payments"] });
+  await sb.from("payment_accounts").upsert({ organization_id: org.id, stripe_account_id: "acct_DemoVideoLocal", charges_enabled: true, details_submitted: true });
+  await sb.from("coaching_packages").upsert([
+    { id: ids[0], organization_id: org.id, name: p1[0], description: p1[1], services: p1[2], price_cents: 14900, billing: "monthly", duration_months: 3, min_term_months: 3, notice_days: 30, auto_renew: false, online_booking: true },
+    { id: ids[1], organization_id: org.id, name: p2[0], description: p2[1], services: p2[2], price_cents: 4900, billing: "one_time", duration_months: null, min_term_months: 0, notice_days: 0, auto_renew: false, online_booking: true },
+  ]);
+  await sb.from("coach_sites").upsert({ organization_id: org.id, headline, about, package_ids: ids, imprint: "Demo Coaching\nMusterstraße 1\n10115 Berlin", published: true, formats: ["online"] });
+}
+
+/** Tagesform der letzten 13 Tage für den Selbst-Tracker (heute leer, damit der Clip antippt) – nur lokal. */
+const DAILY_PATTERN = [[4, 3, 4], [3, 3, 2], [4, 4, 4], [5, 4, 4], [3, 2, 3], [4, 3, 4], [4, 4, 5], [5, 5, 4], [3, 3, 3], [4, 4, 3], [4, 5, 4], [5, 4, 5], [4, 4, 4]];
+async function seedDaily(sb, clientId, orgId, pattern) {
+  const today = berlinDay();
+  await sb.from("daily_checks").delete().eq("client_id", clientId);
+  const rows = pattern.map(([mood, energy, sleep], i) => {
+    const d = new Date(`${today}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - (pattern.length - i));
+    return { organization_id: orgId, client_id: clientId, log_date: d.toISOString().slice(0, 10), mood, energy, sleep };
+  });
+  await sb.from("daily_checks").insert(rows);
+}
+async function prepareDaily() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  const { data: c } = await sb.from("clients").select("organization_id").eq("id", me.id).single();
+  await seedDaily(sb, me.id, c.organization_id, DAILY_PATTERN);
+}
+
+/** Kunden binden (Coach): Tagesform von Lena mit drei schlechten Tagen, veröffentlichte Erfolgsgeschichten in der Clip-Sprache – nur lokal. */
+const STORIES = {
+  de: ["Nach 12 Wochen schaffe ich zum ersten Mal Klimmzüge und gehe mit viel mehr Energie durch den Tag.", "Die wöchentlichen Check-ins halten mich dran. Ich trainiere jetzt regelmäßig und fühle mich deutlich fitter.", "Endlich ein Plan, der zu meinem Alltag passt – ohne Verbote und mit echtem Fortschritt."],
+  en: ["After 12 weeks I can do pull-ups for the first time and have much more energy during the day.", "The weekly check-ins keep me on track. I now train regularly and feel much fitter.", "Finally a plan that fits my everyday life – no bans and real progress."],
+  tr: ["12 hafta sonra ilk kez barfiks çekebiliyorum ve gün boyu çok daha enerjiğim.", "Haftalık check-in'ler beni motive ediyor. Artık düzenli antrenman yapıyorum ve kendimi çok daha fit hissediyorum.", "Sonunda günlük hayatıma uyan bir plan – yasaklar olmadan ve gerçek ilerlemeyle."],
+};
+export async function prepareLoyalty(locale = "de") {
+  await prepareBooking(locale);
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: org } = await sb.from("organizations").select("id").eq("slug", "demo-coaching").single();
+  const { data: clients } = await sb.from("clients").select("id, first_name, last_name, user_id").eq("organization_id", org.id).not("user_id", "is", null).order("first_name").limit(4);
+  const lena = clients.find((c) => c.first_name === "Lena") ?? clients[0];
+  await seedDaily(sb, lena.id, org.id, [[4, 4, 4], [4, 3, 4], [5, 4, 4], [4, 4, 3], [3, 3, 3], [4, 4, 4], [3, 3, 2], [4, 3, 3], [3, 3, 3], [2, 2, 2], [2, 3, 2], [1, 2, 2], [2, 2, 3], [2, 2, 2]].slice(1));
+  const others = clients.filter((c) => c.id !== lena.id).slice(0, 3);
+  const now = Date.now();
+  await sb.from("client_testimonials").delete().eq("organization_id", org.id);
+  await sb.from("client_testimonials").insert(others.map((c, i) => ({
+    organization_id: org.id, client_id: c.id, status: i < 2 ? "published" : "pending", body: STORIES[locale]?.[i] ?? STORIES.de[i],
+    name_mode: "first_initial", display_name: `${c.first_name} ${c.last_name?.[0] ?? ""}.`.replace(" .", ""),
+    consent_at: new Date(now - (i + 1) * 864e5).toISOString(), submitted_at: new Date(now - (i + 1) * 864e5).toISOString(),
+    requested_at: new Date(now - (i + 3) * 864e5).toISOString(), published_at: i < 2 ? new Date(now - i * 864e5).toISOString() : null,
+  })));
+  await sb.from("clients").update({ birth_date: "1994-06-18" }).eq("id", lena.id);
+}
+
+/** Ernährungstagebuch: Frühstück von heute leeren und Lebensmittelnamen auf die Aufnahmesprache umstellen (nur lokal). */
+async function resetNutrition(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  await resetTodayBreakfast(sb, me.id, berlinDay());
+  await localizeNutrition(sb, me.id, locale);
+}
+
+/** Kundin Lena (Plan vom Coach): einmalig eine Woche Tagebuch anlegen, Frühstück/Snack von heute leeren (nur lokal). */
+async function resetClientNutrition(locale) {
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const lena = await selfClient(sb, "kundin1@demo.coachwerk.invalid");
+  const { count } = await sb.from("nutrition_logs").select("id", { count: "exact", head: true }).eq("client_id", lena.id).lt("log_date", berlinDay());
+  if (!count) {
+    const uid = (await sb.from("clients").select("user_id").eq("id", lena.id).single()).data.user_id;
+    await seedNutrition(sb, { org: lena.organization_id, clientId: lena.id, userId: uid });
+  }
+  await resetTodayBreakfast(sb, lena.id, berlinDay());
+  await localizeNutrition(sb, lena.id, locale);
+}
+
+/** Abzeichen des Selbst-Trackers zurücksetzen: Beim Öffnen der Startseite werden sie neu freigeschaltet und als „Neu“ gezeigt (nur lokal). */
+async function resetAchievements() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const users = (await sb.auth.admin.listUsers()).data.users;
+  const uid = users.find((u) => u.email === cfg.self.email)?.id;
+  const client = (await sb.from("clients").select("id").eq("user_id", uid).single()).data;
+  await sb.from("client_achievements").delete().eq("client_id", client.id);
+}
+
+// ---- Trainings-Werkzeuge (Demo-Medien aus scripts/videos/demo-media.py) ----
+const svc = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const libId = async (sb, slug) => (await sb.from("exercises").select("id").is("organization_id", null).eq("slug", slug).single()).data.id;
+const DEMO_MEDIA = ".tmp/videos/demo";
+const TITLES = { de: "Unterkörper", en: "Lower body", tr: "Alt vücut" };
+
+/** Eigenes Übungsvideo + Alternativen der Demo-Organisation für die Kniebeuge; liefert die Startseite des Clips. */
+async function prepareExerciseVideo() {
+  const sb = svc();
+  const { data: org } = await sb.from("organizations").select("id").eq("slug", "demo-coaching").single();
+  const squat = await libId(sb, "back-squat");
+  const old = (await sb.from("exercise_media").select("id, storage_path").eq("organization_id", org.id).eq("exercise_id", squat).eq("kind", "video")).data ?? [];
+  if (old.length) {
+    await sb.storage.from("exercise-videos").remove(old.map((m) => m.storage_path));
+    await sb.from("exercise_media").delete().in("id", old.map((m) => m.id));
+  }
+  const body = readFileSync(`${DEMO_MEDIA}/kniebeuge.mp4`);
+  const id = crypto.randomUUID();
+  const path = `${org.id}/${squat}/${id}.mp4`;
+  await sb.storage.from("exercise-videos").upload(path, body, { contentType: "video/mp4" });
+  await sb.from("exercise_media").insert({ id, exercise_id: squat, organization_id: org.id, kind: "video", storage_path: path, mime_type: "video/mp4", size_bytes: body.length, status: "ready" });
+  await sb.from("exercise_alternatives").delete().eq("organization_id", org.id).eq("exercise_id", squat);
+  for (const alt of ["leg-press", "goblet-squat"]) {
+    await sb.from("exercise_alternatives").insert({ exercise_id: squat, alternative_id: await libId(sb, alt), organization_id: org.id });
+  }
+  return `/app/training/uebungen/${squat}`;
+}
+
+/** Laufendes Training des Selbst-Trackers (Kniebeuge + Bankdrücken) für den Werkzeug-Clip. */
+async function prepareSelfWorkout(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = svc();
+  const me = await selfClient(sb, cfg.self.email);
+  const sessionId = "5eaea3ed-0000-4000-8000-00000000c001";
+  await sb.from("workout_sessions").delete().eq("id", sessionId);
+  await sb.from("workout_sessions").insert({ id: sessionId, organization_id: me.organization_id, client_id: me.id, title: TITLES[locale] ?? TITLES.de, status: "in_progress" });
+  const rows = [];
+  for (const [order, slug, kg] of [[0, "back-squat", 62.5], [1, "bench-press", 47.5]]) {
+    const ex = (await sb.from("exercises").select("id, name_de").is("organization_id", null).eq("slug", slug).single()).data;
+    for (let i = 0; i < 3; i++) rows.push({ id: crypto.randomUUID(), session_id: sessionId, organization_id: me.organization_id, client_id: me.id,
+      exercise_id: ex.id, exercise_name: ex.name_de, exercise_order: order, set_index: i, weight_kg: kg, reps: 8 });
+  }
+  await sb.from("workout_sets").insert(rows);
+  return `/kunde/training/session?id=${sessionId}`;
+}
+
+/** Fortschrittsfotos des Selbst-Trackers leeren und ein Vorlagenfoto (Vorderansicht) anlegen. */
+async function preparePosePhoto() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = svc();
+  const me = await selfClient(sb, cfg.self.email);
+  const old = (await sb.from("progress_photos").select("file_id").eq("client_id", me.id)).data ?? [];
+  if (old.length) {
+    const files = (await sb.from("files").select("id, path").in("id", old.map((p) => p.file_id))).data ?? [];
+    await sb.storage.from("client-files").remove(files.map((f) => f.path));
+    await sb.from("files").delete().in("id", files.map((f) => f.id));
+  }
+  const body = readFileSync(`${DEMO_MEDIA}/pose-guide.jpg`);
+  const id = crypto.randomUUID();
+  const path = `${me.organization_id}/${me.id}/progress_photo/${id}.jpg`;
+  await sb.from("files").insert({ id, organization_id: me.organization_id, client_id: me.id, purpose: "progress_photo", path, mime_type: "image/jpeg", size_bytes: body.length, width: 720, height: 960 });
+  await sb.storage.from("client-files").upload(path, body, { contentType: "image/jpeg" });
+  await sb.from("files").update({ status: "ready" }).eq("id", id);
+  const taken = new Date(Date.now() - 28 * 86400_000).toISOString().slice(0, 10);
+  await sb.from("progress_photos").insert({ organization_id: me.organization_id, client_id: me.id, file_id: id, view: "front", taken_on: taken });
+  return "/kunde/fortschritt";
+}
+
+/** Ziele, Vorschlag, Fasten und Supplements frisch anlegen (Selbst-Trackerin bzw. Lena mit Coach), Namen in der Aufnahmesprache (nur lokal). */
+async function prepareNutritionGoals(locale, who = "self") {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  if (who === "self") {
+    const me = await selfClient(sb, cfg.self.email);
+    const full = (await sb.from("clients").select("id, organization_id, user_id").eq("id", me.id).single()).data;
+    await seedNutritionGoals(sb, { org: full.organization_id, clientId: full.id, userId: full.user_id, locale });
+    await localizeNutrition(sb, me.id, locale);
+  } else {
+    const lena = (await sb.from("clients").select("id, organization_id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
+    await seedNutritionGoals(sb, { org: lena.organization_id, clientId: lena.id, userId: null, byStaff: true, activeFast: false, kcal: 1900, suggested: 1800, locale });
+  }
+  await localizeSupplements(sb, locale);
+}
+
+/** Storno- und Korrekturbelege (nur lokal): zwei Forderungen für Lena mit Rechnung; eine storniert, eine bezahlt und teilweise erstattet. */
+const CORRECTION_TEXTS = { de: "Online-Coaching Premium – Dezember", en: "Online Coaching Premium – December", tr: "Online Koçluk Premium – Aralık" };
+async function prepareCorrections(locale = "de") {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const org = cfg.demoOrg;
+  await sb.from("organizations").update({ legal_name: "Demo Coaching", address_line1: "Musterstraße 1", postal_code: "10115", city: "Berlin" }).eq("id", org);
+  await sb.from("payment_settings").upsert({ organization_id: org, tax_mode: "small_business", tax_number: "12/345/67890", iban: "DE02120300000000202051", account_holder: "Demo Coaching", datev_consultant_number: 1001, datev_client_number: 1 }, { onConflict: "organization_id" });
+  const coach = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+  const login = await coach.auth.signInWithPassword({ email: "coach@demo.coachwerk.invalid", password: process.env.DEMO_PASSWORD });
+  if (login.error) throw new Error(`Anmeldung Coach: ${login.error.message}`);
+  const lena = (await sb.from("clients").select("id").eq("organization_id", org).eq("first_name", "Lena").single()).data;
+  const recipient = { name: "Lena Muster", address: "Beispielweg 5", postalCode: "80331", city: "München" };
+  const must = (r, what) => { if (r.error) throw new Error(`${what}: ${r.error.message}`); return r; };
+  const make = async () => {
+    const id = crypto.randomUUID();
+    must(await coach.from("coaching_payments").insert({ id, organization_id: org, client_id: lena.id, description: CORRECTION_TEXTS[locale] ?? CORRECTION_TEXTS.de, amount_cents: 14900 }), "Forderung");
+    must(await coach.rpc("issue_invoice", { p_payment: id, p_recipient: recipient }), "Rechnung");
+    return id;
+  };
+  const voided = await make();
+  must(await coach.rpc("void_payment", { p_payment: voided }), "Storno");
+  const refunded = await make();
+  must(await coach.rpc("record_payment", { p_payment: refunded, p_method: "bank_transfer" }), "Zahlung");
+  must(await coach.rpc("record_refund", { p_payment: refunded, p_amount_cents: 4900 }), "Erstattung");
+  return `/app/zahlungen/${refunded}`;
+}
+
+/** Termin mit Lena für morgen 10:00 (feste ID, nur lokal) – der Clip verschiebt ihn. */
+const DEMO_APPOINTMENT = "5eaea3ed-0000-4000-8000-00000000c001";
+const APPOINTMENT_TITLES = { de: "Check-in per Video", en: "Video check-in", tr: "Görüntülü check-in" };
+async function prepareAppointment(locale = "de") {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const lena = (await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
+  const host = (await sb.from("organization_members").select("user_id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single()).data;
+  const day = new Date(Date.now() + 86400_000).toISOString().slice(0, 10);
+  // 10:00 Berlin (Winterzeit, UTC+1)
+  const start = new Date(`${day}T09:00:00Z`);
+  await sb.from("appointments").delete().eq("id", DEMO_APPOINTMENT);
+  await sb.from("appointments").insert({ id: DEMO_APPOINTMENT, organization_id: cfg.demoOrg, title: APPOINTMENT_TITLES[locale] ?? APPOINTMENT_TITLES.de, kind: "checkin",
+    host_user_id: host.user_id, client_id: lena.id, starts_at: start.toISOString(), ends_at: new Date(start.getTime() + 30 * 60000).toISOString(), location: "video", created_by: host.user_id });
+}
+
 export const CLIPS = [
   // ---- Coaches (Desktop) ----
   { id: "coach-clients", feature: "clients", as: "coach", device: "desktop", start: "/app/kunden", steps: [
-    { hover: true, target: 'main a[href="/app/kunden/neu"]' }, { wait: 500 },
-    { tap: true, nav: true, from: "/app/kunden", target: 'main a[href="/app/kunden/{client}"]' }, { wait: 900 },
-    { scroll: 520, ms: 2200 }, { wait: 900 }, { scroll: -260, ms: 1400 },
+    { hover: true, target: 'main a[href="/app/kunden/neu"]' }, { wait: 400 },
+    // Globale Suche (Strg + K) mit Profilbildern
+    { tap: true, target: 'aside [data-testid="search-open"]' }, { wait: 400 },
+    { type: "Lena", target: '[data-testid="search-input"]' }, { wait: 1300 },
+    { tap: true, nav: true, from: "/app/kunden", target: '[data-testid="search-dialog"] a[data-group="clients"]' }, { wait: 900 },
+    { hover: true, target: 'main [data-testid="avatar-editor"]' }, { wait: 500 },
+    { scroll: 520, ms: 2200 }, { wait: 700 }, { scroll: -260, ms: 1400 },
   ] },
   { id: "coach-training", feature: "training", as: "coach", device: "desktop", start: "/app/training", steps: [
     { tap: true, nav: true, from: "/app/training", target: 'main a[href^="/app/training/"][href*="-"]' }, { wait: 900 },
     { scroll: 560, ms: 2400 }, { wait: 800 }, { scroll: 560, ms: 2400 },
+  ] },
+  { id: "coach-templates", feature: "templates", as: "coach", device: "desktop", start: "/app/vorlagen", steps: [
+    { hover: true, target: 'main a[href="/app/vorlagen/push-pull-beine-6-tage"]' }, { wait: 500 },
+    { tap: true, nav: true, from: "/app/vorlagen", target: 'main a[href="/app/vorlagen/oberkoerper-unterkoerper-4-tage"]' }, { wait: 900 },
+    { scroll: 480, ms: 2200 }, { wait: 600 }, { scroll: -480, ms: 1600 },
+    { tap: true, nav: true, from: "/app/vorlagen/oberkoerper-unterkoerper-4-tage", target: 'main button[type="submit"]' }, { wait: 1200 },
+    { scroll: 420, ms: 2000 },
   ] },
   { id: "coach-checkins", feature: "checkins", as: "coach", device: "desktop", start: "/app/check-ins", steps: [
     { hover: true, target: 'main a[href="/app/check-ins?f=submitted"]' }, { wait: 300 },
@@ -60,14 +343,100 @@ export const CLIPS = [
     { tap: true, target: 'main a[href*="metric=steps"]' }, { wait: 1400 },
     { scroll: 400, ms: 1800 },
   ] },
-  { id: "coach-nutrition", feature: "nutrition", as: "coach", device: "desktop", start: "/app/ernaehrung", steps: [
-    { tap: true, nav: true, from: "/app/ernaehrung", target: 'main a[href^="/app/ernaehrung/"][href*="-"]' }, { wait: 900 },
-    { scroll: 520, ms: 2200 }, { wait: 800 }, { scroll: 520, ms: 2200 },
+  // Neues Tagebuch aus Sicht der Kundin mit Plan vom Coach: Trainingstag-Ziel, Suche beim Tippen, Ein-Tipp-Plus, Wochenauswertung
+  { id: "coach-nutrition", feature: "nutrition", as: "client", device: "mobile", start: "/kunde/ernaehrung", prepare: resetClientNutrition, steps: [
+    { wait: 700 }, { scroll: 330, ms: 1500 }, { wait: 600 },
+    { tap: true, target: '[data-testid="slot-breakfast"] button:has(.lucide-plus)' }, { wait: 700 },
+    { type: { de: "Haferfl", en: "oat fl", tr: "yulaf" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
+    { tap: true, target: '[data-testid="slot-breakfast"] button:has(.lucide-plus)' }, { wait: 700 },
+    { type: { de: "Banane", en: "banana", tr: "yumurta" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
+    { scroll: 360, ms: 1600 }, { wait: 700 },
+    { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main a[href^="/kunde/ernaehrung/woche"]' }, { wait: 900 },
+    { scroll: 560, ms: 2400 }, { wait: 500 }, { scroll: 420, ms: 1800 },
+  ] },
+  { id: "coach-mealPhotos", feature: "mealPhotos", as: "coach", device: "desktop", start: "/app/kunden/{client}", steps: [
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href="/app/kunden/{client}/mahlzeitenfotos"]' }, { wait: 1200 },
+    { scroll: 420, ms: 2200 }, { wait: 900 },
+    { hover: true, target: 'main textarea[name="body"]' }, { wait: 600 }, { scroll: 420, ms: 2000 },
+  ] },
+  { id: "coach-nutritionGoals", feature: "nutritionGoals", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: (l) => prepareNutritionGoals(l, "coach"), steps: [
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href="/app/kunden/{client}/ernaehrungsziele"]' }, { wait: 1200 },
+    { hover: true, target: 'main [data-testid="target-accept"]' }, { wait: 900 },
+    { tap: true, target: 'main [data-testid="target-accept"]' }, { wait: 1500 },
+    { scroll: 420, ms: 2000 }, { wait: 700 }, { scroll: 420, ms: 2000 }, { wait: 600 },
+  ] },
+  { id: "coach-booking", feature: "booking", as: "coach", device: "desktop", start: "/coach/demo-coaching", prepare: prepareBooking, steps: [
+    { scroll: 420, ms: 1800 }, { wait: 500 },
+    { hover: true, target: 'main a[href^="/coach/demo-coaching/buchen/"]' }, { wait: 400 },
+    { tap: true, nav: true, from: "/coach/demo-coaching", target: 'main a[href^="/coach/demo-coaching/buchen/"]' }, { wait: 900 },
+    { tap: true, target: "main details summary" }, { wait: 900 },
+    { scroll: 520, ms: 2200 }, { wait: 600 }, { scroll: 600, ms: 2400 },
+  ] },
+  { id: "coach-invoiceExport", feature: "invoiceExport", as: "coach", device: "desktop", start: prepareCorrections, steps: [
+    { scrollTo: '[data-testid="corrections"]', ms: 2000 }, { wait: 700 },
+    { tap: true, target: '[data-testid="corrections"] a' }, { wait: 1800 },
+    { scroll: 420, ms: 2200 }, { wait: 900 }, { scroll: -420, ms: 1400 },
+    { go: "/app/zahlungen/export" }, { wait: 400 },
+    { hover: true, target: 'main input[type="month"]' }, { wait: 500 },
+    { hover: true, target: 'main a[href*="format=datev"]' }, { wait: 700 },
+    { scroll: 480, ms: 2200 }, { wait: 900 },
+  ] },
+  { id: "coach-dictation", feature: "dictation", as: "coach", device: "desktop", start: "/app/check-ins/{checkin}", prepare: prepareDictation, init: fakeSpeech, steps: [
+    { scroll: 520, ms: 2000 }, { wait: 400 },
+    { hover: true, target: 'main textarea' }, { wait: 300 },
+    { tap: true, target: { role: "button", name: /Diktieren|Dictate|Dikte/ } }, { wait: 1400 },
+    { tap: true, target: { role: "button", name: /Verstanden|Understood|Anladım/ } }, { wait: 5600 },
+    { hover: true, target: 'main textarea' }, { wait: 1200 },
   ] },
   { id: "coach-privacy", feature: "privacy", as: "coach", device: "desktop", start: "/app/datenschutz", steps: [
     { scroll: 400, ms: 2000 }, { wait: 600 },
     { tap: true, nav: true, from: "/app/datenschutz", target: 'aside a[href="/app/team"]' }, { wait: 900 },
     { scroll: 400, ms: 2000 },
+  ] },
+  { id: "coach-communication", feature: "communication", as: "coach", device: "desktop", start: "/app/nachrichten", prepare: prepareAppointment, steps: [
+    { hover: true, target: 'a[href="/app/nachrichten/rundnachrichten"]' }, { wait: 300 },
+    { tap: true, nav: true, from: "/app/nachrichten", target: 'a[href="/app/nachrichten/rundnachrichten"]' }, { wait: 800 },
+    { hover: true, target: 'main select[name="audience"]' }, { wait: 500 },
+    { scroll: 480, ms: 2000 }, { wait: 700 },
+    { go: "/app/community/{space}" }, { wait: 500 },
+    { scroll: 620, ms: 2600 }, { wait: 900 }, { scroll: 560, ms: 2200 },
+    // Termin verschieben: Kunde wird automatisch benachrichtigt
+    { go: "/app/kalender/5eaea3ed-0000-4000-8000-00000000c001" }, { wait: 600 },
+    { tap: true, target: '[data-testid="appointment-edit"]' }, { wait: 700 },
+    { hover: true, target: '[data-testid="appointment-edit-form"] input[name="start"]' },
+    { eval: () => { const el = document.querySelector('[data-testid="appointment-edit-form"] input[name="start"]'); el.value = el.value.slice(0, 11) + "15:00"; el.dispatchEvent(new Event("input", { bubbles: true })); } }, { wait: 900 },
+    { tap: true, target: '[data-testid="appointment-edit-form"] button[type="submit"]' }, { wait: 2200 },
+  ] },
+  { id: "coach-loyalty", feature: "loyalty", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareLoyalty, steps: [
+    { wait: 600 },
+    { scrollTo: '[data-testid="daily-check-history"]', ms: 2400 }, { wait: 2200 },
+    { go: "/app/website" }, { wait: 400 },
+    { scrollTo: '[data-testid="site-testimonials"]', ms: 2600 }, { wait: 1200 },
+    { hover: true, target: '[data-testid="site-testimonials"] button' }, { wait: 900 },
+    { go: "/coach/demo-coaching" }, { wait: 400 },
+    { scrollTo: '[data-testid="site-stories"]', ms: 2600 }, { wait: 2200 },
+    { go: "/app/automatisierungen" }, { wait: 400 },
+    { scroll: 520, ms: 2200 }, { wait: 1500 },
+  ] },
+  // Menü: Gruppen aufklappen, „?“ zeigt die Kurzerklärung, Reihenfolge in den Einstellungen
+  { id: "coach-menu", feature: "menu", as: "coach", device: "desktop", start: "/app", steps: [
+    { eval: () => localStorage.removeItem("cw-nav-groups") }, { go: "/app" }, { wait: 900 },
+    { tap: true, target: '[data-nav-group="coaching"] > button' }, { wait: 700 },
+    { hover: true, target: 'li:has(> div > a[href="/app/vorlagen"])' }, { wait: 500 },
+    { tap: true, target: '[aria-controls="nav-help--app-vorlagen"]' }, { wait: 2600 },
+    { tap: true, target: '[data-nav-group="sales"] > button' }, { wait: 700 },
+    { hover: true, target: 'li:has(> div > a[href="/app/vertraege"])' }, { wait: 500 },
+    { tap: true, target: '[aria-controls="nav-help--app-vertraege"]' }, { wait: 2600 },
+    { go: "/app/einstellungen" }, { wait: 400 },
+    { scrollTo: '[data-testid="nav-order"]', ms: 2200 }, { wait: 1800 },
+  ] },
+  { id: "coach-exerciseVideos", feature: "exerciseVideos", as: "coach", device: "desktop", start: prepareExerciseVideo, steps: [
+    { scroll: 760, ms: 2400 }, { wait: 400 },
+    { tap: true, target: '[data-testid="exercise-video-manager"] video' }, { wait: 3200 },
+    { scroll: 420, ms: 1800 }, { wait: 400 },
+    { hover: true, target: '[data-testid="exercise-alternatives"] li' }, { wait: 900 },
   ] },
   // ---- Selbst-Tracker (Smartphone) ----
   { id: "self-training", feature: "training", as: "self", device: "mobile", start: "/kunde/training", steps: [
@@ -86,11 +455,79 @@ export const CLIPS = [
     { tap: true, target: 'main button[aria-pressed="false"]' }, { wait: 1200 },
     { scroll: 300, ms: 1600 },
   ] },
-  { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", steps: [
-    { scroll: 420, ms: 1800 }, { wait: 400 },
-    { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
-    { tap: true, target: 'main button:has-text("+250 ml")' }, { wait: 1000 },
-    { scroll: -420, ms: 1800 },
+  { id: "self-achievements", feature: "achievements", as: "self", device: "mobile", start: "/kunde", prepare: resetAchievements, steps: [
+    { wait: 700 },
+    { tap: true, nav: true, from: "/kunde", target: 'main a[href="/kunde/erfolge"]' }, { wait: 1200 },
+    { scroll: 420, ms: 2000 }, { wait: 600 }, { scroll: 520, ms: 2200 }, { wait: 500 },
+  ] },
+  // Tagesform: drei Tipps auf der Startseite, dann der Verlauf unter Fortschritt
+  { id: "self-dailyCheck", feature: "dailyCheck", as: "self", device: "mobile", start: "/kunde", prepare: prepareDaily, steps: [
+    { wait: 600 },
+    { scrollTo: '[data-testid="daily-check"]', ms: 1600 }, { wait: 500 },
+    { tap: true, target: '[data-testid="daily-mood-4"]' }, { wait: 450 },
+    { tap: true, target: '[data-testid="daily-energy-5"]' }, { wait: 450 },
+    { tap: true, target: '[data-testid="daily-sleep-3"]' }, { wait: 1300 },
+    { go: "/kunde/fortschritt" }, { wait: 300 },
+    { scrollTo: '[data-testid="daily-check-history"]', ms: 2600 }, { wait: 2600 },
+  ] },
+  // Jahresrückblick: Hinweis auf der Startseite, Werte wählen, Vorschau der Story-Karte
+  { id: "self-yearReview", feature: "yearReview", as: "self", device: "mobile", start: "/kunde", steps: [
+    { wait: 700 },
+    { tap: true, nav: true, from: "/kunde", target: '[data-testid="year-review-teaser"]' }, { wait: 1000 },
+    { scroll: 380, ms: 1400 },
+    { tap: true, target: '[data-testid="share-stat-workouts"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-volume_kg"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-records"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-active_days"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-stat-top_exercise"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="share-name"]' }, { wait: 1200 },
+    { scroll: 1250, ms: 2600 }, { wait: 2400 },
+  ] },
+  // Neues Tagebuch: Plus am Frühstück, Suche beim Tippen (Grunddatenbank), Ein-Tipp-Plus, dann Wochenauswertung
+  { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: resetNutrition, steps: [
+    { wait: 700 },
+    { tap: true, target: '[data-testid="slot-breakfast"] button:has(.lucide-plus)' }, { wait: 700 },
+    { type: { de: "Haferfl", en: "oat fl", tr: "yulaf" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
+    { tap: true, target: '[data-testid="slot-breakfast"] button:has(.lucide-plus)' }, { wait: 700 },
+    { type: { de: "Banane", en: "banana", tr: "yumurta" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
+    { scroll: 360, ms: 1600 }, { wait: 700 },
+    { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main a[href^="/kunde/ernaehrung/woche"]' }, { wait: 900 },
+    { scroll: 560, ms: 2400 }, { wait: 500 }, { scroll: 420, ms: 1800 },
+  ] },
+  { id: "self-mealPhotos", feature: "mealPhotos", as: "self", device: "mobile", start: "/kunde/ernaehrung", steps: [
+    { scroll: 360, ms: 1600 }, { wait: 500 },
+    { hover: true, target: 'main [data-testid="slot-lunch"] button:has(svg.lucide-camera)' }, { wait: 500 },
+    { tap: true, target: 'main [data-testid="slot-lunch"] [data-testid="meal-photo-strip"] button' }, { wait: 2600 },
+    { tap: true, target: 'dialog[open] button[aria-label]:has(svg.lucide-x)' }, { wait: 800 },
+  ] },
+  { id: "self-trainingTools", feature: "trainingTools", as: "self", device: "mobile", start: prepareSelfWorkout, steps: [
+    { eval: "localStorage.setItem('cw-interval-timer', JSON.stringify({ config: { mode: 'tabata', rounds: 8, intervalSec: 60, durationSec: 240, workSec: 20, restSec: 10, prepareSec: 3 }, sound: false }))" },
+    { wait: 600 },
+    { tap: true, target: '[data-testid="exercise-0"] [data-testid="plates-open"]' }, { wait: 1800 },
+    { tap: true, target: 'dialog[open] [data-testid="plates-use"]' }, { wait: 700 },
+    { tap: true, target: '[data-testid="exercise-1"] [data-testid="swap-open"]' }, { wait: 1800 },
+    { tap: true, target: 'dialog[open] [data-testid="swap-sheet"] ul button' }, { wait: 1000 },
+    { tap: true, target: '[data-testid="tracker-timer"]' }, { wait: 900 },
+    { tap: true, target: 'dialog[open] [data-testid="timer-start"]' }, { wait: 7500 },
+  ] },
+  { id: "self-photos", feature: "photos", as: "self", device: "mobile", start: preparePosePhoto, camera: true, steps: [
+    { scroll: 520, ms: 1800 }, { wait: 400 },
+    { tap: true, target: 'main [data-testid="pose-open"]' }, { wait: 2600 },
+    { tap: true, target: 'dialog[open] [data-testid="pose-capture"]' }, { wait: 5800 },
+    { tap: true, target: 'dialog[open] [data-testid="pose-save"]' }, { wait: 2400 },
+    { scroll: 360, ms: 1600 },
+  ] },
+  // Tagebuch mit Vorschlag und Ruhetag-Ziel → Vorschlag übernehmen → Fastentimer → Supplements abhaken
+  { id: "self-nutritionGoals", feature: "nutritionGoals", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: (l) => prepareNutritionGoals(l, "self"), steps: [
+    { wait: 900 },
+    { tap: true, target: 'main [data-testid="target-accept"]' }, { wait: 1500 },
+    { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main a[href="/kunde/ernaehrung/fasten"]' }, { wait: 2600 },
+    { scroll: 380, ms: 1600 }, { wait: 500 },
+    { go: "/kunde/ernaehrung/supplements" }, { wait: 700 },
+    { tap: true, target: 'main [data-testid="supplement-checklist"] button[aria-checked="false"]' }, { wait: 900 },
+    { tap: true, target: 'main [data-testid="supplement-checklist"] button[aria-checked="false"]' }, { wait: 1200 },
   ] },
   { id: "self-passkey", feature: "passkey", as: "self", device: "mobile", start: "/kunde/einstellungen", prepare: resetPasskeys, setup: passkeyDevice, steps: [
     { run: async (page) => { await page.evaluate(() => { const el = document.getElementById("passkeys"); scrollTo({ top: el.getBoundingClientRect().top + scrollY - 80, behavior: "smooth" }); }); await new Promise((r) => setTimeout(r, 1400)); } },

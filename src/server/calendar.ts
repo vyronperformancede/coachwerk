@@ -6,7 +6,7 @@ export type AppointmentKind = Database["public"]["Enums"]["appointment_kind"];
 export type AppointmentStatus = Database["public"]["Enums"]["appointment_status"];
 export type AppointmentLocation = Database["public"]["Enums"]["appointment_location"];
 
-const APPT_FIELDS = "id, type_id, kind, title, description, host_user_id, client_id, starts_at, ends_at, location, location_detail, meeting_url, status, series_id, booked_by_client, cancel_reason, cancelled_at, created_at, updated_at, clients(first_name, last_name)";
+const APPT_FIELDS = "id, type_id, kind, title, description, host_user_id, client_id, starts_at, ends_at, location, location_detail, meeting_url, status, series_id, booked_by_client, cancel_reason, cancelled_at, created_at, updated_at, payment_id, payment_hold_until, clients(first_name, last_name), coaching_payments(status, amount_cents, currency)";
 
 export async function loadAppointmentsBetween(fromIso: string, toIso: string, opts: { hostId?: string; clientId?: string; includeCancelled?: boolean } = {}) {
   const supabase = await createClient();

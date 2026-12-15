@@ -10,6 +10,8 @@ import type { FileKind } from "@/lib/files/sniff";
 const RULES: Record<string, { who: "client" | "staff" | "member"; permission?: string; allow: FileKind[] }> = {
   checkin_image: { who: "client", allow: ["image"] },
   progress_photo: { who: "client", allow: ["image"] },
+  // Mahlzeitenfoto im Ernährungstagebuch (Verknüpfung mit Tag/Mahlzeit danach per Server Action)
+  meal_photo: { who: "client", allow: ["image"] },
   checkin_file: { who: "client", allow: ["image", "pdf"] },
   checkin_feedback_audio: { who: "staff", permission: "checkins.manage", allow: ["audio"] },
   checkin_feedback_video: { who: "staff", permission: "checkins.manage", allow: ["video"] },
@@ -20,11 +22,17 @@ const RULES: Record<string, { who: "client" | "staff" | "member"; permission?: s
   message_video: { who: "member", allow: ["video"] },
   // Dokumentenbibliothek: ersetzt die aktuelle Datei des Eintrags (neue Version)
   library_file: { who: "staff", permission: "library.manage", allow: ["pdf", "image", "audio", "video"] },
+  // Profilbild: Team (Kundenakte bearbeiten) bzw. der Kunde selbst; ersetzt das bisherige Bild
+  client_avatar: { who: "staff", permission: "clients.manage", allow: ["image"] },
+  own_avatar: { who: "client", allow: ["image"] },
 };
 const PURPOSE: Record<string, FilePurpose> = {
-  checkin_image: "checkin", progress_photo: "progress_photo", checkin_file: "checkin", checkin_feedback_audio: "checkin_feedback", checkin_feedback_video: "checkin_feedback",
+  checkin_image: "checkin", progress_photo: "progress_photo", meal_photo: "meal_photo", checkin_file: "checkin", checkin_feedback_audio: "checkin_feedback", checkin_feedback_video: "checkin_feedback",
   message_image: "message", message_file: "message", message_audio: "message", message_video: "message", library_file: "document",
+  client_avatar: "avatar", own_avatar: "avatar",
 };
+/** Kantenlänge der quadratisch zugeschnittenen Profilbilder */
+const AVATAR_EDGE = 512;
 
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
@@ -87,9 +95,19 @@ export async function POST(request: NextRequest) {
   }
   if (!clientId) return json({ error: "errors.forbidden" }, 403);
 
+  const avatar = PURPOSE[parsed.data.scope] === "avatar";
   const result = await storeClientFile({
     supabase, userId: auth.user.id, organizationId: membership.organizationId, clientId,
-    purpose: PURPOSE[parsed.data.scope], file, allow: rule.allow,
+    purpose: PURPOSE[parsed.data.scope], file, allow: rule.allow, square: avatar ? AVATAR_EDGE : undefined,
   });
+  if (avatar && result.ok) {
+    // Verknüpfen (prüft Berechtigung erneut in der Datenbank); das bisherige Bild wird danach entfernt
+    const linked = await supabase.rpc("set_client_avatar", { p_client: clientId, p_file: result.id });
+    if (linked.error) {
+      await deleteOwnFile(supabase, result.id);
+      return json({ error: "errors.forbidden" }, 403);
+    }
+    if (linked.data) await deleteOwnFile(supabase, linked.data);
+  }
   return result.ok ? json({ id: result.id, mime: result.mime }) : json({ error: result.error }, 400);
 }

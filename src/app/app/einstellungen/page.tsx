@@ -1,9 +1,11 @@
+import { NotInDemo } from "@/components/demo/not-in-demo";
 import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile, requireStaff } from "@/server/auth";
 import { ConsentList } from "@/components/privacy/consent-list";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
+import { TourRestartButton } from "@/components/layout/tour-restart";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/button";
 import { loadCoachNav, loadDefaultCoachNav } from "@/server/coach-nav";
@@ -16,6 +18,8 @@ import { Badge } from "@/components/ui/feedback";
 import { MfaPanel, OnboardingFormSettings, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { DictationSettingsForm } from "@/components/dictation/dictation-settings-form";
+import { loadDictationMode } from "@/server/dictation";
 
 export const generateMetadata = () => pageMetadata("settings");
 
@@ -25,7 +29,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
   const profile = await getProfile();
   const { t } = await getT();
   const [nav, navDefaults] = await Promise.all([loadCoachNav(), loadDefaultCoachNav()]);
-  const toEntry = (i: (typeof nav)[number]): NavOrderEntry => ({ href: i.href, label: i.label, icon: i.icon, locked: Boolean(i.locked) });
+  const toEntry = (i: (typeof nav)[number]): NavOrderEntry => ({ href: i.href, label: i.label, icon: i.icon, locked: Boolean(i.locked), group: i.group });
   const supabase = await createClient();
   const passkeyEnabled = (await supabase.rpc("passkey_login_enabled")).data === true;
   const { data: org } = permissions.has("organization.manage")
@@ -56,6 +60,9 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
         <CardBody>
           <ProfileForm initial={{ full_name: profile?.full_name ?? "", locale: profile?.locale ?? "de", theme: profile?.theme ?? "dark", unit_system: profile?.unit_system ?? "metric" }} />
         </CardBody>
+      </Card>
+      <Card id="tour">
+        <CardHeader title={t("workspace.tour.restartTitle")} description={t("workspace.tour.restartText")} action={<TourRestartButton home="/app" />} />
       </Card>
       <Card id="menue">
         <CardHeader title={t("settings.navOrder.title")} description={t("settings.navOrder.description")} />
@@ -110,14 +117,20 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
           </CardBody>
         </Card>
       )}
+      {org && (
+        <Card id="diktat">
+          <CardHeader title={t("bizTools.dictation.settingsTitle")} description={t("bizTools.dictation.settingsText")} />
+          <CardBody><DictationSettingsForm mode={await loadDictationMode(membership.organizationId)} /></CardBody>
+        </Card>
+      )}
       <Card>
         <CardHeader title={t("auth.mfa.title")} />
-        <CardBody><MfaPanel /></CardBody>
+        <CardBody><NotInDemo><MfaPanel /></NotInDemo></CardBody>
       </Card>
       {passkeyEnabled && (
         <Card id="passkeys">
           <CardHeader title={t("auth.passkey.title")} />
-          <CardBody><PasskeyPanel /></CardBody>
+          <CardBody><NotInDemo><PasskeyPanel /></NotInDemo></CardBody>
         </Card>
       )}
       <Card>

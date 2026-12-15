@@ -2,6 +2,15 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { coachWithOrg, login, service } from "./fixtures";
 
+/** Menügruppe aufklappen (wiederholt, falls die Seite noch nicht hydriert ist). */
+async function openGroup(nav: Locator, name: string) {
+  const btn = nav.getByRole("button", { name: new RegExp(`^${name}`) });
+  await expect(async () => {
+    if ((await btn.getAttribute("aria-expanded")) !== "true") await btn.click();
+    await expect(btn).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+  }).toPass();
+}
+
 const orderHrefs = (card: Locator) => card.locator("li").evaluateAll((els) => els.map((e) => e.getAttribute("data-href")));
 const navLabels = async (nav: Locator) =>
   (await nav.locator("li").allInnerTexts()).map((s) => s.split("\n")[0].trim()).filter(Boolean);
@@ -27,7 +36,9 @@ test("Coach sortiert die Menüpunkte in den Einstellungen (inkl. gesperrter Modu
   // Gesperrtes Modul ist sortierbar und als gesperrt gekennzeichnet
   await expect(card.locator('[data-href="/app/ernaehrung"]')).toBeVisible();
 
-  // „Ernährung“ (gesperrt) ganz nach oben, „Dashboard“ eine Position nach unten
+  // Abschnitte wie im Menü; verschoben wird innerhalb eines Abschnitts
+  await expect(card.locator('[data-section="coaching"] li').first()).toHaveAttribute("data-href", "/app/training");
+  // „Ernährung“ (gesperrt) an den Anfang der Gruppe Coaching, „Dashboard“ eine Position nach unten
   const nutritionUp = card.getByRole("button", { name: "Ernährung nach oben" });
   while (await nutritionUp.isEnabled()) await nutritionUp.click();
   await card.getByRole("button", { name: "Dashboard nach unten" }).click();
@@ -44,15 +55,25 @@ test("Coach sortiert die Menüpunkte in den Einstellungen (inkl. gesperrter Modu
   await expect(section.getByText("Standardreihenfolge wiederhergestellt.")).toBeVisible();
   expect((await orderHrefs(card)).slice(0, 2)).toEqual(["/app", "/app/kunden"]);
   await expect(section.getByRole("button", { name: "Standard wiederherstellen" })).toHaveCount(0);
-  // Erneut sortieren und speichern
+  // Erneut sortieren und speichern, dazu die Gruppe „Verwaltung“ ganz nach oben
   while (await nutritionUp.isEnabled()) await nutritionUp.click();
   await card.getByRole("button", { name: "Dashboard nach unten" }).click();
+  const adminUp = card.getByRole("button", { name: "Gruppe Verwaltung nach oben" });
+  while (await adminUp.isEnabled()) await adminUp.click();
+  expect(await card.locator("section").evaluateAll((els) => els.map((e) => e.getAttribute("data-section")))).toEqual(
+    ["main", "admin", "coaching", "content", "sales", "insights", "footer"]);
   await section.getByRole("button", { name: "Speichern", exact: true }).click();
   await expect(section.getByText("Änderungen gespeichert.")).toBeVisible();
 
   await page.goto("/app");
   let nav = await openNav(page, mobile);
-  expect((await navLabels(nav)).slice(0, 3)).toEqual(["Ernährung", "Kunden", "Dashboard"]);
+  expect((await navLabels(nav)).slice(0, 2)).toEqual(["Kunden", "Dashboard"]);
+  await openGroup(nav, "Coaching");
+  // Gruppenreihenfolge im Menü
+  expect(await nav.locator("[data-nav-group]").evaluateAll((els) => els.map((e) => e.getAttribute("data-nav-group")))).toEqual(
+    ["admin", "coaching", "content", "sales", "insights"]);
+  const coaching = nav.locator('[data-nav-group="coaching"] ul');
+  expect((await navLabels(coaching)).slice(0, 2)).toEqual(["Ernährung", "Training"]);
   // Sperre bleibt bestehen
   await expect(nav.getByRole("button", { name: /^Ernährung – Gesperrt/ })).toBeVisible();
 
@@ -63,6 +84,39 @@ test("Coach sortiert die Menüpunkte in den Einstellungen (inkl. gesperrter Modu
   await page.goto("/app");
   nav = await openNav(page, mobile);
   expect((await navLabels(nav)).slice(0, 2)).toEqual(["Dashboard", "Kunden"]);
+  expect(await nav.locator("[data-nav-group]").first().getAttribute("data-nav-group")).toBe("coaching");
+});
+
+/** Coach-Menü: Gruppen klappen auf, „?“ zeigt eine Kurzerklärung mit Link ins Hilfe-Center. */
+test("Coach-Menü: Gruppen und Kurzerklärung per Fragezeichen", async ({ page }, info) => {
+  test.setTimeout(120_000);
+  const mobile = info.project.name === "mobile";
+  const { coach } = await coachWithOrg("nav-help");
+  await login(page, coach.email, coach.password);
+  await page.goto("/app/vorlagen");
+  const nav = await openNav(page, mobile);
+  // Gruppe der aktuellen Seite ist offen, andere sind zu
+  await expect(nav.getByRole("button", { name: /^Coaching/ })).toHaveAttribute("aria-expanded", "true");
+  await expect(nav.getByRole("button", { name: /^Verwaltung/ })).toHaveAttribute("aria-expanded", "false");
+  await expect(nav.getByRole("link", { name: "Team" })).toHaveCount(0);
+  await openGroup(nav, "Verwaltung");
+  await expect(nav.getByRole("link", { name: "Team" })).toBeVisible();
+
+  const help = nav.getByRole("button", { name: "Was ist „Vorlagen-Bibliothek“?" });
+  await help.click();
+  await expect(help).toHaveAttribute("aria-expanded", "true");
+  const note = nav.getByRole("note");
+  await expect(note).toContainText("Fertige Trainings- und Ernährungspläne");
+  await expect(note.getByRole("link", { name: "Mehr in der Hilfe" })).toHaveAttribute("href", "/hilfe/coach/vorlagen-bibliothek");
+  const a11y = await new AxeBuilder({ page }).include('nav[aria-label="Hauptnavigation"]').analyze();
+  expect(a11y.violations).toEqual([]);
+  // Kein seitliches Scrollen im Menü
+  expect(await nav.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+  // Geöffnete Gruppen merkt sich das Gerät
+  await page.goto("/app");
+  const again = await openNav(page, mobile);
+  await expect(again.getByRole("button", { name: /^Verwaltung/ })).toHaveAttribute("aria-expanded", "true");
 });
 
 /** Ernährungsplan: Klick auf ein Lebensmittel öffnet direkt die Mengeneingabe (Menge + Einheit). */

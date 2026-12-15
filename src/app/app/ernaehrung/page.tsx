@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Apple, BookOpen, Salad } from "lucide-react";
+import { Apple, BookOpen, LibraryBig, Salad } from "lucide-react";
+import { loadEntitlements } from "@/server/billing";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -15,7 +16,7 @@ export const generateMetadata = () => pageMetadata("nutrition");
 const TABS = ["plans", "templates", "clients"] as const;
 
 export default async function NutritionPage({ searchParams }: PageProps<"/app/ernaehrung">) {
-  const { permissions } = await requireStaff();
+  const { permissions, membership } = await requireStaff();
   const { t, locale } = await getT();
   const sp = await searchParams;
   const tab = TABS.includes(sp.tab as (typeof TABS)[number]) ? (sp.tab as (typeof TABS)[number]) : "plans";
@@ -29,6 +30,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/app/er
   else req = req.eq("is_template", false).is("client_id", null);
   const { data: plans } = await req.order("updated_at", { ascending: false }).limit(200);
   const canManage = permissions.has("nutrition.manage");
+  const hasLibrary = canManage && Boolean((await loadEntitlements(membership.organizationId))?.features.includes("templates"));
   const label = { plans: t("nutrition.plans"), templates: t("nutrition.templates"), clients: t("nutrition.clientPlans") };
 
   return (
@@ -38,6 +40,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/app/er
         description={t("nutrition.subtitle")}
         actions={
           <>
+            {hasLibrary && <ButtonLink href="/app/vorlagen?tab=nutrition" variant="secondary"><LibraryBig className="size-4" aria-hidden />{t("templateLibrary.startFromLibrary")}</ButtonLink>}
             <ButtonLink href="/app/ernaehrung/lebensmittel" variant="secondary"><Apple className="size-4" aria-hidden />{t("nutrition.foods")}</ButtonLink>
             <ButtonLink href="/app/ernaehrung/rezepte" variant="secondary"><BookOpen className="size-4" aria-hidden />{t("nutrition.recipes")}</ButtonLink>
           </>
@@ -54,7 +57,8 @@ export default async function NutritionPage({ searchParams }: PageProps<"/app/er
       </nav>
       {canManage && tab !== "clients" && <NewNutritionPlanForm template={tab === "templates"} />}
       {!plans?.length ? (
-        <EmptyState icon={<Salad className="size-6" aria-hidden />} title={t("nutrition.emptyPlans")} text={t("nutrition.emptyPlansText")} />
+        <EmptyState icon={<Salad className="size-6" aria-hidden />} title={t("nutrition.emptyPlans")} text={t("nutrition.emptyPlansText")}
+          action={hasLibrary && tab !== "clients" ? <ButtonLink href="/app/vorlagen?tab=nutrition"><LibraryBig className="size-4" aria-hidden />{t("templateLibrary.startFromLibrary")}</ButtonLink> : undefined} />
       ) : (
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {plans.map((p) => {
