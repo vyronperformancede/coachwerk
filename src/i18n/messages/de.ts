@@ -3386,7 +3386,7 @@ export const de = {
       templates: { title: "Vorlagen-Bibliothek", text: "Fertige Trainings- und Ernährungspläne mit einem Klick übernehmen und sofort mit dem ersten Kunden starten." },
       exerciseVideos: { title: "Eigene Übungsvideos und Alternativen", text: "Lade deine Technik-Videos hoch und lege Ausweich-Übungen fest. Kunden sehen das Video direkt im Training und tauschen mit einem Tipp, wenn ein Gerät belegt ist." },
       running: { title: "Lauftraining bis Marathon", text: "Laufpläne für 5 km, 10 km, Halbmarathon und Marathon mit Zieltempos. Du siehst Läufe mit Pace und Puls, Wochenkilometer, Bestzeiten und GPX-Strecken auf der Karte." },
-      circuits: { title: "Zirkeltraining mit AMRAP und EMOM", text: "Übungen im Plan zum Zirkel zusammenfassen – klassisch, AMRAP oder EMOM. Kunden werden Runde für Runde geführt, du siehst geschaffte Runden und Rundenzeiten in der Kundenakte." },
+      circuits: { title: "Zirkel, AMRAP und EMOM", text: "Übungen im Plan zum Zirkel zusammenfassen. Kunden werden Runde für Runde geführt, du siehst Runden und Rundenzeiten." },
       checkins: { title: "Check-ins", text: "Eigene Formulare, Erinnerungen und strukturiertes Feedback." },
       progress: { title: "Fortschritt", text: "Messwerte, Fortschrittsbilder und Verläufe – privat gespeichert." },
       nutrition: { title: "Ernährung", text: "Makro-Ziele, Mahlzeitenpläne und ein Tagebuch mit Lebensmitteldatenbank, Barcode-Scanner, Wochenauswertung und Mahlzeitenfotos." },

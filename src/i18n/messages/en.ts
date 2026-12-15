@@ -2937,7 +2937,7 @@ export const en: Messages = {
       templates: { title: "Template library", text: "Copy ready-made training and nutrition plans with one click and start with your first client right away." },
       exerciseVideos: { title: "Your own exercise videos and alternatives", text: "Upload your technique videos and set fallback exercises. Clients see the video right in their workout and swap with one tap when a machine is taken." },
       running: { title: "Running up to the marathon", text: "Running plans for 5K, 10K, half marathon and marathon with target paces. See runs with pace and heart rate, weekly distance, personal bests and GPX routes on the map." },
-      circuits: { title: "Circuit training with AMRAP and EMOM", text: "Group exercises in the plan into a circuit – classic, AMRAP or EMOM. Clients are guided round by round, and you see completed rounds and round times in the client file." },
+      circuits: { title: "Circuits, AMRAP and EMOM", text: "Group exercises in the plan into a circuit. Clients are guided round by round, you see rounds and round times." },
       clients: { title: "Client management", text: "Profiles with photo, status, goals, notes and tasks. One search finds clients, plans and messages instantly." },
       training: { title: "Training plans", text: "Programs with weeks, days and exercises, versioning and a template library with ready-made plans to start right away." },
       checkins: { title: "Check-ins", text: "Custom forms, reminders and structured feedback." },

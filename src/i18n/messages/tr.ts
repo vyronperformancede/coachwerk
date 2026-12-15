@@ -2941,7 +2941,7 @@ export const tr: Messages = {
       templates: { title: "Şablon kütüphanesi", text: "Hazır antrenman ve beslenme planlarını tek tıkla kopyala ve ilk danışanınla hemen başla." },
       exerciseVideos: { title: "Kendi egzersiz videoların ve alternatifler", text: "Teknik videolarını yükle ve yedek egzersizleri belirle. Danışanlar videoyu doğrudan antrenmanda görür, alet doluysa tek dokunuşla değiştirir." },
       running: { title: "Maratona kadar koşu", text: "5 km, 10 km, yarı maraton ve maraton için hedef tempolu koşu planları. Tempo ve nabızlı koşuları, haftalık kilometreyi, kişisel rekorları ve haritada GPX rotalarını gör." },
-      circuits: { title: "AMRAP ve EMOM ile devre antrenmanı", text: "Plandaki egzersizleri devrede topla – klasik, AMRAP veya EMOM. Danışanlar tur tur yönlendirilir; tamamlanan turları ve tur sürelerini danışan dosyasında görürsün." },
+      circuits: { title: "Devre, AMRAP ve EMOM", text: "Plandaki egzersizleri devrede topla. Danışanlar tur tur yönlendirilir, turları ve tur sürelerini görürsün." },
       clients: { title: "Danışan yönetimi", text: "Fotoğraflı profiller, durum, hedefler, notlar ve görevler. Tek bir arama danışanları, planları ve mesajları anında bulur." },
       training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, sürümleme ve hemen başlamak için hazır planlar içeren şablon kütüphanesi." },
       checkins: { title: "Check-in'ler", text: "Özel formlar, hatırlatmalar ve yapılandırılmış geri bildirim." },

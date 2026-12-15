@@ -128,7 +128,7 @@ export default async function ClientTrainingPage() {
                 <div className="min-w-0">
                   <p className="text-sm font-medium [overflow-wrap:anywhere]">{p.day.name[locale]}</p>
                   <p className="text-xs text-fg-3">
-                    {c ? `${t(`circuit.modes.${c.mode}`)} · ${circuitSummary(t as never, c, p.day.exercises.length)}` : ""} · {t("circuit.presets.minutes", { minutes })}
+                    {c ? `${c.mode === "circuit" ? `${t("circuit.modes.circuit")} · ` : ""}${circuitSummary(t as never, c, p.day.exercises.length)} · ` : ""}{t("circuit.presets.minutes", { minutes })}
                   </p>
                 </div>
                 <Link href={`/kunde/training/session?preset=${encodeURIComponent(p.id)}`} className={buttonClasses("secondary", "sm")}>
