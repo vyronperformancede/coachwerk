@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { berlinDay, localizeNutrition, resetTodayBreakfast, seedNutrition, selfClient } from "../help/nutrition-demo.mjs";
 import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
+import { seedRunning } from "../help/running-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -15,6 +16,22 @@ async function resetHabits() {
   const uid = users.find((u) => u.email === cfg.self.email)?.id;
   const client = (await sb.from("clients").select("id").eq("user_id", uid).single()).data;
   await sb.from("habit_logs").delete().eq("client_id", client.id).eq("log_date", new Date().toISOString().slice(0, 10));
+}
+
+/** Lauftraining: Halbmarathon-Plan und Läufe neu anlegen (Selbst-Trackerin bzw. Lena mit Plan vom Coach), Wettkampfname je Sprache. */
+async function prepareRunning(locale, who) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  let client;
+  let planBy = null;
+  if (who === "self") {
+    const uid = (await sb.auth.admin.listUsers({ perPage: 1000 })).data.users.find((u) => u.email === cfg.self.email)?.id;
+    client = (await sb.from("clients").select("id, organization_id, user_id").eq("user_id", uid).single()).data;
+  } else {
+    client = (await sb.from("clients").select("id, organization_id, user_id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
+    planBy = (await sb.from("organization_members").select("user_id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single()).data.user_id;
+  }
+  await seedRunning(sb, { org: client.organization_id, clientId: client.id, userId: client.user_id, planBy: planBy ?? client.user_id, locale });
 }
 
 /** Passkeys des Selbst-Trackers entfernen, damit jede Sprache mit leerer Liste beginnt (nur lokal). */
@@ -438,6 +455,13 @@ export const CLIPS = [
     { scroll: 420, ms: 1800 }, { wait: 400 },
     { hover: true, target: '[data-testid="exercise-alternatives"] li' }, { wait: 900 },
   ] },
+  // Kundenakte → Lauftraining (Plan vom Coach, Wochenkilometer, Bestzeiten) → GPX-Lauf mit Karte und Splits
+  { id: "coach-running", feature: "running", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: (l) => prepareRunning(l, "coach"), steps: [
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href="/app/kunden/{client}/laufen"]' }, { wait: 1800 },
+    { scroll: 520, ms: 2200 }, { wait: 700 }, { scroll: 520, ms: 2200 }, { wait: 500 },
+    { tap: true, nav: true, from: "/app/kunden/{client}/laufen", target: 'main [data-testid="run-list"] li:has(svg.lucide-map-pin) a' }, { wait: 3000 },
+    { scroll: 560, ms: 2200 }, { wait: 800 }, { scroll: 520, ms: 2000 }, { wait: 600 },
+  ] },
   // ---- Selbst-Tracker (Smartphone) ----
   { id: "self-training", feature: "training", as: "self", device: "mobile", start: "/kunde/training", steps: [
     { scroll: 240, ms: 1400 }, { wait: 300 },
@@ -511,6 +535,15 @@ export const CLIPS = [
     { tap: true, target: 'dialog[open] [data-testid="swap-sheet"] ul button' }, { wait: 1000 },
     { tap: true, target: '[data-testid="tracker-timer"]' }, { wait: 900 },
     { tap: true, target: 'dialog[open] [data-testid="timer-start"]' }, { wait: 7500 },
+  ] },
+  // Übersicht mit Planwoche → GPX-Datei wählen (Karte erscheint) → speichern → Karte, Höhenprofil, Splits
+  { id: "self-running", feature: "running", as: "self", device: "mobile", start: "/kunde/laufen", prepare: (l) => prepareRunning(l, "self"), steps: [
+    { wait: 900 }, { scroll: 420, ms: 2000 }, { wait: 600 },
+    { go: "/kunde/laufen/neu?gpx=1" }, { wait: 700 },
+    { run: async (page) => { await page.getByTestId("gpx-input").setInputFiles("tests/fixtures/lauf-beispiel.gpx"); await page.getByTestId("run-map").waitFor(); await new Promise((r) => setTimeout(r, 2200)); } },
+    { scroll: 560, ms: 2000 }, { wait: 400 },
+    { tap: true, nav: true, from: "/kunde/laufen/neu", target: 'main [data-testid="run-log-form"] button[type="submit"]' }, { wait: 2600 },
+    { scroll: 460, ms: 2000 }, { wait: 700 }, { scroll: 520, ms: 2000 }, { wait: 600 },
   ] },
   { id: "self-photos", feature: "photos", as: "self", device: "mobile", start: preparePosePhoto, camera: true, steps: [
     { scroll: 520, ms: 1800 }, { wait: 400 },

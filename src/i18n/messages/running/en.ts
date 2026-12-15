@@ -136,9 +136,9 @@ export const enRunning: typeof deRunning = {
     today: "Today",
     log: "Log",
     viewRun: "View run",
-    paces: "Your target paces",
-    pacesGoal: "Calculated from your goal time {time}.",
-    pacesPrediction: "Calculated from your prediction {time} – enter a goal time to fix it.",
+    paces: "Target paces",
+    pacesGoal: "Calculated from the goal time {time}.",
+    pacesPrediction: "Calculated from the prediction {time} – a goal time in the plan fixes them.",
     pacesNone: "Enter a goal time or run at least 3 km, then we'll show you the right paces.",
     effort: {
       easy: "easy – you can hold a conversation",

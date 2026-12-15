@@ -134,9 +134,9 @@ export const deRunning = {
     today: "Heute",
     log: "Eintragen",
     viewRun: "Lauf ansehen",
-    paces: "Deine Zieltempos",
-    pacesGoal: "Berechnet aus deiner Zielzeit {time}.",
-    pacesPrediction: "Berechnet aus deiner Prognose {time} – trag eine Zielzeit ein, um sie festzulegen.",
+    paces: "Zieltempos",
+    pacesGoal: "Berechnet aus der Zielzeit {time}.",
+    pacesPrediction: "Berechnet aus der Prognose {time} – mit einer Zielzeit im Plan werden sie fest.",
     pacesNone: "Trag eine Zielzeit ein oder lauf einen Lauf ab 3 km, dann zeigen wir dir die passenden Tempos.",
     effort: {
       easy: "locker – du kannst dich dabei unterhalten",

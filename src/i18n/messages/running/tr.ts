@@ -136,9 +136,9 @@ export const trRunning: typeof deRunning = {
     today: "Bugün",
     log: "Ekle",
     viewRun: "Koşuyu gör",
-    paces: "Hedef temponlar",
-    pacesGoal: "Hedef sürenden ({time}) hesaplandı.",
-    pacesPrediction: "Tahmininden ({time}) hesaplandı – sabitlemek için bir hedef süre gir.",
+    paces: "Hedef tempolar",
+    pacesGoal: "Hedef süreden ({time}) hesaplandı.",
+    pacesPrediction: "Tahminden ({time}) hesaplandı – planda hedef süre olursa sabitlenir.",
     pacesNone: "Hedef süre gir veya en az 3 km koş, sana uygun tempoları gösterelim.",
     effort: {
       easy: "hafif – konuşabilirsin",
