@@ -21,7 +21,8 @@ FONTS = "/usr/share/fonts/opentype/inter"
 LOGO = os.path.join(ROOT, "assets/brand/ai1/ci-logo-2048-transparent.png")
 GOLD = (207, 174, 90); WHITE = (245, 245, 245); GREY = (178, 178, 178); BG = (8, 8, 8)
 CLAIM = "ONE BRAND. ONE VISION. ONE SYSTEM."
-LINK_IN_BIO = {"de": "Link in Bio", "en": "Link in bio", "tr": "Link biyografide"}
+# Domain ist live: Reels enden mit der URL statt „Link in Bio“ (Wunsch 15.12.2026).
+CTA_URL = os.environ.get("CTA_URL", "a-i-1.de")
 
 args = {a.split("=")[0][2:]: a.split("=", 1)[1] for a in sys.argv[1:] if "=" in a}
 LOCALES = args.get("locales", "de,en,tr").split(",")
@@ -148,7 +149,7 @@ def render(locale, clip, fmt, out, web=False):
         de = ImageDraw.Draw(end); yy = ly + lg.height + 80
         de.text((W // 2, yy), CLAIM, font=font("Bold", 34), fill=GOLD, anchor="ma")
         yy = block(end, W // 2, yy + 110, trial, font("Bold", 46), WHITE, 900, 1.25, "ma")
-        de.text((W // 2, yy + 70), LINK_IN_BIO[locale], font=font("Medium", 36), fill=GREY, anchor="ma")
+        de.text((W // 2, yy + 70), CTA_URL, font=font("Medium", 36), fill=GREY, anchor="ma")
         end.convert("RGB").save(base + "-end.png")
         inputs += ["-loop", "1", "-framerate", "30", "-t", "3", "-i", base + "-end.png"]
         fc = fc.replace(",format=yuv420p", ",format=yuv420p,settb=AVTB,fps=30[v0]")
