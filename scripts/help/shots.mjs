@@ -15,6 +15,7 @@ import sharp from "sharp";
 import { createClient } from "@supabase/supabase-js";
 import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
+import { localizeRunning, seedRunning } from "./running-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -44,7 +45,16 @@ const nplan = (await admin.from("nutrition_plans").select("id").eq("organization
 const jana = await selfClient(admin, cfg.self.email);
 const space = (await admin.from("community_spaces").select("id").eq("organization_id", demoOrg).eq("name", "Alle Kunden").maybeSingle()).data;
 const squat = (await admin.from("exercises").select("id").is("organization_id", null).eq("slug", "back-squat").single()).data;
-const fill = (p) => p.replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+// Lauftraining: Halbmarathon-Plan + Läufe (Jana selbst, Lena vom Coach), falls noch nicht vorhanden
+const coachUserId = (await admin.from("organization_members").select("user_id").eq("organization_id", demoOrg).eq("role", "owner").limit(1).single()).data.user_id;
+for (const [c, planBy] of [[jana, null], [lena, coachUserId]]) {
+  const row = (await admin.from("clients").select("id, organization_id, user_id").eq("id", c.id).single()).data;
+  if (!(await admin.from("running_plans").select("id").eq("client_id", row.id).maybeSingle()).data) {
+    await seedRunning(admin, { org: row.organization_id, clientId: row.id, userId: row.user_id, planBy: planBy ?? row.user_id });
+  }
+}
+const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
+const fill = (p) => p.replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -101,6 +111,7 @@ if (!pdfOnly) {
       await setLocale(ctx, locale);
       await localizeNutrition(admin, jana.id, locale);
       await localizeSupplements(admin, locale);
+      await localizeRunning(admin, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)

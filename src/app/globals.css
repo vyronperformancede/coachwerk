@@ -143,3 +143,12 @@ dialog {
   :root { --cw-bg: #fff; --cw-surface: #fff; --cw-text: #000; --cw-text-2: #333; --cw-border: #ccc; }
   .no-print { display: none !important; }
 }
+
+/* Laufstrecken-Karte (Leaflet/OpenStreetMap): im dunklen Design abgedunkelte Kacheln */
+.cw-run-map .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%) grayscale(25%); }
+:root[data-theme="light"] .cw-run-map .leaflet-tile-pane { filter: none; }
+.cw-run-map .leaflet-control-attribution { background: rgb(8 8 8 / 0.7); color: #a0a0a0; font-size: 10px; }
+.cw-run-map .leaflet-control-attribution a { color: var(--cw-accent); }
+:root[data-theme="light"] .cw-run-map .leaflet-control-attribution { background: rgb(255 255 255 / 0.8); color: #444; }
+.cw-run-map .leaflet-bar a { background: #161616; color: #f5f5f5; border-color: #292929; }
+:root[data-theme="light"] .cw-run-map .leaflet-bar a { background: #fff; color: #111; border-color: #ddd; }

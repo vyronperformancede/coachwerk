@@ -138,6 +138,39 @@ export const helpDe: HelpTexts = {
         "Der Bildschirm bleibt an, solange der Timer läuft. Signaltöne kannst du mit dem Lautsprecher-Symbol ausschalten.",
       ],
     },
+    "laufplan": {
+      title: "Laufplan: 5 km bis Marathon",
+      summary: "Wähle dein Ziel und deine Trainingstage – der Plan steigert sich Woche für Woche bis zum Wettkampftag.",
+      steps: [
+        "Öffne „Laufen“ im Menü (oder unter „Training“ auf „Lauftraining“) und tippe auf „Laufplan starten“.",
+        "Wähle dein Ziel – 5 km (8 Wochen), 10 km (10), Halbmarathon (12) oder Marathon (16) – und deine Stufe.",
+        "Trag den Wettkampftag ein. Der Plan rechnet von diesem Tag rückwärts, mit Entlastungswochen und Tapering vor dem Rennen.",
+        "Wähle 3 bis 5 Trainingstage und den Tag für den langen Lauf. Optional: Zielzeit, dann bekommst du passende Tempos pro Einheit.",
+        "Auf der Übersicht siehst du die aktuelle Woche mit lockeren Läufen, Tempoläufen, Intervallen und dem langen Lauf. Tippe bei einer Einheit auf „Eintragen“, wenn du sie gelaufen bist.",
+        "Darunter stehen Wochenkilometer der letzten 12 Wochen, deine Bestzeiten (1 km bis Marathon) und eine Wettkampfprognose.",
+      ],
+      tips: [
+        "Ohne Zielzeit berechnen wir die Tempos aus deiner Prognose, sobald du einen Lauf ab 3 km eingetragen hast.",
+        "Wenn du betreut wirst, kann auch dein Coach den Plan anlegen oder anpassen.",
+        "Die Pläne sind allgemeine Vorlagen. Steigere dich nur, wenn du dich gesund fühlst.",
+      ],
+    },
+    "lauf-gpx-import": {
+      title: "Lauf eintragen und GPX importieren",
+      summary: "Trag Läufe von Hand ein oder lade eine GPX-Datei aus Strava, Garmin oder deiner Uhr – mit Karte, Höhenprofil und Kilometer-Splits.",
+      steps: [
+        "Öffne „Laufen“ und tippe auf „Lauf eintragen“ oder „GPX importieren“.",
+        "Für GPX: Exportiere den Lauf in deiner App (z. B. Strava: Aktivität › „GPX exportieren“, Garmin Connect: Zahnrad › „In GPX exportieren“) und wähle die Datei aus.",
+        "Distanz, Zeit, Puls, Höhenmeter und Datum werden übernommen. Prüf die Werte und wähle bei Bedarf die passende Einheit aus deinem Laufplan.",
+        "Lege fest, wie viel von Start und Ziel auf der Karte ausgeblendet wird (empfohlen: 200 m), und tippe auf „Lauf speichern“.",
+        "In der Laufansicht siehst du die Strecke auf der Karte, das Höhenprofil und die Pace für jeden Kilometer.",
+      ],
+      tips: [
+        "Die GPX-Datei bleibt auf deinem Gerät. Gespeichert werden nur die Auswertung und eine vereinfachte Strecke.",
+        "Ohne GPX trägst du Distanz und Zeit (z. B. 25:30 oder 1:52:10) selbst ein – die Pace wird sofort berechnet.",
+        "Die Karte stammt von OpenStreetMap.",
+      ],
+    },
     "verlauf-und-rekorde": {
       title: "Verlauf und Rekorde",
       summary: "Hier siehst du alle früheren Trainings und deine Bestleistungen.",
@@ -744,6 +777,21 @@ export const helpDe: HelpTexts = {
         "Öffne eine Übung für Ausführung, typische Fehler und das Muskelbild.",
         "Mit „Eigene Übung anlegen“ ergänzt du eigene Übungen, auch mit Video-Link.",
         "In jeder Übung lädst du ein eigenes Technik-Video hoch und legst Alternativen fest (siehe „Eigene Übungsvideos und Alternativen“).",
+      ],
+    },
+    "lauftraining-kunden": {
+      title: "Lauftraining deiner Kunden",
+      summary: "Gib Kunden einen Laufplan für 5 km bis Marathon und sieh Läufe, Wochenkilometer, Bestzeiten und GPX-Strecken.",
+      steps: [
+        "Öffne die Kundenakte und klicke oben auf „Lauftraining“.",
+        "Ohne Plan klickst du auf „Laufplan starten“: Ziel, Stufe, Wettkampftag, Trainingstage und optional die Zielzeit wählen, dann „Plan speichern“.",
+        "Die Einheiten erscheinen sofort in der App deines Kunden – mit Zieltempos, wenn eine Zielzeit hinterlegt ist.",
+        "In der Übersicht siehst du, welche Einheiten erledigt oder verpasst sind, die Wochenkilometer, Bestzeiten und die Wettkampfprognose.",
+        "Klicke auf einen Lauf für Karte, Höhenprofil und Kilometer-Splits (bei GPX-Import).",
+      ],
+      tips: [
+        "Plan ändern oder beenden: „Ganzen Plan ansehen“ › „Plan anpassen“. Eingetragene Läufe bleiben erhalten.",
+        "Einzelne Ausdauer-Einheiten planst du weiterhin unter „Aktivitäten“ in der Kundenakte.",
       ],
     },
     "eigene-uebungsvideos": {

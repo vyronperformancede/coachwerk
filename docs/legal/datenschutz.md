@@ -73,6 +73,11 @@ Die Lebensmittelsuche nutzt in erster Linie Daten, die bei uns gespeichert sind:
 
 Quellen und Lizenzen: Open Food Facts (openfoodfacts.org), © Open-Food-Facts-Mitwirkende, Lizenz Open Database License (ODbL) 1.0. Unser Auszug ist eine abgeleitete Datenbank und steht ebenfalls unter der ODbL; wir stellen ihn auf Anfrage an {{email}} zur Verfügung. Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0. Karlsruhe. Nährwertangaben ohne Gewähr.
 
+## 11a. Laufstrecken und Karten
+Importierst du eine GPX-Datei (z. B. aus Strava, Garmin oder deiner Uhr), wertet dein Browser die Datei aus; die Datei selbst wird nicht hochgeladen. Wir speichern die Auswertung (Distanz, Zeiten, Puls, Höhenmeter, Kilometer-Splits) und eine vereinfachte Strecke. Start und Ziel werden auf Wunsch (Voreinstellung: 200 m) entfernt, bevor die Strecke gespeichert wird, damit z. B. deine Wohnadresse nicht erkennbar ist. Sehen können die Daten nur du und – bei Betreuung – dein Coach bzw. berechtigte Team-Mitglieder. Rechtsgrundlage ist die Erfüllung des Vertrags (Art. 6 Abs. 1 lit. b DSGVO), bei Gesundheitsangaben wie dem Puls deine Einwilligung (Art. 9 Abs. 2 lit. a DSGVO).
+
+Zur Anzeige der Karte lädt dein Browser Kartenkacheln von den Servern der OpenStreetMap Foundation (St John's Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich). Dabei werden deine IP-Adresse und der angefragte Kartenausschnitt übertragen, nicht aber deine Laufdaten. Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der EU-Kommission. Rechtsgrundlage ist unser berechtigtes Interesse an einer Kartendarstellung (Art. 6 Abs. 1 lit. f DSGVO). Kartendaten © OpenStreetMap-Mitwirkende, Lizenz ODbL.
+
 ## 12. Empfänger und Auftragsverarbeiter
 Wir setzen folgende Dienstleister ein, mit denen Verträge zur Auftragsverarbeitung bestehen:
 

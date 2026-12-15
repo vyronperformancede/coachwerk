@@ -13,7 +13,8 @@ function buildCsp(nonce: string) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""}`,
     // Inline-Style-Attribute (dynamische Breiten, Markenfarbe) erfordern 'unsafe-inline' für Styles
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' blob: data: ${supabase}`,
+    // Kartenkacheln für Laufstrecken (OpenStreetMap, siehe src/lib/running/map.ts)
+    `img-src 'self' blob: data: ${supabase} https://tile.openstreetmap.org`,
     "font-src 'self' data:",
     `connect-src 'self' ${supabase} ${supabaseWs}`,
     `media-src 'self' blob: ${supabase}`,
