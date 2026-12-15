@@ -12,7 +12,7 @@ Kurze, stumme Clips zu den Funktionskarten der Startseite, aufgenommen in der **
 3. Texte holen: `npx tsx scripts/videos/texts.ts` (Kartentexte aus den Wörterbüchern).
 4. Rendern: `python3 scripts/videos/compose.py [--reels=<ordner>]`
    – Startseite: `public/videos/funktionen/<sprache>/<clip>.mp4` (16:9), `<clip>-hoch.mp4` (9:16, Smartphone), `<clip>.webp` (Vorschau)
-   – mit `--reels`: 1080×1920-Versionen mit Abschlusskarte („Link in Bio“) für Instagram.
+   – mit `--reels`: 1080×1920-Versionen mit Abschlusskarte mit der URL `a-i-1.de` (per Umgebungsvariable `CTA_URL` änderbar) für Instagram.
 
 Neue Clips: Ablauf in `clips.mjs` ergänzen und die ID in `VIDEOS` in `src/app/(public)/page.tsx` eintragen.
 Benötigt ffmpeg, Python 3 mit Pillow und NumPy sowie die Schrift Inter.
