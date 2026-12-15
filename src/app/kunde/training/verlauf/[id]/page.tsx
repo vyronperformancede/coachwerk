@@ -11,6 +11,7 @@ import { formatDuration, sessionStats } from "@/lib/workout/tracker-model";
 import type { TrackerSet } from "@/lib/workout/tracker-model";
 import { pageMetadata } from "@/lib/page-meta";
 import { snapshotExerciseName } from "@/lib/exercise-name";
+import { circuitTitle, formatSeconds, parseCircuitResults, resultText } from "@/lib/workout/circuit";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -48,6 +49,15 @@ export default async function SessionDetailPage({ params }: PageProps<"/kunde/tr
           <div key={String(l)}><p className="text-xl font-semibold tabular-nums">{v}</p><p className="text-xs text-fg-3">{l}</p></div>
         ))}
       </Card>
+      {parseCircuitResults(s.circuit_results).map((r) => (
+        <Card key={r.key} className="border-gold/50 p-4 text-sm" data-testid="history-circuit-result">
+          <p className="font-medium text-gold">{circuitTitle(t as never, r)}</p>
+          <p className="mt-1 text-base">{resultText(t as never, r)}</p>
+          {r.mode !== "emom" && r.round_seconds.length > 0 && (
+            <p className="mt-1 text-fg-2">{t("circuit.result.roundTimes")}: <span className="tabular-nums">{r.round_seconds.map((x) => formatSeconds(x)).join(" · ")}</span></p>
+          )}
+        </Card>
+      ))}
       {[...groups.entries()].map(([order, g]) => (
         <Card key={order}>
           <CardHeader title={g.name} />

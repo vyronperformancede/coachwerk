@@ -29,6 +29,7 @@ export function toProgramStructure(tpl: TrainingTemplate, exerciseIds: Map<strin
       name: d.name[locale],
       is_rest: false,
       notes: d.notes?.[locale] ?? null,
+      circuits: d.circuits ?? [],
       exercises: d.exercises.map((e) => ({
         exercise_id: id(e.slug),
         group_key: e.group ?? null,

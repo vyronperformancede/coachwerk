@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] – Zirkeltraining mit AMRAP und EMOM (2026-12-15)
+
+### Neu
+- Planbauer: „Zirkel anlegen“ je Trainingstag – klassischer Zirkel (Runden, Pause zwischen Übungen, Pause nach der Runde), AMRAP (Zeitlimit) und EMOM (Intervall × Runden); Mitglieder per Häkchen, Arbeitszeit je Übung optional (dann läuft die Übung nach Zeit), geschätzte Dauer
+- Workout-Tracker: geführter Zirkel-Ablauf (Runde X von Y, aktuelle und nächste Übung, automatische Pausen, Signaltöne in den letzten 3 Sekunden, Vibration, Bildschirm bleibt an); Ablauf übersteht Bildschirmsperre, Schließen und Offline-Phasen (Zeitstempel statt Zählern, `src/lib/workout/circuit.ts`)
+- Erfassung: ein Satz je Runde wird automatisch abgehakt (AMRAP fügt Runden hinzu); Ergebnis mit Gesamtzeit, Runden (+ Übungen) und Rundenzeiten in `workout_sessions.circuit_results`, sichtbar im Verlauf und für den Coach in der Kundenakte
+- „Zirkel bilden“ im freien Training und „Zirkel-Vorlagen“ zum Sofortstarten auf der Trainingsseite (auch Selbst-Tracker)
+- Vorlagen-Bibliothek: 4 Zirkel-Pläne (Ganzkörper zu Hause 40/20, AMRAP mit Kettlebell, EMOM Athletik, Studio-Zirkel an Maschinen); der Fettabbau-Plan nutzt jetzt echte Zirkel
+- Migration `20261215000300_circuits`: `workout_days.circuits`, `workout_sessions.circuit_results` (Form per Check-Funktion), `save_program_structure`/Versionskopie übernehmen Zirkel; RLS- und Unit-Tests
+- Startseite, /funktionen, /preise-Texte, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideos de/en/tr
+
 ## [Unreleased] – Lauftraining bis Marathon (2026-12-15)
 
 ### Neu

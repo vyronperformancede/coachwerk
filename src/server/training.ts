@@ -4,6 +4,7 @@ import { programWeekFor as weekFor, weekdayIndex as dayIdx } from "@/lib/trainin
 import type { EditorWeek } from "@/app/app/training/[programId]/editor-types";
 import { getLocale } from "@/i18n/server";
 import { exerciseName } from "@/lib/exercise-name";
+import { parseCircuits } from "@/lib/workout/circuit";
 
 const num = (v: number | string | null) => (v === null ? null : Number(v));
 
@@ -13,7 +14,7 @@ export async function loadVersionStructure(versionId: string): Promise<EditorWee
   const { data } = await supabase
     .from("workout_weeks")
     .select(
-      "id, week_index, label, phase, is_deload, workout_days(id, day_index, name, is_rest, notes, workout_exercises(id, exercise_id, sort_order, group_key, set_type, warmup_sets, sets, reps_min, reps_max, weight_kg, rest_seconds, tempo, rpe, rir, duration_seconds, distance_m, notes, exercises(name_de, name_en, measure)))",
+      "id, week_index, label, phase, is_deload, workout_days(id, day_index, name, is_rest, notes, circuits, workout_exercises(id, exercise_id, sort_order, group_key, set_type, warmup_sets, sets, reps_min, reps_max, weight_kg, rest_seconds, tempo, rpe, rir, duration_seconds, distance_m, notes, exercises(name_de, name_en, measure)))",
     )
     .eq("version_id", versionId)
     .order("week_index");
@@ -30,6 +31,7 @@ export async function loadVersionStructure(versionId: string): Promise<EditorWee
         name: d.name ?? "",
         is_rest: d.is_rest,
         notes: d.notes ?? "",
+        circuits: parseCircuits(d.circuits),
         exercises: [...(d.workout_exercises ?? [])]
           .sort((a, b) => a.sort_order - b.sort_order)
           .map((e) => ({

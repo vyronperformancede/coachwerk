@@ -5,6 +5,7 @@
  * Beim Übernehmen entsteht eine normale, frei bearbeitbare Vorlage der Organisation.
  */
 import type { Locale } from "@/i18n/config";
+import type { CircuitConfig } from "@/lib/workout/circuit";
 
 export type L10n = Record<Locale, string>;
 
@@ -34,6 +35,8 @@ export interface TemplateDay {
   day: number;
   name: L10n;
   notes?: L10n;
+  /** Zirkel-Einstellungen je Gruppe (TemplateExercise.group) */
+  circuits?: CircuitConfig[];
   exercises: TemplateExercise[];
 }
 

@@ -11,10 +11,14 @@ import { loadExerciseVideos } from "@/server/exercise-videos";
 import { WorkoutTracker, type PreviousPerformance } from "./tracker";
 import { pageMetadata } from "@/lib/page-meta";
 import { exerciseName, snapshotExerciseName } from "@/lib/exercise-name";
+import { parseCircuitResults, parseCircuits, type CircuitConfig } from "@/lib/workout/circuit";
+import { circuitPreset } from "@/content/templates/circuits";
+import type { TrackerCircuit } from "@/lib/workout/tracker-model";
 
 export const generateMetadata = () => pageMetadata("training");
 
 const uuid = z.string().uuid();
+const toTracker = (list: CircuitConfig[]): TrackerCircuit[] => list.map((c) => ({ ...c, run: null, result: null }));
 const n = (v: number | string | null) => (v === null ? null : Number(v));
 
 export default async function SessionPage({ searchParams }: PageProps<"/kunde/training/session">) {
@@ -26,6 +30,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   const sessionId = uuid.safeParse(sp.id);
   const dayId = uuid.safeParse(sp.day);
   const assignmentId = uuid.safeParse(sp.assignment);
+  const preset = typeof sp.preset === "string" && !dayId.success && !sessionId.success ? circuitPreset(sp.preset) : null;
 
   let serverState: TrackerState | null = null;
   let template: Omit<TrackerState, "id" | "started_at" | "updatedAt"> | null = null;
@@ -38,6 +43,12 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       const { data: planned } = plannedIds.length
         ? await supabase.from("workout_exercises").select("*").in("id", plannedIds)
         : { data: [] as never[] };
+      const { data: dayRow } = s.workout_day_id
+        ? await supabase.from("workout_days").select("circuits").eq("id", s.workout_day_id).maybeSingle()
+        : { data: null };
+      const results = parseCircuitResults(s.circuit_results);
+      // Zirkel aus dem Plan; frei gebildete Zirkel sind nur lokal bekannt (Ergebnis bleibt erhalten)
+      const circuits = toTracker(parseCircuits(dayRow?.circuits)).map((c) => ({ ...c, result: results.find((r) => r.key === c.key) ?? null }));
       const { data: exInfo } = await supabase.from("exercises").select("id, name_de, name_en, measure, slug, organization_id").in("id", [...new Set((sets ?? []).map((x) => x.exercise_id).filter((x): x is string => !!x))]);
       const exercises: TrackerExercise[] = [];
       for (const row of sets ?? []) {
@@ -53,6 +64,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
             slug: info ? librarySlug(info) : null,
             planned_exercise_id: row.planned_exercise_id,
             group_key: p?.group_key ?? "",
+            work_seconds: p?.group_key && circuits.some((c) => c.key === p.group_key) ? p.duration_seconds : null,
             rest_seconds: p?.rest_seconds ?? null,
             target: p ? prescription({ ...p, weight_kg: n(p.weight_kg), rpe: n(p.rpe), tempo: p.tempo ?? "" }, t) : "",
             notes: p?.notes ?? "",
@@ -68,7 +80,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       serverState = {
         id: s.id, assignment_id: s.assignment_id, workout_day_id: s.workout_day_id, title: s.title, status: s.status as TrackerState["status"],
         started_at: s.started_at, finished_at: s.finished_at, paused_seconds: s.paused_seconds, paused_at: null,
-        perceived_exertion: s.perceived_exertion, notes: s.notes ?? "", exercises: exercises.filter(Boolean), deletedSetIds: [],
+        perceived_exertion: s.perceived_exertion, notes: s.notes ?? "", exercises: exercises.filter(Boolean), circuits, deletedSetIds: [],
         updatedAt: Date.parse(s.updated_at), syncedAt: Date.parse(s.updated_at),
       };
       if (s.status === "completed") serverState.status = "completed";
@@ -76,13 +88,15 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   } else if (dayId.success) {
     const { data: day } = await supabase
       .from("workout_days")
-      .select("id, name, day_index, workout_exercises(*, exercises(name_de, name_en, measure, slug, organization_id))")
+      .select("id, name, day_index, circuits, workout_exercises(*, exercises(name_de, name_en, measure, slug, organization_id))")
       .eq("id", dayId.data)
       .maybeSingle();
     if (!day) notFound();
+    const circuits = parseCircuits(day.circuits);
     const exercises: TrackerExercise[] = [...(day.workout_exercises ?? [])]
       .sort((a, b) => a.sort_order - b.sort_order)
       .map((p, i) => {
+        const circuit = p.group_key ? circuits.find((c) => c.key === p.group_key) : undefined;
         const presc = { ...p, weight_kg: n(p.weight_kg), rpe: n(p.rpe), tempo: p.tempo ?? "" };
         const mk = (set_type: TrackerExercise["sets"][number]["set_type"]) => ({
           id: crypto.randomUUID(), set_type, weight_kg: set_type === "warmup" ? null : presc.weight_kg,
@@ -93,15 +107,43 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
           key: `${i}-${p.id}`, exercise_id: p.exercise_id, name: exerciseName(p.exercises, locale), measure: p.exercises?.measure ?? "reps_weight",
           slug: p.exercises ? librarySlug(p.exercises) : null,
           planned_exercise_id: p.id, group_key: p.group_key ?? "", rest_seconds: p.rest_seconds, target: prescription(presc, t), notes: p.notes ?? "",
+          work_seconds: circuit ? p.duration_seconds : null,
           skipped: false,
-          sets: [...Array.from({ length: p.warmup_sets }, () => mk("warmup")), ...Array.from({ length: p.sets }, () => mk(p.set_type))],
+          // Zirkel: ein Satz je Runde (AMRAP: Runden kommen beim Training dazu), keine Aufwärmsätze
+          sets: circuit
+            ? Array.from({ length: circuit.mode === "amrap" ? 1 : circuit.rounds }, () => mk(p.set_type === "warmup" ? "work" : p.set_type))
+            : [...Array.from({ length: p.warmup_sets }, () => mk("warmup")), ...Array.from({ length: p.sets }, () => mk(p.set_type))],
         };
       });
     template = {
       assignment_id: assignmentId.success ? assignmentId.data : null, workout_day_id: day.id,
       title: (day.name || t(`training.weekdays.${day.day_index}` as MessageKey)).slice(0, 120),
       status: "in_progress", finished_at: null, paused_seconds: 0, paused_at: null, perceived_exertion: null, notes: "",
-      exercises, deletedSetIds: [], syncedAt: null,
+      exercises, circuits: toTracker(circuits), deletedSetIds: [], syncedAt: null,
+    };
+  } else if (preset) {
+    // Zirkel-Vorlage als freies Training (z. B. für Selbst-Tracker ohne Plan)
+    const { data: lib } = await supabase.from("exercises").select("id, slug, name_de, name_en, measure, organization_id")
+      .is("organization_id", null).in("slug", preset.day.exercises.map((e) => e.slug));
+    const exercises: TrackerExercise[] = preset.day.exercises.flatMap((e, i) => {
+      const x = lib?.find((l) => l.slug === e.slug);
+      if (!x) return [];
+      const circuit = preset.day.circuits?.find((c) => c.key === e.group);
+      const reps = e.reps?.[1] ?? e.reps?.[0] ?? null;
+      const presc = { sets: e.sets, reps_min: e.reps?.[0] ?? null, reps_max: e.reps?.[1] ?? null, duration_seconds: e.seconds ?? null, distance_m: null, weight_kg: null, rest_seconds: e.rest ?? null, rpe: e.rpe ?? null, rir: e.rir ?? null, tempo: "", warmup_sets: 0 };
+      return [{
+        key: `${i}-${x.id}`, exercise_id: x.id, name: exerciseName(x, locale), measure: x.measure, slug: librarySlug(x),
+        planned_exercise_id: null, group_key: e.group ?? "", work_seconds: circuit ? (e.seconds ?? null) : null, rest_seconds: e.rest ?? null,
+        target: prescription(presc, t), notes: e.note?.[locale] ?? "", skipped: false,
+        sets: Array.from({ length: circuit ? (circuit.mode === "amrap" ? 1 : circuit.rounds) : e.sets }, () => ({
+          id: crypto.randomUUID(), set_type: "work" as const, weight_kg: null, reps, rpe: null, rir: null,
+          duration_seconds: e.seconds ?? null, distance_m: null, completed: false, completed_at: null,
+        })),
+      }];
+    });
+    template = {
+      assignment_id: null, workout_day_id: null, title: preset.day.name[locale].slice(0, 120), status: "in_progress", finished_at: null,
+      paused_seconds: 0, paused_at: null, perceived_exertion: null, notes: "", exercises, circuits: toTracker(preset.day.circuits ?? []), deletedSetIds: [], syncedAt: null,
     };
   } else {
     template = {

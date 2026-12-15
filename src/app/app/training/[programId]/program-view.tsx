@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Badge, EmptyState } from "@/components/ui/feedback";
 import type { EditorWeek } from "./editor-types";
 import { prescription } from "@/lib/workout/prescription";
+import { circuitSummary } from "@/lib/workout/circuit";
 
 export async function ProgramView({ weeks, print = false }: { weeks: EditorWeek[]; print?: boolean }) {
   const { t } = await getT();
@@ -41,6 +42,11 @@ export async function ProgramView({ weeks, print = false }: { weeks: EditorWeek[
                     ))}
                   </ol>
                 )}
+                {!d.is_rest && d.circuits.map((c) => (
+                  <p key={c.key} className="mt-2 text-xs text-gold">
+                    {t("circuit.label", { key: c.key })}: {circuitSummary(t, c, d.exercises.filter((e) => e.group_key === c.key).length)}
+                  </p>
+                ))}
                 {d.notes && <p className="mt-2 text-xs text-fg-3">{d.notes}</p>}
               </Card>
             ))}

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ChevronDown, ChevronUp, Copy, GripVertical, Plus, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Copy, GripVertical, Plus, Repeat, Trash2 } from "lucide-react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,9 @@ import { Input, Select, Textarea } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { SET_TYPES, type SetType } from "@/lib/validation/training";
 import { saveProgramStructureAction, searchExercisesAction } from "../actions";
-import { cloneDay, cloneWeek, newKey, toStructure, type EditorDay, type EditorExercise, type EditorWeek } from "./editor-types";
+import { circuitOf, cloneDay, cloneWeek, newKey, toStructure, type EditorDay, type EditorExercise, type EditorWeek } from "./editor-types";
+import { CIRCUIT_MODES, DEFAULT_CIRCUIT, nextCircuitKey, normalizeCircuit, plannedSeconds, type CircuitConfig } from "@/lib/workout/circuit";
+import { formatDuration } from "@/lib/workout/tracker-model";
 import { ExercisePicker } from "@/components/training/exercise-picker";
 import { setSaveStatus, useSaveStatus } from "@/lib/save-status";
 
@@ -70,7 +72,7 @@ export function ProgramBuilder({ versionId, initial }: { versionId: string; init
     setWeeks((ws) => ws.map((w, i) => (i === wIdx ? { ...w, days: w.days.map((d) => (d.key === dayKey ? fn(d) : d)) } : w)));
 
   const addDay = (day_index: number) =>
-    updateWeek({ days: [...week.days, { key: newKey(), day_index, name: "", is_rest: false, notes: "", exercises: [] }].sort((a, b) => a.day_index - b.day_index) });
+    updateWeek({ days: [...week.days, { key: newKey(), day_index, name: "", is_rest: false, notes: "", circuits: [], exercises: [] }].sort((a, b) => a.day_index - b.day_index) });
 
   const copyDay = (day: EditorDay, targetWeek: number, targetDay: number) =>
     setWeeks((ws) =>
@@ -236,7 +238,7 @@ function DayEditor({
             <SortableContext items={day.exercises.map((e) => e.key)} strategy={verticalListSortingStrategy}>
               <ol className="mt-3 space-y-2">
                 {day.exercises.map((e, i) => (
-                  <ExerciseRow key={e.key} ex={e} index={i} count={day.exercises.length}
+                  <ExerciseRow key={e.key} ex={e} index={i} count={day.exercises.length} circuit={circuitOf(day, e)}
                     onChange={(p) => updateEx(e.key, p)}
                     onMove={(dir) => move(i, dir)}
                     onRemove={() => onChange((d) => ({ ...d, exercises: d.exercises.filter((x) => x.key !== e.key) }))} />
@@ -244,9 +246,33 @@ function DayEditor({
               </ol>
             </SortableContext>
           </DndContext>
-          <Button size="sm" variant="secondary" className="mt-3" onClick={onAddExercise} disabled={day.exercises.length >= 40}>
-            <Plus className="size-4" aria-hidden />{t("training.editor.addExercise")}
-          </Button>
+          {day.circuits.map((c) => (
+            <CircuitEditor key={c.key} circuit={c} day={day}
+              onChange={(patch) => onChange((d) => ({ ...d, circuits: d.circuits.map((x) => (x.key === c.key ? normalizeCircuit({ ...x, ...patch }) : x)) }))}
+              onToggle={(exKey, on) => onChange((d) => ({ ...d, exercises: d.exercises.map((x) => (x.key === exKey ? { ...x, group_key: on ? c.key : "" } : x)) }))}
+              onRemove={() => onChange((d) => ({
+                ...d,
+                circuits: d.circuits.filter((x) => x.key !== c.key),
+                exercises: d.exercises.map((x) => (x.group_key === c.key ? { ...x, group_key: "" } : x)),
+              }))} />
+          ))}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button size="sm" variant="secondary" onClick={onAddExercise} disabled={day.exercises.length >= 40}>
+              <Plus className="size-4" aria-hidden />{t("training.editor.addExercise")}
+            </Button>
+            <Button size="sm" variant="ghost" data-testid="circuit-add" disabled={day.circuits.length >= 8 || day.exercises.length === 0}
+              onClick={() => onChange((d) => {
+                const key = nextCircuitKey([...d.circuits.map((c) => c.key), ...d.exercises.map((e) => e.group_key).filter(Boolean)]);
+                // Übungen ohne Gruppe direkt aufnehmen – das ist der häufigste Fall
+                return {
+                  ...d,
+                  circuits: [...d.circuits, { key, ...DEFAULT_CIRCUIT.circuit }],
+                  exercises: d.exercises.map((e) => (e.group_key ? e : { ...e, group_key: key })),
+                };
+              })}>
+              <Repeat className="size-4" aria-hidden />{t("circuit.builder.add")}
+            </Button>
+          </div>
         </>
       )}
       <label className="mt-3 block text-sm">
@@ -276,8 +302,61 @@ function NumField({ label, value, onChange, step = 1, min = 0, max, int = true, 
   );
 }
 
-function ExerciseRow({ ex, index, count, onChange, onMove, onRemove }: {
-  ex: EditorExercise; index: number; count: number;
+function CircuitEditor({ circuit: c, day, onChange, onToggle, onRemove }: {
+  circuit: CircuitConfig; day: EditorDay;
+  onChange: (patch: Partial<CircuitConfig>) => void; onToggle: (exKey: string, on: boolean) => void; onRemove: () => void;
+}) {
+  const { t } = useT();
+  const members = day.exercises.filter((e) => e.group_key === c.key);
+  const planned = plannedSeconds(c, members.map((e) => e.duration_seconds));
+  return (
+    <section className="mt-3 rounded-lg border border-gold/40 bg-gold/5 p-3" data-testid={`circuit-${c.key}`} aria-label={t("circuit.label", { key: c.key })}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="font-semibold text-gold">{t("circuit.label", { key: c.key })}</h4>
+        <Button size="sm" variant="ghost" onClick={onRemove}><Trash2 className="size-4" aria-hidden />{t("circuit.builder.remove")}</Button>
+      </div>
+      <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label={t("circuit.builder.mode")}>
+        {CIRCUIT_MODES.map((m) => (
+          <button key={m} type="button" role="radio" aria-checked={c.mode === m}
+            onClick={() => onChange({ ...DEFAULT_CIRCUIT[m], key: c.key })}
+            className={cn("min-h-11 rounded-lg border px-2 text-sm font-medium", c.mode === m ? "border-gold bg-gold/15 text-gold" : "border-line hover:border-gold/60")}>
+            {t(`circuit.modes.${m}`)}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-fg-3">{t(`circuit.modeHints.${c.mode}`)}</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {c.mode !== "amrap" && <NumField label={t("circuit.builder.rounds")} value={c.rounds} min={1} max={20} onChange={(v) => onChange({ rounds: v ?? 1 })} width="w-20" />}
+        {c.mode === "amrap" && <NumField label={t("circuit.builder.timeCap")} value={Math.round((c.time_cap_s ?? 600) / 60)} min={1} max={120} onChange={(v) => onChange({ time_cap_s: (v ?? 1) * 60 })} width="w-28" />}
+        {c.mode === "emom" && <NumField label={t("circuit.builder.interval")} value={c.interval_s} min={10} max={600} step={5} onChange={(v) => onChange({ interval_s: v ?? 60 })} width="w-28" />}
+        {c.mode !== "emom" && <NumField label={t("circuit.builder.restExercise")} value={c.rest_exercise_s} max={600} step={5} onChange={(v) => onChange({ rest_exercise_s: v ?? 0 })} width="w-40" />}
+        {c.mode !== "emom" && <NumField label={t("circuit.builder.restRound")} value={c.rest_round_s} max={1800} step={15} onChange={(v) => onChange({ rest_round_s: v ?? 0 })} width="w-40" />}
+      </div>
+      <fieldset className="mt-3">
+        <legend className="text-xs text-fg-3">{t("circuit.builder.members")}</legend>
+        <ul className="mt-1 space-y-1">
+          {day.exercises.map((e, i) => {
+            const other = e.group_key && e.group_key !== c.key;
+            return (
+              <li key={e.key}>
+                <label className={cn("flex min-h-11 items-center gap-2 text-sm", other && "text-fg-3")}>
+                  <input type="checkbox" className="size-4 accent-[var(--cw-accent)]" checked={e.group_key === c.key}
+                    onChange={(ev) => onToggle(e.key, ev.target.checked)} />
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{i + 1}. {e.name}{other ? ` (${e.group_key})` : ""}</span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+        {!members.length && <p className="text-xs text-warning">{t("circuit.builder.noMembers")}</p>}
+      </fieldset>
+      <p className="mt-2 text-xs text-fg-2">{planned == null ? t("circuit.builder.plannedOpen") : t("circuit.builder.planned", { time: formatDuration(planned) })}</p>
+    </section>
+  );
+}
+
+function ExerciseRow({ ex, index, count, circuit, onChange, onMove, onRemove }: {
+  ex: EditorExercise; index: number; count: number; circuit: CircuitConfig | null;
   onChange: (p: Partial<EditorExercise>) => void; onMove: (dir: -1 | 1) => void; onRemove: () => void;
 }) {
   const { t } = useT();
@@ -295,20 +374,25 @@ function ExerciseRow({ ex, index, count, onChange, onMove, onRemove }: {
           aria-label={t("training.editor.dragHandle")} {...attributes} {...listeners}>
           <GripVertical className="size-4" aria-hidden />
         </button>
-        <span className="flex-1 font-medium text-fg">{index + 1}. {ex.name}</span>
+        <span className="min-w-0 flex-1 font-medium text-fg [overflow-wrap:anywhere]">{circuit && <span className="mr-1 text-gold">{circuit.key}</span>}{index + 1}. {ex.name}</span>
         <Button size="sm" variant="ghost" aria-label={t("training.editor.moveUp")} disabled={index === 0} onClick={() => onMove(-1)}><ChevronUp className="size-4" aria-hidden /></Button>
         <Button size="sm" variant="ghost" aria-label={t("training.editor.moveDown")} disabled={index === count - 1} onClick={() => onMove(1)}><ChevronDown className="size-4" aria-hidden /></Button>
         <Button size="sm" variant="ghost" aria-label={t("training.editor.removeExercise")} onClick={onRemove}><Trash2 className="size-4" aria-hidden /></Button>
       </div>
+      {circuit && <p className="mt-1 text-xs text-gold">{t("circuit.builder.inCircuit", { key: circuit.key })}</p>}
       <div className="mt-2 flex flex-wrap gap-2">
-        <NumField label={t("training.editor.sets")} value={ex.sets} min={1} max={20} onChange={(v) => onChange({ sets: v ?? 1 })} width="w-16" />
-        <NumField label={t("training.editor.warmupSets")} value={ex.warmup_sets} max={10} onChange={(v) => onChange({ warmup_sets: v ?? 0 })} width="w-20" />
+        {!circuit && <NumField label={t("training.editor.sets")} value={ex.sets} min={1} max={20} onChange={(v) => onChange({ sets: v ?? 1 })} width="w-16" />}
+        {!circuit && <NumField label={t("training.editor.warmupSets")} value={ex.warmup_sets} max={10} onChange={(v) => onChange({ warmup_sets: v ?? 0 })} width="w-20" />}
         {reps && <NumField label={t("training.editor.repsMin")} value={ex.reps_min} max={200} onChange={(v) => onChange({ reps_min: v })} width="w-16" />}
         {reps && <NumField label={t("training.editor.repsMax")} value={ex.reps_max} max={200} onChange={(v) => onChange({ reps_max: v })} width="w-16" />}
         {weight && <NumField label={t("training.editor.weight")} value={ex.weight_kg} step={0.5} max={1999} int={false} onChange={(v) => onChange({ weight_kg: v })} />}
-        {time && <NumField label={t("training.editor.duration")} value={ex.duration_seconds} max={86400} onChange={(v) => onChange({ duration_seconds: v })} />}
+        {(time || circuit) && (
+          <span title={circuit && !time ? t("circuit.builder.workTimeHint") : undefined}>
+            <NumField label={circuit && !time ? t("circuit.builder.workTime") : t("training.editor.duration")} value={ex.duration_seconds} max={86400} onChange={(v) => onChange({ duration_seconds: v })} />
+          </span>
+        )}
         {dist && <NumField label={t("training.editor.distance")} value={ex.distance_m} max={1000000} onChange={(v) => onChange({ distance_m: v })} width="w-24" />}
-        <NumField label={t("training.editor.rest")} value={ex.rest_seconds} max={1800} step={15} onChange={(v) => onChange({ rest_seconds: v })} />
+        {!circuit && <NumField label={t("training.editor.rest")} value={ex.rest_seconds} max={1800} step={15} onChange={(v) => onChange({ rest_seconds: v })} />}
         <NumField label={t("training.editor.rpe")} value={ex.rpe} min={1} max={10} step={0.5} int={false} onChange={(v) => onChange({ rpe: v })} width="w-16" />
         <NumField label={t("training.editor.rir")} value={ex.rir} max={10} onChange={(v) => onChange({ rir: v })} width="w-16" />
         <label className="flex w-20 flex-col gap-0.5 text-[11px] text-fg-3">

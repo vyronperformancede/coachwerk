@@ -5,6 +5,8 @@ import { formatDateTime } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { prescription } from "@/lib/workout/prescription";
+import { circuitSummary, plannedSeconds } from "@/lib/workout/circuit";
+import { circuitPresets } from "@/content/templates/circuits";
 import { requireClient } from "@/server/auth";
 import { isoDateInTz, loadTodayPlan } from "@/server/training";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -71,6 +73,11 @@ export default async function ClientTrainingPage() {
                   </li>
                 ))}
               </ol>
+              {todayDay.circuits.map((c) => (
+                <p key={c.key} className="text-sm text-gold">
+                  {t("circuit.label", { key: c.key })}: {circuitSummary(t, c, todayDay.exercises.filter((e) => e.group_key === c.key).length)}
+                </p>
+              ))}
               <ButtonLink href={`/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}`} size="lg" className="w-full">
                 <Play className="size-5" aria-hidden />{t("workout.start")}
               </ButtonLink>
@@ -108,6 +115,30 @@ export default async function ClientTrainingPage() {
         <ButtonLink href="/kunde/training/timer" variant="secondary">{t("trainingTools.timer.open")}</ButtonLink>
         <ButtonLink href="/kunde/laufen" variant="secondary">{t("running.trainingLink")}</ButtonLink>
       </div>
+
+      <Card data-testid="circuit-presets">
+        <CardHeader title={t("circuit.presets.title")} description={t("circuit.presets.lead")} />
+        <ul className="divide-y divide-line">
+          {circuitPresets.map((p) => {
+            const c = p.day.circuits?.[0];
+            const secs = c ? plannedSeconds(c, p.day.exercises.filter((e) => e.group === c.key).map((e) => e.seconds ?? null)) : null;
+            const minutes = secs ? Math.round(secs / 60) : p.template.minutes;
+            return (
+              <li key={p.id} className="flex min-h-14 items-center justify-between gap-3 px-4 py-2">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium [overflow-wrap:anywhere]">{p.day.name[locale]}</p>
+                  <p className="text-xs text-fg-3">
+                    {c ? `${t(`circuit.modes.${c.mode}`)} · ${circuitSummary(t as never, c, p.day.exercises.length)}` : ""} · {t("circuit.presets.minutes", { minutes })}
+                  </p>
+                </div>
+                <Link href={`/kunde/training/session?preset=${encodeURIComponent(p.id)}`} className={buttonClasses("secondary", "sm")}>
+                  <Play className="size-4" aria-hidden />{t("circuit.presets.start")}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
 
       {!!recent?.length && (
         <Card>

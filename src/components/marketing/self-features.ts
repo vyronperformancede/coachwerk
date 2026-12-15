@@ -1,10 +1,11 @@
-import { Camera, Footprints, Dumbbell, LineChart, ListTodo, Medal, Salad, Smile, Sparkles, Timer, TimerReset, UserSearch } from "lucide-react";
+import { Camera, Footprints, Repeat, Dumbbell, LineChart, ListTodo, Medal, Salad, Smile, Sparkles, Timer, TimerReset, UserSearch } from "lucide-react";
 
 /** Funktionen für Selbst-Tracker, jeweils mit dem kleinsten Nutzer-Abo, das sie enthält (siehe Preisseite). */
 export const SELF_FEATURES = [
   { key: "training", Icon: Dumbbell, from: "basic" },
   { key: "trainingTools", Icon: TimerReset, from: "basic" },
   { key: "running", Icon: Footprints, from: "basic" },
+  { key: "circuits", Icon: Repeat, from: "basic" },
   { key: "progress", Icon: LineChart, from: "basic" },
   { key: "habits", Icon: ListTodo, from: "basic" },
   { key: "achievements", Icon: Medal, from: "basic" },

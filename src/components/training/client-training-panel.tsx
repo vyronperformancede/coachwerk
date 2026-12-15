@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { endAssignmentAction } from "@/app/app/training/actions";
 import { AssignProgramForm } from "./assign-program-form";
 import { exerciseName } from "@/lib/exercise-name";
+import { circuitTitle, formatSeconds, parseCircuitResults, resultText } from "@/lib/workout/circuit";
 
 /** Trainingsbereich auf der Kunden-Detailseite (Zuweisung, letzte Trainings, Rekorde). */
 export async function ClientTrainingPanel({ clientId, canManage }: { clientId: string; canManage: boolean }) {
@@ -21,7 +22,7 @@ export async function ClientTrainingPanel({ clientId, canManage }: { clientId: s
       ? supabase.from("workout_programs").select("id, name, is_template, client_id").is("archived_at", null)
           .or(`client_id.is.null,client_id.eq.${clientId}`).order("is_template", { ascending: false }).order("name").limit(200)
       : Promise.resolve({ data: [] as { id: string; name: string; is_template: boolean; client_id: string | null }[] }),
-    supabase.from("workout_sessions").select("id, title, status, started_at, finished_at").eq("client_id", clientId)
+    supabase.from("workout_sessions").select("id, title, status, started_at, finished_at, circuit_results").eq("client_id", clientId)
       .in("status", ["completed", "in_progress", "paused"]).order("started_at", { ascending: false }).limit(5),
     supabase.from("personal_records").select("kind, value, weight_kg, reps, achieved_at, exercises(name_de, name_en)").eq("client_id", clientId)
       .eq("kind", "e1rm").order("value", { ascending: false }).limit(6),
@@ -67,9 +68,20 @@ export async function ClientTrainingPanel({ clientId, canManage }: { clientId: s
           {!sessions?.length ? <p className="text-sm text-fg-3">{t("training.assign.noSessions")}</p> : (
             <ul className="space-y-1 text-sm">
               {sessions.map((s) => (
-                <li key={s.id} className="flex justify-between gap-2">
-                  <span>{s.title}</span>
-                  <span className="text-fg-3">{formatDateTime(s.finished_at ?? s.started_at, locale)}</span>
+                <li key={s.id}>
+                  <div className="flex justify-between gap-2">
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{s.title}</span>
+                    <span className="shrink-0 text-fg-3">{formatDateTime(s.finished_at ?? s.started_at, locale)}</span>
+                  </div>
+                  {parseCircuitResults(s.circuit_results).map((r) => (
+                    <p key={r.key} className="text-xs text-fg-2" data-testid="coach-circuit-result">
+                      <span className="font-medium text-gold">{circuitTitle(t as never, r)}:</span>{" "}
+                      {resultText(t as never, r)}
+                      {r.mode !== "emom" && r.round_seconds.length > 1 && (
+                        <span className="text-fg-3"> · {t("circuit.result.roundTimes")}: <span className="tabular-nums">{r.round_seconds.map((x) => formatSeconds(x)).join(" / ")}</span></span>
+                      )}
+                    </p>
+                  ))}
                 </li>
               ))}
             </ul>

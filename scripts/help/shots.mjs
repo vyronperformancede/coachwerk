@@ -16,6 +16,7 @@ import { createClient } from "@supabase/supabase-js";
 import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
+import { localizeCircuits, seedCircuitProgram, seedCircuitSessions } from "./circuit-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -39,7 +40,7 @@ function totp(secret) { const ctr = Buffer.alloc(8); ctr.writeBigUInt64BE(BigInt
 const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const demoOrg = cfg.demoOrg;
 const lena = (await admin.from("clients").select("id").eq("organization_id", demoOrg).eq("first_name", "Lena").single()).data;
-const program = (await admin.from("workout_programs").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
+const program = (await admin.from("workout_programs").select("id").eq("organization_id", demoOrg).or("description.is.null,description.neq.demo:circuits").order("created_at").limit(1).single()).data;
 const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.id).eq("status", "submitted").limit(1).single()).data;
 const nplan = (await admin.from("nutrition_plans").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
 const jana = await selfClient(admin, cfg.self.email);
@@ -53,8 +54,14 @@ for (const [c, planBy] of [[jana, null], [lena, coachUserId]]) {
     await seedRunning(admin, { org: row.organization_id, clientId: row.id, userId: row.user_id, planBy: planBy ?? row.user_id });
   }
 }
+// Zirkeltraining: Zirkel-Plan (Entwurf) für den Coach, Zirkel-Ergebnisse für Lena und Jana
+const circuitProgram = await seedCircuitProgram(admin, { org: demoOrg, coachUserId });
+for (const c of [jana, lena]) {
+  const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
+  await seedCircuitSessions(admin, { org: row.organization_id, clientId: row.id });
+}
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
-const fill = (p) => p.replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+const fill = (p) => p.replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -112,6 +119,7 @@ if (!pdfOnly) {
       await localizeNutrition(admin, jana.id, locale);
       await localizeSupplements(admin, locale);
       await localizeRunning(admin, locale);
+      await localizeCircuits(admin, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)

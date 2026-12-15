@@ -1,3 +1,5 @@
+import { circuitPresets, circuitTemplates } from "@/content/templates/circuits";
+import { circuitListSchema } from "@/lib/workout/circuit";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -61,12 +63,26 @@ describe("Vorlagen-Bibliothek", () => {
   it("nutzt nur vorhandene Übungen mit passender Vorgabe (Wiederholungen bzw. Zeit)", () => {
     for (const tpl of trainingTemplates) {
       for (const slug of trainingSlugs(tpl)) expect(exercises.has(slug), `${tpl.slug}: ${slug}`).toBe(true);
-      for (const e of tpl.weeks.flatMap((w) => w.days.flatMap((d) => d.exercises))) {
+      for (const d of tpl.weeks.flatMap((w) => w.days)) for (const e of d.exercises) {
         const measure = exercises.get(e.slug);
-        if (measure === "reps" || measure === "reps_weight") expect(e.reps, `${tpl.slug}: ${e.slug}`).toBeDefined();
+        // Im Zirkel darf auch eine Wiederholungs-Übung nach Zeit laufen (z. B. 40 s Kniebeugen)
+        const timedInCircuit = e.seconds != null && d.circuits?.some((c) => c.key === e.group);
+        if ((measure === "reps" || measure === "reps_weight") && !timedInCircuit) expect(e.reps, `${tpl.slug}: ${e.slug}`).toBeDefined();
         else expect(e.seconds, `${tpl.slug}: ${e.slug}`).toBeDefined();
       }
     }
+  });
+
+  it("Zirkel-Vorlagen: jeder Zirkel hat Übungen, jede Gruppe einen Zirkel", () => {
+    for (const tpl of circuitTemplates) {
+      for (const d of tpl.weeks.flatMap((w) => w.days)) {
+        expect(d.circuits?.length, `${tpl.slug}: ${d.name.de}`).toBeTruthy();
+        expect(circuitListSchema.safeParse(d.circuits).success).toBe(true);
+        for (const c of d.circuits ?? []) expect(d.exercises.filter((e) => e.group === c.key).length).toBeGreaterThanOrEqual(2);
+      }
+    }
+    expect(circuitPresets.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(circuitPresets.map((p) => p.id)).size).toBe(circuitPresets.length);
   });
 
   it("erzeugt gültige Trainingsplan-Strukturen", () => {

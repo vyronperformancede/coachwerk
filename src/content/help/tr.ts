@@ -134,6 +134,23 @@ export const helpTr: HelpTexts = {
         "Zamanlayıcı çalışırken ekran açık kalır. Sesli sinyalleri hoparlör simgesiyle kapatabilirsin.",
       ],
     },
+    "zirkeltraining": {
+      title: "AMRAP ve EMOM ile devre antrenmanı",
+      summary: "Uygulama seni devrende tur tur yönlendirir – zamanlayıcı, sesli sinyal ve titreşimle.",
+      steps: [
+        "Koçun bir devre planladıysa antrenmanın üstünde altın renkli „Devre A“ kartını görürsün. „Devreyi başlat“a dokun.",
+        "Plan yoksa: „Antrenman“ı aç ve „Devre şablonları“ altından hazır bir devre başlat – ya da serbest antrenman başlat, egzersiz ekle ve „Devre oluştur“a dokun.",
+        "Oluştururken egzersizleri ve türü seçersin: devre (dinlenmeli sabit turlar), AMRAP (süre sınırında mümkün olduğunca çok tur) veya EMOM (her dakika bir egzersiz).",
+        "Üstte büyük harflerle „Tur 1 / 3“ ve güncel egzersiz yazar. Tekrarlarda „Tamam“a dokunursun, süreli egzersizler kendiliğinden işler.",
+        "Ardından dinlenme otomatik başlar. Son üç saniye bip sesi verir, her geçişte telefon titrer. Dinlenmeleri atlayabilirsin.",
+        "Sonunda toplam süreyi, tamamlanan turları ve tur sürelerini görürsün. Her turun ağırlık ve tekrarları listede set olarak durur ve düzenlenebilir.",
+      ],
+      tips: [
+        "AMRAP: Kısa bir nefeslenmede bile saat işlemeye devam eder. Turlar ve başlanan turun egzersizleri sayılır.",
+        "EMOM: Aralık bitmeden işin biterse „Tamam“a dokun – kalan süre dinlenmedir.",
+        "Devreyi duraklatabilir, pencereyi kapatıp sonra devam edebilirsin. İlerlemen çevrim dışı bile kayıtlı kalır.",
+      ],
+    },
     "laufplan": {
       title: "Koşu planı: 5 km'den maratona",
       summary: "Hedefini ve antrenman günlerini seç – plan yarış gününe kadar haftadan haftaya artar.",
@@ -772,6 +789,22 @@ export const helpTr: HelpTexts = {
         "Uygulama, sık yapılan hatalar ve kas görseli için bir egzersizi aç.",
         "„Kendi egzersizini oluştur“ ile video bağlantısıyla birlikte kendi egzersizlerini eklersin.",
         "Her egzersize kendi teknik videonu yükleyebilir ve alternatifler belirleyebilirsin (bkz. „Kendi egzersiz videoların ve alternatifler“).",
+      ],
+    },
+    "zirkel-im-plan": {
+      title: "Antrenman planında devre, AMRAP ve EMOM",
+      summary: "Bir günün egzersizlerini devrede topla ve danışanlarının sonuçlarını danışan dosyasında gör.",
+      steps: [
+        "„Antrenman“ altında taslak bir planı aç ve güne egzersizleri ekle.",
+        "Egzersizlerin altında „Devre oluştur“a tıkla. Grubu olmayan tüm egzersizler doğrudan devreye girer, seçimi onay kutularıyla değiştirirsin.",
+        "Türü seç: devre (turlar, egzersizler arası ve her turdan sonra dinlenme), AMRAP (dakika cinsinden süre sınırı) veya EMOM (saniye cinsinden aralık ve tur).",
+        "Her egzersiz için tekrar ve ağırlık belirle. Bir süre girersen (örn. 40 sn), egzersiz danışanında otomatik olarak süreye göre işler.",
+        "Devrenin altında yaklaşık süreyi görürsün. Planı her zamanki gibi yayınla ve ata.",
+        "Sonuçları danışan dosyasında „Son antrenmanlar“ altında görürsün: tamamlanan turlar, toplam süre ve tur süreleri.",
+      ],
+      tips: [
+        "Şablon kütüphanesinde dört hazır devre planı var: evde tüm vücut, kettlebell ile AMRAP, EMOM atletik ve spor salonunda makine devresi.",
+        "Danışanlar serbest antrenmanda kendi devrelerini de oluşturabilir veya devre şablonlarını başlatabilir.",
       ],
     },
     "lauftraining-kunden": {

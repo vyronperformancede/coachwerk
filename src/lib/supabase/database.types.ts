@@ -5143,14 +5143,14 @@ isOneToOne: false
                   ]
                 },"workout_days": {
                   Row: {
-                    "day_index": number,"id": string,"is_rest": boolean,"name": string | null,"notes": string | null,"organization_id": string,"week_id": string
+                    "circuits": NonNullable<Json>,"day_index": number,"id": string,"is_rest": boolean,"name": string | null,"notes": string | null,"organization_id": string,"week_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "day_index": number,"id"?: string,"is_rest"?: boolean,"name"?: string | null,"notes"?: string | null,"organization_id": string,"week_id": string
+                    "circuits"?: NonNullable<Json>,"day_index": number,"id"?: string,"is_rest"?: boolean,"name"?: string | null,"notes"?: string | null,"organization_id": string,"week_id": string
                   }
                   Update: {
-                    "day_index"?: number,"id"?: string,"is_rest"?: boolean,"name"?: string | null,"notes"?: string | null,"organization_id"?: string,"week_id"?: string
+                    "circuits"?: NonNullable<Json>,"day_index"?: number,"id"?: string,"is_rest"?: boolean,"name"?: string | null,"notes"?: string | null,"organization_id"?: string,"week_id"?: string
                   }
                   Relationships: [
                     {
@@ -5259,14 +5259,14 @@ isOneToOne: false
                   ]
                 },"workout_sessions": {
                   Row: {
-                    "assignment_id": string | null,"client_id": string,"created_at": string,"finished_at": string | null,"id": string,"live_session_id": string | null,"logged_by": string | null,"notes": string | null,"organization_id": string,"paused_seconds": number,"perceived_exertion": number | null,"started_at": string,"status": string,"title": string,"updated_at": string,"workout_day_id": string | null
+                    "assignment_id": string | null,"circuit_results": NonNullable<Json>,"client_id": string,"created_at": string,"finished_at": string | null,"id": string,"live_session_id": string | null,"logged_by": string | null,"notes": string | null,"organization_id": string,"paused_seconds": number,"perceived_exertion": number | null,"started_at": string,"status": string,"title": string,"updated_at": string,"workout_day_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "assignment_id"?: string | null,"client_id": string,"created_at"?: string,"finished_at"?: string | null,"id": string,"live_session_id"?: string | null,"logged_by"?: string | null,"notes"?: string | null,"organization_id": string,"paused_seconds"?: number,"perceived_exertion"?: number | null,"started_at"?: string,"status"?: string,"title": string,"updated_at"?: string,"workout_day_id"?: string | null
+                    "assignment_id"?: string | null,"circuit_results"?: NonNullable<Json>,"client_id": string,"created_at"?: string,"finished_at"?: string | null,"id": string,"live_session_id"?: string | null,"logged_by"?: string | null,"notes"?: string | null,"organization_id": string,"paused_seconds"?: number,"perceived_exertion"?: number | null,"started_at"?: string,"status"?: string,"title": string,"updated_at"?: string,"workout_day_id"?: string | null
                   }
                   Update: {
-                    "assignment_id"?: string | null,"client_id"?: string,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"live_session_id"?: string | null,"logged_by"?: string | null,"notes"?: string | null,"organization_id"?: string,"paused_seconds"?: number,"perceived_exertion"?: number | null,"started_at"?: string,"status"?: string,"title"?: string,"updated_at"?: string,"workout_day_id"?: string | null
+                    "assignment_id"?: string | null,"circuit_results"?: NonNullable<Json>,"client_id"?: string,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"live_session_id"?: string | null,"logged_by"?: string | null,"notes"?: string | null,"organization_id"?: string,"paused_seconds"?: number,"perceived_exertion"?: number | null,"started_at"?: string,"status"?: string,"title"?: string,"updated_at"?: string,"workout_day_id"?: string | null
                   }
                   Relationships: [
                     {

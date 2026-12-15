@@ -3,6 +3,7 @@
  * Grundidee aller Pläne: Doppelprogression – erst Wiederholungen bis zur oberen Grenze steigern, dann Gewicht erhöhen.
  */
 import type { L10n, TemplateDay, TemplateExercise, TemplateWeek, TrainingTemplate } from "./types";
+import { circuitTemplates } from "./circuits";
 
 const t = (de: string, en: string, tr: string): L10n => ({ de, en, tr });
 
@@ -300,6 +301,7 @@ const strength: TrainingTemplate = {
 // ---------------------------------------------------------------------------
 // 6. Fettabbau: Zirkeltraining und Ausdauer
 // ---------------------------------------------------------------------------
+const FATLOSS_CIRCUIT = { key: "A", mode: "circuit", rounds: 3, rest_exercise_s: 15, rest_round_s: 90, time_cap_s: null, interval_s: null } as const;
 const circuitA: TemplateExercise[] = [
   r("goblet-squat", 3, 12, 12, 15, { group: "A" }),
   r("push-up", 3, 8, 12, 15, { group: "A" }),
@@ -325,18 +327,18 @@ const fatloss: TrainingTemplate = {
   goalText: t("Fettabbau bei Muskelerhalt", "Fat loss while keeping muscle", "Kası koruyarak yağ kaybı"),
   weeks: [{
     days: [
-      { day: 0, name: t("Zirkel A", "Circuit A", "Devre A"), notes: CIRCUIT_NOTE, exercises: circuitA },
+      { day: 0, name: t("Zirkel A", "Circuit A", "Devre A"), notes: CIRCUIT_NOTE, circuits: [FATLOSS_CIRCUIT], exercises: circuitA },
       { day: 1, name: t("Ausdauer locker", "Easy cardio", "Hafif kardiyo"), exercises: [
         s("incline-walk", 1, 1800, 0, { note: t("Zügiges Gehen, du kannst dich noch unterhalten.", "Brisk walk, you can still hold a conversation.", "Tempolu yürüyüş, hâlâ konuşabilmelisin.") }),
       ] },
-      { day: 2, name: t("Zirkel B", "Circuit B", "Devre B"), notes: CIRCUIT_NOTE, exercises: [
+      { day: 2, name: t("Zirkel B", "Circuit B", "Devre B"), notes: CIRCUIT_NOTE, circuits: [FATLOSS_CIRCUIT], exercises: [
         r("walking-lunge", 3, 10, 10, 15, { group: "A", note: PER_SIDE }),
         r("dumbbell-thruster", 3, 10, 12, 15, { group: "A" }),
         r("lat-pulldown", 3, 12, 12, 15, { group: "A" }),
         r("glute-bridge", 3, 15, 15, 15, { group: "A" }),
         r("burpee", 3, 8, 10, 90, { group: "A" }),
       ] },
-      { day: 4, name: t("Zirkel A", "Circuit A", "Devre A"), notes: CIRCUIT_NOTE, exercises: circuitA },
+      { day: 4, name: t("Zirkel A", "Circuit A", "Devre A"), notes: CIRCUIT_NOTE, circuits: [FATLOSS_CIRCUIT], exercises: circuitA },
       { day: 5, name: t("Ausdauer lang", "Long cardio", "Uzun kardiyo"), exercises: [
         s("walking", 1, 2700, 0, { note: t("Spaziergang oder Wanderung im Freien.", "Walk or hike outdoors.", "Açık havada yürüyüş veya doğa yürüyüşü.") }),
       ] },
@@ -452,4 +454,4 @@ const mobility: TrainingTemplate = {
   }],
 };
 
-export const trainingTemplates: TrainingTemplate[] = [beginnerGym, homeTemplate, upperLower, ppl, strength, fatloss, glutes, mobility];
+export const trainingTemplates: TrainingTemplate[] = [beginnerGym, homeTemplate, upperLower, ppl, strength, fatloss, glutes, mobility, ...circuitTemplates];
