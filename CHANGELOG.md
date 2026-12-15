@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Eigene Zirkel und aufklappbare Zirkel-Vorlagen (2026-12-15)
+
+### Neu
+- „Meine Zirkel“ auf der Trainingsseite: eigene Zirkel bauen (`/kunde/training/zirkel/neu`), bearbeiten, löschen und starten (`session?own=<id>`); Art, Runden/Pausen bzw. Zeitlimit/Intervall, 2–12 Übungen mit Wiederholungen, Sekunden oder ohne Vorgabe
+- Zirkel-Vorlagen aufklappbar mit Übungsliste und Hinweisen
+- Migration `20261215000400_own_circuits`: Tabelle `client_circuits` (nur der Kunde schreibt, Coach liest; max. 30 je Kunde; Form per Check-Funktion); RLS- und Unit-Tests
+- Hilfe-Artikel „Eigene Zirkel bauen und speichern“, Texte auf /funktionen, Neuerungen, Funktionsvideo self-circuits neu aufgenommen (de/en/tr)
+
 ## [Unreleased] – Zirkeltraining mit AMRAP und EMOM (2026-12-15)
 
 ### Neu

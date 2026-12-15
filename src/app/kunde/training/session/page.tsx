@@ -13,6 +13,7 @@ import { pageMetadata } from "@/lib/page-meta";
 import { exerciseName, snapshotExerciseName } from "@/lib/exercise-name";
 import { parseCircuitResults, parseCircuits, type CircuitConfig } from "@/lib/workout/circuit";
 import { circuitPreset } from "@/content/templates/circuits";
+import { parseOwnExercises } from "@/lib/workout/own-circuit";
 import type { TrackerCircuit } from "@/lib/workout/tracker-model";
 
 export const generateMetadata = () => pageMetadata("training");
@@ -31,6 +32,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   const dayId = uuid.safeParse(sp.day);
   const assignmentId = uuid.safeParse(sp.assignment);
   const preset = typeof sp.preset === "string" && !dayId.success && !sessionId.success ? circuitPreset(sp.preset) : null;
+  const ownId = !dayId.success && !sessionId.success && !preset ? uuid.safeParse(sp.own) : null;
 
   let serverState: TrackerState | null = null;
   let template: Omit<TrackerState, "id" | "started_at" | "updatedAt"> | null = null;
@@ -144,6 +146,31 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
     template = {
       assignment_id: null, workout_day_id: null, title: preset.day.name[locale].slice(0, 120), status: "in_progress", finished_at: null,
       paused_seconds: 0, paused_at: null, perceived_exertion: null, notes: "", exercises, circuits: toTracker(preset.day.circuits ?? []), deletedSetIds: [], syncedAt: null,
+    };
+  } else if (ownId?.success) {
+    // Eigener, gespeicherter Zirkel als freies Training
+    const { data: own } = await supabase.from("client_circuits").select("name, config, exercises").eq("id", ownId.data).eq("client_id", clientId).maybeSingle();
+    const config = parseCircuits([own?.config])[0];
+    if (!own || !config) notFound();
+    const list = parseOwnExercises(own.exercises);
+    const { data: lib } = await supabase.from("exercises").select("id, slug, name_de, name_en, measure, organization_id").in("id", list.map((e) => e.exercise_id));
+    const exercises: TrackerExercise[] = list.flatMap((e, i) => {
+      const x = lib?.find((l) => l.id === e.exercise_id);
+      if (!x) return [];
+      const presc = { sets: config.rounds, reps_min: e.reps, reps_max: e.reps, duration_seconds: e.seconds, distance_m: null, weight_kg: null, rest_seconds: null, rpe: null, rir: null, tempo: "", warmup_sets: 0 };
+      return [{
+        key: `${i}-${x.id}`, exercise_id: x.id, name: exerciseName(x, locale), measure: x.measure, slug: librarySlug(x),
+        planned_exercise_id: null, group_key: "A", work_seconds: e.seconds, rest_seconds: null,
+        target: prescription(presc, t), notes: "", skipped: false,
+        sets: Array.from({ length: config.mode === "amrap" ? 1 : config.rounds }, () => ({
+          id: crypto.randomUUID(), set_type: "work" as const, weight_kg: null, reps: e.reps, rpe: null, rir: null,
+          duration_seconds: e.seconds, distance_m: null, completed: false, completed_at: null,
+        })),
+      }];
+    });
+    template = {
+      assignment_id: null, workout_day_id: null, title: own.name.slice(0, 120), status: "in_progress", finished_at: null,
+      paused_seconds: 0, paused_at: null, perceived_exertion: null, notes: "", exercises, circuits: toTracker([config]), deletedSetIds: [], syncedAt: null,
     };
   } else {
     template = {

@@ -65,3 +65,38 @@ describe("Zirkel im Trainingsplan", () => {
     expect((await other.client.from("workout_sessions").select("id").eq("id", id)).data).toEqual([]);
   });
 });
+
+describe("Eigene Zirkel (client_circuits)", () => {
+  const exercises = () => [{ exercise_id: squat, reps: 12, seconds: null }, { exercise_id: pushup, reps: null, seconds: 40 }];
+
+  it("Kunde legt eigenen Zirkel an, Coach sieht ihn, fremde Nutzer nicht", async () => {
+    const id = randomUUID();
+    const ins = await client.client.from("client_circuits").insert({ id, organization_id: org, client_id: clientRow, created_by: client.id, name: "Bauch", config: amrap, exercises: exercises() });
+    expect(ins.error).toBeNull();
+    expect((await owner.client.from("client_circuits").select("id").eq("id", id)).data).toHaveLength(1);
+    expect((await other.client.from("client_circuits").select("id").eq("id", id)).data).toHaveLength(0);
+    // Coach darf nicht ändern oder löschen
+    await owner.client.from("client_circuits").update({ name: "Coach" }).eq("id", id);
+    await owner.client.from("client_circuits").delete().eq("id", id);
+    expect((await admin().from("client_circuits").select("name").eq("id", id).single()).data!.name).toBe("Bauch");
+    expect((await client.client.from("client_circuits").update({ name: "Core" }).eq("id", id)).error).toBeNull();
+    expect((await client.client.from("client_circuits").delete().eq("id", id)).error).toBeNull();
+    expect((await admin().from("client_circuits").select("id").eq("id", id)).data).toHaveLength(0);
+  });
+
+  it("weist ungültige Inhalte und fremde Kunden ab", async () => {
+    const base = { organization_id: org, client_id: clientRow, created_by: client.id, name: "X", config: amrap };
+    for (const bad of [
+      { exercises: [exercises()[0]] },
+      { exercises: [{ ...exercises()[0], reps: 12, seconds: 30 }, exercises()[1]] },
+      { exercises: [{ ...exercises()[0], extra: "<script>" }, exercises()[1]] },
+      { exercises: exercises(), config: { ...amrap, key: "B" } },
+      { exercises: exercises(), config: { ...amrap, time_cap_s: null } },
+    ]) {
+      const r = await client.client.from("client_circuits").insert({ id: randomUUID(), ...base, ...bad });
+      expect(r.error).not.toBeNull();
+    }
+    const foreign = await other.client.from("client_circuits").insert({ id: randomUUID(), ...base, created_by: other.id, exercises: exercises() });
+    expect(foreign.error).not.toBeNull();
+  });
+});

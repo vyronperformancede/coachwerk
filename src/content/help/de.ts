@@ -143,7 +143,7 @@ export const helpDe: HelpTexts = {
       summary: "Die App führt dich Runde für Runde durch deinen Zirkel – mit Timer, Signaltönen und Vibration.",
       steps: [
         "Hat dein Coach einen Zirkel geplant, siehst du im Training oben eine goldene Karte „Zirkel A“. Tippe auf „Zirkel starten“.",
-        "Ohne Plan: Öffne „Training“ und starte unter „Zirkel-Vorlagen“ einen fertigen Zirkel – oder starte ein freies Training, füge Übungen hinzu und tippe auf „Zirkel bilden“.",
+        "Ohne Plan: Öffne „Training“ und tippe unter „Zirkel-Vorlagen“ auf einen Zirkel – du siehst alle Übungen mit Wiederholungen oder Zeit und startest ihn mit „Starten“. Eigene Zirkel baust und speicherst du unter „Meine Zirkel“, spontan geht es im freien Training mit „Zirkel bilden“.",
         "Beim Bilden wählst du die Übungen und die Art: Zirkel (feste Runden mit Pausen), AMRAP (so viele Runden wie möglich im Zeitlimit) oder EMOM (jede Minute eine Übung).",
         "Oben steht groß „Runde 1 von 3“ und die aktuelle Übung. Bei Wiederholungen tippst du auf „Erledigt“, bei Zeitvorgaben läuft die Zeit von selbst ab.",
         "Danach startet die Pause automatisch. Die letzten drei Sekunden piepen, beim Wechsel vibriert das Handy. Pausen kannst du überspringen.",
@@ -153,6 +153,23 @@ export const helpDe: HelpTexts = {
         "AMRAP: Die Uhr läuft weiter, auch wenn du kurz verschnaufst. Gezählt werden Runden und Übungen der angefangenen Runde.",
         "EMOM: Bist du vor Ablauf des Intervalls fertig, tippe auf „Erledigt“ – die Restzeit ist Pause.",
         "Du kannst den Zirkel pausieren, das Fenster schließen und später fortsetzen. Der Ablauf bleibt gespeichert, auch offline.",
+      ],
+    },
+    "eigene-zirkel": {
+      title: "Eigene Zirkel bauen und speichern",
+      summary: "Stell dir einen Zirkel aus beliebigen Übungen zusammen, speichere ihn und starte ihn jederzeit wieder.",
+      steps: [
+        "Öffne „Training“ und tippe unter „Meine Zirkel“ auf „Eigenen Zirkel bauen“.",
+        "Gib einen Namen ein und wähle die Art: Zirkel (feste Runden mit Pausen), AMRAP (Zeitlimit) oder EMOM (Intervall).",
+        "Lege Runden und Pausen fest bzw. Zeitlimit oder Intervall.",
+        "Tippe auf „Übung hinzufügen“ und wähle mindestens zwei Übungen. Für jede Übung legst du Wiederholungen, Sekunden oder keine Vorgabe fest. Mit den Pfeilen änderst du die Reihenfolge.",
+        "Tippe auf „Speichern und starten“ – oder nur auf „Speichern“. Der Zirkel erscheint unter „Meine Zirkel“.",
+        "Tippe dort auf einen Zirkel, um die Übungen zu sehen, ihn zu starten oder zu bearbeiten.",
+      ],
+      tips: [
+        "Bei Übungen mit Sekunden läuft die Zeit im Zirkel automatisch ab, bei Wiederholungen tippst du auf „Erledigt“.",
+        "Du kannst bis zu 30 eigene Zirkel speichern. Löschen geht unter „Bearbeiten“.",
+        "Wirst du betreut, sieht dein Coach deine eigenen Zirkel und deine Ergebnisse.",
       ],
     },
     "laufplan": {

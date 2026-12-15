@@ -42,6 +42,7 @@ export const helpArticles = [
   { slug: "training-aufzeichnen", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training"), appPaths: ["/kunde/training"] },
   { slug: "trainings-werkzeuge", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/timer"), appPaths: ["/kunde/training/timer"] },
   { slug: "zirkeltraining", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training", "[data-testid=circuit-presets]") },
+  { slug: "eigene-zirkel", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training", "[data-testid=own-circuits]"), appPaths: ["/kunde/training/zirkel/neu", "/kunde/training/zirkel/[id]"] },
   { slug: "laufplan", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/laufen"), appPaths: ["/kunde/laufen", "/kunde/laufen/plan"] },
   { slug: "lauf-gpx-import", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/laufen/{janaRun}", "main .cw-run-map"), appPaths: ["/kunde/laufen/neu", "/kunde/laufen/[id]"] },
   { slug: "verlauf-und-rekorde", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/rekorde"), appPaths: ["/kunde/training/verlauf", "/kunde/training/rekorde"] },

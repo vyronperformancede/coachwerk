@@ -16,7 +16,7 @@ import { createClient } from "@supabase/supabase-js";
 import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
-import { localizeCircuits, seedCircuitProgram, seedCircuitSessions } from "./circuit-demo.mjs";
+import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -59,6 +59,10 @@ const circuitProgram = await seedCircuitProgram(admin, { org: demoOrg, coachUser
 for (const c of [jana, lena]) {
   const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
   await seedCircuitSessions(admin, { org: row.organization_id, clientId: row.id });
+}
+{
+  const row = (await admin.from("clients").select("id, organization_id, user_id").eq("id", jana.id).single()).data;
+  await seedOwnCircuit(admin, { org: row.organization_id, clientId: row.id, userId: row.user_id });
 }
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
 const fill = (p) => p.replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
