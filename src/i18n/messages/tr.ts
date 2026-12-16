@@ -24,6 +24,7 @@ import { trFormCheck } from "./formcheck/tr";
 import { trSocialPost } from "./social-post/tr";
 import { trChatReply } from "./chat-reply/tr";
 import { trAppBranding } from "./app-branding/tr";
+import { trSubstitution } from "./substitution/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -54,6 +55,7 @@ export const tr: Messages = {
   socialPost: trSocialPost,
   chatReply: trChatReply,
   appBranding: trAppBranding,
+  substitution: trSubstitution,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -200,6 +202,7 @@ export const tr: Messages = {
     library: "Kütüphane", exercises: "Egzersizler", workout: "Antrenman", payments: "Ödemeler", automations: "Otomasyonlar", reports: "Raporlar", privacyRequests: "Gizlilik", support: "Destek", mainNav: "Ana gezinme", team: "Ekip",
     live: "Canlı antrenman", website: "Web sitesi", courses: "Kurslar ve programlar", studio: "Stüdyo ve giriş", labValues: "Laboratuvar değerleri", cycle: "Döngü",
     appBranding: "Uygulama markası",
+    substitution: "Tatil vekaleti",
     integrations: "API ve webhook'lar",
     settings: "Ayarlar", more: "Daha fazla", home: "Ana sayfa", admin: "Süper yönetici", adminPlans: "Paketler", backToApp: "Uygulamaya dön",
   },
@@ -2173,6 +2176,8 @@ export const tr: Messages = {
         finder_ended: "„Koç bul“ üzerinden bir koçluk sona erdi.",
         finder_request: "„Koç bul“ üzerinden yeni talep.",
         quiz_lead: "Yeni test yanıtı: Bir aday yanıtlarını sana gönderdi.",
+        substitution_assigned: "Vekil olarak atandın. Notlara göz at.",
+        substitution_ended: "Vekaletin sona erdi. Devir notuna göz at.",
         finder_withdrawn: "„Koç bul“ üzerinden gelen bir talep geri çekildi.",
         finder_scheduled: "Randevu önerin kabul edildi.",
         finder_reschedule: "Lütfen bir talep için başka bir zaman öner.",
@@ -3042,6 +3047,7 @@ export const tr: Messages = {
   pageTitles: {
     revenueCockpit: "Gelir kokpiti",
     appBranding: "Danışan uygulaması markası",
+    substitution: "Tatil vekaleti",
     formCheck: "Yapay zekâ form kontrolü",
     aiPlan: "Yapay zekâ plan taslağı",
     intervalTimer: "Interval zamanlayıcı",

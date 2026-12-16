@@ -26,6 +26,7 @@ import { deFormCheck } from "./formcheck/de";
 import { deSocialPost } from "./social-post/de";
 import { deChatReply } from "./chat-reply/de";
 import { deAppBranding } from "./app-branding/de";
+import { deSubstitution } from "./substitution/de";
 
 export const de = {
   ...deExt,
@@ -52,6 +53,7 @@ export const de = {
   socialPost: deSocialPost,
   chatReply: deChatReply,
   appBranding: deAppBranding,
+  substitution: deSubstitution,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -283,6 +285,7 @@ export const de = {
     automations: "Automatisierungen",
     website: "Website",
     appBranding: "App-Branding",
+    substitution: "Urlaubsvertretung",
     courses: "Kurse & Programme",
     studio: "Studio & Check-in",
     labValues: "Laborwerte",
@@ -2615,6 +2618,8 @@ export const de = {
         finder_ended: "Eine Betreuung über „Coach finden“ wurde beendet.",
         finder_request: "Neue Anfrage aus „Coach finden“.",
         quiz_lead: "Neues Lead-Quiz: Ein Interessent hat dir seine Antworten geschickt.",
+        substitution_assigned: "Du wurdest als Vertretung eingetragen. Sieh dir die Hinweise an.",
+        substitution_ended: "Deine Vertretung ist beendet. Sieh dir die Übergabe an.",
         finder_withdrawn: "Eine Anfrage aus „Coach finden“ wurde zurückgezogen.",
         finder_scheduled: "Dein Terminvorschlag wurde angenommen.",
         finder_reschedule: "Bitte schlag für eine Anfrage einen anderen Termin vor.",
@@ -3488,6 +3493,7 @@ export const de = {
   pageTitles: {
     revenueCockpit: "Umsatz-Cockpit",
     appBranding: "Kunden-App-Branding",
+    substitution: "Urlaubsvertretung",
     formCheck: "KI-Formcheck",
     aiPlan: "KI-Planentwurf",
     intervalTimer: "Intervall-Timer",

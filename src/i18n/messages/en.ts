@@ -24,6 +24,7 @@ import { enFormCheck } from "./formcheck/en";
 import { enSocialPost } from "./social-post/en";
 import { enChatReply } from "./chat-reply/en";
 import { enAppBranding } from "./app-branding/en";
+import { enSubstitution } from "./substitution/en";
 
 export const en: Messages = {
   ...enExt,
@@ -50,6 +51,7 @@ export const en: Messages = {
   socialPost: enSocialPost,
   chatReply: enChatReply,
   appBranding: enAppBranding,
+  substitution: enSubstitution,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -196,6 +198,7 @@ export const en: Messages = {
     library: "Library", exercises: "Exercises", workout: "Workout", payments: "Payments", automations: "Automations", reports: "Reports", privacyRequests: "Privacy", support: "Support", mainNav: "Main navigation", team: "Team",
     live: "Live training", website: "Website", courses: "Courses & programs", studio: "Studio & check-in", labValues: "Lab values", cycle: "Cycle",
     appBranding: "App branding",
+    substitution: "Holiday cover",
     integrations: "API & webhooks",
     settings: "Settings", more: "More", home: "Home", admin: "Super admin", adminPlans: "Plans", backToApp: "Back to app",
   },
@@ -2169,6 +2172,8 @@ export const en: Messages = {
         finder_ended: "A coaching via “Find a coach” has ended.",
         finder_request: "New request from “Find a coach”.",
         quiz_lead: "New lead quiz: a prospect has sent you their answers.",
+        substitution_assigned: "You have been set as cover. Take a look at the notes.",
+        substitution_ended: "Your cover period has ended. Take a look at the handover.",
         finder_withdrawn: "A request from “Find a coach” was withdrawn.",
         finder_scheduled: "Your proposed appointment was accepted.",
         finder_reschedule: "Please propose another time for a request.",
@@ -3038,6 +3043,7 @@ export const en: Messages = {
   pageTitles: {
     revenueCockpit: "Revenue cockpit",
     appBranding: "Client app branding",
+    substitution: "Holiday cover",
     formCheck: "AI form check",
     aiPlan: "AI plan draft",
     intervalTimer: "Interval timer",
