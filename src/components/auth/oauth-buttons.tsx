@@ -26,19 +26,36 @@ function AppleLogo() {
  * „Weiter mit Google/Apple“ – normale Links auf /auth/oauth/<anbieter> (keine Formulare, siehe CSP).
  * Erscheint nur für Anbieter, deren Schalter aktiv ist.
  */
-export function OAuthButtons({ providers, next, accountType, className = "" }: { providers: OAuthProvider[]; next?: string; accountType?: "coach" | "self"; className?: string }) {
+export function OAuthButtons({ providers, next, accountType, consentMissing = false, className = "" }: { providers: OAuthProvider[]; next?: string; accountType?: "coach" | "self"; consentMissing?: boolean; className?: string }) {
   const { t } = useT();
   if (providers.length === 0) return null;
   return (
     <div className={className} data-testid="oauth-buttons">
       <div className="space-y-3">
-        {providers.map((p) => (
-          <a key={p} href={oauthStartHref(p, { next, accountType })} className={buttonClasses("secondary", "md", "w-full")} data-testid={`oauth-${p}`}>
-            {p === "google" ? <GoogleLogo /> : <AppleLogo />}
-            {t(p === "google" ? "auth.social.google" : "auth.social.apple")}
-          </a>
-        ))}
+        {providers.map((p) => {
+          const content = (
+            <>
+              {p === "google" ? <GoogleLogo /> : <AppleLogo />}
+              {t(p === "google" ? "auth.social.google" : "auth.social.apple")}
+            </>
+          );
+          // Ohne Zustimmung kein Link: deaktivierter Knopf, damit niemand ohne Haken zum Anbieter springt.
+          return consentMissing ? (
+            <button key={p} type="button" disabled aria-describedby="oauth-consent-hint" className={buttonClasses("secondary", "md", "w-full")} data-testid={`oauth-${p}`}>
+              {content}
+            </button>
+          ) : (
+            <a key={p} href={oauthStartHref(p, { next, accountType })} className={buttonClasses("secondary", "md", "w-full")} data-testid={`oauth-${p}`}>
+              {content}
+            </a>
+          );
+        })}
       </div>
+      {consentMissing && (
+        <p id="oauth-consent-hint" className="mt-2 text-xs text-fg-3" data-testid="oauth-consent-hint">
+          {t("auth.social.consentFirst")}
+        </p>
+      )}
       <AuthDivider />
     </div>
   );

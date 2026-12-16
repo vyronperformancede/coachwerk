@@ -123,6 +123,7 @@ export const tr: Messages = {
       divider: "veya e-posta ile",
       error: "Giriş iptal edildi veya başarısız oldu. Lütfen tekrar dene.",
       linkError: "Bu bağlantının süresi dolmuş veya geçersiz. Lütfen yenisini iste.",
+      consentFirst: "Önce yukarıdaki iki kutuyu işaretle (yaş ve kullanım koşulları), ardından Google veya Apple ile devam edebilirsin.",
       completeTitle: "Neredeyse bitti",
       completeSubtitle: "{email} olarak giriş yaptın. Lütfen aşağıdaki noktaları onayla.",
       completeSubmit: "Kaydı tamamla",

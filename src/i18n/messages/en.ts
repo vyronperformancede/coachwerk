@@ -119,6 +119,7 @@ export const en: Messages = {
       divider: "or with email",
       error: "Sign-in was cancelled or failed. Please try again.",
       linkError: "This link has expired or is invalid. Please request a new one.",
+      consentFirst: "Tick both boxes above first (age and terms of use), then you can continue with Google or Apple.",
       completeTitle: "Almost done",
       completeSubtitle: "You are signed in as {email}. Please confirm the following.",
       completeSubmit: "Complete sign-up",

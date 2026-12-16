@@ -55,7 +55,7 @@ export const helpTr: HelpTexts = {
       tips: [
         "E-posta gelmedi mi? Spam klasörüne bak.",
         "Seni biri davet etti mi? Önce tavsiye bağlantısını aç. Böylece daha uzun denersin.",
-        "Daha hızlısı: „Google ile devam et“ veya „Apple ile devam et“ (görünüyorsa). Şifre ve onay e-postası gerekmez. Sonra sadece kullanım koşullarını onaylarsın.",
+        "Daha hızlısı: „Google ile devam et“ veya „Apple ile devam et“ (görünüyorsa). Şifre ve onay e-postası gerekmez. Önce yaş ve kullanım koşulları kutularını işaretle, aksi halde düğmeler gri kalır.",
       ],
     },
     "fitness-rechner": {

@@ -168,6 +168,7 @@ export const de = {
       divider: "oder mit E-Mail",
       error: "Die Anmeldung wurde abgebrochen oder ist fehlgeschlagen. Bitte versuche es erneut.",
       linkError: "Der Link ist abgelaufen oder ungültig. Bitte fordere einen neuen an.",
+      consentFirst: "Setze zuerst die beiden Haken oben (Alter und Nutzungsbedingungen), dann geht es mit Google oder Apple weiter.",
       completeTitle: "Fast geschafft",
       completeSubtitle: "Du bist als {email} angemeldet. Bestätige noch kurz die folgenden Punkte.",
       completeSubmit: "Registrierung abschließen",
