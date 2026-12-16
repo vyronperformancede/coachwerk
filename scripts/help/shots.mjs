@@ -23,6 +23,7 @@ import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
+import { clearAppBranding, seedAppBranding } from "./app-branding-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -156,6 +157,9 @@ if (!pdfOnly) {
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)
         if (a.shot.path.includes("#")) await page.goto("about:blank");
+        // Coach-Branding nur für den eigenen Artikel (sonst zeigen alle Kunden-App-Bilder das fiktive Branding)
+        const branded = a.slug === "kunden-app-branding";
+        if (branded) await seedAppBranding(admin, { org: demoOrg });
         await page.goto(fill(a.shot.path));
         await settle(page);
         // Pfad mit #anker: Abschnitt an den oberen Rand scrollen (z. B. Übungsvideo weiter unten auf der Seite)
@@ -183,6 +187,7 @@ if (!pdfOnly) {
         const out = `public/hilfe/${locale}/${a.slug}.webp`;
         writeFileSync(out, await sharp(png).webp({ quality: device === "mobile" ? 72 : 78 }).toBuffer());
         console.log(`✓ ${out}`);
+        if (branded) await clearAppBranding(admin, demoOrg);
       }
     }
     await ctx.close();

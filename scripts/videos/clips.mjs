@@ -12,6 +12,7 @@ import { prepareAiPlan } from "../help/ai-plan-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
+import { clearAppBranding, resetAppBrandingFields, seedAppBranding } from "../help/app-branding-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -85,6 +86,18 @@ async function prepareAiPlanClip(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   await prepareAiPlan(sb, { demoOrg: cfg.demoOrg, locale });
+}
+/** Coach-Branding: Logo, Icon und Domain (wartet auf DNS) vorbereiten; Name und Farbe trägt der Clip selbst ein. */
+const brandingAdmin = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+async function prepareAppBranding() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = brandingAdmin();
+  await seedAppBranding(sb, { org: cfg.demoOrg });
+  await resetAppBrandingFields(sb, cfg.demoOrg);
+}
+async function cleanupAppBranding() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  await clearAppBranding(brandingAdmin(), cfg.demoOrg);
 }
 
 /** Zyklusbasiertes Training: Zyklusdaten mit Anpassung für Jana (selbst) und Lena (Freigabe an den Demo-Coach), lokal. */
@@ -608,6 +621,17 @@ export const CLIPS = [
     { tap: true, target: '[data-testid="radar-message"] button[type="submit"]' }, { wait: 2600 },
     { tap: true, target: 'main details > summary' }, { wait: 600 },
     { scroll: 400, ms: 1600 }, { wait: 2200 },
+  ] },
+  // Kunden-App-Branding: App-Name und Farbe eintragen, Vorschau aktualisiert sich, Logo/Icon, eigene Domain mit DNS-Eintrag
+  { id: "coach-appBranding", feature: "appBranding", as: "coach", device: "desktop", start: "/app/branding", prepare: prepareAppBranding, cleanup: cleanupAppBranding, steps: [
+    { wait: 900 },
+    { hover: true, target: '[data-testid="branding-preview"]' }, { wait: 1200 },
+    { type: "PEAK Coaching", target: 'input[name="app_name"]' }, { wait: 500 },
+    { type: "#FF6B35", target: 'input[name="accent_color"]' }, { wait: 500 },
+    { tap: true, target: 'form:has(input[name="app_name"]) button[type="submit"]' }, { wait: 2400 },
+    { hover: true, target: '[data-testid="branding-homescreen"]' }, { wait: 1800 },
+    { scrollTo: '[data-testid="branding-icon"]', ms: 1800 }, { wait: 1400 },
+    { scrollTo: '[data-testid="dns-records"]', ms: 1800 }, { wait: 2600 },
   ] },
   // Menü: Gruppen aufklappen, „?“ zeigt die Kurzerklärung, Reihenfolge in den Einstellungen
   { id: "coach-menu", feature: "menu", as: "coach", device: "desktop", start: "/app", steps: [

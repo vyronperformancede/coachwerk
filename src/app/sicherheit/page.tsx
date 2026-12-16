@@ -7,6 +7,7 @@ import { Alert } from "@/components/ui/feedback";
 import { MfaPanel } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { loadHostBranding } from "@/server/app-branding";
 import { createClient } from "@/lib/supabase/server";
 
 export const generateMetadata = () => pageMetadata("security", { robots: { index: false } });
@@ -17,7 +18,7 @@ export default async function SecurityPage({ searchParams }: PageProps<"/sicherh
   const sp = await searchParams;
   const { t } = await getT();
   const hasOrg = !!(await getActiveMembership("staff"));
-  const passkeyEnabled = (await (await createClient()).rpc("passkey_login_enabled")).data === true;
+  const passkeyEnabled = (await (await createClient()).rpc("passkey_login_enabled")).data === true && !(await loadHostBranding()); // Coach-Domain: Passkeys sind an a-i-1.de gebunden
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 px-4 py-10">
       <Logo />

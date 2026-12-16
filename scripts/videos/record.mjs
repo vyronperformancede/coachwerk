@@ -203,6 +203,8 @@ for (const [k, list] of groups) {
       try { await record(page, clip, out, locale); console.log(`✓ ${out}`); }
       catch (e) { console.error(`✗ ${out}: ${e.message}`); }
       await page.close();
+      // Aufräumen nach dem Clip (z. B. Coach-Branding entfernen, damit andere Clips das Produktdesign zeigen)
+      if (clip.cleanup) await clip.cleanup(locale);
     }
   }
   await ctx.close();
