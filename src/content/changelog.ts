@@ -20,6 +20,12 @@ const de: Release[] = [
     "Werte von Hand eintragen oder automatisch per Kurzbefehl aus Apple Health senden – auch von Garmin, Oura, Polar oder Whoop, wenn sie dorthin synchronisieren.",
     "Freiwillig und privat: Coaches sehen die Werte nur mit deiner Freigabe. Abschalten und Löschen geht jederzeit.",
   ] },
+  { date: "2026-12-17", title: "Kühlschrank-Rezept", items: [
+    "Kühlschrank oder Vorrat fotografieren: Die KI erkennt, was da ist, und schlägt drei Rezepte für eine Portion vor.",
+    "Die Rezepte passen zu deinen restlichen Werten von heute, mit Zutaten, Zubereitung und geschätzten Makros. Das passendste steht oben.",
+    "Wünsche wie vegetarisch oder viel Eiweiß und die verfügbare Zeit berücksichtigen; falsch erkannte Zutaten abwählen und neu vorschlagen lassen.",
+    "Das gekochte Rezept mit einem Tipp ins Tagebuch eintragen. Fotos und Ergebnisse werden nicht gespeichert, dein Name wird nicht übertragen.",
+  ] },
   { date: "2026-12-17", title: "Wochen-Video", items: [
     "Jeden Montag gibt es deine letzte Woche als kurzes Video: Trainings, Trainingszeit, bewegtes Gewicht, neue Bestwerte, Kilometer und der Vergleich zur Vorwoche, mit hochzählenden Zahlen.",
     "Du wählst bis zu fünf Werte, auf Wunsch mit Vornamen und Link, und speicherst oder teilst das Video direkt als Story oder Reel. Dein Gewicht ist nie vorausgewählt.",
@@ -207,6 +213,12 @@ const en: Release[] = [
     "Enter values manually or send them automatically from Apple Health via a shortcut – also from Garmin, Oura, Polar or Whoop if they sync there.",
     "Voluntary and private: coaches only see the values if you share them. You can switch it off and delete it at any time.",
   ] },
+  { date: "2026-12-17", title: "Fridge recipe", items: [
+    "Photograph your fridge or pantry: the AI recognises what you have and suggests three single-serving recipes.",
+    "The recipes fit what you have left for today, with ingredients, method and estimated macros. The best fit is at the top.",
+    "Take preferences such as vegetarian or high protein and the time you have into account; deselect wrongly recognised ingredients and get new suggestions.",
+    "Log the recipe you cooked to your diary in one tap. Photos and results are not stored, and your name is not transmitted.",
+  ] },
   { date: "2026-12-17", title: "Weekly video", items: [
     "Every Monday you get your last week as a short video: workouts, training time, weight lifted, new personal records, kilometres and the comparison with the week before, with counting numbers.",
     "You pick up to five values, optionally with your first name and a link, and save or share the video straight away as a story or reel. Your weight is never preselected.",
@@ -393,6 +405,12 @@ const tr: Release[] = [
     "Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar (−%20 ağırlık, bir set eksik); sarı günlerde −%10 ile bir öneri alırsın. „Normal antrenman“ her zaman mümkün.",
     "Değerleri elle gir veya bir kestirmeyle Apple Health'ten otomatik gönder – oraya senkronize ediyorsa Garmin, Oura, Polar veya Whoop'tan da.",
     "Gönüllü ve gizli: Koçlar değerleri yalnızca sen paylaşırsan görür. İstediğin zaman kapatıp silebilirsin.",
+  ] },
+  { date: "2026-12-17", title: "Buzdolabı tarifi", items: [
+    "Buzdolabının veya kilerin fotoğrafını çek: Yapay zekâ elindekileri tanır ve tek porsiyonluk üç tarif önerir.",
+    "Tarifler bugün kalan değerlerine uyar; malzemeler, hazırlanışı ve tahmini makrolarla. En uygun olanı en üsttedir.",
+    "Vejetaryen veya yüksek protein gibi tercihleri ve ayırabileceğin süreyi dikkate al; yanlış tanınan malzemeleri çıkar ve yeniden öneri al.",
+    "Pişirdiğin tarifi tek dokunuşla günlüğe kaydet. Fotoğraflar ve sonuçlar saklanmaz, adın iletilmez.",
   ] },
   { date: "2026-12-17", title: "Haftalık video", items: [
     "Her pazartesi geçen haftan kısa bir video olarak: antrenmanlar, antrenman süresi, kaldırılan ağırlık, yeni kişisel rekorlar, kilometreler ve önceki haftayla karşılaştırma, artan sayılarla.",

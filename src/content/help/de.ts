@@ -449,6 +449,25 @@ export const helpDe: HelpTexts = {
         "Die Funktion ist ab dem Abo Plus enthalten. Betreute Kunden nutzen sie, wenn der Tarif ihres Coaches sie enthält.",
       ],
     },
+    "kuehlschrank-rezept": {
+      title: "Kühlschrank-Rezept",
+      summary: "Fotografiere deinen Kühlschrank und bekomme Rezepte, die zu deinen restlichen Makros von heute passen.",
+      steps: [
+        "Öffne „Ernährung“. Für heute siehst du oben die Karte „Was koche ich heute? Kühlschrank fotografieren“. Tippe darauf.",
+        "Beim ersten Mal stimmst du einmalig zu, dass die Fotos zusammen mit deinen restlichen Tageswerten an den KI-Dienst übertragen werden.",
+        "Tippe auf „Foto aufnehmen“ oder „Aus Fotos wählen“. Bis zu drei Fotos sind möglich, zum Beispiel Kühlschrank, Gefrierfach und Vorratsschrank. Unter „Außerdem da“ kannst du Zutaten eintippen, die nicht im Bild sind.",
+        "Wähle bei Bedarf Wünsche wie „Vegetarisch“ oder „Viel Eiweiß“, wie viel Zeit du hast und ob du heute danach noch etwas isst.",
+        "Tippe auf „Rezepte vorschlagen“. Nach etwa 15 bis 40 Sekunden siehst du drei Rezepte für eine Portion mit geschätzten Kalorien und Makros, Zutaten und Zubereitung. Das passendste steht oben.",
+        "Unter „Erkannte Zutaten“ tippst du auf alles, was nicht stimmt oder schon weg ist, ergänzt bei Bedarf etwas und holst mit „Mit dieser Auswahl neu vorschlagen“ neue Rezepte, ohne neues Foto.",
+        "Wähle die Mahlzeit und tippe beim gekochten Rezept auf „Eintragen“. Es steht dann als Schnelleintrag in deinem Tagebuch.",
+      ],
+      tips: [
+        "Rezepte und Nährwerte sind Schätzungen. Prüfe Zutaten selbst auf Haltbarkeit und Unverträglichkeiten.",
+        "Fotos und Ergebnisse werden nicht gespeichert. Übertragen werden nur die Fotos bzw. die Zutatenliste, deine restlichen Tageswerte und deine Wünsche, nicht dein Name.",
+        "Jeder Vorschlag, auch „neu vorschlagen“, zählt zu deinem monatlichen Kontingent. Die verbleibende Anzahl steht unter dem Knopf. Die Zustimmung widerrufst du unter Einstellungen → Einwilligungen.",
+        "Die Funktion ist ab dem Abo Plus enthalten. Betreute Kunden nutzen sie, wenn der Tarif ihres Coaches sie enthält.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Mahlzeitenfotos",
       summary: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Betreute Kunden erhalten dazu Kommentare ihres Coaches.",
@@ -1190,6 +1209,21 @@ export const helpDe: HelpTexts = {
         "Fotos und KI-Ergebnisse werden nicht gespeichert. Du siehst nur, was der Kunde einträgt.",
         "Jeder Kunde hat ein monatliches Scan-Limit. Die Scans zählen nicht zum KI-Kontingent deines Check-in-Assistenten.",
         "Die Nährwerte sind Schätzungen. Für genaue Werte trägt der Kunde wie gewohnt einzelne Lebensmittel ein.",
+      ],
+    },
+    "kuehlschrank-rezept-kunden": {
+      title: "Kühlschrank-Rezept für Kunden",
+      summary: "Deine Kunden fotografieren ihren Kühlschrank und bekommen Rezepte, die zu ihren restlichen Makros passen.",
+      steps: [
+        "Ist das Kühlschrank-Rezept in deinem Tarif enthalten, sehen deine Kunden im Ernährungstagebuch für heute die Karte „Was koche ich heute? Kühlschrank fotografieren“.",
+        "Der Kunde stimmt beim ersten Mal selbst zu, fotografiert Kühlschrank oder Vorrat und wählt Wünsche wie „Vegetarisch“ oder die verfügbare Zeit.",
+        "Grundlage sind die Tagesziele aus deinem Ernährungsplan oder die eigenen Ziele des Kunden, abzüglich des bereits Gegessenen.",
+        "Das gekochte Rezept trägt der Kunde mit einem Tipp als Schnelleintrag ein. Du siehst es wie jeden anderen Eintrag im Ernährungsprotokoll.",
+      ],
+      tips: [
+        "Fotos und KI-Ergebnisse werden nicht gespeichert. Du siehst nur, was der Kunde einträgt.",
+        "Jeder Kunde hat ein monatliches Limit an Vorschlägen. Sie zählen nicht zum KI-Kontingent deines Check-in-Assistenten.",
+        "Die Rezepte sind Vorschläge mit geschätzten Nährwerten und ersetzen deinen Ernährungsplan nicht.",
       ],
     },
     "mahlzeitenfotos-kommentieren": {
