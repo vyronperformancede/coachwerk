@@ -16,6 +16,7 @@ import { createClient } from "@supabase/supabase-js";
 import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
+import { prepareMenuScan } from "./menu-scan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -124,6 +125,8 @@ if (!pdfOnly) {
       await localizeSupplements(admin, locale);
       await localizeRunning(admin, locale);
       await localizeCircuits(admin, locale);
+      // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
+      if (list.some((a) => a.shot.focus === "scan:menu")) await prepareMenuScan(admin, { email: cfg.self.email, demoOrg, locale });
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)
@@ -134,7 +137,15 @@ if (!pdfOnly) {
         const hash = a.shot.path.split("#")[1];
         if (hash) { await page.locator(`#${hash}`).evaluate((e) => e.scrollIntoView({ block: "start" })); await page.waitForTimeout(400); }
         // focus "click:<Selektor>": Element anklicken (z. B. „?“ im Menü), sonst nur in die Bildmitte scrollen
-        if (a.shot.focus?.startsWith("click:")) { await page.locator(a.shot.focus.slice(6)).first().click(); await page.waitForTimeout(500); }
+        // focus "scan:menu": fiktive Speisekarte hochladen, auswerten lassen (lokaler KI-Ersatz) und das Ergebnis zeigen
+        if (a.shot.focus === "scan:menu") {
+          await page.locator('[data-testid="menu-photo-input"]').setInputFiles(`.tmp/menu/menu-${locale}.jpg`);
+          await page.locator('[data-testid="menu-scan-submit"]').click();
+          await page.locator('[data-testid="menu-results"]').waitFor({ timeout: 60_000 });
+          await page.locator('[data-testid="menu-target"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
+          await page.evaluate(() => scrollBy(0, -12));
+          await page.waitForTimeout(400);
+        } else if (a.shot.focus?.startsWith("click:")) { await page.locator(a.shot.focus.slice(6)).first().click(); await page.waitForTimeout(500); }
         else if (a.shot.focus) { await page.locator(a.shot.focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(300); }
         const png = await page.screenshot({ animations: "disabled", caret: "hide" });
         const out = `public/hilfe/${locale}/${a.slug}.webp`;

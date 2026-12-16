@@ -329,6 +329,24 @@ export const helpEn: HelpTexts = {
         "Food supplements do not replace a balanced diet. If you take medication or have pre-existing conditions, check with a doctor first.",
       ],
     },
+    "speisekarten-scanner": {
+      title: "Menu scanner",
+      summary: "Photograph the menu at a restaurant and see which dish best fits what you have left for today.",
+      steps: [
+        "Open “Nutrition”. For today you see the card “Eating out? Scan the menu” at the top. Tap it.",
+        "The first time, you consent once to the photos being sent to the AI service together with your remaining daily values.",
+        "Tap “Take photo” or “Choose from photos”. For long menus, add a photo of a second page.",
+        "Optionally choose preferences such as “Vegetarian” or “High protein” and whether you will eat anything else today.",
+        "Tap “Find matching dishes”. After about 10 to 30 seconds you see the three best-fitting dishes with estimated calories and macros, a short explanation and often an ordering tip.",
+        "Choose the meal and tap “Log it”. The dish is added to your diary as a quick entry. “More dishes” lists all recognised dishes.",
+      ],
+      tips: [
+        "The values are estimates for a typical restaurant portion. They may differ considerably and contain no allergen information.",
+        "Photos and results are not stored. Only the photos, your remaining daily values and your preferences are sent, not your name.",
+        "You have a limited number of scans per month; the remaining number is shown below the button. Withdraw your consent under Settings → Consents.",
+        "The feature is included from the Plus subscription. Coached clients can use it if their coach's plan includes it.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Meal photos",
       summary: "Photograph your plate right in the food diary. Coached clients get comments from their coach.",
@@ -904,6 +922,21 @@ export const helpEn: HelpTexts = {
         "An active nutrition plan with targets takes priority over these daily goals.",
         "Team members with the “Manage nutrition” permission can make changes. Anyone who can only view the client sees everything read-only.",
         "Suggestions change the goal by at most 250 kcal per week and never go below 1,200 kcal.",
+      ],
+    },
+    "speisekarten-scanner-kunden": {
+      title: "Menu scanner for clients",
+      summary: "Your clients photograph the menu at a restaurant and see which dish fits their remaining macros.",
+      steps: [
+        "If the menu scanner is included in your plan, your clients see the card “Eating out? Scan the menu” in today's food diary.",
+        "The client consents once, photographs the menu and chooses preferences such as “Vegetarian” or “High protein”.",
+        "It is based on the daily goals from your nutrition plan or the client's own goals, minus what has already been eaten.",
+        "The client logs the chosen dish as a quick entry in one tap. You see it like any other entry in the nutrition log.",
+      ],
+      tips: [
+        "Photos and AI results are not stored. You only see what the client logs.",
+        "Each client has a monthly scan limit. Scans do not count towards the AI quota of your check-in assistant.",
+        "The values are estimates. For exact values the client logs individual foods as usual.",
       ],
     },
     "mahlzeitenfotos-kommentieren": {
