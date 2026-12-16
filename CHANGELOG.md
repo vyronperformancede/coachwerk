@@ -8,7 +8,7 @@
 - Ernährung: optionaler Kalorienzuschlag in der Lutealphase (0–300 kcal, Standard 150, über Kohlenhydrate) auf eigene Tagesziele; Plan vom Coach bleibt unverändert
 - `/kunde/zyklus`: Phasenleiste, Einstellungen (Zyklusart, Ø-Länge, Periodendauer, letzter Start, Schalter), eigene ausdrückliche Einwilligung (`sync_consent_at`), Abschalten widerruft sie; Zyklus-Menüpunkt jetzt auch für Selbst-Tracker
 - Coach: Phase in „Freigegebene Gesundheitsdaten“ nur mit Freigabe (neue SELECT-Policy auf `cycle_settings`)
-- Migration `20261216000100_cycle_sync`: Spalten an `cycle_settings` (Checks, Einwilligungs-Constraint, Schutz-Trigger), `cycle_tracking` in allen Tarifen (Entscheidung 2026-12-16), öffentliche RPC `cycle_module_enabled()`; RLS- und Unit-Tests
+- Migration `20261216003000_cycle_sync`: Spalten an `cycle_settings` (Checks, Einwilligungs-Constraint, Schutz-Trigger), `cycle_tracking` in allen Tarifen (Entscheidung 2026-12-16), öffentliche RPC `cycle_module_enabled()`; RLS- und Unit-Tests
 - Weiterhin hinter `module.cycle_tracking` (aus bis zur Rechtsprüfung). Preise, Startseite, /funktionen und Neuerungen zeigen die Funktion erst, wenn der Schalter an ist
 - Hilfe-Center (2 Anleitungen, Screenshots, PDFs), Funktionsvideos coach-/self-cycleSync de/en/tr
 
