@@ -143,7 +143,7 @@ if (!pdfOnly) {
           await page.locator('[data-testid="menu-scan-submit"]').click();
           await page.locator('[data-testid="menu-results"]').waitFor({ timeout: 60_000 });
           await page.locator('[data-testid="menu-target"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
-          await page.evaluate(() => scrollBy(0, -12));
+          await page.evaluate(() => scrollBy(0, -76));
           await page.waitForTimeout(400);
         } else if (a.shot.focus?.startsWith("click:")) { await page.locator(a.shot.focus.slice(6)).first().click(); await page.waitForTimeout(500); }
         else if (a.shot.focus) { await page.locator(a.shot.focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(300); }

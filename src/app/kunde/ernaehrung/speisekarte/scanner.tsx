@@ -193,10 +193,10 @@ function TargetLine({ target, hideCalories }: { target: MenuResult["target"]; hi
   const { t } = useT();
   if (target.kcal == null && target.protein_g == null) return <p className="text-sm text-fg-2">{t("menuScan.noGoals")}</p>;
   const parts = [
-    !hideCalories && target.kcal != null && `${target.kcal} kcal`,
-    target.protein_g != null && `${t("nutrition.abbr.protein")} ${target.protein_g} g`,
-    target.carbs_g != null && `${t("nutrition.abbr.carbs")} ${target.carbs_g} g`,
-    target.fat_g != null && `${t("nutrition.abbr.fat")} ${target.fat_g} g`,
+    !hideCalories && target.kcal != null && `${target.kcal}\u00a0kcal`,
+    target.protein_g != null && `${t("nutrition.abbr.protein")}\u00a0${target.protein_g}\u00a0g`,
+    target.carbs_g != null && `${t("nutrition.abbr.carbs")}\u00a0${target.carbs_g}\u00a0g`,
+    target.fat_g != null && `${t("nutrition.abbr.fat")}\u00a0${target.fat_g}\u00a0g`,
   ].filter(Boolean).join(" · ");
   return <p className="rounded-lg border border-line bg-bg-2 px-3 py-2 text-sm text-fg-2" data-testid="menu-target">{t("menuScan.targetLine", { values: parts })}</p>;
 }

@@ -47,7 +47,7 @@ test("Kunde scannt eine Speisekarte, bekommt passende Gerichte und trägt eines 
   await page.getByRole("button", { name: "Viel Eiweiß" }).click();
   await page.getByTestId("menu-scan-submit").click();
   await expect(page.getByTestId("menu-results")).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByTestId("menu-target")).toContainText("1200 kcal");
+  await expect(page.getByTestId("menu-target")).toContainText("1200\u00a0kcal");
   const dishes = page.getByTestId("menu-dish");
   await expect(dishes.first()).toContainText("Rindersteak");
   await expect(page.getByTestId("menu-scans-left")).toContainText("19");
