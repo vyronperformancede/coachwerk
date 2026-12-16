@@ -196,7 +196,7 @@ export async function ProgressView({ clientId, orgId, mode, basePath, reportPath
         </Card>
       </div>
 
-      <Card>
+      <Card id="fotos" className="scroll-mt-20">
         <CardHeader title={t("progress.photos.title")} description={t("progress.photos.private")} />
         <CardBody className="space-y-5">
           {mode === "client" && (photosLocked

@@ -13,6 +13,7 @@ import { prepareAiPlan } from "../help/ai-plan-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
+import { seedSocialPost } from "../help/social-post-demo.mjs";
 import { prepareChatReply } from "../help/chat-reply-demo.mjs";
 import { clearAppBranding, resetAppBrandingFields, seedAppBranding } from "../help/app-branding-demo.mjs";
 
@@ -89,6 +90,13 @@ async function prepareLeadQuiz(locale) {
   const { data: org } = await sb.from("organizations").select("id").eq("slug", "demo-coaching").single();
   await sb.from("leads").delete().eq("organization_id", org.id).eq("source", "quiz");
   await seedLeadQuiz(sb, { org: org.id, locale });
+}
+
+/** Erfolgspost: Freigabe von Lena mit fiktiven Vorher/Nachher-Bildern und Zitat in der Aufnahmesprache (lokal). */
+async function prepareSocialPost(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await seedSocialPost(sb, { org: cfg.demoOrg, locale });
 }
 
 /** KI-Planentwurf: Freischaltung, Anamnese und Einwilligung für Lena; Entwurf kommt vom lokalen KI-Ersatz (fake-anthropic). */
@@ -635,6 +643,21 @@ export const CLIPS = [
     { scroll: 420, ms: 2200 }, { wait: 1800 },
   ] },
   // Abbruch-Radar: Dashboard-Kachel, Gründe je Kunde, Nachrichtenvorschlag senden, Bewertung erklärt
+  // Erfolgspost: aus der Kundenakte zum Generator, Folien ansehen, auf Story umschalten, Reel erstellen, Textvorschlag
+  { id: "coach-socialPost", feature: "socialPost", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareSocialPost, steps: [
+    { wait: 500 },
+    { scrollTo: '[data-testid="client-social-post"]', ms: 1800 }, { wait: 900 },
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: '[data-testid="client-social-post"] a' }, { wait: 1200 },
+    { scrollTo: '[data-testid="social-slides"]', ms: 2000 }, { wait: 2200 },
+    { hover: true, target: '[data-testid="social-slide-beforeAfter"]' }, { wait: 1200 },
+    { hover: true, target: '[data-testid="social-slide-curve"]' }, { wait: 1200 },
+    { hover: true, target: '[data-testid="social-format"]' },
+    { run: async (page) => { await page.getByTestId("social-format").selectOption("story"); await page.waitForTimeout(2500); } }, { wait: 1200 },
+    { scrollTo: '[data-testid="social-reel"]', ms: 1600 }, { wait: 400 },
+    { tap: true, target: '[data-testid="social-reel"]' }, { wait: 3800 },
+    { scrollTo: '[data-testid="social-caption"]', ms: 1800 }, { wait: 1200 },
+    { tap: true, target: '[data-testid="social-copy"]' }, { wait: 2200 },
+  ] },
   // KI-Planentwurf: aus dem Kundenprofil öffnen, Hinweis tippen, Entwurf prüfen und als Plan-Entwurf übernehmen
   { id: "coach-aiPlan", feature: "aiPlan", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareAiPlanClip, steps: [
     { wait: 700 },
