@@ -21,7 +21,7 @@ export const trChallengeTeams: typeof deChallengeTeams = {
   teams: "Takımlar", teamsHint: "Takım oluştur ve katılımcıları dağıt. Bir takımı silmek üyelerini “takımsız” yapar.",
   addTeam: "Takım ekle", teamName: "Takım adı", teamColor: "Renk",
   colors: { gold: "Altın", blue: "Mavi", green: "Yeşil", red: "Kırmızı", purple: "Mor", orange: "Turuncu", teal: "Turkuaz", pink: "Pembe" },
-  deleteTeam: "Takımı sil", noTeams: "Henüz takım yok.", members: "{count} üye",
+  deleteTeam: "Takımı sil", noTeams: "Henüz takım yok.", members: "Üye: {count}",
   balance: "Takımı olmayan katılımcıları eşit dağıt", balanced: "{count} katılımcı dağıtıldı.",
   noTeam: "Takımsız", moveTo: "Takımı değiştir",
   settings: "Sıralama ve takımlar", settingsSaved: "Ayarlar kaydedildi.",

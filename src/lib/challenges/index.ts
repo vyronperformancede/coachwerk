@@ -86,3 +86,9 @@ export function progressPct(value: number, target: number | null): number | null
   if (!target || target <= 0) return null;
   return Math.max(0, Math.min(100, Math.round((value / target) * 100)));
 }
+
+/** Nachkommastellen für Teamwerte: Durchschnitte kleiner Zahlen (z. B. 2,5 Trainings) mit einer Stelle, große Werte gerundet. */
+export function teamValueDecimals(metric: string, scoring: string, value: number): number {
+  const base = metricDecimals(metric);
+  return scoring === "avg" && Math.abs(value) < 100 ? Math.max(base, 1) : base;
+}

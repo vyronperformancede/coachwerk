@@ -21,7 +21,7 @@ export const enChallengeTeams: typeof deChallengeTeams = {
   teams: "Teams", teamsHint: "Create teams and distribute participants. Deleting a team sets its members to “no team”.",
   addTeam: "Add team", teamName: "Team name", teamColor: "Color",
   colors: { gold: "Gold", blue: "Blue", green: "Green", red: "Red", purple: "Purple", orange: "Orange", teal: "Teal", pink: "Pink" },
-  deleteTeam: "Delete team", noTeams: "No teams yet.", members: "{count} members",
+  deleteTeam: "Delete team", noTeams: "No teams yet.", members: "Members: {count}",
   balance: "Distribute participants without a team evenly", balanced: "{count} participants distributed.",
   noTeam: "No team", moveTo: "Change team",
   settings: "Leaderboard and teams", settingsSaved: "Settings saved.",

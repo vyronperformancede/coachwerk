@@ -19,7 +19,7 @@ export const deChallengeTeams = {
   teams: "Teams", teamsHint: "Lege Teams an und verteile die Teilnehmenden. Löschen setzt die Mitglieder auf „ohne Team“.",
   addTeam: "Team hinzufügen", teamName: "Teamname", teamColor: "Farbe",
   colors: { gold: "Gold", blue: "Blau", green: "Grün", red: "Rot", purple: "Lila", orange: "Orange", teal: "Türkis", pink: "Pink" },
-  deleteTeam: "Team löschen", noTeams: "Noch keine Teams angelegt.", members: "{count} Mitglieder",
+  deleteTeam: "Team löschen", noTeams: "Noch keine Teams angelegt.", members: "Mitglieder: {count}",
   balance: "Teilnehmende ohne Team gleichmäßig verteilen", balanced: "{count} Teilnehmende verteilt.",
   noTeam: "Ohne Team", moveTo: "Team ändern",
   settings: "Rangliste und Teams", settingsSaved: "Einstellungen gespeichert.",

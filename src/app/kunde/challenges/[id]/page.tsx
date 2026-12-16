@@ -5,7 +5,7 @@ import { formatDate, formatNumber } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
-import { metricDecimals, progressPct } from "@/lib/challenges";
+import { metricDecimals, progressPct, teamValueDecimals } from "@/lib/challenges";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
@@ -127,7 +127,7 @@ export default async function ClientChallengePage({ params }: PageProps<"/kunde/
                 <Board testId="team-board" rows={teamBoard.map((r) => ({
                   key: r.team_id, rank: r.rank, teamColor: r.color, teamName: r.name, isMe: r.is_mine,
                   name: <>{r.name}{r.is_mine ? ` (${t("challengeTeams.client.yourTeam")})` : ""} <span className="text-xs font-normal text-fg-3">· {t("challengeTeams.members", { count: r.members })}</span></>,
-                  value: fmt(Number(r.value), c.team_scoring === "avg" ? Math.max(dec, 1) : dec),
+                  value: fmt(Number(r.value), teamValueDecimals(c.metric, c.team_scoring, Number(r.value))),
                 }))} />
               </CardBody>
             </Card>

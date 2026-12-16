@@ -5,7 +5,7 @@ import { formatDate, formatNumber } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/server/auth";
-import { LEADERBOARD_MODES, MAX_TEAMS, metricDecimals, progressPct, TEAM_COLORS, TEAM_MODES, TEAM_SCORINGS } from "@/lib/challenges";
+import { LEADERBOARD_MODES, MAX_TEAMS, metricDecimals, teamValueDecimals, progressPct, TEAM_COLORS, TEAM_MODES, TEAM_SCORINGS } from "@/lib/challenges";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
@@ -87,7 +87,7 @@ export default async function ChallengeDetailPage({ params }: PageProps<"/app/ch
               <Board testId="team-board" rows={teamBoard.map((r) => ({
                 key: r.team_id, rank: r.rank, teamColor: r.color, teamName: r.name,
                 name: <>{r.name} <span className="text-xs font-normal text-fg-3">· {t("challengeTeams.members", { count: r.members })}</span></>,
-                value: fmt(Number(r.value), c.team_scoring === "avg" ? Math.max(dec, 1) : dec),
+                value: fmt(Number(r.value), teamValueDecimals(c.metric, c.team_scoring, Number(r.value))),
                 pct: progressPct(Number(r.value), c.team_scoring === "avg" ? target : null),
               }))} />
             )}
