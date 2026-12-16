@@ -16,6 +16,7 @@ import { createClient } from "@supabase/supabase-js";
 import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
+import { prepareMenuScan } from "./menu-scan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 
@@ -31,8 +32,8 @@ const LOCALES = ["de", "en", "tr"];
 
 // Registry ohne TypeScript-Build lesen: Einträge per Regex aus der Quelldatei
 const src = readFileSync("src/content/help/registry.ts", "utf8");
-const articles = [...src.matchAll(/\{ slug: "([^"]+)", area: "([^"]+)", group: "[^"]+"(?:, shot: (mobile|desktop)\("([^"]+)", "([^"]+)"(?:, "([^"]+)")?\))?/g)]
-  .map(([, slug, area, device, as, path, focus]) => ({ slug, area, shot: device ? { device, as, path, focus } : null }));
+const articles = [...src.matchAll(/\{ slug: "([^"]+)", area: "([^"]+)", group: "[^"]+"(?:, shot: (mobile|desktop)\("([^"]+)", "([^"]+)"(?:, "([^"]+)")?(?:, (\d+))?\))?/g)]
+  .map(([, slug, area, device, as, path, focus, wait]) => ({ slug, area, shot: device ? { device, as, path, focus, wait: wait ? Number(wait) : undefined } : null }));
 
 function base32(s) { const a = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; let bits = ""; for (const c of s.replace(/=+$/, "").toUpperCase()) bits += a.indexOf(c).toString(2).padStart(5, "0"); const out = []; for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2)); return Buffer.from(out); }
 function totp(secret) { const ctr = Buffer.alloc(8); ctr.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000))); const h = createHmac("sha1", base32(secret)).update(ctr).digest(); const o = h[h.length - 1] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1_000_000).padStart(6, "0"); }
@@ -85,10 +86,13 @@ const DEVICES = {
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
 };
 
-const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+// Fiktives Kamerabild für den KI-Formcheck (Gliederpuppe, python3 scripts/videos/formcheck-media.py)
+const FAKE_CAMERA = ".tmp/videos/demo/formcheck-squat-side.y4m";
+const browser = await chromium.launch({ ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
+  args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", ...(existsSync(FAKE_CAMERA) ? [`--use-file-for-fake-video-capture=${FAKE_CAMERA}`] : [])] });
 const host = new URL(BASE).hostname;
 async function context(as, device, extraCookies = []) {
-  const ctx = await browser.newContext({ ...DEVICES[device], baseURL: BASE, reducedMotion: "reduce" });
+  const ctx = await browser.newContext({ ...DEVICES[device], baseURL: BASE, reducedMotion: "reduce", permissions: ["camera"] });
   await ctx.addCookies([{ name: "cw_locale", value: "de", domain: host, path: "/" }, ...extraCookies.map((c) => ({ ...c, domain: host, path: "/" }))]);
   if (as !== "guest") {
     const acc = ACCOUNTS[as];
@@ -132,6 +136,8 @@ if (!pdfOnly) {
       await localizeRunning(admin, locale);
       await localizeCircuits(admin, locale);
       await localizeCycle(admin, locale);
+      // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
+      if (list.some((a) => a.shot.focus === "scan:menu")) await prepareMenuScan(admin, { email: cfg.self.email, demoOrg, locale });
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)
@@ -142,7 +148,15 @@ if (!pdfOnly) {
         const hash = a.shot.path.split("#")[1];
         if (hash) { await page.locator(`#${hash}`).evaluate((e) => e.scrollIntoView({ block: "start" })); await page.waitForTimeout(400); }
         // focus "click:<Selektor>": Element anklicken (z. B. „?“ im Menü), sonst nur in die Bildmitte scrollen
-        if (a.shot.focus?.startsWith("click:")) { await page.locator(a.shot.focus.slice(6)).first().click(); await page.waitForTimeout(500); }
+        // focus "scan:menu": fiktive Speisekarte hochladen, auswerten lassen (lokaler KI-Ersatz) und das Ergebnis zeigen
+        if (a.shot.focus === "scan:menu") {
+          await page.locator('[data-testid="menu-photo-input"]').setInputFiles(`.tmp/menu/menu-${locale}.jpg`);
+          await page.locator('[data-testid="menu-scan-submit"]').click();
+          await page.locator('[data-testid="menu-results"]').waitFor({ timeout: 60_000 });
+          await page.locator('[data-testid="menu-target"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
+          await page.evaluate(() => scrollBy(0, -76));
+          await page.waitForTimeout(400);
+        } else if (a.shot.focus?.startsWith("click:")) { await page.locator(a.shot.focus.slice(6)).first().click(); await page.waitForTimeout(a.shot.wait ?? 500); }
         else if (a.shot.focus) { await page.locator(a.shot.focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(300); }
         const png = await page.screenshot({ animations: "disabled", caret: "hide" });
         const out = `public/hilfe/${locale}/${a.slug}.webp`;

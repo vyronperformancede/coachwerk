@@ -134,6 +134,24 @@ export const helpEn: HelpTexts = {
         "The screen stays on while the timer runs. Turn off the beeps with the speaker icon.",
       ],
     },
+    "ki-formcheck": {
+      title: "AI form check via camera",
+      summary: "Prop up your phone and train: the app counts your reps and gives technique cues – the camera image stays on your device.",
+      steps: [
+        "Open “Training” and tap “AI form check”. During a workout you'll find the “Form check” button on matching exercises (e.g. squats or push-ups).",
+        "Pick the exercise: squat, push-up, lunge, shoulder press, biceps curl or hip raise. Below it you'll see where to place the phone.",
+        "Place the phone 2–3 m away and tap “Start camera”. The first time, the app loads the AI model (about 20 MB) and asks for camera access.",
+        "Get into the starting position until “Ready. Go!” appears, then train as usual. Top left, the app counts every complete rep and calls it out.",
+        "If it spots something, the skeleton turns orange and a cue appears at the bottom, e.g. “Push your knees out”. Incomplete reps are not counted.",
+        "Tap “End set”: you'll see how many reps were clean and what to watch out for. During a workout, one tap enters the reps into the next set.",
+      ],
+      tips: [
+        "From the side the app checks squat depth and torso, from the front your knees. Top right shows which view it detected.",
+        "Good lighting, fitted clothing and a clear background improve detection.",
+        "“Show skeleton only” hides your camera image. Turn the voice on or off with “Voice”.",
+        "The camera image is analysed only on your device; nothing is uploaded or stored. The form check is a helper and does not replace a coach.",
+      ],
+    },
     "zirkeltraining": {
       title: "Circuit training with AMRAP and EMOM",
       summary: "The app guides you through your circuit round by round – with a timer, beeps and vibration.",
@@ -345,6 +363,24 @@ export const helpEn: HelpTexts = {
       tips: [
         "Entries marked “From coach” were added by your coach. You can tick them off but not change them.",
         "Food supplements do not replace a balanced diet. If you take medication or have pre-existing conditions, check with a doctor first.",
+      ],
+    },
+    "speisekarten-scanner": {
+      title: "Menu scanner",
+      summary: "Photograph the menu at a restaurant and see which dish best fits what you have left for today.",
+      steps: [
+        "Open “Nutrition”. For today you see the card “Eating out? Scan the menu” at the top. Tap it.",
+        "The first time, you consent once to the photos being sent to the AI service together with your remaining daily values.",
+        "Tap “Take photo” or “Choose from photos”. For long menus, add a photo of a second page.",
+        "Optionally choose preferences such as “Vegetarian” or “High protein” and whether you will eat anything else today.",
+        "Tap “Find matching dishes”. After about 10 to 30 seconds you see the three best-fitting dishes with estimated calories and macros, a short explanation and often an ordering tip.",
+        "Choose the meal and tap “Log it”. The dish is added to your diary as a quick entry. “More dishes” lists all recognised dishes.",
+      ],
+      tips: [
+        "The values are estimates for a typical restaurant portion. They may differ considerably and contain no allergen information.",
+        "Photos and results are not stored. Only the photos, your remaining daily values and your preferences are sent, not your name.",
+        "You have a limited number of scans per month; the remaining number is shown below the button. Withdraw your consent under Settings → Consents.",
+        "The feature is included from the Plus subscription. Coached clients can use it if their coach's plan includes it.",
       ],
     },
     mahlzeitenfotos: {
@@ -938,6 +974,21 @@ export const helpEn: HelpTexts = {
         "An active nutrition plan with targets takes priority over these daily goals.",
         "Team members with the “Manage nutrition” permission can make changes. Anyone who can only view the client sees everything read-only.",
         "Suggestions change the goal by at most 250 kcal per week and never go below 1,200 kcal.",
+      ],
+    },
+    "speisekarten-scanner-kunden": {
+      title: "Menu scanner for clients",
+      summary: "Your clients photograph the menu at a restaurant and see which dish fits their remaining macros.",
+      steps: [
+        "If the menu scanner is included in your plan, your clients see the card “Eating out? Scan the menu” in today's food diary.",
+        "The client consents once, photographs the menu and chooses preferences such as “Vegetarian” or “High protein”.",
+        "It is based on the daily goals from your nutrition plan or the client's own goals, minus what has already been eaten.",
+        "The client logs the chosen dish as a quick entry in one tap. You see it like any other entry in the nutrition log.",
+      ],
+      tips: [
+        "Photos and AI results are not stored. You only see what the client logs.",
+        "Each client has a monthly scan limit. Scans do not count towards the AI quota of your check-in assistant.",
+        "The values are estimates. For exact values the client logs individual foods as usual.",
       ],
     },
     "mahlzeitenfotos-kommentieren": {

@@ -170,6 +170,7 @@ export default async function ClientTrainingPage() {
         <ButtonLink href="/kunde/training/session?free=1" variant="secondary">{t("workout.freeWorkout")}</ButtonLink>
         <ButtonLink href="/kunde/training/rekorde" variant="secondary">{t("workout.records")}</ButtonLink>
         <ButtonLink href="/kunde/training/timer" variant="secondary">{t("trainingTools.timer.open")}</ButtonLink>
+        <ButtonLink href="/kunde/training/formcheck" variant="secondary">{t("formCheck.trainingLink")}</ButtonLink>
         <ButtonLink href="/kunde/laufen" variant="secondary">{t("running.trainingLink")}</ButtonLink>
       </div>
 

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Disc3, ExternalLink, Pause, PersonStanding, Play, Plus, Repeat, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff, Workflow } from "lucide-react";
+import { Check, Disc3, ExternalLink, Pause, PersonStanding, Play, Plus, Repeat, ScanEye, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff, Workflow } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -22,6 +22,8 @@ import { CircuitRunner, type CircuitMark } from "@/components/training/circuit-r
 import { CircuitCreator } from "@/components/training/circuit-creator";
 import { IntervalTimer } from "@/components/training/interval-timer";
 import { PlateCalculator } from "@/components/training/plate-calculator";
+import { FormCheck } from "@/components/training/form-check";
+import { movementForSlug } from "@/lib/formcheck/movements";
 import { SwapSheet, type SwapVideo } from "@/components/training/swap-sheet";
 import { ToolDialog } from "@/components/training/tool-dialog";
 import { exerciseSwapSuggestionsAction, searchExercisesForClientAction } from "../actions";
@@ -67,6 +69,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   const [videoOpen, setVideoOpen] = useState<string | null>(null);
   const [swapKey, setSwapKey] = useState<string | null>(null);
   const [tool, setTool] = useState<"timer" | { plates: string } | null>(null);
+  const [formKey, setFormKey] = useState<string | null>(null);
   const [circuitOpen, setCircuitOpen] = useState<string | null>(null);
   const [creatingCircuit, setCreatingCircuit] = useState(false);
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -301,6 +304,14 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
     if (plateEx && plateSet) updateSet(plateEx.key, plateSet.id, { weight_kg: kg });
     setTool(null);
   };
+  // KI-Formcheck: erkannte Wiederholungen in den ersten offenen Satz der Übung übernehmen
+  const formEx = formKey ? state.exercises.find((e) => e.key === formKey) : undefined;
+  const formMovement = movementForSlug(formEx?.slug);
+  const formSet = formEx?.sets.find((x) => !x.completed && x.set_type !== "warmup") ?? formEx?.sets.find((x) => !x.completed);
+  const applyFormReps = (reps: number) => {
+    if (formEx && formSet) updateSet(formEx.key, formSet.id, { reps });
+    setFormKey(null);
+  };
 
   return (
     <div className="mx-auto max-w-2xl pb-40">
@@ -425,7 +436,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                       }}><Trash2 className="size-4" aria-hidden /></Button>
                   </div>
                 </div>
-                {(video || showWeight) && !ex.skipped && (
+                {(video || showWeight || (showReps && movementForSlug(ex.slug))) && !ex.skipped && (
                   <div className="mt-2 flex flex-wrap gap-2">
                     {video && (video.kind === "upload" ? (
                       <Button size="sm" variant="secondary" aria-expanded={videoOpen === ex.key} onClick={() => setVideoOpen((k) => (k === ex.key ? null : ex.key))}>
@@ -439,6 +450,11 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                     {showWeight && (
                       <Button size="sm" variant="secondary" data-testid="plates-open" onClick={() => setTool({ plates: ex.key })}>
                         <Disc3 className="size-4" aria-hidden />{t("trainingTools.plates.open")}
+                      </Button>
+                    )}
+                    {showReps && movementForSlug(ex.slug) && (
+                      <Button size="sm" variant="secondary" data-testid="form-check-open" onClick={() => setFormKey(ex.key)}>
+                        <ScanEye className="size-4" aria-hidden />{t("formCheck.open")}
                       </Button>
                     )}
                   </div>
@@ -585,6 +601,9 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
       </ToolDialog>
       <ToolDialog open={tool === "timer"} onClose={() => setTool(null)} title={t("trainingTools.timer.title")} keepMounted>
         <IntervalTimer compact />
+      </ToolDialog>
+      <ToolDialog open={!!formEx && !!formMovement} onClose={() => setFormKey(null)} title={formEx?.name ?? t("formCheck.title")} wide>
+        {formEx && formMovement && <FormCheck key={formEx.key} initialMovement={formMovement} fixedMovement onUseReps={formSet ? applyFormReps : undefined} onClose={() => setFormKey(null)} />}
       </ToolDialog>
       <ToolDialog open={tool !== null && tool !== "timer"} onClose={() => setTool(null)} title={t("trainingTools.plates.title")}>
         {plateEx && <PlateCalculator initialKg={plateSet?.weight_kg ?? plateEx.sets.at(-1)?.weight_kg ?? null} onUse={plateSet ? applyPlates : undefined} />}

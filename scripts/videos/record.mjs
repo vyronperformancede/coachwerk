@@ -117,7 +117,9 @@ async function runStep(page, step, mobile, locale) {
     if (step.hover) return sleep(400);
     await page.evaluate(() => window.__curTap());
     await sleep(180);
-    await loc.click();
+    // Knopf öffnet die Dateiauswahl (z. B. Foto aus der Mediathek): Datei je Sprache übergeben
+    if (step.files) { const [chooser] = await Promise.all([page.waitForEvent("filechooser"), loc.click()]); await chooser.setFiles(step.files(locale)); }
+    else await loc.click();
     if (mobile) setTimeout(() => page.evaluate(() => window.__curShow(false)).catch(() => {}), 500);
     if (step.nav) { await page.waitForURL((u) => u.pathname !== fill(step.from), { timeout: 15_000 }).catch(() => {}); await settle(page); }
     return;
@@ -167,18 +169,20 @@ async function record(page, clip, out, locale) {
 
 const groups = new Map();
 for (const c of CLIPS) if (!only || only.includes(c.id)) {
-  const k = `${c.as}|${c.device}`;
+  // Fake-Kamera je Clip: camera: "<name>" → .tmp/videos/demo/<name>.y4m (z. B. KI-Formcheck), sonst Posen-Hilfe-Bild
+  const cam = typeof c.camera === "string" ? `.tmp/videos/demo/${c.camera}.y4m` : ".tmp/videos/demo/pose-camera.y4m";
+  const k = `${c.as}|${c.device}|${cam}`;
   if (!groups.has(k)) groups.set(k, []);
   groups.get(k).push(c);
 }
 for (const [k, list] of groups) {
-  const [as, device] = k.split("|");
+  const [as, device, cam] = k.split("|");
   // Der Screencast liefert nur mit erzwungenem Skalierungsfaktor Bilder in voller Geräteauflösung
   const browser = await chromium.launch({ ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
     args: [`--force-device-scale-factor=${DEVICES[device].deviceScaleFactor}`,
       // Kamera für die Posen-Hilfe: fiktives Bild aus scripts/videos/demo-media.py statt echter Kamera
       "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream",
-      ...(existsSync(".tmp/videos/demo/pose-camera.y4m") ? ["--use-file-for-fake-video-capture=.tmp/videos/demo/pose-camera.y4m"] : [])] });
+      ...(existsSync(cam) ? [`--use-file-for-fake-video-capture=${cam}`] : [])] });
   const ctx = await browser.newContext({ ...DEVICES[device], baseURL: BASE, permissions: ["camera"] });
   await ctx.addInitScript(POINTER);
   await ctx.addCookies([{ name: "cw_locale", value: "de", domain: host, path: "/" }, { name: "cw_theme", value: "dark", domain: host, path: "/" }]);
