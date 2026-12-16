@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] – Einkaufsliste aus dem Ernährungsplan mit Meal-Prep (2026-12-16)
+
+### Neu
+- Einkaufsliste für Kunden und Selbst-Tracker (`/kunde/ernaehrung/einkaufsliste`): Zeitraum (Startdatum, 3–14 Tage) und Personen (1–6) wählbar, Mengen aus allen Mahlzeiten des Plans im Zeitraum, Rezepte über ihre Zutaten; ohne Plan aus dem Tagebuch der letzten 7 Tage
+- Sortierung nach 14 Supermarkt-Abteilungen (Obst & Gemüse, Milchprodukte & Eier, Fleisch, Fisch, Tiefkühl …), Stückzahl-Hinweis („≈ 6 × 1 Stück“), Mengen ab 1000 g als kg
+- Abhaken mit großen Touch-Flächen, Erledigte ausblenden, Haken zurücksetzen, eigene Artikel, Teilen (System-Dialog bzw. Kopieren); funktioniert offline und überträgt später
+- Reiter „Meal-Prep“: Boxen je Mahlzeit, Menge pro Box und gesamt
+- Coach: Wochen-Einkaufsliste unter dem Ernährungsplan und in der Druckansicht nach Abteilungen
+- Migration `20261216000100_shopping_lists`: Tabelle `client_shopping_lists` (Zustand je Kunde; nur der Kunde schreibt, Coach liest; Form per Check-Funktionen); RLS- und Unit-Tests
+- Startseite, /funktionen, /preise-Text, Hilfe-Center (3 Anleitungen), Neuerungen, Funktionsvideos de/en/tr
+
 ## [Unreleased] – KI-Formcheck per Kamera (2026-12-16)
 
 ### Neu
