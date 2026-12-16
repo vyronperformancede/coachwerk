@@ -17,6 +17,12 @@ const de: Release[] = [
     "Team-Rangliste und Einzelrangliste aktualisieren sich live, mit Medaillen für die ersten drei.",
     "Wer möchte, blendet sich für andere aus der Rangliste aus und zählt trotzdem für sein Team.",
   ] },
+  { date: "2026-12-16", title: "KI-Formcheck per Kamera", items: [
+    "Handy hinstellen und trainieren: Die App zählt deine Wiederholungen, sagt sie an und gibt Technik-Hinweise – etwa wenn die Knie nach innen fallen, die Hüfte durchhängt oder du nicht tief genug gehst.",
+    "Für Kniebeuge, Liegestütz, Ausfallschritt, Schulterdrücken, Bizepscurl und Hüftheben – unter „Training“ oder direkt bei der Übung im laufenden Training.",
+    "Nach dem Satz siehst du, wie viele Wiederholungen sauber waren, und trägst sie mit einem Tipp ein.",
+    "Das Kamerabild wird nur auf deinem Gerät ausgewertet. Es wird nichts hochgeladen oder gespeichert.",
+  ] },
   { date: "2026-12-16", title: "Speisekarten-Scanner", items: [
     "Im Restaurant die Speisekarte fotografieren: Die KI liest die Gerichte und schätzt Kalorien und Makros für eine übliche Portion.",
     "Die App zeigt dir die drei Gerichte, die am besten zu deinen restlichen Werten von heute passen – mit kurzer Erklärung und Bestelltipp.",
@@ -139,6 +145,12 @@ const en: Release[] = [
     "Team and individual leaderboards update live, with medals for the top three.",
     "Anyone who wants to can hide from the leaderboard for others and still count for their team.",
   ] },
+  { date: "2026-12-16", title: "AI form check via camera", items: [
+    "Prop up your phone and train: the app counts your reps, calls them out and gives technique cues – for example when your knees cave in, your hips sag or you don't go deep enough.",
+    "For squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – under “Training” or right at the exercise during a workout.",
+    "After the set you see how many reps were clean and enter them with one tap.",
+    "The camera image is analysed only on your device. Nothing is uploaded or stored.",
+  ] },
   { date: "2026-12-16", title: "Menu scanner", items: [
     "Photograph the menu at a restaurant: the AI reads the dishes and estimates calories and macros for a typical portion.",
     "The app shows you the three dishes that best fit what you have left for today – with a short explanation and an ordering tip.",
@@ -260,6 +272,12 @@ const tr: Release[] = [
     "Takımlar: Danışanlar takımını kendisi seçer ya da koç atar. Puan, üye başına ortalama veya toplamdır.",
     "Takım ve bireysel sıralama canlı güncellenir, ilk üçe madalya.",
     "İsteyen kendini diğerleri için sıralamada gizler ve yine de takımı için sayılır.",
+  ] },
+  { date: "2026-12-16", title: "Kamerayla yapay zekâ form kontrolü", items: [
+    "Telefonu yerleştir ve antrenman yap: Uygulama tekrarlarını sayar, sesli söyler ve teknik ipuçları verir – örneğin dizlerin içe düştüğünde, kalçan düştüğünde veya yeterince derine inmediğinde.",
+    "Squat, şınav, lunge, omuz press, biceps curl ve kalça kaldırma için – „Antrenman“ altında veya antrenman sırasında doğrudan egzersizde.",
+    "Setten sonra kaç tekrarın temiz olduğunu görür ve tek dokunuşla kaydedersin.",
+    "Kamera görüntüsü yalnızca cihazında analiz edilir. Hiçbir şey yüklenmez veya kaydedilmez.",
   ] },
   { date: "2026-12-16", title: "Menü tarayıcı", items: [
     "Restoranda menünün fotoğrafını çek: Yapay zekâ yemekleri okur ve olağan bir porsiyon için kalori ve makroları tahmin eder.",

@@ -16,6 +16,7 @@ import { deChallengeTeams } from "./challenge-teams/de";
 import { deLoyalty } from "./loyalty/de";
 import { deNutriGoals } from "./nutrition-goals/de";
 import { deDemo } from "./demo/de";
+import { deFormCheck } from "./formcheck/de";
 
 export const de = {
   ...deExt,
@@ -32,6 +33,7 @@ export const de = {
   loyalty: deLoyalty,
   nutriGoals: deNutriGoals,
   demo: deDemo,
+  formCheck: deFormCheck,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -2220,10 +2222,10 @@ export const de = {
     notConfiguredInfo: "Die Online-Zahlung ist noch nicht eingerichtet (Stripe-Testmodus ausstehend). Tarife können derzeit nicht gebucht werden.",
     testMode: "Testmodus – es werden keine echten Zahlungen ausgeführt.",
     features: {
-      self_tracking: "Training, Zirkeltraining (AMRAP, EMOM), Laufpläne mit GPX-Import, Messwerte, Gewohnheiten und Cardio",
+      self_tracking: "Training, KI-Formcheck per Kamera, Zirkeltraining (AMRAP, EMOM), Laufpläne mit GPX-Import, Messwerte, Gewohnheiten und Cardio",
       progress_photos: "Fortschrittsfotos mit Vergleich",
       coach_finder: "Coach finden und anfragen",
-      core: "Kunden, Training, Workout-Tracker, Zirkeltraining, Lauftraining, Check-ins, Fortschritt, Erfolge, Team-Challenges, Nachrichten",
+      core: "Kunden, Training, Workout-Tracker, KI-Formcheck, Zirkeltraining, Lauftraining, Check-ins, Fortschritt, Erfolge, Team-Challenges, Nachrichten",
       nutrition: "Ernährungspläne, Ernährungstagebuch, Fastentimer und Supplement-Plan",
       templates: "Vorlagen-Bibliothek mit fertigen Plänen",
       automations: "Automatisierungen",
@@ -3071,7 +3073,7 @@ export const de = {
       groups: {
         clients: { title: "Kunden und CRM", items: "Kundenprofile mit Profilbild, Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen|Globale Suche über Kunden, Pläne, Übungen, Rezepte und Nachrichten (Strg + K)|Kurze Einführungstour beim ersten Login" },
         training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 12 fertige Trainingspläne zum Sofortstarten, darunter 4 Zirkel-Vorlagen (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen|Eigene Technik-Videos zu jeder Übung hochladen, auch zu Bibliotheksübungen|Alternativen je Übung festlegen, die Kunden beim Tauschen zuerst sehen|Zirkel anlegen: klassischer Zirkel, AMRAP (so viele Runden wie möglich) und EMOM (jede Minute eine Übung) mit Runden, Pausen und Zeitvorgaben" },
-        tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Übungen im laufenden Training hinzufügen oder wieder entfernen|Offline-Erfassung mit späterer Synchronisierung – ein begonnenes Training lässt sich jederzeit fortsetzen|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte|Übung tauschen mit Vorschlägen vom Coach und ähnlichen Übungen|Technik-Video des Coaches direkt bei der Übung|Intervall-Timer (EMOM, AMRAP, Tabata, eigene Intervalle) mit Signaltönen|Scheiben-Rechner: welche Scheiben auf jede Seite der Stange|Lauftraining: Laufpläne für 5 km bis Marathon, Pace, Bestzeiten, Wettkampfprognose und GPX-Import mit Karte|Geführter Zirkel-Ablauf: Runde 1 von 3 groß im Blick, automatischer Wechsel zur nächsten Übung, Pausen mit Ton und Vibration, Ergebnis mit Rundenzeiten" },
+        tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Übungen im laufenden Training hinzufügen oder wieder entfernen|Offline-Erfassung mit späterer Synchronisierung – ein begonnenes Training lässt sich jederzeit fortsetzen|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte|Übung tauschen mit Vorschlägen vom Coach und ähnlichen Übungen|Technik-Video des Coaches direkt bei der Übung|Intervall-Timer (EMOM, AMRAP, Tabata, eigene Intervalle) mit Signaltönen|Scheiben-Rechner: welche Scheiben auf jede Seite der Stange|Lauftraining: Laufpläne für 5 km bis Marathon, Pace, Bestzeiten, Wettkampfprognose und GPX-Import mit Karte|Geführter Zirkel-Ablauf: Runde 1 von 3 groß im Blick, automatischer Wechsel zur nächsten Übung, Pausen mit Ton und Vibration, Ergebnis mit Rundenzeiten|KI-Formcheck per Kamera: zählt Wiederholungen und gibt Technik-Hinweise (z. B. Tiefe, Knie, Hüfte) für Kniebeuge, Liegestütz, Ausfallschritt, Schulterdrücken, Bizepscurl und Hüftheben – das Kamerabild bleibt auf dem Gerät" },
         nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|4 fertige Ernährungspläne aus der Vorlagen-Bibliothek (z. B. Fettabbau, Muskelaufbau, vegetarisch)|Ernährungstagebuch mit Wochenleiste, Kalorienring, Ein-Tipp-Plus und Portionen wie „1 EL“ oder „1 Scheibe“|Grunddatenbank (Bundeslebensmittelschlüssel 4.0) und rund 240.000 Markenprodukte aus Deutschland und der Türkei schon beim Tippen|Barcode-Scanner, auch auf dem iPhone|Wochenauswertung mit Durchschnitt, Makroverteilung, Ballaststoffen, Zucker, Salz und Wasser|Eigene Lebensmittel und Rezepte mit Nährwertberechnung, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar|Ernährungsprotokoll, Wasser, Einkaufsliste|Mahlzeitenfotos: Kunden fotografieren ihren Teller, du kommentierst direkt am Foto|Eigene Ziele für Trainings- und Ruhetage (Carb Cycling), auch ohne Ernährungsplan|Adaptives Kalorienziel: wöchentlicher Vorschlag aus Zufuhr und Gewichtstrend – du bestätigst, bevor sich etwas ändert|Fastentimer mit Verlauf und Supplement-Plan zum Abhaken, Einnahmetreue für den Coach sichtbar|Speisekarten-Scanner mit KI: Kunden fotografieren im Restaurant die Karte und sehen, welches Gericht zu ihren restlichen Makros passt" },
         checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback|KI-Assistent schreibt Feedback-Entwürfe, du prüfst und sendest (Business, nur mit Einwilligung des Kunden)|Feedback diktieren statt tippen – abschaltbar, wahlweise nur auf dem Gerät" },
         progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Posen-Hilfe: das letzte Foto liegt halb durchsichtig über der Kamera, mit Selbstauslöser|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Kunden teilen ihren Fortschritt als Bild (Story oder Beitrag) – nur, was sie selbst auswählen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste|Jahresrückblick als teilbare Story-Karte für Kunden und Selbst-Tracker|Tägliche Ein-Tipp-Abfrage zu Stimmung, Energie und Schlaf mit 14-Tage-Verlauf und Hinweis bei mehreren schlechten Tagen" },
@@ -3391,6 +3393,7 @@ export const de = {
       templates: { title: "Vorlagen-Bibliothek", text: "Fertige Trainings- und Ernährungspläne mit einem Klick übernehmen und sofort mit dem ersten Kunden starten." },
       exerciseVideos: { title: "Eigene Übungsvideos und Alternativen", text: "Lade deine Technik-Videos hoch und lege Ausweich-Übungen fest. Kunden sehen das Video direkt im Training und tauschen mit einem Tipp, wenn ein Gerät belegt ist." },
       running: { title: "Lauftraining bis Marathon", text: "Laufpläne für 5 km, 10 km, Halbmarathon und Marathon mit Zieltempos. Du siehst Läufe mit Pace und Puls, Wochenkilometer, Bestzeiten und GPX-Strecken auf der Karte." },
+      formCheck: { title: "KI-Formcheck per Kamera", text: "Deine Kunden stellen das Handy hin, die App zählt Wiederholungen und warnt bei typischen Technikfehlern wie einknickenden Knien. Läuft direkt im Browser, ohne Upload und ohne Zusatzkosten." },
       circuits: { title: "Zirkel, AMRAP und EMOM", text: "Übungen im Plan zum Zirkel zusammenfassen. Kunden werden Runde für Runde geführt, du siehst Runden und Rundenzeiten." },
       checkins: { title: "Check-ins", text: "Eigene Formulare, Erinnerungen und strukturiertes Feedback." },
       progress: { title: "Fortschritt", text: "Messwerte, Fortschrittsbilder und Verläufe – privat gespeichert." },
@@ -3415,6 +3418,7 @@ export const de = {
       training: { title: "Training tracken", text: "Freies Training mit Pausen-Timer, letzter Leistung, persönlichen Rekorden und Muskelbildern zu jeder Übung – auch offline." },
       trainingTools: { title: "Trainings-Werkzeuge", text: "Intervall-Timer für EMOM, AMRAP und Tabata, Scheiben-Rechner für die Langhantel und „Übung tauschen“, wenn ein Gerät belegt ist." },
       running: { title: "Laufen bis zum Marathon", text: "Laufplan für 5 km bis Marathon, Läufe mit Pace und Puls, GPX-Import aus Strava, Garmin oder deiner Uhr mit Karte, Höhenprofil und Kilometer-Splits." },
+      formCheck: { title: "KI-Formcheck per Kamera", text: "Handy hinstellen und trainieren: Die App zählt deine Wiederholungen, sagt sie an und gibt Technik-Hinweise, etwa wenn die Knie nach innen fallen oder die Hüfte durchhängt. Das Kamerabild bleibt auf deinem Gerät." },
       circuits: { title: "Zirkeltraining", text: "Klassischer Zirkel, AMRAP oder EMOM: Die App führt dich Runde für Runde, wechselt automatisch zur nächsten Übung und meldet Pausen mit Ton und Vibration. Eigene Zirkel speicherst du zum Wiederverwenden." },
       progress: { title: "Messwerte und Fortschritt", text: "Gewicht, Umfänge und Ziele erfassen und den Verlauf in Diagrammen sehen." },
       habits: { title: "Gewohnheiten und Cardio", text: "Tägliche Gewohnheiten abhaken sowie Cardio und Aktivitäten erfassen – ohne Druck." },
@@ -3443,6 +3447,7 @@ export const de = {
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
   pageTitles: {
+    formCheck: "KI-Formcheck",
     intervalTimer: "Intervall-Timer",
     broadcasts: "Rundnachrichten",
     mealPhotos: "Mahlzeitenfotos",

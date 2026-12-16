@@ -11,6 +11,14 @@
 - Migration `20261216001800_challenge_teams`; RLS-Tests `tests/rls/challenge-teams.test.ts`
 - Startseite, /funktionen, /preise-Text, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideo de/en/tr
 
+## [Unreleased] – KI-Formcheck per Kamera (2026-12-16)
+
+### Neu
+- `/kunde/training/formcheck` (Kunden und Selbst-Tracker, kein Tarif-Gate) und Knopf „Formcheck“ im Workout-Tracker bei passenden Bibliotheksübungen: Kamera an, die App zählt Wiederholungen, sagt sie an (Web Speech) und gibt Technik-Hinweise; „N Wiederholungen eintragen“ füllt den nächsten offenen Satz
+- 6 Übungen (Kniebeuge, Liegestütz, Ausfallschritt, Schulterdrücken, Bizepscurl, Hüftheben), 48 Bibliotheks-Slugs zugeordnet; Zählen über perspektivunabhängige Höhenverhältnisse, Hinweise je Ansicht (seitlich: Tiefe, Oberkörper, Hüfte, Hohlkreuz, Ellbogen, Schwung; frontal: Knie nach innen, ungleichmäßiges Drücken), unvollständige und zu schnelle Wiederholungen (`src/lib/formcheck/`, Unit-Tests)
+- Pose-Erkennung MediaPipe Pose Landmarker Lite (`@mediapipe/tasks-vision` 1.4.0, Apache-2.0) komplett im Browser; WebAssembly und Modell selbst gehostet unter `public/vendor/mediapipe-1.4.0` (Test prüft Gleichheit mit dem Paket). Keine Bilder verlassen das Gerät; die eingebaute Nutzungsstatistik der Bibliothek (odml.pa.googleapis.com) blockiert die CSP
+- Startseite, /funktionen, /preise-Listen, Hilfe-Artikel „KI-Formcheck per Kamera“ mit Screenshot und PDFs, Neuerungen, Funktionsvideos coach-formCheck und self-formCheck (de/en/tr); Testfigur-Kamerabild per `scripts/videos/formcheck-media.py` (keine echten Personen)
+
 ## [Unreleased] – Speisekarten-Scanner mit KI (2026-12-16)
 
 ### Neu
