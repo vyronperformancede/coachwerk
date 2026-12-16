@@ -15,6 +15,12 @@ const de: Release[] = [
     "Jede Einstufung nennt ihre Gründe. Dazu gibt es einen fertigen Nachrichtenvorschlag in der Sprache des Kunden, den du anpasst und direkt in den Chat sendest.",
     "Auf dem Dashboard zeigt die Kachel „Abbruch-Radar“ die dringendsten Kunden, die du noch nicht angesprochen hast. Ohne KI, ohne Zusatzkosten, für Kunden unsichtbar.",
   ] },
+  { date: "2026-12-16", title: "Speisekarten-Scanner", items: [
+    "Im Restaurant die Speisekarte fotografieren: Die KI liest die Gerichte und schätzt Kalorien und Makros für eine übliche Portion.",
+    "Die App zeigt dir die drei Gerichte, die am besten zu deinen restlichen Werten von heute passen – mit kurzer Erklärung und Bestelltipp.",
+    "Wünsche wie vegetarisch, vegan, wenig Kohlenhydrate oder viel Eiweiß berücksichtigen; das gewählte Gericht mit einem Tipp ins Tagebuch eintragen.",
+    "Fotos und Ergebnisse werden nicht gespeichert, dein Name wird nicht übertragen.",
+  ] },
   { date: "2026-12-15", title: "Eigene Zirkel speichern", items: [
     "Unter „Meine Zirkel“ baust du dir eigene Zirkel aus beliebigen Übungen – mit Wiederholungen oder Zeit je Übung – und startest sie jederzeit wieder.",
     "Zirkel-Vorlagen lassen sich aufklappen: Du siehst alle Übungen, bevor du startest.",
@@ -129,6 +135,12 @@ const en: Release[] = [
     "Every rating names its reasons. You also get a ready message suggestion in the client's language that you adjust and send straight to the chat.",
     "On the dashboard, the “Churn radar” tile shows the most urgent clients you haven't contacted yet. No AI, no extra cost, invisible to clients.",
   ] },
+  { date: "2026-12-16", title: "Menu scanner", items: [
+    "Photograph the menu at a restaurant: the AI reads the dishes and estimates calories and macros for a typical portion.",
+    "The app shows you the three dishes that best fit what you have left for today – with a short explanation and an ordering tip.",
+    "Take preferences such as vegetarian, vegan, low carb or high protein into account; log the chosen dish to your diary in one tap.",
+    "Photos and results are not stored, and your name is not transmitted.",
+  ] },
   { date: "2026-12-15", title: "Save your own circuits", items: [
     "Under “My circuits” you build your own circuits from any exercises – with reps or time per exercise – and start them again anytime.",
     "Circuit templates can be expanded: you see all exercises before you start.",
@@ -242,6 +254,12 @@ const tr: Release[] = [
     "„Bağlılık“ altındaki bırakma radarı hangi danışanların bırakabileceğini erkenden gösterir: uygulamada daha az zaman, atlanan check-in'ler, daha az antrenman veya beslenme kaydı, düşen ruh hali, açık ödemeler.",
     "Her değerlendirme nedenlerini gösterir. Ayrıca danışanın dilinde hazır bir mesaj önerisi alırsın; düzenleyip doğrudan sohbete gönderirsin.",
     "Panoda „Bırakma radarı“ kutusu henüz iletişime geçmediğin en acil danışanları gösterir. Yapay zeka yok, ek maliyet yok, danışanlar görmez.",
+  ] },
+  { date: "2026-12-16", title: "Menü tarayıcı", items: [
+    "Restoranda menünün fotoğrafını çek: Yapay zekâ yemekleri okur ve olağan bir porsiyon için kalori ve makroları tahmin eder.",
+    "Uygulama sana bugün kalan değerlerine en uygun üç yemeği gösterir – kısa bir açıklama ve sipariş ipucuyla.",
+    "Vejetaryen, vegan, az karbonhidrat veya yüksek protein gibi tercihleri dikkate al; seçtiğin yemeği tek dokunuşla günlüğe kaydet.",
+    "Fotoğraflar ve sonuçlar saklanmaz, adın iletilmez.",
   ] },
   { date: "2026-12-15", title: "Kendi devrelerini kaydet", items: [
     "„Devrelerim“ altında istediğin egzersizlerden kendi devrelerini oluşturursun – egzersiz başına tekrar veya süreyle – ve istediğin zaman yeniden başlatırsın.",

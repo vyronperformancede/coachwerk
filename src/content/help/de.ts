@@ -333,6 +333,24 @@ export const helpDe: HelpTexts = {
         "Nahrungsergänzungsmittel ersetzen keine ausgewogene Ernährung. Kläre die Einnahme bei Medikamenten oder Vorerkrankungen vorher ärztlich ab.",
       ],
     },
+    "speisekarten-scanner": {
+      title: "Speisekarten-Scanner",
+      summary: "Fotografiere im Restaurant die Speisekarte und sieh, welches Gericht am besten zu deinen restlichen Makros von heute passt.",
+      steps: [
+        "Öffne „Ernährung“. Für heute siehst du oben die Karte „Im Restaurant? Speisekarte scannen“. Tippe darauf.",
+        "Beim ersten Mal stimmst du einmalig zu, dass die Fotos zusammen mit deinen restlichen Tageswerten an den KI-Dienst übertragen werden.",
+        "Tippe auf „Foto aufnehmen“ oder „Aus Fotos wählen“. Bei langen Karten fotografierst du eine zweite Seite dazu.",
+        "Wähle bei Bedarf Wünsche wie „Vegetarisch“ oder „Viel Eiweiß“ und ob du heute danach noch etwas isst.",
+        "Tippe auf „Passende Gerichte finden“. Nach etwa 10 bis 30 Sekunden siehst du die drei passendsten Gerichte mit geschätzten Kalorien und Makros, einer kurzen Erklärung und oft einem Bestelltipp.",
+        "Wähle die Mahlzeit und tippe auf „Eintragen“. Das Gericht steht dann als Schnelleintrag in deinem Tagebuch. Unter „Weitere Gerichte“ findest du alle erkannten Gerichte.",
+      ],
+      tips: [
+        "Die Nährwerte sind Schätzungen für eine übliche Restaurantportion. Sie können deutlich abweichen und enthalten keine Angaben zu Allergenen.",
+        "Fotos und Ergebnisse werden nicht gespeichert. Übertragen werden nur die Fotos, deine restlichen Tageswerte und deine Wünsche, nicht dein Name.",
+        "Pro Monat hast du eine begrenzte Zahl an Scans. Die verbleibende Anzahl steht unter dem Knopf. Die Zustimmung widerrufst du unter Einstellungen → Einwilligungen.",
+        "Die Funktion ist ab dem Abo Plus enthalten. Betreute Kunden nutzen sie, wenn der Tarif ihres Coaches sie enthält.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Mahlzeitenfotos",
       summary: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Betreute Kunden erhalten dazu Kommentare ihres Coaches.",
@@ -927,6 +945,21 @@ export const helpDe: HelpTexts = {
         "Ein aktiver Ernährungsplan mit Zielwerten hat Vorrang vor diesen Tageszielen.",
         "Ändern können Teammitglieder mit dem Recht „Ernährung verwalten“. Wer den Kunden nur sehen darf, sieht alles ohne Bearbeiten.",
         "Vorschläge ändern das Ziel höchstens um 250 kcal pro Woche und gehen nie unter 1.200 kcal.",
+      ],
+    },
+    "speisekarten-scanner-kunden": {
+      title: "Speisekarten-Scanner für Kunden",
+      summary: "Deine Kunden fotografieren im Restaurant die Speisekarte und sehen, welches Gericht zu ihren restlichen Makros passt.",
+      steps: [
+        "Ist der Speisekarten-Scanner in deinem Tarif enthalten, sehen deine Kunden im Ernährungstagebuch für heute die Karte „Im Restaurant? Speisekarte scannen“.",
+        "Der Kunde stimmt beim ersten Mal selbst zu, fotografiert die Karte und wählt Wünsche wie „Vegetarisch“ oder „Viel Eiweiß“.",
+        "Grundlage sind die Tagesziele aus deinem Ernährungsplan oder die eigenen Ziele des Kunden, abzüglich des bereits Gegessenen.",
+        "Das gewählte Gericht trägt der Kunde mit einem Tipp als Schnelleintrag ein. Du siehst es wie jeden anderen Eintrag im Ernährungsprotokoll.",
+      ],
+      tips: [
+        "Fotos und KI-Ergebnisse werden nicht gespeichert. Du siehst nur, was der Kunde einträgt.",
+        "Jeder Kunde hat ein monatliches Scan-Limit. Die Scans zählen nicht zum KI-Kontingent deines Check-in-Assistenten.",
+        "Die Nährwerte sind Schätzungen. Für genaue Werte trägt der Kunde wie gewohnt einzelne Lebensmittel ein.",
       ],
     },
     "mahlzeitenfotos-kommentieren": {
