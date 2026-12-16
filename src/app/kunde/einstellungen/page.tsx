@@ -18,6 +18,7 @@ import { chatReplyConsentOffer } from "@/server/chat-reply";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { loadHostBranding } from "@/server/app-branding";
 import { AvatarEditor } from "@/components/clients/avatar-editor";
 import { signAvatar } from "@/server/avatars";
 import { TourRestartButton } from "@/components/layout/tour-restart";
@@ -32,7 +33,7 @@ export default async function ClientSettingsPage() {
   const personal = membership.kind === "personal";
   // KI-Einwilligung nur anbieten, wenn der Coach den Assistenten nutzt (Tarif + Aktivierung)
   const supabase = await createClient();
-  const passkeyEnabled = (await supabase.rpc("passkey_login_enabled")).data === true;
+  const passkeyEnabled = (await supabase.rpc("passkey_login_enabled")).data === true && !(await loadHostBranding()); // Coach-Domain: Passkeys sind an a-i-1.de gebunden
   const aiOffered = !personal && aiStatus().available && (await loadOrgFeatures(membership.organizationId)).has("ai_assistant")
     && Boolean((await supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle()).data?.enabled);
   const aiConsented = aiOffered && profile ? Boolean((await supabase.from("consent_records").select("id, consent_documents!inner(kind)")

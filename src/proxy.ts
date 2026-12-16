@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { allowedOnCustomDomain, BRAND_ORG_HEADER } from "@/lib/app-branding";
 
 const PROTECTED = ["/app", "/kunde", "/admin", "/onboarding", "/sicherheit"];
 
@@ -62,9 +63,52 @@ function isPrimaryHost(host: string | null): boolean {
   return host === primary || host.startsWith("localhost") || host.startsWith("127.0.0.1");
 }
 
+/** Hosts, die nie Coach-Domains sind (Vorschau, lokal, eigene Domains): keine Datenbankabfrage. */
+function isPlatformHost(host: string) {
+  const site = process.env.NEXT_PUBLIC_SITE_URL;
+  const primary = site ? new URL(site).host : "";
+  const legacy = (process.env.LEGACY_HOSTS ?? "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
+  return host === primary || host === `www.${primary}` || legacy.includes(host) || host.endsWith(".vercel.app")
+    || host.startsWith("localhost") || host.startsWith("127.0.0.1") || /^[0-9.:[\]]+$/.test(host);
+}
+
+/** Coach-Domain → Organisations-ID (öffentliche RPC, 60 s im Speicher je Instanz; auch „keine Coach-Domain“ wird gemerkt). */
+const hostCache = new Map<string, { org: string | null; until: number }>();
+async function brandOrgForHost(rawHost: string | null): Promise<string | null> {
+  const host = (rawHost ?? "").toLowerCase().replace(/:\d+$/, "");
+  if (!host || isPlatformHost(host)) return null;
+  const hit = hostCache.get(host);
+  if (hit && hit.until > Date.now()) return hit.org;
+  let org: string | null = null;
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/rpc/app_branding_for_host`, {
+      method: "POST",
+      headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_host: host }),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!res.ok) return null; // Fehler nicht merken
+    const data = (await res.json()) as { id?: unknown } | null;
+    org = data && typeof data.id === "string" ? data.id : null;
+  } catch { return null; }
+  if (hostCache.size > 2000) hostCache.clear();
+  hostCache.set(host, { org, until: Date.now() + 60_000 });
+  return org;
+}
+
 export async function proxy(request: NextRequest) {
   const promo = promoRedirect(request);
   if (promo) return promo;
+  // Eigene Domain eines Coaches: nur Kunden-App, Anmeldung und Rechtstexte; alles andere auf die Plattform-Domain
+  const brandOrg = await brandOrgForHost(request.headers.get("host"));
+  if (brandOrg) {
+    const p = request.nextUrl.pathname;
+    // Location absolut setzen (NextResponse.redirect kürzt Ziele mit gleichem Ursprung wie nextUrl auf relative Pfade)
+    const to = (url: URL) => new NextResponse(null, { status: 307, headers: { Location: url.toString() } });
+    const proto = request.headers.get("x-forwarded-proto") ?? request.nextUrl.protocol.replace(":", "");
+    if (p === "/") return to(new URL("/kunde", `${proto}://${request.headers.get("host")}`));
+    if (!allowedOnCustomDomain(p) && process.env.NEXT_PUBLIC_SITE_URL) return to(new URL(`${p}${request.nextUrl.search}`, process.env.NEXT_PUBLIC_SITE_URL));
+  }
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = buildCsp(nonce);
   const requestHeaders = new Headers(request.headers);
@@ -72,6 +116,8 @@ export async function proxy(request: NextRequest) {
   requestHeaders.set("Content-Security-Policy", csp);
   // Pfad für Layouts (z. B. Kunden-App: Coach-Seiten im persönlichen Bereich eines Selbst-Trackers sperren)
   requestHeaders.set("x-pathname", request.nextUrl.pathname);
+  requestHeaders.delete(BRAND_ORG_HEADER);
+  if (brandOrg) requestHeaders.set(BRAND_ORG_HEADER, brandOrg);
 
   const next = () => NextResponse.next({ request: { headers: requestHeaders } });
   let response = next();
@@ -99,7 +145,7 @@ export async function proxy(request: NextRequest) {
   }
   response.headers.set("Content-Security-Policy", csp);
   // Vorschau-/Vercel-Adressen nicht indexieren: Inhalte sollen nur unter der eigenen Domain in Google erscheinen
-  if (!isPrimaryHost(request.headers.get("host"))) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (!isPrimaryHost(request.headers.get("host")) || brandOrg) response.headers.set("X-Robots-Tag", "noindex, nofollow");
   if (isProtected || path.startsWith("/api")) {
     response.headers.set("Cache-Control", "private, no-store");
     response.headers.set("X-Robots-Tag", "noindex, nofollow");

@@ -19,6 +19,7 @@ import { trDemo } from "./demo/tr";
 import { trChurnRadar } from "./churn-radar/tr";
 import { trFormCheck } from "./formcheck/tr";
 import { trChatReply } from "./chat-reply/tr";
+import { trAppBranding } from "./app-branding/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -44,6 +45,7 @@ export const tr: Messages = {
   churnRadar: trChurnRadar,
   formCheck: trFormCheck,
   chatReply: trChatReply,
+  appBranding: trAppBranding,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -187,6 +189,7 @@ export const tr: Messages = {
     documents: "Belgeler",
     library: "Kütüphane", exercises: "Egzersizler", workout: "Antrenman", payments: "Ödemeler", automations: "Otomasyonlar", reports: "Raporlar", privacyRequests: "Gizlilik", support: "Destek", mainNav: "Ana gezinme", team: "Ekip",
     live: "Canlı antrenman", website: "Web sitesi", courses: "Kurslar ve programlar", studio: "Stüdyo ve giriş", labValues: "Laboratuvar değerleri", cycle: "Döngü",
+    appBranding: "Uygulama markası",
     integrations: "API ve webhook'lar",
     settings: "Ayarlar", more: "Daha fazla", home: "Ana sayfa", admin: "Süper yönetici", adminPlans: "Paketler", backToApp: "Uygulamaya dön",
   },
@@ -1800,7 +1803,7 @@ export const tr: Messages = {
       crm: "CRM: potansiyel danışanlar ve sözleşmeler",
       analytics: "Gelişmiş istatistikler",
       team: "Personel yönetimi ve koçluk ekipleri",
-      branding: "Kendi markan",
+      branding: "Kendi markan: danışan uygulamasında logo, renk, uygulama adı ve simge, kendi alan adın",
       finance: "Gelişmiş finansal genel bakışlar",
       payments: "Danışan ödemeleri ve web sitende „Hemen rezervasyon yap“",
       custom_automations: "Özel otomasyonlar",
@@ -2646,7 +2649,7 @@ export const tr: Messages = {
         progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Poz yardımı: son fotoğraf kameranın üzerinde yarı saydam durur, zamanlayıcıyla|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet|Danışanlar ilerlemelerini görsel olarak paylaşır (hikâye veya gönderi) – yalnızca kendi seçtikleri|Antrenmanlar, seriler, kişisel rekorlar ve alışkanlıklar için rozetler – sıralama tablosu yok|Danışanlar ve kendi takibini yapanlar için paylaşılabilir hikâye kartı olarak yıllık özet|Ruh hâli, enerji ve uyku için tek dokunuşla günlük sorgu, 14 günlük gidişat ve art arda kötü günlerde uyarı" },
         communication: { title: "İletişim ve randevular", items: "Görseller, sesli mesajlar ve dosyalarla birebir ve grup sohbetleri|Tüm danışanlara veya bir gruba toplu mesajlar, zamanlanmış da olabilir|Fotoğraf, video, anket ve moderasyonlu topluluk|Hazır metinler, hoş geldin ve uzakta mesajları|Müsaitlik, online rezervasyon ve ICS dışa aktarma|Randevuları düzenleme ve erteleme – danışanlara otomatik bildirim|Uygulamada, e-postayla ve push ile bildirimler|Canlı sıralamalı takım meydan okumaları: adımlar, antrenmanlar, koşu kilometresi, aktif günler veya seriler, tek başına ya da takım halinde, şablonlar ve sıralamadan çıkma seçeneğiyle" },
         business: { title: "İşletme", items: "Başvuru formları, potansiyel danışan süreci ve tavsiye kodları|Dijital onaylı koçluk paketleri ve sözleşmeler|Alacaklar, faturalar, iptal ve düzeltme belgeleri ve ödeme genel bakışı|Kendi koç web sitende „Hemen rezervasyon yap“: ödeme doğrudan kendi Stripe hesabına, danışan, sözleşme ve davet otomatik oluşur|Otomasyonlar, istatistikler ve raporlar|Ay veya mali yıl bazında fatura dışa aktarımı: mali müşavir için DATEV kayıt paketi (SKR03/SKR04) ve CSV listesi|Otomasyon olarak doğum günü ve yıl dönümü tebrikleri|Başarı hikâyeleri: danışanlar kendileri yazar ve onay verir, sen koç web siten için yayınlarsın" },
-        team: { title: "Ekip ve platform", items: "Roller ve ayrıntılı yetkiler|Okundu onaylı belge kütüphanesi|Yüklenebilir web uygulaması olarak danışan uygulaması|Almanca, İngilizce ve Türkçe, metrik ve İngiliz birimleri|Ekran görüntüsü ve PDF ekli destek talepleri|Her öğe için kısa açıklamalı, gruplara ayrılmış düzenli menü" },
+        team: { title: "Ekip ve platform", items: "Roller ve ayrıntılı yetkiler|Okundu onaylı belge kütüphanesi|Yüklenebilir web uygulaması olarak danışan uygulaması|Almanca, İngilizce ve Türkçe, metrik ve İngiliz birimleri|Ekran görüntüsü ve PDF ekli destek talepleri|Her öğe için kısa açıklamalı, gruplara ayrılmış düzenli menü|Kendi markanla danışan uygulaması (Business): logon, rengin, uygulama adın ve ana ekranda simgen, istersen kendi alan adında" },
         selfTracking: { title: "Kendi takibini yapanlar için", items: "Antrenman, ölçümler, alışkanlıklar ve kardiyo – koç olmadan|Barkod tarayıcılı ve haftalık değerlendirmeli besin günlüğü (Plus ve üzeri)|Antrenmanda interval zamanlayıcı, plaka hesaplayıcı ve „Egzersizi değiştir“|Poz yardımlı ilerleme fotoğrafları, raporlar ve paylaşılabilir ilerleme kartları|Kayıt gerektirmeyen ücretsiz kalori ihtiyacı, makro ve vücut yağı hesaplayıcıları|Antrenman ve dinlenme günü hedefleri, uyarlanabilir kalori hedefi, oruç zamanlayıcısı ve takviye planı (Plus'tan itibaren)|Maratona kadar koşu planları, GPX içe aktarma ve harita|AMRAP ve EMOM ile devre antrenmanı: kendi devreni oluştur ve kaydet veya hazır devre şablonlarını hemen başlat|Yapay zekâ destekli menü tarayıcı: Restoran menüsünün fotoğrafını çek ve kalan makrolarına uygun yemeği bul (Plus ve üzeri)", finder: "Koç bul ve iletişime geç (Premium) – verilerin yalnızca onayınla taşınır", finderSoon: "„Koç bul“ (Premium), yeterli sayıda onaylı koç katıldığında açılır|Planından ya da günlüğünden meal prep miktarlı alışveriş listesi (Plus ile)" },
         privacy: { title: "Gizlilik ve güvenlik", items: "Veritabanı düzeyinde müşteri izolasyonu|Face ID veya parmak izi ile giriş (passkey)|İki adımlı giriş, gizli dosya depolama, kısa ömürlü indirme bağlantıları|Veri dışa aktarma ve silme talepleri|Ödeme servislerinde, e-posta konularında veya push bildirimlerinde sağlık verisi yok" },
       },
@@ -2730,7 +2733,7 @@ export const tr: Messages = {
       plans: {
         starter: "Danışan yönetimi, antrenman planlama, antrenman takibi, check-in'ler, ilerleme ve mesajlaşma.",
         professional: "Starter'daki her şey artı beslenme, şablon kütüphanesi, otomasyonlar, PDF raporlar, randevu rezervasyonu, CRM ve analiz.",
-        business: "Professional'daki her şey artı ekip yönetimi, portalda kendi markan, finansal genel bakışlar, ödeme entegrasyonu ve özel otomasyonlar.",
+        business: "Professional'daki her şey artı ekip yönetimi, danışan uygulamasında kendi markan (logo, renk, uygulama adı, kendi alan adın), finansal genel bakışlar, ödeme entegrasyonu ve özel otomasyonlar.",
         enterprise: "Business'taki her şey artı API ve webhook gibi entegrasyonlar. Yerler, depolama ve koşullar bir teklifle belirlenir.",
       },
       included: "dahil", notIncluded: "dahil değil",
@@ -2979,6 +2982,7 @@ export const tr: Messages = {
       communication: { title: "Toplu mesajlar, topluluk ve randevular", text: "Tüm danışanlara veya bir gruba tek mesaj – hemen ya da planlı. Fotoğraf ve videolu topluluk. Randevuyu ertele, danışana bildirim gider." },
       challenges: { title: "Canlı sıralamalı takım meydan okumaları", text: "Adımlar, antrenmanlar, koşu kilometresi veya seriler: Danışanlar tek başına veya takım halinde yarışır. Sıralama canlı güncellenir, isteyen kendini diğerlerinden gizler." },
       loyalty: { title: "Danışan bağlılığı", text: "Web siten için başarı hikâyeleri, otomatik doğum günü ve yıl dönümü tebrikleri ve danışanlarının günlük durumu tek bakışta." },
+      appBranding: { title: "Kendi danışan uygulaman", text: "Logon, rengin, uygulama adın ve danışanlarının ana ekranında simgen. İstersen kendi alan adında. Business tarifesinde." },
       churnRadar: { title: "Bırakma radarı", text: "Hangi danışanların bırakabileceğini erkenden fark eder: daha az giriş, atlanan check-in'ler, düşen ruh hali. Nedenleri ve hazır bir mesaj önerisiyle." },
       chatReply: { title: "Senin tarzında YZ yanıtları", text: "YZ önceki mesajlarından üslubunu öğrenir ve sohbette üç uygun yanıt önerir. Sen seçer, düzenler ve kendin gönderirsin – hiçbir şey otomatik gitmez." },
       menu: { title: "Açıklamalı, düzenli menü", text: "En önemli öğeler hep en üstte, gerisi açılabilir gruplarda. Her öğenin yanındaki “?” ne işe yaradığını kısaca açıklar." },
@@ -3019,6 +3023,7 @@ export const tr: Messages = {
     legalDraft: "Taslak – bu metin hukuki olarak incelenmedi ve yayınlanmadan önce yetkili bir kişi tarafından onaylanmalıdır.",
   },
   pageTitles: {
+    appBranding: "Danışan uygulaması markası",
     formCheck: "Yapay zekâ form kontrolü",
     intervalTimer: "Interval zamanlayıcı",
     broadcasts: "Toplu mesajlar",

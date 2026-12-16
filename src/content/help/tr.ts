@@ -632,6 +632,25 @@ export const helpTr: HelpTexts = {
         "Otomatik iste: „Otomasyonlar“ içinde „Başarı hikâyesi iste“ eylemini kullan, örneğin koçluk yıl dönümünde.",
       ],
     },
+    "kunden-app-branding": {
+      title: "Kendi markanla danışan uygulaması",
+      summary: "Danışanlarına {product} yerine logonu, rengini ve uygulama adını göster.",
+      steps: [
+        "„Satış ve finans“ı, ardından „Uygulama markası“nı aç. Bu sayfa Business tarifesinde vardır.",
+        "Bir uygulama adı gir, örneğin „Max Fit“. Tarayıcı sekmesinde ve ana ekrandaki simgenin altında görünür.",
+        "Rengini hex değeri olarak seç, örneğin #FF5500. Butonlar, bağlantılar ve vurgular bu renkte görünür.",
+        "Logonu yükle. Danışan uygulamasının üstünde ve web sitende görünür.",
+        "En az 512 × 512 piksel kare bir uygulama simgesi yükle. Uygulama iPhone ve Android için tüm boyutları oluşturur.",
+        "Sağda danışan uygulamasının ve ana ekrandaki simgenin önizlemesini görürsün.",
+        "Kendi alan adın: örneğin app.senin-kocluk.com gir ve alan adı sağlayıcında gösterilen DNS kaydını oluştur. Sonra „Şimdi kontrol et“e dokun.",
+        "Alan adı etkinleştiğinde danışanların orada e-posta ve şifreyle giriş yapar ve yalnızca senin markanı görür.",
+      ],
+      tips: [
+        "Uygulamayı zaten yüklemiş danışanlar yeni simgeyi ancak yeniden yükledikten sonra görür.",
+        "app.senin-kocluk.com gibi bir alt alan adı ana alan adından daha kolaydır, çünkü web siten orada çalışmaya devam eder.",
+        "Senin alan adında Passkey, Google ve Apple girişi yoktur. Bunlar {product} üzerinde kalır.",
+      ],
+    },
     "abbruch-radar": {
       title: "Bırakma radarı",
       summary: "Hangi danışanların bırakabileceğini erkenden fark et ve uygun bir mesaj gönder.",
