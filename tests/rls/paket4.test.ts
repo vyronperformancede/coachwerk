@@ -172,7 +172,7 @@ describe("Challenges", () => {
   it("Rangliste aus: Teilnehmende sehen nur den eigenen Wert", async () => {
     expect((await ownerA.client.from("challenges").update({ leaderboard: "off" }).eq("id", ch)).error).toBeNull();
     const { data } = await clientA2.client.rpc("challenge_leaderboard", { p_challenge: ch });
-    expect(data).toEqual([{ rank: null, label: null, value: 1, is_me: true, client_id: null }]);
+    expect(data).toEqual([{ rank: null, label: null, value: 1, is_me: true, client_id: null, team_id: null, hidden: false }]);
   });
   it("Eigene Kennzahl: manuelle Einträge im Zeitraum; Namen nur mit Zustimmung", async () => {
     expect((await clientA.client.from("challenge_participants").insert({ challenge_id: custom, client_id: rowA, organization_id: orgA, alias: "Flash", show_name: true })).error).toBeNull();

@@ -8,6 +8,7 @@ import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
+import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
 
@@ -43,6 +44,16 @@ async function prepareRunning(locale, who) {
  * Zirkeltraining: Zirkel-Plan (Entwurf) des Coaches auf „klassisch“ zurücksetzen, Zirkel-Ergebnisse für Lena und die
  * Selbst-Trackerin anlegen, Namen je Sprache; offene Trainings der Selbst-Trackerin schließen. Gibt die Programm-ID zurück.
  */
+/** Team-Challenge (Schritte, zwei Teams) neu anlegen, Namen je Sprache. Gibt die Challenge-ID zurück. */
+async function prepareChallenge(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const coachUserId = (await sb.from("organization_members").select("user_id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single()).data.user_id;
+  const id = await seedTeamChallenge(sb, { org: cfg.demoOrg, coachUserId });
+  await localizeChallenges(sb, locale);
+  return id;
+}
+
 async function prepareCircuits(locale, who) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
@@ -539,6 +550,17 @@ export const CLIPS = [
     { hover: true, target: '[data-testid="appointment-edit-form"] input[name="start"]' },
     { eval: () => { const el = document.querySelector('[data-testid="appointment-edit-form"] input[name="start"]'); el.value = el.value.slice(0, 11) + "15:00"; el.dispatchEvent(new Event("input", { bubbles: true })); } }, { wait: 900 },
     { tap: true, target: '[data-testid="appointment-edit-form"] button[type="submit"]' }, { wait: 2200 },
+  ] },
+  // Team-Challenge: Vorlage wählen (Formular füllt sich), dann laufende Challenge mit Team- und Einzelrangliste
+  { id: "coach-challenges", feature: "challenges", as: "coach", device: "desktop", start: async (l) => { await prepareChallenge(l); return "/app/challenges"; }, steps: [
+    { wait: 600 }, { scrollTo: '[data-testid="challenge-presets"]', ms: 1800 }, { wait: 500 },
+    { tap: true, target: '[data-testid="challenge-presets"] a[href*="preset=steps100k"]' }, { wait: 1600 },
+    { hover: true, target: 'main select[name="team_mode"]' }, { wait: 1200 },
+    { scrollTo: 'main textarea[name="team_names"]', ms: 1400 }, { wait: 1200 },
+    { go: "/app/challenges" }, { wait: 500 },
+    { tap: true, nav: true, from: "/app/challenges", target: 'main ul a[href^="/app/challenges/"]' }, { wait: 1400 },
+    { scrollTo: '[data-testid="team-board"]', ms: 1800 }, { wait: 1800 },
+    { scrollTo: '[data-testid="staff-board"]', ms: 2200 }, { wait: 2600 },
   ] },
   { id: "coach-loyalty", feature: "loyalty", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareLoyalty, steps: [
     { wait: 600 },

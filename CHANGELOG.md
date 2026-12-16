@@ -9,6 +9,17 @@
 - Migration `20261216000500_churn_radar`: RPC `client_churn_signals` (security invoker, nur Team-Mitglieder, Trainer nur zugewiesene Kunden); RLS- und Unit-Tests
 - Startseite, /funktionen, /preise-Text, Hilfe-Artikel „Abbruch-Radar“, Neuerungen, Funktionsvideo coach-churnRadar de/en/tr
 
+## [Unreleased] – Team-Challenges mit Live-Rangliste (2026-12-16)
+
+### Neu
+- Challenges: Teams (`challenge_teams`, bis 12 je Challenge, 8 Farben), Modus „Teilnehmende wählen“ oder „Coach teilt zu“, Teamwertung Durchschnitt pro Mitglied oder Summe; Coach verschiebt Teilnehmende und verteilt Teilnehmende ohne Team gleichmäßig
+- Neue Kennzahlen `running_km`, `distance_km`, `active_days`, `streak_days` (längste Serie aktiver Tage, Training oder Aktivität)
+- Datenschutz: Teilnehmende blenden sich für andere aus der Rangliste aus (`challenge_participants.hidden`), zählen aber weiter fürs Team; Plätze werden ohne Ausgeblendete gezählt, das Team sieht sie markiert
+- Team-Rangliste (`challenge_team_board`), Einzelrangliste mit Team-Farbe, Medaillen und Fortschrittsbalken; Live-Aktualisierung alle 30 s bei sichtbarem Tab
+- 6 Vorlagen beim Anlegen (100.000 Schritte, 12 Trainings, 50 Laufkilometer, 100 km Ausdauer, 21 Tage am Stück, 20 aktive Tage)
+- Migration `20261216001800_challenge_teams`; RLS-Tests `tests/rls/challenge-teams.test.ts`
+- Startseite, /funktionen, /preise-Text, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideo de/en/tr
+
 ## [Unreleased] – Zyklusbasiertes Training (2026-12-16)
 
 ### Neu

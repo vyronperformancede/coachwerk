@@ -585,6 +585,18 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Du siehst nur Bereiche, die dein Coach nutzt."],
     },
+    "challenges-mitmachen": {
+      title: "Bei Challenges mitmachen",
+      summary: "Freiwillig mitmachen, im Team antreten und die Rangliste live verfolgen.",
+      steps: [
+        "Öffne im Menü „Challenges“ und wähle eine laufende Challenge, zum Beispiel „100.000 Schritte“.",
+        "Gib einen Anzeigenamen ein. Gibt es Teams, wählst du dein Team, sonst teilt dich dein Coach zu.",
+        "Dein Wert zählt automatisch aus deinen Einträgen: Schritte, Trainings, Kilometer oder aktive Tage.",
+        "Die Team-Rangliste und die Einzelrangliste aktualisieren sich live, solange die Seite offen ist.",
+        "Unter „Meine Teilnahme“ kannst du dich für andere aus der Rangliste ausblenden. Du zählst trotzdem für dein Team.",
+      ],
+      tips: ["Andere sehen deinen Anzeigenamen nur, wenn du zustimmst.", "Gesundheitsdaten wie Gewicht teilt eine Challenge nie."],
+    },
     "coach-bewerten": {
       title: "Coach bewerten",
       summary: "Hast du deinen Coach über „Coach finden“ gefunden, kannst du ihn bewerten.",
@@ -1198,6 +1210,18 @@ export const helpDe: HelpTexts = {
         "Kunden sehen eine anonyme Rangliste und bekommen Abzeichen.",
       ],
       tips: ["Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich.", "Blendest du einen Beitrag aus, sind auch seine Fotos und Videos für andere unsichtbar."],
+    },
+    "team-challenges": {
+      title: "Team-Challenges mit Rangliste",
+      summary: "Wettbewerbe für deine Kunden: allein oder in Teams, mit Live-Rangliste.",
+      steps: [
+        "Öffne „Challenges“ und wähle eine Vorlage, zum Beispiel „100.000 Schritte“ oder „21 Tage am Stück“.",
+        "Wähle die Kennzahl: Schritte, Trainings, Laufkilometer, Kilometer, aktive Tage, längste Serie oder eine eigene.",
+        "Unter „Teams“ legst du fest, ob Kunden ihr Team selbst wählen oder du zuteilst. Gewertet wird der Durchschnitt pro Mitglied oder die Summe.",
+        "Starte die Challenge. Kunden bekommen einen Hinweis und machen freiwillig mit.",
+        "Auf der Challenge-Seite siehst du Team-Rangliste und Einzelrangliste live, verschiebst Teilnehmende zwischen Teams oder verteilst sie gleichmäßig.",
+      ],
+      tips: ["Challenges zu Gewicht, Kalorien oder Fasten sind bewusst nicht möglich.", "Kunden können sich aus der Rangliste für andere ausblenden. Du siehst sie weiterhin, markiert als ausgeblendet."],
     },
     "aufgaben-und-bibliothek": {
       title: "Aufgaben und Bibliothek",

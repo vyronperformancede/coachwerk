@@ -19,6 +19,13 @@ const de: Release[] = [
     "Jede Einstufung nennt ihre Gründe. Dazu gibt es einen fertigen Nachrichtenvorschlag in der Sprache des Kunden, den du anpasst und direkt in den Chat sendest.",
     "Auf dem Dashboard zeigt die Kachel „Abbruch-Radar“ die dringendsten Kunden, die du noch nicht angesprochen hast. Ohne KI, ohne Zusatzkosten, für Kunden unsichtbar.",
   ] },
+  { date: "2026-12-16", title: "Team-Challenges mit Live-Rangliste", items: [
+    "Coaches starten Challenges aus Vorlagen wie „100.000 Schritte“, „50 Laufkilometer“ oder „21 Tage am Stück“.",
+    "Neue Kennzahlen: Laufkilometer, Kilometer aller Ausdaueraktivitäten, aktive Tage und die längste Serie aktiver Tage.",
+    "Teams: Kunden wählen ihr Team selbst oder der Coach teilt zu. Gewertet wird der Durchschnitt pro Mitglied oder die Summe.",
+    "Team-Rangliste und Einzelrangliste aktualisieren sich live, mit Medaillen für die ersten drei.",
+    "Wer möchte, blendet sich für andere aus der Rangliste aus und zählt trotzdem für sein Team.",
+  ] },
   { date: "2026-12-16", title: "Zyklusbasiertes Training", requires: "cycle", items: [
     "Freiwillig für Frauen: Die App schätzt deine Zyklusphase aus deinen Einträgen und zeigt dir passende Trainingshinweise.",
     "An leichteren Tagen startest du dein Training mit einem Tipp 10 % leichter. Jeden Satz kannst du trotzdem frei anpassen.",
@@ -157,6 +164,13 @@ const en: Release[] = [
     "Every rating names its reasons. You also get a ready message suggestion in the client's language that you adjust and send straight to the chat.",
     "On the dashboard, the “Churn radar” tile shows the most urgent clients you haven't contacted yet. No AI, no extra cost, invisible to clients.",
   ] },
+  { date: "2026-12-16", title: "Team challenges with live leaderboard", items: [
+    "Coaches start challenges from templates such as “100,000 steps”, “50 running kilometers” or “21 days in a row”.",
+    "New metrics: running kilometers, kilometers across all endurance activities, active days and the longest streak of active days.",
+    "Teams: clients choose their team or the coach assigns them. Scoring is the average per member or the sum.",
+    "Team and individual leaderboards update live, with medals for the top three.",
+    "Anyone who wants to can hide from the leaderboard for others and still count for their team.",
+  ] },
   { date: "2026-12-16", title: "Cycle-based training", requires: "cycle", items: [
     "Voluntary for women: the app estimates your cycle phase from your entries and shows you fitting training tips.",
     "On lighter days you start your workout 10% lighter with one tap. You can still adjust every set freely.",
@@ -294,6 +308,13 @@ const tr: Release[] = [
     "„Bağlılık“ altındaki bırakma radarı hangi danışanların bırakabileceğini erkenden gösterir: uygulamada daha az zaman, atlanan check-in'ler, daha az antrenman veya beslenme kaydı, düşen ruh hali, açık ödemeler.",
     "Her değerlendirme nedenlerini gösterir. Ayrıca danışanın dilinde hazır bir mesaj önerisi alırsın; düzenleyip doğrudan sohbete gönderirsin.",
     "Panoda „Bırakma radarı“ kutusu henüz iletişime geçmediğin en acil danışanları gösterir. Yapay zeka yok, ek maliyet yok, danışanlar görmez.",
+  ] },
+  { date: "2026-12-16", title: "Canlı sıralamalı takım meydan okumaları", items: [
+    "Koçlar “100.000 adım”, “50 koşu kilometresi” veya “Arka arkaya 21 gün” gibi şablonlarla meydan okuma başlatır.",
+    "Yeni ölçütler: koşu kilometresi, tüm dayanıklılık aktivitelerinin kilometresi, aktif günler ve en uzun aktif gün serisi.",
+    "Takımlar: Danışanlar takımını kendisi seçer ya da koç atar. Puan, üye başına ortalama veya toplamdır.",
+    "Takım ve bireysel sıralama canlı güncellenir, ilk üçe madalya.",
+    "İsteyen kendini diğerleri için sıralamada gizler ve yine de takımı için sayılır.",
   ] },
   { date: "2026-12-16", title: "Döngüye göre antrenman", requires: "cycle", items: [
     "Kadınlar için gönüllü: Uygulama kayıtlarından döngü evreni tahmin eder ve sana uygun antrenman ipuçları gösterir.",

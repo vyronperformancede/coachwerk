@@ -19,6 +19,7 @@ import { localizeRunning, seedRunning } from "./running-demo.mjs";
 import { prepareMenuScan } from "./menu-scan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
+import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
 
@@ -77,8 +78,10 @@ for (const [c, share] of [[jana, false], [lena, true]]) {
   const member = share ? (await admin.from("organization_members").select("id").eq("organization_id", row.organization_id).eq("user_id", coachUserId).single()).data.id : null;
   await seedCycle(admin, { org: row.organization_id, clientId: row.id, shareWithMember: member });
 }
+// Team-Challenge mit zwei Teams und Schritten der letzten Tage
+const teamChallenge = await seedTeamChallenge(admin, { org: demoOrg, coachUserId });
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
-const fill = (p) => p.replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+const fill = (p) => p.replace("{teamChallenge}", teamChallenge).replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -141,6 +144,7 @@ if (!pdfOnly) {
       await localizeRunning(admin, locale);
       await localizeCircuits(admin, locale);
       await localizeChurnRadar(admin, demoOrg, locale);
+      await localizeChallenges(admin, locale);
       await localizeCycle(admin, locale);
       await localizeShopping(admin, { org: demoOrg, clientId: lena.id, locale });
       // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)

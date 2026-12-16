@@ -601,14 +601,14 @@ isOneToOne: false
                   ]
                 },"challenge_participants": {
                   Row: {
-                    "alias": string,"challenge_id": string,"client_id": string,"joined_at": string,"organization_id": string,"show_name": boolean
+                    "alias": string,"challenge_id": string,"client_id": string,"hidden": boolean,"joined_at": string,"organization_id": string,"show_name": boolean,"team_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "alias": string,"challenge_id": string,"client_id": string,"joined_at"?: string,"organization_id": string,"show_name"?: boolean
+                    "alias": string,"challenge_id": string,"client_id": string,"hidden"?: boolean,"joined_at"?: string,"organization_id": string,"show_name"?: boolean,"team_id"?: string | null
                   }
                   Update: {
-                    "alias"?: string,"challenge_id"?: string,"client_id"?: string,"joined_at"?: string,"organization_id"?: string,"show_name"?: boolean
+                    "alias"?: string,"challenge_id"?: string,"client_id"?: string,"hidden"?: boolean,"joined_at"?: string,"organization_id"?: string,"show_name"?: boolean,"team_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -629,18 +629,50 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "organizations"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "challenge_participants_team_id_fkey"
+      columns: ["team_id"]
+isOneToOne: false
+      referencedRelation: "challenge_teams"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"challenge_teams": {
+                  Row: {
+                    "challenge_id": string,"color": string,"created_at": string,"id": string,"name": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "challenge_id": string,"color"?: string,"created_at"?: string,"id"?: string,"name": string,"organization_id": string
+                  }
+                  Update: {
+                    "challenge_id"?: string,"color"?: string,"created_at"?: string,"id"?: string,"name"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "challenge_teams_challenge_id_fkey"
+      columns: ["challenge_id"]
+isOneToOne: false
+      referencedRelation: "challenges"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "challenge_teams_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
     }
                   ]
                 },"challenges": {
                   Row: {
-                    "created_at": string,"created_by": string | null,"custom_unit": string | null,"description": string | null,"ends_on": string,"group_id": string | null,"id": string,"leaderboard": string,"metric": string,"organization_id": string,"starts_on": string,"status": string,"target": number | null,"title": string,"updated_at": string
+                    "created_at": string,"created_by": string | null,"custom_unit": string | null,"description": string | null,"ends_on": string,"group_id": string | null,"id": string,"leaderboard": string,"metric": string,"organization_id": string,"starts_on": string,"status": string,"target": number | null,"team_mode": string,"team_scoring": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"custom_unit"?: string | null,"description"?: string | null,"ends_on": string,"group_id"?: string | null,"id"?: string,"leaderboard"?: string,"metric": string,"organization_id": string,"starts_on": string,"status"?: string,"target"?: number | null,"title": string,"updated_at"?: string
+                    "created_at"?: string,"created_by"?: string | null,"custom_unit"?: string | null,"description"?: string | null,"ends_on": string,"group_id"?: string | null,"id"?: string,"leaderboard"?: string,"metric": string,"organization_id": string,"starts_on": string,"status"?: string,"target"?: number | null,"team_mode"?: string,"team_scoring"?: string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"custom_unit"?: string | null,"description"?: string | null,"ends_on"?: string,"group_id"?: string | null,"id"?: string,"leaderboard"?: string,"metric"?: string,"organization_id"?: string,"starts_on"?: string,"status"?: string,"target"?: number | null,"title"?: string,"updated_at"?: string
+                    "created_at"?: string,"created_by"?: string | null,"custom_unit"?: string | null,"description"?: string | null,"ends_on"?: string,"group_id"?: string | null,"id"?: string,"leaderboard"?: string,"metric"?: string,"organization_id"?: string,"starts_on"?: string,"status"?: string,"target"?: number | null,"team_mode"?: string,"team_scoring"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -5579,7 +5611,12 @@ isOneToOne: false
                            },
 "challenge_leaderboard":
 { Args: { "p_challenge": string }; Returns: {
-              "client_id": string,"is_me": boolean,"label": string,"rank": number,"value": number
+              "client_id": string,"hidden": boolean,"is_me": boolean,"label": string,"rank": number,"team_id": string,"value": number
+            }[]
+                           },
+"challenge_team_board":
+{ Args: { "p_challenge": string }; Returns: {
+              "color": string,"is_mine": boolean,"members": number,"name": string,"rank": number,"team_id": string,"value": number
             }[]
                            },
 "checkout_price":
