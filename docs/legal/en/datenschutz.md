@@ -109,7 +109,7 @@ We use the following service providers, with whom data processing agreements are
 - Vercel Inc. (USA) – hosting of the website and application, server functions in Frankfurt am Main (region fra1), worldwide delivery network for static content.
 - Stripe Payments Europe Ltd. (Ireland) with Stripe Inc. (USA) – payment processing and invoices.
 - Alfahosting GmbH (Halle (Saale), Germany) – sending system emails.
-- Anthropic Ireland, Limited (Ireland) with Anthropic PBC (USA) – creation of suggestions by the AI assistant, only after activation by the coach and with your consent (see Section 6a), and analysis of menu photos for the menu scanner, only with your consent (see Section 6b). Processing may take place in the USA.
+- Anthropic Ireland, Limited (Ireland) with Anthropic PBC (USA) – creation of suggestions by the AI assistant, only after activation by the coach and with your consent (see Section 6a),, analysis of menu photos for the menu scanner, only with your consent (see Section 6b), and reading of lab reports, only with your consent (see Section 6d). Processing may take place in the USA.
 
 For providers based in the USA, access from the USA cannot be ruled out. Transfers to the USA are based on the European Commission's adequacy decision on the EU-US Data Privacy Framework, insofar as the provider is certified under it, and otherwise on the European Commission's standard contractual clauses (Art. 46 (2) (c) GDPR). Data is only passed on to other third parties if we are legally obliged to do so.
 

@@ -109,7 +109,7 @@ Veri işleme sözleşmeleri yaptığımız aşağıdaki hizmet sağlayıcıları
 - Vercel Inc. (ABD) – web sitesinin ve uygulamanın barındırılması, Frankfurt am Main'da sunucu işlevleri (fra1 bölgesi), statik içerikler için dünya çapında dağıtım ağı.
 - Stripe Payments Europe Ltd. (İrlanda), Stripe Inc. (ABD) ile birlikte – ödeme işlemleri ve faturalar.
 - Alfahosting GmbH (Halle (Saale), Almanya) – sistem e-postalarının gönderilmesi.
-- Anthropic Ireland, Limited (İrlanda), Anthropic PBC (ABD) ile birlikte – yapay zekâ asistanı tarafından önerilerin hazırlanması; yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6a. bölüm); ayrıca menü tarayıcı için menü fotoğraflarının değerlendirilmesi, yalnızca rızanla (bkz. 6b. bölüm). İşleme ABD'de gerçekleşebilir.
+- Anthropic Ireland, Limited (İrlanda), Anthropic PBC (ABD) ile birlikte – yapay zekâ asistanı tarafından önerilerin hazırlanması; yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6a. bölüm); ayrıca menü tarayıcı için menü fotoğraflarının değerlendirilmesi, yalnızca rızanla (bkz. 6b. bölüm); laboratuvar raporlarının okunması, yalnızca rızanla (bkz. 6d. bölüm). İşleme ABD'de gerçekleşebilir.
 
 Merkezi ABD'de bulunan sağlayıcılarda ABD'den erişim olasılığı dışlanamaz. ABD'ye aktarımlar, sağlayıcı bu çerçeve kapsamında sertifikalı olduğu ölçüde AB Komisyonu'nun AB-ABD Veri Gizliliği Çerçevesi'ne ilişkin yeterlilik kararına, aksi halde AB Komisyonu'nun standart sözleşme hükümlerine (GDPR Md. 46 f. 2 b. c) dayanır. Diğer üçüncü kişilere aktarım yalnızca yasal olarak yükümlü olduğumuzda yapılır.
 
