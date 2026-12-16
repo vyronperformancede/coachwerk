@@ -5,13 +5,13 @@ import { recipeNutrients, type NutrientValues } from "@/lib/nutrition/calc";
 import type { EditorDay, EditorItem, FoodPortion, FoodRef, ItemRef, RecipeRef } from "@/lib/nutrition/plan";
 export * from "@/lib/nutrition/plan";
 
-const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, serving_label, portions, source, micros";
+const FOOD_COLS = "id, name, brand, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, serving_size, serving_label, portions, source, source_ref, micros";
 
-type FoodRow = { id: string; name: string; brand: string | null; unit: "g" | "ml"; kcal: number | null; protein_g: number | null; carbs_g: number | null; fat_g: number | null; fiber_g: number | null; serving_size: number | null; serving_label?: string | null; portions?: unknown; source: string; micros?: unknown };
+type FoodRow = { id: string; name: string; brand: string | null; unit: "g" | "ml"; kcal: number | null; protein_g: number | null; carbs_g: number | null; fat_g: number | null; fiber_g: number | null; serving_size: number | null; serving_label?: string | null; portions?: unknown; source: string; source_ref?: string | null; micros?: unknown };
 
 export function toFoodRef(f: FoodRow): FoodRef {
   return {
-    kind: "food", id: f.id, name: f.name, brand: f.brand, unit: f.unit, source: f.source,
+    kind: "food", id: f.id, name: f.name, brand: f.brand, unit: f.unit, source: f.source, source_ref: f.source_ref ?? null,
     serving_size: f.serving_size === null ? null : Number(f.serving_size),
     per100: { kcal: f.kcal, protein_g: f.protein_g, carbs_g: f.carbs_g, fat_g: f.fat_g, fiber_g: f.fiber_g },
     micros: cleanMicros(f.micros),
@@ -47,7 +47,10 @@ export async function loadRecipeRefs(ids: string[]): Promise<Map<string, RecipeR
     }
     out.set(r.id, {
       kind: "recipe", id: r.id, name: r.name, servings: Number(r.servings), perServing,
-      ingredients: ings.map((i) => ({ amount: Number(i.amount), food: { id: i.foods!.id, name: i.foods!.name, unit: i.foods!.unit, micros: cleanMicros((i.foods as FoodRow).micros) } })),
+      ingredients: ings.map((i) => ({ amount: Number(i.amount), food: {
+        id: i.foods!.id, name: i.foods!.name, unit: i.foods!.unit, micros: cleanMicros((i.foods as FoodRow).micros),
+        source: i.foods!.source, source_ref: (i.foods as FoodRow).source_ref ?? null, portions: foodPortions(i.foods as FoodRow),
+      } })),
     });
   }
   return out;

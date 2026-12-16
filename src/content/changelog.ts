@@ -10,6 +10,12 @@ import type { Locale } from "@/i18n/config";
 export interface Release { date: string; title: string; items: string[] }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "Einkaufsliste mit Meal-Prep", items: [
+    "Aus dem Ernährungsplan entsteht automatisch eine Einkaufsliste, sortiert nach Supermarkt-Abteilungen. Ohne Plan nutzt sie dein Tagebuch der letzten 7 Tage.",
+    "Wähle Startdatum, 3 bis 14 Tage und für wie viele Personen du kochst – alle Mengen rechnen sofort mit, Rezepte werden in Zutaten aufgelöst.",
+    "Im Laden abhaken, Erledigtes ausblenden, eigene Artikel ergänzen und die Liste teilen. Funktioniert auch ohne Netz.",
+    "Neuer Reiter „Meal-Prep“: wie viele Boxen du brauchst und was in jede Box kommt.",
+  ] },
   { date: "2026-12-15", title: "Eigene Zirkel speichern", items: [
     "Unter „Meine Zirkel“ baust du dir eigene Zirkel aus beliebigen Übungen – mit Wiederholungen oder Zeit je Übung – und startest sie jederzeit wieder.",
     "Zirkel-Vorlagen lassen sich aufklappen: Du siehst alle Übungen, bevor du startest.",
@@ -119,6 +125,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "Shopping list with meal prep", items: [
+    "Your nutrition plan automatically turns into a shopping list sorted by store section. Without a plan it uses your diary of the last 7 days.",
+    "Pick the start date, 3 to 14 days and how many people you cook for – all amounts update instantly, recipes are broken down into ingredients.",
+    "Tick items off in the store, hide ticked items, add your own items and share the list. Works without signal, too.",
+    "New “Meal prep” tab: how many boxes you need and what goes into each one.",
+  ] },
   { date: "2026-12-15", title: "Save your own circuits", items: [
     "Under “My circuits” you build your own circuits from any exercises – with reps or time per exercise – and start them again anytime.",
     "Circuit templates can be expanded: you see all exercises before you start.",
@@ -228,6 +240,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Meal prep ile alışveriş listesi", items: [
+    "Beslenme planından otomatik olarak market reyonlarına göre sıralı bir alışveriş listesi oluşur. Plan yoksa son 7 günün günlüğü kullanılır.",
+    "Başlangıç tarihini, 3 ile 14 gün arasını ve kaç kişi için yemek yaptığını seç – tüm miktarlar anında güncellenir, tarifler malzemelerine ayrılır.",
+    "Markette işaretle, işaretlenenleri gizle, kendi ürünlerini ekle ve listeyi paylaş. İnternet olmadan da çalışır.",
+    "Yeni “Meal prep” sekmesi: kaç kaba ihtiyacın olduğunu ve her kaba ne gireceğini gösterir.",
+  ] },
   { date: "2026-12-15", title: "Kendi devrelerini kaydet", items: [
     "„Devrelerim“ altında istediğin egzersizlerden kendi devrelerini oluşturursun – egzersiz başına tekrar veya süreyle – ve istediğin zaman yeniden başlatırsın.",
     "Devre şablonları açılabilir: Başlamadan önce tüm egzersizleri görürsün.",

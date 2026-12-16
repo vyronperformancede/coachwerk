@@ -318,6 +318,34 @@ export const helpDe: HelpTexts = {
         "Intervallfasten ist nicht für alle geeignet, etwa nicht in der Schwangerschaft, bei Diabetes oder Essstörungen. Sprich im Zweifel vorher mit deiner Ärztin oder deinem Arzt.",
       ],
     },
+    "einkaufsliste": {
+      title: "Einkaufsliste",
+      summary: "Deine Einkaufsliste entsteht automatisch aus deinem Ernährungsplan, nach Supermarkt-Abteilungen sortiert.",
+      steps: [
+        "Öffne „Ernährung“ und tippe oben auf das Einkaufswagen-Symbol.",
+        "Wähle, ab welchem Tag und für wie viele Tage du einkaufst, zum Beispiel 3 Tage oder eine Woche. Mit Plus und Minus stellst du ein, für wie viele Personen du kochst.",
+        "Die Mengen werden aus allen Mahlzeiten im Zeitraum zusammengerechnet, Rezepte werden in ihre Zutaten aufgelöst. Bei zählbaren Lebensmitteln steht dabei, wie viele Stück das ungefähr sind.",
+        "Tippe im Laden auf einen Eintrag, um ihn abzuhaken. Mit dem Augen-Symbol blendest du Erledigtes aus.",
+        "Unter „Eigene Artikel“ ergänzt du Dinge, die nicht im Plan stehen, zum Beispiel Spülmittel.",
+        "Mit „Teilen“ schickst du die offenen Einträge zum Beispiel per WhatsApp an jemanden, der für dich einkauft.",
+      ],
+      tips: [
+        "Die Haken funktionieren auch ohne Netz im Supermarkt. Sie werden übertragen, sobald du wieder online bist.",
+        "Hast du keinen Ernährungsplan, entsteht die Liste aus deinem Tagebuch der letzten 7 Tage.",
+        "Ist der Zeitraum vorbei, startet die Liste beim nächsten Öffnen automatisch neu ab heute.",
+      ],
+    },
+    "meal-prep": {
+      title: "Meal-Prep-Mengen",
+      summary: "Sieh auf einen Blick, wie viel du pro Box und insgesamt vorkochen musst.",
+      steps: [
+        "Öffne die Einkaufsliste und tippe auf „Meal-Prep“.",
+        "Für jede Mahlzeit siehst du, wie viele Boxen du im gewählten Zeitraum brauchst, eine pro Tag.",
+        "Links steht die Menge pro Box, rechts die Gesamtmenge zum Kochen. Rezepte stehen als Portionen da.",
+        "Ändere Zeitraum oder Personen, und die Mengen rechnen sofort mit.",
+      ],
+      tips: ["Gleiche Mahlzeiten an Trainings- und Ruhetagen werden zusammengefasst, damit du sie in einem Rutsch kochst."],
+    },
     "supplements": {
       title: "Supplement-Plan",
       summary: "Leg deine Supplements nach Tageszeit an und hake ab, was du genommen hast.",
@@ -890,7 +918,7 @@ export const helpDe: HelpTexts = {
         "Lege Tagestypen an, zum Beispiel Trainingstag und Ruhetag, mit Kalorien und Makros.",
         "Füge Mahlzeiten mit Lebensmitteln oder Rezepten hinzu. Die Summen rechnen live mit.",
         "Veröffentliche den Plan und weise ihn in der Kundenakte zu.",
-        "Dein Kunde sieht den Plan, kann ihn ins Tagebuch übernehmen und bekommt eine Einkaufsliste.",
+        "Dein Kunde sieht den Plan, kann ihn ins Tagebuch übernehmen und bekommt eine Einkaufsliste mit Meal-Prep-Mengen.",
       ],
       tips: ["Du kannst auch nur Zielwerte vorgeben, ganz ohne Mahlzeiten."],
     },
@@ -924,6 +952,19 @@ export const helpDe: HelpTexts = {
       tips: [
         "Kommentieren können Teammitglieder mit dem Recht „Ernährung verwalten“. Wer den Kunden nur sehen darf, sieht die Fotos ohne Kommentarfeld.",
         "Fotos löschen kann nur der Kunde selbst. Eigene Kommentare entfernst du über das Papierkorb-Symbol.",
+      ],
+    },
+    "einkaufsliste-kunden": {
+      title: "Einkaufsliste für deine Kunden",
+      summary: "Aus jedem Ernährungsplan entsteht automatisch eine Einkaufsliste mit Meal-Prep-Mengen.",
+      steps: [
+        "Lege im Ernährungsplan Mahlzeiten mit Lebensmitteln oder Rezepten an und ordne den Tagestypen Wochentage zu.",
+        "Unter dem Plan siehst du die Einkaufsliste für eine Woche, nach Supermarkt-Abteilungen sortiert. Sie ist auch in der Druckansicht enthalten.",
+        "Deine Kunden finden die Liste in der App unter „Ernährung“ beim Einkaufswagen-Symbol. Sie wählen Zeitraum und Personen, haken im Laden ab und sehen die Meal-Prep-Mengen pro Box.",
+      ],
+      tips: [
+        "Bei Alternativen in einer Mahlzeit zählt für die Einkaufsliste die erste Option.",
+        "Ordnest du keinem Tagestyp Wochentage zu, rechnet die Liste jeden Tag mit dem ersten Tagestyp.",
       ],
     },
     "lebensmittel-und-rezepte": {
