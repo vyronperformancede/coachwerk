@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Fremdcode, unverändert aus npm-Paketen kopiert (z. B. MediaPipe-WebAssembly-Lader)
+    "public/vendor/**",
   ]),
 ]);
 

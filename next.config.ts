@@ -58,7 +58,11 @@ const nextConfig: NextConfig = {
     return legacyHostRedirects();
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Versionierte Fremdbibliotheken (z. B. KI-Formcheck-Modell, ~20 MB): einmal laden, danach aus dem Browser-Cache
+      { source: "/vendor/:dir(mediapipe-[0-9.]+)/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
   },
 };
 

@@ -134,6 +134,24 @@ export const helpTr: HelpTexts = {
         "Zamanlayıcı çalışırken ekran açık kalır. Sesli sinyalleri hoparlör simgesiyle kapatabilirsin.",
       ],
     },
+    "ki-formcheck": {
+      title: "Kamerayla yapay zekâ form kontrolü",
+      summary: "Telefonu yerleştir ve antrenman yap: Uygulama tekrarlarını sayar ve teknik ipuçları verir – kamera görüntüsü cihazında kalır.",
+      steps: [
+        "„Antrenman“ı aç ve „Yapay zekâ form kontrolü“ne dokun. Antrenman sırasında uygun egzersizlerde (ör. squat veya şınav) „Form kontrolü“ düğmesini bulursun.",
+        "Egzersizi seç: squat, şınav, lunge, omuz press, biceps curl veya kalça kaldırma. Altında telefonu nereye koyman gerektiği yazar.",
+        "Telefonu 2–3 m uzağa yerleştir ve „Kamerayı başlat“a dokun. İlk seferde uygulama yapay zekâ modelini (yaklaşık 20 MB) yükler ve kamera izni ister.",
+        "„Hazır. Başla!“ görünene kadar başlangıç pozisyonuna geç, sonra normal şekilde antrenman yap. Sol üstte uygulama her tam tekrarı sayar ve sesli söyler.",
+        "Bir şey fark ederse iskelet turuncuya döner ve altta ipucu çıkar, ör. „Dizlerini dışa it“. Eksik tekrarlar sayılmaz.",
+        "„Seti bitir“e dokun: Kaç tekrarın temiz olduğunu ve neye dikkat etmen gerektiğini görürsün. Antrenmanda tek dokunuşla tekrarları sıradaki sete kaydedersin.",
+      ],
+      tips: [
+        "Yandan bakıldığında uygulama squat derinliğini ve gövdeyi, önden dizleri kontrol eder. Sağ üstte hangi görünümü algıladığını görürsün.",
+        "İyi ışık, vücuda oturan kıyafet ve boş bir arka plan algılamayı iyileştirir.",
+        "„Yalnızca iskeleti göster“ kamera görüntünü gizler. Sesli bildirimi „Sesli“ ile açıp kapatırsın.",
+        "Kamera görüntüsü yalnızca cihazında analiz edilir; hiçbir şey yüklenmez veya kaydedilmez. Form kontrolü bir yardımcıdır, antrenörün yerini tutmaz.",
+      ],
+    },
     "zirkeltraining": {
       title: "AMRAP ve EMOM ile devre antrenmanı",
       summary: "Uygulama seni devrende tur tur yönlendirir – zamanlayıcı, sesli sinyal ve titreşimle.",
