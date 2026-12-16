@@ -4,7 +4,7 @@ import { getT } from "@/i18n/server";
 import { formatDate, formatMoney, formatNumber } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { requirePermission } from "@/server/auth";
-import { FEATURES, loadBillingInvoices, loadEntitlements, loadPlans } from "@/server/billing";
+import { FEATURES, advertisedFeatures, cycleModuleEnabled, loadBillingInvoices, loadEntitlements, loadPlans } from "@/server/billing";
 import { stripeConfig } from "@/lib/stripe";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, PageHeader, type BadgeTone } from "@/components/ui/feedback";
@@ -46,7 +46,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
   const { membership } = await requirePermission("billing.manage");
   const sp = await searchParams;
   const { t, locale } = await getT();
-  const [ent, plans, invoices] = await Promise.all([loadEntitlements(membership.organizationId), loadPlans(), loadBillingInvoices(membership.organizationId)]);
+  const [ent, plans, invoices, cycleOn] = await Promise.all([loadEntitlements(membership.organizationId), loadPlans(), loadBillingInvoices(membership.organizationId), cycleModuleEnabled()]);
   const cfg = stripeConfig();
   const status = ent?.status ?? "none";
   const feature = typeof sp.funktion === "string" && (FEATURES as readonly string[]).includes(sp.funktion) ? sp.funktion : null;
@@ -183,7 +183,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                     )}
                   </ul>
                   <ul className="space-y-1 text-sm">
-                    {p.features.map((f) => (
+                    {advertisedFeatures(p.features, cycleOn).map((f) => (
                       <li key={f} className="flex gap-2 text-fg"><Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />{t(`billing.features.${f}` as MessageKey)}</li>
                     ))}
                   </ul>

@@ -192,7 +192,7 @@ for (const [k, list] of groups) {
     mkdirSync(`.tmp/videos/rec/${locale}`, { recursive: true });
     for (const clip of list) {
       if (clip.prepare) await clip.prepare(locale);
-      const start = typeof clip.start === "function" ? await clip.start(locale) : fill(clip.start);
+      const start = typeof clip.start === "function" ? fill(await clip.start(locale)) : fill(clip.start);
       const page = await ctx.newPage();
       if (clip.setup) await clip.setup(page);
       // Optionales Seiten-Skript je Clip (z. B. simulierte Spracheingabe), läuft vor dem App-Code

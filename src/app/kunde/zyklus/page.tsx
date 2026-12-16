@@ -11,7 +11,10 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { HealthShareForm } from "@/components/health/share-form";
-import { deleteCycleDataAction, deleteCycleEntryAction, enableCycleAction, saveCycleEntryAction } from "@/server/health-actions";
+import { deleteCycleDataAction, deleteCycleEntryAction, enableCycleAction, saveCycleEntryAction, saveCycleSyncAction } from "@/server/health-actions";
+import { loadCycleState } from "@/server/cycle-sync";
+import { CyclePhaseCard } from "@/components/cycle/phase-card";
+import { CYCLE_TYPES } from "@/lib/cycle/phase";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const generateMetadata = () => pageMetadata("cycle");
@@ -42,6 +45,8 @@ export default async function CyclePage({ searchParams }: PageProps<"/kunde/zykl
       </>
     );
   }
+  const state = await loadCycleState(clientId, membership.organizationId, today);
+  const sync = state?.settings;
   const [y, m] = month.split("-").map(Number);
   const first = `${month}-01`;
   const last = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
@@ -57,6 +62,41 @@ export default async function CyclePage({ searchParams }: PageProps<"/kunde/zykl
       <PageHeader title={t("health.cycleTitle")} description={t("health.cycleSubtitle")} />
       <div className="space-y-6">
         <Alert tone="warning">{t("health.cycleDisclaimer")}</Alert>
+        {state && <CyclePhaseCard state={state} />}
+        {sync && (
+          <Card data-testid="cycle-sync-settings">
+            <CardHeader title={t("cycleSync.settings.title")} description={t("cycleSync.subtitle")} />
+            <CardBody className="space-y-3">
+              <ActionForm action={saveCycleSyncAction} submitLabel={t("common.save")}>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Field label={t("cycleSync.settings.cycleType")} hint={sync.cycle_type === "irregular" ? t("cycleSync.settings.irregularHint") : undefined}>{(p) => (
+                    <Select {...p} name="cycle_type" defaultValue={sync.cycle_type}>
+                      {CYCLE_TYPES.map((c) => <option key={c} value={c}>{t(`cycleSync.settings.types.${c}` as MessageKey)}</option>)}
+                    </Select>
+                  )}</Field>
+                  <Field label={t("cycleSync.settings.lastStart")} hint={t("cycleSync.settings.lastStartHint")} optionalLabel={t("common.optional")}>{(p) => (
+                    <Input {...p} name="last_period_start" type="date" max={today} defaultValue={sync.last_period_start ?? ""} />
+                  )}</Field>
+                  <Field label={t("cycleSync.settings.avgLength")} hint={t("cycleSync.settings.avgLengthHint")}>{(p) => (
+                    <Input {...p} name="avg_cycle_length" type="number" inputMode="numeric" min={21} max={45} required defaultValue={sync.avg_cycle_length} />
+                  )}</Field>
+                  <Field label={t("cycleSync.settings.periodLength")}>{(p) => (
+                    <Input {...p} name="period_length" type="number" inputMode="numeric" min={2} max={10} required defaultValue={sync.period_length} />
+                  )}</Field>
+                </div>
+                <Checkbox name="adapt_training" defaultChecked={sync.adapt_training} label={t("cycleSync.settings.adaptTraining")} />
+                <Checkbox name="adapt_nutrition" defaultChecked={sync.adapt_nutrition} label={t("cycleSync.settings.adaptNutrition")} />
+                <Field label={t("cycleSync.settings.lutealKcal")} hint={t("cycleSync.settings.lutealKcalHint")}>{(p) => (
+                  <Input {...p} name="luteal_kcal" type="number" inputMode="numeric" min={0} max={300} step={10} required defaultValue={sync.luteal_kcal} className="max-w-32" />
+                )}</Field>
+                {sync.sync_consent_at
+                  ? <p className="text-xs text-fg-3">{t("cycleSync.settings.consentGiven", { date: formatDate(sync.sync_consent_at, locale) })}</p>
+                  : <Checkbox name="sync_consent" label={t("cycleSync.settings.consent")} />}
+              </ActionForm>
+              <p className="text-xs text-fg-3">{t("cycleSync.disclaimer")}</p>
+            </CardBody>
+          </Card>
+        )}
         <Card>
           <CardHeader title={t("health.cycleEntry")} />
           <CardBody>

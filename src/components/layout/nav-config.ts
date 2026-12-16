@@ -141,7 +141,7 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/kurse", label: "nav.courses", icon: "GraduationCap" },
   { href: "/kunde/studio", label: "nav.studio", icon: "QrCode" },
   { href: "/kunde/laborwerte", label: "nav.labValues", icon: "FlaskConical", feature: "lab_values" },
-  { href: "/kunde/zyklus", label: "nav.cycle", icon: "CalendarHeart", feature: "cycle_tracking" },
+  { href: "/kunde/zyklus", label: "nav.cycle", icon: "CalendarHeart", feature: "cycle_tracking", personal: true },
   { href: "/kunde/vertrag", label: "nav.contract", icon: "FileSignature", feature: "crm" },
   { href: "/kunde/zahlungen", label: "nav.payments", icon: "Wallet", feature: "payments" },
   { href: "/kunde/coach-finden", label: "nav.coachFinder", icon: "UserSearch", personal: true, personalOnly: true, feature: "coach_finder" },

@@ -169,6 +169,24 @@ export const helpTr: HelpTexts = {
         "Devreyi duraklatabilir, pencereyi kapatıp sonra devam edebilirsin. İlerlemen çevrim dışı bile kayıtlı kalır.",
       ],
     },
+    "zyklusbasiertes-training": {
+      title: "Döngüye göre antrenman",
+      summary: "Antrenman yoğunluğunu ve kalori hedefini isteğe bağlı olarak döngü evrene göre uyarlat.",
+      steps: [
+        "Menüde „Döngü“yü aç. Takip henüz kapalıysa onayınla aç. Bu bölüm yalnızca hesabında etkinse görünür.",
+        "„Uyarlama ayarları“ altında son adetinin ilk gününü, yaklaşık döngü uzunluğunu ve adet süresini gir. Alternatif olarak kanama günlerini günlüğe girebilirsin.",
+        "Neyin uyarlanacağını seç: antrenman (ipuçları ve hafif günler için öneri) ve/veya luteal evrede kalori hedefi. Onayını bir kez ver ve kaydet.",
+        "Kart, tahmini evreni, döngü gününü, sonraki adeti ve antrenman yoğunluğu önerisini gösterir.",
+        "Antrenman bölümünde evreni bugünkü antrenmanın üstünde görürsün. Daha hafif günlerde „Daha hafif başla (−%10)“ ile başlarsın, planlanan ağırlıklar %10 daha düşük olur. Her seti yine de serbestçe değiştirebilirsin.",
+        "Beslenme günlüğünde kendi kalori hedefin luteal evrede seçtiğin ek kadar artırılır (varsayılan 150 kcal, karbonhidrat üzerinden). Koçundan gelen plan değişmez.",
+      ],
+      tips: [
+        "Ne kadar çok adet kaydedersen tahmin o kadar isabetli olur. İki adetten sonra uygulama döngü uzunluğunu kendisi hesaplar.",
+        "Hormonal doğum kontrolünde doğal evreler yoktur, bu yüzden uygulama evreye göre bir şey değiştirmez. Düşük günlük form girersen yine de daha hafif bir gün önerir.",
+        "Paylaşmadığın sürece döngü verilerini kimse görmez. İki uyarlamayı da kapatırsan onayın geri alınır. „Tüm döngü verilerini sil“ ile her şey silinir.",
+        "Genel bir yönlendirmedir; tıbbi tavsiye ve doğum kontrol yöntemi değildir.",
+      ],
+    },
     "eigene-zirkel": {
       title: "Kendi devreni oluştur ve kaydet",
       summary: "İstediğin egzersizlerden bir devre oluştur, kaydet ve istediğin zaman yeniden başlat.",
@@ -904,6 +922,22 @@ export const helpTr: HelpTexts = {
       tips: [
         "Şablon kütüphanesinde dört hazır devre planı var: evde tüm vücut, kettlebell ile AMRAP, EMOM atletik ve spor salonunda makine devresi.",
         "Danışanlar serbest antrenmanda kendi devrelerini de oluşturabilir veya devre şablonlarını başlatabilir.",
+      ],
+    },
+    "zyklus-kundinnen": {
+      title: "Kadın danışanlarda döngüye göre antrenman",
+      summary: "Danışan verilerini paylaşırsa döngü evresini gör ve buna göre planla.",
+      steps: [
+        "Danışanlar döngü takibini ve uyarlamayı uygulamalarında kendileri ve gönüllü olarak açar. Bunu onlar için açamazsın.",
+        "Bir danışan döngü verilerini seninle paylaşırsa danışan dosyasını ve ardından „Paylaşılan sağlık verileri“ni aç.",
+        "Üstte döngü günü, evre çubuğu ve antrenman yoğunluğu önerisiyle tahmini evreyi görürsün.",
+        "Altında antrenman uyarlamasını ve luteal evre kalori ekini açıp açmadığı yazar.",
+        "Bunu planlamada kullan; örneğin ağır antrenmanları foliküler evreye, deload günlerini adetten önceye koy.",
+      ],
+      tips: [
+        "Danışan paylaşımı istediği zaman geri alabilir. O zaman hemen hiçbir şey görmezsin.",
+        "Kalori eki yalnızca danışanın kendi günlük hedeflerine uygulanır, asla senin beslenme planına değil.",
+        "Evreye dayanarak tıbbi tavsiye verme. Şikâyetleri varsa danışan doktoruna başvurmalı.",
       ],
     },
     "lauftraining-kunden": {

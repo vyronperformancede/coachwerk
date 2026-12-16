@@ -25,6 +25,8 @@ import { SupplementChecklist } from "@/components/nutrition/supplement-checklist
 import { TargetSuggestionCard } from "@/components/nutrition/target-suggestion";
 import { decideOwnTargetAction, refreshOwnTargetAction } from "@/server/nutrition-goals-actions";
 import { Badge } from "@/components/ui/feedback";
+import { applyCycleKcal } from "@/lib/cycle/phase";
+import { loadOwnCycleSync } from "@/server/cycle-sync";
 import { menuScanStatus } from "@/server/menu-scan";
 
 export const generateMetadata = () => pageMetadata("nutrition");
@@ -92,9 +94,13 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   const isToday = date === today;
   // Trainings-/Ruhetag nur bestimmen, wenn eigene Ruhetag-Ziele gesetzt sind (spart die Abfrage sonst)
   const own = resolveGoals(settings, date, !planGoals && hasRestGoals(settings) ? await trainedOn(clientId, date) : false);
+  // Zyklusbasierter Kalorienzuschlag (Lutealphase): nur eigene Ziele, nie ein Plan vom Coach
+  const cycle = await loadOwnCycleSync(clientId, membership.organizationId, date);
+  const cycleKcal = cycle?.settings.adapt_nutrition ? cycle.advice.kcalDelta : 0;
   const goals: DayGoals = planGoals
     ? { kcal: planDay!.kcal_target, protein_g: planDay!.protein_target_g, carbs_g: planDay!.carbs_target_g, fat_g: planDay!.fat_target_g, fromPlan: true }
-    : { kcal: own.kcal, protein_g: own.protein_g, carbs_g: own.carbs_g, fat_g: own.fat_g, fromPlan: false };
+    : applyCycleKcal({ kcal: own.kcal, protein_g: own.protein_g, carbs_g: own.carbs_g, fat_g: own.fat_g, fromPlan: false }, cycleKcal);
+  const cycleNote = cycleKcal > 0 ? (planGoals ? "plan" : goals.kcal != null && !settings?.hide_calories ? "own" : null) : null;
   const dayType = planGoals ? (planDay!.kind === "custom" ? null : planDay!.kind) : own.dayType;
   const [suggestions, fasts, supplements, menuScan] = await Promise.all([
     isToday && settings?.adaptive_enabled ? loadSuggestions(clientId, 1) : Promise.resolve([]),
@@ -141,6 +147,12 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
       {suggestion && (
         <TargetSuggestionCard s={suggestion} canDecide={membership.kind === "personal"} decide={decideOwnTargetAction}
           refresh={suggestion.status === "insufficient" ? refreshOwnTargetAction : undefined} />
+      )}
+      {cycleNote && (
+        <div className="space-y-1" data-testid="cycle-kcal">
+          {cycleNote === "own" && <Badge tone="gold">{t("cycleSync.kcalChip", { kcal: cycleKcal })}</Badge>}
+          <p className="text-xs text-fg-3">{cycleNote === "own" ? t("cycleSync.kcalHint", { kcal: cycleKcal }) : t("cycleSync.kcalPlanHint")}</p>
+        </div>
       )}
       {dayType && (
         <div data-testid="day-type">

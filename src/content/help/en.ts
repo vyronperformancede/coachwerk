@@ -169,6 +169,24 @@ export const helpEn: HelpTexts = {
         "You can pause the circuit, close the window and resume later. Your progress stays saved, even offline.",
       ],
     },
+    "zyklusbasiertes-training": {
+      title: "Cycle-based training",
+      summary: "Choose to have training intensity and your calorie goal adjusted to your cycle phase.",
+      steps: [
+        "Open “Cycle” in the menu. If the tracker is still off, switch it on with your consent. The section only appears if it is enabled for your account.",
+        "Under “Settings for adjustments”, enter the first day of your last period, your approximate cycle length and period length. Alternatively, log your bleeding days in the diary.",
+        "Choose what to adjust: training (tips and a suggestion for lighter days) and/or your calorie goal in the luteal phase. Confirm your consent once and save.",
+        "The card shows your estimated phase, cycle day, next period and a suggested training intensity.",
+        "In Training you see your phase above today's workout. On lighter days, start with “Start lighter (−10%)” and the planned weights are 10% lower. You can still change every set freely.",
+        "In the food diary your own calorie goal is raised by the chosen extra in the luteal phase (150 kcal by default, via carbs). A plan from your coach stays unchanged.",
+      ],
+      tips: [
+        "The more periods you log, the more accurate the estimate. From two periods on, the app calculates your cycle length itself.",
+        "With hormonal contraception there are no natural phases, so the app adjusts nothing by phase. If you log a low day, it still suggests going lighter.",
+        "Nobody sees your cycle data unless you share it. Switching off both adjustments withdraws your consent. “Delete all cycle data” removes everything.",
+        "General guidance, not medical advice and not a method of contraception.",
+      ],
+    },
     "eigene-zirkel": {
       title: "Build and save your own circuits",
       summary: "Put together a circuit from any exercises, save it and start it again anytime.",
@@ -904,6 +922,22 @@ export const helpEn: HelpTexts = {
       tips: [
         "The template library has four ready-made circuit plans: full body at home, AMRAP with kettlebell, EMOM athletic and gym machine circuit.",
         "Clients can also build their own circuits in a free workout or start the circuit templates.",
+      ],
+    },
+    "zyklus-kundinnen": {
+      title: "Cycle-based training for female clients",
+      summary: "See a client's cycle phase when she shares her data with you, and plan accordingly.",
+      steps: [
+        "Clients switch on the cycle tracker and adjustments themselves, voluntarily, in their app. You cannot switch it on for them.",
+        "If a client shares her cycle data with you, open her client file and then “Shared health data”.",
+        "At the top you see the estimated phase with cycle day, phase bar and the suggested training intensity.",
+        "Below it you see whether she has switched on training adjustment and the luteal phase calorie extra.",
+        "Use it for planning, for example heavy sessions in the follicular phase and deload days before her period.",
+      ],
+      tips: [
+        "The client can revoke sharing at any time. You then immediately see nothing.",
+        "The calorie extra only applies to the client's own daily goals, never to your nutrition plan.",
+        "Do not give medical advice based on the phase. If she has symptoms, she should see her doctor.",
       ],
     },
     "lauftraining-kunden": {

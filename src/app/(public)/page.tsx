@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { ArrowRight, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Users, CircleHelp, Radar } from "lucide-react";
+import { ArrowRight, CalendarHeart, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Users, CircleHelp, Radar } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -17,7 +17,8 @@ import { intlTag } from "@/i18n/config";
 import { activeReferral, ReferralNotice } from "@/components/growth/referral-notice";
 import { FeatureVideo } from "@/components/marketing/feature-video";
 import { FEATURE_VIDEOS } from "@/content/feature-videos";
-import { SELF_FEATURES } from "@/components/marketing/self-features";
+import { SELF_FEATURES, withCycleFeature } from "@/components/marketing/self-features";
+import { cycleModuleEnabled } from "@/server/billing";
 import { loadMarketplaceOpen } from "@/server/marketplace";
 
 export const generateMetadata = () => siteMetadata("home", "/");
@@ -36,6 +37,7 @@ const FEATURES = [
   { key: "mealPhotos", Icon: Camera },
   { key: "menuScan", Icon: ScanText },
   { key: "nutritionGoals", Icon: Timer },
+  { key: "cycleSync", Icon: CalendarHeart },
   { key: "shopping", Icon: ShoppingBasket },
   { key: "booking", Icon: ShoppingCart },
   { key: "invoiceExport", Icon: FileSpreadsheet },
@@ -61,6 +63,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const [{ t, locale }, visitor, supabase, sp] = await Promise.all([getT(), getSiteVisitor(), createClient(), searchParams]);
   // Zwei Registrierungswege erst, wenn die Selbst-Tracker-Registrierung freigeschaltet ist
   const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
+  const cycleOn = await cycleModuleEnabled();
   const [fromPrice, finderOpen] = selfTracking ? await Promise.all([lowestConsumerPrice(locale), loadMarketplaceOpen()]) : [null, false];
   const fuer = typeof sp.fuer === "string" ? sp.fuer : null;
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
@@ -79,7 +82,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           { "@type": "WebSite", "@id": `${site}/#website`, name: brand.productName, alternateName: brand.shortName, url: site, inLanguage: locale, publisher: { "@id": `${site}/#organization` } },
           { "@type": "SoftwareApplication", name: brand.productName, alternateName: brand.shortName, description: t("site.meta.home.description"), applicationCategory: "BusinessApplication",
             operatingSystem: "Web, Android, iOS", url: site, inLanguage: locale, image: `${site}/opengraph-image`,
-            featureList: FEATURES.map((f) => t(`marketing.features.${f.key}.title`)), publisher: { "@id": `${site}/#organization` } },
+            featureList: withCycleFeature(FEATURES, cycleOn).map((f) => t(`marketing.features.${f.key}.title`)), publisher: { "@id": `${site}/#organization` } },
         ],
       }} />
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-24">
@@ -156,7 +159,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
               <h2 className="text-2xl font-semibold tracking-tight">{t("marketing.featuresTitleSelf")}</h2>
               <p className="mt-2 max-w-2xl text-fg-2">{t("marketing.featuresIntroSelf")}</p>
               <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {SELF_FEATURES.map(({ key, Icon, from }) => (
+                {withCycleFeature(SELF_FEATURES, cycleOn).map(({ key, Icon, from }) => (
                   <div key={key} className="rounded-[var(--radius-card)] border border-line bg-surface p-5" data-feature={key}>
                     {video(`self-${key}`, t(`marketing.featuresSelf.${key}.title`))}
                     <div className="flex items-start justify-between gap-2">
@@ -177,7 +180,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
             <>
               <h2 className="text-2xl font-semibold tracking-tight">{t("marketing.featuresTitle")}</h2>
               <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {FEATURES.map(({ key, Icon }) => (
+                {withCycleFeature(FEATURES, cycleOn).map(({ key, Icon }) => (
                   <div key={key} className="rounded-[var(--radius-card)] border border-line bg-surface p-5" data-feature={key}>
                     {video(`coach-${key}`, t(`marketing.features.${key}.title`))}
                     <Icon className="size-5 text-gold" aria-hidden />

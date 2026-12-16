@@ -5,7 +5,7 @@ import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { requireClient } from "@/server/auth";
-import { CONSUMER_FEATURES, loadConsumerPlans, loadPersonalEntitlements } from "@/server/billing";
+import { CONSUMER_FEATURES, advertisedFeatures, cycleModuleEnabled, loadConsumerPlans, loadPersonalEntitlements } from "@/server/billing";
 import { visibleFeatures } from "@/lib/plan-features";
 import { pricesVisible } from "@/server/plan-prices";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -25,7 +25,7 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
   if (membership.kind !== "personal") redirect("/kunde");
   const sp = await searchParams;
   const { t, locale } = await getT();
-  const [ent, plans, visible] = await Promise.all([loadPersonalEntitlements(), loadConsumerPlans(), pricesVisible()]);
+  const [ent, plans, visible, cycleOn] = await Promise.all([loadPersonalEntitlements(), loadConsumerPlans(), pricesVisible(), cycleModuleEnabled()]);
   const highlight = typeof sp.funktion === "string" ? sp.funktion : null;
   const money = (cents: number, currency: string) => new Intl.NumberFormat(locale, { style: "currency", currency }).format(cents / 100);
   const price = (p: (typeof plans)[number], iv: "month" | "year") => {
@@ -75,7 +75,7 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
               <CardHeader title={p.name} description={current ? t("consumerBilling.current") : undefined} action={current ? <Badge tone="gold">{t("billing.activeBadge")}</Badge> : undefined} />
               <CardBody className="space-y-4 text-sm">
                 <ul className="space-y-1.5">
-                  {visibleFeatures(CONSUMER_FEATURES, plans).map((f) => {
+                  {advertisedFeatures(visibleFeatures(CONSUMER_FEATURES, plans), cycleOn).map((f) => {
                     const has = p.features.includes(f);
                     return (
                       <li key={f} className={has ? "flex gap-2" : "flex gap-2 text-fg-3"}>
