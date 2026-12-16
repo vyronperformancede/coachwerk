@@ -5,6 +5,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { MessagingSettingsForm, SnippetForm, SnippetItem } from "@/components/messages/messaging-forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { Badge } from "@/components/ui/feedback";
+import { chatReplyOrgState, loadMyReplyStyle } from "@/server/chat-reply";
+import { OrgChatReplyForm, ReplyStyleForm } from "@/components/messages/chat-reply-forms";
 
 export const generateMetadata = () => pageMetadata("messageSettings");
 
@@ -12,7 +15,8 @@ export default async function MessagingSettingsPage() {
   const { user, membership, permissions } = await requirePermission("messages.use");
   const { t } = await getT();
   const canManage = permissions.has("organization.manage");
-  const [settings, snippets] = await Promise.all([loadMessagingSettings(membership.organizationId), loadSnippets()]);
+  const [settings, snippets, aiState] = await Promise.all([loadMessagingSettings(membership.organizationId), loadSnippets(), chatReplyOrgState(membership.organizationId)]);
+  const styleNotes = aiState === "org_disabled" || aiState === "ready" ? await loadMyReplyStyle(membership.organizationId, user.id) : "";
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <PageHeader title={t("messages.settings.title")} description={t("messages.settings.subtitle")} />
@@ -28,6 +32,21 @@ export default async function MessagingSettingsPage() {
         )}
         <CardBody><SnippetForm canShare={canManage} /></CardBody>
       </Card>
+      {aiState !== "off" && (
+        <Card id="ki-antworten" data-testid="chat-reply-settings">
+          <CardHeader title={t("chatReply.settings.title")} description={t("chatReply.settings.text")}
+            action={<Badge tone={aiState === "ready" ? "success" : "neutral"}>{aiState === "ready" ? t("ai.settings.statusOn") : t("ai.settings.statusOff")}</Badge>} />
+          <CardBody className="space-y-4">
+            {aiState === "trial" ? <p className="text-sm text-fg-2">{t("chatReply.settings.trial")}</p> : (
+              <>
+                <p className="text-sm text-fg-2">{t("chatReply.settings.notes")}</p>
+                {canManage && <OrgChatReplyForm enabled={aiState === "ready"} />}
+                <ReplyStyleForm notes={styleNotes} />
+              </>
+            )}
+          </CardBody>
+        </Card>
+      )}
       <Card>
         <CardHeader title={t("messages.settings.hours")} description={t("messages.settings.subtitle")} />
         <CardBody>

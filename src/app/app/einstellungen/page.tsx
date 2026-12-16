@@ -13,6 +13,7 @@ import { NavOrderForm, type NavOrderEntry } from "./nav-order-form";
 import { loadEntitlements } from "@/server/billing";
 import { aiStatus } from "@/server/ai";
 import { OrgAiSettingsForm } from "@/components/ai/ai-settings-forms";
+import { AiPlanActivateForm } from "@/components/ai/plan-draft";
 import { OrgLabImportForm } from "@/components/health/lab-ai-forms";
 import { Badge } from "@/components/ui/feedback";
 import { MfaPanel, OnboardingFormSettings, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
@@ -51,6 +52,11 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
     ? await supabase.from("organization_ai_settings").select("lab_import_enabled").eq("organization_id", membership.organizationId).maybeSingle()
     : { data: null };
   const labAiEnabled = Boolean(labAiSettings?.lab_import_enabled);
+  // KI-Planentwurf aus der Anamnese (eigener Schalter; nur sichtbar, wenn die Funktion freigeschaltet ist)
+  const planAiIncluded = Boolean(ent?.features.includes("ai_plan_draft"));
+  const planAiEnabled = planAiIncluded
+    ? Boolean((await supabase.from("organization_ai_settings").select("plan_draft_enabled").eq("organization_id", membership.organizationId).maybeSingle()).data?.plan_draft_enabled)
+    : false;
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <PageHeader title={t("settings.title")} />
@@ -105,6 +111,16 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
         <Card>
           <CardHeader title={t("settings.ai.title")} description={t("settings.ai.disabled")} />
           <CardBody><p className="text-xs text-fg-3">{t("settings.ai.scope")}</p></CardBody>
+        </Card>
+      )}
+      {planAiIncluded && (
+        <Card id="ki-planentwurf">
+          <CardHeader title={t("aiPlan.title")} description={t("aiPlan.activate.settingsText")}
+            action={<Badge tone={planAiEnabled ? "success" : undefined}>{planAiEnabled ? t("ai.settings.statusOn") : t("ai.settings.statusOff")}</Badge>} />
+          <CardBody className="space-y-3">
+            <p className="text-sm text-fg-2">{t("aiPlan.activate.notes")}</p>
+            {permissions.has("organization.manage") && <AiPlanActivateForm enabled={planAiEnabled} />}
+          </CardBody>
         </Card>
       )}
       {labAiIncluded && (

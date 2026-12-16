@@ -593,6 +593,22 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Diğerleri görünen adını yalnızca sen izin verirsen görür.", "Bir meydan okuma kilo gibi sağlık verilerini asla paylaşmaz."],
     },
+    "erfolgspost-freigeben": {
+      title: "Başarı gönderisini onayla",
+      summary: "Koçunun başarını sosyal medyada gösterip göstermeyeceğine ve neyi göstereceğine sen karar verirsin.",
+      steps: [
+        "Koçun senden onay istediğinde ana sayfada bir bildirim görünür. \"Görüntüle\"ye dokun.",
+        "Neyin gösterilebileceğini seç: önce/sonra fotoğrafları, kilo eğrisi, kuvvet rekorları ve antrenman sayın.",
+        "İstersen kendi sözlerinle kısa bir alıntı yaz. Koçun bunu değiştiremez.",
+        "İsminin nasıl görüneceğini seç: baş harfli ad, yalnızca ad veya isimsiz.",
+        "Onayı işaretle ve \"Onayla\"ya dokun. Koçuna bildirim gider.",
+      ],
+      tips: [
+        "Fotoğraflar yalnızca ilgili ilerleme fotoğrafında \"Yayınlanmasına izin ver\" seçtiysen gösterilir.",
+        "Seçimini istediğin zaman değiştirebilir veya \"Onayı geri çek\" ile geri alabilirsin. Koçun bu durumda yayınlanan gönderileri silmek zorundadır.",
+        "Onay gönüllüdür ve koçluğunu etkilemez.",
+      ],
+    },
     "coach-bewerten": {
       title: "Koçunu değerlendir",
       summary: "Koçunu „Koç bul“ üzerinden bulduysan onu değerlendirebilirsin.",
@@ -630,6 +646,44 @@ export const helpTr: HelpTexts = {
         "Metni değiştiremezsin. Böylece yorumlar gerçek kalır.",
         "Danışan metnini değiştirirse yeniden onaylayana kadar kaybolur. Geri çekerse hemen silinir.",
         "Otomatik iste: „Otomasyonlar“ içinde „Başarı hikâyesi iste“ eylemini kullan, örneğin koçluk yıl dönümünde.",
+      ],
+    },
+    "erfolgspost": {
+      title: "Instagram için başarı gönderisi",
+      summary: "Danışanının onayıyla başarı hikâyesi kendi markanla bir gönderi, hikâye veya reel olur.",
+      steps: [
+        "Danışan dosyasını aç ve \"Sosyal medya için başarı gönderisi\" altında \"Başarı gönderisi oluştur\"a dokun.",
+        "Onay yoksa \"Onay iste\"ye dokun. Danışan bir bildirim alır ve neyin gösterilebileceğini kendisi seçer: önce/sonra fotoğrafları, kilo eğrisi, kuvvet rekorları, antrenman sayıları ve kendi sözü.",
+        "Danışan onay verdiğinde bildirim alırsın. Üstte hangi bilgilerin onaylandığını ve ismin nasıl görüneceğini görürsün.",
+        "Biçimi (gönderi 4:5 veya hikâye/reel 9:16), dili, dönemi ve fotoğraflar için önce ve sonra görselini seç.",
+        "Slaytlar hemen önizleme olarak görünür: başlık, önce/sonra, rakamlar, eğri ve alıntı. Tek tek slaytları veya hepsini karusel olarak indir.",
+        "\"Reel oluştur\" slaytları tarayıcında sessiz kısa bir videoya dönüştürür. İndir ve müziği Instagram'da ekle.",
+        "Metin önerisini \"Metni kopyala\" ile kopyala ve gerekirse düzenle.",
+      ],
+      tips: [
+        "Logo ve vurgu rengi koç web sitenden gelir (\"Web sitesi\" menüsü).",
+        "Fotoğraflar yalnızca danışan ilgili görsel için yayınlanmaya izin verdiyse görünür.",
+        "Danışan onayını geri çekerse bildirim alırsın. Bu durumda yayınlanan gönderileri sil.",
+        "Görseller her seferinde yeniden oluşturulur ve hiçbir yerde saklanmaz.",
+      ],
+    },
+    "kunden-app-branding": {
+      title: "Kendi markanla danışan uygulaması",
+      summary: "Danışanlarına {product} yerine logonu, rengini ve uygulama adını göster.",
+      steps: [
+        "„Satış ve finans“ı, ardından „Uygulama markası“nı aç. Bu sayfa Business tarifesinde vardır.",
+        "Bir uygulama adı gir, örneğin „Max Fit“. Tarayıcı sekmesinde ve ana ekrandaki simgenin altında görünür.",
+        "Rengini hex değeri olarak seç, örneğin #FF5500. Butonlar, bağlantılar ve vurgular bu renkte görünür.",
+        "Logonu yükle. Danışan uygulamasının üstünde ve web sitende görünür.",
+        "En az 512 × 512 piksel kare bir uygulama simgesi yükle. Uygulama iPhone ve Android için tüm boyutları oluşturur.",
+        "Sağda danışan uygulamasının ve ana ekrandaki simgenin önizlemesini görürsün.",
+        "Kendi alan adın: örneğin app.senin-kocluk.com gir ve alan adı sağlayıcında gösterilen DNS kaydını oluştur. Sonra „Şimdi kontrol et“e dokun.",
+        "Alan adı etkinleştiğinde danışanların orada e-posta ve şifreyle giriş yapar ve yalnızca senin markanı görür.",
+      ],
+      tips: [
+        "Uygulamayı zaten yüklemiş danışanlar yeni simgeyi ancak yeniden yükledikten sonra görür.",
+        "app.senin-kocluk.com gibi bir alt alan adı ana alan adından daha kolaydır, çünkü web siten orada çalışmaya devam eder.",
+        "Senin alan adında Passkey, Google ve Apple girişi yoktur. Bunlar {product} üzerinde kalır.",
       ],
     },
     "abbruch-radar": {
@@ -891,6 +945,24 @@ export const helpTr: HelpTexts = {
       tips: [
         "İyi planları şablon olarak kaydet. Her danışan kendi kopyasını alır.",
         "Değişiklikler yeni bir sürüm olarak kaydedilir. Danışan onları ancak yayınladıktan sonra görür.",
+      ],
+    },
+    "ki-planentwurf": {
+      title: "Anamnezden yapay zekâ plan taslağı",
+      summary: "Danışanın anamnez formundan ilk antrenman ve beslenme planını taslak olarak hazırlat ve uyarla.",
+      steps: [
+        "Bir kez: „Ayarlar“ altında yapay zekâ plan taslağını etkinleştir ve gizlilik notlarını onayla.",
+        "Danışanın anamnez formunu doldurur ve ayarlarında yapay zekâ plan taslağına onay verir. Onay olmadan taslak kilitli kalır.",
+        "Danışan dosyasını aç ve „Yapay zekâ plan taslağı“na dokun. Üstte anamnezden hangi bilgilerin kullanıldığını görürsün.",
+        "Antrenman, beslenme veya ikisinin birden hazırlanmasını seç; antrenman günleri, süre, hafta sayısı ve isteğe bağlı olarak kalori hedefi ile yapay zekâya bir not ekle.",
+        "„Taslak oluştur“a dokun. 20 ila 60 saniye sonra gerekçeyi, kontrol noktalarını, egzersizli antrenman günlerini ve hedef ile gerçek değerli öğünleri görürsün.",
+        "Hangi planları aktaracağını seç, adlarını uyarla ve „Taslak olarak aktar“a dokun.",
+        "Planı düzenleyicide aç, istediğini değiştir, yayınla ve danışana ata.",
+      ],
+      tips: [
+        "Yapay zekâ yalnızca egzersiz kütüphanesindeki egzersizleri ve temel veritabanındaki besinleri kullanır. Besin değerlerini uygulama kendisi hesaplar, miktarlar kalori hedefine göre ayarlanmıştır.",
+        "Sakatlıklarda yapay zekâ zorlayıcı egzersizlerden kaçınır ve kontrol etmen gerekenleri belirtir. İlaç bilgileri asla aktarılmaz.",
+        "İsimler ve iletişim bilgileri aktarılmaz. Taslağı aktarana kadar hiçbir şey kaydedilmez; her taslak yapay zekâ kotanda bir istek sayılır.",
       ],
     },
     "vorlagen-bibliothek": {
@@ -1166,6 +1238,23 @@ export const helpTr: HelpTexts = {
         "Metin, resim, video, PDF veya sesli mesaj gönder.",
         "Danışanın doğrudan oraya gitmesi için mesajı bir plana veya check-in'e bağla.",
         "„Ayarlar ve hazır metinler“ altında sık yazdığın metinleri kaydedersin.",
+      ],
+    },
+    "ki-antworten-chat": {
+      title: "Senin tarzında YZ yanıtları",
+      summary: "Bir danışanla sohbette YZ sana kendi üslubunda üç yanıt önerir. Seçer, düzenler ve kendin gönderirsin.",
+      steps: [
+        "„Mesajlar“ı, ardından „Ayarlar ve hazır metinler“i aç. „Sohbette YZ yanıt önerileri“ altında işlevi aç (sahip veya yönetici).",
+        "İstersen üslup notlarını yaz, örneğin „Samimi, kısa, az emoji“. Hazır metinlerin de YZ'ye yardımcı olur.",
+        "Danışanın uygulamasında „Ayarlar“ altında bir kez onay verir. Onay yoksa düğme yalnızca bir not gösterir.",
+        "Danışanla sohbeti aç ve giriş alanının yanındaki parıltı simgesine dokun.",
+        "Üç öneri alırsın: kısa, ayrıntılı ve soru içeren. Birinde „Kullan“a dokun.",
+        "Metin artık giriş alanında. İstediğin gibi değiştir ve her zamanki gibi gönder.",
+      ],
+      tips: [
+        "Hiçbir şey otomatik gönderilmez. YZ yalnızca sohbet geçmişini bilir; randevu veya sayıları kendin ekle.",
+        "Konu ilaç, teşhis veya maddelerse bilerek öneri verilmez.",
+        "Ne kadar çok kendin yazarsan YZ üslubunu o kadar iyi yakalar. Her öneri paketinin YZ kotasından bir kez düşer.",
       ],
     },
     "rundnachrichten": {

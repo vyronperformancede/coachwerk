@@ -18,6 +18,16 @@ import { loadUnreadNotificationCount } from "@/server/notifications";
 import { signAvatar } from "@/server/avatars";
 import { createClient } from "@/lib/supabase/server";
 import { loadMyCoachRequest } from "@/server/marketplace";
+import { brandedMetadata, loadAppBranding } from "@/server/app-branding";
+import type { Metadata } from "next";
+
+/** Kunden eines Coaches mit Business-Branding: Tab-Titel, Startbildschirm-Name und -Icon des Coaches. */
+export async function generateMetadata(): Promise<Metadata> {
+  const membership = await getActiveMembership("client").catch(() => null);
+  if (!membership || membership.kind === "personal") return {};
+  const b = await loadAppBranding(membership.organizationId);
+  return b ? brandedMetadata(b) : {};
+}
 
 export default async function ClientLayout({ children }: LayoutProps<"/kunde">) {
   const user = await requireUser();
@@ -40,7 +50,7 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
   const [consumerPlans, request] = personal
     ? await Promise.all([loadConsumerPlans(), loadMyCoachRequest()])
     : [[], selfAccount && membership ? await loadMyCoachRequest() : null];
-  const flags = await loadEnabledFlags();
+  const [flags, branding] = await Promise.all([loadEnabledFlags(), membership && !personal ? loadAppBranding(membership.organizationId) : null]);
   // Eigenes Profilbild (Kundenakte im aktiven Bereich)
   const avatarSrc = membership
     ? await signAvatar((await (await createClient()).from("clients").select("avatar_file_id").eq("organization_id", membership.organizationId).eq("user_id", user.id).maybeSingle()).data?.avatar_file_id)
@@ -61,7 +71,8 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
   return (
     <>
       <BrandStyle accent={membership?.accentColor ?? null} />
-      <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={personal ? brand.productName : (membership?.organizationName ?? brand.productName)} poweredBy notifications={membership ? { href: "/kunde/benachrichtigungen", count: notes } : undefined}
+      <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={personal ? brand.productName : (membership?.organizationName ?? brand.productName)} poweredBy
+        customBrand={branding ? { name: branding.appName, logoSrc: branding.logoUrl } : undefined} notifications={membership ? { href: "/kunde/benachrichtigungen", count: notes } : undefined}
         avatarSrc={avatarSrc} search={membership ? "client" : undefined}
         tour={membership ? { kind: tourKind, auto: !(profile?.tours_seen ?? []).includes(tourKind) } : undefined}>
         <SystemNoticeGate>

@@ -17,12 +17,16 @@ import { berlinDay, localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
 import { prepareMenuScan } from "./menu-scan-demo.mjs";
+import { prepareAiPlan } from "./ai-plan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
 import { seedRevenue } from "./revenue-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
+import { localizeSocialPost, seedSocialPost } from "./social-post-demo.mjs";
+import { prepareChatReply } from "./chat-reply-demo.mjs";
+import { clearAppBranding, seedAppBranding } from "./app-branding-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -82,8 +86,12 @@ for (const [c, share] of [[jana, false], [lena, true]]) {
 }
 // Team-Challenge mit zwei Teams und Schritten der letzten Tage
 const teamChallenge = await seedTeamChallenge(admin, { org: demoOrg, coachUserId });
+// Erfolgspost: Freigabe von Lena mit fiktiven Vorher/Nachher-Bildern und Gewichtsverlauf
+await seedSocialPost(admin, { org: demoOrg });
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
-const fill = (p) => p.replace("{teamChallenge}", teamChallenge).replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+// KI-Antwortvorschläge: Lenas Chat (Freischaltung + Nachrichten je Aufnahmesprache, siehe unten)
+const chatLena = await prepareChatReply(admin, { org: demoOrg });
+const fill = (p) => p.replace("{chatLena}", chatLena).replace("{teamChallenge}", teamChallenge).replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -149,12 +157,20 @@ if (!pdfOnly) {
       await localizeChallenges(admin, locale);
       await localizeCycle(admin, locale);
       await localizeShopping(admin, { org: demoOrg, clientId: lena.id, locale });
+      await localizeSocialPost(admin, { org: demoOrg, locale });
       // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
       if (list.some((a) => a.shot.focus === "scan:menu")) await prepareMenuScan(admin, { email: cfg.self.email, demoOrg, locale });
+      // KI-Planentwurf: Schalter, Freischaltung, Anamnese und Einwilligung der Demo-Kundin in der Aufnahmesprache
+      if (list.some((a) => a.shot.focus === "scan:aiplan")) await prepareAiPlan(admin, { demoOrg, locale });
+      // KI-Antwortvorschläge: Lenas Chat in der Aufnahmesprache (Vorschläge vom lokalen KI-Ersatz)
+      if (list.some((a) => a.shot.path.includes("{chatLena}"))) await prepareChatReply(admin, { org: demoOrg, locale });
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)
         if (a.shot.path.includes("#")) await page.goto("about:blank");
+        // Coach-Branding nur für den eigenen Artikel (sonst zeigen alle Kunden-App-Bilder das fiktive Branding)
+        const branded = a.slug === "kunden-app-branding";
+        if (branded) await seedAppBranding(admin, { org: demoOrg });
         await page.goto(fill(a.shot.path));
         await settle(page);
         // Pfad mit #anker: Abschnitt an den oberen Rand scrollen (z. B. Übungsvideo weiter unten auf der Seite)
@@ -169,12 +185,20 @@ if (!pdfOnly) {
           await page.locator('[data-testid="menu-target"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
           await page.evaluate(() => scrollBy(0, -76));
           await page.waitForTimeout(400);
+        } else if (a.shot.focus === "scan:aiplan") {
+          // Entwurf vom lokalen KI-Ersatz erstellen lassen und den Prüfschritt zeigen
+          await page.locator('[data-testid="ai-plan"] button[type=submit]').click();
+          await page.locator('[data-testid="ai-plan-training"]').waitFor({ timeout: 60_000 });
+          await page.locator('[data-testid="ai-plan-draft"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
+          await page.evaluate(() => scrollBy(0, -24));
+          await page.waitForTimeout(400);
         } else if (a.shot.focus?.startsWith("click:")) { await page.locator(a.shot.focus.slice(6)).first().click(); await page.waitForTimeout(a.shot.wait ?? 500); }
         else if (a.shot.focus) { await page.locator(a.shot.focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(300); }
         const png = await page.screenshot({ animations: "disabled", caret: "hide" });
         const out = `public/hilfe/${locale}/${a.slug}.webp`;
         writeFileSync(out, await sharp(png).webp({ quality: device === "mobile" ? 72 : 78 }).toBuffer());
         console.log(`✓ ${out}`);
+        if (branded) await clearAppBranding(admin, demoOrg);
       }
     }
     await ctx.close();

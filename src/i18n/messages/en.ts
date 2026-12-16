@@ -18,7 +18,11 @@ import { enNutriGoals } from "./nutrition-goals/en";
 import { enDemo } from "./demo/en";
 import { enChurnRadar } from "./churn-radar/en";
 import { enRevenue } from "./revenue/en";
+import { enAiPlan } from "./ai-plan/en";
 import { enFormCheck } from "./formcheck/en";
+import { enSocialPost } from "./social-post/en";
+import { enChatReply } from "./chat-reply/en";
+import { enAppBranding } from "./app-branding/en";
 
 export const en: Messages = {
   ...enExt,
@@ -39,7 +43,11 @@ export const en: Messages = {
   demo: enDemo,
   churnRadar: enChurnRadar,
   revenue: enRevenue,
+  aiPlan: enAiPlan,
   formCheck: enFormCheck,
+  socialPost: enSocialPost,
+  chatReply: enChatReply,
+  appBranding: enAppBranding,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -184,6 +192,7 @@ export const en: Messages = {
     documents: "Documents",
     library: "Library", exercises: "Exercises", workout: "Workout", payments: "Payments", automations: "Automations", reports: "Reports", privacyRequests: "Privacy", support: "Support", mainNav: "Main navigation", team: "Team",
     live: "Live training", website: "Website", courses: "Courses & programs", studio: "Studio & check-in", labValues: "Lab values", cycle: "Cycle",
+    appBranding: "App branding",
     integrations: "API & webhooks",
     settings: "Settings", more: "More", home: "Home", admin: "Super admin", adminPlans: "Plans", backToApp: "Back to app",
   },
@@ -378,7 +387,7 @@ export const en: Messages = {
       withdraw: "Withdraw",
       required: "Required to use the service – request account deletion to end it",
       draft: "Draft – legal review required",
-      kind: { terms: "Terms", consumer_terms: "Terms of use", privacy: "Privacy policy", health_data: "Processing of health data", progress_photos: "Progress photos", marketing_photos: "Use of photos for marketing", ai_processing: "AI processing", ai_lab_import: "AI reading of lab reports", ai_menu_scan: "Menu scanner (AI)", vialwerk_link: "Link with Vialwerk", other: "Other consent" },
+      kind: { terms: "Terms", consumer_terms: "Terms of use", privacy: "Privacy policy", health_data: "Processing of health data", progress_photos: "Progress photos", marketing_photos: "Use of photos for marketing", ai_processing: "AI processing", ai_lab_import: "AI reading of lab reports", ai_menu_scan: "Menu scanner (AI)", ai_plan_draft: "AI plan draft from the intake form", vialwerk_link: "Link with Vialwerk", other: "Other consent" },
     },
     fullName: "Name", orgName: "Business name", legalName: "Legal name", address: "Street and number", postalCode: "Postal code",
     city: "City", vatId: "VAT ID", accentColor: "Accent colour (white label)",
@@ -1797,7 +1806,7 @@ export const en: Messages = {
       crm: "CRM: leads and contracts",
       analytics: "Advanced statistics",
       team: "Staff management and coaching teams",
-      branding: "Custom branding",
+      branding: "Your own branding: logo, colour, app name and icon in the client app, your own domain",
       finance: "Revenue cockpit with 3-month forecast, renewal and upgrade hints",
       payments: "Client payments and “Book now” on your website",
       custom_automations: "Custom automations",
@@ -1806,8 +1815,10 @@ export const en: Messages = {
       lab_values: "Lab value documentation (optional, after review)",
       cycle_tracking: "Cycle tracker with cycle-based training and calorie goal (voluntary)",
       lab_ai: "Read lab reports with AI (optional, after review)",
+      ai_chat_reply: "AI reply suggestions in chat, in your style",
       menu_ai: "AI menu scanner (dishes that fit your macros)",
       ai_assistant: "AI assistant for check-ins (drafts)",
+      ai_plan_draft: "AI plan draft from the intake form (training and nutrition)",
     },
     banner: {
       trial: "Your trial ends on {date}.",
@@ -2109,6 +2120,7 @@ export const en: Messages = {
     open: "Open notifications",
     types: {
       testimonials: { requested: "Your coach asks you for a short success story." },
+      social_post: { requested: "Your coach is asking you to approve a success post for social media.", granted: "A client has approved a success post for social media.", withdrawn: "A client has withdrawn consent for success posts. Please delete posts already published." },
       achievements: { unlocked: "Congratulations! New badges unlocked: {count}" },
       referral: { rewarded: "Someone you referred is now paying: you received a free month as credit." },
       client: {
@@ -2635,18 +2647,19 @@ export const en: Messages = {
       intro: "All features of the coaching software and the client app at a glance. Every module described here is live, and we clearly mark anything that is still in progress.",
       groups: {
         clients: { title: "Clients and CRM", items: "Client profiles with profile picture, status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups|Global search across clients, plans, exercises, recipes and messages (Ctrl + K)|Short introductory tour on first login|Churn radar: spots clients at risk of dropping out from activity, check-ins, training, mood and payments and suggests a fitting message" },
-        training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 12 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own|Upload your own technique video for any exercise, library exercises included|Set alternatives per exercise that clients see first when swapping|Circuits: classic circuit, AMRAP (as many rounds as possible) and EMOM (one exercise every minute) with rounds, rests and time targets" },
+        training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 12 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own|Upload your own technique video for any exercise, library exercises included|Set alternatives per exercise that clients see first when swapping|Circuits: classic circuit, AMRAP (as many rounds as possible) and EMOM (one exercise every minute) with rounds, rests and time targets|AI plan draft from the intake form: the AI drafts a complete training and nutrition plan from the questionnaire, goals and injuries, you review it and adopt it as a draft (optional, depending on plan)" },
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics|Swap exercises with suggestions from the coach and similar exercises|The coach's technique video right next to the exercise|Interval timer (EMOM, AMRAP, Tabata, custom intervals) with beeps|Plate calculator: which plates go on each side of the bar|Running: plans from 5K to marathon, pace, personal bests, race prediction and GPX import with map|Guided circuit flow: round 1 of 3 shown big, automatic switch to the next exercise, rests with beep and vibration, result with round times|AI form check via camera: counts reps and gives technique cues (e.g. depth, knees, hips) for squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – the camera image stays on the device" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation|Calorie and weight display can be turned off for clients|Food log and water|Shopping list from the plan: sorted by store section, choose the period and number of people, tick off in the store, even offline|Meal prep amounts: what to prepare per box and in total|Meal photos: clients photograph their plate, you comment right on the photo|Own goals for training and rest days (carb cycling), even without a nutrition plan|Adaptive calorie goal: weekly suggestion from intake and weight trend – you confirm before anything changes|Fasting timer with history and a supplement plan to tick off, with adherence visible to the coach|AI menu scanner: clients photograph the restaurant menu and see which dish fits their remaining macros" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)|Dictate feedback instead of typing – can be switched off, optionally on the device only" },
         progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Pose guide: the last photo lies semi-transparent over the camera, with self-timer|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard|Year in review as a shareable story card for clients and self-trackers|Daily one-tap check of mood, energy and sleep with a 14-day trend and a hint after several bad days" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Edit and reschedule appointments – clients are notified automatically|Notifications in the app, by email and push|Team challenges with a live leaderboard: steps, workouts, running kilometers, active days or streaks, alone or in teams, with templates and leaderboard opt-out" },
-        business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices, cancellation and correction documents and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports|Revenue cockpit: monthly revenue, 3-month forecast (secured and likely) and hints on expiring contracts, cancellations and upgrade candidates|Invoice export per month or fiscal year: DATEV booking batch (SKR03/SKR04) and CSV list for your tax advisor|Birthday and anniversary greetings as automations|Success stories: clients write and consent themselves, you approve them for your coach website" },
-        team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial|Support tickets with screenshots and PDF attachments|Clear menu in groups with a short explanation for every item" },
+        business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices, cancellation and correction documents and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports|Revenue cockpit: monthly revenue, 3-month forecast (secured and likely) and hints on expiring contracts, cancellations and upgrade candidates|Invoice export per month or fiscal year: DATEV booking batch (SKR03/SKR04) and CSV list for your tax advisor|Birthday and anniversary greetings as automations|Success stories: clients write and consent themselves, you approve them for your coach website|Success post: with the client's consent, their success story becomes an Instagram carousel, story or reel in your own branding, including a suggested caption" },
+        team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial|Support tickets with screenshots and PDF attachments|Clear menu in groups with a short explanation for every item|Client app in your own branding (Business): your logo, your colour, your app name and your icon on the home screen, on your own domain if you like" },
         selfTracking: { title: "For self-trackers", items: "Training, measurements, habits and cardio – no coach needed|Food diary with barcode scanner and weekly report (Plus and up)|Interval timer, plate calculator and “Swap exercise” during workouts|Progress photos with pose guide, reports and shareable progress cards|Free fitness calculators for calorie needs, macros and body fat, no sign-up|Training and rest-day goals, adaptive calorie goal, fasting timer and supplement plan (from Plus)|Running plans up to the marathon with GPX import and map|Circuit training with AMRAP and EMOM: build and save your own circuits or start ready-made circuit templates right away|AI menu scanner: photograph a restaurant menu and find the dish that fits your remaining macros (Plus and up)", finder: "Find and contact a coach (Premium) – your data only moves with your consent", finderSoon: "“Find a coach” (Premium) opens as soon as enough verified coaches have joined|Shopping list with meal prep amounts from your plan or diary (from Plus)" },
         privacy: { title: "Privacy and security", items: "Tenant isolation at database level|Sign-in with Face ID or fingerprint (passkeys)|Two-factor sign-in, private file storage, short-lived download links|Data export and deletion requests|No health data in payment services, email subjects or push notifications" },
       },
       inProgress: "In progress: online payments via the coach's own Stripe account for packages and paid appointments (after legal review), calendar sync with Google and Outlook.",
+      chatReplyItem: "AI reply suggestions in chat in your own style: three suggestions learned from your messages and snippets, sent only when you click (with the client's consent)",
       cycleItem: "Cycle-based training: clients can have intensity and calories adjusted to their cycle phase, coaches only see the phase when it is shared",
       cycleItemSelf: "Cycle-based training: phase, training suggestion and luteal phase calorie extra (voluntary, private)",
     },
@@ -2725,7 +2738,7 @@ export const en: Messages = {
       plans: {
         starter: "Client management, training planning, workout tracking, check-ins, progress and messaging.",
         professional: "Everything in Starter plus nutrition, template library, automations, PDF reports, appointment booking, CRM and analytics.",
-        business: "Everything in Professional plus team management, your own branding in the portal, finance overviews, payment integration and custom automations.",
+        business: "Everything in Professional plus team management, your own branding in the client app (logo, colour, app name, own domain), finance overviews, payment integration and custom automations.",
         enterprise: "Everything in Business plus integrations such as API and webhooks. Seats, storage and terms are agreed in a quote.",
       },
       included: "included", notIncluded: "not included",
@@ -2975,7 +2988,11 @@ export const en: Messages = {
       challenges: { title: "Team challenges with live leaderboard", text: "Steps, workouts, running kilometers or streaks: clients compete alone or in teams. The leaderboard updates live, and anyone can hide from it for others." },
       loyalty: { title: "Client retention", text: "Success stories for your website, automatic birthday and anniversary greetings and your clients' daily check at a glance." },
       revenue: { title: "Revenue cockpit with forecast", text: "Monthly revenue, recurring revenue and a 3-month forecast from your contracts. Plus concrete hints: who is about to expire, who cancelled and who is ready for an upgrade." },
+      socialPost: { title: "Success stories for Instagram", text: "With your client's consent, before/after photos, weight curve and personal records become a ready-made post, story or reel in your branding. The client decides what is shown." },
+      aiPlan: { title: "AI plan draft from the intake form", text: "One click and the AI drafts a complete training and nutrition plan from the questionnaire, goals and injuries. You review, adjust and publish." },
+      appBranding: { title: "Your own client app", text: "Your logo, your colour, your app name and your icon on your clients' home screen. On your own domain if you like. In the Business plan." },
       churnRadar: { title: "Churn radar", text: "Spots early which clients might drop out: fewer logins, skipped check-ins, falling mood. With reasons and a ready-to-send message suggestion." },
+      chatReply: { title: "AI replies in your style", text: "The AI learns your tone from your previous messages and suggests three fitting replies in the chat. You pick, adjust and send yourself – nothing goes out automatically." },
       menu: { title: "A clear menu with explanations", text: "The most important items always at the top, the rest in groups you can expand. A “?” next to each item briefly explains what it is for." },
     },
     featuresPaths: { label: "Features for", coach: "For coaches", selbst: "For self-trackers" },
@@ -3015,7 +3032,9 @@ export const en: Messages = {
   },
   pageTitles: {
     revenueCockpit: "Revenue cockpit",
+    appBranding: "Client app branding",
     formCheck: "AI form check",
+    aiPlan: "AI plan draft",
     intervalTimer: "Interval timer",
     broadcasts: "Broadcasts",
     mealPhotos: "Meal photos",
@@ -3137,6 +3156,7 @@ export const en: Messages = {
     shareProgress: "Share progress",
     yearReview: "Year in review",
     testimonial: "Success story",
+    socialPost: "Success post",
     cancelSubscription: "Cancel subscription",
     editForm: "Edit form",
     nutritionPlan: "Nutrition plan",

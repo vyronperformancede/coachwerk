@@ -20,7 +20,11 @@ import { deNutriGoals } from "./nutrition-goals/de";
 import { deDemo } from "./demo/de";
 import { deChurnRadar } from "./churn-radar/de";
 import { deRevenue } from "./revenue/de";
+import { deAiPlan } from "./ai-plan/de";
 import { deFormCheck } from "./formcheck/de";
+import { deSocialPost } from "./social-post/de";
+import { deChatReply } from "./chat-reply/de";
+import { deAppBranding } from "./app-branding/de";
 
 export const de = {
   ...deExt,
@@ -41,7 +45,11 @@ export const de = {
   demo: deDemo,
   churnRadar: deChurnRadar,
   revenue: deRevenue,
+  aiPlan: deAiPlan,
   formCheck: deFormCheck,
+  socialPost: deSocialPost,
+  chatReply: deChatReply,
+  appBranding: deAppBranding,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -271,6 +279,7 @@ export const de = {
     payments: "Zahlungen",
     automations: "Automatisierungen",
     website: "Website",
+    appBranding: "App-Branding",
     courses: "Kurse & Programme",
     studio: "Studio & Check-in",
     labValues: "Laborwerte",
@@ -575,7 +584,7 @@ export const de = {
       withdraw: "Widerrufen",
       required: "Für die Nutzung erforderlich – zum Beenden Kontolöschung beantragen",
       draft: "Entwurf – rechtlich zu prüfen",
-      kind: { terms: "AGB", consumer_terms: "Nutzungsbedingungen", privacy: "Datenschutzerklärung", health_data: "Verarbeitung von Gesundheitsdaten", progress_photos: "Fortschrittsfotos", marketing_photos: "Nutzung von Fotos für Marketing", ai_processing: "KI-Verarbeitung", ai_lab_import: "KI-Auslesen von Laborbefunden", ai_menu_scan: "Speisekarten-Scanner (KI)", vialwerk_link: "Verknüpfung mit Vialwerk", other: "Sonstige Einwilligung" },
+      kind: { terms: "AGB", consumer_terms: "Nutzungsbedingungen", privacy: "Datenschutzerklärung", health_data: "Verarbeitung von Gesundheitsdaten", progress_photos: "Fortschrittsfotos", marketing_photos: "Nutzung von Fotos für Marketing", ai_processing: "KI-Verarbeitung", ai_lab_import: "KI-Auslesen von Laborbefunden", ai_menu_scan: "Speisekarten-Scanner (KI)", ai_plan_draft: "KI-Planentwurf aus der Anamnese", vialwerk_link: "Verknüpfung mit Vialwerk", other: "Sonstige Einwilligung" },
     },
     fullName: "Name",
     orgName: "Unternehmensname",
@@ -2243,7 +2252,7 @@ export const de = {
       crm: "CRM: Interessenten und Verträge",
       analytics: "Erweiterte Statistiken",
       team: "Mitarbeiterverwaltung und Coaching-Teams",
-      branding: "Individuelles Branding",
+      branding: "Eigenes Branding: Logo, Farbe, App-Name und Icon in der Kunden-App, eigene Domain",
       finance: "Umsatz-Cockpit mit 3-Monats-Prognose, Verlängerungs- und Upgrade-Hinweisen",
       payments: "Kundenzahlungen und „Jetzt buchen“ auf deiner Website",
       custom_automations: "Individuelle Automatisierungen",
@@ -2252,8 +2261,10 @@ export const de = {
       lab_values: "Laborwerte-Dokumentation (optional, nach Prüfung)",
       cycle_tracking: "Zyklus-Tracker mit zyklusbasiertem Training und Kalorienziel (freiwillig)",
       lab_ai: "Laborbefunde per KI auslesen (optional, nach Prüfung)",
+      ai_chat_reply: "KI-Antwortvorschläge im Chat in deinem Stil",
       menu_ai: "Speisekarten-Scanner mit KI (passende Gerichte zu deinen Makros)",
       ai_assistant: "KI-Assistent für Check-ins (Entwürfe)",
+      ai_plan_draft: "KI-Planentwurf aus der Anamnese (Training und Ernährung)",
     },
     banner: {
       trial: "Deine Testphase endet am {date}.",
@@ -2555,6 +2566,7 @@ export const de = {
     open: "Benachrichtigungen öffnen",
     types: {
       testimonials: { requested: "Dein Coach bittet dich um eine kurze Erfolgsgeschichte." },
+      social_post: { requested: "Dein Coach bittet dich, einen Erfolgspost für Social Media freizugeben.", granted: "Ein Kunde hat einen Erfolgspost für Social Media freigegeben.", withdrawn: "Ein Kunde hat die Freigabe für Erfolgsposts widerrufen. Bitte lösche bereits veröffentlichte Beiträge." },
       achievements: { unlocked: "Glückwunsch! Neue Abzeichen freigeschaltet: {count}" },
       referral: { rewarded: "Eine Empfehlung von dir zahlt jetzt: Du hast einen Gratismonat als Guthaben erhalten." },
       client: {
@@ -3081,18 +3093,19 @@ export const de = {
       intro: "Alle Funktionen der Coaching-Software und der Kunden-App im Überblick. Jedes hier beschriebene Modul ist umgesetzt, und was noch in Arbeit ist, kennzeichnen wir offen.",
       groups: {
         clients: { title: "Kunden und CRM", items: "Kundenprofile mit Profilbild, Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen|Globale Suche über Kunden, Pläne, Übungen, Rezepte und Nachrichten (Strg + K)|Kurze Einführungstour beim ersten Login|Abbruch-Radar: erkennt Kunden mit Abbruchrisiko an Aktivität, Check-ins, Training, Stimmung und Zahlungen und schlägt eine passende Nachricht vor" },
-        training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 12 fertige Trainingspläne zum Sofortstarten, darunter 4 Zirkel-Vorlagen (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen|Eigene Technik-Videos zu jeder Übung hochladen, auch zu Bibliotheksübungen|Alternativen je Übung festlegen, die Kunden beim Tauschen zuerst sehen|Zirkel anlegen: klassischer Zirkel, AMRAP (so viele Runden wie möglich) und EMOM (jede Minute eine Übung) mit Runden, Pausen und Zeitvorgaben" },
+        training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 12 fertige Trainingspläne zum Sofortstarten, darunter 4 Zirkel-Vorlagen (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen|Eigene Technik-Videos zu jeder Übung hochladen, auch zu Bibliotheksübungen|Alternativen je Übung festlegen, die Kunden beim Tauschen zuerst sehen|Zirkel anlegen: klassischer Zirkel, AMRAP (so viele Runden wie möglich) und EMOM (jede Minute eine Übung) mit Runden, Pausen und Zeitvorgaben|KI-Planentwurf aus der Anamnese: Die KI entwirft aus Fragebogen, Zielen und Verletzungen einen kompletten Trainings- und Ernährungsplan, du prüfst und übernimmst ihn als Entwurf (optional, nach Tarif)" },
         tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Übungen im laufenden Training hinzufügen oder wieder entfernen|Offline-Erfassung mit späterer Synchronisierung – ein begonnenes Training lässt sich jederzeit fortsetzen|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte|Übung tauschen mit Vorschlägen vom Coach und ähnlichen Übungen|Technik-Video des Coaches direkt bei der Übung|Intervall-Timer (EMOM, AMRAP, Tabata, eigene Intervalle) mit Signaltönen|Scheiben-Rechner: welche Scheiben auf jede Seite der Stange|Lauftraining: Laufpläne für 5 km bis Marathon, Pace, Bestzeiten, Wettkampfprognose und GPX-Import mit Karte|Geführter Zirkel-Ablauf: Runde 1 von 3 groß im Blick, automatischer Wechsel zur nächsten Übung, Pausen mit Ton und Vibration, Ergebnis mit Rundenzeiten|KI-Formcheck per Kamera: zählt Wiederholungen und gibt Technik-Hinweise (z. B. Tiefe, Knie, Hüfte) für Kniebeuge, Liegestütz, Ausfallschritt, Schulterdrücken, Bizepscurl und Hüftheben – das Kamerabild bleibt auf dem Gerät" },
         nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|4 fertige Ernährungspläne aus der Vorlagen-Bibliothek (z. B. Fettabbau, Muskelaufbau, vegetarisch)|Ernährungstagebuch mit Wochenleiste, Kalorienring, Ein-Tipp-Plus und Portionen wie „1 EL“ oder „1 Scheibe“|Grunddatenbank (Bundeslebensmittelschlüssel 4.0) und rund 240.000 Markenprodukte aus Deutschland und der Türkei schon beim Tippen|Barcode-Scanner, auch auf dem iPhone|Wochenauswertung mit Durchschnitt, Makroverteilung, Ballaststoffen, Zucker, Salz und Wasser|Eigene Lebensmittel und Rezepte mit Nährwertberechnung|Kalorien- und Gewichtsanzeige für Kunden abschaltbar|Ernährungsprotokoll und Wasser|Einkaufsliste aus dem Plan: nach Supermarkt-Abteilungen sortiert, Zeitraum und Personen wählbar, im Laden abhaken, auch offline|Meal-Prep-Mengen: was pro Box und insgesamt vorzubereiten ist|Mahlzeitenfotos: Kunden fotografieren ihren Teller, du kommentierst direkt am Foto|Eigene Ziele für Trainings- und Ruhetage (Carb Cycling), auch ohne Ernährungsplan|Adaptives Kalorienziel: wöchentlicher Vorschlag aus Zufuhr und Gewichtstrend – du bestätigst, bevor sich etwas ändert|Fastentimer mit Verlauf und Supplement-Plan zum Abhaken, Einnahmetreue für den Coach sichtbar|Speisekarten-Scanner mit KI: Kunden fotografieren im Restaurant die Karte und sehen, welches Gericht zu ihren restlichen Makros passt" },
         checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback|KI-Assistent schreibt Feedback-Entwürfe, du prüfst und sendest (Business, nur mit Einwilligung des Kunden)|Feedback diktieren statt tippen – abschaltbar, wahlweise nur auf dem Gerät" },
         progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Posen-Hilfe: das letzte Foto liegt halb durchsichtig über der Kamera, mit Selbstauslöser|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Kunden teilen ihren Fortschritt als Bild (Story oder Beitrag) – nur, was sie selbst auswählen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste|Jahresrückblick als teilbare Story-Karte für Kunden und Selbst-Tracker|Tägliche Ein-Tipp-Abfrage zu Stimmung, Energie und Schlaf mit 14-Tage-Verlauf und Hinweis bei mehreren schlechten Tagen" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Rundnachrichten an alle Kunden oder eine Gruppe, auch zeitgesteuert|Community mit Fotos, Videos, Umfragen und Moderation|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Termine bearbeiten und verschieben – Kunden werden automatisch benachrichtigt|Benachrichtigungen in der App, per E-Mail und Push|Team-Challenges mit Live-Rangliste: Schritte, Trainings, Laufkilometer, aktive Tage oder Serien, allein oder in Teams, mit Vorlagen und Opt-out aus der Rangliste" },
-        business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen, Storno- und Korrekturbelege und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte|Umsatz-Cockpit: Monatsumsatz, Prognose für 3 Monate (sicher und wahrscheinlich) und Hinweise zu auslaufenden Verträgen, Kündigungen und Upgrade-Kandidaten|Rechnungsexport pro Monat oder Geschäftsjahr: DATEV-Buchungsstapel (SKR03/SKR04) und CSV-Liste für die Steuerberatung|Geburtstags- und Jubiläumsgrüße als Automatisierung|Erfolgsgeschichten: Kunden schreiben selbst und willigen ein, du gibst sie für deine Coach-Website frei" },
-        team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial|Support-Tickets mit Screenshots und PDF-Anhängen|Übersichtliches Menü in Gruppen mit Kurzerklärung zu jedem Punkt" },
+        business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen, Storno- und Korrekturbelege und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte|Umsatz-Cockpit: Monatsumsatz, Prognose für 3 Monate (sicher und wahrscheinlich) und Hinweise zu auslaufenden Verträgen, Kündigungen und Upgrade-Kandidaten|Rechnungsexport pro Monat oder Geschäftsjahr: DATEV-Buchungsstapel (SKR03/SKR04) und CSV-Liste für die Steuerberatung|Geburtstags- und Jubiläumsgrüße als Automatisierung|Erfolgsgeschichten: Kunden schreiben selbst und willigen ein, du gibst sie für deine Coach-Website frei|Erfolgspost: aus der Erfolgsgeschichte eines Kunden wird mit seiner Einwilligung ein Instagram-Karussell, eine Story oder ein Reel im eigenen Branding, samt Textvorschlag" },
+        team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial|Support-Tickets mit Screenshots und PDF-Anhängen|Übersichtliches Menü in Gruppen mit Kurzerklärung zu jedem Punkt|Kunden-App im eigenen Branding (Business): dein Logo, deine Farbe, dein App-Name und dein Icon auf dem Startbildschirm, auf Wunsch unter deiner eigenen Domain" },
         selfTracking: { title: "Für Selbst-Tracker", items: "Training, Messwerte, Gewohnheiten und Cardio – ganz ohne Coach|Ernährungstagebuch mit Barcode-Scanner und Wochenauswertung (ab Plus)|Intervall-Timer, Scheiben-Rechner und „Übung tauschen“ im Training|Fortschrittsfotos mit Posen-Hilfe, Berichte und teilbare Fortschrittskarten|Kostenlose Fitness-Rechner für Kalorienbedarf, Makros und Körperfett, ohne Anmeldung|Trainings- und Ruhetag-Ziele, adaptives Kalorienziel, Fastentimer und Supplement-Plan (ab Plus)|Laufpläne bis zum Marathon mit GPX-Import und Karte|Zirkeltraining mit AMRAP und EMOM: eigene Zirkel bauen und speichern oder fertige Zirkel-Vorlagen sofort starten|Speisekarten-Scanner mit KI: Restaurantkarte fotografieren und das passende Gericht zu deinen restlichen Makros finden (ab Plus)", finder: "Coach finden und anfragen (Premium) – deine Daten nimmst du nur mit, wenn du zustimmst", finderSoon: "„Coach finden“ (Premium) startet, sobald genug geprüfte Coaches dabei sind|Einkaufsliste mit Meal-Prep-Mengen aus deinem Plan oder Tagebuch (ab Plus)" },
         privacy: { title: "Datenschutz und Sicherheit", items: "Mandantentrennung auf Datenbankebene|Anmeldung mit Face ID oder Fingerabdruck (Passkeys)|Zwei-Faktor-Anmeldung, private Dateiablage, kurze Download-Links|Datenexport und Löschanträge|Keine Gesundheitsdaten in Zahlungsdiensten, E-Mail-Betreffs oder Push-Nachrichten" },
       },
       inProgress: "In Arbeit: Online-Zahlung über das eigene Stripe-Konto des Coaches für Pakete und bezahlte Termine (nach rechtlicher Prüfung), Kalender-Synchronisierung mit Google und Outlook.",
+      chatReplyItem: "KI-Antwortvorschläge im Chat in deinem eigenen Stil: drei Vorschläge, gelernt aus deinen Nachrichten und Textbausteinen, gesendet wird nur per Klick (mit Einwilligung des Kunden)",
       cycleItem: "Zyklusbasiertes Training: Kundinnen lassen Intensität und Kalorien freiwillig an ihre Zyklusphase anpassen, Coaches sehen die Phase nur mit Freigabe",
       cycleItemSelf: "Zyklusbasiertes Training: Phase, Trainingsvorschlag und Kalorienzuschlag in der Lutealphase (freiwillig, privat)",
     },
@@ -3171,7 +3184,7 @@ export const de = {
       plans: {
         starter: "Kundenverwaltung, Trainingsplanung, Workout-Tracking, Check-ins, Fortschritt und Nachrichten.",
         professional: "Alles aus Starter plus Ernährung, Vorlagen-Bibliothek, Automatisierungen, PDF-Berichte, Terminbuchung, CRM und Statistiken.",
-        business: "Alles aus Professional plus Teamverwaltung, eigenes Branding im Portal, Finanzübersichten, Zahlungsintegration und individuelle Automatisierungen.",
+        business: "Alles aus Professional plus Teamverwaltung, eigenes Branding in der Kunden-App (Logo, Farbe, App-Name, eigene Domain), Finanzübersichten, Zahlungsintegration und individuelle Automatisierungen.",
         enterprise: "Alles aus Business plus Integrationen wie API und Webhooks. Plätze, Speicher und Konditionen werden im Angebot vereinbart.",
       },
       included: "enthalten", notIncluded: "nicht enthalten",
@@ -3422,7 +3435,11 @@ export const de = {
       challenges: { title: "Team-Challenges mit Live-Rangliste", text: "Schritte, Trainings, Laufkilometer oder Serien: Kunden treten allein oder in Teams an. Die Rangliste aktualisiert sich live, wer möchte, blendet sich für andere aus." },
       loyalty: { title: "Kunden binden", text: "Erfolgsgeschichten für deine Website, Geburtstags- und Jubiläumsgrüße automatisch und die tägliche Tagesform deiner Kunden auf einen Blick." },
       revenue: { title: "Umsatz-Cockpit mit Prognose", text: "Monatsumsatz, wiederkehrender Umsatz und eine Prognose für 3 Monate aus deinen Verträgen. Dazu konkrete Hinweise: wer bald ausläuft, wer gekündigt hat und wer für ein Upgrade passt." },
+      socialPost: { title: "Erfolgsgeschichten für Instagram", text: "Mit Einwilligung deines Kunden entsteht aus Vorher/Nachher, Gewichtsverlauf und Bestwerten ein fertiger Beitrag, eine Story oder ein Reel in deinem Branding. Der Kunde bestimmt, was gezeigt wird." },
+      aiPlan: { title: "KI-Planentwurf aus der Anamnese", text: "Ein Klick, und die KI entwirft aus Fragebogen, Zielen und Verletzungen einen kompletten Trainings- und Ernährungsplan. Du prüfst, passt an und gibst frei." },
+      appBranding: { title: "Deine eigene Kunden-App", text: "Dein Logo, deine Farbe, dein App-Name und dein Icon auf dem Startbildschirm deiner Kunden. Auf Wunsch unter deiner eigenen Domain. Im Business-Tarif." },
       churnRadar: { title: "Abbruch-Radar", text: "Erkennt früh, welche Kunden abspringen könnten: weniger Logins, ausgelassene Check-ins, sinkende Stimmung. Mit Gründen und einem fertigen Nachrichtenvorschlag." },
+      chatReply: { title: "KI-Antworten in deinem Stil", text: "Die KI lernt deinen Ton aus deinen bisherigen Nachrichten und schlägt im Chat drei passende Antworten vor. Du wählst, passt an und sendest selbst – nichts geht automatisch raus." },
       menu: { title: "Übersichtliches Menü mit Erklärungen", text: "Die wichtigsten Punkte immer oben, der Rest in aufklappbaren Gruppen. Ein „?“ neben jedem Punkt erklärt kurz, wofür er da ist." },
     },
     featuresPaths: { label: "Funktionen für", coach: "Für Coaches", selbst: "Für Selbst-Tracker" },
@@ -3465,7 +3482,9 @@ export const de = {
   },
   pageTitles: {
     revenueCockpit: "Umsatz-Cockpit",
+    appBranding: "Kunden-App-Branding",
     formCheck: "KI-Formcheck",
+    aiPlan: "KI-Planentwurf",
     intervalTimer: "Intervall-Timer",
     broadcasts: "Rundnachrichten",
     mealPhotos: "Mahlzeitenfotos",
@@ -3587,6 +3606,7 @@ export const de = {
     shareProgress: "Fortschritt teilen",
     yearReview: "Jahresrückblick",
     testimonial: "Erfolgsgeschichte",
+    socialPost: "Erfolgspost",
     cancelSubscription: "Abo kündigen",
     editForm: "Formular bearbeiten",
     nutritionPlan: "Ernährungsplan",

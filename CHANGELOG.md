@@ -11,6 +11,42 @@
 - Keine Migration (liest Verträge, Zahlungen, Pakete und Abbruch-Radar per RLS); `formatMoney` nimmt optionale Format-Optionen
 - Startseite, /funktionen (Geschäft + Video), /preise (Funktion „finance“ jetzt als Umsatz-Cockpit beschrieben), Hilfe-Artikel „Umsatz-Cockpit mit Prognose“, Neuerungen, Funktionsvideo coach-revenue de/en/tr
 
+## [Unreleased] – Erfolgspost für Social Media (2026-12-16)
+
+### Neu
+- Erfolgspost (`/app/kunden/[id]/erfolgspost`): Coach erstellt aus der Erfolgsgeschichte eines Kunden ein Instagram-Karussell (4:5), Story (9:16) und ein Reel (MP4/WebM im Browser per Canvas + MediaRecorder, ca. 2,8 s je Folie, ohne Ton) im eigenen Branding (Website-Logo + Akzentfarbe); Folien Titel, Vorher/Nachher, Zahlen, Gewichtsverlauf, Zitat; Sprache de/en/tr wählbar; Textvorschlag mit Hashtags
+- Bild-Route `/app/kunden/[id]/erfolgspost/bild` (next/og, Werte serverseitig, URL nur Auswahl, `no-store`, Rate-Limit); Fotos nur mit Einzel-Veröffentlichungserlaubnis (`progress_photos.publication_consent_at`), Gewicht nicht bei `hide_body_weight`; „Erstellt mit A-I-1“ nur ohne Tarif-Funktion `branding`
+- Kundenseite `/kunde/erfolgspost`: Kunde wählt Fotos, Gewichtsverlauf, Kraft-Bestwerte, Trainingszahlen, eigenes Zitat und Namensanzeige, ausdrückliche Einwilligung (Gesundheitsdaten genannt), Widerruf löscht und benachrichtigt den Coach; Hinweis auf der Startseite bei offener Anfrage
+- Migration `20261216007100_social_success_posts`: Tabelle `client_social_consents` (RLS, Schreiben nur per RPC), RPCs `request_social_consent`, `grant_social_consent`, `withdraw_social_consent`, Benachrichtigungen `social_post.*`; RLS- und Unit-Tests
+- Startseite, /funktionen, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideo coach-socialPost de/en/tr
+
+## [Unreleased] – KI-Planentwurf aus der Anamnese (2026-12-16)
+
+### Neu
+- Coach-Seite `/app/kunden/[id]/ki-plan` (Button „KI-Planentwurf“ in der Kundenakte): Claude Sonnet 5.5 (`AI_PLAN_MODEL`) entwirft aus Anamnesebogen, Zielen, Einschränkungen, Alter, Gewicht und Größe einen Trainingsplan (Tage, Übungen per Slug der globalen Bibliothek, Wochen-Progression inkl. Entlastung) und/oder Ernährungsplan (Tagestypen, Mahlzeiten mit BLS-Codes der kuratierten Grunddatenbank); Nährwerte und Skalierung auf das Kalorienziel rechnet die App (`src/lib/ai/plan-prompt.ts`)
+- Prüfschritt mit Begründung, Prüfpunkten und Hinweis bei medizinischen Angaben; Übernahme als unveröffentlichte, kundenbezogene Entwürfe in die normalen Plan-Editoren (`saveAiPlanAction`), nichts wird vorher gespeichert
+- Gates (Standard AUS): `ANTHROPIC_API_KEY`, Schalter `module.ai_plan_draft`, Tariffunktion `ai_plan_draft`, kein Testzeitraum, Aktivierung der Organisation (`organization_ai_settings.plan_draft_enabled`), Einwilligung des Kunden (`ai_plan_draft`), KI-Kontingent (`ai_consume_quota`, Funktion `plan_draft`); Pseudonymisierung, Medikamenten-/Substanzangaben werden nie übertragen
+- Migration `20261216007300_ai_plan_draft`; Einwilligungskarte für Kunden in den Einstellungen und Hinweis nach dem Anamnesebogen; Unit-Tests, RLS-Tests
+- Startseite, /funktionen, /preise (Funktionsname, sichtbar sobald ein Tarif sie enthält), Hilfe-Artikel „KI-Planentwurf“, Neuerungen, Funktionsvideo coach-aiPlan de/en/tr
+
+## [Unreleased] – KI-Antwortvorschläge im Coach-Chat (2026-12-16)
+
+### Neu
+- Im Direktchat mit einem Kunden (`/app/nachrichten/<id>`) erzeugt der Knopf „Antwort vorschlagen (KI)“ drei Vorschläge (kurz, ausführlich, Rückfrage) im Stil des Coaches; „Übernehmen“ setzt den Text nur ins Eingabefeld, gesendet wird ausschließlich per Klick
+- Stil aus eigenen Textbausteinen, persönlichen Stil-Hinweisen (`coach_reply_styles`) und den eigenen Nachrichten aus Chats mit einwilligenden Kunden (max. 30 Beispiele, ohne medizinische/Substanz-Themen); Verlauf max. 20 Nachrichten, nur Text, Anhänge nur als Art; Namen/Kontaktdaten pseudonymisiert und lokal zurückübersetzt; Claude Sonnet 5.5 (`AI_CHAT_MODEL`), strukturierte Ausgabe, serverseitiger Fallback
+- Schranken: `ANTHROPIC_API_KEY`, Schalter `module.ai_chat_reply` (aus), Tariffunktion `ai_chat_reply` (in keinem Tarif), kein Testzeitraum, Aktivierung durch die Organisation (Chat-Einstellungen, `organization_ai_settings.chat_replies_enabled`), Einwilligung je Kunde (`ai_chat_reply`), KI-Kontingent des Tarifs (`ai_consume_quota`, Funktion `message_draft`), 10/Minute je Person
+- Migration `20261216006200_chat_reply_ai`: RPCs `chat_reply_status`, `my_chat_reply_consent_offer`, `chat_reply_consented_clients`, `chat_reply_advertised` (anon); RLS-, Unit- und E2E-Tests (gegen lokalen KI-Ersatz)
+- Datenschutz §6e + §12, AVV §6/§7/§8 (de/en/tr); Startseite, /funktionen und Neuerungen zeigen die Funktion erst, wenn Schalter an und ein buchbarer Tarif sie enthält; Hilfe-Artikel, Funktionsvideo coach-chatReply de/en/tr
+
+## [Unreleased] – Kunden-App im eigenen Branding (2026-12-16)
+
+### Neu
+- Neue Seite „App-Branding“ (`/app/branding`, Business-Funktion `branding`, Menügruppe Vertrieb & Finanzen): App-Name, Akzentfarbe, Logo (gemeinsam mit der Coach-Website) und App-Icon (PNG 180/192/512 + maskable, per sharp erzeugt) mit Vorschau
+- Kunden-App zeigt bei aktiver Funktion Logo bzw. App-Namen des Coaches statt des Produktlogos; Tab-Titel, Apple-Touch-Icon und eigenes Web-App-Manifest (`/api/app-branding/<org>/manifest`) im Coach-Branding; „Powered by“ bleibt klein sichtbar
+- Eigene Domain je Coach: Eintrag, DNS-Anleitung, Prüfung und Anlage im Vercel-Projekt per REST-API (`VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID`); Proxy erkennt Coach-Domains (RPC `app_branding_for_host`, 60 s Cache), leitet `/` auf `/kunde` und Coach-/Marketingseiten auf die Plattform-Domain um; Anmeldung dort im Coach-Branding ohne Passkey/Google/Apple/Registrierung. Globaler Schalter `module.custom_domains` (Standard aus)
+- Migration `20261216007700_client_app_branding`: Spalten `app_name`, `app_icon_path`, `custom_domain` (eindeutig, Plattform-Domains ausgeschlossen), `custom_domain_verified_at` (geschützt, Reset bei Domainwechsel), PNG im Bucket `site-assets`, RPCs `app_branding`, `app_branding_for_host` (anon), `custom_domains_enabled`; RLS- und Unit-Tests
+- Startseite, /funktionen, /preise-Texte, Hilfe-Artikel „Kunden-App im eigenen Branding“, Neuerungen, Funktionsvideo coach-appBranding de/en/tr
+
 ## [Unreleased] – Abbruch-Radar für Coaches (2026-12-16)
 
 ### Neu

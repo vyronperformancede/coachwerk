@@ -9,9 +9,13 @@ import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
 import { seedRevenue } from "../help/revenue-demo.mjs";
+import { prepareAiPlan } from "../help/ai-plan-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
+import { seedSocialPost } from "../help/social-post-demo.mjs";
+import { prepareChatReply } from "../help/chat-reply-demo.mjs";
+import { clearAppBranding, resetAppBrandingFields, seedAppBranding } from "../help/app-branding-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -86,6 +90,40 @@ async function prepareRevenue(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   await seedRevenue(sb, { org: cfg.demoOrg });
+}
+
+/** Erfolgspost: Freigabe von Lena mit fiktiven Vorher/Nachher-Bildern und Zitat in der Aufnahmesprache (lokal). */
+async function prepareSocialPost(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await seedSocialPost(sb, { org: cfg.demoOrg, locale });
+}
+
+/** KI-Planentwurf: Freischaltung, Anamnese und Einwilligung für Lena; Entwurf kommt vom lokalen KI-Ersatz (fake-anthropic). */
+async function prepareAiPlanClip(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await prepareAiPlan(sb, { demoOrg: cfg.demoOrg, locale });
+}
+
+/** KI-Antwortvorschläge: Lenas Chat in der Aufnahmesprache, Funktion freigeschaltet (Vorschläge vom lokalen KI-Ersatz). */
+async function startChatReply(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  return `/app/nachrichten/${await prepareChatReply(sb, { org: cfg.demoOrg, locale })}`;
+}
+
+/** Coach-Branding: Logo, Icon und Domain (wartet auf DNS) vorbereiten; Name und Farbe trägt der Clip selbst ein. */
+const brandingAdmin = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+async function prepareAppBranding() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = brandingAdmin();
+  await seedAppBranding(sb, { org: cfg.demoOrg });
+  await resetAppBrandingFields(sb, cfg.demoOrg);
+}
+async function cleanupAppBranding() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  await clearAppBranding(brandingAdmin(), cfg.demoOrg);
 }
 
 /** Zyklusbasiertes Training: Zyklusdaten mit Anpassung für Jana (selbst) und Lena (Freigabe an den Demo-Coach), lokal. */
@@ -583,6 +621,37 @@ export const CLIPS = [
     { scroll: 520, ms: 2200 }, { wait: 1500 },
   ] },
   // Abbruch-Radar: Dashboard-Kachel, Gründe je Kunde, Nachrichtenvorschlag senden, Bewertung erklärt
+  // Erfolgspost: aus der Kundenakte zum Generator, Folien ansehen, auf Story umschalten, Reel erstellen, Textvorschlag
+  { id: "coach-socialPost", feature: "socialPost", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareSocialPost, steps: [
+    { wait: 500 },
+    { scrollTo: '[data-testid="client-social-post"]', ms: 1800 }, { wait: 900 },
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: '[data-testid="client-social-post"] a' }, { wait: 1200 },
+    { scrollTo: '[data-testid="social-slides"]', ms: 2000 }, { wait: 2200 },
+    { hover: true, target: '[data-testid="social-slide-beforeAfter"]' }, { wait: 1200 },
+    { hover: true, target: '[data-testid="social-slide-curve"]' }, { wait: 1200 },
+    { hover: true, target: '[data-testid="social-format"]' },
+    { run: async (page) => { await page.getByTestId("social-format").selectOption("story"); await page.waitForTimeout(2500); } }, { wait: 1200 },
+    { scrollTo: '[data-testid="social-reel"]', ms: 1600 }, { wait: 400 },
+    { tap: true, target: '[data-testid="social-reel"]' }, { wait: 3800 },
+    { scrollTo: '[data-testid="social-caption"]', ms: 1800 }, { wait: 1200 },
+    { tap: true, target: '[data-testid="social-copy"]' }, { wait: 2200 },
+  ] },
+  // KI-Planentwurf: aus dem Kundenprofil öffnen, Hinweis tippen, Entwurf prüfen und als Plan-Entwurf übernehmen
+  { id: "coach-aiPlan", feature: "aiPlan", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareAiPlanClip, steps: [
+    { wait: 700 },
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href$="/ki-plan"]' }, { wait: 1200 },
+    { scrollTo: '[data-testid="ai-plan"]', ms: 1400 }, { wait: 500 },
+    { type: { de: "Fokus Po und Rücken", en: "Focus on glutes and back", tr: "Kalça ve sırta odak" }, target: '[data-testid="ai-plan"] textarea[name="note"]' }, { wait: 500 },
+    { tap: true, target: '[data-testid="ai-plan"] button[type="submit"]' }, { wait: 2600 },
+    { scrollTo: '[data-testid="ai-plan-draft"]', ms: 1800 }, { wait: 2000 },
+    { scrollTo: '[data-testid="ai-plan-training"]', ms: 1800 }, { wait: 1400 },
+    { scroll: 520, ms: 2200 }, { wait: 900 },
+    { scrollTo: '[data-testid="ai-plan-nutrition"]', ms: 1800 }, { wait: 1600 },
+    { scrollTo: '[data-testid="ai-plan-save"]', ms: 1600 }, { wait: 500 },
+    { tap: true, target: '[data-testid="ai-plan-save"]' }, { wait: 2200 },
+    { tap: true, nav: true, from: "/app/kunden/{client}/ki-plan", target: '[data-testid="ai-plan-saved"] a[href^="/app/training/"]' }, { wait: 1200 },
+    { scroll: 480, ms: 2200 }, { wait: 1200 },
+  ] },
   { id: "coach-churnRadar", feature: "churnRadar", as: "coach", device: "desktop", start: "/app", prepare: prepareChurnRadar, steps: [
     { wait: 600 },
     { scrollTo: '[data-testid="dashboard-radar"]', ms: 2200 }, { wait: 1800 },
@@ -604,6 +673,34 @@ export const CLIPS = [
     { hover: true, target: '[data-testid="revenue-hints"] > li[data-kind="atRisk"]' }, { wait: 1300 },
     { hover: true, target: '[data-testid="revenue-hints"] > li[data-kind="upgrade"]' }, { wait: 1300 },
     { tap: true, nav: true, from: "/app/umsatz", target: '[data-testid="revenue-hints"] > li[data-kind="upgrade"] a' }, { wait: 2800 },
+  ] },
+  // KI-Antworten im eigenen Stil: Vorschläge holen, einen übernehmen, anpassen, selbst senden
+  { id: "coach-chatReply", feature: "chatReply", as: "coach", device: "desktop", start: startChatReply, steps: [
+    { wait: 1200 },
+    { hover: true, target: '[data-testid="chat-reply-button"]' }, { wait: 500 },
+    { tap: true, target: '[data-testid="chat-reply-button"]' }, { wait: 2600 },
+    { hover: true, target: '[data-testid="chat-reply-suggestion"]:nth-child(1)' }, { wait: 1000 },
+    { hover: true, target: '[data-testid="chat-reply-suggestion"]:nth-child(2)' }, { wait: 1400 },
+    { tap: true, target: '[data-testid="chat-reply-suggestion"]:nth-child(2) button' }, { wait: 1600 },
+    // Text am Ende ergänzen (Cursor ans Ende, nicht in die Mitte klicken); Sprache aus <html lang>
+    { run: async (page) => {
+      const ta = page.locator('textarea[id^="composer-"]');
+      const lang = await page.evaluate(() => document.documentElement.lang.slice(0, 2));
+      await ta.evaluate((el) => { el.focus(); el.setSelectionRange(el.value.length, el.value.length); });
+      await ta.pressSequentially({ de: " Bis Donnerstag!", en: " See you Thursday!", tr: " Perşembe görüşürüz!" }[lang] ?? " Bis Donnerstag!", { delay: 110 });
+    } }, { wait: 900 },
+    { tap: true, target: 'textarea[id^="composer-"] ~ button' }, { wait: 2400 },
+  ] },
+  // Kunden-App-Branding: App-Name und Farbe eintragen, Vorschau aktualisiert sich, Logo/Icon, eigene Domain mit DNS-Eintrag
+  { id: "coach-appBranding", feature: "appBranding", as: "coach", device: "desktop", start: "/app/branding", prepare: prepareAppBranding, cleanup: cleanupAppBranding, steps: [
+    { wait: 900 },
+    { hover: true, target: '[data-testid="branding-preview"]' }, { wait: 1200 },
+    { type: "PEAK Coaching", target: 'input[name="app_name"]' }, { wait: 500 },
+    { type: "#FF6B35", target: 'input[name="accent_color"]' }, { wait: 500 },
+    { tap: true, target: 'form:has(input[name="app_name"]) button[type="submit"]' }, { wait: 2400 },
+    { hover: true, target: '[data-testid="branding-homescreen"]' }, { wait: 1800 },
+    { scrollTo: '[data-testid="branding-icon"]', ms: 1800 }, { wait: 1400 },
+    { scrollTo: '[data-testid="dns-records"]', ms: 1800 }, { wait: 2600 },
   ] },
   // Menü: Gruppen aufklappen, „?“ zeigt die Kurzerklärung, Reihenfolge in den Einstellungen
   { id: "coach-menu", feature: "menu", as: "coach", device: "desktop", start: "/app", steps: [

@@ -597,6 +597,22 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Andere sehen deinen Anzeigenamen nur, wenn du zustimmst.", "Gesundheitsdaten wie Gewicht teilt eine Challenge nie."],
     },
+    "erfolgspost-freigeben": {
+      title: "Erfolgspost freigeben",
+      summary: "Entscheide selbst, ob und was dein Coach von deinem Erfolg auf Social Media zeigen darf.",
+      steps: [
+        "Bittet dich dein Coach um die Freigabe, erscheint auf der Startseite ein Hinweis. Tippe auf „Ansehen“.",
+        "Wähle aus, was gezeigt werden darf: Vorher/Nachher-Fotos, Gewichtsverlauf, Kraft-Bestwerte und die Anzahl deiner Trainings.",
+        "Schreibe auf Wunsch ein kurzes Zitat in deinen Worten. Dein Coach kann es nicht ändern.",
+        "Wähle, wie dein Name erscheint: Vorname mit Initial, nur Vorname oder anonym.",
+        "Bestätige die Einwilligung und tippe auf „Freigeben“. Dein Coach wird benachrichtigt.",
+      ],
+      tips: [
+        "Fotos werden nur gezeigt, wenn du beim einzelnen Fortschrittsbild „Veröffentlichung erlauben“ gewählt hast.",
+        "Du kannst die Auswahl jederzeit ändern oder mit „Freigabe widerrufen“ zurückziehen. Dein Coach muss veröffentlichte Beiträge dann löschen.",
+        "Die Freigabe ist freiwillig und hat keinen Einfluss auf dein Coaching.",
+      ],
+    },
     "coach-bewerten": {
       title: "Coach bewerten",
       summary: "Hast du deinen Coach über „Coach finden“ gefunden, kannst du ihn bewerten.",
@@ -634,6 +650,44 @@ export const helpDe: HelpTexts = {
         "Den Text kannst du nicht ändern. So bleiben die Stimmen echt.",
         "Ändert der Kunde seinen Text, verschwindet er bis zur neuen Freigabe. Zieht er ihn zurück, wird er sofort gelöscht.",
         "Automatisch fragen: Nutze in „Automatisierungen“ die Aktion „Um Erfolgsgeschichte bitten“, zum Beispiel beim Coaching-Jubiläum.",
+      ],
+    },
+    "erfolgspost": {
+      title: "Erfolgspost für Instagram",
+      summary: "Aus der Erfolgsgeschichte eines Kunden wird mit seiner Einwilligung ein Beitrag, eine Story oder ein Reel in deinem Branding.",
+      steps: [
+        "Öffne die Kundenakte und tippe bei „Erfolgspost für Social Media“ auf „Erfolgspost erstellen“.",
+        "Ohne Freigabe tippst du auf „Um Freigabe bitten“. Der Kunde bekommt eine Benachrichtigung und wählt selbst, was gezeigt werden darf: Vorher/Nachher-Fotos, Gewichtsverlauf, Kraft-Bestwerte, Trainingszahlen und ein eigenes Zitat.",
+        "Sobald der Kunde freigegeben hat, wirst du benachrichtigt. Oben siehst du, welche Angaben freigegeben sind und wie sein Name erscheint.",
+        "Wähle Format (Beitrag 4:5 oder Story/Reel 9:16), Sprache, Zeitraum und bei Fotos das Vorher- und Nachher-Bild.",
+        "Die Folien erscheinen sofort als Vorschau: Titel, Vorher/Nachher, Zahlen, Verlauf und Zitat. Lade einzelne Folien oder alle als Karussell herunter.",
+        "„Reel erstellen“ setzt die Folien im Browser zu einem kurzen Video ohne Ton zusammen. Lade es herunter und füge auf Instagram Musik hinzu.",
+        "Kopiere den Textvorschlag mit „Text kopieren“ und passe ihn bei Bedarf an.",
+      ],
+      tips: [
+        "Logo und Akzentfarbe kommen aus deiner Coach-Website (Menü „Website“).",
+        "Fotos erscheinen nur, wenn der Kunde die Veröffentlichung beim einzelnen Bild erlaubt hat.",
+        "Widerruft der Kunde die Freigabe, bekommst du eine Benachrichtigung. Lösche dann die veröffentlichten Beiträge.",
+        "Die Bilder werden bei jedem Abruf neu erzeugt und nirgends gespeichert.",
+      ],
+    },
+    "kunden-app-branding": {
+      title: "Kunden-App im eigenen Branding",
+      summary: "Zeig deinen Kunden dein Logo, deine Farbe und deinen App-Namen statt {product}.",
+      steps: [
+        "Öffne „Vertrieb & Finanzen“ und dann „App-Branding“. Die Seite gibt es im Business-Tarif.",
+        "Trag einen App-Namen ein, zum Beispiel „Max Fit“. Er steht im Browser-Tab und unter dem Icon auf dem Startbildschirm.",
+        "Wähle deine Farbe als Hex-Wert, zum Beispiel #FF5500. Buttons, Links und Hervorhebungen erscheinen dann in dieser Farbe.",
+        "Lade dein Logo hoch. Es steht oben in der Kunden-App und auf deiner Website.",
+        "Lade ein quadratisches App-Icon hoch, mindestens 512 × 512 Pixel. Die App erzeugt alle Größen für iPhone und Android.",
+        "Rechts siehst du eine Vorschau der Kunden-App und des Icons auf dem Startbildschirm.",
+        "Eigene Domain: Trag zum Beispiel app.dein-coaching.de ein und lege bei deinem Domain-Anbieter den angezeigten DNS-Eintrag an. Tippe danach auf „Jetzt prüfen“.",
+        "Sobald die Domain aktiv ist, melden sich deine Kunden dort mit E-Mail und Passwort an und sehen nur dein Branding.",
+      ],
+      tips: [
+        "Kunden, die die App schon installiert haben, sehen ein neues Icon erst nach einer Neuinstallation.",
+        "Eine Subdomain wie app.dein-coaching.de ist einfacher als die Hauptdomain, weil deine Website dort weiterläuft.",
+        "Auf deiner Domain gibt es keine Anmeldung per Passkey, Google oder Apple. Diese bleiben unter {product}.",
       ],
     },
     "abbruch-radar": {
@@ -896,6 +950,24 @@ export const helpDe: HelpTexts = {
       tips: [
         "Speichere gute Pläne als Vorlage. Für jeden Kunden entsteht dann eine eigene Kopie.",
         "Änderungen werden als neue Version gespeichert. Der Kunde sieht sie erst nach dem Veröffentlichen.",
+      ],
+    },
+    "ki-planentwurf": {
+      title: "KI-Planentwurf aus der Anamnese",
+      summary: "Lass dir aus dem Anamnesebogen eines Kunden einen ersten Trainings- und Ernährungsplan entwerfen und passe ihn an.",
+      steps: [
+        "Einmalig: Aktiviere den KI-Planentwurf unter „Einstellungen“ und bestätige die Datenschutzhinweise.",
+        "Dein Kunde füllt den Anamnesebogen aus und willigt in seinen Einstellungen in den KI-Planentwurf ein. Ohne Einwilligung bleibt der Entwurf gesperrt.",
+        "Öffne die Kundenakte und tippe auf „KI-Planentwurf“. Oben siehst du, welche Angaben aus der Anamnese genutzt werden.",
+        "Wähle, ob Training, Ernährung oder beides entworfen werden soll, dazu Trainingstage, Dauer, Wochen und optional ein Kalorienziel und einen Hinweis an die KI.",
+        "Tippe auf „Entwurf erstellen“. Nach 20 bis 60 Sekunden siehst du Begründung, Prüfpunkte, Trainingstage mit Übungen und die Mahlzeiten mit Ziel- und Ist-Werten.",
+        "Wähle, welche Pläne du übernehmen willst, passe die Namen an und tippe auf „Als Entwurf übernehmen“.",
+        "Öffne den Plan im Editor, ändere, was du willst, veröffentliche ihn und weise ihn dem Kunden zu.",
+      ],
+      tips: [
+        "Die KI nutzt nur Übungen aus der Übungsbibliothek und Lebensmittel aus der Grunddatenbank. Die Nährwerte rechnet die App selbst, die Mengen sind schon auf das Kalorienziel abgestimmt.",
+        "Bei Verletzungen meidet die KI belastende Übungen und nennt, was du prüfen solltest. Angaben zu Medikamenten werden nie übertragen.",
+        "Namen und Kontaktdaten werden nicht übertragen. Bis zur Übernahme wird nichts gespeichert, jeder Entwurf zählt als eine Anfrage in deinem KI-Kontingent.",
       ],
     },
     "vorlagen-bibliothek": {
@@ -1171,6 +1243,23 @@ export const helpDe: HelpTexts = {
         "Sende Text, Bilder, Videos, PDFs oder Sprachnachrichten.",
         "Verknüpfe eine Nachricht mit einem Plan oder Check-in, damit der Kunde direkt dorthin kommt.",
         "Unter „Einstellungen & Bausteine“ speicherst du Texte, die du oft schreibst.",
+      ],
+    },
+    "ki-antworten-chat": {
+      title: "KI-Antworten in deinem Stil",
+      summary: "Im Chat mit einem Kunden schlägt dir die KI drei Antworten in deinem Ton vor. Du wählst, passt an und sendest selbst.",
+      steps: [
+        "Öffne „Nachrichten“ und dann „Einstellungen & Bausteine“. Schalte unter „KI-Antwortvorschläge im Chat“ die Funktion ein (Inhaber oder Admin).",
+        "Schreib optional deine Stil-Hinweise, zum Beispiel „Ich duze, schreibe kurz, Emojis selten“. Deine Textbausteine helfen der KI ebenfalls.",
+        "Dein Kunde willigt einmal in seiner App unter „Einstellungen“ ein. Ohne Einwilligung zeigt der Knopf nur einen Hinweis.",
+        "Öffne den Chat mit dem Kunden und tippe auf das Funkeln-Symbol neben dem Eingabefeld.",
+        "Du bekommst drei Vorschläge: kurz, ausführlich und mit Rückfrage. Tippe bei einem auf „Übernehmen“.",
+        "Der Text steht jetzt im Eingabefeld. Ändere ihn, wie du willst, und sende ihn wie gewohnt.",
+      ],
+      tips: [
+        "Nichts wird automatisch gesendet. Die KI kennt nur den Chatverlauf, also ergänze Termine oder Zahlen selbst.",
+        "Geht es um Medikamente, Diagnosen oder Substanzen, gibt es bewusst keine Vorschläge.",
+        "Je mehr du selbst schreibst, desto besser trifft die KI deinen Ton. Jeder Vorschlag zählt einmal zum KI-Kontingent deines Tarifs.",
       ],
     },
     "rundnachrichten": {

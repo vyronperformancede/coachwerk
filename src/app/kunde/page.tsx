@@ -28,9 +28,16 @@ import { Alert, EmptyState } from "@/components/ui/feedback";
 import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { ClientTaskList } from "./task-list";
 import { pageMetadata } from "@/lib/page-meta";
+import { loadAppBranding } from "@/server/app-branding";
 import { DailyCheckCard } from "@/components/loyalty/daily-check-card";
 
-export const generateMetadata = () => pageMetadata("home");
+// Startseite liegt im selben Segment wie das Layout: dessen Titelvorlage (Coach-Branding) greift hier nicht, daher direkt
+export async function generateMetadata() {
+  const meta = await pageMetadata("home");
+  const m = await getActiveMembership("client").catch(() => null);
+  const b = m && m.kind !== "personal" ? await loadAppBranding(m.organizationId) : null;
+  return b ? { ...meta, title: { absolute: `${String(meta.title)} · ${b.appName}` } } : meta;
+}
 
 const shift = (iso: string, days: number) => {
   const d = new Date(`${iso}T00:00:00Z`);
@@ -51,6 +58,7 @@ export default async function ClientHome() {
   const today = isoDateInTz(new Date(requestTime()), tz);
   const features = await loadOrgFeatures(membership.organizationId);
   const { data: testimonial } = membership.kind === "personal" ? { data: null } : await supabase.from("client_testimonials").select("status").eq("client_id", me.id).maybeSingle();
+  const { data: socialConsent } = membership.kind === "personal" ? { data: null } : await supabase.from("client_social_consents").select("status").eq("client_id", me.id).maybeSingle();
 
   const [
     { data: tasks }, { data: notes }, { data: openCheckins }, { data: pendingContract }, { data: schedules },
@@ -154,6 +162,12 @@ export default async function ClientHome() {
         <Link href="/kunde/erfolgsgeschichte" className="flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="testimonial-banner">
           <span>{t("loyalty.testimonials.banner")}</span>
           <span className="shrink-0 text-gold">{t("loyalty.testimonials.bannerCta")}</span>
+        </Link>
+      )}
+      {socialConsent?.status === "requested" && (
+        <Link href="/kunde/erfolgspost" className="flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="social-consent-banner">
+          <span>{t("socialPost.client.banner")}</span>
+          <span className="shrink-0 text-gold">{t("socialPost.client.bannerCta")}</span>
         </Link>
       )}
       {isReviewSeason(today) && (

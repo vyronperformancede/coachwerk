@@ -593,6 +593,22 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["Others only see your display name if you agree.", "A challenge never shares health data such as weight."],
     },
+    "erfolgspost-freigeben": {
+      title: "Approve a success post",
+      summary: "Decide for yourself whether and what your coach may show of your success on social media.",
+      steps: [
+        "When your coach asks for your consent, a notice appears on your home screen. Tap \"View\".",
+        "Choose what may be shown: before/after photos, weight curve, strength records and the number of your workouts.",
+        "If you like, write a short quote in your own words. Your coach can't change it.",
+        "Choose how your name appears: first name with initial, first name only or anonymous.",
+        "Confirm your consent and tap \"Approve\". Your coach will be notified.",
+      ],
+      tips: [
+        "Photos are only shown if you chose \"Allow publication\" for the individual progress photo.",
+        "You can change your selection at any time or withdraw it with \"Withdraw consent\". Your coach must then delete published posts.",
+        "Consent is voluntary and has no effect on your coaching.",
+      ],
+    },
     "coach-bewerten": {
       title: "Review your coach",
       summary: "If you found your coach through “Find a coach”, you can review them.",
@@ -630,6 +646,44 @@ export const helpEn: HelpTexts = {
         "You can't edit the text. That keeps the voices genuine.",
         "If the client changes their text, it disappears until you approve it again. If they withdraw it, it is deleted immediately.",
         "Ask automatically: use the “Ask for a success story” action in “Automations”, for example on the coaching anniversary.",
+      ],
+    },
+    "erfolgspost": {
+      title: "Success post for Instagram",
+      summary: "With your client's consent, their success story becomes a post, story or reel in your branding.",
+      steps: [
+        "Open the client profile and tap \"Create success post\" under \"Success post for social media\".",
+        "Without consent, tap \"Ask for consent\". The client gets a notification and decides what may be shown: before/after photos, weight curve, strength records, training numbers and an own quote.",
+        "As soon as the client approves, you get a notification. At the top you can see which details are approved and how the name appears.",
+        "Choose the format (feed post 4:5 or story/reel 9:16), language, period and, for photos, the before and after picture.",
+        "The slides appear as a preview right away: title, before/after, numbers, curve and quote. Download single slides or all of them as a carousel.",
+        "\"Create reel\" puts the slides together in your browser as a short silent video. Download it and add music on Instagram.",
+        "Copy the suggested caption with \"Copy text\" and adjust it if needed.",
+      ],
+      tips: [
+        "Logo and accent colour come from your coach website (menu \"Website\").",
+        "Photos only appear if the client allowed publication for that individual picture.",
+        "If the client withdraws consent, you get a notification. Then delete the published posts.",
+        "The images are generated anew each time and are not stored anywhere.",
+      ],
+    },
+    "kunden-app-branding": {
+      title: "Client app in your own branding",
+      summary: "Show your clients your logo, your colour and your app name instead of {product}.",
+      steps: [
+        "Open “Sales & finance” and then “App branding”. The page is part of the Business plan.",
+        "Enter an app name, for example “Max Fit”. It appears in the browser tab and under the icon on the home screen.",
+        "Pick your colour as a hex value, for example #FF5500. Buttons, links and highlights then use this colour.",
+        "Upload your logo. It appears at the top of the client app and on your website.",
+        "Upload a square app icon of at least 512 × 512 pixels. The app creates every size for iPhone and Android.",
+        "On the right you see a preview of the client app and of the icon on the home screen.",
+        "Custom domain: enter for example app.your-coaching.com and add the DNS record shown at your domain provider. Then tap “Check now”.",
+        "Once the domain is active, your clients sign in there with email and password and only see your branding.",
+      ],
+      tips: [
+        "Clients who already installed the app see a new icon only after reinstalling.",
+        "A subdomain like app.your-coaching.com is easier than your main domain because your website keeps running there.",
+        "Passkey, Google and Apple sign-in are not available on your domain. They stay on {product}.",
       ],
     },
     "abbruch-radar": {
@@ -891,6 +945,24 @@ export const helpEn: HelpTexts = {
       tips: [
         "Save good plans as a template. Each client then gets their own copy.",
         "Changes are saved as a new version. The client sees them only after you publish.",
+      ],
+    },
+    "ki-planentwurf": {
+      title: "AI plan draft from the intake form",
+      summary: "Have a first training and nutrition plan drafted from a client's intake form and adjust it.",
+      steps: [
+        "Once: activate the AI plan draft under “Settings” and confirm the privacy notes.",
+        "Your client fills in the intake form and consents to the AI plan draft in their settings. Without consent the draft stays locked.",
+        "Open the client profile and tap “AI plan draft”. At the top you see which intake answers are used.",
+        "Choose whether training, nutrition or both should be drafted, plus training days, duration, weeks and optionally a calorie target and a note to the AI.",
+        "Tap “Create draft”. After 20 to 60 seconds you see the rationale, points to check, training days with exercises and the meals with target and actual values.",
+        "Choose which plans to adopt, adjust the names and tap “Adopt as draft”.",
+        "Open the plan in the editor, change whatever you like, publish it and assign it to the client.",
+      ],
+      tips: [
+        "The AI only uses exercises from the exercise library and foods from the base database. The app calculates the nutrition values itself, and amounts are already matched to the calorie target.",
+        "For injuries the AI avoids stressful exercises and lists what you should check. Medication details are never sent.",
+        "Names and contact details are not sent. Nothing is stored until you adopt the draft, and each draft counts as one request in your AI quota.",
       ],
     },
     "vorlagen-bibliothek": {
@@ -1166,6 +1238,23 @@ export const helpEn: HelpTexts = {
         "Send text, pictures, videos, PDFs or voice messages.",
         "Link a message to a plan or check-in so the client gets there directly.",
         "Under “Settings & snippets” you save texts you write often.",
+      ],
+    },
+    "ki-antworten-chat": {
+      title: "AI replies in your style",
+      summary: "In a chat with a client, the AI suggests three replies in your tone. You pick, adjust and send them yourself.",
+      steps: [
+        "Open “Messages” and then “Settings & snippets”. Turn on the feature under “AI reply suggestions in chat” (owner or admin).",
+        "Optionally write your style notes, for example “casual, short, few emojis”. Your snippets also help the AI.",
+        "Your client consents once in their app under “Settings”. Without consent the button only shows a note.",
+        "Open the chat with the client and tap the sparkle icon next to the input field.",
+        "You get three suggestions: short, detailed and with a follow-up question. Tap “Use” on one of them.",
+        "The text is now in the input field. Change it as you like and send it as usual.",
+      ],
+      tips: [
+        "Nothing is sent automatically. The AI only knows the chat history, so add appointments or numbers yourself.",
+        "If the conversation is about medication, diagnoses or substances, there are deliberately no suggestions.",
+        "The more you write yourself, the better the AI matches your tone. Each suggestion counts once against your plan's AI quota.",
       ],
     },
     "rundnachrichten": {

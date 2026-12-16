@@ -1191,6 +1191,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_social_consents": {
+                  Row: {
+                    "allow_photos": boolean,"allow_strength": boolean,"allow_training": boolean,"allow_weight": boolean,"client_id": string,"consent_at": string | null,"created_at": string,"display_name": string | null,"id": string,"name_mode": string | null,"organization_id": string,"quote": string | null,"requested_at": string | null,"requested_by": string | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "allow_photos"?: boolean,"allow_strength"?: boolean,"allow_training"?: boolean,"allow_weight"?: boolean,"client_id": string,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"name_mode"?: string | null,"organization_id": string,"quote"?: string | null,"requested_at"?: string | null,"requested_by"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "allow_photos"?: boolean,"allow_strength"?: boolean,"allow_training"?: boolean,"allow_weight"?: boolean,"client_id"?: string,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"name_mode"?: string | null,"organization_id"?: string,"quote"?: string | null,"requested_at"?: string | null,"requested_by"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_social_consents_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_social_consents_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_status_events": {
                   Row: {
                     "changed_at": string,"client_id": string,"from_status": Database["public"]['Enums']["client_status"] | null,"id": number,"organization_id": string,"to_status": Database["public"]['Enums']["client_status"]
@@ -1329,6 +1355,26 @@ isOneToOne: false
       foreignKeyName: "coach_listings_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"coach_reply_styles": {
+                  Row: {
+                    "notes": string,"organization_id": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "notes"?: string,"organization_id": string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "notes"?: string,"organization_id"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "coach_reply_styles_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
       referencedRelation: "organizations"
       referencedColumns: ["id"]
     }
@@ -3815,14 +3861,14 @@ isOneToOne: false
                   ]
                 },"organization_ai_settings": {
                   Row: {
-                    "changed_at": string,"changed_by": string | null,"dictation_mode": string,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"terms_version": number
+                    "changed_at": string,"changed_by": string | null,"chat_replies_enabled": boolean,"dictation_mode": string,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"plan_draft_enabled": boolean,"terms_version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "changed_at"?: string,"changed_by"?: string | null,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"plan_draft_enabled"?: boolean,"terms_version"?: number
                   }
                   Update: {
-                    "changed_at"?: string,"changed_by"?: string | null,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"plan_draft_enabled"?: boolean,"terms_version"?: number
                   }
                   Relationships: [
                     {
@@ -3907,14 +3953,14 @@ isOneToOne: false
                   ]
                 },"organizations": {
                   Row: {
-                    "accent_color": string | null,"address_line1": string | null,"city": string | null,"country": string | null,"created_at": string,"created_by": string | null,"currency": string,"focus_areas": (string)[],"id": string,"is_demo": boolean,"kind": string,"legal_name": string | null,"locale": string,"logo_path": string | null,"name": string,"onboarding_completed_at": string | null,"onboarding_progress": NonNullable<Json>,"postal_code": string | null,"slug": string,"status": Database["public"]['Enums']["org_status"],"timezone": string,"updated_at": string,"vat_id": string | null
+                    "accent_color": string | null,"address_line1": string | null,"app_icon_path": string | null,"app_name": string | null,"city": string | null,"country": string | null,"created_at": string,"created_by": string | null,"currency": string,"custom_domain": string | null,"custom_domain_verified_at": string | null,"focus_areas": (string)[],"id": string,"is_demo": boolean,"kind": string,"legal_name": string | null,"locale": string,"logo_path": string | null,"name": string,"onboarding_completed_at": string | null,"onboarding_progress": NonNullable<Json>,"postal_code": string | null,"slug": string,"status": Database["public"]['Enums']["org_status"],"timezone": string,"updated_at": string,"vat_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "accent_color"?: string | null,"address_line1"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"kind"?: string,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name": string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug": string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
+                    "accent_color"?: string | null,"address_line1"?: string | null,"app_icon_path"?: string | null,"app_name"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"custom_domain"?: string | null,"custom_domain_verified_at"?: string | null,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"kind"?: string,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name": string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug": string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
                   }
                   Update: {
-                    "accent_color"?: string | null,"address_line1"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"kind"?: string,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name"?: string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug"?: string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
+                    "accent_color"?: string | null,"address_line1"?: string | null,"app_icon_path"?: string | null,"app_name"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"custom_domain"?: string | null,"custom_domain_verified_at"?: string | null,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"kind"?: string,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name"?: string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug"?: string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
                   }
                   Relationships: [
                     
@@ -5555,6 +5601,12 @@ isOneToOne: false
 "ai_consume_quota":
 { Args: { "p_feature": string,"p_org": string }; Returns: boolean
                            },
+"ai_plan_draft_consume":
+{ Args: { "p_client": string }; Returns: string
+                           },
+"ai_plan_draft_status":
+{ Args: { "p_client": string }; Returns: Json
+                           },
 "api_authenticate":
 { Args: { "p_hash": string }; Returns: {
               "allowed": boolean,"hits": number,"key_id": string,"mode": string,"organization_id": string,"rate_limit": number,"reason": string,"scopes": (string)[]
@@ -5562,6 +5614,12 @@ isOneToOne: false
                            },
 "api_can_activate_client":
 { Args: { "p_org": string }; Returns: boolean
+                           },
+"app_branding":
+{ Args: { "p_org": string }; Returns: Json
+                           },
+"app_branding_for_host":
+{ Args: { "p_host": string }; Returns: Json
                            },
 "audit_client_export":
 { Args: { "p_client": string }; Returns: undefined
@@ -5618,6 +5676,15 @@ isOneToOne: false
 { Args: { "p_challenge": string }; Returns: {
               "color": string,"is_mine": boolean,"members": number,"name": string,"rank": number,"team_id": string,"value": number
             }[]
+                           },
+"chat_reply_advertised":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"chat_reply_consented_clients":
+{ Args: { "p_clients": (string)[] }; Returns: string[]
+                           },
+"chat_reply_status":
+{ Args: { "p_org": string }; Returns: string
                            },
 "checkout_price":
 { Args: { "p_interval": Database["public"]['Enums']["plan_interval"],"p_org": string,"p_plan": string }; Returns: {
@@ -5765,6 +5832,9 @@ isOneToOne: false
 "create_workout_program":
 { Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
                            },
+"custom_domains_enabled":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "cycle_module_enabled":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -5833,6 +5903,9 @@ isOneToOne: false
 "generate_report_drafts":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"grant_social_consent":
+{ Args: { "p_client": string,"p_consent": boolean,"p_name_mode": string,"p_photos": boolean,"p_quote": string,"p_strength": boolean,"p_training": boolean,"p_weight": boolean }; Returns: undefined
+                           },
 "group_member_count":
 { Args: { "p_group": string }; Returns: number
                            },
@@ -5893,6 +5966,12 @@ isOneToOne: false
                            },
 "my_account_locked":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"my_ai_plan_draft_offered":
+{ Args: { "p_org": string }; Returns: boolean
+                           },
+"my_chat_reply_consent_offer":
+{ Args: { "p_org": string }; Returns: Json
                            },
 "my_coach_request":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -6084,6 +6163,9 @@ isOneToOne: false
 "request_course_purchase":
 { Args: { "p_course": string }; Returns: string
                            },
+"request_social_consent":
+{ Args: { "p_client": string }; Returns: string
+                           },
 "request_testimonial":
 { Args: { "p_client": string }; Returns: string
                            },
@@ -6194,6 +6276,9 @@ isOneToOne: false
                            },
 "withdraw_contract":
 { Args: { "p_contract": string }; Returns: undefined
+                           },
+"withdraw_social_consent":
+{ Args: { "p_client": string }; Returns: undefined
                            },
 "withdraw_testimonial":
 { Args: { "p_client": string }; Returns: undefined

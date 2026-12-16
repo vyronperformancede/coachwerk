@@ -13,9 +13,14 @@ import { createClient } from "@/lib/supabase/server";
 import { loadOrgFeatures } from "@/server/billing";
 import { aiStatus } from "@/server/ai";
 import { AiConsentForm } from "@/components/ai/ai-settings-forms";
+import { AiPlanConsentForm } from "@/components/ai/plan-draft";
+import { aiPlanOfferedToMe } from "@/server/ai-plan";
+import { ChatReplyConsentForm } from "@/components/messages/chat-reply-forms";
+import { chatReplyConsentOffer } from "@/server/chat-reply";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { loadHostBranding } from "@/server/app-branding";
 import { AvatarEditor } from "@/components/clients/avatar-editor";
 import { signAvatar } from "@/server/avatars";
 import { TourRestartButton } from "@/components/layout/tour-restart";
@@ -30,11 +35,16 @@ export default async function ClientSettingsPage() {
   const personal = membership.kind === "personal";
   // KI-Einwilligung nur anbieten, wenn der Coach den Assistenten nutzt (Tarif + Aktivierung)
   const supabase = await createClient();
-  const passkeyEnabled = (await supabase.rpc("passkey_login_enabled")).data === true;
+  const passkeyEnabled = (await supabase.rpc("passkey_login_enabled")).data === true && !(await loadHostBranding()); // Coach-Domain: Passkeys sind an a-i-1.de gebunden
   const aiOffered = !personal && aiStatus().available && (await loadOrgFeatures(membership.organizationId)).has("ai_assistant")
     && Boolean((await supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle()).data?.enabled);
   const aiConsented = aiOffered && profile ? Boolean((await supabase.from("consent_records").select("id, consent_documents!inner(kind)")
     .eq("user_id", profile.id).eq("consent_documents.kind", "ai_processing").eq("granted", true).is("withdrawn_at", null).limit(1)).data?.length) : false;
+  // KI-Planentwurf: Einwilligung nur anbieten, wenn der Coach die Funktion nutzt
+  const aiPlanOffered = !personal && await aiPlanOfferedToMe(membership.organizationId);
+  const aiPlanConsented = aiPlanOffered && profile ? Boolean((await supabase.from("consent_records").select("id, consent_documents!inner(kind)")
+    .eq("user_id", profile.id).eq("consent_documents.kind", "ai_plan_draft").eq("granted", true).is("withdrawn_at", null).limit(1)).data?.length) : false;
+  const chatAi = personal ? { offered: false, consent: false } : await chatReplyConsentOffer(membership.organizationId);
   const avatarSrc = await signAvatar(avatarFileId);
   const birthDate = personal ? null : (await supabase.from("clients").select("birth_date").eq("id", clientId).maybeSingle()).data?.birth_date ?? null;
   const referralUrl = code && orgSlug ? `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/bewerbung/${orgSlug}?ref=${code}` : null;
@@ -69,6 +79,16 @@ export default async function ClientSettingsPage() {
       {aiOffered && (
         <Card id="ki-einwilligung"><CardHeader title={t("ai.consent.title")} description={t("ai.consent.text")} /><CardBody>
           {aiConsented ? <p className="text-sm text-fg-2">{t("ai.consent.granted")}</p> : <AiConsentForm />}
+        </CardBody></Card>
+      )}
+      {aiPlanOffered && (
+        <Card id="ki-planentwurf"><CardHeader title={t("aiPlan.consent.title")} description={t("aiPlan.consent.text")} /><CardBody>
+          {aiPlanConsented ? <p className="text-sm text-fg-2">{t("aiPlan.consent.granted")}</p> : <AiPlanConsentForm />}
+        </CardBody></Card>
+      )}
+      {chatAi.offered && (
+        <Card id="ki-chat-einwilligung"><CardHeader title={t("chatReply.consent.title")} description={t("chatReply.consent.text")} /><CardBody>
+          {chatAi.consent ? <p className="text-sm text-fg-2">{t("chatReply.consent.granted")}</p> : <ChatReplyConsentForm />}
         </CardBody></Card>
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}

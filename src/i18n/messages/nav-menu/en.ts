@@ -40,6 +40,7 @@ export const enNavMenu: Messages["navMenu"] = {
     contracts: "Your clients' coaching packages and terms: who has which package and when it ends.",
     payments: "Your clients' payments and invoices, including an export for your bookkeeping.",
     website: "Design your own coach website with offers and a contact form.",
+    appBranding: "Client app with your logo, your colour and your app name, on your own domain if you like.",
     listing: "Your public profile for “Find a coach”, so new clients can discover you.",
     referral: "Invite other coaches and get a reward.",
     reports: "Key figures on clients, revenue and activity over a period of time.",
