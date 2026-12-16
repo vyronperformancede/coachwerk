@@ -153,8 +153,8 @@ function drawStat(ctx: CanvasRenderingContext2D, data: VideoData, stat: VideoSta
   ctx.translate(cx, cy);
   ctx.scale(pop, pop);
   ctx.translate(-cx, -cy);
-  centerText(ctx, big, cy + (stat.unit ? 40 : 75), { size: 230, weight: 800, color: data.accent, family: data.font, maxWidth: 2 * r - 90 });
-  if (stat.unit) centerText(ctx, stat.unit, cy + 150, { size: 76, weight: 800, color: data.accent, family: data.font, maxWidth: 2 * r - 120 });
+  centerText(ctx, big, cy + (stat.unit ? 20 : 75), { size: 230, weight: 800, color: data.accent, family: data.font, maxWidth: 2 * r - 90 });
+  if (stat.unit) centerText(ctx, stat.unit, cy + 160, { size: 76, weight: 800, color: data.accent, family: data.font, maxWidth: 2 * r - 120 });
   ctx.restore();
 
   const p = easeOut((local - 0.2) / 0.7);
@@ -169,14 +169,14 @@ function drawStat(ctx: CanvasRenderingContext2D, data: VideoData, stat: VideoSta
 function drawOutro(ctx: CanvasRenderingContext2D, data: VideoData, local: number) {
   const p = easeOut(local / 0.8);
   ctx.globalAlpha *= p;
-  centerText(ctx, data.outroTitle, 560, { size: 104, weight: 800, color: "#F5F5F5", family: data.font });
+  centerText(ctx, data.outroTitle, 620, { size: 104, weight: 800, color: "#F5F5F5", family: data.font });
   ctx.fillStyle = data.accent;
-  ctx.fillRect((VIDEO_W - 180) / 2, 610, 180, 8);
+  ctx.fillRect((VIDEO_W - 180) / 2, 670, 180, 8);
 
   // Übersicht: zwei Spalten
   const stats = data.stats;
   const colW = 430;
-  const rowH = 210;
+  const rowH = 250;
   const left = (VIDEO_W - colW * 2) / 2;
   stats.forEach((s, i) => {
     const appear = easeOut((local - 0.25 - i * 0.12) / 0.5);
@@ -184,22 +184,22 @@ function drawOutro(ctx: CanvasRenderingContext2D, data: VideoData, local: number
     const col = stats.length === 1 ? 0.5 : i % 2;
     const row = Math.floor(i / 2);
     const x = left + col * colW + colW / 2;
-    const y = 780 + row * rowH + (1 - appear) * 30;
+    const y = 880 + row * rowH + (1 - appear) * 30;
     ctx.save();
     ctx.globalAlpha *= appear;
     ctx.textAlign = "center";
     const text = `${fmt(s.value, s, data.locale)}${s.unit ? ` ${s.unit}` : ""}`;
-    fitFont(ctx, text, 800, 92, colW - 40, data.font);
+    fitFont(ctx, text, 800, 112, colW - 40, data.font);
     ctx.fillStyle = data.accent;
     ctx.fillText(text, x, y);
-    fitFont(ctx, s.label, 400, 38, colW - 40, data.font);
+    fitFont(ctx, s.label, 400, 42, colW - 40, data.font);
     ctx.fillStyle = "#D8D8D8";
-    ctx.fillText(s.label, x, y + 60);
+    ctx.fillText(s.label, x, y + 66);
     ctx.restore();
   });
 
-  const textY = 780 + Math.ceil(stats.length / 2) * rowH + 40;
-  centerText(ctx, data.outroText, Math.min(textY, 1560), { size: 46, color: "#BDBDBD", family: data.font });
+  const textY = 880 + Math.ceil(stats.length / 2) * rowH + 20;
+  centerText(ctx, data.outroText, Math.min(textY, 1640), { size: 46, color: "#BDBDBD", family: data.font });
   if (data.footer) centerText(ctx, data.footer, 1760, { size: 50, weight: 800, color: data.accent, family: data.font });
 }
 
