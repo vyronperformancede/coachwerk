@@ -43,7 +43,7 @@ export const trNavMenu: Messages["navMenu"] = {
     listing: "“Koç bul” için herkese açık profilin; yeni danışanlar seni böyle bulur.",
     referral: "Başka koçları davet et ve ödül kazan.",
     reports: "Belirli bir dönem için danışan, gelir ve etkinlik rakamları.",
-    retention: "İlgiye ihtiyaç duyan danışanları gösterir, örneğin bir süredir aktif olmayanları.",
+    retention: "Bırakma radarı: hangi danışanların bırakabileceğini nedenleri ve mesaj önerisiyle gösterir. Ayrıca ipuçları ve anketler.",
     automations: "Karşılama mesajları veya hatırlatmalar gibi tekrarlayan işleri otomatik yaptır.",
     team: "Çalışanlarını davet et ve neleri görüp düzenleyebileceklerini belirle.",
     studio: "Şubeler, salonlar, grup dersleri ve QR check-in ile katılım.",

@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "Abbruch-Radar für Coaches", items: [
+    "Das Abbruch-Radar unter „Kundenbindung“ zeigt früh, welche Kunden abspringen könnten: weniger in der App, ausgelassene Check-ins, weniger Training oder Ernährungseinträge, sinkende Stimmung, offene Zahlungen.",
+    "Jede Einstufung nennt ihre Gründe. Dazu gibt es einen fertigen Nachrichtenvorschlag in der Sprache des Kunden, den du anpasst und direkt in den Chat sendest.",
+    "Auf dem Dashboard zeigt die Kachel „Abbruch-Radar“ die dringendsten Kunden, die du noch nicht angesprochen hast. Ohne KI, ohne Zusatzkosten, für Kunden unsichtbar.",
+  ] },
   { date: "2026-12-16", title: "Team-Challenges mit Live-Rangliste", items: [
     "Coaches starten Challenges aus Vorlagen wie „100.000 Schritte“, „50 Laufkilometer“ oder „21 Tage am Stück“.",
     "Neue Kennzahlen: Laufkilometer, Kilometer aller Ausdaueraktivitäten, aktive Tage und die längste Serie aktiver Tage.",
@@ -154,6 +159,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "Churn radar for coaches", items: [
+    "The churn radar under “Retention” shows early which clients might drop out: less time in the app, skipped check-ins, less training or fewer food entries, falling mood, open payments.",
+    "Every rating names its reasons. You also get a ready message suggestion in the client's language that you adjust and send straight to the chat.",
+    "On the dashboard, the “Churn radar” tile shows the most urgent clients you haven't contacted yet. No AI, no extra cost, invisible to clients.",
+  ] },
   { date: "2026-12-16", title: "Team challenges with live leaderboard", items: [
     "Coaches start challenges from templates such as “100,000 steps”, “50 running kilometers” or “21 days in a row”.",
     "New metrics: running kilometers, kilometers across all endurance activities, active days and the longest streak of active days.",
@@ -294,6 +304,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Koçlar için bırakma radarı", items: [
+    "„Bağlılık“ altındaki bırakma radarı hangi danışanların bırakabileceğini erkenden gösterir: uygulamada daha az zaman, atlanan check-in'ler, daha az antrenman veya beslenme kaydı, düşen ruh hali, açık ödemeler.",
+    "Her değerlendirme nedenlerini gösterir. Ayrıca danışanın dilinde hazır bir mesaj önerisi alırsın; düzenleyip doğrudan sohbete gönderirsin.",
+    "Panoda „Bırakma radarı“ kutusu henüz iletişime geçmediğin en acil danışanları gösterir. Yapay zeka yok, ek maliyet yok, danışanlar görmez.",
+  ] },
   { date: "2026-12-16", title: "Canlı sıralamalı takım meydan okumaları", items: [
     "Koçlar “100.000 adım”, “50 koşu kilometresi” veya “Arka arkaya 21 gün” gibi şablonlarla meydan okuma başlatır.",
     "Yeni ölçütler: koşu kilometresi, tüm dayanıklılık aktivitelerinin kilometresi, aktif günler ve en uzun aktif gün serisi.",

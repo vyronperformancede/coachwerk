@@ -636,6 +636,24 @@ export const helpDe: HelpTexts = {
         "Automatisch fragen: Nutze in „Automatisierungen“ die Aktion „Um Erfolgsgeschichte bitten“, zum Beispiel beim Coaching-Jubiläum.",
       ],
     },
+    "abbruch-radar": {
+      title: "Abbruch-Radar",
+      summary: "Erkenne früh, welche Kunden abspringen könnten, und schick eine passende Nachricht.",
+      steps: [
+        "Öffne „Kundenbindung“. Der erste Reiter „Abbruch-Radar“ zeigt Kunden mit hohem und mittlerem Risiko.",
+        "Unter jedem Namen stehen die Gründe, zum Beispiel „Seit 16 Tagen nicht in der App“ oder „2 von 3 Check-ins ausgelassen“.",
+        "Gewertet werden App-Aktivität, ausgelassene Check-ins, weniger Training und Ernährungseinträge als in den Wochen davor, die Tagesform, offene oder fehlgeschlagene Zahlungen, schlechte Bewertungen und ein baldiges Vertragsende.",
+        "Tippe auf „Nachricht vorbereiten“. Die App schlägt einen Text passend zum wichtigsten Grund vor, in der Sprache des Kunden.",
+        "Passe den Text an und tippe auf „Nachricht senden“. Er landet als normale Nachricht im Chat mit dem Kunden.",
+        "Wer in den letzten 7 Tagen eine Nachricht von dir bekommen hat, ist als „Angesprochen“ markiert und rutscht nach unten.",
+        "Die Kachel „Abbruch-Radar“ auf dem Dashboard zeigt die dringendsten Kunden, die du noch nicht angesprochen hast.",
+      ],
+      tips: [
+        "Das Radar arbeitet ohne KI und ohne Zusatzkosten. Kunden sehen ihre Einstufung nie.",
+        "Kunden ohne App-Zugang: Kopiere den Text und schick ihn per WhatsApp oder E-Mail.",
+        "Trainer sehen nur die Kunden, die ihnen zugewiesen sind.",
+      ],
+    },
     "kunden-binden": {
       title: "Kunden binden: Tagesform, Geburtstag und Jubiläum",
       summary: "Sieh, wie es deinen Kunden geht, und gratuliere automatisch.",
@@ -1305,7 +1323,7 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Statistiken“ für Kunden, Kündigungen, Einnahmen und Coaching-Dauer.",
         "Wähle den Zeitraum oben.",
-        "Öffne „Kundenbindung“. Dort siehst du Kunden, die länger inaktiv sind.",
+        "Öffne „Kundenbindung“. Das Abbruch-Radar zeigt, wer abspringen könnte; unter „Hinweise“ siehst du Kunden, die länger inaktiv sind.",
         "Verschicke kurze Befragungen und lies die Antworten.",
       ],
     },

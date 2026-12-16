@@ -18,6 +18,7 @@ import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
 import { prepareMenuScan } from "./menu-scan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
+import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
@@ -62,6 +63,7 @@ for (const [c, planBy] of [[jana, null], [lena, coachUserId]]) {
 const shoppingPlan = await seedShoppingPlan(admin, { org: demoOrg, coachUserId, clientId: lena.id, day: berlinDay });
 // Zirkeltraining: Zirkel-Plan (Entwurf) für den Coach, Zirkel-Ergebnisse für Lena und Jana
 const circuitProgram = await seedCircuitProgram(admin, { org: demoOrg, coachUserId });
+await seedChurnRadar(admin, { org: demoOrg });
 for (const c of [jana, lena]) {
   const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
   await seedCircuitSessions(admin, { org: row.organization_id, clientId: row.id });
@@ -141,6 +143,7 @@ if (!pdfOnly) {
       await localizeSupplements(admin, locale);
       await localizeRunning(admin, locale);
       await localizeCircuits(admin, locale);
+      await localizeChurnRadar(admin, demoOrg, locale);
       await localizeChallenges(admin, locale);
       await localizeCycle(admin, locale);
       await localizeShopping(admin, { org: demoOrg, clientId: lena.id, locale });

@@ -632,6 +632,24 @@ export const helpEn: HelpTexts = {
         "Ask automatically: use the “Ask for a success story” action in “Automations”, for example on the coaching anniversary.",
       ],
     },
+    "abbruch-radar": {
+      title: "Churn radar",
+      summary: "Spot early which clients might drop out and send a fitting message.",
+      steps: [
+        "Open “Retention”. The first tab “Churn radar” shows clients with high and medium risk.",
+        "Under each name you see the reasons, for example “Not in the app for 16 days” or “Skipped 2 of 3 check-ins”.",
+        "It weighs app activity, skipped check-ins, less training and fewer food diary entries than in the weeks before, the daily check, overdue or failed payments, poor ratings and a contract ending soon.",
+        "Tap “Prepare message”. The app suggests a text that fits the main reason, in the client's language.",
+        "Adjust the text and tap “Send message”. It goes to the chat with the client as a normal message.",
+        "Anyone who got a message from you in the last 7 days is marked “Contacted” and moves down the list.",
+        "The “Churn radar” tile on the dashboard shows the most urgent clients you haven't contacted yet.",
+      ],
+      tips: [
+        "The radar works without AI and at no extra cost. Clients never see their rating.",
+        "Clients without app access: copy the text and send it via WhatsApp or email.",
+        "Trainers only see the clients assigned to them.",
+      ],
+    },
     "kunden-binden": {
       title: "Client retention: daily check, birthday and anniversary",
       summary: "See how your clients are doing and congratulate them automatically.",
@@ -1300,7 +1318,7 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Reports” for clients, cancellations, revenue and coaching length.",
         "Choose the period at the top.",
-        "Open “Retention”. There you see clients who have been inactive for a while.",
+        "Open “Retention”. The churn radar shows who might drop out; under “Hints” you see clients who have been inactive for a while.",
         "Send short surveys and read the answers.",
       ],
     },

@@ -257,9 +257,9 @@ export const trExt: ExtMessages = {
   },
   retention: {
     title: "Bağlılık",
-    subtitle: "Kişisel bir görüşmenin yardımcı olabileceği yerlere dair somut ipuçları – otomatik değerlendirme yok.",
-    tabs: { overview: "İpuçları", surveys: "Anketler" },
-    signalsHint: "Her ipucu sebebini belirtir. Danışanların puanlaması veya otomatik sınıflandırılması bilinçli olarak yoktur.",
+    subtitle: "Kimin bırakabileceğini erkenden fark et ve zamanında iletişime geç. Kararı ve mesajı her zaman sen verirsin.",
+    tabs: { radar: "Bırakma radarı", overview: "İpuçları", surveys: "Anketler" },
+    signalsHint: "Her ipucu sebebini belirtir. Mesaj önerili bırakma riski değerlendirmesi bırakma radarında.",
     inactiveFor: "Aktivite olmayan süre",
     days: "{count} gün",
     showAll: "Tüm aktif danışanlar",

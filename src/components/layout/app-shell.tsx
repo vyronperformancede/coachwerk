@@ -61,7 +61,8 @@ function UpgradeDialog({ item, onClose, onNavigate }: { item: NavItem; onClose: 
   );
 }
 
-const isActive = (href: string, pathname: string) => (href === "/app" || href === "/kunde" ? pathname === href : pathname.startsWith(href));
+// Nur ganze Pfadsegmente: „/app/kunden“ darf nicht auf „/app/kundenbindung“ passen
+const isActive = (href: string, pathname: string) => (href === "/app" || href === "/kunde" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
 const domId = (href: string) => href.replace(/[^a-z0-9]+/gi, "-");
 
 /** Ein Menüpunkt; im Coach-Menü mit „?“, das eine Kurzerklärung direkt darunter aufklappt (kein seitliches Overlay). */
@@ -218,7 +219,7 @@ function BottomBar({ items }: { items: NavItem[] }) {
         {shown.map((item) => {
           const Icon = navIcons[item.icon as keyof typeof navIcons] ?? LayoutDashboard;
           const root = item.href === "/app" || item.href === "/kunde";
-          const active = root ? pathname === item.href : pathname.startsWith(item.href);
+          const active = root ? pathname === item.href : isActive(item.href, pathname);
           return (
             <li key={item.href} className="flex-1">
               <Link href={item.href} aria-current={active ? "page" : undefined}

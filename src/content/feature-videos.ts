@@ -6,14 +6,14 @@
 export const FEATURE_VIDEOS = new Set([
   "coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits", "coach-formCheck", "coach-checkins", "coach-progress",
   "coach-nutrition", "coach-mealPhotos", "coach-menuScan", "coach-nutritionGoals", "coach-shopping", "coach-booking", "coach-invoiceExport", "coach-dictation",
-  "coach-privacy", "coach-communication", "coach-challenges", "coach-loyalty", "coach-menu", "coach-cycleSync",
+  "coach-privacy", "coach-communication", "coach-challenges", "coach-loyalty", "coach-churnRadar", "coach-menu", "coach-cycleSync",
   "self-training", "self-trainingTools", "self-running", "self-circuits", "self-formCheck", "self-photos", "self-progress", "self-habits", "self-achievements", "self-yearReview",
   "self-dailyCheck", "self-nutrition", "self-mealPhotos", "self-menuScan", "self-nutritionGoals", "self-shopping", "self-coachFinder", "self-passkey", "self-cycleSync",
 ]);
 
 /** Zuordnung der Videos zu den Coach-Bereichen der Seite /funktionen (site.features.groups.<bereich>); Selbst-Tracker-Videos zeigt der Weg „Für Selbst-Tracker“ je Funktion. */
 export const FEATURE_GROUP_VIDEOS: Record<string, readonly string[]> = {
-  clients: ["coach-clients", "coach-menu"],
+  clients: ["coach-clients", "coach-churnRadar", "coach-menu"],
   training: ["coach-training", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits", "coach-formCheck", "coach-cycleSync"],
   tracker: ["self-training", "self-trainingTools", "self-formCheck", "self-circuits", "self-running", "self-cycleSync"],
   nutrition: ["coach-nutrition", "coach-mealPhotos", "coach-menuScan", "coach-nutritionGoals", "coach-shopping"],
