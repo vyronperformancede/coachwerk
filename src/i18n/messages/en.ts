@@ -14,6 +14,7 @@ import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
 import { enDemo } from "./demo/en";
 import { enChurnRadar } from "./churn-radar/en";
+import { enFormCheck } from "./formcheck/en";
 
 export const en: Messages = {
   ...enExt,
@@ -30,6 +31,7 @@ export const en: Messages = {
   nutriGoals: enNutriGoals,
   demo: enDemo,
   churnRadar: enChurnRadar,
+  formCheck: enFormCheck,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -1774,10 +1776,10 @@ export const en: Messages = {
     notConfiguredInfo: "Online payment is not set up yet (Stripe test mode pending). Plans cannot be booked at the moment.",
     testMode: "Test mode – no real payments are made.",
     features: {
-      self_tracking: "Training, circuit training (AMRAP, EMOM), running plans with GPX import, measurements, habits and cardio",
+      self_tracking: "Training, AI form check via camera, circuit training (AMRAP, EMOM), running plans with GPX import, measurements, habits and cardio",
       progress_photos: "Progress photos with comparison",
       coach_finder: "Find and contact a coach",
-      core: "Clients, training, workout tracker, circuit training, running, check-ins, progress, achievements, messages, churn radar",
+      core: "Clients, training, workout tracker, AI form check, circuit training, running, check-ins, progress, achievements, messages, churn radar",
       nutrition: "Nutrition plans, food diary, fasting timer and supplement plan",
       templates: "Template library with ready-made plans",
       automations: "Automations",
@@ -2625,7 +2627,7 @@ export const en: Messages = {
       groups: {
         clients: { title: "Clients and CRM", items: "Client profiles with profile picture, status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups|Global search across clients, plans, exercises, recipes and messages (Ctrl + K)|Short introductory tour on first login|Churn radar: spots clients at risk of dropping out from activity, check-ins, training, mood and payments and suggests a fitting message" },
         training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 12 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own|Upload your own technique video for any exercise, library exercises included|Set alternatives per exercise that clients see first when swapping|Circuits: classic circuit, AMRAP (as many rounds as possible) and EMOM (one exercise every minute) with rounds, rests and time targets" },
-        tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics|Swap exercises with suggestions from the coach and similar exercises|The coach's technique video right next to the exercise|Interval timer (EMOM, AMRAP, Tabata, custom intervals) with beeps|Plate calculator: which plates go on each side of the bar|Running: plans from 5K to marathon, pace, personal bests, race prediction and GPX import with map|Guided circuit flow: round 1 of 3 shown big, automatic switch to the next exercise, rests with beep and vibration, result with round times" },
+        tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics|Swap exercises with suggestions from the coach and similar exercises|The coach's technique video right next to the exercise|Interval timer (EMOM, AMRAP, Tabata, custom intervals) with beeps|Plate calculator: which plates go on each side of the bar|Running: plans from 5K to marathon, pace, personal bests, race prediction and GPX import with map|Guided circuit flow: round 1 of 3 shown big, automatic switch to the next exercise, rests with beep and vibration, result with round times|AI form check via camera: counts reps and gives technique cues (e.g. depth, knees, hips) for squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – the camera image stays on the device" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients|Food log, water, shopping list|Meal photos: clients photograph their plate, you comment right on the photo|Own goals for training and rest days (carb cycling), even without a nutrition plan|Adaptive calorie goal: weekly suggestion from intake and weight trend – you confirm before anything changes|Fasting timer with history and a supplement plan to tick off, with adherence visible to the coach|AI menu scanner: clients photograph the restaurant menu and see which dish fits their remaining macros" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)|Dictate feedback instead of typing – can be switched off, optionally on the device only" },
         progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Pose guide: the last photo lies semi-transparent over the camera, with self-timer|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard|Year in review as a shareable story card for clients and self-trackers|Daily one-tap check of mood, energy and sleep with a 14-day trend and a hint after several bad days" },
@@ -2942,6 +2944,7 @@ export const en: Messages = {
       templates: { title: "Template library", text: "Copy ready-made training and nutrition plans with one click and start with your first client right away." },
       exerciseVideos: { title: "Your own exercise videos and alternatives", text: "Upload your technique videos and set fallback exercises. Clients see the video right in their workout and swap with one tap when a machine is taken." },
       running: { title: "Running up to the marathon", text: "Running plans for 5K, 10K, half marathon and marathon with target paces. See runs with pace and heart rate, weekly distance, personal bests and GPX routes on the map." },
+      formCheck: { title: "AI form check via camera", text: "Your clients prop up their phone, the app counts reps and warns about typical technique faults such as caving knees. Runs right in the browser, without uploads and at no extra cost." },
       circuits: { title: "Circuits, AMRAP and EMOM", text: "Group exercises in the plan into a circuit. Clients are guided round by round, you see rounds and round times." },
       clients: { title: "Client management", text: "Profiles with photo, status, goals, notes and tasks. One search finds clients, plans and messages instantly." },
       training: { title: "Training plans", text: "Programs with weeks, days and exercises, versioning and a template library with ready-made plans to start right away." },
@@ -2968,6 +2971,7 @@ export const en: Messages = {
       training: { title: "Track your workouts", text: "Free workouts with rest timer, last performance, personal records and muscle images for every exercise – even offline." },
       trainingTools: { title: "Training tools", text: "Interval timer for EMOM, AMRAP and Tabata, plate calculator for the barbell and “Swap exercise” when a machine is taken." },
       running: { title: "Running up to the marathon", text: "Running plan from 5K to marathon, runs with pace and heart rate, GPX import from Strava, Garmin or your watch with map, elevation profile and kilometre splits." },
+      formCheck: { title: "AI form check via camera", text: "Prop up your phone and train: the app counts your reps, calls them out and gives technique cues, for example when your knees cave in or your hips sag. The camera image stays on your device." },
       circuits: { title: "Circuit training", text: "Classic circuit, AMRAP or EMOM: the app guides you round by round, moves on to the next exercise automatically and signals rests with beeps and vibration. Save your own circuits to reuse them." },
       progress: { title: "Measurements and progress", text: "Log weight, circumferences and goals and see the trend in charts." },
       habits: { title: "Habits and cardio", text: "Tick off daily habits and log cardio and activities – without pressure." },
@@ -2993,6 +2997,7 @@ export const en: Messages = {
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
   pageTitles: {
+    formCheck: "AI form check",
     intervalTimer: "Interval timer",
     broadcasts: "Broadcasts",
     mealPhotos: "Meal photos",

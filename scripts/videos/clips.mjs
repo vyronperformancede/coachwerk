@@ -359,6 +359,25 @@ async function prepareAppointment(locale = "de") {
     host_user_id: host.user_id, client_id: lena.id, starts_at: start.toISOString(), ends_at: new Date(start.getTime() + 30 * 60000).toISOString(), location: "video", created_by: host.user_id });
 }
 
+
+/** KI-Formcheck: laufendes Training des Selbst-Trackers mit Kniebeugen (Wiederholungen noch leer); liefert die Startseite. */
+const FORM_TITLES = { de: "Beine zu Hause", en: "Legs at home", tr: "Evde bacak" };
+async function prepareFormCheckWorkout(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = svc();
+  const me = await selfClient(sb, cfg.self.email);
+  const sessionId = "5eaea3ed-0000-4000-8000-00000000f001";
+  await sb.from("workout_sessions").delete().eq("id", sessionId);
+  await sb.from("workout_sessions").insert({ id: sessionId, organization_id: me.organization_id, client_id: me.id, title: FORM_TITLES[locale] ?? FORM_TITLES.de, status: "in_progress" });
+  const rows = [];
+  for (const [order, slug] of [[0, "bodyweight-squat"], [1, "push-up"]]) {
+    const ex = (await sb.from("exercises").select("id, name_de").is("organization_id", null).eq("slug", slug).single()).data;
+    for (let i = 0; i < 3; i++) rows.push({ id: crypto.randomUUID(), session_id: sessionId, organization_id: me.organization_id, client_id: me.id,
+      exercise_id: ex.id, exercise_name: ex.name_de, exercise_order: order, set_index: i, weight_kg: null, reps: null });
+  }
+  await sb.from("workout_sets").insert(rows);
+  return `/kunde/training/session?id=${sessionId}`;
+}
 /** Speisekarten-Scanner: Freischaltung, heutige Einträge und Einwilligung (fiktive Karte: node scripts/help/menu-demo-image.mjs). */
 async function prepareMenu(locale, who = "self") {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
@@ -533,6 +552,14 @@ export const CLIPS = [
     { go: "/app/kunden/{client}" }, { wait: 400 },
     { scrollTo: '[data-testid="coach-circuit-result"]', ms: 2400 }, { wait: 3200 },
   ] },
+  // KI-Formcheck (Kundin Lena, Kamera frontal): Kniebeugen zählen, Knie-Hinweis, Auswertung
+  { id: "coach-formCheck", feature: "formCheck", as: "client", device: "desktop", camera: "formcheck-squat-front", start: "/kunde/training/formcheck", steps: [
+    { eval: "localStorage.setItem('cw-form-check', JSON.stringify({ voice: false, skeletonOnly: false }))" },
+    { wait: 900 },
+    { tap: true, target: 'main [data-testid="form-check-start"]' }, { wait: 16500 },
+    { tap: true, target: 'main [data-testid="form-check-stop"]' }, { wait: 1200 },
+    { scrollTo: '[data-testid="form-check-summary"]', ms: 1400 }, { wait: 3200 },
+  ] },
   // ---- Selbst-Tracker (Smartphone) ----
   // Zirkel-Vorlage starten → geführter Ablauf: Übung, Erledigt, Pause mit Countdown, nächste Übung → Sätze abgehakt
   { id: "self-circuits", feature: "circuits", as: "self", device: "mobile", start: async (l) => { await prepareCircuits(l, "self"); return "/kunde/training"; }, steps: [
@@ -548,6 +575,15 @@ export const CLIPS = [
     { tap: true, target: 'dialog[open] [data-testid="circuit-done"]' }, { wait: 2600 },
     { tap: true, target: 'dialog[open] button[aria-label]:has(svg.lucide-x)' }, { wait: 900 },
     { scroll: 420, ms: 2000 }, { wait: 1200 },
+  ] },
+  // Training mit Kniebeugen → Formcheck öffnen → Kamera (seitlich): Wiederholungen, Hinweise → Auswertung → Wdh. eintragen
+  { id: "self-formCheck", feature: "formCheck", as: "self", device: "mobile", camera: "formcheck-squat-side", start: prepareFormCheckWorkout, steps: [
+    { eval: "localStorage.setItem('cw-form-check', JSON.stringify({ voice: false, skeletonOnly: false }))" },
+    { wait: 700 },
+    { tap: true, target: '[data-testid="exercise-0"] [data-testid="form-check-open"]' }, { wait: 1800 },
+    { tap: true, target: 'dialog[open] [data-testid="form-check-start"]' }, { wait: 17500 },
+    { tap: true, target: 'dialog[open] [data-testid="form-check-stop"]' }, { wait: 3200 },
+    { tap: true, target: 'dialog[open] [data-testid="form-check-use"]' }, { wait: 2400 },
   ] },
   { id: "self-training", feature: "training", as: "self", device: "mobile", start: "/kunde/training", steps: [
     { scroll: 240, ms: 1400 }, { wait: 300 },

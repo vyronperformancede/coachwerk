@@ -15,6 +15,12 @@ const de: Release[] = [
     "Jede Einstufung nennt ihre Gründe. Dazu gibt es einen fertigen Nachrichtenvorschlag in der Sprache des Kunden, den du anpasst und direkt in den Chat sendest.",
     "Auf dem Dashboard zeigt die Kachel „Abbruch-Radar“ die dringendsten Kunden, die du noch nicht angesprochen hast. Ohne KI, ohne Zusatzkosten, für Kunden unsichtbar.",
   ] },
+  { date: "2026-12-16", title: "KI-Formcheck per Kamera", items: [
+    "Handy hinstellen und trainieren: Die App zählt deine Wiederholungen, sagt sie an und gibt Technik-Hinweise – etwa wenn die Knie nach innen fallen, die Hüfte durchhängt oder du nicht tief genug gehst.",
+    "Für Kniebeuge, Liegestütz, Ausfallschritt, Schulterdrücken, Bizepscurl und Hüftheben – unter „Training“ oder direkt bei der Übung im laufenden Training.",
+    "Nach dem Satz siehst du, wie viele Wiederholungen sauber waren, und trägst sie mit einem Tipp ein.",
+    "Das Kamerabild wird nur auf deinem Gerät ausgewertet. Es wird nichts hochgeladen oder gespeichert.",
+  ] },
   { date: "2026-12-16", title: "Speisekarten-Scanner", items: [
     "Im Restaurant die Speisekarte fotografieren: Die KI liest die Gerichte und schätzt Kalorien und Makros für eine übliche Portion.",
     "Die App zeigt dir die drei Gerichte, die am besten zu deinen restlichen Werten von heute passen – mit kurzer Erklärung und Bestelltipp.",
@@ -135,6 +141,12 @@ const en: Release[] = [
     "Every rating names its reasons. You also get a ready message suggestion in the client's language that you adjust and send straight to the chat.",
     "On the dashboard, the “Churn radar” tile shows the most urgent clients you haven't contacted yet. No AI, no extra cost, invisible to clients.",
   ] },
+  { date: "2026-12-16", title: "AI form check via camera", items: [
+    "Prop up your phone and train: the app counts your reps, calls them out and gives technique cues – for example when your knees cave in, your hips sag or you don't go deep enough.",
+    "For squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – under “Training” or right at the exercise during a workout.",
+    "After the set you see how many reps were clean and enter them with one tap.",
+    "The camera image is analysed only on your device. Nothing is uploaded or stored.",
+  ] },
   { date: "2026-12-16", title: "Menu scanner", items: [
     "Photograph the menu at a restaurant: the AI reads the dishes and estimates calories and macros for a typical portion.",
     "The app shows you the three dishes that best fit what you have left for today – with a short explanation and an ordering tip.",
@@ -254,6 +266,12 @@ const tr: Release[] = [
     "„Bağlılık“ altındaki bırakma radarı hangi danışanların bırakabileceğini erkenden gösterir: uygulamada daha az zaman, atlanan check-in'ler, daha az antrenman veya beslenme kaydı, düşen ruh hali, açık ödemeler.",
     "Her değerlendirme nedenlerini gösterir. Ayrıca danışanın dilinde hazır bir mesaj önerisi alırsın; düzenleyip doğrudan sohbete gönderirsin.",
     "Panoda „Bırakma radarı“ kutusu henüz iletişime geçmediğin en acil danışanları gösterir. Yapay zeka yok, ek maliyet yok, danışanlar görmez.",
+  ] },
+  { date: "2026-12-16", title: "Kamerayla yapay zekâ form kontrolü", items: [
+    "Telefonu yerleştir ve antrenman yap: Uygulama tekrarlarını sayar, sesli söyler ve teknik ipuçları verir – örneğin dizlerin içe düştüğünde, kalçan düştüğünde veya yeterince derine inmediğinde.",
+    "Squat, şınav, lunge, omuz press, biceps curl ve kalça kaldırma için – „Antrenman“ altında veya antrenman sırasında doğrudan egzersizde.",
+    "Setten sonra kaç tekrarın temiz olduğunu görür ve tek dokunuşla kaydedersin.",
+    "Kamera görüntüsü yalnızca cihazında analiz edilir. Hiçbir şey yüklenmez veya kaydedilmez.",
   ] },
   { date: "2026-12-16", title: "Menü tarayıcı", items: [
     "Restoranda menünün fotoğrafını çek: Yapay zekâ yemekleri okur ve olağan bir porsiyon için kalori ve makroları tahmin eder.",

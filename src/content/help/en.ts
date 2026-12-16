@@ -134,6 +134,24 @@ export const helpEn: HelpTexts = {
         "The screen stays on while the timer runs. Turn off the beeps with the speaker icon.",
       ],
     },
+    "ki-formcheck": {
+      title: "AI form check via camera",
+      summary: "Prop up your phone and train: the app counts your reps and gives technique cues – the camera image stays on your device.",
+      steps: [
+        "Open “Training” and tap “AI form check”. During a workout you'll find the “Form check” button on matching exercises (e.g. squats or push-ups).",
+        "Pick the exercise: squat, push-up, lunge, shoulder press, biceps curl or hip raise. Below it you'll see where to place the phone.",
+        "Place the phone 2–3 m away and tap “Start camera”. The first time, the app loads the AI model (about 20 MB) and asks for camera access.",
+        "Get into the starting position until “Ready. Go!” appears, then train as usual. Top left, the app counts every complete rep and calls it out.",
+        "If it spots something, the skeleton turns orange and a cue appears at the bottom, e.g. “Push your knees out”. Incomplete reps are not counted.",
+        "Tap “End set”: you'll see how many reps were clean and what to watch out for. During a workout, one tap enters the reps into the next set.",
+      ],
+      tips: [
+        "From the side the app checks squat depth and torso, from the front your knees. Top right shows which view it detected.",
+        "Good lighting, fitted clothing and a clear background improve detection.",
+        "“Show skeleton only” hides your camera image. Turn the voice on or off with “Voice”.",
+        "The camera image is analysed only on your device; nothing is uploaded or stored. The form check is a helper and does not replace a coach.",
+      ],
+    },
     "zirkeltraining": {
       title: "Circuit training with AMRAP and EMOM",
       summary: "The app guides you through your circuit round by round – with a timer, beeps and vibration.",
