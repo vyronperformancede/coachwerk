@@ -1187,6 +1187,23 @@ export const helpTr: HelpTexts = {
         "„Ayarlar ve hazır metinler“ altında sık yazdığın metinleri kaydedersin.",
       ],
     },
+    "ki-antworten-chat": {
+      title: "Senin tarzında YZ yanıtları",
+      summary: "Bir danışanla sohbette YZ sana kendi üslubunda üç yanıt önerir. Seçer, düzenler ve kendin gönderirsin.",
+      steps: [
+        "„Mesajlar“ı, ardından „Ayarlar ve hazır metinler“i aç. „Sohbette YZ yanıt önerileri“ altında işlevi aç (sahip veya yönetici).",
+        "İstersen üslup notlarını yaz, örneğin „Samimi, kısa, az emoji“. Hazır metinlerin de YZ'ye yardımcı olur.",
+        "Danışanın uygulamasında „Ayarlar“ altında bir kez onay verir. Onay yoksa düğme yalnızca bir not gösterir.",
+        "Danışanla sohbeti aç ve giriş alanının yanındaki parıltı simgesine dokun.",
+        "Üç öneri alırsın: kısa, ayrıntılı ve soru içeren. Birinde „Kullan“a dokun.",
+        "Metin artık giriş alanında. İstediğin gibi değiştir ve her zamanki gibi gönder.",
+      ],
+      tips: [
+        "Hiçbir şey otomatik gönderilmez. YZ yalnızca sohbet geçmişini bilir; randevu veya sayıları kendin ekle.",
+        "Konu ilaç, teşhis veya maddelerse bilerek öneri verilmez.",
+        "Ne kadar çok kendin yazarsan YZ üslubunu o kadar iyi yakalar. Her öneri paketinin YZ kotasından bir kez düşer.",
+      ],
+    },
     "rundnachrichten": {
       title: "Toplu mesajlar",
       summary: "Tüm danışanlara veya bir gruba tek mesaj, hemen ya da planlı.",

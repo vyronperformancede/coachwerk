@@ -11,6 +11,7 @@ import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
+import { prepareChatReply } from "../help/chat-reply-demo.mjs";
 import { clearAppBranding, resetAppBrandingFields, seedAppBranding } from "../help/app-branding-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -78,6 +79,13 @@ async function prepareChurnRadar(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   await seedChurnRadar(sb, { org: cfg.demoOrg, locale });
+}
+
+/** KI-Antwortvorschläge: Lenas Chat in der Aufnahmesprache, Funktion freigeschaltet (Vorschläge vom lokalen KI-Ersatz). */
+async function startChatReply(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  return `/app/nachrichten/${await prepareChatReply(sb, { org: cfg.demoOrg, locale })}`;
 }
 
 /** Coach-Branding: Logo, Icon und Domain (wartet auf DNS) vorbereiten; Name und Farbe trägt der Clip selbst ein. */
@@ -598,6 +606,23 @@ export const CLIPS = [
     { tap: true, target: '[data-testid="radar-message"] button[type="submit"]' }, { wait: 2600 },
     { tap: true, target: 'main details > summary' }, { wait: 600 },
     { scroll: 400, ms: 1600 }, { wait: 2200 },
+  ] },
+  // KI-Antworten im eigenen Stil: Vorschläge holen, einen übernehmen, anpassen, selbst senden
+  { id: "coach-chatReply", feature: "chatReply", as: "coach", device: "desktop", start: startChatReply, steps: [
+    { wait: 1200 },
+    { hover: true, target: '[data-testid="chat-reply-button"]' }, { wait: 500 },
+    { tap: true, target: '[data-testid="chat-reply-button"]' }, { wait: 2600 },
+    { hover: true, target: '[data-testid="chat-reply-suggestion"]:nth-child(1)' }, { wait: 1000 },
+    { hover: true, target: '[data-testid="chat-reply-suggestion"]:nth-child(2)' }, { wait: 1400 },
+    { tap: true, target: '[data-testid="chat-reply-suggestion"]:nth-child(2) button' }, { wait: 1600 },
+    // Text am Ende ergänzen (Cursor ans Ende, nicht in die Mitte klicken); Sprache aus <html lang>
+    { run: async (page) => {
+      const ta = page.locator('textarea[id^="composer-"]');
+      const lang = await page.evaluate(() => document.documentElement.lang.slice(0, 2));
+      await ta.evaluate((el) => { el.focus(); el.setSelectionRange(el.value.length, el.value.length); });
+      await ta.pressSequentially({ de: " Bis Donnerstag!", en: " See you Thursday!", tr: " Perşembe görüşürüz!" }[lang] ?? " Bis Donnerstag!", { delay: 110 });
+    } }, { wait: 900 },
+    { tap: true, target: 'textarea[id^="composer-"] ~ button' }, { wait: 2400 },
   ] },
   // Kunden-App-Branding: App-Name und Farbe eintragen, Vorschau aktualisiert sich, Logo/Icon, eigene Domain mit DNS-Eintrag
   { id: "coach-appBranding", feature: "appBranding", as: "coach", device: "desktop", start: "/app/branding", prepare: prepareAppBranding, cleanup: cleanupAppBranding, steps: [
