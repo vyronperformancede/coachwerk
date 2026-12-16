@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { AiFeature } from "@/lib/ai/guard";
 import { CHECKIN_OUTPUT_SCHEMA, checkinOutputSchema, type CheckinAiOutput } from "@/lib/ai/checkin-prompt";
 import { LAB_OUTPUT_SCHEMA, labOutputSchema, type LabAiOutput } from "@/lib/ai/lab-prompt";
+import { MENU_OUTPUT_SCHEMA, menuOutputSchema, type MenuAiOutput } from "@/lib/ai/menu-prompt";
 
 /**
  * KI-Assistent – Anbieter-Anbindung (Anthropic Claude).
@@ -89,6 +90,39 @@ export async function generateLabExtraction(system: string, input: LabInput): Pr
     let json: unknown;
     try { json = JSON.parse(text); } catch { return { ok: false, error: "invalid_output" }; }
     const parsed = labOutputSchema.safeParse(json);
+    return parsed.success ? { ok: true, data: parsed.data } : { ok: false, error: "invalid_output" };
+  } catch (e) {
+    console.error("ai_provider_error", e instanceof Anthropic.APIError ? e.status : "network");
+    return { ok: false, error: "provider_error" };
+  }
+}
+
+/** Standardmodell für den Speisekarten-Scanner; per AI_MENU_MODEL änderbar (z. B. claude-haiku-5-5 nach Test). */
+export const DEFAULT_MENU_MODEL = "claude-sonnet-5-5";
+
+/** Gerichte von Speisekarten-Fotos lesen und Nährwerte schätzen. Fotos und Ergebnis werden weder gespeichert noch geloggt. */
+export async function generateMenuEstimates(system: string, userText: string, images: { base64: string; mediaType: "image/jpeg" }[]): Promise<AiResult<MenuAiOutput>> {
+  if (!aiStatus().available) return { ok: false, error: "not_configured" };
+  const content: Anthropic.Beta.BetaContentBlockParam[] = [
+    ...images.map((img) => ({ type: "image" as const, source: { type: "base64" as const, media_type: img.mediaType, data: img.base64 } })),
+    { type: "text", text: userText },
+  ];
+  try {
+    const res = await getClient().beta.messages.create({
+      model: process.env.AI_MENU_MODEL || DEFAULT_MENU_MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content }],
+      output_config: { effort: "low", format: { type: "json_schema", schema: MENU_OUTPUT_SCHEMA as unknown as Record<string, unknown> } },
+    });
+    if (res.stop_reason === "refusal") return { ok: false, error: "refused" };
+    if (res.stop_reason === "max_tokens") return { ok: false, error: "invalid_output" };
+    const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+    let json: unknown;
+    try { json = JSON.parse(text); } catch { return { ok: false, error: "invalid_output" }; }
+    const parsed = menuOutputSchema.safeParse(json);
     return parsed.success ? { ok: true, data: parsed.data } : { ok: false, error: "invalid_output" };
   } catch (e) {
     console.error("ai_provider_error", e instanceof Anthropic.APIError ? e.status : "network");

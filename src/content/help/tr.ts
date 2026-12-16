@@ -134,6 +134,24 @@ export const helpTr: HelpTexts = {
         "Zamanlayıcı çalışırken ekran açık kalır. Sesli sinyalleri hoparlör simgesiyle kapatabilirsin.",
       ],
     },
+    "ki-formcheck": {
+      title: "Kamerayla yapay zekâ form kontrolü",
+      summary: "Telefonu yerleştir ve antrenman yap: Uygulama tekrarlarını sayar ve teknik ipuçları verir – kamera görüntüsü cihazında kalır.",
+      steps: [
+        "„Antrenman“ı aç ve „Yapay zekâ form kontrolü“ne dokun. Antrenman sırasında uygun egzersizlerde (ör. squat veya şınav) „Form kontrolü“ düğmesini bulursun.",
+        "Egzersizi seç: squat, şınav, lunge, omuz press, biceps curl veya kalça kaldırma. Altında telefonu nereye koyman gerektiği yazar.",
+        "Telefonu 2–3 m uzağa yerleştir ve „Kamerayı başlat“a dokun. İlk seferde uygulama yapay zekâ modelini (yaklaşık 20 MB) yükler ve kamera izni ister.",
+        "„Hazır. Başla!“ görünene kadar başlangıç pozisyonuna geç, sonra normal şekilde antrenman yap. Sol üstte uygulama her tam tekrarı sayar ve sesli söyler.",
+        "Bir şey fark ederse iskelet turuncuya döner ve altta ipucu çıkar, ör. „Dizlerini dışa it“. Eksik tekrarlar sayılmaz.",
+        "„Seti bitir“e dokun: Kaç tekrarın temiz olduğunu ve neye dikkat etmen gerektiğini görürsün. Antrenmanda tek dokunuşla tekrarları sıradaki sete kaydedersin.",
+      ],
+      tips: [
+        "Yandan bakıldığında uygulama squat derinliğini ve gövdeyi, önden dizleri kontrol eder. Sağ üstte hangi görünümü algıladığını görürsün.",
+        "İyi ışık, vücuda oturan kıyafet ve boş bir arka plan algılamayı iyileştirir.",
+        "„Yalnızca iskeleti göster“ kamera görüntünü gizler. Sesli bildirimi „Sesli“ ile açıp kapatırsın.",
+        "Kamera görüntüsü yalnızca cihazında analiz edilir; hiçbir şey yüklenmez veya kaydedilmez. Form kontrolü bir yardımcıdır, antrenörün yerini tutmaz.",
+      ],
+    },
     "zirkeltraining": {
       title: "AMRAP ve EMOM ile devre antrenmanı",
       summary: "Uygulama seni devrende tur tur yönlendirir – zamanlayıcı, sesli sinyal ve titreşimle.",
@@ -355,6 +373,24 @@ export const helpTr: HelpTexts = {
       tips: [
         "„Koçtan“ işaretli kayıtları koçun ekledi. Onları işaretleyebilirsin ama değiştiremezsin.",
         "Gıda takviyeleri dengeli beslenmenin yerini tutmaz. İlaç kullanıyorsan veya önceden var olan bir hastalığın varsa önce doktoruna danış.",
+      ],
+    },
+    "speisekarten-scanner": {
+      title: "Menü tarayıcı",
+      summary: "Restoranda menünün fotoğrafını çek ve hangi yemeğin bugün kalan makrolarına en uygun olduğunu gör.",
+      steps: [
+        "„Beslenme“yi aç. Bugün için üstte „Dışarıda mı yiyorsun? Menüyü tara“ kartını görürsün. Ona dokun.",
+        "İlk seferde fotoğrafların, günün kalan değerlerinle birlikte yapay zekâ hizmetine iletilmesine bir kez onay verirsin.",
+        "„Fotoğraf çek“ veya „Fotoğraflardan seç“e dokun. Uzun menülerde ikinci bir sayfanın fotoğrafını da ekle.",
+        "İstersen „Vejetaryen“ veya „Yüksek protein“ gibi tercihleri ve bugün bundan sonra bir şey yiyip yemeyeceğini seç.",
+        "„Uygun yemekleri bul“a dokun. Yaklaşık 10 ila 30 saniye sonra tahmini kalori ve makrolarla, kısa bir açıklamayla ve çoğu zaman bir sipariş ipucuyla en uygun üç yemeği görürsün.",
+        "Öğünü seç ve „Kaydet“e dokun. Yemek günlüğüne hızlı kayıt olarak eklenir. „Diğer yemekler“ altında tanınan tüm yemekleri bulursun.",
+      ],
+      tips: [
+        "Değerler olağan bir restoran porsiyonu için tahminlerdir. Belirgin şekilde farklı olabilir ve alerjen bilgisi içermez.",
+        "Fotoğraflar ve sonuçlar saklanmaz. Yalnızca fotoğraflar, günün kalan değerlerin ve tercihlerin iletilir, adın iletilmez.",
+        "Ayda sınırlı sayıda tarama hakkın var; kalan sayı düğmenin altında görünür. Onayını Ayarlar → Onaylar altında geri alabilirsin.",
+        "Özellik Plus aboneliğinden itibaren dahildir. Koçu olan danışanlar, koçlarının tarifesi içeriyorsa kullanabilir.",
       ],
     },
     mahlzeitenfotos: {
@@ -932,6 +968,21 @@ export const helpTr: HelpTexts = {
         "Hedef değerleri olan aktif bir beslenme planı bu günlük hedeflerden önceliklidir.",
         "„Beslenmeyi yönet“ yetkisi olan ekip üyeleri değişiklik yapabilir. Danışanı yalnızca görebilenler her şeyi salt okunur görür.",
         "Öneriler hedefi haftada en fazla 250 kcal değiştirir ve asla 1.200 kcal'nin altına inmez.",
+      ],
+    },
+    "speisekarten-scanner-kunden": {
+      title: "Danışanlar için menü tarayıcı",
+      summary: "Danışanların restoranda menünün fotoğrafını çeker ve hangi yemeğin kalan makrolarına uyduğunu görür.",
+      steps: [
+        "Menü tarayıcı tarifene dahilse danışanların bugünkü beslenme günlüğünde „Dışarıda mı yiyorsun? Menüyü tara“ kartını görür.",
+        "Danışan bir kez onay verir, menünün fotoğrafını çeker ve „Vejetaryen“ veya „Yüksek protein“ gibi tercihleri seçer.",
+        "Temel, beslenme planındaki günlük hedefler veya danışanın kendi hedefleridir; o ana kadar yenenler düşülür.",
+        "Danışan seçtiği yemeği tek dokunuşla hızlı kayıt olarak ekler. Bunu beslenme kaydında diğer kayıtlar gibi görürsün.",
+      ],
+      tips: [
+        "Fotoğraflar ve yapay zekâ sonuçları saklanmaz. Yalnızca danışanın kaydettiğini görürsün.",
+        "Her danışanın aylık bir tarama sınırı vardır. Taramalar check-in asistanının yapay zekâ kotasına sayılmaz.",
+        "Değerler tahmindir. Kesin değerler için danışan her zamanki gibi tek tek besinleri kaydeder.",
       ],
     },
     "mahlzeitenfotos-kommentieren": {

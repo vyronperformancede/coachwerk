@@ -1,6 +1,7 @@
 // Lokaler Ersatz für die Anthropic-API (nur E2E): liefert einen festen, strukturierten Entwurf und merkt sich die letzte
 // Anfrage, damit der Test prüfen kann, was übertragen worden wäre. Start: node tests/e2e/support/fake-anthropic.mjs 4010
 import { createServer } from "node:http";
+import { menuAiResponse } from "./menu-demo.mjs";
 
 let last = null;
 const port = Number(process.argv[2] ?? 4010);
@@ -11,6 +12,17 @@ createServer((req, res) => {
   req.on("end", () => {
     last = { url: req.url, headers: { "anthropic-beta": req.headers["anthropic-beta"] ?? null }, body: JSON.parse(body || "{}") };
     const text = JSON.stringify(last.body.messages ?? []);
+    // Speisekarten-Scanner: feste, fiktive Karte; Sprache aus dem Systemprompt
+    const system = JSON.stringify(last.body.system ?? "");
+    if (system.includes("Speisekarte")) {
+      const locale = system.includes("English") ? "en" : system.includes("Türkçe") ? "tr" : "de";
+      res.writeHead(200, { "content-type": "application/json", "request-id": "req_fake_menu" });
+      res.end(JSON.stringify({
+        id: "msg_fake_menu", type: "message", role: "assistant", model: last.body.model, stop_reason: "end_turn", stop_sequence: null,
+        content: [{ type: "text", text: JSON.stringify(menuAiResponse(locale)) }], usage: { input_tokens: 3900, output_tokens: 1700 },
+      }));
+      return;
+    }
     // Laborbefund auslesen: feste Messwerte (eine bewusst „verlesene“ Zahl, die der Test im Prüfschritt korrigiert)
     if (JSON.stringify(last.body.system ?? "").includes("Laborbefunde")) {
       const lab = {

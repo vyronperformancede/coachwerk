@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { loadOrgFeatures } from "@/server/billing";
 import Link from "next/link";
-import { BarChart3, Pill, Settings, ShoppingCart, Timer } from "lucide-react";
+import { BarChart3, ChevronRight, Pill, ScanText, Settings, ShoppingCart, Timer } from "lucide-react";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -25,6 +25,7 @@ import { SupplementChecklist } from "@/components/nutrition/supplement-checklist
 import { TargetSuggestionCard } from "@/components/nutrition/target-suggestion";
 import { decideOwnTargetAction, refreshOwnTargetAction } from "@/server/nutrition-goals-actions";
 import { Badge } from "@/components/ui/feedback";
+import { menuScanStatus } from "@/server/menu-scan";
 
 export const generateMetadata = () => pageMetadata("nutrition");
 
@@ -95,10 +96,11 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
     ? { kcal: planDay!.kcal_target, protein_g: planDay!.protein_target_g, carbs_g: planDay!.carbs_target_g, fat_g: planDay!.fat_target_g, fromPlan: true }
     : { kcal: own.kcal, protein_g: own.protein_g, carbs_g: own.carbs_g, fat_g: own.fat_g, fromPlan: false };
   const dayType = planGoals ? (planDay!.kind === "custom" ? null : planDay!.kind) : own.dayType;
-  const [suggestions, fasts, supplements] = await Promise.all([
+  const [suggestions, fasts, supplements, menuScan] = await Promise.all([
     isToday && settings?.adaptive_enabled ? loadSuggestions(clientId, 1) : Promise.resolve([]),
     isToday ? loadFasts(clientId, 2) : Promise.resolve([]),
     loadSupplementDay(clientId, date),
+    isToday ? menuScanStatus(membership.organizationId) : Promise.resolve(null),
   ]);
   const suggestion = suggestions[0] && (suggestions[0].status === "pending" || (await requestTime()) - new Date(suggestions[0].created_at).getTime() < 7 * 86_400_000) && suggestions[0].status !== "dismissed" && suggestions[0].status !== "accepted" ? suggestions[0] : null;
   const activeFast = fasts.find((f) => !f.ended_at) ?? null;
@@ -124,6 +126,17 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
         </div>
       </div>
       <WeekStrip date={date} today={today} weekStart={weekStart} filled={weekDays.filter((d) => d.count > 0).map((d) => d.date)} />
+      {menuScan && menuScan.state !== "off" && menuScan.state !== "trial" && (
+        <Link href="/kunde/ernaehrung/speisekarte" data-testid="menu-scan-link"
+          className="flex min-h-11 items-center gap-3 rounded-xl border border-gold/40 bg-surface px-4 py-3 hover:border-gold">
+          <ScanText className="size-5 shrink-0 text-gold" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold">{t("menuScan.entryTitle")}</span>
+            <span className="block text-xs text-fg-3">{t("menuScan.entryText")}</span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-fg-3" aria-hidden />
+        </Link>
+      )}
       {!assignment && <Alert tone="info">{t("diary.noPlan")}</Alert>}
       {suggestion && (
         <TargetSuggestionCard s={suggestion} canDecide={membership.kind === "personal"} decide={decideOwnTargetAction}

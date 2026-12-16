@@ -3339,6 +3339,26 @@ isOneToOne: false
       referencedColumns: ["key"]
     }
                   ]
+                },"menu_scan_usage": {
+                  Row: {
+                    "created_at": string,"id": string,"organization_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"organization_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"organization_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "menu_scan_usage_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"message_broadcasts": {
                   Row: {
                     "audience": string,"body": string,"created_at": string,"created_by": string,"group_id": string | null,"id": string,"organization_id": string,"recipient_count": number,"scheduled_at": string,"sent_at": string | null,"skipped_count": number,"status": string,"updated_at": string
@@ -5823,6 +5843,9 @@ isOneToOne: false
 "marketplace_open":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"menu_scan_consume":
+{ Args: { "p_org": string,"p_user": string }; Returns: string
+                           },
 "my_account_locked":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -5837,6 +5860,9 @@ isOneToOne: false
                            },
 "my_lab_ai_consent":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"my_menu_scan_status":
+{ Args: { "p_org": string }; Returns: Json
                            },
 "my_onboarding":
 { Args: { "p_org": string }; Returns: Json
