@@ -8,6 +8,7 @@ import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
+import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -303,6 +304,22 @@ async function preparePosePhoto() {
 }
 
 /** Ziele, Vorschlag, Fasten und Supplements frisch anlegen (Selbst-Trackerin bzw. Lena mit Coach), Namen in der Aufnahmesprache (nur lokal). */
+/** Einkaufsliste: Plan mit Mahlzeiten für Lena (Coach-Weg) bzw. Tagebuch der Selbst-Trackerin, Namen je Sprache, Haken leeren. */
+async function prepareShopping(locale, who) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  if (who === "self") {
+    const me = await selfClient(sb, cfg.self.email);
+    await localizeNutrition(sb, me.id, locale);
+    await sb.from("client_shopping_lists").delete().eq("client_id", me.id);
+    return;
+  }
+  const lena = (await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
+  const coachUserId = (await sb.from("organization_members").select("user_id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single()).data.user_id;
+  await seedShoppingPlan(sb, { org: cfg.demoOrg, coachUserId, clientId: lena.id, day: berlinDay });
+  await localizeShopping(sb, { org: cfg.demoOrg, clientId: lena.id, locale });
+}
+
 async function prepareNutritionGoals(locale, who = "self") {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
@@ -455,6 +472,18 @@ export const CLIPS = [
     { hover: true, target: 'main [data-testid="target-accept"]' }, { wait: 900 },
     { tap: true, target: 'main [data-testid="target-accept"]' }, { wait: 1500 },
     { scroll: 420, ms: 2000 }, { wait: 700 }, { scroll: 420, ms: 2000 }, { wait: 600 },
+  ] },
+  { id: "coach-shopping", feature: "shopping", as: "client", device: "mobile", start: "/kunde/ernaehrung/einkaufsliste", prepare: (l) => prepareShopping(l, "coach"), steps: [
+    { wait: 900 },
+    { tap: true, target: 'main button[aria-pressed]:has-text("4")' }, { wait: 900 },
+    { tap: true, target: 'main button:has(.lucide-plus):not([type=submit])' }, { wait: 1100 },
+    { scroll: 360, ms: 1600 }, { wait: 400 },
+    { tap: true, target: 'main [data-testid="shop-item"] >> nth=0' }, { wait: 500 },
+    { tap: true, target: 'main [data-testid="shop-item"] >> nth=1' }, { wait: 500 },
+    { tap: true, target: 'main [data-testid="shop-item"] >> nth=3' }, { wait: 900 },
+    { scroll: -360, ms: 1200 }, { wait: 300 },
+    { tap: true, target: 'main [data-testid="tab-prep"]' }, { wait: 1200 },
+    { scroll: 480, ms: 2200 }, { wait: 600 }, { scroll: 480, ms: 2200 }, { wait: 600 },
   ] },
   { id: "coach-booking", feature: "booking", as: "coach", device: "desktop", start: "/coach/demo-coaching", prepare: prepareBooking, steps: [
     { scroll: 420, ms: 1800 }, { wait: 500 },
@@ -685,6 +714,18 @@ export const CLIPS = [
     { go: "/kunde/ernaehrung/supplements" }, { wait: 700 },
     { tap: true, target: 'main [data-testid="supplement-checklist"] button[aria-checked="false"]' }, { wait: 900 },
     { tap: true, target: 'main [data-testid="supplement-checklist"] button[aria-checked="false"]' }, { wait: 1200 },
+  ] },
+  { id: "self-shopping", feature: "shopping", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: (l) => prepareShopping(l, "self"), steps: [
+    { wait: 700 },
+    { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main a[href="/kunde/ernaehrung/einkaufsliste"]' }, { wait: 1200 },
+    { tap: true, target: 'main button[aria-pressed]:has-text("5")' }, { wait: 900 },
+    { scroll: 330, ms: 1500 }, { wait: 400 },
+    { tap: true, target: 'main [data-testid="shop-item"] >> nth=0' }, { wait: 450 },
+    { tap: true, target: 'main [data-testid="shop-item"] >> nth=1' }, { wait: 450 },
+    { tap: true, target: 'main [data-testid="shop-item"] >> nth=2' }, { wait: 900 },
+    { scroll: 1400, ms: 2600 }, { wait: 400 },
+    { type: { de: "Spülmittel", en: "Dish soap", tr: "Deterjan" }, target: 'main form input' }, { wait: 500 },
+    { tap: true, target: 'main form button[type=submit]' }, { wait: 1400 },
   ] },
   { id: "self-passkey", feature: "passkey", as: "self", device: "mobile", start: "/kunde/einstellungen", prepare: resetPasskeys, setup: passkeyDevice, steps: [
     { run: async (page) => { await page.evaluate(() => { const el = document.getElementById("passkeys"); scrollTo({ top: el.getBoundingClientRect().top + scrollY - 80, behavior: "smooth" }); }); await new Promise((r) => setTimeout(r, 1400)); } },

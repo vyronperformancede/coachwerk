@@ -1165,6 +1165,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_shopping_lists": {
+                  Row: {
+                    "checked": (string)[],"client_id": string,"created_at": string,"created_by": string | null,"extras": NonNullable<Json>,"organization_id": string,"people": number,"period_days": number,"period_start": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "checked"?: (string)[],"client_id": string,"created_at"?: string,"created_by"?: string | null,"extras"?: NonNullable<Json>,"organization_id": string,"people"?: number,"period_days"?: number,"period_start": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "checked"?: (string)[],"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"extras"?: NonNullable<Json>,"organization_id"?: string,"people"?: number,"period_days"?: number,"period_start"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_shopping_lists_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_shopping_lists_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_status_events": {
                   Row: {
                     "changed_at": string,"client_id": string,"from_status": Database["public"]['Enums']["client_status"] | null,"id": number,"organization_id": string,"to_status": Database["public"]['Enums']["client_status"]

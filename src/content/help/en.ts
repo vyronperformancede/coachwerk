@@ -332,6 +332,34 @@ export const helpEn: HelpTexts = {
         "Intermittent fasting is not suitable for everyone, for example during pregnancy, with diabetes or eating disorders. If in doubt, talk to your doctor first.",
       ],
     },
+    "einkaufsliste": {
+      title: "Shopping list",
+      summary: "Your shopping list is created automatically from your nutrition plan, sorted by store section.",
+      steps: [
+        "Open “Nutrition” and tap the shopping cart icon at the top.",
+        "Choose the start day and how many days you're shopping for, for example 3 days or a week. Use plus and minus to set how many people you cook for.",
+        "Amounts are added up across all meals in the period, and recipes are broken down into their ingredients. For countable foods you also see roughly how many pieces that is.",
+        "In the store, tap an item to tick it off. Use the eye icon to hide ticked items.",
+        "Under “Your own items” you add things that aren't in the plan, for example dish soap.",
+        "Use “Share” to send the open items, for example via WhatsApp, to someone who shops for you.",
+      ],
+      tips: [
+        "Ticking works without signal in the supermarket, too. Your ticks sync once you're back online.",
+        "If you don't have a nutrition plan, the list is built from your diary of the last 7 days.",
+        "Once the period is over, the list automatically starts again from today the next time you open it.",
+      ],
+    },
+    "meal-prep": {
+      title: "Meal prep amounts",
+      summary: "See at a glance how much to prepare per box and in total.",
+      steps: [
+        "Open the shopping list and tap “Meal prep”.",
+        "For each meal you see how many boxes you need in the chosen period, one per day.",
+        "On the left is the amount per box, on the right the total amount to cook. Recipes are shown in servings.",
+        "Change the period or number of people and the amounts update right away.",
+      ],
+      tips: ["Identical meals on training and rest days are combined so you can cook them in one go."],
+    },
     "supplements": {
       title: "Supplement plan",
       summary: "Add your supplements by time of day and tick off what you have taken.",
@@ -982,6 +1010,19 @@ export const helpEn: HelpTexts = {
       tips: [
         "Team members with the “Manage nutrition” permission can comment. Anyone who may only view the client sees the photos without a comment field.",
         "Only the client can delete photos. Remove your own comments with the trash icon.",
+      ],
+    },
+    "einkaufsliste-kunden": {
+      title: "Shopping list for your clients",
+      summary: "Every nutrition plan automatically turns into a shopping list with meal prep amounts.",
+      steps: [
+        "Add meals with foods or recipes to the nutrition plan and assign weekdays to the day types.",
+        "Below the plan you see the shopping list for one week, sorted by store section. It's also part of the print view.",
+        "Your clients find the list in the app under “Nutrition” behind the shopping cart icon. They choose the period and number of people, tick items off in the store and see the meal prep amounts per box.",
+      ],
+      tips: [
+        "Where a meal has alternatives, the first option counts for the shopping list.",
+        "If no day type has weekdays assigned, the list uses the first day type for every day.",
       ],
     },
     "lebensmittel-und-rezepte": {
