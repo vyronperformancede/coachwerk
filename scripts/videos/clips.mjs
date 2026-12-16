@@ -11,6 +11,7 @@ import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
+import { seedSocialPost } from "../help/social-post-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -77,6 +78,13 @@ async function prepareChurnRadar(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   await seedChurnRadar(sb, { org: cfg.demoOrg, locale });
+}
+
+/** Erfolgspost: Freigabe von Lena mit fiktiven Vorher/Nachher-Bildern und Zitat in der Aufnahmesprache (lokal). */
+async function prepareSocialPost(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await seedSocialPost(sb, { org: cfg.demoOrg, locale });
 }
 
 /** Zyklusbasiertes Training: Zyklusdaten mit Anpassung für Jana (selbst) und Lena (Freigabe an den Demo-Coach), lokal. */
@@ -574,6 +582,21 @@ export const CLIPS = [
     { scroll: 520, ms: 2200 }, { wait: 1500 },
   ] },
   // Abbruch-Radar: Dashboard-Kachel, Gründe je Kunde, Nachrichtenvorschlag senden, Bewertung erklärt
+  // Erfolgspost: aus der Kundenakte zum Generator, Folien ansehen, auf Story umschalten, Reel erstellen, Textvorschlag
+  { id: "coach-socialPost", feature: "socialPost", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareSocialPost, steps: [
+    { wait: 500 },
+    { scrollTo: '[data-testid="client-social-post"]', ms: 1800 }, { wait: 900 },
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: '[data-testid="client-social-post"] a' }, { wait: 1200 },
+    { scrollTo: '[data-testid="social-slides"]', ms: 2000 }, { wait: 2200 },
+    { hover: true, target: '[data-testid="social-slide-beforeAfter"]' }, { wait: 1200 },
+    { hover: true, target: '[data-testid="social-slide-curve"]' }, { wait: 1200 },
+    { hover: true, target: '[data-testid="social-format"]' },
+    { run: async (page) => { await page.getByTestId("social-format").selectOption("story"); await page.waitForTimeout(2500); } }, { wait: 1200 },
+    { scrollTo: '[data-testid="social-reel"]', ms: 1600 }, { wait: 400 },
+    { tap: true, target: '[data-testid="social-reel"]' }, { wait: 3800 },
+    { scrollTo: '[data-testid="social-caption"]', ms: 1800 }, { wait: 1200 },
+    { tap: true, target: '[data-testid="social-copy"]' }, { wait: 2200 },
+  ] },
   { id: "coach-churnRadar", feature: "churnRadar", as: "coach", device: "desktop", start: "/app", prepare: prepareChurnRadar, steps: [
     { wait: 600 },
     { scrollTo: '[data-testid="dashboard-radar"]', ms: 2200 }, { wait: 1800 },

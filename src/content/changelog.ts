@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "Erfolgspost für Social Media", items: [
+    "Coaches machen aus der Erfolgsgeschichte eines Kunden mit einem Klick einen Instagram-Beitrag, eine Story oder ein kurzes Reel – mit Vorher/Nachher, Gewichtsverlauf, Bestwerten und Zitat im eigenen Branding.",
+    "Gezeigt wird nur, was der Kunde selbst freigibt. Er wählt Fotos, Zahlen und wie sein Name erscheint und kann die Freigabe jederzeit widerrufen.",
+    "Dazu gibt es einen Textvorschlag mit Hashtags in Deutsch, Englisch oder Türkisch.",
+  ] },
   { date: "2026-12-16", title: "Abbruch-Radar für Coaches", items: [
     "Das Abbruch-Radar unter „Kundenbindung“ zeigt früh, welche Kunden abspringen könnten: weniger in der App, ausgelassene Check-ins, weniger Training oder Ernährungseinträge, sinkende Stimmung, offene Zahlungen.",
     "Jede Einstufung nennt ihre Gründe. Dazu gibt es einen fertigen Nachrichtenvorschlag in der Sprache des Kunden, den du anpasst und direkt in den Chat sendest.",
@@ -159,6 +164,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "Success post for social media", items: [
+    "With one click, coaches turn a client's success story into an Instagram post, story or short reel – with before/after, weight curve, personal records and quote in their own branding.",
+    "Only what the client approves is shown. Clients choose photos, numbers and how their name appears, and can withdraw consent at any time.",
+    "A suggested caption with hashtags in German, English or Turkish is included.",
+  ] },
   { date: "2026-12-16", title: "Churn radar for coaches", items: [
     "The churn radar under “Retention” shows early which clients might drop out: less time in the app, skipped check-ins, less training or fewer food entries, falling mood, open payments.",
     "Every rating names its reasons. You also get a ready message suggestion in the client's language that you adjust and send straight to the chat.",
@@ -304,6 +314,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Sosyal medya için başarı gönderisi", items: [
+    "Koçlar bir danışanın başarı hikâyesini tek tıkla Instagram gönderisi, hikâye veya kısa bir reel'e dönüştürür – önce/sonra, kilo eğrisi, kişisel rekorlar ve alıntıyla, kendi markalarıyla.",
+    "Yalnızca danışanın onayladıkları gösterilir. Danışan fotoğrafları, rakamları ve isminin nasıl görüneceğini seçer, onayını istediği zaman geri çekebilir.",
+    "Almanca, İngilizce veya Türkçe hashtag'li bir metin önerisi de sunulur.",
+  ] },
   { date: "2026-12-16", title: "Koçlar için bırakma radarı", items: [
     "„Bağlılık“ altındaki bırakma radarı hangi danışanların bırakabileceğini erkenden gösterir: uygulamada daha az zaman, atlanan check-in'ler, daha az antrenman veya beslenme kaydı, düşen ruh hali, açık ödemeler.",
     "Her değerlendirme nedenlerini gösterir. Ayrıca danışanın dilinde hazır bir mesaj önerisi alırsın; düzenleyip doğrudan sohbete gönderirsin.",

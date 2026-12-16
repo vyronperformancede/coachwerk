@@ -22,6 +22,7 @@ import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
+import { localizeSocialPost, seedSocialPost } from "./social-post-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -80,6 +81,8 @@ for (const [c, share] of [[jana, false], [lena, true]]) {
 }
 // Team-Challenge mit zwei Teams und Schritten der letzten Tage
 const teamChallenge = await seedTeamChallenge(admin, { org: demoOrg, coachUserId });
+// Erfolgspost: Freigabe von Lena mit fiktiven Vorher/Nachher-Bildern und Gewichtsverlauf
+await seedSocialPost(admin, { org: demoOrg });
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
 const fill = (p) => p.replace("{teamChallenge}", teamChallenge).replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
@@ -147,6 +150,7 @@ if (!pdfOnly) {
       await localizeChallenges(admin, locale);
       await localizeCycle(admin, locale);
       await localizeShopping(admin, { org: demoOrg, clientId: lena.id, locale });
+      await localizeSocialPost(admin, { org: demoOrg, locale });
       // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
       if (list.some((a) => a.shot.focus === "scan:menu")) await prepareMenuScan(admin, { email: cfg.self.email, demoOrg, locale });
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });

@@ -597,6 +597,22 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Andere sehen deinen Anzeigenamen nur, wenn du zustimmst.", "Gesundheitsdaten wie Gewicht teilt eine Challenge nie."],
     },
+    "erfolgspost-freigeben": {
+      title: "Erfolgspost freigeben",
+      summary: "Entscheide selbst, ob und was dein Coach von deinem Erfolg auf Social Media zeigen darf.",
+      steps: [
+        "Bittet dich dein Coach um die Freigabe, erscheint auf der Startseite ein Hinweis. Tippe auf „Ansehen“.",
+        "Wähle aus, was gezeigt werden darf: Vorher/Nachher-Fotos, Gewichtsverlauf, Kraft-Bestwerte und die Anzahl deiner Trainings.",
+        "Schreibe auf Wunsch ein kurzes Zitat in deinen Worten. Dein Coach kann es nicht ändern.",
+        "Wähle, wie dein Name erscheint: Vorname mit Initial, nur Vorname oder anonym.",
+        "Bestätige die Einwilligung und tippe auf „Freigeben“. Dein Coach wird benachrichtigt.",
+      ],
+      tips: [
+        "Fotos werden nur gezeigt, wenn du beim einzelnen Fortschrittsbild „Veröffentlichung erlauben“ gewählt hast.",
+        "Du kannst die Auswahl jederzeit ändern oder mit „Freigabe widerrufen“ zurückziehen. Dein Coach muss veröffentlichte Beiträge dann löschen.",
+        "Die Freigabe ist freiwillig und hat keinen Einfluss auf dein Coaching.",
+      ],
+    },
     "coach-bewerten": {
       title: "Coach bewerten",
       summary: "Hast du deinen Coach über „Coach finden“ gefunden, kannst du ihn bewerten.",
@@ -634,6 +650,25 @@ export const helpDe: HelpTexts = {
         "Den Text kannst du nicht ändern. So bleiben die Stimmen echt.",
         "Ändert der Kunde seinen Text, verschwindet er bis zur neuen Freigabe. Zieht er ihn zurück, wird er sofort gelöscht.",
         "Automatisch fragen: Nutze in „Automatisierungen“ die Aktion „Um Erfolgsgeschichte bitten“, zum Beispiel beim Coaching-Jubiläum.",
+      ],
+    },
+    "erfolgspost": {
+      title: "Erfolgspost für Instagram",
+      summary: "Aus der Erfolgsgeschichte eines Kunden wird mit seiner Einwilligung ein Beitrag, eine Story oder ein Reel in deinem Branding.",
+      steps: [
+        "Öffne die Kundenakte und tippe bei „Erfolgspost für Social Media“ auf „Erfolgspost erstellen“.",
+        "Ohne Freigabe tippst du auf „Um Freigabe bitten“. Der Kunde bekommt eine Benachrichtigung und wählt selbst, was gezeigt werden darf: Vorher/Nachher-Fotos, Gewichtsverlauf, Kraft-Bestwerte, Trainingszahlen und ein eigenes Zitat.",
+        "Sobald der Kunde freigegeben hat, wirst du benachrichtigt. Oben siehst du, welche Angaben freigegeben sind und wie sein Name erscheint.",
+        "Wähle Format (Beitrag 4:5 oder Story/Reel 9:16), Sprache, Zeitraum und bei Fotos das Vorher- und Nachher-Bild.",
+        "Die Folien erscheinen sofort als Vorschau: Titel, Vorher/Nachher, Zahlen, Verlauf und Zitat. Lade einzelne Folien oder alle als Karussell herunter.",
+        "„Reel erstellen“ setzt die Folien im Browser zu einem kurzen Video ohne Ton zusammen. Lade es herunter und füge auf Instagram Musik hinzu.",
+        "Kopiere den Textvorschlag mit „Text kopieren“ und passe ihn bei Bedarf an.",
+      ],
+      tips: [
+        "Logo und Akzentfarbe kommen aus deiner Coach-Website (Menü „Website“).",
+        "Fotos erscheinen nur, wenn der Kunde die Veröffentlichung beim einzelnen Bild erlaubt hat.",
+        "Widerruft der Kunde die Freigabe, bekommst du eine Benachrichtigung. Lösche dann die veröffentlichten Beiträge.",
+        "Die Bilder werden bei jedem Abruf neu erzeugt und nirgends gespeichert.",
       ],
     },
     "abbruch-radar": {

@@ -593,6 +593,22 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["Others only see your display name if you agree.", "A challenge never shares health data such as weight."],
     },
+    "erfolgspost-freigeben": {
+      title: "Approve a success post",
+      summary: "Decide for yourself whether and what your coach may show of your success on social media.",
+      steps: [
+        "When your coach asks for your consent, a notice appears on your home screen. Tap \"View\".",
+        "Choose what may be shown: before/after photos, weight curve, strength records and the number of your workouts.",
+        "If you like, write a short quote in your own words. Your coach can't change it.",
+        "Choose how your name appears: first name with initial, first name only or anonymous.",
+        "Confirm your consent and tap \"Approve\". Your coach will be notified.",
+      ],
+      tips: [
+        "Photos are only shown if you chose \"Allow publication\" for the individual progress photo.",
+        "You can change your selection at any time or withdraw it with \"Withdraw consent\". Your coach must then delete published posts.",
+        "Consent is voluntary and has no effect on your coaching.",
+      ],
+    },
     "coach-bewerten": {
       title: "Review your coach",
       summary: "If you found your coach through “Find a coach”, you can review them.",
@@ -630,6 +646,25 @@ export const helpEn: HelpTexts = {
         "You can't edit the text. That keeps the voices genuine.",
         "If the client changes their text, it disappears until you approve it again. If they withdraw it, it is deleted immediately.",
         "Ask automatically: use the “Ask for a success story” action in “Automations”, for example on the coaching anniversary.",
+      ],
+    },
+    "erfolgspost": {
+      title: "Success post for Instagram",
+      summary: "With your client's consent, their success story becomes a post, story or reel in your branding.",
+      steps: [
+        "Open the client profile and tap \"Create success post\" under \"Success post for social media\".",
+        "Without consent, tap \"Ask for consent\". The client gets a notification and decides what may be shown: before/after photos, weight curve, strength records, training numbers and an own quote.",
+        "As soon as the client approves, you get a notification. At the top you can see which details are approved and how the name appears.",
+        "Choose the format (feed post 4:5 or story/reel 9:16), language, period and, for photos, the before and after picture.",
+        "The slides appear as a preview right away: title, before/after, numbers, curve and quote. Download single slides or all of them as a carousel.",
+        "\"Create reel\" puts the slides together in your browser as a short silent video. Download it and add music on Instagram.",
+        "Copy the suggested caption with \"Copy text\" and adjust it if needed.",
+      ],
+      tips: [
+        "Logo and accent colour come from your coach website (menu \"Website\").",
+        "Photos only appear if the client allowed publication for that individual picture.",
+        "If the client withdraws consent, you get a notification. Then delete the published posts.",
+        "The images are generated anew each time and are not stored anywhere.",
       ],
     },
     "abbruch-radar": {

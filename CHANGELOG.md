@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Erfolgspost für Social Media (2026-12-16)
+
+### Neu
+- Erfolgspost (`/app/kunden/[id]/erfolgspost`): Coach erstellt aus der Erfolgsgeschichte eines Kunden ein Instagram-Karussell (4:5), Story (9:16) und ein Reel (MP4/WebM im Browser per Canvas + MediaRecorder, ca. 2,8 s je Folie, ohne Ton) im eigenen Branding (Website-Logo + Akzentfarbe); Folien Titel, Vorher/Nachher, Zahlen, Gewichtsverlauf, Zitat; Sprache de/en/tr wählbar; Textvorschlag mit Hashtags
+- Bild-Route `/app/kunden/[id]/erfolgspost/bild` (next/og, Werte serverseitig, URL nur Auswahl, `no-store`, Rate-Limit); Fotos nur mit Einzel-Veröffentlichungserlaubnis (`progress_photos.publication_consent_at`), Gewicht nicht bei `hide_body_weight`; „Erstellt mit A-I-1“ nur ohne Tarif-Funktion `branding`
+- Kundenseite `/kunde/erfolgspost`: Kunde wählt Fotos, Gewichtsverlauf, Kraft-Bestwerte, Trainingszahlen, eigenes Zitat und Namensanzeige, ausdrückliche Einwilligung (Gesundheitsdaten genannt), Widerruf löscht und benachrichtigt den Coach; Hinweis auf der Startseite bei offener Anfrage
+- Migration `20261216007100_social_success_posts`: Tabelle `client_social_consents` (RLS, Schreiben nur per RPC), RPCs `request_social_consent`, `grant_social_consent`, `withdraw_social_consent`, Benachrichtigungen `social_post.*`; RLS- und Unit-Tests
+- Startseite, /funktionen, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideo coach-socialPost de/en/tr
+
 ## [Unreleased] – Abbruch-Radar für Coaches (2026-12-16)
 
 ### Neu

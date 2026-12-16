@@ -72,6 +72,12 @@ export async function seedSocialPost(sb, { org, locale = "de" }) {
   return { clientId: lena.id };
 }
 
+/** Zitat in der Aufnahmesprache (Freigabe bleibt bestehen). */
+export async function localizeSocialPost(sb, { org, locale }) {
+  const lena = must(await sb.from("clients").select("id").eq("organization_id", org).eq("first_name", "Lena").single(), "Lena");
+  await sb.from("client_social_consents").update({ quote: QUOTES[locale] ?? QUOTES.de }).eq("client_id", lena.id);
+}
+
 // Direkt ausführbar: node scripts/help/social-post-demo.mjs [de|en|tr]
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { createClient } = await import("@supabase/supabase-js");

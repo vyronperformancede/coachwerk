@@ -593,6 +593,22 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Diğerleri görünen adını yalnızca sen izin verirsen görür.", "Bir meydan okuma kilo gibi sağlık verilerini asla paylaşmaz."],
     },
+    "erfolgspost-freigeben": {
+      title: "Başarı gönderisini onayla",
+      summary: "Koçunun başarını sosyal medyada gösterip göstermeyeceğine ve neyi göstereceğine sen karar verirsin.",
+      steps: [
+        "Koçun senden onay istediğinde ana sayfada bir bildirim görünür. \"Görüntüle\"ye dokun.",
+        "Neyin gösterilebileceğini seç: önce/sonra fotoğrafları, kilo eğrisi, kuvvet rekorları ve antrenman sayın.",
+        "İstersen kendi sözlerinle kısa bir alıntı yaz. Koçun bunu değiştiremez.",
+        "İsminin nasıl görüneceğini seç: baş harfli ad, yalnızca ad veya isimsiz.",
+        "Onayı işaretle ve \"Onayla\"ya dokun. Koçuna bildirim gider.",
+      ],
+      tips: [
+        "Fotoğraflar yalnızca ilgili ilerleme fotoğrafında \"Yayınlanmasına izin ver\" seçtiysen gösterilir.",
+        "Seçimini istediğin zaman değiştirebilir veya \"Onayı geri çek\" ile geri alabilirsin. Koçun bu durumda yayınlanan gönderileri silmek zorundadır.",
+        "Onay gönüllüdür ve koçluğunu etkilemez.",
+      ],
+    },
     "coach-bewerten": {
       title: "Koçunu değerlendir",
       summary: "Koçunu „Koç bul“ üzerinden bulduysan onu değerlendirebilirsin.",
@@ -630,6 +646,25 @@ export const helpTr: HelpTexts = {
         "Metni değiştiremezsin. Böylece yorumlar gerçek kalır.",
         "Danışan metnini değiştirirse yeniden onaylayana kadar kaybolur. Geri çekerse hemen silinir.",
         "Otomatik iste: „Otomasyonlar“ içinde „Başarı hikâyesi iste“ eylemini kullan, örneğin koçluk yıl dönümünde.",
+      ],
+    },
+    "erfolgspost": {
+      title: "Instagram için başarı gönderisi",
+      summary: "Danışanının onayıyla başarı hikâyesi kendi markanla bir gönderi, hikâye veya reel olur.",
+      steps: [
+        "Danışan dosyasını aç ve \"Sosyal medya için başarı gönderisi\" altında \"Başarı gönderisi oluştur\"a dokun.",
+        "Onay yoksa \"Onay iste\"ye dokun. Danışan bir bildirim alır ve neyin gösterilebileceğini kendisi seçer: önce/sonra fotoğrafları, kilo eğrisi, kuvvet rekorları, antrenman sayıları ve kendi sözü.",
+        "Danışan onay verdiğinde bildirim alırsın. Üstte hangi bilgilerin onaylandığını ve ismin nasıl görüneceğini görürsün.",
+        "Biçimi (gönderi 4:5 veya hikâye/reel 9:16), dili, dönemi ve fotoğraflar için önce ve sonra görselini seç.",
+        "Slaytlar hemen önizleme olarak görünür: başlık, önce/sonra, rakamlar, eğri ve alıntı. Tek tek slaytları veya hepsini karusel olarak indir.",
+        "\"Reel oluştur\" slaytları tarayıcında sessiz kısa bir videoya dönüştürür. İndir ve müziği Instagram'da ekle.",
+        "Metin önerisini \"Metni kopyala\" ile kopyala ve gerekirse düzenle.",
+      ],
+      tips: [
+        "Logo ve vurgu rengi koç web sitenden gelir (\"Web sitesi\" menüsü).",
+        "Fotoğraflar yalnızca danışan ilgili görsel için yayınlanmaya izin verdiyse görünür.",
+        "Danışan onayını geri çekerse bildirim alırsın. Bu durumda yayınlanan gönderileri sil.",
+        "Görseller her seferinde yeniden oluşturulur ve hiçbir yerde saklanmaz.",
       ],
     },
     "abbruch-radar": {
