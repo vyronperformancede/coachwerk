@@ -12,6 +12,12 @@ describe("mealTarget", () => {
     expect(mealTarget(goals, eaten, "last")).toEqual({ kcal: 1000, protein_g: 70, carbs_g: null, fat_g: 0 });
     expect(mealTarget(goals, eaten, "more")).toEqual({ kcal: 600, protein_g: 42, carbs_g: null, fat_g: 0 });
   });
+  it("eine Mahlzeit nie größer als 60 % (letzte) bzw. 45 % des Tagesziels", () => {
+    const goals = { kcal: 2000, protein_g: 140, carbs_g: 200, fat_g: 70 };
+    const none = { kcal: 0, protein_g: 0, carbs_g: 0, fat_g: 0 };
+    expect(mealTarget(goals, none, "last")).toEqual({ kcal: 1200, protein_g: 84, carbs_g: 120, fat_g: 42 });
+    expect(mealTarget(goals, none, "more")).toEqual({ kcal: 900, protein_g: 63, carbs_g: 90, fat_g: 32 });
+  });
 });
 
 describe("scoreDish", () => {

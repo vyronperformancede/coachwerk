@@ -104,10 +104,13 @@ export function menuUserText(target: Remaining, diets: Diet[]): string {
   return `Lies die Gerichte von dieser Speisekarte ab und schätze ihre Nährwerte. ${goals}${d}`;
 }
 
-/** Zielwerte für diese Mahlzeit aus Tageszielen und bisher gegessenen Werten. */
+/**
+ * Zielwerte für diese Mahlzeit aus Tageszielen und bisher gegessenen Werten.
+ * Letzte Mahlzeit: der ganze Rest, höchstens 60 % des Tagesziels. Danach noch etwas: 60 % des Rests, höchstens 45 % des Tagesziels.
+ */
 export function mealTarget(goals: Remaining, eaten: { kcal: number; protein_g: number; carbs_g: number; fat_g: number }, share: MealShare): Remaining {
-  const f = share === "last" ? 1 : 0.6;
-  const left = (g: number | null, e: number, min: number) => (g == null ? null : Math.max(min, Math.round((g - e) * f)));
+  const [f, cap] = share === "last" ? [1, 0.6] : [0.6, 0.45];
+  const left = (g: number | null, e: number, min: number) => (g == null ? null : Math.max(min, Math.round(Math.min((g - e) * f, g * cap))));
   return { kcal: left(goals.kcal, eaten.kcal, 0), protein_g: left(goals.protein_g, eaten.protein_g, 0), carbs_g: left(goals.carbs_g, eaten.carbs_g, 0), fat_g: left(goals.fat_g, eaten.fat_g, 0) };
 }
 
@@ -119,7 +122,8 @@ export function dishMatchesDiet(tags: string[], diets: Diet[]): boolean {
 
 /**
  * Passung 0–100 (eigene, nachvollziehbare Formel):
- * Kalorien über dem Ziel wiegen stärker als darunter, fehlendes Eiweiß zählt, zu viel Fett/Kohlenhydrate zählt.
+ * Kalorien über dem Ziel zählen voll, darunter erst unter 75 % des Ziels; fehlendes Eiweiß, geringe Eiweißdichte
+ * und zu viel Fett/Kohlenhydrate zählen ebenfalls.
  * Ohne Ziele: Eiweißdichte und moderate Kalorien. Wünsche „wenig Kohlenhydrate“/„viel Eiweiß“ verschieben die Gewichte.
  */
 export function scoreDish(d: { kcal: number; protein_g: number; carbs_g: number; fat_g: number }, t: Remaining, diets: Diet[]): number {
@@ -128,8 +132,8 @@ export function scoreDish(d: { kcal: number; protein_g: number; carbs_g: number;
   let penalty = 0;
   if (t.kcal != null) {
     const base = Math.max(t.kcal, 300);
-    const diff = (d.kcal - t.kcal) / base;
-    penalty += diff > 0 ? diff * 70 : -diff * 35;
+    // Darüber zählt voll; darunter erst, wenn weniger als drei Viertel des Ziels gegessen würden
+    penalty += d.kcal > t.kcal ? ((d.kcal - t.kcal) / base) * 70 : (Math.max(0, 0.75 * t.kcal - d.kcal) / base) * 35;
   } else {
     penalty += Math.max(0, d.kcal - 900) / 20;
   }
@@ -140,9 +144,11 @@ export function scoreDish(d: { kcal: number; protein_g: number; carbs_g: number;
     const density = d.kcal > 0 ? (d.protein_g * 4) / d.kcal : 0;
     penalty += Math.max(0, 0.3 - density) * (highProt ? 120 : 70);
   }
+  // Eiweißdichte: Gerichte mit wenig Eiweiß je Kalorie rutschen nach unten (gilt immer)
+  if (t.protein_g != null && d.kcal > 0) penalty += Math.max(0, 0.25 - (d.protein_g * 4) / d.kcal) * 60;
   if (t.carbs_g != null && d.carbs_g > t.carbs_g) penalty += ((d.carbs_g - t.carbs_g) / Math.max(t.carbs_g, 30)) * (lowCarb ? 35 : 15);
   else if (lowCarb && d.kcal > 0) penalty += Math.max(0, (d.carbs_g * 4) / d.kcal - 0.25) * 60;
-  if (t.fat_g != null && d.fat_g > t.fat_g) penalty += ((d.fat_g - t.fat_g) / Math.max(t.fat_g, 15)) * 15;
+  if (t.fat_g != null && d.fat_g > t.fat_g) penalty += ((d.fat_g - t.fat_g) / Math.max(t.fat_g, 15)) * 30;
   return Math.max(0, Math.min(100, Math.round(100 - penalty)));
 }
 

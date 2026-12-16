@@ -14,14 +14,13 @@ import { MEAL_SLOTS, type MealSlot } from "@/lib/validation/nutrition";
 import { scanMenuAction } from "@/server/menu-scan-actions";
 import { addQuickLogAction } from "../actions";
 
-/** Passende Mahlzeit nach Uhrzeit vorschlagen (Frühstück, Mittag, Snack, Abend). */
+/** Mahlzeit nach Uhrzeit vorschlagen: im Restaurant bis 15:30 Uhr Mittagessen, danach Abendessen. */
 function slotByTime(d = new Date()): MealSlot {
-  const m = d.getHours() * 60 + d.getMinutes();
-  return m < 10 * 60 + 30 ? "breakfast" : m < 15 * 60 ? "lunch" : m < 17 * 60 + 30 ? "snack" : "dinner";
+  return d.getHours() * 60 + d.getMinutes() < 15 * 60 + 30 ? "lunch" : "dinner";
 }
 
 export function fitTone(score: number): { tone: BadgeTone; key: "great" | "good" | "ok" | "poor" } {
-  return score >= 80 ? { tone: "success", key: "great" } : score >= 60 ? { tone: "gold", key: "good" } : score >= 40 ? { tone: "neutral", key: "ok" } : { tone: "warning", key: "poor" };
+  return score >= 80 ? { tone: "success", key: "great" } : score >= 68 ? { tone: "gold", key: "good" } : score >= 50 ? { tone: "neutral", key: "ok" } : { tone: "warning", key: "poor" };
 }
 
 export function MenuScanner({ today, hideCalories, remainingScans }: { today: string; hideCalories: boolean; remainingScans: number }) {
@@ -227,7 +226,7 @@ function DishCard({ dish, rank, today, hideCalories, hasGoals, compact }: { dish
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-semibold">{rank ? <span className="mr-1 text-gold">{rank}.</span> : null}{dish.name}</h3>
-          <p className="text-xs tabular-nums text-fg-3">{macros}{dish.price ? ` · ${dish.price}` : ""}</p>
+          <p className="text-xs tabular-nums text-fg-3">{macros}{dish.price ? ` · ${dish.price.replace(/ /g, "\u00a0")}` : ""}</p>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
           {hasGoals && <Badge tone={fit.tone}>{t(`menuScan.fit.${fit.key}` as MessageKey)}</Badge>}
