@@ -18,6 +18,7 @@ import { trNutriGoals } from "./nutrition-goals/tr";
 import { trDemo } from "./demo/tr";
 import { trChurnRadar } from "./churn-radar/tr";
 import { trFormCheck } from "./formcheck/tr";
+import { trSocialPost } from "./social-post/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -42,6 +43,7 @@ export const tr: Messages = {
   demo: trDemo,
   churnRadar: trChurnRadar,
   formCheck: trFormCheck,
+  socialPost: trSocialPost,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -2110,6 +2112,7 @@ export const tr: Messages = {
     open: "Bildirimleri aç",
     types: {
       testimonials: { requested: "Koçun senden kısa bir başarı hikâyesi istiyor." },
+      social_post: { requested: "Koçun, sosyal medya için bir başarı gönderisini onaylamanı istiyor.", granted: "Bir danışan sosyal medya için bir başarı gönderisini onayladı.", withdrawn: "Bir danışan başarı gönderileri için onayını geri çekti. Lütfen yayınlanmış gönderileri sil." },
       achievements: { unlocked: "Tebrikler! {count} yeni rozet açtın." },
       referral: { rewarded: "Tavsiye ettiğin biri artık ödeme yapıyor: bir aylık ücretsiz kullanım bakiye olarak eklendi." },
       client: {
@@ -3136,6 +3139,7 @@ export const tr: Messages = {
     shareProgress: "İlerlemeyi paylaş",
     yearReview: "Yıllık özet",
     testimonial: "Başarı hikâyesi",
+    socialPost: "Başarı gönderisi",
     cancelSubscription: "Aboneliği iptal et",
     editForm: "Formu düzenle",
     nutritionPlan: "Beslenme planı",

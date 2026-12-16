@@ -18,6 +18,7 @@ import { enNutriGoals } from "./nutrition-goals/en";
 import { enDemo } from "./demo/en";
 import { enChurnRadar } from "./churn-radar/en";
 import { enFormCheck } from "./formcheck/en";
+import { enSocialPost } from "./social-post/en";
 
 export const en: Messages = {
   ...enExt,
@@ -38,6 +39,7 @@ export const en: Messages = {
   demo: enDemo,
   churnRadar: enChurnRadar,
   formCheck: enFormCheck,
+  socialPost: enSocialPost,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -2106,6 +2108,7 @@ export const en: Messages = {
     open: "Open notifications",
     types: {
       testimonials: { requested: "Your coach asks you for a short success story." },
+      social_post: { requested: "Your coach is asking you to approve a success post for social media.", granted: "A client has approved a success post for social media.", withdrawn: "A client has withdrawn consent for success posts. Please delete posts already published." },
       achievements: { unlocked: "Congratulations! New badges unlocked: {count}" },
       referral: { rewarded: "Someone you referred is now paying: you received a free month as credit." },
       client: {
@@ -3132,6 +3135,7 @@ export const en: Messages = {
     shareProgress: "Share progress",
     yearReview: "Year in review",
     testimonial: "Success story",
+    socialPost: "Success post",
     cancelSubscription: "Cancel subscription",
     editForm: "Edit form",
     nutritionPlan: "Nutrition plan",

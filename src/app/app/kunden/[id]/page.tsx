@@ -33,6 +33,7 @@ import { DailyCheckHistory } from "@/components/loyalty/daily-check-history";
 import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
 import { ClientTestimonialPanel } from "@/components/loyalty/client-testimonial-panel";
+import { ClientSocialPostPanel } from "@/components/social-post/client-social-panel";
 import { pageMetadata } from "@/lib/page-meta";
 import { AvatarEditor } from "@/components/clients/avatar-editor";
 import { signAvatar } from "@/server/avatars";
@@ -198,6 +199,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         <div className="min-w-0 space-y-6">
           {permissions.has("progress.view") && <ClientAchievementsPanel clientId={client.id} tz={orgTz} />}
           <ClientTestimonialPanel clientId={client.id} linked={Boolean(client.user_id)} tz={orgTz} />
+          {permissions.has("progress.view") && membership.kind !== "personal" && <ClientSocialPostPanel clientId={client.id} tz={orgTz} />}
           {canManage && (
             <Card>
               <CardHeader title={t("clients.invite")} />

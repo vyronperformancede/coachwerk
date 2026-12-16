@@ -20,6 +20,7 @@ import { deNutriGoals } from "./nutrition-goals/de";
 import { deDemo } from "./demo/de";
 import { deChurnRadar } from "./churn-radar/de";
 import { deFormCheck } from "./formcheck/de";
+import { deSocialPost } from "./social-post/de";
 
 export const de = {
   ...deExt,
@@ -40,6 +41,7 @@ export const de = {
   demo: deDemo,
   churnRadar: deChurnRadar,
   formCheck: deFormCheck,
+  socialPost: deSocialPost,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -2552,6 +2554,7 @@ export const de = {
     open: "Benachrichtigungen öffnen",
     types: {
       testimonials: { requested: "Dein Coach bittet dich um eine kurze Erfolgsgeschichte." },
+      social_post: { requested: "Dein Coach bittet dich, einen Erfolgspost für Social Media freizugeben.", granted: "Ein Kunde hat einen Erfolgspost für Social Media freigegeben.", withdrawn: "Ein Kunde hat die Freigabe für Erfolgsposts widerrufen. Bitte lösche bereits veröffentlichte Beiträge." },
       achievements: { unlocked: "Glückwunsch! Neue Abzeichen freigeschaltet: {count}" },
       referral: { rewarded: "Eine Empfehlung von dir zahlt jetzt: Du hast einen Gratismonat als Guthaben erhalten." },
       client: {
@@ -3582,6 +3585,7 @@ export const de = {
     shareProgress: "Fortschritt teilen",
     yearReview: "Jahresrückblick",
     testimonial: "Erfolgsgeschichte",
+    socialPost: "Erfolgspost",
     cancelSubscription: "Abo kündigen",
     editForm: "Formular bearbeiten",
     nutritionPlan: "Ernährungsplan",
