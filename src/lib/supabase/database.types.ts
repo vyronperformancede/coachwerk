@@ -2975,6 +2975,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"lead_quizzes": {
+                  Row: {
+                    "enabled": boolean,"headline": string | null,"intro": string | null,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "enabled"?: boolean,"headline"?: string | null,"intro"?: string | null,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "enabled"?: boolean,"headline"?: string | null,"intro"?: string | null,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lead_quizzes_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"leads": {
                   Row: {
                     "answers": NonNullable<Json>,"assigned_user_id": string | null,"booking_token_expires_at": string | null,"booking_token_hash": string | null,"converted_client_id": string | null,"created_at": string,"created_by": string | null,"email": string | null,"first_name": string,"follow_up_at": string | null,"form_id": string | null,"id": string,"last_name": string,"organization_id": string,"package_id": string | null,"phone": string | null,"privacy_consent_at": string | null,"referral_code_id": string | null,"source": string,"status": Database["public"]['Enums']["lead_status"],"status_changed_at": string,"updated_at": string
@@ -6098,6 +6118,9 @@ isOneToOne: false
               "slug": string,"title": string
             }[]
                            },
+"public_lead_quiz":
+{ Args: { "p_slug": string }; Returns: Json
+                           },
 "publish_nutrition_version":
 { Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
                            },
@@ -6252,6 +6275,9 @@ isOneToOne: false
                            },
 "submit_lead":
 { Args: { "p_adult": boolean,"p_answers": Json,"p_email": string,"p_first_name": string,"p_form_slug": string,"p_last_name": string,"p_org_slug": string,"p_phone": string,"p_privacy_consent": boolean,"p_referral"?: string,"p_source"?: string }; Returns: Json
+                           },
+"submit_lead_quiz":
+{ Args: { "p_answers": Json,"p_email": string,"p_first_name": string,"p_last_name": string,"p_message": string,"p_phone": string,"p_privacy_consent": boolean,"p_slug": string }; Returns: undefined
                            },
 "submit_site_contact":
 { Args: { "p_email": string,"p_first_name": string,"p_last_name": string,"p_message": string,"p_phone": string,"p_privacy_consent": boolean,"p_slug": string }; Returns: undefined

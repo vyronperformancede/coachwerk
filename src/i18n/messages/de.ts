@@ -20,6 +20,7 @@ import { deNutriGoals } from "./nutrition-goals/de";
 import { deDemo } from "./demo/de";
 import { deChurnRadar } from "./churn-radar/de";
 import { deRevenue } from "./revenue/de";
+import { deLeadQuiz } from "./lead-quiz/de";
 import { deAiPlan } from "./ai-plan/de";
 import { deFormCheck } from "./formcheck/de";
 import { deSocialPost } from "./social-post/de";
@@ -45,6 +46,7 @@ export const de = {
   demo: deDemo,
   churnRadar: deChurnRadar,
   revenue: deRevenue,
+  leadQuiz: deLeadQuiz,
   aiPlan: deAiPlan,
   formCheck: deFormCheck,
   socialPost: deSocialPost,
@@ -1883,7 +1885,7 @@ export const de = {
     createdOn: "Eingang {date}",
     converted: "Kunde",
     statuses: { new: "Neu", contacted: "Kontaktiert", call_scheduled: "Erstgespräch geplant", offer_sent: "Angebot gesendet", won: "Gewonnen", rejected: "Abgelehnt", waitlist: "Warteliste" },
-    sources: { manual: "Manuell", form: "Formular", referral: "Empfehlung" },
+    sources: { manual: "Manuell", form: "Formular", referral: "Empfehlung", quiz: "Lead-Quiz" },
     fields: {
       firstName: "Vorname",
       lastName: "Nachname",
@@ -2249,7 +2251,7 @@ export const de = {
       automations: "Automatisierungen",
       reports: "PDF-Berichte",
       calendar: "Terminbuchung",
-      crm: "CRM: Interessenten und Verträge",
+      crm: "CRM: Interessenten, Lead-Quiz und Verträge",
       analytics: "Erweiterte Statistiken",
       team: "Mitarbeiterverwaltung und Coaching-Teams",
       branding: "Eigenes Branding: Logo, Farbe, App-Name und Icon in der Kunden-App, eigene Domain",
@@ -2611,6 +2613,7 @@ export const de = {
         finder_imported: "Ein neuer Kunde hat Daten aus seinem persönlichen Bereich mitgebracht.",
         finder_ended: "Eine Betreuung über „Coach finden“ wurde beendet.",
         finder_request: "Neue Anfrage aus „Coach finden“.",
+        quiz_lead: "Neues Lead-Quiz: Ein Interessent hat dir seine Antworten geschickt.",
         finder_withdrawn: "Eine Anfrage aus „Coach finden“ wurde zurückgezogen.",
         finder_scheduled: "Dein Terminvorschlag wurde angenommen.",
         finder_reschedule: "Bitte schlag für eine Anfrage einen anderen Termin vor.",
@@ -3099,7 +3102,7 @@ export const de = {
         checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback|KI-Assistent schreibt Feedback-Entwürfe, du prüfst und sendest (Business, nur mit Einwilligung des Kunden)|Feedback diktieren statt tippen – abschaltbar, wahlweise nur auf dem Gerät" },
         progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Posen-Hilfe: das letzte Foto liegt halb durchsichtig über der Kamera, mit Selbstauslöser|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Kunden teilen ihren Fortschritt als Bild (Story oder Beitrag) – nur, was sie selbst auswählen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste|Jahresrückblick als teilbare Story-Karte für Kunden und Selbst-Tracker|Tägliche Ein-Tipp-Abfrage zu Stimmung, Energie und Schlaf mit 14-Tage-Verlauf und Hinweis bei mehreren schlechten Tagen" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Rundnachrichten an alle Kunden oder eine Gruppe, auch zeitgesteuert|Community mit Fotos, Videos, Umfragen und Moderation|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Termine bearbeiten und verschieben – Kunden werden automatisch benachrichtigt|Benachrichtigungen in der App, per E-Mail und Push|Team-Challenges mit Live-Rangliste: Schritte, Trainings, Laufkilometer, aktive Tage oder Serien, allein oder in Teams, mit Vorlagen und Opt-out aus der Rangliste" },
-        business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen, Storno- und Korrekturbelege und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte|Umsatz-Cockpit: Monatsumsatz, Prognose für 3 Monate (sicher und wahrscheinlich) und Hinweise zu auslaufenden Verträgen, Kündigungen und Upgrade-Kandidaten|Rechnungsexport pro Monat oder Geschäftsjahr: DATEV-Buchungsstapel (SKR03/SKR04) und CSV-Liste für die Steuerberatung|Geburtstags- und Jubiläumsgrüße als Automatisierung|Erfolgsgeschichten: Kunden schreiben selbst und willigen ein, du gibst sie für deine Coach-Website frei|Erfolgspost: aus der Erfolgsgeschichte eines Kunden wird mit seiner Einwilligung ein Instagram-Karussell, eine Story oder ein Reel im eigenen Branding, samt Textvorschlag" },
+        business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Lead-Quiz für die Coach-Website: 6 Fragen, sofortige Plan-Vorschau für Interessenten und vorqualifizierte Leads (heiß, warm, kalt) direkt in der Pipeline|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen, Storno- und Korrekturbelege und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte|Umsatz-Cockpit: Monatsumsatz, Prognose für 3 Monate (sicher und wahrscheinlich) und Hinweise zu auslaufenden Verträgen, Kündigungen und Upgrade-Kandidaten|Rechnungsexport pro Monat oder Geschäftsjahr: DATEV-Buchungsstapel (SKR03/SKR04) und CSV-Liste für die Steuerberatung|Geburtstags- und Jubiläumsgrüße als Automatisierung|Erfolgsgeschichten: Kunden schreiben selbst und willigen ein, du gibst sie für deine Coach-Website frei|Erfolgspost: aus der Erfolgsgeschichte eines Kunden wird mit seiner Einwilligung ein Instagram-Karussell, eine Story oder ein Reel im eigenen Branding, samt Textvorschlag" },
         team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial|Support-Tickets mit Screenshots und PDF-Anhängen|Übersichtliches Menü in Gruppen mit Kurzerklärung zu jedem Punkt|Kunden-App im eigenen Branding (Business): dein Logo, deine Farbe, dein App-Name und dein Icon auf dem Startbildschirm, auf Wunsch unter deiner eigenen Domain" },
         selfTracking: { title: "Für Selbst-Tracker", items: "Training, Messwerte, Gewohnheiten und Cardio – ganz ohne Coach|Ernährungstagebuch mit Barcode-Scanner und Wochenauswertung (ab Plus)|Intervall-Timer, Scheiben-Rechner und „Übung tauschen“ im Training|Fortschrittsfotos mit Posen-Hilfe, Berichte und teilbare Fortschrittskarten|Kostenlose Fitness-Rechner für Kalorienbedarf, Makros und Körperfett, ohne Anmeldung|Trainings- und Ruhetag-Ziele, adaptives Kalorienziel, Fastentimer und Supplement-Plan (ab Plus)|Laufpläne bis zum Marathon mit GPX-Import und Karte|Zirkeltraining mit AMRAP und EMOM: eigene Zirkel bauen und speichern oder fertige Zirkel-Vorlagen sofort starten|Speisekarten-Scanner mit KI: Restaurantkarte fotografieren und das passende Gericht zu deinen restlichen Makros finden (ab Plus)", finder: "Coach finden und anfragen (Premium) – deine Daten nimmst du nur mit, wenn du zustimmst", finderSoon: "„Coach finden“ (Premium) startet, sobald genug geprüfte Coaches dabei sind|Einkaufsliste mit Meal-Prep-Mengen aus deinem Plan oder Tagebuch (ab Plus)" },
         privacy: { title: "Datenschutz und Sicherheit", items: "Mandantentrennung auf Datenbankebene|Anmeldung mit Face ID oder Fingerabdruck (Passkeys)|Zwei-Faktor-Anmeldung, private Dateiablage, kurze Download-Links|Datenexport und Löschanträge|Keine Gesundheitsdaten in Zahlungsdiensten, E-Mail-Betreffs oder Push-Nachrichten" },
@@ -3428,6 +3431,7 @@ export const de = {
       menuScan: { title: "Speisekarten-Scanner", text: "Kunden fotografieren im Restaurant die Speisekarte. Die KI schätzt die Nährwerte und zeigt die Gerichte, die zu ihren restlichen Makros des Tages passen – mit Ein-Tipp-Eintrag ins Tagebuch." },
       nutritionGoals: { title: "Adaptive Ernährungsziele", text: "Eigene Ziele für Trainings- und Ruhetage, ein wöchentlicher Kalorienvorschlag aus Zufuhr und Gewichtstrend, den du bestätigst, dazu Fastentimer und Supplement-Plan." },
       booking: { title: "Pakete direkt verkaufen", text: "„Jetzt buchen“ auf deiner Coach-Website: Interessenten zahlen direkt an dich, Kunde, Vertrag und Konto entstehen automatisch." },
+      leadQuiz: { title: "Lead-Quiz für deine Website", text: "Interessenten beantworten 6 Fragen und sehen sofort ihre Plan-Vorschau. Du bekommst einen bewerteten Lead mit allen Antworten." },
       invoiceExport: { title: "Storno-Belege und DATEV-Export", text: "Stornos und Erstattungen erzeugen automatisch eigene Belege. Alles als DATEV-Buchungsstapel oder CSV-Liste – fertig für die Steuerberatung." },
       dictation: { title: "Feedback diktieren", text: "Check-in-Feedback einsprechen statt tippen. Abschaltbar, auf Wunsch nur auf dem Gerät, ohne Audio-Speicherung." },
       privacy: { title: "Datenschutz von Anfang an", text: "Mandantentrennung auf Datenbankebene, Rechteverwaltung, Anmeldung mit Face ID oder Fingerabdruck und EU-Hosting-fähige Architektur." },

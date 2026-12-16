@@ -11,10 +11,13 @@ import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Input } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { pageMetadata } from "@/lib/page-meta";
+import { quizScoreOfLead, type LeadTier } from "@/lib/lead-quiz";
+
+const TIER_TONE: Record<LeadTier, "danger" | "warning" | "neutral"> = { hot: "danger", warm: "warning", cold: "neutral" };
 
 export const generateMetadata = () => pageMetadata("leads");
 
-const sourceLabel = (s: string, t: (k: MessageKey) => string) => (["manual", "form", "referral"].includes(s) ? t(`leads.sources.${s}` as MessageKey) : s);
+const sourceLabel = (s: string, t: (k: MessageKey) => string) => (["manual", "form", "referral", "quiz"].includes(s) ? t(`leads.sources.${s}` as MessageKey) : s);
 
 export default async function LeadsPage({ searchParams }: PageProps<"/app/interessenten">) {
   await requirePermission("leads.manage");
@@ -25,11 +28,16 @@ export default async function LeadsPage({ searchParams }: PageProps<"/app/intere
   const status = typeof sp.status === "string" && (LEAD_STATUSES as string[]).includes(sp.status) ? (sp.status as LeadStatus) : undefined;
   const [leads, due] = await Promise.all([loadLeads({ q, status: view === "list" ? status : undefined }), loadLeads({ followUpDue: true })]);
 
+  const tier = (l: LeadListItem) => {
+    const sc = quizScoreOfLead(l);
+    return sc ? <Badge tone={TIER_TONE[sc.tier]}>{t(`leadQuiz.lead.tiers.${sc.tier}`)}</Badge> : null;
+  };
   const card = (l: LeadListItem) => (
     <Link key={l.id} href={`/app/interessenten/${l.id}`} className="block rounded-lg border border-line bg-surface p-3 hover:border-gold/60">
       <p className="truncate text-sm font-medium">{l.first_name} {l.last_name}</p>
       <p className="mt-1 flex flex-wrap gap-x-2 text-xs text-fg-3">
         <span>{sourceLabel(l.source, t)}</span>
+        {tier(l)}
         <span>{t("leads.createdOn", { date: formatDate(l.created_at, locale) })}</span>
       </p>
       {l.follow_up_at && <p className="mt-1 text-xs text-gold">{t("leads.followUpOn", { date: formatDate(l.follow_up_at, locale) })}</p>}
@@ -113,6 +121,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/app/intere
                       <span className="block truncate text-sm font-medium">{l.first_name} {l.last_name}</span>
                       <span className="block truncate text-xs text-fg-3">{l.email ?? "–"} · {sourceLabel(l.source, t)}</span>
                     </span>
+                    {tier(l)}
                     <span className="text-xs text-fg-3">{formatDate(l.created_at, locale)}</span>
                     <Badge tone={l.status === "won" ? "success" : l.status === "rejected" ? "neutral" : "gold"}>{t(`leads.statuses.${l.status}`)}</Badge>
                   </Link>

@@ -1434,6 +1434,26 @@ export const helpDe: HelpTexts = {
         "Verschicke kurze Befragungen und lies die Antworten.",
       ],
     },
+    "lead-quiz": {
+      title: "Lead-Quiz auf deiner Website",
+      summary: "Interessenten beantworten 6 Fragen, sehen sofort ihre Plan-Vorschau und landen bewertet bei deinen Interessenten.",
+      steps: [
+        "Öffne „Website“ und scrolle zu „Lead-Quiz“.",
+        "Hake „Quiz auf meiner Website anzeigen“ an. Überschrift und Einleitung kannst du anpassen oder leer lassen.",
+        "Speichere. Auf deiner Website erscheinen jetzt der Knopf „Kostenloses Plan-Quiz“ und ein Hinweis-Kasten.",
+        "Teile den Direktlink zum Quiz, zum Beispiel in deiner Instagram-Bio. Er steht unter dem Schalter.",
+        "Interessenten beantworten 6 Fragen: Ziel, Erfahrung, Trainingstage, Trainingsort, größte Hürde und Startzeitpunkt.",
+        "Sie sehen sofort eine Plan-Vorschau mit Beispielwoche, Trainingsaufbau, Ernährung und den ersten 4 Wochen.",
+        "Wer dir die Antworten schickt, gibt Name und E-Mail an und willigt in die Datenschutzhinweise ein.",
+        "Du bekommst einen Hinweis. Unter „Interessenten“ steht der Lead mit „Heiß“, „Warm“ oder „Kalt“, allen Antworten und der Vorschau, die er gesehen hat.",
+      ],
+      tips: [
+        "Die Bewertung zeigt ihre Gründe, zum Beispiel „Will sofort starten“ oder „Braucht Anleitung oder Motivation“. Heiß ab 70 Punkten, warm ab 45.",
+        "Das Quiz arbeitet ohne KI und ohne Zusatzkosten. Ohne Absenden wird nichts gespeichert.",
+        "Das Quiz gehört zu den Interessenten und ist ab dem Tarif Professional enthalten. Es ist öffentlich, sobald deine Website veröffentlicht ist.",
+        "Nenne in deiner Datenschutzerklärung auf der Website, dass du Quiz-Antworten zur Bearbeitung von Anfragen speicherst.",
+      ],
+    },
     website: {
       title: "Deine Coach-Website",
       summary: "Eine eigene Seite für dein Coaching, ganz ohne Technik.",

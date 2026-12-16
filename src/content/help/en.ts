@@ -1429,6 +1429,26 @@ export const helpEn: HelpTexts = {
         "Send short surveys and read the answers.",
       ],
     },
+    "lead-quiz": {
+      title: "Lead quiz on your website",
+      summary: "Prospects answer 6 questions, instantly see their plan preview and land in your leads with a rating.",
+      steps: [
+        "Open “Website” and scroll to “Lead quiz”.",
+        "Tick “Show the quiz on my website”. You can adjust the headline and introduction or leave them empty.",
+        "Save. Your website now shows the “Free plan quiz” button and a highlight box.",
+        "Share the direct link to the quiz, for example in your Instagram bio. It is shown below the switch.",
+        "Prospects answer 6 questions: goal, experience, training days, training location, biggest obstacle and start date.",
+        "They instantly see a plan preview with a sample week, training structure, nutrition and the first 4 weeks.",
+        "Anyone who sends you their answers enters name and email and agrees to the privacy notice.",
+        "You get a notification. Under “Leads” you see the lead marked “Hot”, “Warm” or “Cold”, with all answers and the preview they saw.",
+      ],
+      tips: [
+        "The rating shows its reasons, for example “Wants to start right away” or “Needs guidance or motivation”. Hot from 70 points, warm from 45.",
+        "The quiz works without AI and at no extra cost. Nothing is stored unless the prospect sends it.",
+        "The quiz is part of leads and included from the Professional plan. It is public as soon as your website is published.",
+        "Mention in your website's privacy policy that you store quiz answers to handle enquiries.",
+      ],
+    },
     website: {
       title: "Your coach website",
       summary: "Your own page for your coaching, no tech skills needed.",

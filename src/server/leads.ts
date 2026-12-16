@@ -13,7 +13,7 @@ export interface PublicLeadForm {
   accent: string | null; timezone: string;
 }
 
-const LIST_FIELDS = "id, first_name, last_name, email, phone, status, source, follow_up_at, created_at, status_changed_at, assigned_user_id, converted_client_id";
+const LIST_FIELDS = "id, first_name, last_name, email, phone, status, source, follow_up_at, created_at, status_changed_at, assigned_user_id, converted_client_id, q_start:answers->>quiz_start, q_days:answers->>quiz_days, q_obstacle:answers->>quiz_obstacle, q_message:answers->>message";
 
 export async function loadLeads(opts: { status?: LeadStatus; q?: string; followUpDue?: boolean } = {}) {
   const supabase = await createClient();

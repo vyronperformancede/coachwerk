@@ -1429,6 +1429,26 @@ export const helpTr: HelpTexts = {
         "Kısa anketler gönder ve cevapları oku.",
       ],
     },
+    "lead-quiz": {
+      title: "Web sitende potansiyel danışan testi",
+      summary: "Adaylar 6 soruyu yanıtlar, plan önizlemesini hemen görür ve puanlanmış olarak potansiyel danışanlarına düşer.",
+      steps: [
+        "„Web sitesi“ni aç ve „Potansiyel danışan testi“ne kaydır.",
+        "„Testi web sitemde göster“ seçeneğini işaretle. Başlığı ve giriş metnini değiştirebilir veya boş bırakabilirsin.",
+        "Kaydet. Web sitende artık „Ücretsiz plan testi“ düğmesi ve bir bilgi kutusu görünür.",
+        "Testin doğrudan bağlantısını paylaş, örneğin Instagram biyografinde. Bağlantı, seçeneğin altında yazar.",
+        "Adaylar 6 soruyu yanıtlar: hedef, deneyim, antrenman günleri, antrenman yeri, en büyük engel ve başlangıç zamanı.",
+        "Hemen örnek hafta, antrenman yapısı, beslenme ve ilk 4 haftayı içeren bir plan önizlemesi görürler.",
+        "Yanıtlarını sana gönderen kişi adını ve e-postasını girer ve gizlilik bilgilendirmesini onaylar.",
+        "Sana bir bildirim gelir. „Potansiyel danışanlar“ altında aday „Sıcak“, „Ilık“ veya „Soğuk“ olarak, tüm yanıtları ve gördüğü önizlemeyle birlikte görünür.",
+      ],
+      tips: [
+        "Puanlama nedenlerini gösterir, örneğin „Hemen başlamak istiyor“ veya „Yönlendirme veya motivasyon arıyor“. 70 puandan itibaren sıcak, 45'ten itibaren ılık.",
+        "Test yapay zeka kullanmaz ve ek maliyeti yoktur. Aday göndermediği sürece hiçbir şey kaydedilmez.",
+        "Test potansiyel danışanlar modülüne dahildir ve Professional tarifesinden itibaren kullanılabilir. Web siten yayınlandığında herkese açık olur.",
+        "Web sitendeki gizlilik politikasında, talepleri işlemek için test yanıtlarını sakladığını belirt.",
+      ],
+    },
     website: {
       title: "Koç web siten",
       summary: "Teknik bilgi gerekmeden koçluğun için kendi sayfan.",
