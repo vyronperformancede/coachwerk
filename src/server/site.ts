@@ -45,3 +45,19 @@ export const loadSiteTestimonials = cache(async (slug: string) => {
   const { data } = await supabase.rpc("public_coach_testimonials", { p_slug: slug });
   return (data ?? []) as { display_name: string | null; body: string; published_at: string }[];
 });
+
+/**
+ * Lead-Quiz einer Coach-Website. Öffentlich nur bei veröffentlichter Seite, aktivem Quiz und Tarif mit CRM;
+ * unveröffentlicht sieht das eigene Team eine Vorschau (RLS auf lead_quizzes).
+ */
+export const loadSiteQuiz = cache(async (slug: string, site: PublicSite): Promise<{ headline: string | null; intro: string | null } | null> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("public_lead_quiz", { p_slug: slug });
+  if (error) throw new Error("coach_site_unavailable");
+  if (data) return data as unknown as { headline: string | null; intro: string | null };
+  if (!site.draft) return null;
+  const { data: org } = await supabase.from("organizations").select("id").eq("slug", slug).maybeSingle();
+  if (!org) return null;
+  const { data: q } = await supabase.from("lead_quizzes").select("enabled, headline, intro").eq("organization_id", org.id).maybeSingle();
+  return q?.enabled ? { headline: q.headline, intro: q.intro } : null;
+});

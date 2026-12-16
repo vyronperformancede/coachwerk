@@ -20,6 +20,7 @@ import { prepareMenuScan } from "./menu-scan-demo.mjs";
 import { prepareAiPlan } from "./ai-plan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
+import { seedLeadQuiz } from "./lead-quiz-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
@@ -68,6 +69,7 @@ const shoppingPlan = await seedShoppingPlan(admin, { org: demoOrg, coachUserId, 
 // Zirkeltraining: Zirkel-Plan (Entwurf) für den Coach, Zirkel-Ergebnisse für Lena und Jana
 const circuitProgram = await seedCircuitProgram(admin, { org: demoOrg, coachUserId });
 await seedChurnRadar(admin, { org: demoOrg });
+const quizLead = await seedLeadQuiz(admin, { org: demoOrg });
 for (const c of [jana, lena]) {
   const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
   await seedCircuitSessions(admin, { org: row.organization_id, clientId: row.id });
@@ -89,7 +91,7 @@ await seedSocialPost(admin, { org: demoOrg });
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
 // KI-Antwortvorschläge: Lenas Chat (Freischaltung + Nachrichten je Aufnahmesprache, siehe unten)
 const chatLena = await prepareChatReply(admin, { org: demoOrg });
-const fill = (p) => p.replace("{chatLena}", chatLena).replace("{teamChallenge}", teamChallenge).replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+const fill = (p) => p.replace("{chatLena}", chatLena).replace("{quizLead}", quizLead).replace("{teamChallenge}", teamChallenge).replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -152,6 +154,7 @@ if (!pdfOnly) {
       await localizeRunning(admin, locale);
       await localizeCircuits(admin, locale);
       await localizeChurnRadar(admin, demoOrg, locale);
+      await seedLeadQuiz(admin, { org: demoOrg, locale });
       await localizeChallenges(admin, locale);
       await localizeCycle(admin, locale);
       await localizeShopping(admin, { org: demoOrg, clientId: lena.id, locale });

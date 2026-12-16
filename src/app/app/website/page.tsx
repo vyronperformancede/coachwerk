@@ -12,7 +12,8 @@ import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
 import { ActionForm } from "@/components/ui/action-form";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Checkbox, Field, Input, Textarea } from "@/components/ui/form";
-import { removeSiteImageAction, saveSiteAction, uploadSiteImageAction } from "./actions";
+import { removeSiteImageAction, saveLeadQuizAction, saveSiteAction, uploadSiteImageAction } from "./actions";
+import { loadEntitlements } from "@/server/billing";
 import { setTestimonialStatusAction } from "@/server/testimonial-actions";
 import { formatDate } from "@/i18n/format";
 import { pageMetadata } from "@/lib/page-meta";
@@ -24,14 +25,18 @@ export default async function WebsiteSettingsPage() {
   const { t, locale } = await getT();
   const supabase = await createClient();
   const org = membership.organizationId;
-  const [{ data: site }, { data: o }, { data: packages }, { data: forms }, { data: stories }] = await Promise.all([
+  const [{ data: site }, { data: o }, { data: packages }, { data: forms }, { data: stories }, { data: quiz }, ent] = await Promise.all([
     supabase.from("coach_sites").select("*").eq("organization_id", org).maybeSingle(),
     supabase.from("organizations").select("slug, name, logo_path, accent_color").eq("id", org).single(),
     supabase.from("coaching_packages").select("id, name, price_cents, currency, billing").eq("organization_id", org).eq("is_active", true).is("archived_at", null).order("name"),
     supabase.from("lead_forms").select("slug").eq("organization_id", org).eq("is_active", true),
     supabase.from("client_testimonials").select("id, status, body, display_name, submitted_at").eq("organization_id", org).neq("status", "requested").order("submitted_at", { ascending: false }).limit(100),
+    supabase.from("lead_quizzes").select("enabled, headline, intro").eq("organization_id", org).maybeSingle(),
+    loadEntitlements(org),
   ]);
+  const quizAllowed = !!ent?.features.includes("crm");
   const url = `${publicEnv.NEXT_PUBLIC_SITE_URL}/coach/${o!.slug}`;
+  const quizUrl = `${url}/quiz`;
   const photo = siteAssetUrl(site?.photo_path);
   const logo = siteAssetUrl(o?.logo_path);
   return (
@@ -108,6 +113,26 @@ export default async function WebsiteSettingsPage() {
               <p className="text-xs text-fg-3">{t("website.publishHint", { url })}</p>
             </div>
           </ActionForm>
+        </CardBody>
+      </Card>
+      <Card data-testid="site-lead-quiz">
+        <CardHeader title={t("leadQuiz.settings.title")} description={t("leadQuiz.settings.hint")} action={quiz?.enabled && quizAllowed ? (
+          <Link href={`/coach/${o!.slug}/quiz`} target="_blank" className={buttonClasses("ghost", "sm")}><ExternalLink className="size-4" aria-hidden />{t("leadQuiz.settings.open")}</Link>
+        ) : undefined} />
+        <CardBody className="space-y-3">
+          {!quizAllowed ? (
+            <Alert tone="info">{t("leadQuiz.settings.locked")} <Link href="/app/einstellungen/abo?funktion=crm" className="text-gold underline">{t("nav.myPlan")}</Link></Alert>
+          ) : (
+            <>
+              {!site?.published && <Alert tone="info">{t("leadQuiz.settings.notPublished")}</Alert>}
+              {quiz?.enabled && site?.published && <p className="break-all text-xs text-fg-3">{t("leadQuiz.settings.link", { url: quizUrl })}</p>}
+              <ActionForm action={saveLeadQuizAction} submitLabel={t("leadQuiz.settings.save")}>
+                <Checkbox name="enabled" defaultChecked={quiz?.enabled ?? false} label={t("leadQuiz.settings.enable")} />
+                <Field label={t("leadQuiz.settings.headline")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="headline" maxLength={120} defaultValue={quiz?.headline ?? ""} placeholder={t("leadQuiz.defaultHeadline")} />}</Field>
+                <Field label={t("leadQuiz.settings.intro")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="intro" rows={3} maxLength={600} defaultValue={quiz?.intro ?? ""} placeholder={t("leadQuiz.defaultIntro")} />}</Field>
+              </ActionForm>
+            </>
+          )}
         </CardBody>
       </Card>
       <Card data-testid="site-testimonials">

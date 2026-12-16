@@ -29,6 +29,11 @@ const de: Release[] = [
     "Sie schreibt in deinem Ton. Dafür lernt sie aus deinen Textbausteinen, deinen eigenen Stil-Hinweisen und deinen bisherigen Nachrichten.",
     "Du übernimmst einen Vorschlag ins Eingabefeld, passt ihn an und sendest selbst. Nichts geht automatisch raus, und jeder Kunde willigt vorher selbst ein.",
   ] },
+  { date: "2026-12-16", title: "Lead-Quiz für deine Coach-Website", items: [
+    "Besucher deiner Website beantworten 6 kurze Fragen zu Ziel, Erfahrung, Trainingstagen, Ort, größter Hürde und Startzeitpunkt.",
+    "Sie sehen sofort eine Plan-Vorschau mit Beispielwoche, Trainingsaufbau, Ernährungsschwerpunkt und den ersten 4 Wochen.",
+    "Wer dir die Antworten schickt, landet als bewerteter Interessent (heiß, warm, kalt) mit allen Antworten bei „Interessenten“, und du bekommst einen Hinweis. Ohne KI, ohne Zusatzkosten, ab Professional.",
+  ] },
   { date: "2026-12-16", title: "Kunden-App im eigenen Branding", items: [
     "Im Business-Tarif sehen deine Kunden dein Logo, deine Farbe und deinen App-Namen statt A-I-1.",
     "Lade ein eigenes App-Icon hoch: Es erscheint auf dem Startbildschirm, wenn Kunden die App installieren, auf iPhone und Android.",
@@ -194,6 +199,11 @@ const en: Release[] = [
     "It writes in your tone, learning from your snippets, your own style notes and your previous messages.",
     "You move a suggestion into the input field, adjust it and send it yourself. Nothing goes out automatically, and every client consents beforehand.",
   ] },
+  { date: "2026-12-16", title: "Lead quiz for your coach website", items: [
+    "Visitors to your website answer 6 quick questions about goal, experience, training days, location, biggest obstacle and start date.",
+    "They instantly see a plan preview with a sample week, training structure, nutrition focus and the first 4 weeks.",
+    "Anyone who sends you their answers appears as a rated lead (hot, warm, cold) with all answers under “Leads”, and you get a notification. No AI, no extra cost, from Professional.",
+  ] },
   { date: "2026-12-16", title: "Client app in your own branding", items: [
     "In the Business plan your clients see your logo, your colour and your app name instead of A-I-1.",
     "Upload your own app icon: it appears on the home screen when clients install the app, on iPhone and Android.",
@@ -358,6 +368,11 @@ const tr: Release[] = [
     "Bir danışanla sohbette YZ tek tıkla üç yanıt önerir: kısa, ayrıntılı veya soru içeren.",
     "Senin üslubunla yazar; bunun için hazır metinlerinden, üslup notlarından ve önceki mesajlarından öğrenir.",
     "Bir öneriyi giriş alanına alır, düzenler ve kendin gönderirsin. Hiçbir şey otomatik gitmez ve her danışan önceden kendisi onay verir.",
+  ] },
+  { date: "2026-12-16", title: "Koç web siten için potansiyel danışan testi", items: [
+    "Web siteni ziyaret edenler hedef, deneyim, antrenman günleri, yer, en büyük engel ve başlangıç zamanı hakkında 6 kısa soruyu yanıtlar.",
+    "Hemen örnek hafta, antrenman yapısı, beslenme odağı ve ilk 4 haftayı içeren bir plan önizlemesi görürler.",
+    "Yanıtlarını sana gönderenler tüm yanıtlarıyla puanlanmış aday (sıcak, ılık, soğuk) olarak „Potansiyel danışanlar“a düşer ve sana bildirim gelir. Yapay zeka yok, ek maliyet yok, Professional'dan itibaren.",
   ] },
   { date: "2026-12-16", title: "Kendi markanla danışan uygulaması", items: [
     "Business tarifesinde danışanların A-I-1 yerine senin logonu, rengini ve uygulama adını görür.",
