@@ -10,7 +10,7 @@ import type { Locale } from "@/i18n/config";
 export interface Release {
   date: string; title: string; items: string[];
   /** Nur zeigen, wenn das Modul global freigeschaltet ist (z. B. Zyklus nach Rechtsprüfung). */
-  requires?: "cycle";
+  requires?: "cycle" | "chatReply";
 }
 
 const de: Release[] = [
@@ -18,6 +18,11 @@ const de: Release[] = [
     "Coaches machen aus der Erfolgsgeschichte eines Kunden mit einem Klick einen Instagram-Beitrag, eine Story oder ein kurzes Reel – mit Vorher/Nachher, Gewichtsverlauf, Bestwerten und Zitat im eigenen Branding.",
     "Gezeigt wird nur, was der Kunde selbst freigibt. Er wählt Fotos, Zahlen und wie sein Name erscheint und kann die Freigabe jederzeit widerrufen.",
     "Dazu gibt es einen Textvorschlag mit Hashtags in Deutsch, Englisch oder Türkisch.",
+  ] },
+  { date: "2026-12-16", title: "KI-Antworten im Chat in deinem Stil", requires: "chatReply", items: [
+    "Im Chat mit einem Kunden schlägt dir die KI auf Knopfdruck drei Antworten vor: kurz, ausführlich oder mit Rückfrage.",
+    "Sie schreibt in deinem Ton. Dafür lernt sie aus deinen Textbausteinen, deinen eigenen Stil-Hinweisen und deinen bisherigen Nachrichten.",
+    "Du übernimmst einen Vorschlag ins Eingabefeld, passt ihn an und sendest selbst. Nichts geht automatisch raus, und jeder Kunde willigt vorher selbst ein.",
   ] },
   { date: "2026-12-16", title: "Kunden-App im eigenen Branding", items: [
     "Im Business-Tarif sehen deine Kunden dein Logo, deine Farbe und deinen App-Namen statt A-I-1.",
@@ -174,6 +179,11 @@ const en: Release[] = [
     "Only what the client approves is shown. Clients choose photos, numbers and how their name appears, and can withdraw consent at any time.",
     "A suggested caption with hashtags in German, English or Turkish is included.",
   ] },
+  { date: "2026-12-16", title: "AI chat replies in your style", requires: "chatReply", items: [
+    "In a chat with a client, the AI suggests three replies at the push of a button: short, detailed or with a follow-up question.",
+    "It writes in your tone, learning from your snippets, your own style notes and your previous messages.",
+    "You move a suggestion into the input field, adjust it and send it yourself. Nothing goes out automatically, and every client consents beforehand.",
+  ] },
   { date: "2026-12-16", title: "Client app in your own branding", items: [
     "In the Business plan your clients see your logo, your colour and your app name instead of A-I-1.",
     "Upload your own app icon: it appears on the home screen when clients install the app, on iPhone and Android.",
@@ -328,6 +338,11 @@ const tr: Release[] = [
     "Koçlar bir danışanın başarı hikâyesini tek tıkla Instagram gönderisi, hikâye veya kısa bir reel'e dönüştürür – önce/sonra, kilo eğrisi, kişisel rekorlar ve alıntıyla, kendi markalarıyla.",
     "Yalnızca danışanın onayladıkları gösterilir. Danışan fotoğrafları, rakamları ve isminin nasıl görüneceğini seçer, onayını istediği zaman geri çekebilir.",
     "Almanca, İngilizce veya Türkçe hashtag'li bir metin önerisi de sunulur.",
+  ] },
+  { date: "2026-12-16", title: "Sohbette senin tarzında YZ yanıtları", requires: "chatReply", items: [
+    "Bir danışanla sohbette YZ tek tıkla üç yanıt önerir: kısa, ayrıntılı veya soru içeren.",
+    "Senin üslubunla yazar; bunun için hazır metinlerinden, üslup notlarından ve önceki mesajlarından öğrenir.",
+    "Bir öneriyi giriş alanına alır, düzenler ve kendin gönderirsin. Hiçbir şey otomatik gitmez ve her danışan önceden kendisi onay verir.",
   ] },
   { date: "2026-12-16", title: "Kendi markanla danışan uygulaması", items: [
     "Business tarifesinde danışanların A-I-1 yerine senin logonu, rengini ve uygulama adını görür.",

@@ -9,6 +9,15 @@
 - Migration `20261216007100_social_success_posts`: Tabelle `client_social_consents` (RLS, Schreiben nur per RPC), RPCs `request_social_consent`, `grant_social_consent`, `withdraw_social_consent`, Benachrichtigungen `social_post.*`; RLS- und Unit-Tests
 - Startseite, /funktionen, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideo coach-socialPost de/en/tr
 
+## [Unreleased] – KI-Antwortvorschläge im Coach-Chat (2026-12-16)
+
+### Neu
+- Im Direktchat mit einem Kunden (`/app/nachrichten/<id>`) erzeugt der Knopf „Antwort vorschlagen (KI)“ drei Vorschläge (kurz, ausführlich, Rückfrage) im Stil des Coaches; „Übernehmen“ setzt den Text nur ins Eingabefeld, gesendet wird ausschließlich per Klick
+- Stil aus eigenen Textbausteinen, persönlichen Stil-Hinweisen (`coach_reply_styles`) und den eigenen Nachrichten aus Chats mit einwilligenden Kunden (max. 30 Beispiele, ohne medizinische/Substanz-Themen); Verlauf max. 20 Nachrichten, nur Text, Anhänge nur als Art; Namen/Kontaktdaten pseudonymisiert und lokal zurückübersetzt; Claude Sonnet 5.5 (`AI_CHAT_MODEL`), strukturierte Ausgabe, serverseitiger Fallback
+- Schranken: `ANTHROPIC_API_KEY`, Schalter `module.ai_chat_reply` (aus), Tariffunktion `ai_chat_reply` (in keinem Tarif), kein Testzeitraum, Aktivierung durch die Organisation (Chat-Einstellungen, `organization_ai_settings.chat_replies_enabled`), Einwilligung je Kunde (`ai_chat_reply`), KI-Kontingent des Tarifs (`ai_consume_quota`, Funktion `message_draft`), 10/Minute je Person
+- Migration `20261216006200_chat_reply_ai`: RPCs `chat_reply_status`, `my_chat_reply_consent_offer`, `chat_reply_consented_clients`, `chat_reply_advertised` (anon); RLS-, Unit- und E2E-Tests (gegen lokalen KI-Ersatz)
+- Datenschutz §6e + §12, AVV §6/§7/§8 (de/en/tr); Startseite, /funktionen und Neuerungen zeigen die Funktion erst, wenn Schalter an und ein buchbarer Tarif sie enthält; Hilfe-Artikel, Funktionsvideo coach-chatReply de/en/tr
+
 ## [Unreleased] – Kunden-App im eigenen Branding (2026-12-16)
 
 ### Neu

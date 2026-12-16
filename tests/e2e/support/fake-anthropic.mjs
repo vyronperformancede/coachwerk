@@ -23,6 +23,34 @@ createServer((req, res) => {
       }));
       return;
     }
+    // Chat-Antwortvorschläge: drei feste Vorschläge im „Coach-Stil“; Sprache aus dem Systemprompt
+    if (system.includes("Antwortvorschläge in der Ich-Form")) {
+      const locale = system.includes("im Zweifel auf English") ? "en" : system.includes("im Zweifel auf Türkçe") ? "tr" : "de";
+      const p = text.match(/Anrede der Person: (\[PERSON_\d+\])/)?.[1] ?? "";
+      const out = {
+        de: { suggestions: [
+          { label: "Kurz", text: `Klar ${p}, mach heute Oberkörper und schieb Beine auf Donnerstag 💪` },
+          { label: "Ausführlich", text: `Hey ${p}, guter Plan! Wenn die Beine noch vom Samstag ziehen, ist Oberkörper heute die bessere Wahl. Mach die Einheit wie im Plan und lass die Beine am Donnerstag nachholen. Schreib mir danach kurz, wie es lief. Du packst das! 💪` },
+          { label: "Rückfrage", text: `Klar ${p}! Kurze Frage vorher: Ist es nur Muskelkater oder zieht es irgendwo im Knie? Dann passe ich die Woche direkt an.` },
+        ], caution: "" },
+        en: { suggestions: [
+          { label: "Short", text: `Sure ${p}, do upper body today and move legs to Thursday 💪` },
+          { label: "Detailed", text: `Hey ${p}, good call! If your legs are still sore from Saturday, upper body is the better choice today. Do the session as planned and catch up on legs on Thursday. Drop me a quick note afterwards. You've got this! 💪` },
+          { label: "Question", text: `Sure ${p}! Quick question first: is it just soreness, or do you feel it somewhere in the knee? Then I'll adjust the week right away.` },
+        ], caution: "" },
+        tr: { suggestions: [
+          { label: "Kısa", text: `Tabii ${p}, bugün üst vücut yap, bacakları perşembeye kaydır 💪` },
+          { label: "Detaylı", text: `Selam ${p}, iyi fikir! Bacaklar cumartesiden hâlâ ağrıyorsa bugün üst vücut daha iyi. Antrenmanı plandaki gibi yap, bacakları perşembe telafi ederiz. Sonra nasıl geçtiğini kısaca yaz. Sen yaparsın! 💪` },
+          { label: "Soru", text: `Tabii ${p}! Önce kısa bir soru: Sadece kas ağrısı mı, yoksa dizde bir yerde mi hissediyorsun? Ona göre haftayı hemen ayarlarım.` },
+        ], caution: "" },
+      }[locale];
+      res.writeHead(200, { "content-type": "application/json", "request-id": "req_fake_chat" });
+      res.end(JSON.stringify({
+        id: "msg_fake_chat", type: "message", role: "assistant", model: last.body.model, stop_reason: "end_turn", stop_sequence: null,
+        content: [{ type: "text", text: JSON.stringify(out) }], usage: { input_tokens: 3200, output_tokens: 450 },
+      }));
+      return;
+    }
     // Laborbefund auslesen: feste Messwerte (eine bewusst „verlesene“ Zahl, die der Test im Prüfschritt korrigiert)
     if (JSON.stringify(last.body.system ?? "").includes("Laborbefunde")) {
       const lab = {

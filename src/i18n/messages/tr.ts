@@ -19,6 +19,7 @@ import { trDemo } from "./demo/tr";
 import { trChurnRadar } from "./churn-radar/tr";
 import { trFormCheck } from "./formcheck/tr";
 import { trSocialPost } from "./social-post/tr";
+import { trChatReply } from "./chat-reply/tr";
 import { trAppBranding } from "./app-branding/tr";
 
 /**
@@ -45,6 +46,7 @@ export const tr: Messages = {
   churnRadar: trChurnRadar,
   formCheck: trFormCheck,
   socialPost: trSocialPost,
+  chatReply: trChatReply,
   appBranding: trAppBranding,
   common: {
     pagination: "Sayfalama",
@@ -1812,6 +1814,7 @@ export const tr: Messages = {
       lab_values: "Laboratuvar değerleri kaydı (isteğe bağlı, inceleme sonrası)",
       cycle_tracking: "Döngüye göre antrenman ve kalori hedefli döngü takibi (gönüllü)",
       lab_ai: "Laboratuvar raporlarını yapay zekâ ile okuma (isteğe bağlı, inceleme sonrası)",
+      ai_chat_reply: "Sohbette senin tarzında YZ yanıt önerileri",
       menu_ai: "Yapay zekâ destekli menü tarayıcı (makrolarına uygun yemekler)",
       ai_assistant: "Check-in'ler için yapay zekâ asistanı (taslaklar)",
     },
@@ -2654,6 +2657,7 @@ export const tr: Messages = {
         privacy: { title: "Gizlilik ve güvenlik", items: "Veritabanı düzeyinde müşteri izolasyonu|Face ID veya parmak izi ile giriş (passkey)|İki adımlı giriş, gizli dosya depolama, kısa ömürlü indirme bağlantıları|Veri dışa aktarma ve silme talepleri|Ödeme servislerinde, e-posta konularında veya push bildirimlerinde sağlık verisi yok" },
       },
       inProgress: "Geliştiriliyor: paketler ve ücretli randevular için koçun kendi Stripe hesabı üzerinden online ödemeler (hukuki inceleme sonrası), Google ve Outlook ile takvim senkronizasyonu.",
+      chatReplyItem: "Sohbette kendi üslubunda YZ yanıt önerileri: mesajlarından ve hazır metinlerinden öğrenilen üç öneri, yalnızca senin tıklamanla gönderilir (danışanın onayıyla)",
       cycleItem: "Döngüye göre antrenman: danışanlar yoğunluğu ve kaloriyi isteğe bağlı olarak döngü evrelerine göre uyarlatır, koçlar evreyi yalnızca paylaşım varsa görür",
       cycleItemSelf: "Döngüye göre antrenman: evre, antrenman önerisi ve luteal evrede kalori eki (gönüllü, gizli)",
     },
@@ -2984,6 +2988,7 @@ export const tr: Messages = {
       socialPost: { title: "Instagram için başarı hikâyeleri", text: "Danışanının onayıyla önce/sonra fotoğrafları, kilo eğrisi ve kişisel rekorlar kendi markanla hazır bir gönderi, hikâye veya reel olur. Neyin gösterileceğine danışan karar verir." },
       appBranding: { title: "Kendi danışan uygulaman", text: "Logon, rengin, uygulama adın ve danışanlarının ana ekranında simgen. İstersen kendi alan adında. Business tarifesinde." },
       churnRadar: { title: "Bırakma radarı", text: "Hangi danışanların bırakabileceğini erkenden fark eder: daha az giriş, atlanan check-in'ler, düşen ruh hali. Nedenleri ve hazır bir mesaj önerisiyle." },
+      chatReply: { title: "Senin tarzında YZ yanıtları", text: "YZ önceki mesajlarından üslubunu öğrenir ve sohbette üç uygun yanıt önerir. Sen seçer, düzenler ve kendin gönderirsin – hiçbir şey otomatik gitmez." },
       menu: { title: "Açıklamalı, düzenli menü", text: "En önemli öğeler hep en üstte, gerisi açılabilir gruplarda. Her öğenin yanındaki “?” ne işe yaradığını kısaca açıklar." },
     },
     featuresPaths: { label: "Özellikler", coach: "Koçlar için", selbst: "Kendi takibini yapanlar için" },
