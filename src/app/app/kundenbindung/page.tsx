@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HeartHandshake, MessageSquareHeart, Radar } from "lucide-react";
 import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
-import { formatDate } from "@/i18n/format";
+import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
 import { loadOrgTz } from "@/server/calendar";
@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { CreateSurveyForm, RadarMessage } from "./forms";
 import { loadChurnRadar } from "@/server/churn-radar";
-import { messageReason, CHURN_THRESHOLDS } from "@/lib/churn-radar";
+import { messageReason, reasonParams, CHURN_THRESHOLDS } from "@/lib/churn-radar";
 import { messagesFor } from "@/i18n/dictionaries";
 import { createTranslator } from "@/i18n/translate";
 import { createRetentionTaskAction } from "./actions";
@@ -81,7 +81,7 @@ export default async function RetentionPage({ searchParams }: PageProps<"/app/ku
                     </div>
                     {e.reasons.length > 0 && (
                       <ul className="space-y-0.5 text-sm text-fg-2">
-                        {e.reasons.map((r) => <li key={r.key} className="flex gap-2"><span aria-hidden className="text-fg-3">•</span>{t(`churnRadar.reasons.${r.key}` as MessageKey, r.params)}</li>)}
+                        {e.reasons.map((r) => <li key={r.key} className="flex gap-2"><span aria-hidden className="text-fg-3">•</span>{t(`churnRadar.reasons.${r.key}` as MessageKey, reasonParams(r.params, (n) => formatNumber(n, locale, 1)))}</li>)}
                       </ul>
                     )}
                   </div>

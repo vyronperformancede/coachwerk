@@ -6,6 +6,7 @@ import { berlinDay, localizeNutrition, resetTodayBreakfast, seedNutrition, selfC
 import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
+import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -55,6 +56,13 @@ async function prepareCircuits(locale, who) {
   await seedOwnCircuit(sb, { org: self.organization_id, clientId: self.id, userId: uid, locale });
   await localizeCircuits(sb, locale);
   return pid;
+}
+
+/** Abbruch-Radar: Kunden mit Warnsignalen neu anlegen, Toms Sprache = Aufnahmesprache (nur lokal). */
+async function prepareChurnRadar(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await seedChurnRadar(sb, { org: cfg.demoOrg, locale });
 }
 
 /** Passkeys des Selbst-Trackers entfernen, damit jede Sprache mit leerer Liste beginnt (nur lokal). */
@@ -459,6 +467,18 @@ export const CLIPS = [
     { scrollTo: '[data-testid="site-stories"]', ms: 2600 }, { wait: 2200 },
     { go: "/app/automatisierungen" }, { wait: 400 },
     { scroll: 520, ms: 2200 }, { wait: 1500 },
+  ] },
+  // Abbruch-Radar: Dashboard-Kachel, Gründe je Kunde, Nachrichtenvorschlag senden, Bewertung erklärt
+  { id: "coach-churnRadar", feature: "churnRadar", as: "coach", device: "desktop", start: "/app", prepare: prepareChurnRadar, steps: [
+    { wait: 600 },
+    { scrollTo: '[data-testid="dashboard-radar"]', ms: 2200 }, { wait: 1800 },
+    { tap: true, nav: true, from: "/app", target: '[data-testid="dashboard-radar"] a[href="/app/kundenbindung"]' }, { wait: 900 },
+    { hover: true, target: '[data-testid="radar-list"] > li:nth-child(1) ul' }, { wait: 1600 },
+    { hover: true, target: '[data-testid="radar-list"] > li:nth-child(3) ul' }, { wait: 1400 },
+    { tap: true, target: '[data-testid="radar-prepare"]' }, { wait: 2600 },
+    { tap: true, target: '[data-testid="radar-message"] button[type="submit"]' }, { wait: 2600 },
+    { tap: true, target: 'main details > summary' }, { wait: 600 },
+    { scroll: 400, ms: 1600 }, { wait: 2200 },
   ] },
   // Menü: Gruppen aufklappen, „?“ zeigt die Kurzerklärung, Reihenfolge in den Einstellungen
   { id: "coach-menu", feature: "menu", as: "coach", device: "desktop", start: "/app", steps: [

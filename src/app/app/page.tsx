@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AlarmClock, AlertTriangle, CalendarClock, ClipboardCheck, Dumbbell, Euro, ListChecks, MessageCircle, PauseCircle, Plus, Receipt, UserMinus, UserPlus, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
-import { formatDate, formatMoney } from "@/i18n/format";
+import { formatDate, formatMoney, formatNumber } from "@/i18n/format";
 import { PANEL_WIDGETS, PERIODS, STAT_WIDGETS, resolveWidgets, type WidgetKey } from "@/lib/dashboard-widgets";
 import { DashboardCustomizer } from "./dashboard-customizer";
 import { createClient } from "@/lib/supabase/server";
@@ -12,6 +12,7 @@ import { getProfile, requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, EmptyState, StatCard } from "@/components/ui/feedback";
 import { loadChurnRadar } from "@/server/churn-radar";
+import { reasonParams } from "@/lib/churn-radar";
 import type { MessageKey } from "@/i18n/translate";
 import { ButtonLink } from "@/components/ui/button";
 import { ClientStatusBadge } from "@/components/clients/status-badge";
@@ -136,7 +137,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
                     <Link href="/app/kundenbindung" className="flex min-h-12 items-center justify-between gap-3 px-5 py-2.5 hover:bg-surface-2">
                       <span className="min-w-0">
                         <span className="block truncate text-sm">{e.name}</span>
-                        {e.reasons[0] && <span className="block truncate text-xs text-fg-3">{t(`churnRadar.reasons.${e.reasons[0].key}` as MessageKey, e.reasons[0].params)}</span>}
+                        {e.reasons[0] && <span className="block truncate text-xs text-fg-3">{t(`churnRadar.reasons.${e.reasons[0].key}` as MessageKey, reasonParams(e.reasons[0].params, (n) => formatNumber(n, locale, 1)))}</span>}
                       </span>
                       <Badge tone={e.level === "high" ? "danger" : "warning"}>{t(`churnRadar.levelShort.${e.level}` as MessageKey)}</Badge>
                     </Link>

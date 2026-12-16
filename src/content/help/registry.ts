@@ -120,7 +120,7 @@ export const helpArticles = [
   { slug: "statistiken-und-kundenbindung", area: "coach", group: "coach-business", shot: desktop("coach", "/app/statistiken"), appPaths: ["/app/statistiken"] },
   { slug: "website", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/website"), appPaths: ["/app/website"] },
   { slug: "erfolgsgeschichten", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/website", "[data-testid=site-testimonials]") },
-  { slug: "abbruch-radar", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kundenbindung"), appPaths: ["/app/kundenbindung"] },
+  { slug: "abbruch-radar", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kundenbindung", "click:[data-testid=radar-prepare]"), appPaths: ["/app/kundenbindung"] },
   { slug: "kunden-binden", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kunden/{client}", "[data-testid=daily-check-history]") },
   { slug: "steckbrief-und-anfragen", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/steckbrief"), appPaths: ["/app/steckbrief", "/app/anfragen"] },
   { slug: "empfehlen-coach", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/empfehlen"), appPaths: ["/app/empfehlen"] },

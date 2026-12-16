@@ -17,6 +17,7 @@ import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
+import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -56,6 +57,7 @@ for (const [c, planBy] of [[jana, null], [lena, coachUserId]]) {
 }
 // Zirkeltraining: Zirkel-Plan (Entwurf) für den Coach, Zirkel-Ergebnisse für Lena und Jana
 const circuitProgram = await seedCircuitProgram(admin, { org: demoOrg, coachUserId });
+await seedChurnRadar(admin, { org: demoOrg });
 for (const c of [jana, lena]) {
   const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
   await seedCircuitSessions(admin, { org: row.organization_id, clientId: row.id });
@@ -124,6 +126,7 @@ if (!pdfOnly) {
       await localizeSupplements(admin, locale);
       await localizeRunning(admin, locale);
       await localizeCircuits(admin, locale);
+      await localizeChurnRadar(admin, demoOrg, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)

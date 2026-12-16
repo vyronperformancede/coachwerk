@@ -38,6 +38,7 @@ export const deChurnRadar = {
   how: "Berücksichtigt werden: Tage ohne App-Aktivität, ausgelassene Check-ins, Rückgang bei Training und Ernährungstagebuch gegenüber den Wochen davor, Stimmung und Energie aus dem Tages-Check, offene oder fehlgeschlagene Zahlungen, schlechte Bewertungen und ein baldiges Vertragsende. Bei neuen Kunden zählen fehlende Aktivität und Rückgänge erst ab der zweiten Woche. Die Auswertung läuft ohne KI und ist nur für dich und dein Team sichtbar, nie für den Kunden.",
   widget: { title: "Abbruch-Radar", all: "Alle ansehen", none: "Aktuell niemand mit erhöhtem Risiko." },
   messages: {
+    noActivity: "Hi {name}, schön, dass du dabei bist! Hast du schon in die App reingeschaut? Wenn beim Einrichten oder Anmelden etwas hakt, sag Bescheid, dann helfe ich dir.",
     inactive: "Hey {name}, ich hab dich ein paar Tage nicht in der App gesehen. Alles okay bei dir? Wenn gerade viel los ist, passen wir den Plan gern an, damit er wieder in deinen Alltag passt.",
     missedCheckins: "Hi {name}, mir ist aufgefallen, dass dein letzter Check-in noch offen ist. Kein Stress, es reichen ein paar kurze Antworten. Wenn dir etwas im Weg steht, sag mir einfach Bescheid, dann finden wir eine Lösung.",
     trainingDrop: "Hey {name}, beim Training ist es zuletzt ruhiger geworden. Passt der Plan gerade nicht in deine Woche? Ich kann ihn kürzer oder flexibler machen, damit du dranbleibst.",

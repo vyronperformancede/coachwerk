@@ -28,6 +28,8 @@ export const CHURN_REASONS = [
 ] as const;
 export type ChurnReasonKey = (typeof CHURN_REASONS)[number];
 export type ChurnReason = { key: ChurnReasonKey; points: number; params: Record<string, string | number> };
+/** Gründe mit eigenem Nachrichtenvorschlag. */
+export type ChurnMessageKey = Exclude<ChurnReasonKey, "lowMood">;
 export type ChurnLevel = "high" | "medium" | "low";
 export type ChurnResult = { score: number; level: ChurnLevel; reasons: ChurnReason[]; contactedRecently: boolean };
 
@@ -37,6 +39,7 @@ export const CONTACT_DAYS = 7;
 
 const DAY = 86_400_000;
 const num = (v: number | string | null | undefined) => (v == null || v === "" ? null : Number(v));
+const round1 = (n: number) => Math.round(n * 10) / 10;
 const daysBetween = (from: string, now: number) => Math.floor((now - Date.parse(from)) / DAY);
 
 export function scoreChurn(s: ChurnSignals, now: number, today: string): ChurnResult {
@@ -44,7 +47,8 @@ export function scoreChurn(s: ChurnSignals, now: number, today: string): ChurnRe
   const add = (key: ChurnReasonKey, points: number, params: Record<string, string | number> = {}) => reasons.push({ key, points, params });
 
   // In den ersten 7 Tagen gibt es noch keine Gewohnheiten, an denen ein Rückgang messbar wäre
-  const startedAt = s.coaching_start && s.coaching_start > s.created_at.slice(0, 10) ? `${s.coaching_start}T00:00:00Z` : s.created_at;
+  // Maßgeblich ist der Coaching-Start (bei importierten Kunden oft lange vor dem Anlegen), sonst das Anlegedatum
+  const startedAt = s.coaching_start ? `${s.coaching_start}T00:00:00Z` : s.created_at;
   const tenureDays = daysBetween(startedAt, now);
   const settled = tenureDays >= 7;
 
@@ -67,21 +71,21 @@ export function scoreChurn(s: ChurnSignals, now: number, today: string): ChurnRe
   // 3. Training: aktuelle 14 Tage gegen den Schnitt der 28 Tage davor (auf 14 Tage gerechnet)
   const trainBase = s.workouts_prev_28 / 2;
   if (settled && trainBase >= 2 && s.workouts_14 <= trainBase / 2) {
-    add("trainingDrop", s.workouts_14 === 0 ? 20 : 14, { now: s.workouts_14, before: Math.round(trainBase * 10) / 10 });
+    add("trainingDrop", s.workouts_14 === 0 ? 20 : 14, { now: s.workouts_14, before: round1(trainBase) });
   }
 
   // 4. Ernährungstagebuch: Tage mit Einträgen
   const nutriBase = s.nutrition_days_prev_28 / 2;
   if (settled && nutriBase >= 4 && s.nutrition_days_14 <= nutriBase / 2) {
-    add("nutritionDrop", s.nutrition_days_14 === 0 ? 14 : 10, { now: s.nutrition_days_14, before: Math.round(nutriBase * 10) / 10 });
+    add("nutritionDrop", s.nutrition_days_14 === 0 ? 14 : 10, { now: s.nutrition_days_14, before: round1(nutriBase) });
   }
 
   // 5. Stimmung und Energie aus dem täglichen Check (1–5)
   const mood = num(s.mood_avg_7);
   const moodPrev = num(s.mood_avg_prev_21);
   if (mood != null && s.mood_count_7 >= 2) {
-    if (mood <= 2) add("lowMood", 15, { avg: mood.toFixed(1) });
-    else if (moodPrev != null && moodPrev - mood >= 0.8) add("moodDrop", 12, { now: mood.toFixed(1), before: moodPrev.toFixed(1) });
+    if (mood <= 2) add("lowMood", 15, { avg: round1(mood) });
+    else if (moodPrev != null && moodPrev - mood >= 0.8) add("moodDrop", 12, { now: round1(mood), before: round1(moodPrev) });
   }
 
   // 6. Zahlungsprobleme
@@ -105,14 +109,19 @@ export function scoreChurn(s: ChurnSignals, now: number, today: string): ChurnRe
 }
 
 /** Grund, nach dem sich der Nachrichtenvorschlag richtet (stärkster Grund, „Vertrag endet“ nur wenn allein). */
-export function messageReason(reasons: ChurnReason[]): ChurnReasonKey {
+export function messageReason(reasons: ChurnReason[]): ChurnMessageKey {
   const main = reasons.find((r) => r.key !== "contractEnds") ?? reasons[0];
   if (!main) return "inactive";
-  return main.key === "noActivity" ? "inactive" : main.key === "lowMood" ? "moodDrop" : main.key;
+  return main.key === "lowMood" ? "moodDrop" : main.key;
 }
 
 const LEVEL_ORDER: Record<ChurnLevel, number> = { high: 0, medium: 1, low: 2 };
 /** Sortierung: nicht kontaktiert vor kontaktiert, dann Stufe, dann Punkte. */
 export function compareChurn(a: ChurnResult, b: ChurnResult) {
   return Number(a.contactedRecently) - Number(b.contactedRecently) || LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level] || b.score - a.score;
+}
+
+/** Parameter eines Grundes für die Anzeige: Kommazahlen mit einer Nachkommastelle in der Sprache der Oberfläche. */
+export function reasonParams(params: Record<string, string | number>, fmt: (n: number) => string): Record<string, string | number> {
+  return Object.fromEntries(Object.entries(params).map(([k, v]) => [k, typeof v === "number" && !Number.isInteger(v) ? fmt(v) : v]));
 }

@@ -39,6 +39,7 @@ export const enChurnRadar: typeof deChurnRadar = {
   how: "It considers days without app activity, skipped check-ins, a drop in training and food diary compared to the weeks before, mood and energy from the daily check, overdue or failed payments, poor ratings and a contract ending soon. For new clients, missing activity and drops only count from the second week. The analysis runs without AI and is only visible to you and your team, never to the client.",
   widget: { title: "Churn radar", all: "View all", none: "Nobody with increased risk right now." },
   messages: {
+    noActivity: "Hi {name}, great to have you on board! Have you had a look at the app yet? If anything gets stuck with setup or signing in, let me know and I'll help.",
     inactive: "Hey {name}, I haven't seen you in the app for a few days. Everything okay? If life is busy right now, I'm happy to adjust the plan so it fits your week again.",
     missedCheckins: "Hi {name}, I noticed your last check-in is still open. No stress, a few short answers are enough. If something is in the way, just let me know and we'll find a solution.",
     trainingDrop: "Hey {name}, training has been a bit quieter lately. Is the plan not fitting your week right now? I can make it shorter or more flexible so you can keep going.",

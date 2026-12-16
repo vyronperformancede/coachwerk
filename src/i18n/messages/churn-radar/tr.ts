@@ -39,6 +39,7 @@ export const trChurnRadar: typeof deChurnRadar = {
   how: "Dikkate alınanlar: uygulamada etkinlik olmayan günler, atlanan check-in'ler, önceki haftalara göre antrenman ve beslenme günlüğündeki düşüş, günlük kontrolden ruh hali ve enerji, gecikmiş veya başarısız ödemeler, kötü değerlendirmeler ve yakında biten bir sözleşme. Yeni danışanlarda etkinlik eksikliği ve düşüşler ancak ikinci haftadan itibaren sayılır. Analiz yapay zeka olmadan çalışır ve yalnızca sen ve ekibin tarafından görülebilir, danışan tarafından asla.",
   widget: { title: "Bırakma radarı", all: "Tümünü gör", none: "Şu anda artmış riski olan kimse yok." },
   messages: {
+    noActivity: "Merhaba {name}, aramızda olmana sevindim! Uygulamaya göz atabildin mi? Kurulumda veya girişte bir sorun olursa haber ver, yardımcı olayım.",
     inactive: "Selam {name}, birkaç gündür seni uygulamada görmedim. Her şey yolunda mı? Şu sıralar yoğunsan, planı haftana yeniden uyacak şekilde memnuniyetle düzenleriz.",
     missedCheckins: "Merhaba {name}, son check-in'inin hâlâ açık olduğunu fark ettim. Stres yok, birkaç kısa cevap yeterli. Önünde bir engel varsa haber ver, birlikte bir çözüm buluruz.",
     trainingDrop: "Selam {name}, son zamanlarda antrenmanlar biraz azaldı. Plan şu an haftana uymuyor mu? Devam edebilmen için daha kısa veya daha esnek hale getirebilirim.",

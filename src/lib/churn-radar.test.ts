@@ -41,8 +41,13 @@ describe("Abbruch-Radar", () => {
 
   it("Stimmung: sehr niedrig oder deutlich gesunken; weniger als 2 Einträge zählen nicht", () => {
     expect(scoreChurn({ ...engaged, mood_avg_7: "1.50" }, NOW, TODAY).reasons[0]).toMatchObject({ key: "lowMood", points: 15 });
-    expect(scoreChurn({ ...engaged, mood_avg_7: 3, mood_avg_prev_21: 4.2 }, NOW, TODAY).reasons[0]).toMatchObject({ key: "moodDrop", params: { now: "3.0", before: "4.2" } });
+    expect(scoreChurn({ ...engaged, mood_avg_7: 3, mood_avg_prev_21: 4.2 }, NOW, TODAY).reasons[0]).toMatchObject({ key: "moodDrop", params: { now: 3, before: 4.2 } });
     expect(scoreChurn({ ...engaged, mood_avg_7: 1, mood_count_7: 1 }, NOW, TODAY).reasons).toEqual([]);
+  });
+
+  it("Coaching-Start zählt vor dem Anlegedatum (importierte Kunden)", () => {
+    expect(scoreChurn({ ...engaged, created_at: daysAgo(0), coaching_start: "2026-11-01", workouts_14: 0 }, NOW, TODAY).reasons[0]).toMatchObject({ key: "trainingDrop" });
+    expect(scoreChurn({ ...engaged, created_at: daysAgo(30), coaching_start: "2026-12-14", last_activity_at: null }, NOW, TODAY).reasons).toEqual([]);
   });
 
   it("neue Kunden: in der ersten Woche keine Inaktivitätswarnung ohne Login", () => {
@@ -63,7 +68,8 @@ describe("Abbruch-Radar", () => {
     const r = scoreChurn({ ...engaged, contract_end: "2026-12-20", last_rating: "2", payment_issues: 0 }, NOW, TODAY);
     expect(messageReason(r.reasons)).toBe("lowRating");
     expect(messageReason(scoreChurn({ ...engaged, contract_end: "2026-12-20" }, NOW, TODAY).reasons)).toBe("contractEnds");
-    expect(messageReason([{ key: "noActivity", points: 25, params: {} }])).toBe("inactive");
+    expect(messageReason([{ key: "noActivity", points: 25, params: {} }])).toBe("noActivity");
+    expect(messageReason([{ key: "lowMood", points: 15, params: {} }])).toBe("moodDrop");
   });
 
   it("kürzlich angesprochene Kunden rutschen nach unten", () => {
