@@ -117,7 +117,9 @@ async function runStep(page, step, mobile, locale) {
     if (step.hover) return sleep(400);
     await page.evaluate(() => window.__curTap());
     await sleep(180);
-    await loc.click();
+    // Knopf öffnet die Dateiauswahl (z. B. Foto aus der Mediathek): Datei je Sprache übergeben
+    if (step.files) { const [chooser] = await Promise.all([page.waitForEvent("filechooser"), loc.click()]); await chooser.setFiles(step.files(locale)); }
+    else await loc.click();
     if (mobile) setTimeout(() => page.evaluate(() => window.__curShow(false)).catch(() => {}), 500);
     if (step.nav) { await page.waitForURL((u) => u.pathname !== fill(step.from), { timeout: 15_000 }).catch(() => {}); await settle(page); }
     return;

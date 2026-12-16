@@ -47,6 +47,14 @@ Bir öneri için check-in yanıtlarını (kilo, uyku, enerji veya şikâyetler g
 
 Öneri yalnızca koçun tarafından görülebilir. Koçun öneriyi kendisi inceler ve düzenler; sana otomatik olarak hiçbir şey gönderilmez ve otomatik bir karar verilmez (GDPR Md. 22). Kullanımdan koçun sorumludur; verileri koçun adına işleriz (bkz. 2. bölüm). Rızanı ayarlarda istediğin zaman ileriye dönük olarak geri alabilirsin; bundan sonra Anthropic'e başka veri iletilmez.
 
+## 6b. Menü tarayıcı
+
+Menü tarayıcı ile restoranda menünün bir veya iki fotoğrafını çekebilir ve günün kalan değerlerine uygun yemek önerileri alabilirsin. Özellik isteğe bağlıdır, yalnızca belirli tarifelerde bulunur ve yalnızca uygulamada açıkça onay verdiysen kullanılır (GDPR Md. 6/1-a; beslenme değerlerinden sağlığına ilişkin sonuçlar çıkarılabildiği ölçüde GDPR Md. 9/2-a).
+
+Bir öneri için fotoğrafları (önceden küçültülmüş ve çekim yeri gibi meta veriler olmadan), günün kalan değerlerini (kalori, protein, karbonhidrat, yağ) ve seçtiğin tercihleri (ör. vejetaryen) Anthropic'e (Anthropic Ireland, Limited, İrlanda, Anthropic PBC, ABD ile birlikte) iletiriz. Adını, e-posta adresini veya diğer hesap bilgilerini iletmeyiz; fotoğrafta görünen bilgiler, örneğin arka plandaki kişiler, yer alabilir. İşleme ABD'de gerçekleşebilir (bkz. 12. bölüm). Anthropic verileri modellerini eğitmek için kullanmaz ve kendi açıklamasına göre girdileri ve çıktıları genellikle 30 gün içinde siler.
+
+Fotoğrafları ve önerileri saklamayız; aylık sınırı uygulamak için yalnızca bir taramanın zamanını ve hesabını kaydederiz (hesapla birlikte silinir). Beslenme günlüğüne yalnızca kendi kaydettiğin girer. Besin değerleri tahmindir; otomatik bir karar verilmez (GDPR Md. 22). Bir koçun danışanıysan kullanımdan koçun sorumludur ve verileri onun adına işleriz (bkz. 2. bölüm). Onayını istediğin zaman ayarlarda „Onaylar“ altında gelecekte geçerli olmak üzere geri çekebilirsin.
+
 ## 7. Abonelik ve ödemeler
 Koçlar ve kendi kendini takip edenler aboneliklerini ödeme hizmeti Stripe üzerinden öder. Ödeme verilerini (ör. kart numarası) doğrudan Stripe'a girersin; biz bunları almayız. Stripe'a yalnızca kuruluş adını, fatura bilgilerini ve hesap sahibinin e-posta adresini iletiriz ve Stripe'tan ödeme ve abonelik durumunu ve faturaları alırız. Kendi kendini takip eden olarak bir koç tarafından devralınırsan aboneliğini Stripe'ta duraklatır ve koçluktan sonra devam ettiririz; bu sırada yalnızca abonelik kimlikleri ve tutarlar işlenir, sağlık veya antrenman verileri işlenmez. Hukuki dayanaklar GDPR Md. 6 f. 1 b. b ve c'dir. Fatura ve muhasebe belgelerini yasal sürelere göre (AO § 147, HGB § 257: on yıla kadar) saklarız.
 
@@ -85,7 +93,7 @@ Veri işleme sözleşmeleri yaptığımız aşağıdaki hizmet sağlayıcıları
 - Vercel Inc. (ABD) – web sitesinin ve uygulamanın barındırılması, Frankfurt am Main'da sunucu işlevleri (fra1 bölgesi), statik içerikler için dünya çapında dağıtım ağı.
 - Stripe Payments Europe Ltd. (İrlanda), Stripe Inc. (ABD) ile birlikte – ödeme işlemleri ve faturalar.
 - Alfahosting GmbH (Halle (Saale), Almanya) – sistem e-postalarının gönderilmesi.
-- Anthropic Ireland, Limited (İrlanda), Anthropic PBC (ABD) ile birlikte – yapay zekâ asistanı tarafından önerilerin hazırlanması; yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6a. bölüm). İşleme ABD'de gerçekleşebilir.
+- Anthropic Ireland, Limited (İrlanda), Anthropic PBC (ABD) ile birlikte – yapay zekâ asistanı tarafından önerilerin hazırlanması; yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6a. bölüm); ayrıca menü tarayıcı için menü fotoğraflarının değerlendirilmesi, yalnızca rızanla (bkz. 6b. bölüm). İşleme ABD'de gerçekleşebilir.
 
 Merkezi ABD'de bulunan sağlayıcılarda ABD'den erişim olasılığı dışlanamaz. ABD'ye aktarımlar, sağlayıcı bu çerçeve kapsamında sertifikalı olduğu ölçüde AB Komisyonu'nun AB-ABD Veri Gizliliği Çerçevesi'ne ilişkin yeterlilik kararına, aksi halde AB Komisyonu'nun standart sözleşme hükümlerine (GDPR Md. 46 f. 2 b. c) dayanır. Diğer üçüncü kişilere aktarım yalnızca yasal olarak yükümlü olduğumuzda yapılır.
 

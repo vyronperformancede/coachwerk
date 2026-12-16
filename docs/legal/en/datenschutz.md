@@ -47,6 +47,14 @@ For a suggestion, we transmit the check-in answers (including health information
 
 The suggestion is only visible to your coach. The coach reviews and edits it themselves; nothing is sent to you automatically, and no automated decision is made (Art. 22 GDPR). Your coach is responsible for the use; we process the data on the coach's behalf (see Section 2). You can withdraw your consent at any time in the settings with effect for the future; after that, no further data is transmitted to Anthropic.
 
+## 6b. Menu scanner
+
+With the menu scanner you can take one or two photos of a restaurant menu and get dishes suggested that fit your remaining daily values. The feature is optional, included only in certain plans and used only if you have expressly consented to it in the app (Art. 6(1)(a) GDPR; insofar as your nutrition values allow conclusions about your health, Art. 9(2)(a) GDPR).
+
+For a suggestion, we transmit the photos (reduced in size beforehand and without metadata such as the location), your remaining daily values (calories, protein, carbohydrates, fat) and your chosen preferences (e.g. vegetarian) to Anthropic (Anthropic Ireland, Limited, Ireland, with Anthropic PBC, USA). We do not transmit your name, e-mail address or other account details; information visible in the photo, such as people in the background, may be included. Processing may take place in the USA (see Section 12). Anthropic does not use the data to train its models and, according to its own information, generally deletes inputs and outputs within 30 days.
+
+We store neither the photos nor the suggestions, only the time and account of a scan in order to enforce the monthly limit (deleted with the account). Only what you log yourself is added to the food diary. The nutritional values are estimates; no automated decision is made (Art. 22 GDPR). If you are a client of a coach, your coach is responsible for the use and we process the data on the coach's behalf (see Section 2). You can withdraw your consent at any time with effect for the future in the settings under “Consents”.
+
 ## 7. Subscription and payments
 Coaches and self-trackers pay for their subscription via the payment service Stripe. You enter the payment data (e.g. card number) directly at Stripe; we do not receive it. We only transmit the organisation name, billing details and the owner's email address to Stripe and receive the payment and subscription status as well as invoices from Stripe. If you as a self-tracker are taken over by a coach, we pause your subscription at Stripe and resume it after the coaching; only subscription identifiers and amounts are processed, no health or training data. The legal bases are Art. 6 (1) (b) and (c) GDPR. We keep invoices and accounting records in accordance with the statutory periods (Section 147 AO, Section 257 HGB: up to ten years).
 
@@ -85,7 +93,7 @@ We use the following service providers, with whom data processing agreements are
 - Vercel Inc. (USA) – hosting of the website and application, server functions in Frankfurt am Main (region fra1), worldwide delivery network for static content.
 - Stripe Payments Europe Ltd. (Ireland) with Stripe Inc. (USA) – payment processing and invoices.
 - Alfahosting GmbH (Halle (Saale), Germany) – sending system emails.
-- Anthropic Ireland, Limited (Ireland) with Anthropic PBC (USA) – creation of suggestions by the AI assistant, only after activation by the coach and with your consent (see Section 6a). Processing may take place in the USA.
+- Anthropic Ireland, Limited (Ireland) with Anthropic PBC (USA) – creation of suggestions by the AI assistant, only after activation by the coach and with your consent (see Section 6a), and analysis of menu photos for the menu scanner, only with your consent (see Section 6b). Processing may take place in the USA.
 
 For providers based in the USA, access from the USA cannot be ruled out. Transfers to the USA are based on the European Commission's adequacy decision on the EU-US Data Privacy Framework, insofar as the provider is certified under it, and otherwise on the European Commission's standard contractual clauses (Art. 46 (2) (c) GDPR). Data is only passed on to other third parties if we are legally obliged to do so.
 
