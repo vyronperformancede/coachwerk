@@ -1,0 +1,40 @@
+import type { deChallengeTeams } from "./de";
+
+/** Team challenges: teams, templates, live leaderboard, leaderboard opt-out. */
+export const enChallengeTeams: typeof deChallengeTeams = {
+  presets: "Templates", presetsHint: "One click pre-fills the form. You can adjust everything afterwards.",
+  presetList: {
+    steps100k: { title: "100,000 steps", description: "Who collects the most steps in two weeks?" },
+    workouts12: { title: "12 workouts in 4 weeks", description: "Three workouts a week – consistency wins." },
+    run50: { title: "50 running kilometers", description: "Collect running kilometers for a month." },
+    km100: { title: "100 km endurance", description: "Running, cycling, rowing, swimming: every kilometer counts." },
+    streak21: { title: "21 days in a row", description: "Be active every day with a workout or activity. The longest streak wins." },
+    active20: { title: "20 active days", description: "Work out or be active on 20 days this month." },
+  },
+  teamMode: "Teams", teamModeHint: "With teams, groups compete against each other. The individual leaderboard stays visible as well.",
+  teamModes: { off: "No teams (individual ranking)", choose: "Participants choose their team", coach: "I assign the teams" },
+  teamScoring: "Team score",
+  teamScorings: { avg: "Average per member (fair for teams of different sizes)", sum: "Sum of all members" },
+  teamNames: "Team names", teamNamesHint: "One name per line, up to 12 teams. You can also add teams later.",
+  teamNamesPlaceholder: "Team Gold\nTeam Blue",
+  defaultTeams: "Team Gold\nTeam Blue",
+  teams: "Teams", teamsHint: "Create teams and distribute participants. Deleting a team sets its members to “no team”.",
+  addTeam: "Add team", teamName: "Team name", teamColor: "Color",
+  colors: { gold: "Gold", blue: "Blue", green: "Green", red: "Red", purple: "Purple", orange: "Orange", teal: "Teal", pink: "Pink" },
+  deleteTeam: "Delete team", noTeams: "No teams yet.", members: "Members: {count}",
+  balance: "Distribute participants without a team evenly", balanced: "{count} participants distributed.",
+  noTeam: "No team", moveTo: "Change team",
+  settings: "Leaderboard and teams", settingsSaved: "Settings saved.",
+  participantsTitle: "Participants", hiddenBadge: "hidden from others",
+  teamBoard: "Team leaderboard", teamBoardHint: { avg: "Average per member", sum: "Sum of all members" },
+  live: "Live", liveHint: "Updates automatically every 30 seconds.",
+  leader: "Leading", gap: "{value} behind #{rank}",
+  errors: { teamName: "Please enter a team name with 1–40 characters that does not exist in this challenge yet.", tooManyTeams: "At most 12 teams per challenge." },
+  client: {
+    team: "My team", chooseTeam: "Team", chooseTeamHint: "You can still switch teams later.",
+    teamByCoach: "Your coach assigns the teams.", noTeamYet: "Not assigned to a team yet.",
+    hidden: "Hide me from the leaderboard for others",
+    hiddenHint: "You still count for your team and see your own rank. Others don't see you in the individual leaderboard.",
+    yourTeam: "your team", needTeam: "Please choose a team.",
+  },
+};
