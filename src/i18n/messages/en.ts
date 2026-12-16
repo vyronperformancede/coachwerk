@@ -9,6 +9,7 @@ import { enNavMenu } from "./nav-menu/en";
 import { enTrainingTools } from "./training-tools/en";
 import { enCircuit } from "./circuit/en";
 import { enCycleSync } from "./cycle-sync/en";
+import { enRecovery } from "./recovery/en";
 import { enShopping } from "./shopping/en";
 import { enMenuScan } from "./menu-scan/en";
 import { enRunning } from "./running/en";
@@ -35,6 +36,7 @@ export const en: Messages = {
   trainingTools: enTrainingTools,
   circuit: enCircuit,
   cycleSync: enCycleSync,
+  recovery: enRecovery,
   shopping: enShopping,
   menuScan: enMenuScan,
   running: enRunning,
@@ -194,7 +196,7 @@ export const en: Messages = {
     checkins: "Check-ins", habits: "Habits", activities: "Cardio", running: "Running", progress: "Progress", messages: "Messages", calendar: "Calendar", tasks: "Tasks",
     documents: "Documents",
     library: "Library", exercises: "Exercises", workout: "Workout", payments: "Payments", automations: "Automations", reports: "Reports", privacyRequests: "Privacy", support: "Support", mainNav: "Main navigation", team: "Team",
-    live: "Live training", website: "Website", courses: "Courses & programs", studio: "Studio & check-in", labValues: "Lab values", cycle: "Cycle",
+    live: "Live training", website: "Website", courses: "Courses & programs", studio: "Studio & check-in", labValues: "Lab values", cycle: "Cycle", recovery: "Recovery",
     appBranding: "App branding",
     integrations: "API & webhooks",
     settings: "Settings", more: "More", home: "Home", admin: "Super admin", adminPlans: "Plans", backToApp: "Back to app",
@@ -1797,10 +1799,10 @@ export const en: Messages = {
     notConfiguredInfo: "Online payment is not set up yet (Stripe test mode pending). Plans cannot be booked at the moment.",
     testMode: "Test mode – no real payments are made.",
     features: {
-      self_tracking: "Training, AI form check via camera, circuit training (AMRAP, EMOM), running plans with GPX import, measurements, habits and cardio",
+      self_tracking: "Training, AI form check via camera, circuit training (AMRAP, EMOM), running plans with GPX import, recovery light from wearable data, measurements, habits and cardio",
       progress_photos: "Progress photos with comparison",
       coach_finder: "Find and contact a coach",
-      core: "Clients, training, workout tracker, AI form check, circuit training, running, check-ins, progress, achievements, team challenges, messages, churn radar",
+      core: "Clients, training, workout tracker, AI form check, recovery light, circuit training, running, check-ins, progress, achievements, team challenges, messages, churn radar",
       nutrition: "Nutrition plans, food diary, shopping list with meal prep, fasting timer and supplement plan",
       templates: "Template library with ready-made plans",
       automations: "Automations",
@@ -2652,7 +2654,7 @@ export const en: Messages = {
       groups: {
         clients: { title: "Clients and CRM", items: "Client profiles with profile picture, status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups|Global search across clients, plans, exercises, recipes and messages (Ctrl + K)|Short introductory tour on first login|Churn radar: spots clients at risk of dropping out from activity, check-ins, training, mood and payments and suggests a fitting message" },
         training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 12 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own|Upload your own technique video for any exercise, library exercises included|Set alternatives per exercise that clients see first when swapping|Circuits: classic circuit, AMRAP (as many rounds as possible) and EMOM (one exercise every minute) with rounds, rests and time targets|AI plan draft from the intake form: the AI drafts a complete training and nutrition plan from the questionnaire, goals and injuries, you review it and adopt it as a draft (optional, depending on plan)" },
-        tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics|Swap exercises with suggestions from the coach and similar exercises|The coach's technique video right next to the exercise|Interval timer (EMOM, AMRAP, Tabata, custom intervals) with beeps|Plate calculator: which plates go on each side of the bar|Running: plans from 5K to marathon, pace, personal bests, race prediction and GPX import with map|Guided circuit flow: round 1 of 3 shown big, automatic switch to the next exercise, rests with beep and vibration, result with round times|AI form check via camera: counts reps and gives technique cues (e.g. depth, knees, hips) for squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – the camera image stays on the device" },
+        tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics|Swap exercises with suggestions from the coach and similar exercises|The coach's technique video right next to the exercise|Interval timer (EMOM, AMRAP, Tabata, custom intervals) with beeps|Plate calculator: which plates go on each side of the bar|Running: plans from 5K to marathon, pace, personal bests, race prediction and GPX import with map|Guided circuit flow: round 1 of 3 shown big, automatic switch to the next exercise, rests with beep and vibration, result with round times|AI form check via camera: counts reps and gives technique cues (e.g. depth, knees, hips) for squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – the camera image stays on the device|Recovery light from sleep, resting heart rate and HRV (Apple Health via shortcut or manual entry): on red days the workout starts lighter automatically, the coach only sees the values when shared" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation|Calorie and weight display can be turned off for clients|Food log and water|Shopping list from the plan: sorted by store section, choose the period and number of people, tick off in the store, even offline|Meal prep amounts: what to prepare per box and in total|Meal photos: clients photograph their plate, you comment right on the photo|Own goals for training and rest days (carb cycling), even without a nutrition plan|Adaptive calorie goal: weekly suggestion from intake and weight trend – you confirm before anything changes|Fasting timer with history and a supplement plan to tick off, with adherence visible to the coach|AI menu scanner: clients photograph the restaurant menu and see which dish fits their remaining macros" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)|Dictate feedback instead of typing – can be switched off, optionally on the device only" },
         progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Pose guide: the last photo lies semi-transparent over the camera, with self-timer|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard|Year in review as a shareable story card for clients and self-trackers|Daily one-tap check of mood, energy and sleep with a 14-day trend and a hint after several bad days" },
@@ -2974,6 +2976,7 @@ export const en: Messages = {
       running: { title: "Running up to the marathon", text: "Running plans for 5K, 10K, half marathon and marathon with target paces. See runs with pace and heart rate, weekly distance, personal bests and GPX routes on the map." },
       formCheck: { title: "AI form check via camera", text: "Your clients prop up their phone, the app counts reps and warns about typical technique faults such as caving knees. Runs right in the browser, without uploads and at no extra cost." },
       circuits: { title: "Circuits, AMRAP and EMOM", text: "Group exercises in the plan into a circuit. Clients are guided round by round, you see rounds and round times." },
+      recovery: { title: "Recovery light from wearable data", text: "Sleep, resting heart rate and HRV from Apple Health or manual entry turn into a traffic light every morning. On red days your clients' workouts start lighter automatically. You see the values when they share them with you." },
       cycleSync: { title: "Cycle-based training", text: "Clients can choose to have training and calories adjusted to their cycle phase. You only see the phase if she shares her data with you." },
       clients: { title: "Client management", text: "Profiles with photo, status, goals, notes and tasks. One search finds clients, plans and messages instantly." },
       training: { title: "Training plans", text: "Programs with weeks, days and exercises, versioning and a template library with ready-made plans to start right away." },
@@ -3010,6 +3013,7 @@ export const en: Messages = {
       running: { title: "Running up to the marathon", text: "Running plan from 5K to marathon, runs with pace and heart rate, GPX import from Strava, Garmin or your watch with map, elevation profile and kilometre splits." },
       formCheck: { title: "AI form check via camera", text: "Prop up your phone and train: the app counts your reps, calls them out and gives technique cues, for example when your knees cave in or your hips sag. The camera image stays on your device." },
       circuits: { title: "Circuit training", text: "Classic circuit, AMRAP or EMOM: the app guides you round by round, moves on to the next exercise automatically and signals rests with beeps and vibration. Save your own circuits to reuse them." },
+      recovery: { title: "Recovery light", text: "Sleep, resting heart rate and HRV from your watch turn into a traffic light every morning. On red days your workout starts lighter automatically: 20% less weight, one set fewer. Automatically via Apple Health or by entering values." },
       cycleSync: { title: "Cycle-based training", text: "The app estimates your cycle phase, suggests a fitting training intensity and lighter days, and can raise your calorie goal in the luteal phase. Voluntary, private, deletable at any time." },
       progress: { title: "Measurements and progress", text: "Log weight, circumferences and goals and see the trend in charts." },
       habits: { title: "Habits and cardio", text: "Tick off daily habits and log cardio and activities – without pressure." },
@@ -3084,6 +3088,7 @@ export const en: Messages = {
     exercises: "Exercises",
     exercise: "Exercise",
     cycle: "Cycle",
+    recovery: "Recovery",
     paymentSettings: "Payment settings",
     invoiceExport: "Invoice export (DATEV/CSV)",
     payment: "Payment",

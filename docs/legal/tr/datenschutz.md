@@ -86,6 +86,14 @@ Bir taslak için anamnez formundaki yanıtlarını (ör. hedefler, antrenman den
 
 Taslak yalnızca koçun tarafından görülebilir ve koçun onu devralmadıkça saklanmaz. Koçun, sana bir plan atamadan önce taslağı kendisi kontrol eder ve düzenler; otomatik karar verilmez (GDPR Md. 22). Bunun dışında yalnızca kullanım kotasına uymak için kullanım zamanını saklarız. Sorumlu koçundur; verileri onun adına işleriz (bkz. bölüm 2). Rızanı istediğin zaman ayarlardan ileriye dönük olarak geri alabilirsin; bundan sonra Anthropic'e başka veri iletilmez.
 
+## 6g. Toparlanma lambası (uyku, dinlenme nabzı, HRV)
+
+Toparlanma lambası gönüllüdür. Onu açık rızanla kendin açarsın (GDPR Md. 9 f. 2 b. a); rızanın zamanını saklarız. Her gün için uyku süreni, dinlenme nabzını ve kalp atış hızı değişkenliğini (HRV), kaynağı (kendi girişin veya Apple Health) ve kırmızı günlerde antrenmanının otomatik olarak daha hafif başlayıp başlamayacağı ayarını saklarız. Lamba sunucumuzda değerlerinin kendi ortalamanla karşılaştırılmasıyla hesaplanır; üçüncü taraflara veya yapay zekâ hizmetlerine veri aktarılmaz. Bir antrenmanın daha hafif başlatılıp başlatılmadığı ayrıca saklanmaz.
+
+Apple Health'ten otomatik aktarımı kullanırsan iPhone'undaki bir kestirme değerleri sunucumuza gönderir. Kestirme kişisel bir anahtarla kendini tanıtır; bu anahtarın yalnızca geri döndürülemez bir özet değerini (hash) saklarız. Apple bizden veri almaz; Apple Health'in kendisinin hangi verileri işlediği Apple'ın koşullarına tabidir.
+
+Lamba bir teşhis veya tıbbi tavsiye değildir; antrenman uyarlaması istediğin zaman geçersiz kılabileceğin bir öneridir ve GDPR Md. 22 anlamında otomatik karar verilmez. Koçun değerlerini ve lambayı yalnızca onlarla açıkça paylaşırsan görür; paylaşımı istediğin zaman sonlandırabilirsin. „Tüm toparlanma verilerini sil“ tüm değerleri, anahtarı, paylaşımları ve rızayı kalıcı olarak siler; böylece rızan geri alınmış olur. Veriler en geç hesabınla birlikte silinir. Bir koçun danışanıysan veri sorumlusu koçundur ve verileri onun adına işleriz (bkz. bölüm 2).
+
 ## 7. Abonelik ve ödemeler
 Koçlar ve kendi kendini takip edenler aboneliklerini ödeme hizmeti Stripe üzerinden öder. Ödeme verilerini (ör. kart numarası) doğrudan Stripe'a girersin; biz bunları almayız. Stripe'a yalnızca kuruluş adını, fatura bilgilerini ve hesap sahibinin e-posta adresini iletiriz ve Stripe'tan ödeme ve abonelik durumunu ve faturaları alırız. Kendi kendini takip eden olarak bir koç tarafından devralınırsan aboneliğini Stripe'ta duraklatır ve koçluktan sonra devam ettiririz; bu sırada yalnızca abonelik kimlikleri ve tutarlar işlenir, sağlık veya antrenman verileri işlenmez. Hukuki dayanaklar GDPR Md. 6 f. 1 b. b ve c'dir. Fatura ve muhasebe belgelerini yasal sürelere göre (AO § 147, HGB § 257: on yıla kadar) saklarız.
 

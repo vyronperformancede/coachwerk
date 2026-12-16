@@ -30,6 +30,8 @@ import { ClientTaskList } from "./task-list";
 import { pageMetadata } from "@/lib/page-meta";
 import { loadAppBranding } from "@/server/app-branding";
 import { DailyCheckCard } from "@/components/loyalty/daily-check-card";
+import { loadRecoveryState } from "@/server/recovery";
+import { RecoveryCard } from "@/components/recovery/recovery-card";
 
 // Startseite liegt im selben Segment wie das Layout: dessen Titelvorlage (Coach-Branding) greift hier nicht, daher direkt
 export async function generateMetadata() {
@@ -84,6 +86,8 @@ export default async function ClientHome() {
     loadUnseenAchievements(me.id),
   ]);
   const { data: dailyToday } = await supabase.from("daily_checks").select("mood, energy, sleep").eq("client_id", me.id).eq("log_date", today).maybeSingle();
+  // Erholungsampel nur, wenn eingeschaltet (Einwilligung); Tagesform fließt mit ein
+  const recovery = await loadRecoveryState(me.id, today, { withFeel: true });
   const newAchievements = unseenAchievements.filter((a): a is { metric: AchievementMetric; threshold: number; tier: number } => (ACHIEVEMENT_METRICS as readonly string[]).includes(a.metric));
   // Persönlicher Bereich eines Selbst-Trackers: keine Coach-Hinweise (Anamnese, Pläne, Aufgaben)
   const personal = membership.kind === "personal";
@@ -212,6 +216,8 @@ export default async function ClientHome() {
       </nav>
 
       <DailyCheckCard key={today} initial={{ mood: dailyToday?.mood ?? null, energy: dailyToday?.energy ?? null, sleep: dailyToday?.sleep ?? null }} />
+
+      {recovery && <RecoveryCard state={recovery} date={today} variant="compact" />}
 
       <Card>
         <CardHeader title={t("client.todayTraining")} description={plan.assignment?.workout_programs?.name ?? undefined} />

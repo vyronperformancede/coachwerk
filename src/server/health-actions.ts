@@ -29,7 +29,7 @@ function mapError(m?: string) {
 /** Freigaben je Modul vollständig setzen (nur der Kunde selbst; nur zugewiesene Teammitglieder). */
 export async function saveHealthSharesAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const { clientId, membership } = await requireClient();
-  const mod = z.enum(["lab", "cycle"]).safeParse(form.get("module"));
+  const mod = z.enum(["lab", "cycle", "recovery"]).safeParse(form.get("module"));
   const members = z.array(uuid).max(50).safeParse(form.getAll("members"));
   if (!mod.success || !members.success) return { error: "errors.validation" };
   const supabase = await createClient();
@@ -41,7 +41,7 @@ export async function saveHealthSharesAction(_prev: ActionState, form: FormData)
     const { error } = await supabase.from("health_shares").insert(members.data.map((m) => ({ organization_id: membership.organizationId, client_id: clientId, member_id: m, module: mod.data })));
     if (error) return { error: mapError(error.message) };
   }
-  revalidatePath(mod.data === "lab" ? "/kunde/laborwerte" : "/kunde/zyklus");
+  revalidatePath(mod.data === "lab" ? "/kunde/laborwerte" : mod.data === "cycle" ? "/kunde/zyklus" : "/kunde/erholung");
   return { ok: true, message: members.data.length ? "health.sharesSaved" : "health.sharesRevoked" };
 }
 

@@ -191,6 +191,40 @@ export const helpDe: HelpTexts = {
         "Allgemeine Orientierung, kein medizinischer Rat und keine Verhütungsmethode.",
       ],
     },
+    "erholungsampel": {
+      title: "Erholungsampel aus Wearable-Daten",
+      summary: "Schlaf, Ruhepuls und HRV ergeben jeden Morgen eine Ampel. An roten Tagen startet dein Training automatisch leichter.",
+      steps: [
+        "Öffne „Erholung“ im Menü und schalte die Erholungsampel mit deiner Einwilligung ein.",
+        "Trag unter „Werte eintragen“ die Werte der letzten Nacht ein: Schlafdauer, Ruhepuls und HRV. Du findest sie in der App deiner Uhr oder deines Rings. Oder lass sie automatisch von Apple Health senden (eigener Artikel).",
+        "Die Karte oben zeigt die Ampel mit den einzelnen Werten und deinem eigenen Durchschnitt. Darunter siehst du die letzten 14 Tage.",
+        "Grün: Trainiere wie geplant. Gelb: Im Training findest du „Leichter starten (−10 %)“. Rot: Der Start-Knopf beginnt dein Training automatisch leichter, mit 20 % weniger Gewicht und einem Arbeitssatz weniger je Übung. Mit „Normal trainieren“ startest du wie geplant.",
+        "Unter „Trainingsanpassung“ schaltest du den automatischen Start an roten Tagen aus, dann bekommst du auch dort nur einen Vorschlag.",
+      ],
+      tips: [
+        "In den ersten 4 Tagen lernt die App deine normalen Werte kennen. Bis dahin zählen nur Schlaf und deine Tagesform.",
+        "Hast du auf der Startseite Energie oder Schlaf mit 1 oder 2 bewertet, fließt das mit ein.",
+        "Niemand sieht deine Werte, solange du sie nicht freigibst. Mit „Alle Erholungsdaten löschen“ ist alles weg, auch deine Einwilligung.",
+        "Allgemeine Orientierung, keine medizinische Bewertung. Bei Fieber oder ungewöhnlich hohem Puls nicht trainieren.",
+      ],
+    },
+    "erholung-apple-health": {
+      title: "Erholungswerte automatisch aus Apple Health",
+      summary: "Mit einem Kurzbefehl sendet dein iPhone Schlaf, Ruhepuls und HRV jeden Morgen automatisch.",
+      steps: [
+        "Öffne „Erholung“ und tippe unter „Automatisch aus Apple Health“ auf „Persönlichen Schlüssel erstellen“. Adresse und Schlüssel werden nur jetzt angezeigt.",
+        "Öffne auf dem iPhone die App „Kurzbefehle“ und lege einen neuen Kurzbefehl an.",
+        "Füge dreimal „Health-Beispiele suchen“ hinzu: Schlafanalyse (Wert „Schlafend“, letzte 1 Tage), Ruheherzfrequenz und Herzfrequenzvariabilität (jeweils letzte 1 Tage). Hole danach jeweils mit „Details abrufen“ die Dauer bzw. den Wert.",
+        "Füge „Inhalte von URL abrufen“ hinzu: Adresse aus der App, Methode POST, Header „Authorization“ = „Bearer “ plus Schlüssel, Haupttext JSON mit den Feldern sleep, restingHr und hrv.",
+        "Lege unter „Automation“ eine persönliche Automation „Tageszeit“ an (z. B. täglich 8:00 Uhr, „Sofort ausführen“) und wähle den Kurzbefehl.",
+        "Nach dem ersten Lauf steht in der App „Zuletzt Werte empfangen“ und die Ampel ist gesetzt.",
+      ],
+      tips: [
+        "Das funktioniert mit jeder Uhr, die in Apple Health schreibt, z. B. Apple Watch, Garmin, Oura, Polar oder Whoop.",
+        "Der Schlüssel kann nur Werte senden, nicht lesen. Verlierst du dein Handy, lösche den Schlüssel in der App und erstelle einen neuen.",
+        "Werte, die du schon von Hand eingetragen hast, werden nur überschrieben, wenn Apple Health für denselben Tag einen Wert sendet.",
+      ],
+    },
     "eigene-zirkel": {
       title: "Eigene Zirkel bauen und speichern",
       summary: "Stell dir einen Zirkel aus beliebigen Übungen zusammen, speichere ihn und starte ihn jederzeit wieder.",
@@ -1027,6 +1061,22 @@ export const helpDe: HelpTexts = {
         "Die Freigabe kann die Kundin jederzeit widerrufen. Dann siehst du sofort nichts mehr.",
         "Der Kalorienzuschlag gilt nur für die eigenen Tagesziele der Kundin, nie für deinen Ernährungsplan.",
         "Gib keine medizinischen Ratschläge auf Basis der Phase. Bei Beschwerden gehört die Kundin zur Ärztin oder zum Arzt.",
+      ],
+    },
+    "erholung-kunden": {
+      title: "Erholungsampel bei Kunden",
+      summary: "Sieh Schlaf, Ruhepuls, HRV und die Erholungsampel deiner Kunden, wenn sie sie dir freigeben.",
+      steps: [
+        "Kunden schalten die Erholungsampel selbst und freiwillig in ihrer App ein. Du kannst das nicht für sie tun.",
+        "Gibt ein Kunde dir seine Erholungswerte frei, öffne seine Kundenakte und dann „Freigegebene Gesundheitsdaten“.",
+        "Oben siehst du die heutige Ampel mit den einzelnen Werten im Vergleich zum eigenen Durchschnitt und den Verlauf der letzten 14 Tage.",
+        "Darunter steht, ob das Training an roten Tagen automatisch leichter startet, und eine Tabelle mit den Werten der letzten Tage.",
+        "Nutze das für deine Planung, zum Beispiel bei mehreren roten Tagen in Folge eine leichtere Woche.",
+      ],
+      tips: [
+        "Die Freigabe kann der Kunde jederzeit widerrufen. Dann siehst du sofort nichts mehr.",
+        "An roten Tagen startet das Training mit 20 % weniger Gewicht und einem Arbeitssatz weniger, an gelben Tagen gibt es einen Vorschlag mit 10 % weniger. Der Kunde kann jeden Satz frei ändern.",
+        "Gib keine medizinischen Ratschläge auf Basis der Werte.",
       ],
     },
     "lauftraining-kunden": {

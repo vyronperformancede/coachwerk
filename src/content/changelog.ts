@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Erholungsampel aus Wearable-Daten", items: [
+    "Schlaf, Ruhepuls und HRV ergeben jeden Morgen eine Ampel: Die App vergleicht die Werte der letzten Nacht mit deinem eigenen Durchschnitt.",
+    "An roten Tagen startet dein Training automatisch leichter (−20 % Gewicht, ein Satz weniger), an gelben Tagen gibt es einen Vorschlag mit −10 %. „Normal trainieren“ geht immer.",
+    "Werte von Hand eintragen oder automatisch per Kurzbefehl aus Apple Health senden – auch von Garmin, Oura, Polar oder Whoop, wenn sie dorthin synchronisieren.",
+    "Freiwillig und privat: Coaches sehen die Werte nur mit deiner Freigabe. Abschalten und Löschen geht jederzeit.",
+  ] },
   { date: "2026-12-16", title: "Umsatz-Cockpit mit Prognose", items: [
     "Neu unter „Auswertung“: Umsatz diesen Monat, was bis Monatsende noch kommt, dein wiederkehrender Umsatz und eine Prognose für die nächsten 3 Monate.",
     "Die Prognose rechnet aus deinen Verträgen und trennt „sicher“ (Mindestlaufzeit, Kündigungsfrist) von „wahrscheinlich“. Kunden mit hohem Abbruchrisiko sind als gefährdet markiert.",
@@ -190,6 +196,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Recovery light from wearable data", items: [
+    "Sleep, resting heart rate and HRV turn into a traffic light every morning: the app compares last night's values with your own average.",
+    "On red days your workout starts lighter automatically (−20% weight, one set fewer); on yellow days you get a suggestion with −10%. “Train normally” is always possible.",
+    "Enter values manually or send them automatically from Apple Health via a shortcut – also from Garmin, Oura, Polar or Whoop if they sync there.",
+    "Voluntary and private: coaches only see the values if you share them. You can switch it off and delete it at any time.",
+  ] },
   { date: "2026-12-16", title: "Revenue cockpit with forecast", items: [
     "New under “Insights”: revenue this month, what is still coming by month end, your recurring revenue and a forecast for the next 3 months.",
     "The forecast is calculated from your contracts and separates “secured” (minimum term, notice period) from “likely”. Clients with a high churn risk are marked as at risk.",
@@ -366,6 +378,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Giyilebilir cihaz verilerinden toparlanma lambası", items: [
+    "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür: Uygulama dün geceki değerleri kendi ortalamanla karşılaştırır.",
+    "Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar (−%20 ağırlık, bir set eksik); sarı günlerde −%10 ile bir öneri alırsın. „Normal antrenman“ her zaman mümkün.",
+    "Değerleri elle gir veya bir kestirmeyle Apple Health'ten otomatik gönder – oraya senkronize ediyorsa Garmin, Oura, Polar veya Whoop'tan da.",
+    "Gönüllü ve gizli: Koçlar değerleri yalnızca sen paylaşırsan görür. İstediğin zaman kapatıp silebilirsin.",
+  ] },
   { date: "2026-12-16", title: "Tahminli gelir kokpiti", items: [
     "„Analiz“ altında yeni: bu ayki gelir, ay sonuna kadar gelecek tutar, düzenli gelirin ve önümüzdeki 3 ayın tahmini.",
     "Tahmin sözleşmelerinden hesaplanır ve „güvenceli“ (asgari süre, fesih süresi) ile „muhtemel“i ayırır. Bırakma riski yüksek danışanlar risk altında olarak işaretlenir.",

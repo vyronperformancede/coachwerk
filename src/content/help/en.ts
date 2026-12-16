@@ -187,6 +187,40 @@ export const helpEn: HelpTexts = {
         "General guidance, not medical advice and not a method of contraception.",
       ],
     },
+    "erholungsampel": {
+      title: "Recovery light from wearable data",
+      summary: "Sleep, resting heart rate and HRV turn into a traffic light every morning. On red days your workout starts lighter automatically.",
+      steps: [
+        "Open “Recovery” in the menu and turn on the recovery light with your consent.",
+        "Under “Enter values”, enter last night's values: sleep duration, resting heart rate and HRV. You'll find them in your watch's or ring's app. Or let Apple Health send them automatically (separate article).",
+        "The card at the top shows the light with each value and your own average. Below it you see the last 14 days.",
+        "Green: train as planned. Yellow: in Training you'll find “Start lighter (−10%)”. Red: the start button begins your workout lighter automatically, with 20% less weight and one working set fewer per exercise. “Train normally” starts as planned.",
+        "Under “Training adjustment” you can switch off the automatic start on red days; then you only get a suggestion there too.",
+      ],
+      tips: [
+        "During the first 4 days the app learns your normal values. Until then only sleep and how you feel count.",
+        "If you rated energy or sleep 1 or 2 on the home page, that is taken into account.",
+        "Nobody sees your values unless you share them. “Delete all recovery data” removes everything, including your consent.",
+        "General guidance, not a medical assessment. Don't train with a fever or an unusually high pulse.",
+      ],
+    },
+    "erholung-apple-health": {
+      title: "Recovery values automatically from Apple Health",
+      summary: "With a shortcut, your iPhone sends sleep, resting heart rate and HRV automatically every morning.",
+      steps: [
+        "Open “Recovery” and under “Automatically from Apple Health” tap “Create personal key”. Address and key are only shown now.",
+        "On your iPhone, open the Shortcuts app and create a new shortcut.",
+        "Add “Find Health Samples” three times: Sleep Analysis (value “Asleep”, last 1 days), Resting Heart Rate and Heart Rate Variability (each last 1 days). Then use “Get Details” to get the duration or value of each.",
+        "Add “Get Contents of URL”: address from the app, method POST, header “Authorization” = “Bearer ” plus key, request body JSON with the fields sleep, restingHr and hrv.",
+        "Under “Automation”, create a personal “Time of Day” automation (e.g. daily at 8:00, “Run Immediately”) and pick the shortcut.",
+        "After the first run the app shows “Last values received” and the light is set.",
+      ],
+      tips: [
+        "Works with any watch that writes to Apple Health, e.g. Apple Watch, Garmin, Oura, Polar or Whoop.",
+        "The key can only send values, not read them. If you lose your phone, delete the key in the app and create a new one.",
+        "Values you entered manually are only overwritten if Apple Health sends a value for the same day.",
+      ],
+    },
     "eigene-zirkel": {
       title: "Build and save your own circuits",
       summary: "Put together a circuit from any exercises, save it and start it again anytime.",
@@ -1022,6 +1056,22 @@ export const helpEn: HelpTexts = {
         "The client can revoke sharing at any time. You then immediately see nothing.",
         "The calorie extra only applies to the client's own daily goals, never to your nutrition plan.",
         "Do not give medical advice based on the phase. If she has symptoms, she should see her doctor.",
+      ],
+    },
+    "erholung-kunden": {
+      title: "Recovery light for clients",
+      summary: "See your clients' sleep, resting heart rate, HRV and recovery light when they share them with you.",
+      steps: [
+        "Clients turn on the recovery light themselves and voluntarily in their app. You can't do it for them.",
+        "If a client shares their recovery values with you, open their client file and then “Shared health data”.",
+        "At the top you see today's light with each value compared to their own average and the last 14 days.",
+        "Below it you see whether the workout starts lighter automatically on red days, and a table with the values of the last days.",
+        "Use this for your planning, e.g. a lighter week after several red days in a row.",
+      ],
+      tips: [
+        "The client can withdraw the share at any time. You then immediately see nothing.",
+        "On red days the workout starts with 20% less weight and one working set fewer; on yellow days there's a suggestion with 10% less. The client can change every set freely.",
+        "Don't give medical advice based on the values.",
       ],
     },
     "lauftraining-kunden": {

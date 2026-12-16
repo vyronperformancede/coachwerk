@@ -5,7 +5,7 @@ import { Checkbox } from "@/components/ui/form";
 import { saveHealthSharesAction } from "@/server/health-actions";
 
 /** Freigaben je Modul: nur zugewiesene Teammitglieder, standardmäßig keine. */
-export async function HealthShareForm({ clientId, module }: { clientId: string; module: "lab" | "cycle" }) {
+export async function HealthShareForm({ clientId, module }: { clientId: string; module: "lab" | "cycle" | "recovery" }) {
   const { t } = await getT();
   const supabase = await createClient();
   const [{ data: candidates }, { data: shares }] = await Promise.all([

@@ -86,6 +86,14 @@ For a draft, we transmit your answers in the health questionnaire (e.g. goals, t
 
 The draft is only visible to your coach and is not stored unless they adopt it. Your coach reviews and edits it before assigning a plan to you; no automated decision is made (Art. 22 GDPR). Apart from that, we only store the time of use to enforce the usage quota. Your coach is the controller; we process the data on their behalf (see Section 2). You can withdraw your consent at any time with effect for the future in the settings; after that, no further data is transmitted to Anthropic.
 
+## 6g. Recovery light (sleep, resting heart rate, HRV)
+
+The recovery light is voluntary. You turn it on yourself with your express consent (Art. 9(2)(a) GDPR); we store the time of your consent. For each day we store your sleep duration, resting heart rate and heart rate variability (HRV), the source (your own entry or Apple Health) and your setting whether your workout should start lighter automatically on red days. The light is calculated on our server from your values compared with your own average; no data is transferred to third parties or AI services. Whether a workout was started lighter is not stored separately.
+
+If you use the automatic transfer from Apple Health, a shortcut on your iPhone sends the values to our server. It identifies itself with a personal key of which we only store an irreversible hash. Apple receives no data from us; what data Apple Health itself processes is governed by Apple's terms.
+
+The light is not a diagnosis or medical advice; the training adjustment is a suggestion you can override at any time, and there is no automated decision within the meaning of Art. 22 GDPR. Your coach only sees your values and the light if you expressly share them; you can end the share at any time. “Delete all recovery data” permanently deletes all values, the key, the shares and the consent; this withdraws your consent. The data is deleted at the latest together with your account. If you are a client of a coach, your coach is the controller and we process the data on their behalf (see section 2).
+
 ## 7. Subscription and payments
 Coaches and self-trackers pay for their subscription via the payment service Stripe. You enter the payment data (e.g. card number) directly at Stripe; we do not receive it. We only transmit the organisation name, billing details and the owner's email address to Stripe and receive the payment and subscription status as well as invoices from Stripe. If you as a self-tracker are taken over by a coach, we pause your subscription at Stripe and resume it after the coaching; only subscription identifiers and amounts are processed, no health or training data. The legal bases are Art. 6 (1) (b) and (c) GDPR. We keep invoices and accounting records in accordance with the statutory periods (Section 147 AO, Section 257 HGB: up to ten years).
 

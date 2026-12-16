@@ -187,6 +187,40 @@ export const helpTr: HelpTexts = {
         "Genel bir yönlendirmedir; tıbbi tavsiye ve doğum kontrol yöntemi değildir.",
       ],
     },
+    "erholungsampel": {
+      title: "Giyilebilir cihaz verilerinden toparlanma lambası",
+      summary: "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür. Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar.",
+      steps: [
+        "Menüde „Toparlanma“yı aç ve toparlanma lambasını onayınla aç.",
+        "„Değerleri gir“ altında dün gecenin değerlerini gir: uyku süresi, dinlenme nabzı ve HRV. Bunları saatinin veya yüzüğünün uygulamasında bulursun. Ya da Apple Health'in otomatik göndermesine izin ver (ayrı makale).",
+        "Üstteki kart lambayı, her değeri ve kendi ortalamanı gösterir. Altında son 14 günü görürsün.",
+        "Yeşil: Plana göre antrenman yap. Sarı: Antrenmanda „Daha hafif başla (−%10)“ bulunur. Kırmızı: Başlat düğmesi antrenmanını otomatik olarak %20 daha az ağırlık ve egzersiz başına bir çalışma seti eksik ile başlatır. „Normal antrenman“ plana göre başlatır.",
+        "„Antrenman uyarlaması“ altında kırmızı günlerde otomatik başlangıcı kapatabilirsin; o zaman orada da yalnızca öneri alırsın.",
+      ],
+      tips: [
+        "İlk 4 gün uygulama normal değerlerini öğrenir. O zamana kadar yalnızca uyku ve günlük form sayılır.",
+        "Ana sayfada enerji veya uykuyu 1 ya da 2 olarak değerlendirdiysen bu da hesaba katılır.",
+        "Paylaşmadığın sürece kimse değerlerini görmez. „Tüm toparlanma verilerini sil“ onayın dahil her şeyi kaldırır.",
+        "Genel yönlendirme, tıbbi değerlendirme değildir. Ateşin veya alışılmadık derecede yüksek nabzın varsa antrenman yapma.",
+      ],
+    },
+    "erholung-apple-health": {
+      title: "Toparlanma değerleri Apple Health'ten otomatik",
+      summary: "Bir kestirme ile iPhone'un uyku, dinlenme nabzı ve HRV'yi her sabah otomatik gönderir.",
+      steps: [
+        "„Toparlanma“yı aç ve „Apple Health'ten otomatik“ altında „Kişisel anahtar oluştur“a dokun. Adres ve anahtar yalnızca şimdi gösterilir.",
+        "iPhone'da „Kestirmeler“ uygulamasını aç ve yeni bir kestirme oluştur.",
+        "Üç kez „Sağlık Örneklerini Bul“ ekle: Uyku Analizi (değer „Uykuda“, son 1 gün), Dinlenme Kalp Atış Hızı ve Kalp Atış Hızı Değişkenliği (her biri son 1 gün). Ardından her biri için „Ayrıntıları Al“ ile süreyi veya değeri al.",
+        "„URL'nin İçeriğini Al“ ekle: uygulamadaki adres, yöntem POST, „Authorization“ başlığı = „Bearer “ ve anahtar, istek gövdesi JSON ile sleep, restingHr ve hrv alanları.",
+        "„Otomasyon“ altında kişisel bir „Günün Saati“ otomasyonu oluştur (ör. her gün 8:00, „Hemen Çalıştır“) ve kestirmeyi seç.",
+        "İlk çalıştırmadan sonra uygulamada „Son alınan değerler“ görünür ve lamba belirlenir.",
+      ],
+      tips: [
+        "Apple Health'e yazan her saatle çalışır, ör. Apple Watch, Garmin, Oura, Polar veya Whoop.",
+        "Anahtar yalnızca değer gönderebilir, okuyamaz. Telefonunu kaybedersen anahtarı uygulamada sil ve yenisini oluştur.",
+        "Elle girdiğin değerlerin üzerine yalnızca Apple Health aynı gün için bir değer gönderirse yazılır.",
+      ],
+    },
     "eigene-zirkel": {
       title: "Kendi devreni oluştur ve kaydet",
       summary: "İstediğin egzersizlerden bir devre oluştur, kaydet ve istediğin zaman yeniden başlat.",
@@ -1022,6 +1056,22 @@ export const helpTr: HelpTexts = {
         "Danışan paylaşımı istediği zaman geri alabilir. O zaman hemen hiçbir şey görmezsin.",
         "Kalori eki yalnızca danışanın kendi günlük hedeflerine uygulanır, asla senin beslenme planına değil.",
         "Evreye dayanarak tıbbi tavsiye verme. Şikâyetleri varsa danışan doktoruna başvurmalı.",
+      ],
+    },
+    "erholung-kunden": {
+      title: "Danışanlarda toparlanma lambası",
+      summary: "Danışanların seninle paylaştığında uyku, dinlenme nabzı, HRV ve toparlanma lambalarını gör.",
+      steps: [
+        "Danışanlar toparlanma lambasını kendi uygulamalarında kendileri ve gönüllü olarak açar. Bunu onlar için yapamazsın.",
+        "Bir danışan toparlanma değerlerini seninle paylaşırsa danışan dosyasını ve ardından „Paylaşılan sağlık verileri“ni aç.",
+        "Üstte bugünkü lambayı, her değerin kendi ortalamasıyla karşılaştırmasını ve son 14 günü görürsün.",
+        "Altında, kırmızı günlerde antrenmanın otomatik olarak daha hafif başlayıp başlamadığını ve son günlerin değerlerini içeren bir tablo görürsün.",
+        "Bunu planlaman için kullan, ör. art arda birkaç kırmızı günden sonra daha hafif bir hafta.",
+      ],
+      tips: [
+        "Danışan paylaşımı istediği zaman geri alabilir. O zaman hemen hiçbir şey göremezsin.",
+        "Kırmızı günlerde antrenman %20 daha az ağırlık ve bir çalışma seti eksik ile başlar; sarı günlerde %10 daha az ile bir öneri vardır. Danışan her seti serbestçe değiştirebilir.",
+        "Değerlere dayanarak tıbbi tavsiye verme.",
       ],
     },
     "lauftraining-kunden": {
