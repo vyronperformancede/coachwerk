@@ -28,9 +28,16 @@ import { Alert, EmptyState } from "@/components/ui/feedback";
 import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { ClientTaskList } from "./task-list";
 import { pageMetadata } from "@/lib/page-meta";
+import { loadAppBranding } from "@/server/app-branding";
 import { DailyCheckCard } from "@/components/loyalty/daily-check-card";
 
-export const generateMetadata = () => pageMetadata("home");
+// Startseite liegt im selben Segment wie das Layout: dessen Titelvorlage (Coach-Branding) greift hier nicht, daher direkt
+export async function generateMetadata() {
+  const meta = await pageMetadata("home");
+  const m = await getActiveMembership("client").catch(() => null);
+  const b = m && m.kind !== "personal" ? await loadAppBranding(m.organizationId) : null;
+  return b ? { ...meta, title: { absolute: `${String(meta.title)} · ${b.appName}` } } : meta;
+}
 
 const shift = (iso: string, days: number) => {
   const d = new Date(`${iso}T00:00:00Z`);
