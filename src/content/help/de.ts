@@ -636,6 +636,25 @@ export const helpDe: HelpTexts = {
         "Automatisch fragen: Nutze in „Automatisierungen“ die Aktion „Um Erfolgsgeschichte bitten“, zum Beispiel beim Coaching-Jubiläum.",
       ],
     },
+    "kunden-app-branding": {
+      title: "Kunden-App im eigenen Branding",
+      summary: "Zeig deinen Kunden dein Logo, deine Farbe und deinen App-Namen statt {product}.",
+      steps: [
+        "Öffne „Vertrieb & Finanzen“ und dann „App-Branding“. Die Seite gibt es im Business-Tarif.",
+        "Trag einen App-Namen ein, zum Beispiel „Max Fit“. Er steht im Browser-Tab und unter dem Icon auf dem Startbildschirm.",
+        "Wähle deine Farbe als Hex-Wert, zum Beispiel #FF5500. Buttons, Links und Hervorhebungen erscheinen dann in dieser Farbe.",
+        "Lade dein Logo hoch. Es steht oben in der Kunden-App und auf deiner Website.",
+        "Lade ein quadratisches App-Icon hoch, mindestens 512 × 512 Pixel. Die App erzeugt alle Größen für iPhone und Android.",
+        "Rechts siehst du eine Vorschau der Kunden-App und des Icons auf dem Startbildschirm.",
+        "Eigene Domain: Trag zum Beispiel app.dein-coaching.de ein und lege bei deinem Domain-Anbieter den angezeigten DNS-Eintrag an. Tippe danach auf „Jetzt prüfen“.",
+        "Sobald die Domain aktiv ist, melden sich deine Kunden dort mit E-Mail und Passwort an und sehen nur dein Branding.",
+      ],
+      tips: [
+        "Kunden, die die App schon installiert haben, sehen ein neues Icon erst nach einer Neuinstallation.",
+        "Eine Subdomain wie app.dein-coaching.de ist einfacher als die Hauptdomain, weil deine Website dort weiterläuft.",
+        "Auf deiner Domain gibt es keine Anmeldung per Passkey, Google oder Apple. Diese bleiben unter {product}.",
+      ],
+    },
     "abbruch-radar": {
       title: "Abbruch-Radar",
       summary: "Erkenne früh, welche Kunden abspringen könnten, und schick eine passende Nachricht.",

@@ -134,6 +134,7 @@ export const helpArticles = [
   { slug: "website", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/website"), appPaths: ["/app/website"] },
   { slug: "lead-quiz", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/interessenten/{quizLead}", "[data-testid=lead-quiz-card]") },
   { slug: "erfolgsgeschichten", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/website", "[data-testid=site-testimonials]") },
+  { slug: "kunden-app-branding", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/branding"), appPaths: ["/app/branding"] },
   { slug: "abbruch-radar", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kundenbindung", "click:[data-testid=radar-prepare]"), appPaths: ["/app/kundenbindung"] },
   { slug: "kunden-binden", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kunden/{client}", "[data-testid=daily-check-history]") },
   { slug: "steckbrief-und-anfragen", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/steckbrief"), appPaths: ["/app/steckbrief", "/app/anfragen"] },

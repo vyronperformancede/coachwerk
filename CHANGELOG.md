@@ -11,6 +11,15 @@
 - Migration `20261216007200_lead_quiz`: Tabelle `lead_quizzes` (RLS, Demo-Schutz), RPCs `public_lead_quiz` und `submit_lead_quiz` (anon, feste Antwortschlüssel, Missbrauchsgrenzen); RLS- und Unit-Tests
 - Startseite, /funktionen, /preise (CRM-Zeile), Hilfe-Artikel „Lead-Quiz auf deiner Website“, Neuerungen, Funktionsvideo coach-leadQuiz de/en/tr
 
+## [Unreleased] – Kunden-App im eigenen Branding (2026-12-16)
+
+### Neu
+- Neue Seite „App-Branding“ (`/app/branding`, Business-Funktion `branding`, Menügruppe Vertrieb & Finanzen): App-Name, Akzentfarbe, Logo (gemeinsam mit der Coach-Website) und App-Icon (PNG 180/192/512 + maskable, per sharp erzeugt) mit Vorschau
+- Kunden-App zeigt bei aktiver Funktion Logo bzw. App-Namen des Coaches statt des Produktlogos; Tab-Titel, Apple-Touch-Icon und eigenes Web-App-Manifest (`/api/app-branding/<org>/manifest`) im Coach-Branding; „Powered by“ bleibt klein sichtbar
+- Eigene Domain je Coach: Eintrag, DNS-Anleitung, Prüfung und Anlage im Vercel-Projekt per REST-API (`VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID`); Proxy erkennt Coach-Domains (RPC `app_branding_for_host`, 60 s Cache), leitet `/` auf `/kunde` und Coach-/Marketingseiten auf die Plattform-Domain um; Anmeldung dort im Coach-Branding ohne Passkey/Google/Apple/Registrierung. Globaler Schalter `module.custom_domains` (Standard aus)
+- Migration `20261216007700_client_app_branding`: Spalten `app_name`, `app_icon_path`, `custom_domain` (eindeutig, Plattform-Domains ausgeschlossen), `custom_domain_verified_at` (geschützt, Reset bei Domainwechsel), PNG im Bucket `site-assets`, RPCs `app_branding`, `app_branding_for_host` (anon), `custom_domains_enabled`; RLS- und Unit-Tests
+- Startseite, /funktionen, /preise-Texte, Hilfe-Artikel „Kunden-App im eigenen Branding“, Neuerungen, Funktionsvideo coach-appBranding de/en/tr
+
 ## [Unreleased] – Abbruch-Radar für Coaches (2026-12-16)
 
 ### Neu

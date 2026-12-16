@@ -632,6 +632,25 @@ export const helpEn: HelpTexts = {
         "Ask automatically: use the “Ask for a success story” action in “Automations”, for example on the coaching anniversary.",
       ],
     },
+    "kunden-app-branding": {
+      title: "Client app in your own branding",
+      summary: "Show your clients your logo, your colour and your app name instead of {product}.",
+      steps: [
+        "Open “Sales & finance” and then “App branding”. The page is part of the Business plan.",
+        "Enter an app name, for example “Max Fit”. It appears in the browser tab and under the icon on the home screen.",
+        "Pick your colour as a hex value, for example #FF5500. Buttons, links and highlights then use this colour.",
+        "Upload your logo. It appears at the top of the client app and on your website.",
+        "Upload a square app icon of at least 512 × 512 pixels. The app creates every size for iPhone and Android.",
+        "On the right you see a preview of the client app and of the icon on the home screen.",
+        "Custom domain: enter for example app.your-coaching.com and add the DNS record shown at your domain provider. Then tap “Check now”.",
+        "Once the domain is active, your clients sign in there with email and password and only see your branding.",
+      ],
+      tips: [
+        "Clients who already installed the app see a new icon only after reinstalling.",
+        "A subdomain like app.your-coaching.com is easier than your main domain because your website keeps running there.",
+        "Passkey, Google and Apple sign-in are not available on your domain. They stay on {product}.",
+      ],
+    },
     "abbruch-radar": {
       title: "Churn radar",
       summary: "Spot early which clients might drop out and send a fitting message.",

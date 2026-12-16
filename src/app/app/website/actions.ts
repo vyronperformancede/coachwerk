@@ -105,6 +105,8 @@ export async function uploadSiteImageAction(_prev: ActionState, form: FormData):
   }
   if (old) await supabase.storage.from("site-assets").remove([old]);
   revalidatePath("/app/website");
+  // Logo erscheint auch in der Kunden-App (Business-Branding)
+  if (kind.data === "logo") { revalidatePath("/app/branding"); revalidatePath("/kunde", "layout"); }
   return { ok: true, message: "website.imageSaved" };
 }
 
@@ -121,6 +123,7 @@ export async function removeSiteImageAction(form: FormData) {
   } else {
     const { data: cur } = await supabase.from("organizations").select("logo_path").eq("id", org).single();
     if (cur?.logo_path) { await supabase.from("organizations").update({ logo_path: null }).eq("id", org); await supabase.storage.from("site-assets").remove([cur.logo_path]); }
+    revalidatePath("/app/branding"); revalidatePath("/kunde", "layout");
   }
   revalidatePath("/app/website");
 }

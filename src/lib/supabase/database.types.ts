@@ -3927,14 +3927,14 @@ isOneToOne: false
                   ]
                 },"organizations": {
                   Row: {
-                    "accent_color": string | null,"address_line1": string | null,"city": string | null,"country": string | null,"created_at": string,"created_by": string | null,"currency": string,"focus_areas": (string)[],"id": string,"is_demo": boolean,"kind": string,"legal_name": string | null,"locale": string,"logo_path": string | null,"name": string,"onboarding_completed_at": string | null,"onboarding_progress": NonNullable<Json>,"postal_code": string | null,"slug": string,"status": Database["public"]['Enums']["org_status"],"timezone": string,"updated_at": string,"vat_id": string | null
+                    "accent_color": string | null,"address_line1": string | null,"app_icon_path": string | null,"app_name": string | null,"city": string | null,"country": string | null,"created_at": string,"created_by": string | null,"currency": string,"custom_domain": string | null,"custom_domain_verified_at": string | null,"focus_areas": (string)[],"id": string,"is_demo": boolean,"kind": string,"legal_name": string | null,"locale": string,"logo_path": string | null,"name": string,"onboarding_completed_at": string | null,"onboarding_progress": NonNullable<Json>,"postal_code": string | null,"slug": string,"status": Database["public"]['Enums']["org_status"],"timezone": string,"updated_at": string,"vat_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "accent_color"?: string | null,"address_line1"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"kind"?: string,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name": string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug": string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
+                    "accent_color"?: string | null,"address_line1"?: string | null,"app_icon_path"?: string | null,"app_name"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"custom_domain"?: string | null,"custom_domain_verified_at"?: string | null,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"kind"?: string,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name": string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug": string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
                   }
                   Update: {
-                    "accent_color"?: string | null,"address_line1"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"kind"?: string,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name"?: string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug"?: string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
+                    "accent_color"?: string | null,"address_line1"?: string | null,"app_icon_path"?: string | null,"app_name"?: string | null,"city"?: string | null,"country"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"custom_domain"?: string | null,"custom_domain_verified_at"?: string | null,"focus_areas"?: (string)[],"id"?: string,"is_demo"?: boolean,"kind"?: string,"legal_name"?: string | null,"locale"?: string,"logo_path"?: string | null,"name"?: string,"onboarding_completed_at"?: string | null,"onboarding_progress"?: NonNullable<Json>,"postal_code"?: string | null,"slug"?: string,"status"?: Database["public"]['Enums']["org_status"],"timezone"?: string,"updated_at"?: string,"vat_id"?: string | null
                   }
                   Relationships: [
                     
@@ -5583,6 +5583,12 @@ isOneToOne: false
 "api_can_activate_client":
 { Args: { "p_org": string }; Returns: boolean
                            },
+"app_branding":
+{ Args: { "p_org": string }; Returns: Json
+                           },
+"app_branding_for_host":
+{ Args: { "p_host": string }; Returns: Json
+                           },
 "audit_client_export":
 { Args: { "p_client": string }; Returns: undefined
                            },
@@ -5784,6 +5790,9 @@ isOneToOne: false
                            },
 "create_workout_program":
 { Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
+                           },
+"custom_domains_enabled":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "cycle_module_enabled":
 { Args: Record<PropertyKey, never>; Returns: boolean

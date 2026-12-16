@@ -19,6 +19,11 @@ const de: Release[] = [
     "Sie sehen sofort eine Plan-Vorschau mit Beispielwoche, Trainingsaufbau, Ernährungsschwerpunkt und den ersten 4 Wochen.",
     "Wer dir die Antworten schickt, landet als bewerteter Interessent (heiß, warm, kalt) mit allen Antworten bei „Interessenten“, und du bekommst einen Hinweis. Ohne KI, ohne Zusatzkosten, ab Professional.",
   ] },
+  { date: "2026-12-16", title: "Kunden-App im eigenen Branding", items: [
+    "Im Business-Tarif sehen deine Kunden dein Logo, deine Farbe und deinen App-Namen statt A-I-1.",
+    "Lade ein eigenes App-Icon hoch: Es erscheint auf dem Startbildschirm, wenn Kunden die App installieren, auf iPhone und Android.",
+    "Auf Wunsch läuft die Kunden-App unter deiner eigenen Domain, zum Beispiel app.dein-coaching.de, mit automatischem SSL-Zertifikat.",
+  ] },
   { date: "2026-12-16", title: "Abbruch-Radar für Coaches", items: [
     "Das Abbruch-Radar unter „Kundenbindung“ zeigt früh, welche Kunden abspringen könnten: weniger in der App, ausgelassene Check-ins, weniger Training oder Ernährungseinträge, sinkende Stimmung, offene Zahlungen.",
     "Jede Einstufung nennt ihre Gründe. Dazu gibt es einen fertigen Nachrichtenvorschlag in der Sprache des Kunden, den du anpasst und direkt in den Chat sendest.",
@@ -169,6 +174,11 @@ const en: Release[] = [
     "They instantly see a plan preview with a sample week, training structure, nutrition focus and the first 4 weeks.",
     "Anyone who sends you their answers appears as a rated lead (hot, warm, cold) with all answers under “Leads”, and you get a notification. No AI, no extra cost, from Professional.",
   ] },
+  { date: "2026-12-16", title: "Client app in your own branding", items: [
+    "In the Business plan your clients see your logo, your colour and your app name instead of A-I-1.",
+    "Upload your own app icon: it appears on the home screen when clients install the app, on iPhone and Android.",
+    "If you like, the client app runs on your own domain, for example app.your-coaching.com, with an automatic SSL certificate.",
+  ] },
   { date: "2026-12-16", title: "Churn radar for coaches", items: [
     "The churn radar under “Retention” shows early which clients might drop out: less time in the app, skipped check-ins, less training or fewer food entries, falling mood, open payments.",
     "Every rating names its reasons. You also get a ready message suggestion in the client's language that you adjust and send straight to the chat.",
@@ -318,6 +328,11 @@ const tr: Release[] = [
     "Web siteni ziyaret edenler hedef, deneyim, antrenman günleri, yer, en büyük engel ve başlangıç zamanı hakkında 6 kısa soruyu yanıtlar.",
     "Hemen örnek hafta, antrenman yapısı, beslenme odağı ve ilk 4 haftayı içeren bir plan önizlemesi görürler.",
     "Yanıtlarını sana gönderenler tüm yanıtlarıyla puanlanmış aday (sıcak, ılık, soğuk) olarak „Potansiyel danışanlar“a düşer ve sana bildirim gelir. Yapay zeka yok, ek maliyet yok, Professional'dan itibaren.",
+  ] },
+  { date: "2026-12-16", title: "Kendi markanla danışan uygulaması", items: [
+    "Business tarifesinde danışanların A-I-1 yerine senin logonu, rengini ve uygulama adını görür.",
+    "Kendi uygulama simgeni yükle: Danışanlar uygulamayı yüklediğinde iPhone ve Android'de ana ekranda görünür.",
+    "İstersen danışan uygulaması kendi alan adında çalışır, örneğin app.senin-kocluk.com, otomatik SSL sertifikasıyla.",
   ] },
   { date: "2026-12-16", title: "Koçlar için bırakma radarı", items: [
     "„Bağlılık“ altındaki bırakma radarı hangi danışanların bırakabileceğini erkenden gösterir: uygulamada daha az zaman, atlanan check-in'ler, daha az antrenman veya beslenme kaydı, düşen ruh hali, açık ödemeler.",
