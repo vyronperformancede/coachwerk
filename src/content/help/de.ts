@@ -59,7 +59,7 @@ export const helpDe: HelpTexts = {
       tips: [
         "Keine E-Mail bekommen? Schau im Spam-Ordner nach.",
         "Hat dich jemand eingeladen? Dann öffne zuerst den Empfehlungslink. So testest du länger.",
-        "Schneller geht es mit „Weiter mit Google“ oder „Weiter mit Apple“ (wenn angezeigt): kein Passwort, keine Bestätigungs-E-Mail. Danach bestätigst du nur noch kurz die Nutzungsbedingungen.",
+        "Schneller geht es mit „Weiter mit Google“ oder „Weiter mit Apple“ (wenn angezeigt): kein Passwort, keine Bestätigungs-E-Mail. Setze vorher die Haken für Alter und Nutzungsbedingungen, sonst bleiben die Knöpfe grau.",
       ],
     },
     "fitness-rechner": {

@@ -55,7 +55,7 @@ export const helpEn: HelpTexts = {
       tips: [
         "No email? Check your spam folder.",
         "Did someone invite you? Open their referral link first. Then your trial is longer.",
-        "Faster: use “Continue with Google” or “Continue with Apple” (if shown). No password, no confirmation email. Afterwards you just confirm the terms of use.",
+        "Faster: use “Continue with Google” or “Continue with Apple” (if shown). No password, no confirmation email. Tick the boxes for age and terms of use first, otherwise the buttons stay grey.",
       ],
     },
     "fitness-rechner": {

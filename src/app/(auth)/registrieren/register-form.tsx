@@ -19,6 +19,9 @@ export function RegisterForm({ next, offerSelfTracking = false, initialType = "c
   const fe = useFieldError(state.fieldErrors);
   const [accountType, setAccountType] = useState<"coach" | "self">(initialType);
   const isSelf = offerSelfTracking && accountType === "self";
+  // Google/Apple erst nach Alters- und AGB-Bestätigung (gleiche Haken wie bei E-Mail, daher oben im Formular).
+  const [adult, setAdult] = useState(false);
+  const [terms, setTerms] = useState(false);
 
   if (state.ok) {
     return (
@@ -38,7 +41,16 @@ export function RegisterForm({ next, offerSelfTracking = false, initialType = "c
       ) : (
         <input type="hidden" name="accountType" value="coach" />
       )}
-      <OAuthButtons providers={oauthProviders} next={next} accountType={offerSelfTracking ? accountType : undefined} className={offerSelfTracking ? "pt-2" : ""} />
+      <Checkbox name="adult" label={t("auth.register.adult")} error={fe("adult")} required checked={adult} onChange={(e) => setAdult(e.target.checked)} />
+      <Checkbox
+        name="terms"
+        required
+        error={fe("terms")}
+        label={<TermsLabel isSelf={isSelf} />}
+        checked={terms}
+        onChange={(e) => setTerms(e.target.checked)}
+      />
+      <OAuthButtons providers={oauthProviders} next={next} accountType={offerSelfTracking ? accountType : undefined} consentMissing={!(adult && terms)} className="pt-2" />
       {state.error && !state.fieldErrors && <FormError error={state.error} />}
       <Field label={t("auth.register.fullName")} error={fe("fullName")}>
         {(p) => <Input {...p} name="fullName" autoComplete="name" required defaultValue={state.data?.fullName} />}
@@ -52,13 +64,6 @@ export function RegisterForm({ next, offerSelfTracking = false, initialType = "c
       <Field label={t("auth.register.passwordConfirm")} error={fe("passwordConfirm")}>
         {(p) => <Input {...p} name="passwordConfirm" type="password" autoComplete="new-password" required />}
       </Field>
-      <Checkbox name="adult" label={t("auth.register.adult")} error={fe("adult")} required />
-      <Checkbox
-        name="terms"
-        required
-        error={fe("terms")}
-        label={<TermsLabel isSelf={isSelf} />}
-      />
       <Button type="submit" className="w-full" loading={pending}>{t("auth.register.submit")}</Button>
     </form>
   );
