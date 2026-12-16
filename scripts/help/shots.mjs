@@ -13,12 +13,13 @@ import { createHmac } from "node:crypto";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { createClient } from "@supabase/supabase-js";
-import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
+import { berlinDay, localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
 import { prepareMenuScan } from "./menu-scan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
+import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -44,7 +45,7 @@ const demoOrg = cfg.demoOrg;
 const lena = (await admin.from("clients").select("id").eq("organization_id", demoOrg).eq("first_name", "Lena").single()).data;
 const program = (await admin.from("workout_programs").select("id").eq("organization_id", demoOrg).or("description.is.null,description.neq.demo:circuits").order("created_at").limit(1).single()).data;
 const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.id).eq("status", "submitted").limit(1).single()).data;
-const nplan = (await admin.from("nutrition_plans").select("id").eq("organization_id", demoOrg).limit(1).single()).data;
+const nplan = (await admin.from("nutrition_plans").select("id").eq("organization_id", demoOrg).or("description.is.null,description.neq.demo:shopping").order("created_at").limit(1).single()).data;
 const jana = await selfClient(admin, cfg.self.email);
 const space = (await admin.from("community_spaces").select("id").eq("organization_id", demoOrg).eq("name", "Alle Kunden").maybeSingle()).data;
 const squat = (await admin.from("exercises").select("id").is("organization_id", null).eq("slug", "back-squat").single()).data;
@@ -56,6 +57,8 @@ for (const [c, planBy] of [[jana, null], [lena, coachUserId]]) {
     await seedRunning(admin, { org: row.organization_id, clientId: row.id, userId: row.user_id, planBy: planBy ?? row.user_id });
   }
 }
+// Einkaufsliste: Ernährungsplan mit Mahlzeiten und Rezept für Lena
+const shoppingPlan = await seedShoppingPlan(admin, { org: demoOrg, coachUserId, clientId: lena.id, day: berlinDay });
 // Zirkeltraining: Zirkel-Plan (Entwurf) für den Coach, Zirkel-Ergebnisse für Lena und Jana
 const circuitProgram = await seedCircuitProgram(admin, { org: demoOrg, coachUserId });
 await seedChurnRadar(admin, { org: demoOrg });
@@ -68,7 +71,7 @@ for (const c of [jana, lena]) {
   await seedOwnCircuit(admin, { org: row.organization_id, clientId: row.id, userId: row.user_id });
 }
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
-const fill = (p) => p.replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+const fill = (p) => p.replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -131,6 +134,7 @@ if (!pdfOnly) {
       await localizeRunning(admin, locale);
       await localizeCircuits(admin, locale);
       await localizeChurnRadar(admin, demoOrg, locale);
+      await localizeShopping(admin, { org: demoOrg, clientId: lena.id, locale });
       // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
       if (list.some((a) => a.shot.focus === "scan:menu")) await prepareMenuScan(admin, { email: cfg.self.email, demoOrg, locale });
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });

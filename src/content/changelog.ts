@@ -15,6 +15,12 @@ const de: Release[] = [
     "Jede Einstufung nennt ihre Gründe. Dazu gibt es einen fertigen Nachrichtenvorschlag in der Sprache des Kunden, den du anpasst und direkt in den Chat sendest.",
     "Auf dem Dashboard zeigt die Kachel „Abbruch-Radar“ die dringendsten Kunden, die du noch nicht angesprochen hast. Ohne KI, ohne Zusatzkosten, für Kunden unsichtbar.",
   ] },
+  { date: "2026-12-16", title: "Einkaufsliste mit Meal-Prep", items: [
+    "Aus dem Ernährungsplan entsteht automatisch eine Einkaufsliste, sortiert nach Supermarkt-Abteilungen. Ohne Plan nutzt sie dein Tagebuch der letzten 7 Tage.",
+    "Wähle Startdatum, 3 bis 14 Tage und für wie viele Personen du kochst – alle Mengen rechnen sofort mit, Rezepte werden in Zutaten aufgelöst.",
+    "Im Laden abhaken, Erledigtes ausblenden, eigene Artikel ergänzen und die Liste teilen. Funktioniert auch ohne Netz.",
+    "Neuer Reiter „Meal-Prep“: wie viele Boxen du brauchst und was in jede Box kommt.",
+  ] },
   { date: "2026-12-16", title: "KI-Formcheck per Kamera", items: [
     "Handy hinstellen und trainieren: Die App zählt deine Wiederholungen, sagt sie an und gibt Technik-Hinweise – etwa wenn die Knie nach innen fallen, die Hüfte durchhängt oder du nicht tief genug gehst.",
     "Für Kniebeuge, Liegestütz, Ausfallschritt, Schulterdrücken, Bizepscurl und Hüftheben – unter „Training“ oder direkt bei der Übung im laufenden Training.",
@@ -141,6 +147,12 @@ const en: Release[] = [
     "Every rating names its reasons. You also get a ready message suggestion in the client's language that you adjust and send straight to the chat.",
     "On the dashboard, the “Churn radar” tile shows the most urgent clients you haven't contacted yet. No AI, no extra cost, invisible to clients.",
   ] },
+  { date: "2026-12-16", title: "Shopping list with meal prep", items: [
+    "Your nutrition plan automatically turns into a shopping list sorted by store section. Without a plan it uses your diary of the last 7 days.",
+    "Pick the start date, 3 to 14 days and how many people you cook for – all amounts update instantly, recipes are broken down into ingredients.",
+    "Tick items off in the store, hide ticked items, add your own items and share the list. Works without signal, too.",
+    "New “Meal prep” tab: how many boxes you need and what goes into each one.",
+  ] },
   { date: "2026-12-16", title: "AI form check via camera", items: [
     "Prop up your phone and train: the app counts your reps, calls them out and gives technique cues – for example when your knees cave in, your hips sag or you don't go deep enough.",
     "For squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – under “Training” or right at the exercise during a workout.",
@@ -266,6 +278,12 @@ const tr: Release[] = [
     "„Bağlılık“ altındaki bırakma radarı hangi danışanların bırakabileceğini erkenden gösterir: uygulamada daha az zaman, atlanan check-in'ler, daha az antrenman veya beslenme kaydı, düşen ruh hali, açık ödemeler.",
     "Her değerlendirme nedenlerini gösterir. Ayrıca danışanın dilinde hazır bir mesaj önerisi alırsın; düzenleyip doğrudan sohbete gönderirsin.",
     "Panoda „Bırakma radarı“ kutusu henüz iletişime geçmediğin en acil danışanları gösterir. Yapay zeka yok, ek maliyet yok, danışanlar görmez.",
+  ] },
+  { date: "2026-12-16", title: "Meal prep ile alışveriş listesi", items: [
+    "Beslenme planından otomatik olarak market reyonlarına göre sıralı bir alışveriş listesi oluşur. Plan yoksa son 7 günün günlüğü kullanılır.",
+    "Başlangıç tarihini, 3 ile 14 gün arasını ve kaç kişi için yemek yaptığını seç – tüm miktarlar anında güncellenir, tarifler malzemelerine ayrılır.",
+    "Markette işaretle, işaretlenenleri gizle, kendi ürünlerini ekle ve listeyi paylaş. İnternet olmadan da çalışır.",
+    "Yeni “Meal prep” sekmesi: kaç kaba ihtiyacın olduğunu ve her kaba ne gireceğini gösterir.",
   ] },
   { date: "2026-12-16", title: "Kamerayla yapay zekâ form kontrolü", items: [
     "Telefonu yerleştir ve antrenman yap: Uygulama tekrarlarını sayar, sesli söyler ve teknik ipuçları verir – örneğin dizlerin içe düştüğünde, kalçan düştüğünde veya yeterince derine inmediğinde.",

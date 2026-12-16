@@ -332,6 +332,34 @@ export const helpTr: HelpTexts = {
         "Aralıklı oruç herkes için uygun değildir, örneğin hamilelikte, diyabette veya yeme bozukluklarında. Emin değilsen önce doktoruna danış.",
       ],
     },
+    "einkaufsliste": {
+      title: "Alışveriş listesi",
+      summary: "Alışveriş listen beslenme planından otomatik oluşur, market reyonlarına göre sıralanır.",
+      steps: [
+        "“Beslenme”yi aç ve üstteki alışveriş arabası simgesine dokun.",
+        "Hangi günden başlayıp kaç gün için alışveriş yaptığını seç, örneğin 3 gün veya bir hafta. Artı ve eksi ile kaç kişi için yemek yaptığını ayarla.",
+        "Miktarlar dönemdeki tüm öğünlerden toplanır, tarifler malzemelerine ayrılır. Sayılabilen besinlerde yaklaşık kaç adet olduğu da yazar.",
+        "Markette bir ürüne dokunarak işaretle. Göz simgesiyle işaretlenenleri gizlersin.",
+        "“Kendi ürünlerin” altında planda olmayan şeyleri eklersin, örneğin bulaşık deterjanı.",
+        "“Paylaş” ile açık ürünleri örneğin WhatsApp üzerinden senin için alışveriş yapan birine gönderirsin.",
+      ],
+      tips: [
+        "İşaretleme markette internet olmadan da çalışır. Tekrar çevrimiçi olunca aktarılır.",
+        "Beslenme planın yoksa liste son 7 günün günlüğünden oluşur.",
+        "Dönem bittiğinde liste bir sonraki açılışta bugünden itibaren otomatik yeniden başlar.",
+      ],
+    },
+    "meal-prep": {
+      title: "Meal prep miktarları",
+      summary: "Kap başına ve toplamda ne kadar hazırlayacağını bir bakışta gör.",
+      steps: [
+        "Alışveriş listesini aç ve “Meal prep”e dokun.",
+        "Her öğün için seçilen dönemde kaç kaba ihtiyacın olduğunu görürsün, her gün için bir kap.",
+        "Solda kap başına miktar, sağda pişirilecek toplam miktar yazar. Tarifler porsiyon olarak gösterilir.",
+        "Dönemi veya kişi sayısını değiştir, miktarlar hemen güncellenir.",
+      ],
+      tips: ["Antrenman ve dinlenme günlerindeki aynı öğünler birleştirilir, böylece hepsini tek seferde pişirirsin."],
+    },
     "supplements": {
       title: "Takviye planı",
       summary: "Takviyelerini günün saatine göre ekle ve aldıklarını işaretle.",
@@ -988,6 +1016,19 @@ export const helpTr: HelpTexts = {
       tips: [
         "„Beslenmeyi yönet“ yetkisine sahip ekip üyeleri yorum yapabilir. Danışanı yalnızca görebilenler fotoğrafları yorum alanı olmadan görür.",
         "Fotoğrafları yalnızca danışan silebilir. Kendi yorumlarını çöp kutusu simgesiyle kaldırırsın.",
+      ],
+    },
+    "einkaufsliste-kunden": {
+      title: "Danışanların için alışveriş listesi",
+      summary: "Her beslenme planı otomatik olarak meal prep miktarlı bir alışveriş listesine dönüşür.",
+      steps: [
+        "Beslenme planına besin veya tariflerle öğünler ekle ve gün türlerine hafta günlerini ata.",
+        "Planın altında bir haftalık alışveriş listesini market reyonlarına göre sıralı görürsün. Yazdırma görünümünde de yer alır.",
+        "Danışanların listeyi uygulamada “Beslenme” altında alışveriş arabası simgesinde bulur. Dönemi ve kişi sayısını seçer, markette işaretler ve kap başına meal prep miktarlarını görür.",
+      ],
+      tips: [
+        "Bir öğünde alternatifler varsa alışveriş listesinde ilk seçenek sayılır.",
+        "Hiçbir gün türüne hafta günü atanmamışsa liste her gün için ilk gün türünü kullanır.",
       ],
     },
     "lebensmittel-und-rezepte": {
