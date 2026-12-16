@@ -47,6 +47,14 @@ Für einen Vorschlag übermitteln wir die Antworten des Check-ins (einschließli
 
 Der Vorschlag ist nur für deinen Coach sichtbar. Er prüft und bearbeitet ihn selbst; es wird nichts automatisch an dich gesendet, und es findet keine automatisierte Entscheidung statt (Art. 22 DSGVO). Verantwortlich für die Nutzung ist dein Coach; wir verarbeiten die Daten in seinem Auftrag (siehe Abschnitt 2). Du kannst deine Einwilligung jederzeit in den Einstellungen mit Wirkung für die Zukunft widerrufen; danach werden keine weiteren Daten mehr an Anthropic übermittelt.
 
+## 6b. Speisekarten-Scanner
+
+Mit dem Speisekarten-Scanner kannst du im Restaurant ein oder zwei Fotos der Speisekarte aufnehmen und dir Gerichte vorschlagen lassen, die zu deinen restlichen Tageswerten passen. Die Funktion ist optional, nur in bestimmten Tarifen enthalten und wird nur genutzt, wenn du ihr in der App ausdrücklich zugestimmt hast (Art. 6 Abs. 1 lit. a DSGVO; soweit aus deinen Ernährungswerten Rückschlüsse auf deine Gesundheit möglich sind, Art. 9 Abs. 2 lit. a DSGVO).
+
+Für einen Vorschlag übermitteln wir die Fotos (vorher verkleinert und ohne Metadaten wie Aufnahmeort), deine restlichen Tageswerte (Kalorien, Eiweiß, Kohlenhydrate, Fett) und deine gewählten Wünsche (z. B. vegetarisch) an Anthropic (Anthropic Ireland, Limited, Irland, mit Anthropic PBC, USA). Name, E-Mail-Adresse und andere Kontodaten übermitteln wir nicht; auf dem Foto sichtbare Angaben, etwa Personen im Hintergrund, können enthalten sein. Die Verarbeitung kann in den USA stattfinden (siehe Abschnitt 12). Anthropic verwendet die Daten nicht zum Training seiner Modelle und löscht Ein- und Ausgaben nach eigenen Angaben in der Regel innerhalb von 30 Tagen.
+
+Wir speichern weder die Fotos noch die Vorschläge, sondern nur Zeitpunkt und Konto eines Scans, um das monatliche Limit einzuhalten (Löschung mit dem Konto). Ins Ernährungstagebuch gelangt nur, was du selbst einträgst. Die Nährwerte sind Schätzungen; es findet keine automatisierte Entscheidung statt (Art. 22 DSGVO). Bist du Kundin oder Kunde eines Coaches, ist dein Coach für die Nutzung verantwortlich und wir verarbeiten die Daten in seinem Auftrag (siehe Abschnitt 2). Du kannst deine Einwilligung jederzeit in den Einstellungen unter „Einwilligungen“ mit Wirkung für die Zukunft widerrufen.
+
 ## 7. Abonnement und Zahlungen
 Coaches und Selbst-Tracker bezahlen ihr Abonnement über den Zahlungsdienst Stripe. Die Zahlungsdaten (z. B. Kartennummer) gibst du direkt bei Stripe ein; wir erhalten sie nicht. Wir übermitteln an Stripe nur Organisationsname, Rechnungsangaben und die E-Mail-Adresse der Inhaberin bzw. des Inhabers und erhalten von Stripe den Zahlungs- und Abostatus sowie Rechnungen. Wirst du als Selbst-Tracker von einem Coach übernommen, pausieren wir dein Abo bei Stripe und setzen es nach der Betreuung fort; dabei werden nur Abo-Kennungen und Beträge verarbeitet, keine Gesundheits- oder Trainingsdaten. Rechtsgrundlagen sind Art. 6 Abs. 1 lit. b und c DSGVO. Rechnungs- und Buchungsbelege bewahren wir nach den gesetzlichen Fristen (§ 147 AO, § 257 HGB: bis zu zehn Jahre) auf.
 
@@ -85,7 +93,7 @@ Wir setzen folgende Dienstleister ein, mit denen Verträge zur Auftragsverarbeit
 - Vercel Inc. (USA) – Hosting der Website und Anwendung, Serverfunktionen in Frankfurt am Main (Region fra1), weltweites Auslieferungsnetz für statische Inhalte.
 - Stripe Payments Europe Ltd. (Irland) mit Stripe Inc. (USA) – Zahlungsabwicklung und Rechnungen.
 - Alfahosting GmbH (Halle (Saale), Deutschland) – Versand von System-E-Mails.
-- Anthropic Ireland, Limited (Irland) mit Anthropic PBC (USA) – Erstellung von Vorschlägen durch den KI-Assistenten, nur nach Aktivierung durch den Coach und mit deiner Einwilligung (siehe Abschnitt 6a). Die Verarbeitung kann in den USA stattfinden.
+- Anthropic Ireland, Limited (Irland) mit Anthropic PBC (USA) – Erstellung von Vorschlägen durch den KI-Assistenten, nur nach Aktivierung durch den Coach und mit deiner Einwilligung (siehe Abschnitt 6a), sowie Auswertung von Speisekarten-Fotos für den Speisekarten-Scanner, nur mit deiner Einwilligung (siehe Abschnitt 6b). Die Verarbeitung kann in den USA stattfinden.
 
 Bei den Anbietern mit Sitz in den USA kann ein Zugriff aus den USA nicht ausgeschlossen werden. Übermittlungen in die USA stützen sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit der Anbieter danach zertifiziert ist, und im Übrigen auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Eine Weitergabe an sonstige Dritte erfolgt nur, wenn wir gesetzlich dazu verpflichtet sind.
 

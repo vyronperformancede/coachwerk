@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { berlinDay, localizeNutrition, resetTodayBreakfast, seedNutrition, selfClient } from "../help/nutrition-demo.mjs";
 import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
+import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 
@@ -361,6 +362,24 @@ async function prepareAppointment(locale = "de") {
     host_user_id: host.user_id, client_id: lena.id, starts_at: start.toISOString(), ends_at: new Date(start.getTime() + 30 * 60000).toISOString(), location: "video", created_by: host.user_id });
 }
 
+/** Speisekarten-Scanner: Freischaltung, heutige Einträge und Einwilligung (fiktive Karte: node scripts/help/menu-demo-image.mjs). */
+async function prepareMenu(locale, who = "self") {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const email = who === "self" ? cfg.self.email : "kundin1@demo.coachwerk.invalid";
+  await prepareMenuScan(svc(), { email, demoOrg: cfg.demoOrg, locale });
+}
+const menuSteps = [
+  { wait: 900 },
+  { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main [data-testid="menu-scan-link"]' }, { wait: 1000 },
+  { tap: true, files: (l) => `.tmp/menu/menu-${l}.jpg`, target: 'main [data-testid="menu-scanner"] section:first-of-type button:nth-of-type(2)' }, { wait: 1300 },
+  { tap: true, target: 'main [role="group"] button:nth-of-type(4)' }, { wait: 700 },
+  { scrollTo: 'main [data-testid="menu-scan-submit"]', ms: 1200 }, { wait: 300 },
+  { tap: true, target: 'main [data-testid="menu-scan-submit"]' }, { wait: 1500 },
+  { scrollTo: 'main [data-testid="menu-target"]', ms: 1200 }, { wait: 1600 },
+  { scroll: 330, ms: 1800 }, { wait: 900 },
+  { tap: true, target: 'main [data-testid="menu-dish"] button' }, { wait: 1600 },
+];
+
 export const CLIPS = [
   // ---- Coaches (Desktop) ----
   { id: "coach-clients", feature: "clients", as: "coach", device: "desktop", start: "/app/kunden", steps: [
@@ -639,6 +658,9 @@ export const CLIPS = [
     { run: async (page) => { await page.context().clearCookies({ name: /^sb-/ }); await page.goto("/login"); } }, { wait: 900 },
     { tap: true, nav: true, from: "/login", target: '[data-testid="passkey-login-button"]' }, { wait: 1000 },
   ] },
+  // Speisekarte fotografieren → Wunsch „Viel Eiweiß“ → passende Gerichte → eintragen
+  { id: "self-menuScan", feature: "menuScan", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: (l) => prepareMenu(l, "self"), steps: menuSteps },
+  { id: "coach-menuScan", feature: "menuScan", as: "client", device: "mobile", start: "/kunde/ernaehrung", prepare: (l) => prepareMenu(l, "client"), steps: menuSteps },
   { id: "self-coachFinder", feature: "coachFinder", as: "self", device: "mobile", start: "/kunde/coach-finden", steps: [
     { wait: 600 },
     { tap: true, nav: true, from: "/kunde/coach-finden", target: 'main a[href^="/kunde/coach-finden/"]' }, { wait: 900 },

@@ -6,6 +6,7 @@ import { formatDate } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { requireClient } from "@/server/auth";
 import { CONSUMER_FEATURES, loadConsumerPlans, loadPersonalEntitlements } from "@/server/billing";
+import { visibleFeatures } from "@/lib/plan-features";
 import { pricesVisible } from "@/server/plan-prices";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
@@ -74,7 +75,7 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
               <CardHeader title={p.name} description={current ? t("consumerBilling.current") : undefined} action={current ? <Badge tone="gold">{t("billing.activeBadge")}</Badge> : undefined} />
               <CardBody className="space-y-4 text-sm">
                 <ul className="space-y-1.5">
-                  {CONSUMER_FEATURES.map((f) => {
+                  {visibleFeatures(CONSUMER_FEATURES, plans).map((f) => {
                     const has = p.features.includes(f);
                     return (
                       <li key={f} className={has ? "flex gap-2" : "flex gap-2 text-fg-3"}>
