@@ -5,18 +5,29 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
+import type { TablesInsert } from "@/lib/supabase/database.types";
 
 const uuid = z.string().uuid();
 
 /** Teilnahme ist freiwillig; Anzeigename (Alias) frei wählbar, Klarname wird nie automatisch gezeigt. */
 export async function joinChallengeAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const { clientId, membership } = await requireClient();
-  const parsed = z.object({ id: uuid, alias: z.string().trim().min(2).max(40) }).safeParse(Object.fromEntries(form));
+  const parsed = z.object({ id: uuid, alias: z.string().trim().min(2).max(40), teamId: uuid.optional().or(z.literal("")) }).safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: "clientChallenges.errors.alias" };
   const supabase = await createClient();
-  const { error } = await supabase.from("challenge_participants").upsert({
-    challenge_id: parsed.data.id, client_id: clientId, organization_id: membership.organizationId, alias: parsed.data.alias, show_name: form.get("show_name") === "on",
-  });
+  const { data: c } = await supabase.from("challenges").select("team_mode").eq("id", parsed.data.id).maybeSingle();
+  if (!c) return { error: "errors.forbidden" };
+  const row: TablesInsert<"challenge_participants"> = {
+    challenge_id: parsed.data.id, client_id: clientId, organization_id: membership.organizationId, alias: parsed.data.alias,
+    show_name: form.get("show_name") === "on", hidden: form.get("hidden") === "on",
+  };
+  // Team nur selbst wählbar, wenn der Coach das so eingestellt hat (sonst teilt das Team zu)
+  if (c.team_mode === "choose") {
+    const { count } = await supabase.from("challenge_teams").select("id", { count: "exact", head: true }).eq("challenge_id", parsed.data.id);
+    if (count && !parsed.data.teamId) return { error: "challengeTeams.client.needTeam" };
+    row.team_id = parsed.data.teamId || null;
+  }
+  const { error } = await supabase.from("challenge_participants").upsert(row);
   if (error) return { error: error.message.includes("not_active") ? "clientChallenges.errors.notActive" : "errors.forbidden" };
   revalidatePath(`/kunde/challenges/${parsed.data.id}`);
   revalidatePath("/kunde/challenges");

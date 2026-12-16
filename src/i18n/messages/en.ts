@@ -9,6 +9,7 @@ import { enNavMenu } from "./nav-menu/en";
 import { enTrainingTools } from "./training-tools/en";
 import { enCircuit } from "./circuit/en";
 import { enRunning } from "./running/en";
+import { enChallengeTeams } from "./challenge-teams/en";
 import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
 import { enDemo } from "./demo/en";
@@ -23,6 +24,7 @@ export const en: Messages = {
   trainingTools: enTrainingTools,
   circuit: enCircuit,
   running: enRunning,
+  challengeTeams: enChallengeTeams,
   loyalty: enLoyalty,
   nutriGoals: enNutriGoals,
   demo: enDemo,
@@ -1773,7 +1775,7 @@ export const en: Messages = {
       self_tracking: "Training, circuit training (AMRAP, EMOM), running plans with GPX import, measurements, habits and cardio",
       progress_photos: "Progress photos with comparison",
       coach_finder: "Find and contact a coach",
-      core: "Clients, training, workout tracker, circuit training, running, check-ins, progress, achievements, messages",
+      core: "Clients, training, workout tracker, circuit training, running, check-ins, progress, achievements, team challenges, messages",
       nutrition: "Nutrition plans, food diary, fasting timer and supplement plan",
       templates: "Template library with ready-made plans",
       automations: "Automations",
@@ -2624,7 +2626,7 @@ export const en: Messages = {
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients|Food log, water, shopping list|Meal photos: clients photograph their plate, you comment right on the photo|Own goals for training and rest days (carb cycling), even without a nutrition plan|Adaptive calorie goal: weekly suggestion from intake and weight trend – you confirm before anything changes|Fasting timer with history and a supplement plan to tick off, with adherence visible to the coach" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)|Dictate feedback instead of typing – can be switched off, optionally on the device only" },
         progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Pose guide: the last photo lies semi-transparent over the camera, with self-timer|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard|Year in review as a shareable story card for clients and self-trackers|Daily one-tap check of mood, energy and sleep with a 14-day trend and a hint after several bad days" },
-        communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Edit and reschedule appointments – clients are notified automatically|Notifications in the app, by email and push" },
+        communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Edit and reschedule appointments – clients are notified automatically|Notifications in the app, by email and push|Team challenges with a live leaderboard: steps, workouts, running kilometers, active days or streaks, alone or in teams, with templates and leaderboard opt-out" },
         business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Coaching packages and contracts with digital confirmation|Charges, invoices, cancellation and correction documents and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports|Invoice export per month or fiscal year: DATEV booking batch (SKR03/SKR04) and CSV list for your tax advisor|Birthday and anniversary greetings as automations|Success stories: clients write and consent themselves, you approve them for your coach website" },
         team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial|Support tickets with screenshots and PDF attachments|Clear menu in groups with a short explanation for every item" },
         selfTracking: { title: "For self-trackers", items: "Training, measurements, habits and cardio – no coach needed|Food diary with barcode scanner and weekly report (Plus and up)|Interval timer, plate calculator and “Swap exercise” during workouts|Progress photos with pose guide, reports and shareable progress cards|Free fitness calculators for calorie needs, macros and body fat, no sign-up|Training and rest-day goals, adaptive calorie goal, fasting timer and supplement plan (from Plus)|Running plans up to the marathon with GPX import and map|Circuit training with AMRAP and EMOM: build and save your own circuits or start ready-made circuit templates right away", finder: "Find and contact a coach (Premium) – your data only moves with your consent", finderSoon: "“Find a coach” (Premium) opens as soon as enough verified coaches have joined" },
@@ -2950,6 +2952,7 @@ export const en: Messages = {
       dictation: { title: "Dictate feedback", text: "Speak your check-in feedback instead of typing. Can be switched off, optionally on the device only, no audio stored." },
       privacy: { title: "Privacy by design", text: "Tenant isolation at database level, permission management, sign-in with Face ID or fingerprint and EU-hosting-ready architecture." },
       communication: { title: "Broadcasts, community and appointments", text: "One message to all clients or a group – right away or scheduled. Community with photos and videos. Reschedule appointments, the client is notified." },
+      challenges: { title: "Team challenges with live leaderboard", text: "Steps, workouts, running kilometers or streaks: clients compete alone or in teams. The leaderboard updates live, and anyone can hide from it for others." },
       loyalty: { title: "Client retention", text: "Success stories for your website, automatic birthday and anniversary greetings and your clients' daily check at a glance." },
       menu: { title: "A clear menu with explanations", text: "The most important items always at the top, the rest in groups you can expand. A “?” next to each item briefly explains what it is for." },
     },

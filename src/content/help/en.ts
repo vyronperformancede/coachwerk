@@ -499,6 +499,18 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["You only see areas your coach uses."],
     },
+    "challenges-mitmachen": {
+      title: "Join challenges",
+      summary: "Take part voluntarily, compete as a team and follow the leaderboard live.",
+      steps: [
+        "Open “Challenges” in the menu and pick a running challenge, for example “100,000 steps”.",
+        "Enter a display name. If there are teams, choose yours, otherwise your coach assigns you.",
+        "Your value is counted automatically from your entries: steps, workouts, kilometers or active days.",
+        "The team leaderboard and the individual leaderboard update live while the page is open.",
+        "Under “My participation” you can hide yourself from the leaderboard for others. You still count for your team.",
+      ],
+      tips: ["Others only see your display name if you agree.", "A challenge never shares health data such as weight."],
+    },
     "coach-bewerten": {
       title: "Review your coach",
       summary: "If you found your coach through “Find a coach”, you can review them.",
@@ -1049,6 +1061,18 @@ export const helpEn: HelpTexts = {
         "Clients see an anonymous leaderboard and earn badges.",
       ],
       tips: ["Challenges about weight loss or calories are not possible on purpose.", "If you hide a post, its photos and videos are hidden from others too."],
+    },
+    "team-challenges": {
+      title: "Team challenges with leaderboard",
+      summary: "Competitions for your clients: alone or in teams, with a live leaderboard.",
+      steps: [
+        "Open “Challenges” and pick a template, for example “100,000 steps” or “21 days in a row”.",
+        "Choose the metric: steps, workouts, running kilometers, kilometers, active days, longest streak or a custom one.",
+        "Under “Teams” you decide whether clients choose their team or you assign them. Scoring is the average per member or the sum.",
+        "Start the challenge. Clients get a notification and join voluntarily.",
+        "On the challenge page you see the team and individual leaderboards live, move participants between teams or distribute them evenly.",
+      ],
+      tips: ["Challenges about weight, calories or fasting are deliberately not possible.", "Clients can hide themselves from the leaderboard for others. You still see them, marked as hidden."],
     },
     "aufgaben-und-bibliothek": {
       title: "Tasks and library",

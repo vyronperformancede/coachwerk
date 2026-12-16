@@ -10,6 +10,13 @@ import type { Locale } from "@/i18n/config";
 export interface Release { date: string; title: string; items: string[] }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "Team-Challenges mit Live-Rangliste", items: [
+    "Coaches starten Challenges aus Vorlagen wie „100.000 Schritte“, „50 Laufkilometer“ oder „21 Tage am Stück“.",
+    "Neue Kennzahlen: Laufkilometer, Kilometer aller Ausdaueraktivitäten, aktive Tage und die längste Serie aktiver Tage.",
+    "Teams: Kunden wählen ihr Team selbst oder der Coach teilt zu. Gewertet wird der Durchschnitt pro Mitglied oder die Summe.",
+    "Team-Rangliste und Einzelrangliste aktualisieren sich live, mit Medaillen für die ersten drei.",
+    "Wer möchte, blendet sich für andere aus der Rangliste aus und zählt trotzdem für sein Team.",
+  ] },
   { date: "2026-12-15", title: "Eigene Zirkel speichern", items: [
     "Unter „Meine Zirkel“ baust du dir eigene Zirkel aus beliebigen Übungen – mit Wiederholungen oder Zeit je Übung – und startest sie jederzeit wieder.",
     "Zirkel-Vorlagen lassen sich aufklappen: Du siehst alle Übungen, bevor du startest.",
@@ -119,6 +126,13 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "Team challenges with live leaderboard", items: [
+    "Coaches start challenges from templates such as “100,000 steps”, “50 running kilometers” or “21 days in a row”.",
+    "New metrics: running kilometers, kilometers across all endurance activities, active days and the longest streak of active days.",
+    "Teams: clients choose their team or the coach assigns them. Scoring is the average per member or the sum.",
+    "Team and individual leaderboards update live, with medals for the top three.",
+    "Anyone who wants to can hide from the leaderboard for others and still count for their team.",
+  ] },
   { date: "2026-12-15", title: "Save your own circuits", items: [
     "Under “My circuits” you build your own circuits from any exercises – with reps or time per exercise – and start them again anytime.",
     "Circuit templates can be expanded: you see all exercises before you start.",
@@ -228,6 +242,13 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Canlı sıralamalı takım meydan okumaları", items: [
+    "Koçlar “100.000 adım”, “50 koşu kilometresi” veya “Arka arkaya 21 gün” gibi şablonlarla meydan okuma başlatır.",
+    "Yeni ölçütler: koşu kilometresi, tüm dayanıklılık aktivitelerinin kilometresi, aktif günler ve en uzun aktif gün serisi.",
+    "Takımlar: Danışanlar takımını kendisi seçer ya da koç atar. Puan, üye başına ortalama veya toplamdır.",
+    "Takım ve bireysel sıralama canlı güncellenir, ilk üçe madalya.",
+    "İsteyen kendini diğerleri için sıralamada gizler ve yine de takımı için sayılır.",
+  ] },
   { date: "2026-12-15", title: "Kendi devrelerini kaydet", items: [
     "„Devrelerim“ altında istediğin egzersizlerden kendi devrelerini oluşturursun – egzersiz başına tekrar veya süreyle – ve istediğin zaman yeniden başlatırsın.",
     "Devre şablonları açılabilir: Başlamadan önce tüm egzersizleri görürsün.",

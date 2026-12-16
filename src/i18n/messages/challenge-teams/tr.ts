@@ -1,0 +1,40 @@
+import type { deChallengeTeams } from "./de";
+
+/** Takım meydan okumaları: takımlar, şablonlar, canlı sıralama, sıralamadan çıkma. */
+export const trChallengeTeams: typeof deChallengeTeams = {
+  presets: "Şablonlar", presetsHint: "Tek tıkla form doldurulur. Sonra her şeyi değiştirebilirsin.",
+  presetList: {
+    steps100k: { title: "100.000 adım", description: "İki haftada en çok adımı kim toplayacak?" },
+    workouts12: { title: "4 haftada 12 antrenman", description: "Haftada üç antrenman – istikrar kazanır." },
+    run50: { title: "50 koşu kilometresi", description: "Bir ay boyunca koşu kilometresi topla." },
+    km100: { title: "100 km dayanıklılık", description: "Koşu, bisiklet, kürek, yüzme: her kilometre sayılır." },
+    streak21: { title: "Arka arkaya 21 gün", description: "Her gün antrenman ya da aktiviteyle aktif ol. En uzun seri kazanır." },
+    active20: { title: "20 aktif gün", description: "Bu ay 20 gün antrenman yap ya da aktif ol." },
+  },
+  teamMode: "Takımlar", teamModeHint: "Takımlarla gruplar birbirine karşı yarışır. Bireysel sıralama da görünür kalır.",
+  teamModes: { off: "Takım yok (bireysel sıralama)", choose: "Katılımcılar takımını seçer", coach: "Takımları ben belirlerim" },
+  teamScoring: "Takım puanı",
+  teamScorings: { avg: "Üye başına ortalama (farklı büyüklükteki takımlar için adil)", sum: "Tüm üyelerin toplamı" },
+  teamNames: "Takım adları", teamNamesHint: "Her satıra bir ad, en fazla 12 takım. Takımları sonra da ekleyebilirsin.",
+  teamNamesPlaceholder: "Altın Takım\nMavi Takım",
+  defaultTeams: "Altın Takım\nMavi Takım",
+  teams: "Takımlar", teamsHint: "Takım oluştur ve katılımcıları dağıt. Bir takımı silmek üyelerini “takımsız” yapar.",
+  addTeam: "Takım ekle", teamName: "Takım adı", teamColor: "Renk",
+  colors: { gold: "Altın", blue: "Mavi", green: "Yeşil", red: "Kırmızı", purple: "Mor", orange: "Turuncu", teal: "Turkuaz", pink: "Pembe" },
+  deleteTeam: "Takımı sil", noTeams: "Henüz takım yok.", members: "{count} üye",
+  balance: "Takımı olmayan katılımcıları eşit dağıt", balanced: "{count} katılımcı dağıtıldı.",
+  noTeam: "Takımsız", moveTo: "Takımı değiştir",
+  settings: "Sıralama ve takımlar", settingsSaved: "Ayarlar kaydedildi.",
+  participantsTitle: "Katılımcılar", hiddenBadge: "diğerlerinden gizli",
+  teamBoard: "Takım sıralaması", teamBoardHint: { avg: "Üye başına ortalama", sum: "Tüm üyelerin toplamı" },
+  live: "Canlı", liveHint: "Her 30 saniyede otomatik güncellenir.",
+  leader: "Önde", gap: "{rank}. sıranın {value} gerisinde",
+  errors: { teamName: "Lütfen bu meydan okumada henüz olmayan, 1–40 karakterlik bir takım adı gir.", tooManyTeams: "Meydan okuma başına en fazla 12 takım." },
+  client: {
+    team: "Takımım", chooseTeam: "Takım", chooseTeamHint: "Takımını daha sonra da değiştirebilirsin.",
+    teamByCoach: "Takımları koçun belirliyor.", noTeamYet: "Henüz bir takıma atanmadın.",
+    hidden: "Beni diğerleri için sıralamada gizle",
+    hiddenHint: "Takımın için saymaya devam edersin ve kendi sıranı görürsün. Diğerleri seni bireysel sıralamada görmez.",
+    yourTeam: "takımın", needTeam: "Lütfen bir takım seç.",
+  },
+};

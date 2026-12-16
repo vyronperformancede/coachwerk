@@ -499,6 +499,18 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Yalnızca koçunun kullandığı alanları görürsün."],
     },
+    "challenges-mitmachen": {
+      title: "Meydan okumalara katıl",
+      summary: "Gönüllü katıl, takım olarak yarış ve sıralamayı canlı takip et.",
+      steps: [
+        "Menüde “Meydan okumalar”ı aç ve devam eden bir meydan okuma seç, örneğin “100.000 adım”.",
+        "Bir görünen ad gir. Takımlar varsa takımını seç, yoksa koçun seni bir takıma atar.",
+        "Değerin girişlerinden otomatik hesaplanır: adımlar, antrenmanlar, kilometreler veya aktif günler.",
+        "Takım sıralaması ve bireysel sıralama, sayfa açık olduğu sürece canlı güncellenir.",
+        "“Katılımım” altında kendini diğerleri için sıralamada gizleyebilirsin. Takımın için yine de sayılırsın.",
+      ],
+      tips: ["Diğerleri görünen adını yalnızca sen izin verirsen görür.", "Bir meydan okuma kilo gibi sağlık verilerini asla paylaşmaz."],
+    },
     "coach-bewerten": {
       title: "Koçunu değerlendir",
       summary: "Koçunu „Koç bul“ üzerinden bulduysan onu değerlendirebilirsin.",
@@ -1049,6 +1061,18 @@ export const helpTr: HelpTexts = {
         "Danışanlar anonim bir sıralama görür ve rozet kazanır.",
       ],
       tips: ["Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir.", "Bir gönderiyi gizlersen fotoğrafları ve videoları da başkalarına görünmez olur."],
+    },
+    "team-challenges": {
+      title: "Sıralamalı takım meydan okumaları",
+      summary: "Danışanların için yarışmalar: tek başına veya takım halinde, canlı sıralamayla.",
+      steps: [
+        "“Meydan okumalar”ı aç ve bir şablon seç, örneğin “100.000 adım” veya “Arka arkaya 21 gün”.",
+        "Ölçütü seç: adımlar, antrenmanlar, koşu kilometresi, kilometre, aktif günler, en uzun seri veya özel bir ölçüt.",
+        "“Takımlar” altında danışanların takımını kendisinin mi seçeceğini yoksa senin mi atayacağını belirlersin. Puan, üye başına ortalama veya toplamdır.",
+        "Meydan okumayı başlat. Danışanlar bir bildirim alır ve gönüllü katılır.",
+        "Meydan okuma sayfasında takım ve bireysel sıralamayı canlı görür, katılımcıları takımlar arasında taşır veya eşit dağıtırsın.",
+      ],
+      tips: ["Kilo, kalori veya oruçla ilgili meydan okumalar bilinçli olarak mümkün değildir.", "Danışanlar kendilerini diğerleri için sıralamada gizleyebilir. Sen onları “gizli” işaretiyle görmeye devam edersin."],
     },
     "aufgaben-und-bibliothek": {
       title: "Görevler ve kütüphane",
