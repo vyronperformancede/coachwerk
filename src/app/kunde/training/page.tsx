@@ -18,6 +18,8 @@ import { cn } from "@/components/ui/cn";
 import { PendingSync } from "./pending-sync";
 import { LocalOpenSession } from "./local-open-session";
 import { pageMetadata } from "@/lib/page-meta";
+import { loadOwnCycleSync } from "@/server/cycle-sync";
+import { CyclePhaseCard } from "@/components/cycle/phase-card";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -27,13 +29,17 @@ export default async function ClientTrainingPage() {
   const supabase = await createClient();
   const today = isoDateInTz(new Date());
 
-  const [today_, { data: open }, { data: recent }] = await Promise.all([
+  const [today_, { data: open }, { data: recent }, cycle] = await Promise.all([
     loadTodayPlan(clientId, today),
     supabase.from("workout_sessions").select("id, title, started_at").eq("client_id", clientId).in("status", ["in_progress", "paused"])
       .order("started_at", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("workout_sessions").select("id, title, finished_at").eq("client_id", clientId).eq("status", "completed")
       .order("finished_at", { ascending: false }).limit(3),
+    loadOwnCycleSync(clientId, membership.organizationId, today),
   ]);
+  // Zyklusbasiertes Training: nur mit eingeschalteter Anpassung und Einwilligung
+  const cycleSync = cycle?.settings.adapt_training ? cycle : null;
+  const lighterPct = cycleSync?.advice.lighterPct ?? 0;
   const presetSlugs = [...new Set(circuitPresets.flatMap((p) => p.day.exercises.map((e) => e.slug)))];
   const [{ data: libRows }, { data: ownRows }] = await Promise.all([
     supabase.from("exercises").select("slug, name_de, name_en").is("organization_id", null).in("slug", presetSlugs),
@@ -96,6 +102,8 @@ export default async function ClientTrainingPage() {
         </Alert>
       )}
 
+      {cycleSync && <CyclePhaseCard state={cycleSync} variant="compact" />}
+
       <Card>
         <CardHeader title={t("workout.today")} description={assignment ? `${assignment.workout_programs?.name} · ${plan?.weekLabel ?? ""}` : undefined} />
         <CardBody>
@@ -122,6 +130,14 @@ export default async function ClientTrainingPage() {
               <ButtonLink href={`/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}`} size="lg" className="w-full">
                 <Play className="size-5" aria-hidden />{t("workout.start")}
               </ButtonLink>
+              {lighterPct > 0 && (
+                <div className="space-y-1" data-testid="cycle-lighter">
+                  <ButtonLink href={`/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}&leichter=${lighterPct}`} variant="secondary" className="w-full">
+                    {t("cycleSync.lighterStart", { pct: lighterPct })}
+                  </ButtonLink>
+                  <p className="text-xs text-fg-3">{t("cycleSync.lighterHint", { pct: lighterPct })}</p>
+                </div>
+              )}
             </div>
           )}
         </CardBody>

@@ -8,6 +8,7 @@ import { trAchievements } from "./achievements/tr";
 import { trNavMenu } from "./nav-menu/tr";
 import { trTrainingTools } from "./training-tools/tr";
 import { trCircuit } from "./circuit/tr";
+import { trCycleSync } from "./cycle-sync/tr";
 import { trRunning } from "./running/tr";
 import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
@@ -26,6 +27,7 @@ export const tr: Messages = {
   navMenu: trNavMenu,
   trainingTools: trTrainingTools,
   circuit: trCircuit,
+  cycleSync: trCycleSync,
   running: trRunning,
   loyalty: trLoyalty,
   nutriGoals: trNutriGoals,
@@ -1793,7 +1795,7 @@ export const tr: Messages = {
       integrations: "Gelişmiş entegrasyonlar",
       marketplace: "„Koç bul“ listesinde profil kartı (komisyonsuz)",
       lab_values: "Laboratuvar değerleri kaydı (isteğe bağlı, inceleme sonrası)",
-      cycle_tracking: "Gönüllü döngü takibi (isteğe bağlı, inceleme sonrası)",
+      cycle_tracking: "Döngüye göre antrenman ve kalori hedefli döngü takibi (gönüllü)",
       lab_ai: "Laboratuvar raporlarını yapay zekâ ile okuma (isteğe bağlı, inceleme sonrası)",
       ai_assistant: "Check-in'ler için yapay zekâ asistanı (taslaklar)",
     },

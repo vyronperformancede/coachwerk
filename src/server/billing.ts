@@ -55,6 +55,15 @@ export const loadOrgFeatures = cache(async (orgId: string): Promise<Set<string>>
   return new Set(data ?? []);
 });
 
+/** Globaler Schalter für den Zyklus-Tracker (öffentlich lesbar): Preise/Funktionen werben erst damit, wenn er an ist. */
+export const cycleModuleEnabled = cache(async (): Promise<boolean> => {
+  const supabase = await createClient();
+  return (await supabase.rpc("cycle_module_enabled")).data === true;
+});
+
+/** Funktionsliste für öffentliche Tarifübersichten: zyklusbasiertes Training erst nach Freischaltung zeigen. */
+export const advertisedFeatures = <T extends string>(list: readonly T[], cycleOn: boolean): T[] => list.filter((f) => cycleOn || f !== "cycle_tracking");
+
 /** Öffentliche Nutzer-Tarife (Selbst-Tracker) mit Preiszeilen; Beträge erst nach Freigabe. */
 export async function loadConsumerPlans() {
   const supabase = await createClient();

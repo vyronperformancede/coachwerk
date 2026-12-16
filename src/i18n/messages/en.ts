@@ -8,6 +8,7 @@ import { enAchievements } from "./achievements/en";
 import { enNavMenu } from "./nav-menu/en";
 import { enTrainingTools } from "./training-tools/en";
 import { enCircuit } from "./circuit/en";
+import { enCycleSync } from "./cycle-sync/en";
 import { enRunning } from "./running/en";
 import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
@@ -22,6 +23,7 @@ export const en: Messages = {
   navMenu: enNavMenu,
   trainingTools: enTrainingTools,
   circuit: enCircuit,
+  cycleSync: enCycleSync,
   running: enRunning,
   loyalty: enLoyalty,
   nutriGoals: enNutriGoals,
@@ -1789,7 +1791,7 @@ export const en: Messages = {
       integrations: "Advanced integrations",
       marketplace: "Listing in “Find a coach” (no commission)",
       lab_values: "Lab value documentation (optional, after review)",
-      cycle_tracking: "Voluntary cycle tracker (optional, after review)",
+      cycle_tracking: "Cycle tracker with cycle-based training and calorie goal (voluntary)",
       lab_ai: "Read lab reports with AI (optional, after review)",
       ai_assistant: "AI assistant for check-ins (drafts)",
     },

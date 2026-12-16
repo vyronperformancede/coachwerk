@@ -15,6 +15,7 @@ import { parseCircuitResults, parseCircuits, type CircuitConfig } from "@/lib/wo
 import { circuitPreset } from "@/content/templates/circuits";
 import { parseOwnExercises } from "@/lib/workout/own-circuit";
 import type { TrackerCircuit } from "@/lib/workout/tracker-model";
+import { LIGHTER_PCT, lighterWeight } from "@/lib/cycle/phase";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -33,6 +34,8 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   const assignmentId = uuid.safeParse(sp.assignment);
   const preset = typeof sp.preset === "string" && !dayId.success && !sessionId.success ? circuitPreset(sp.preset) : null;
   const ownId = !dayId.success && !sessionId.success && !preset ? uuid.safeParse(sp.own) : null;
+  // Zyklus-Vorschlag „Leichter starten“: nur der feste Prozentsatz, nur beim Start eines Plantags
+  const lighter = dayId.success && sp.leichter === String(LIGHTER_PCT) ? LIGHTER_PCT : 0;
 
   let serverState: TrackerState | null = null;
   let template: Omit<TrackerState, "id" | "started_at" | "updatedAt"> | null = null;
@@ -101,7 +104,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
         const circuit = p.group_key ? circuits.find((c) => c.key === p.group_key) : undefined;
         const presc = { ...p, weight_kg: n(p.weight_kg), rpe: n(p.rpe), tempo: p.tempo ?? "" };
         const mk = (set_type: TrackerExercise["sets"][number]["set_type"]) => ({
-          id: crypto.randomUUID(), set_type, weight_kg: set_type === "warmup" ? null : presc.weight_kg,
+          id: crypto.randomUUID(), set_type, weight_kg: set_type === "warmup" ? null : lighterWeight(presc.weight_kg, lighter),
           reps: set_type === "warmup" ? null : (p.reps_max ?? p.reps_min), rpe: null, rir: null,
           duration_seconds: p.duration_seconds, distance_m: p.distance_m, completed: false, completed_at: null,
         });
@@ -214,6 +217,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       template={template}
       previous={previous}
       records={records}
+      notice={lighter ? t("cycleSync.lighterActive", { pct: lighter }) : undefined}
     />
   );
 }

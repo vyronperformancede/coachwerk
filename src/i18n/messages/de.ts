@@ -10,6 +10,7 @@ import { deAchievements } from "./achievements/de";
 import { deNavMenu } from "./nav-menu/de";
 import { deTrainingTools } from "./training-tools/de";
 import { deCircuit } from "./circuit/de";
+import { deCycleSync } from "./cycle-sync/de";
 import { deRunning } from "./running/de";
 import { deLoyalty } from "./loyalty/de";
 import { deNutriGoals } from "./nutrition-goals/de";
@@ -24,6 +25,7 @@ export const de = {
   navMenu: deNavMenu,
   trainingTools: deTrainingTools,
   circuit: deCircuit,
+  cycleSync: deCycleSync,
   running: deRunning,
   loyalty: deLoyalty,
   nutriGoals: deNutriGoals,
@@ -2235,7 +2237,7 @@ export const de = {
       integrations: "Erweiterte Integrationen",
       marketplace: "Steckbrief in „Coach finden“ (ohne Vermittlungsgebühr)",
       lab_values: "Laborwerte-Dokumentation (optional, nach Prüfung)",
-      cycle_tracking: "Freiwilliger Zyklus-Tracker (optional, nach Prüfung)",
+      cycle_tracking: "Zyklus-Tracker mit zyklusbasiertem Training und Kalorienziel (freiwillig)",
       lab_ai: "Laborbefunde per KI auslesen (optional, nach Prüfung)",
       ai_assistant: "KI-Assistent für Check-ins (Entwürfe)",
     },
