@@ -53,6 +53,22 @@ export async function saveSiteAction(_prev: ActionState, form: FormData): Promis
 const KIND = z.enum(["photo", "logo"]);
 
 /** Bild hochladen: Inhalt prüfen, neu als WebP kodieren (Metadaten entfernt), im öffentlichen Bucket ablegen. */
+/** Lead-Quiz der Website ein-/ausschalten und Texte pflegen (Anzeige öffentlich nur mit Tarif-Funktion crm). */
+export async function saveLeadQuizAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const demo = await demoBlocked();
+  if (demo) return demo;
+  const { membership } = await requirePermission("organization.manage");
+  const parsed = z.object({ headline: opt(120), intro: opt(600) }).safeParse({ headline: form.get("headline") ?? "", intro: form.get("intro") ?? "" });
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("lead_quizzes").upsert({
+    organization_id: membership.organizationId, enabled: form.get("enabled") === "on", headline: parsed.data.headline, intro: parsed.data.intro,
+  }, { onConflict: "organization_id" });
+  if (error) return { error: "errors.generic" };
+  revalidatePath("/app/website");
+  return { ok: true, message: "leadQuiz.settings.saved" };
+}
+
 export async function uploadSiteImageAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const demo = await demoBlocked();
   if (demo) return demo;

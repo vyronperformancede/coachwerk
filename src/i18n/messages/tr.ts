@@ -17,6 +17,7 @@ import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
 import { trDemo } from "./demo/tr";
 import { trChurnRadar } from "./churn-radar/tr";
+import { trLeadQuiz } from "./lead-quiz/tr";
 import { trFormCheck } from "./formcheck/tr";
 
 /**
@@ -41,6 +42,7 @@ export const tr: Messages = {
   nutriGoals: trNutriGoals,
   demo: trDemo,
   churnRadar: trChurnRadar,
+  leadQuiz: trLeadQuiz,
   formCheck: trFormCheck,
   common: {
     pagination: "Sayfalama",
@@ -1429,7 +1431,7 @@ export const tr: Messages = {
     createdOn: "Alındı {date}",
     converted: "Danışan",
     statuses: { new: "Yeni", contacted: "İletişime geçildi", call_scheduled: "Görüşme planlandı", offer_sent: "Teklif gönderildi", won: "Kazanıldı", rejected: "Reddedildi", waitlist: "Bekleme listesi" },
-    sources: { manual: "Elle", form: "Form", referral: "Tavsiye" },
+    sources: { manual: "Elle", form: "Form", referral: "Tavsiye", quiz: "Test" },
     fields: {
       firstName: "Ad",
       lastName: "Soyad",
@@ -1795,7 +1797,7 @@ export const tr: Messages = {
       automations: "Otomasyonlar",
       reports: "PDF raporlar",
       calendar: "Randevu rezervasyonu",
-      crm: "CRM: potansiyel danışanlar ve sözleşmeler",
+      crm: "CRM: potansiyel danışanlar, test ve sözleşmeler",
       analytics: "Gelişmiş istatistikler",
       team: "Personel yönetimi ve koçluk ekipleri",
       branding: "Kendi markan",
@@ -2154,6 +2156,7 @@ export const tr: Messages = {
         finder_imported: "Yeni bir danışan kişisel alanından veri getirdi.",
         finder_ended: "„Koç bul“ üzerinden bir koçluk sona erdi.",
         finder_request: "„Koç bul“ üzerinden yeni talep.",
+        quiz_lead: "Yeni test yanıtı: Bir aday yanıtlarını sana gönderdi.",
         finder_withdrawn: "„Koç bul“ üzerinden gelen bir talep geri çekildi.",
         finder_scheduled: "Randevu önerin kabul edildi.",
         finder_reschedule: "Lütfen bir talep için başka bir zaman öner.",
@@ -2642,7 +2645,7 @@ export const tr: Messages = {
         checkins: { title: "Check-in'ler", items: "Ölçekler, sorular, fotoğraflar ve eklerle özel formlar|Sabit aralıklar, hatırlatmalar ve gecikme bildirimleri|Önceki check-in'lerle karşılaştırma|Yazılı, sesli ve video geri bildirim|Yapay zekâ asistanı geri bildirim taslağı yazar, sen kontrol edip gönderirsin (Business, yalnızca danışanın onayıyla)|Geri bildirimi yazmak yerine sesle gir – kapatılabilir, istenirse yalnızca cihazda" },
         progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Poz yardımı: son fotoğraf kameranın üzerinde yarı saydam durur, zamanlayıcıyla|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet|Danışanlar ilerlemelerini görsel olarak paylaşır (hikâye veya gönderi) – yalnızca kendi seçtikleri|Antrenmanlar, seriler, kişisel rekorlar ve alışkanlıklar için rozetler – sıralama tablosu yok|Danışanlar ve kendi takibini yapanlar için paylaşılabilir hikâye kartı olarak yıllık özet|Ruh hâli, enerji ve uyku için tek dokunuşla günlük sorgu, 14 günlük gidişat ve art arda kötü günlerde uyarı" },
         communication: { title: "İletişim ve randevular", items: "Görseller, sesli mesajlar ve dosyalarla birebir ve grup sohbetleri|Tüm danışanlara veya bir gruba toplu mesajlar, zamanlanmış da olabilir|Fotoğraf, video, anket ve moderasyonlu topluluk|Hazır metinler, hoş geldin ve uzakta mesajları|Müsaitlik, online rezervasyon ve ICS dışa aktarma|Randevuları düzenleme ve erteleme – danışanlara otomatik bildirim|Uygulamada, e-postayla ve push ile bildirimler|Canlı sıralamalı takım meydan okumaları: adımlar, antrenmanlar, koşu kilometresi, aktif günler veya seriler, tek başına ya da takım halinde, şablonlar ve sıralamadan çıkma seçeneğiyle" },
-        business: { title: "İşletme", items: "Başvuru formları, potansiyel danışan süreci ve tavsiye kodları|Dijital onaylı koçluk paketleri ve sözleşmeler|Alacaklar, faturalar, iptal ve düzeltme belgeleri ve ödeme genel bakışı|Kendi koç web sitende „Hemen rezervasyon yap“: ödeme doğrudan kendi Stripe hesabına, danışan, sözleşme ve davet otomatik oluşur|Otomasyonlar, istatistikler ve raporlar|Ay veya mali yıl bazında fatura dışa aktarımı: mali müşavir için DATEV kayıt paketi (SKR03/SKR04) ve CSV listesi|Otomasyon olarak doğum günü ve yıl dönümü tebrikleri|Başarı hikâyeleri: danışanlar kendileri yazar ve onay verir, sen koç web siten için yayınlarsın" },
+        business: { title: "İşletme", items: "Başvuru formları, potansiyel danışan süreci ve tavsiye kodları|Koç web sitesi için potansiyel danışan testi: 6 soru, adaylar için anında plan önizlemesi ve doğrudan sürecine düşen ön elemeli adaylar (sıcak, ılık, soğuk)|Dijital onaylı koçluk paketleri ve sözleşmeler|Alacaklar, faturalar, iptal ve düzeltme belgeleri ve ödeme genel bakışı|Kendi koç web sitende „Hemen rezervasyon yap“: ödeme doğrudan kendi Stripe hesabına, danışan, sözleşme ve davet otomatik oluşur|Otomasyonlar, istatistikler ve raporlar|Ay veya mali yıl bazında fatura dışa aktarımı: mali müşavir için DATEV kayıt paketi (SKR03/SKR04) ve CSV listesi|Otomasyon olarak doğum günü ve yıl dönümü tebrikleri|Başarı hikâyeleri: danışanlar kendileri yazar ve onay verir, sen koç web siten için yayınlarsın" },
         team: { title: "Ekip ve platform", items: "Roller ve ayrıntılı yetkiler|Okundu onaylı belge kütüphanesi|Yüklenebilir web uygulaması olarak danışan uygulaması|Almanca, İngilizce ve Türkçe, metrik ve İngiliz birimleri|Ekran görüntüsü ve PDF ekli destek talepleri|Her öğe için kısa açıklamalı, gruplara ayrılmış düzenli menü" },
         selfTracking: { title: "Kendi takibini yapanlar için", items: "Antrenman, ölçümler, alışkanlıklar ve kardiyo – koç olmadan|Barkod tarayıcılı ve haftalık değerlendirmeli besin günlüğü (Plus ve üzeri)|Antrenmanda interval zamanlayıcı, plaka hesaplayıcı ve „Egzersizi değiştir“|Poz yardımlı ilerleme fotoğrafları, raporlar ve paylaşılabilir ilerleme kartları|Kayıt gerektirmeyen ücretsiz kalori ihtiyacı, makro ve vücut yağı hesaplayıcıları|Antrenman ve dinlenme günü hedefleri, uyarlanabilir kalori hedefi, oruç zamanlayıcısı ve takviye planı (Plus'tan itibaren)|Maratona kadar koşu planları, GPX içe aktarma ve harita|AMRAP ve EMOM ile devre antrenmanı: kendi devreni oluştur ve kaydet veya hazır devre şablonlarını hemen başlat|Yapay zekâ destekli menü tarayıcı: Restoran menüsünün fotoğrafını çek ve kalan makrolarına uygun yemeği bul (Plus ve üzeri)", finder: "Koç bul ve iletişime geç (Premium) – verilerin yalnızca onayınla taşınır", finderSoon: "„Koç bul“ (Premium), yeterli sayıda onaylı koç katıldığında açılır|Planından ya da günlüğünden meal prep miktarlı alışveriş listesi (Plus ile)" },
         privacy: { title: "Gizlilik ve güvenlik", items: "Veritabanı düzeyinde müşteri izolasyonu|Face ID veya parmak izi ile giriş (passkey)|İki adımlı giriş, gizli dosya depolama, kısa ömürlü indirme bağlantıları|Veri dışa aktarma ve silme talepleri|Ödeme servislerinde, e-posta konularında veya push bildirimlerinde sağlık verisi yok" },
@@ -2969,6 +2972,7 @@ export const tr: Messages = {
       menuScan: { title: "Menü tarayıcı", text: "Danışanlar restoranda menünün fotoğrafını çeker. Yapay zekâ besin değerlerini tahmin eder ve günün kalan makrolarına uyan yemekleri gösterir – tek dokunuşla günlüğe kaydedilir." },
       nutritionGoals: { title: "Uyarlanabilir beslenme hedefleri", text: "Antrenman ve dinlenme günleri için ayrı hedefler, alım ve kilo eğiliminden onayladığın haftalık kalori önerisi, ayrıca oruç zamanlayıcısı ve takviye planı." },
       booking: { title: "Paketleri doğrudan sat", text: "Koç web sitende „Hemen rezervasyon yap“: adaylar doğrudan sana öder, danışan, sözleşme ve hesap otomatik oluşur." },
+      leadQuiz: { title: "Web siten için potansiyel danışan testi", text: "Adaylar 6 soruyu yanıtlar ve plan önizlemesini hemen görür. Sen tüm yanıtlarla puanlanmış bir aday alırsın." },
       invoiceExport: { title: "İptal belgeleri ve DATEV dışa aktarımı", text: "İptal ve iadeler otomatik olarak kendi belgelerini oluşturur. Hepsi DATEV kayıt paketi ya da CSV listesi olarak – mali müşavir için hazır." },
       dictation: { title: "Geri bildirimi sesle yaz", text: "Check-in geri bildirimini yazmak yerine söyle. Kapatılabilir, istenirse yalnızca cihazda, ses kaydedilmez." },
       privacy: { title: "Tasarımdan gizlilik", text: "Veritabanı düzeyinde müşteri izolasyonu, yetki yönetimi, Face ID veya parmak izi ile giriş ve AB barındırmaya hazır mimari." },

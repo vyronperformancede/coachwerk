@@ -8,6 +8,7 @@ import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
+import { seedLeadQuiz } from "../help/lead-quiz-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
@@ -77,6 +78,14 @@ async function prepareChurnRadar(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   await seedChurnRadar(sb, { org: cfg.demoOrg, locale });
+}
+
+/** Lead-Quiz: Website veröffentlichen, Quiz an, Quiz-Interessenten neu (Texte in Aufnahmesprache), nur lokal. */
+async function prepareLeadQuiz(locale) {
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: org } = await sb.from("organizations").select("id").eq("slug", "demo-coaching").single();
+  await sb.from("leads").delete().eq("organization_id", org.id).eq("source", "quiz");
+  await seedLeadQuiz(sb, { org: org.id, locale });
 }
 
 /** Zyklusbasiertes Training: Zyklusdaten mit Anpassung für Jana (selbst) und Lena (Freigabe an den Demo-Coach), lokal. */
@@ -572,6 +581,28 @@ export const CLIPS = [
     { scrollTo: '[data-testid="site-stories"]', ms: 2600 }, { wait: 2200 },
     { go: "/app/automatisierungen" }, { wait: 400 },
     { scroll: 520, ms: 2200 }, { wait: 1500 },
+  ] },
+  // Lead-Quiz: Knopf auf der Coach-Website, 6 Fragen, Plan-Vorschau, Antworten senden, bewerteter Lead im CRM
+  { id: "coach-leadQuiz", feature: "leadQuiz", as: "coach", device: "desktop", start: "/coach/demo-coaching", prepare: prepareLeadQuiz, steps: [
+    { wait: 700 },
+    { tap: true, nav: true, from: "/coach/demo-coaching", target: '[data-testid="site-quiz-cta"]' }, { wait: 700 },
+    { tap: true, target: '[data-testid="quiz-start"]' }, { wait: 700 },
+    { tap: true, target: '[data-testid="quiz-goal-fat_loss"]' }, { wait: 600 },
+    { tap: true, target: '[data-testid="quiz-level-beginner"]' }, { wait: 600 },
+    { tap: true, target: '[data-testid="quiz-days-3"]' }, { wait: 600 },
+    { tap: true, target: '[data-testid="quiz-place-home"]' }, { wait: 600 },
+    { tap: true, target: '[data-testid="quiz-obstacle-motivation"]' }, { wait: 600 },
+    { tap: true, target: '[data-testid="quiz-start-now"]' }, { wait: 1600 },
+    { scroll: 380, ms: 2200 }, { wait: 1200 },
+    { scrollTo: "#anfrage", ms: 1600 },
+    { type: "Lea", target: 'input[name="firstName"]' },
+    { type: "lea@example.invalid", target: 'input[name="email"]' },
+    { tap: true, target: 'input[name="consent"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="quiz-submit"]' }, { wait: 1800 },
+    { go: "/app/interessenten" }, { wait: 1200 },
+    { tap: true, nav: true, from: "/app/interessenten", target: 'main a[href^="/app/interessenten/"]:has-text("Lea")' }, { wait: 1200 },
+    { tap: true, target: '[data-testid="lead-quiz-card"] details > summary' }, { wait: 700 },
+    { scroll: 420, ms: 2200 }, { wait: 1800 },
   ] },
   // Abbruch-Radar: Dashboard-Kachel, Gründe je Kunde, Nachrichtenvorschlag senden, Bewertung erklärt
   { id: "coach-churnRadar", feature: "churnRadar", as: "coach", device: "desktop", start: "/app", prepare: prepareChurnRadar, steps: [

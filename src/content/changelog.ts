@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "Lead-Quiz für deine Coach-Website", items: [
+    "Besucher deiner Website beantworten 6 kurze Fragen zu Ziel, Erfahrung, Trainingstagen, Ort, größter Hürde und Startzeitpunkt.",
+    "Sie sehen sofort eine Plan-Vorschau mit Beispielwoche, Trainingsaufbau, Ernährungsschwerpunkt und den ersten 4 Wochen.",
+    "Wer dir die Antworten schickt, landet als bewerteter Interessent (heiß, warm, kalt) mit allen Antworten bei „Interessenten“, und du bekommst einen Hinweis. Ohne KI, ohne Zusatzkosten, ab Professional.",
+  ] },
   { date: "2026-12-16", title: "Abbruch-Radar für Coaches", items: [
     "Das Abbruch-Radar unter „Kundenbindung“ zeigt früh, welche Kunden abspringen könnten: weniger in der App, ausgelassene Check-ins, weniger Training oder Ernährungseinträge, sinkende Stimmung, offene Zahlungen.",
     "Jede Einstufung nennt ihre Gründe. Dazu gibt es einen fertigen Nachrichtenvorschlag in der Sprache des Kunden, den du anpasst und direkt in den Chat sendest.",
@@ -159,6 +164,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "Lead quiz for your coach website", items: [
+    "Visitors to your website answer 6 quick questions about goal, experience, training days, location, biggest obstacle and start date.",
+    "They instantly see a plan preview with a sample week, training structure, nutrition focus and the first 4 weeks.",
+    "Anyone who sends you their answers appears as a rated lead (hot, warm, cold) with all answers under “Leads”, and you get a notification. No AI, no extra cost, from Professional.",
+  ] },
   { date: "2026-12-16", title: "Churn radar for coaches", items: [
     "The churn radar under “Retention” shows early which clients might drop out: less time in the app, skipped check-ins, less training or fewer food entries, falling mood, open payments.",
     "Every rating names its reasons. You also get a ready message suggestion in the client's language that you adjust and send straight to the chat.",
@@ -304,6 +314,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Koç web siten için potansiyel danışan testi", items: [
+    "Web siteni ziyaret edenler hedef, deneyim, antrenman günleri, yer, en büyük engel ve başlangıç zamanı hakkında 6 kısa soruyu yanıtlar.",
+    "Hemen örnek hafta, antrenman yapısı, beslenme odağı ve ilk 4 haftayı içeren bir plan önizlemesi görürler.",
+    "Yanıtlarını sana gönderenler tüm yanıtlarıyla puanlanmış aday (sıcak, ılık, soğuk) olarak „Potansiyel danışanlar“a düşer ve sana bildirim gelir. Yapay zeka yok, ek maliyet yok, Professional'dan itibaren.",
+  ] },
   { date: "2026-12-16", title: "Koçlar için bırakma radarı", items: [
     "„Bağlılık“ altındaki bırakma radarı hangi danışanların bırakabileceğini erkenden gösterir: uygulamada daha az zaman, atlanan check-in'ler, daha az antrenman veya beslenme kaydı, düşen ruh hali, açık ödemeler.",
     "Her değerlendirme nedenlerini gösterir. Ayrıca danışanın dilinde hazır bir mesaj önerisi alırsın; düzenleyip doğrudan sohbete gönderirsin.",

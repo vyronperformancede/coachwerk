@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] – Lead-Quiz für die Coach-Website (2026-12-16)
+
+### Neu
+- Lead-Quiz unter `/coach/<slug>/quiz`: 6 feste Fragen (Ziel, Erfahrung, Trainingstage, Ort, größte Hürde, Start), Antwort tippen = weiter, Fortschrittsbalken, Fokus auf neue Frage
+- Sofortige, regelbasierte Plan-Vorschau im Browser (`src/lib/lead-quiz.ts`): Trainingsaufbau (Ganzkörper, Ober/Unter, PPL), Beispielwoche Mo–So mit Ausdauer/Mobilität nach Ziel, Dauer, Schritte, Ausstattung, Ernährung, Hebel zur größten Hürde, erste 4 Wochen; keine KI, nichts gespeichert ohne Absenden
+- Absenden mit Name, E-Mail, optional Telefon/Nachricht, Datenschutz-Einwilligung, Honeypot und IP-Drosselung → Interessent (Quelle `quiz`), Systemaktivität, In-App-Hinweis an Inhaber und Team mit `leads.manage`
+- Lead-Bewertung heiß/warm/kalt (0–100 Punkte mit Gründen) wird aus den gespeicherten Antworten berechnet (nicht von außen setzbar); Badge in Pipeline und Liste, Quiz-Karte mit Antworten und gesehener Vorschau in der Interessentenakte
+- Einstellungen unter „Website“ (Schalter, Überschrift, Einleitung, Direktlink); Knopf „Kostenloses Plan-Quiz“ und Hinweis-Kasten auf der Coach-Website; öffentlich nur bei veröffentlichter Website und Tarif-Funktion `crm` (ab Professional)
+- Migration `20261216007200_lead_quiz`: Tabelle `lead_quizzes` (RLS, Demo-Schutz), RPCs `public_lead_quiz` und `submit_lead_quiz` (anon, feste Antwortschlüssel, Missbrauchsgrenzen); RLS- und Unit-Tests
+- Startseite, /funktionen, /preise (CRM-Zeile), Hilfe-Artikel „Lead-Quiz auf deiner Website“, Neuerungen, Funktionsvideo coach-leadQuiz de/en/tr
+
 ## [Unreleased] – Abbruch-Radar für Coaches (2026-12-16)
 
 ### Neu

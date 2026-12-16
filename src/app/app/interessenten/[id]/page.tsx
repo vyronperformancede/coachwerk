@@ -16,6 +16,8 @@ import {
   ConvertLeadButton, DeleteActivityButton, DeleteLeadButton, LeadActivityForm, LeadEmailComposer, LeadForm, LeadStatusSelect,
 } from "@/components/leads/lead-forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { buildQuizPreview, QUIZ_KEYS, quizAnswersFromLead, scoreQuizLead } from "@/lib/lead-quiz";
+import { QuizPreviewView } from "@/components/lead-quiz/quiz-preview";
 
 export const generateMetadata = () => pageMetadata("lead");
 
@@ -41,6 +43,9 @@ export default async function LeadPage({ params }: PageProps<"/app/interessenten
   const questions = ((lead.lead_forms?.questions ?? []) as unknown as LeadQuestion[]);
   const answers = (lead.answers ?? {}) as Record<string, unknown>;
   const answerKeys = Object.keys(answers);
+  const quiz = lead.source === "quiz" ? quizAnswersFromLead(answers) : null;
+  const quizMessage = typeof answers.message === "string" ? answers.message : "";
+  const quizScore = quiz ? scoreQuizLead(quiz, { phone: !!lead.phone, message: !!quizMessage }) : null;
   const labelOf = (k: string) => questions.find((q) => q.key === k)?.label ?? k;
   const teamName = (uid: string | null) => team.find((m) => m.id === uid)?.name;
 
@@ -51,7 +56,36 @@ export default async function LeadPage({ params }: PageProps<"/app/interessenten
         actions={<div className="w-56"><LeadStatusSelect id={lead.id} status={lead.status} /></div>} />
       <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-6">
-          <Card>
+          {quiz && quizScore && (
+            <Card data-testid="lead-quiz-card">
+              <CardHeader title={t("leadQuiz.lead.title")} description={lead.privacy_consent_at ? t("leads.detail.consent", { date: formatDateTime(lead.privacy_consent_at, locale, tz) }) : undefined}
+                action={<Badge tone={quizScore.tier === "hot" ? "danger" : quizScore.tier === "warm" ? "warning" : "neutral"}>{t(`leadQuiz.lead.tiers.${quizScore.tier}`)}</Badge>} />
+              <CardBody className="space-y-5">
+                <div className="space-y-1">
+                  <p className="text-sm font-medium">{t("leadQuiz.lead.score", { score: quizScore.score })}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {quizScore.reasons.map((r) => <li key={r.key} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-fg-2">{t(`leadQuiz.lead.reasons.${r.key}`)} (+{r.points})</li>)}
+                  </ul>
+                  <p className="text-xs text-fg-3">{t("leadQuiz.lead.scoreHint")}</p>
+                </div>
+                <dl className="grid gap-3 sm:grid-cols-2">
+                  {QUIZ_KEYS.map((k) => (
+                    <div key={k}>
+                      <dt className="text-xs text-fg-3">{t(`leadQuiz.questions.${k}`)}</dt>
+                      <dd className="text-sm">{t(`leadQuiz.options.${k}.${quiz[k]}` as MessageKey)}</dd>
+                    </div>
+                  ))}
+                  {quizMessage && <div className="sm:col-span-2"><dt className="text-xs text-fg-3">{t("leadQuiz.lead.message")}</dt><dd className="whitespace-pre-line text-sm">{quizMessage}</dd></div>}
+                </dl>
+                <details className="rounded-lg border border-line p-3">
+                  <summary className="cursor-pointer text-sm font-medium">{t("leadQuiz.lead.preview")}</summary>
+                  <div className="mt-4"><QuizPreviewView preview={buildQuizPreview(quiz)} t={t} locale={locale} compact /></div>
+                </details>
+              </CardBody>
+            </Card>
+          )}
+
+          {!quiz && <Card>
             <CardHeader title={t("leads.detail.answers")} description={[
               lead.lead_forms?.title ? t("leads.detail.form", { title: lead.lead_forms.title }) : null,
               lead.referral_codes?.code ? t("leads.detail.referral", { code: lead.referral_codes.code }) : null,
@@ -69,7 +103,7 @@ export default async function LeadPage({ params }: PageProps<"/app/interessenten
                 </dl>
               )}
             </CardBody>
-          </Card>
+          </Card>}
 
           <Card>
             <CardHeader title={t("leads.detail.activities")} />
@@ -88,6 +122,7 @@ export default async function LeadPage({ params }: PageProps<"/app/interessenten
                           </p>
                           <p className="mt-1 whitespace-pre-line text-sm">
                             {a.kind === "system" && (a.body === "form_submitted" || a.body === "converted") ? t(`leads.detail.system.${a.body}`)
+                              : a.kind === "system" && a.body === "quiz_submitted" ? t("leadQuiz.lead.submitted")
                               : a.kind === "status" ? (a.body ?? "").split(" → ").map((s) => t(`leads.statuses.${s}` as MessageKey)).join(" → ")
                               : a.body}
                           </p>

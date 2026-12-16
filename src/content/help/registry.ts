@@ -14,7 +14,7 @@ export const isHelpArea = (v: unknown): v is HelpArea => typeof v === "string" &
 export interface HelpShot {
   /** Wer ist angemeldet: Selbst-Tracker, betreute Kundin, Coach, Super-Admin oder niemand. */
   as: "self" | "client" | "coach" | "admin" | "guest";
-  /** Seite; Platzhalter {client}, {program}, {checkin}, {nutritionPlan} löst das Aufnahmeskript auf. */
+  /** Seite; Platzhalter {client}, {program}, {checkin}, {nutritionPlan}, {quizLead} löst das Aufnahmeskript auf. */
   path: string;
   device: "mobile" | "desktop";
   /** Optional: Element (CSS-Selektor), das vor der Aufnahme in die Bildmitte gescrollt wird; mit Präfix „click:“ wird es angeklickt. */
@@ -132,6 +132,7 @@ export const helpArticles = [
   { slug: "studio", area: "coach", group: "coach-business", shot: desktop("coach", "/app/studio"), appPaths: ["/app/studio"] },
   { slug: "statistiken-und-kundenbindung", area: "coach", group: "coach-business", shot: desktop("coach", "/app/statistiken"), appPaths: ["/app/statistiken"] },
   { slug: "website", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/website"), appPaths: ["/app/website"] },
+  { slug: "lead-quiz", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/interessenten/{quizLead}", "[data-testid=lead-quiz-card]") },
   { slug: "erfolgsgeschichten", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/website", "[data-testid=site-testimonials]") },
   { slug: "abbruch-radar", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kundenbindung", "click:[data-testid=radar-prepare]"), appPaths: ["/app/kundenbindung"] },
   { slug: "kunden-binden", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kunden/{client}", "[data-testid=daily-check-history]") },

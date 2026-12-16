@@ -7,7 +7,8 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Input, Textarea } from "@/components/ui/form";
 import { buttonClasses } from "@/components/ui/button";
-import { loadSite, loadSiteTestimonials } from "@/server/site";
+import { loadSite, loadSiteQuiz, loadSiteTestimonials } from "@/server/site";
+import { ListChecks } from "lucide-react";
 import { siteAssetUrl } from "@/lib/site";
 import type { MessageKey } from "@/i18n/translate";
 import { connectConfig } from "@/lib/stripe";
@@ -32,7 +33,7 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
   const { slug } = await params;
   const site = await loadSite(slug);
   if (!site) notFound();
-  const stories = await loadSiteTestimonials(slug);
+  const [stories, quiz] = await Promise.all([loadSiteTestimonials(slug), loadSiteQuiz(slug, site)]);
   const { t, locale } = await getT();
   const photo = siteAssetUrl(site.photo_path);
   const canBook = connectConfig().enabled && !site.draft;
@@ -51,7 +52,8 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
             </p>
           )}
           <div className="flex flex-wrap gap-3">
-            {site.forms[0] && <Link href={`/bewerbung/${slug}/${site.forms[0].slug}`} className={buttonClasses()}>{t("coachSite.apply")}</Link>}
+            {quiz && <Link href={`/coach/${slug}/quiz`} className={buttonClasses()} data-testid="site-quiz-cta">{t("leadQuiz.cta")}</Link>}
+            {site.forms[0] && <Link href={`/bewerbung/${slug}/${site.forms[0].slug}`} className={buttonClasses(quiz ? "secondary" : "primary")}>{t("coachSite.apply")}</Link>}
             {site.show_contact && <a href="#kontakt" className={buttonClasses("secondary")}>{t("coachSite.contact")}</a>}
           </div>
         </div>
@@ -69,6 +71,17 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
           {site.focus_areas.length > 0 && <div className="space-y-2"><h2 className="font-semibold">{t("website.focusAreas")}</h2>{list(site.focus_areas)}</div>}
           {site.qualifications.length > 0 && <div className="space-y-2"><h2 className="font-semibold">{t("website.qualifications")}</h2>{list(site.qualifications)}</div>}
           {site.languages.length > 0 && <div className="space-y-2"><h2 className="font-semibold">{t("website.languages")}</h2>{list(site.languages)}</div>}
+        </section>
+      )}
+
+      {quiz && (
+        <section aria-labelledby="quiz" className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-gold/40 bg-gold/5 p-5 sm:flex-row sm:items-center">
+          <ListChecks className="size-8 shrink-0 text-gold" aria-hidden />
+          <div className="min-w-0 flex-1 space-y-1">
+            <h2 id="quiz" className="text-lg font-semibold">{quiz.headline || t("leadQuiz.defaultHeadline")}</h2>
+            <p className="text-sm text-fg-2">{t("leadQuiz.ctaText")}</p>
+          </div>
+          <Link href={`/coach/${slug}/quiz`} className={buttonClasses()}>{t("leadQuiz.start")}</Link>
         </section>
       )}
 
