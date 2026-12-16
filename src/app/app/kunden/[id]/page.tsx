@@ -37,6 +37,8 @@ import { ClientSocialPostPanel } from "@/components/social-post/client-social-pa
 import { pageMetadata } from "@/lib/page-meta";
 import { AvatarEditor } from "@/components/clients/avatar-editor";
 import { signAvatar } from "@/server/avatars";
+import { aiPlanStatus } from "@/server/ai-plan";
+import { Sparkles } from "lucide-react";
 
 export const generateMetadata = () => pageMetadata("client");
 
@@ -82,6 +84,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
   const avatarSrc = await signAvatar(client.avatar_file_id);
   const orgTz = await loadOrgTz(membership.organizationId);
   const { count: healthShares } = await supabase.from("health_shares").select("id", { count: "exact", head: true }).eq("client_id", client.id);
+  const aiPlan = permissions.has("training.manage") || permissions.has("nutrition.manage") ? await aiPlanStatus(client.id) : "off";
   return (
     <div className="space-y-6">
       {created && <Alert tone="success">{t("clients.created")}</Alert>}
@@ -108,6 +111,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
             <Button type="submit" variant="secondary">{t("messages.openChat")}</Button>
           </form>
         )}
+        {aiPlan !== "off" && aiPlan !== "trial" && <ButtonLink href={`/app/kunden/${client.id}/ki-plan`} variant="secondary"><Sparkles className="size-4" aria-hidden />{t("aiPlan.open")}</ButtonLink>}
         {permissions.has("calendar.manage") && <ButtonLink href={`/app/kalender/neu?kunde=${client.id}`} variant="secondary">{t("calendar.newAppointment")}</ButtonLink>}
         {permissions.has("progress.view") && <ButtonLink href={`/app/kunden/${client.id}/fortschritt`} variant="secondary">{t("progress.open")}</ButtonLink>}
         {permissions.has("progress.view") && features.has("reports") && <ButtonLink href={`/app/kunden/${client.id}/bericht`} variant="secondary">{t("reports.client.link")}</ButtonLink>}

@@ -17,6 +17,7 @@ import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
 import { trDemo } from "./demo/tr";
 import { trChurnRadar } from "./churn-radar/tr";
+import { trAiPlan } from "./ai-plan/tr";
 import { trFormCheck } from "./formcheck/tr";
 import { trSocialPost } from "./social-post/tr";
 import { trChatReply } from "./chat-reply/tr";
@@ -44,6 +45,7 @@ export const tr: Messages = {
   nutriGoals: trNutriGoals,
   demo: trDemo,
   churnRadar: trChurnRadar,
+  aiPlan: trAiPlan,
   formCheck: trFormCheck,
   socialPost: trSocialPost,
   chatReply: trChatReply,
@@ -386,7 +388,7 @@ export const tr: Messages = {
       withdraw: "Geri çek",
       required: "Hizmeti kullanmak için gerekli – sonlandırmak için hesabının silinmesini talep et",
       draft: "Taslak – hukuki inceleme gerekli",
-      kind: { terms: "Kullanım koşulları", consumer_terms: "Bireysel kullanım koşulları", privacy: "Gizlilik politikası", health_data: "Sağlık verilerinin işlenmesi", progress_photos: "İlerleme fotoğrafları", marketing_photos: "Fotoğrafların pazarlamada kullanımı", ai_processing: "Yapay zekâ ile işleme", ai_lab_import: "Laboratuvar raporlarının yapay zekâ ile okunması", ai_menu_scan: "Menü tarayıcı (yapay zekâ)", vialwerk_link: "Vialwerk bağlantısı", other: "Diğer onay" },
+      kind: { terms: "Kullanım koşulları", consumer_terms: "Bireysel kullanım koşulları", privacy: "Gizlilik politikası", health_data: "Sağlık verilerinin işlenmesi", progress_photos: "İlerleme fotoğrafları", marketing_photos: "Fotoğrafların pazarlamada kullanımı", ai_processing: "Yapay zekâ ile işleme", ai_lab_import: "Laboratuvar raporlarının yapay zekâ ile okunması", ai_menu_scan: "Menü tarayıcı (yapay zekâ)", ai_plan_draft: "Anamnezden yapay zekâ plan taslağı", vialwerk_link: "Vialwerk bağlantısı", other: "Diğer onay" },
     },
     fullName: "Ad", orgName: "İşletme adı", legalName: "Resmî unvan", address: "Sokak ve numara", postalCode: "Posta kodu",
     city: "Şehir", vatId: "KDV numarası", accentColor: "Vurgu rengi (beyaz etiket)",
@@ -1817,6 +1819,7 @@ export const tr: Messages = {
       ai_chat_reply: "Sohbette senin tarzında YZ yanıt önerileri",
       menu_ai: "Yapay zekâ destekli menü tarayıcı (makrolarına uygun yemekler)",
       ai_assistant: "Check-in'ler için yapay zekâ asistanı (taslaklar)",
+      ai_plan_draft: "Anamnezden yapay zekâ plan taslağı (antrenman ve beslenme)",
     },
     banner: {
       trial: "Deneme süren {date} tarihinde bitiyor.",
@@ -2645,7 +2648,7 @@ export const tr: Messages = {
       intro: "Koçluk yazılımının ve danışan uygulamasının tüm özellikleri bir bakışta. Burada anlatılan her modül kullanımda; henüz geliştirilmekte olanları açıkça belirtiyoruz.",
       groups: {
         clients: { title: "Danışanlar ve CRM", items: "Profil fotoğrafı, durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler|Danışanlar, planlar, egzersizler, tarifler ve mesajlar genelinde arama (Ctrl + K)|İlk girişte kısa tanıtım turu|Bırakma radarı: etkinlik, check-in, antrenman, ruh hali ve ödemelerden bırakma riski olan danışanları fark eder ve uygun bir mesaj önerir" },
-        training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 12 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi|Her egzersize, kütüphane egzersizleri dahil, kendi teknik videonu yükle|Danışanların değiştirirken ilk gördüğü alternatifleri egzersiz başına belirle|Devreler: klasik devre, AMRAP (mümkün olduğunca çok tur) ve EMOM (her dakika bir egzersiz); tur, dinlenme ve süre hedefleriyle" },
+        training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 12 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi|Her egzersize, kütüphane egzersizleri dahil, kendi teknik videonu yükle|Danışanların değiştirirken ilk gördüğü alternatifleri egzersiz başına belirle|Devreler: klasik devre, AMRAP (mümkün olduğunca çok tur) ve EMOM (her dakika bir egzersiz); tur, dinlenme ve süre hedefleriyle|Anamnezden yapay zekâ plan taslağı: yapay zekâ anket, hedefler ve sakatlıklardan eksiksiz bir antrenman ve beslenme planı taslağı hazırlar, sen kontrol eder ve taslak olarak aktarırsın (isteğe bağlı, tarife göre)" },
         tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Devam eden antrenmana egzersiz ekle veya çıkar|Sonradan senkronizasyonla çevrimdışı kayıt – başlatılan antrenmana her zaman devam edilebilir|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok|Koç önerileri ve benzer egzersizlerle egzersiz değiştirme|Koçun teknik videosu doğrudan egzersizin yanında|Sesli sinyalli interval zamanlayıcı (EMOM, AMRAP, Tabata, özel aralıklar)|Plaka hesaplayıcı: barın her iki tarafına hangi plakalar|Koşu: 5 km'den maratona planlar, tempo, kişisel rekorlar, yarış tahmini ve haritalı GPX içe aktarma|Yönlendirmeli devre akışı: 3 turdan 1. tur büyük gösterilir, sıradaki egzersize otomatik geçiş, sesli sinyal ve titreşimli dinlenmeler, tur süreleriyle sonuç|Kamerayla yapay zekâ form kontrolü: squat, şınav, lunge, omuz press, biceps curl ve kalça kaldırmada tekrarları sayar ve teknik ipuçları verir (ör. derinlik, dizler, kalça) – kamera görüntüsü cihazda kalır" },
         nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Şablon kütüphanesinden 4 hazır beslenme planı (ör. yağ kaybı, kas gelişimi, vejetaryen)|Hafta şeridi, kalori halkası, tek dokunuşla ekleme ve „1 yemek kaşığı“ ya da „1 dilim“ gibi porsiyonlarla besin günlüğü|Yazarken temel besin veritabanı (Alman BLS 4.0) ve Almanya ile Türkiye’den yaklaşık 240.000 markalı ürün|iPhone’da da çalışan barkod tarayıcı|Ortalama, makro dağılımı, lif, şeker, tuz ve su içeren haftalık değerlendirme|Besin değeri hesaplamalı kendi besinlerin ve tariflerin|Kalori ve kilo gösterimi danışanlar için kapatılabilir|Besin günlüğü ve su|Plandan alışveriş listesi: market reyonlarına göre sıralı, dönem ve kişi sayısı seçilebilir, markette işaretle, çevrimdışı da|Meal prep miktarları: kap başına ve toplamda ne hazırlanacağı|Öğün fotoğrafları: Danışanlar tabaklarını fotoğraflar, sen doğrudan fotoğrafa yorum yaparsın|Beslenme planı olmadan da antrenman ve dinlenme günleri için ayrı hedefler (karbonhidrat döngüsü)|Uyarlanabilir kalori hedefi: alım ve kilo eğiliminden haftalık öneri – bir şey değişmeden önce sen onaylarsın|Geçmişli aralıklı oruç zamanlayıcısı ve işaretlenebilir takviye planı, alım düzeni koç tarafından görülebilir|Yapay zekâ destekli menü tarayıcı: Danışanlar restoranda menünün fotoğrafını çeker ve hangi yemeğin kalan makrolarına uyduğunu görür" },
         checkins: { title: "Check-in'ler", items: "Ölçekler, sorular, fotoğraflar ve eklerle özel formlar|Sabit aralıklar, hatırlatmalar ve gecikme bildirimleri|Önceki check-in'lerle karşılaştırma|Yazılı, sesli ve video geri bildirim|Yapay zekâ asistanı geri bildirim taslağı yazar, sen kontrol edip gönderirsin (Business, yalnızca danışanın onayıyla)|Geri bildirimi yazmak yerine sesle gir – kapatılabilir, istenirse yalnızca cihazda" },
@@ -2986,6 +2989,7 @@ export const tr: Messages = {
       challenges: { title: "Canlı sıralamalı takım meydan okumaları", text: "Adımlar, antrenmanlar, koşu kilometresi veya seriler: Danışanlar tek başına veya takım halinde yarışır. Sıralama canlı güncellenir, isteyen kendini diğerlerinden gizler." },
       loyalty: { title: "Danışan bağlılığı", text: "Web siten için başarı hikâyeleri, otomatik doğum günü ve yıl dönümü tebrikleri ve danışanlarının günlük durumu tek bakışta." },
       socialPost: { title: "Instagram için başarı hikâyeleri", text: "Danışanının onayıyla önce/sonra fotoğrafları, kilo eğrisi ve kişisel rekorlar kendi markanla hazır bir gönderi, hikâye veya reel olur. Neyin gösterileceğine danışan karar verir." },
+      aiPlan: { title: "Anamnezden yapay zekâ plan taslağı", text: "Tek tıkla yapay zekâ anket, hedefler ve sakatlıklardan eksiksiz bir antrenman ve beslenme planı taslağı hazırlar. Sen kontrol eder, uyarlar ve yayınlarsın." },
       appBranding: { title: "Kendi danışan uygulaman", text: "Logon, rengin, uygulama adın ve danışanlarının ana ekranında simgen. İstersen kendi alan adında. Business tarifesinde." },
       churnRadar: { title: "Bırakma radarı", text: "Hangi danışanların bırakabileceğini erkenden fark eder: daha az giriş, atlanan check-in'ler, düşen ruh hali. Nedenleri ve hazır bir mesaj önerisiyle." },
       chatReply: { title: "Senin tarzında YZ yanıtları", text: "YZ önceki mesajlarından üslubunu öğrenir ve sohbette üç uygun yanıt önerir. Sen seçer, düzenler ve kendin gönderirsin – hiçbir şey otomatik gitmez." },
@@ -3029,6 +3033,7 @@ export const tr: Messages = {
   pageTitles: {
     appBranding: "Danışan uygulaması markası",
     formCheck: "Yapay zekâ form kontrolü",
+    aiPlan: "Yapay zekâ plan taslağı",
     intervalTimer: "Interval zamanlayıcı",
     broadcasts: "Toplu mesajlar",
     mealPhotos: "Öğün fotoğrafları",

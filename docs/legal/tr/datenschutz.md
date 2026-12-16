@@ -78,6 +78,14 @@ Bir öneri için seninle koçun arasındaki son metin mesajlarını (en fazla 20
 
 Önerileri yalnızca koçun görür; biz bunları saklamayız. Koçun önerileri kendisi kontrol eder ve düzenler; yalnızca onun gönderdiği gönderilir. Otomatik karar verme yoktur (GDPR Md. 22). Kullanımdan koçun sorumludur; verileri onun adına işleriz (bkz. 2. bölüm). Rızanı istediğin zaman ayarlarında „Onaylar“ bölümünden ileriye dönük olarak geri alabilirsin.
 
+## 6f. Anamnez formundan yapay zekâ ile plan taslağı
+
+Koçlar, anamnez formundan senin için bir antrenman ve beslenme planı taslağı oluşturtabilir. Bu işlev varsayılan olarak kapalıdır, yalnızca belirli tarifelere dahildir ve yalnızca koçun bunu çalışma alanı için etkinleştirmişse ve sen ayarlarında „Rızalar“ bölümünde açık rıza vermişsen kullanılır (GDPR Md. 6 f. 1 b. a ve Md. 9 f. 2 b. a).
+
+Bir taslak için anamnez formundaki yanıtlarını (ör. hedefler, antrenman deneyimi, şikâyetler, yaralanmalar, alerjiler, beslenme alışkanlıkları), yaşını, boyunu ve son kilonu ve koçunun belirlediği koşulları (ör. antrenman günleri, kalori hedefi) Anthropic'e (Anthropic Ireland, Limited, İrlanda, Anthropic PBC, ABD ile birlikte) iletiriz. Adları, e-posta adreslerini, telefon numaralarını ve bağlantıları önceden yer tutucularla değiştiririz; ilaç ve madde kullanımına ilişkin bilgiler, fotoğraflar ve dosyalar iletilmez. İşleme ABD'de gerçekleşebilir (bkz. 12. bölüm). Anthropic verileri modellerini eğitmek için kullanmaz ve kendi açıklamasına göre girdileri ve çıktıları genellikle 30 gün içinde siler.
+
+Taslak yalnızca koçun tarafından görülebilir ve koçun onu devralmadıkça saklanmaz. Koçun, sana bir plan atamadan önce taslağı kendisi kontrol eder ve düzenler; otomatik karar verilmez (GDPR Md. 22). Bunun dışında yalnızca kullanım kotasına uymak için kullanım zamanını saklarız. Sorumlu koçundur; verileri onun adına işleriz (bkz. bölüm 2). Rızanı istediğin zaman ayarlardan ileriye dönük olarak geri alabilirsin; bundan sonra Anthropic'e başka veri iletilmez.
+
 ## 7. Abonelik ve ödemeler
 Koçlar ve kendi kendini takip edenler aboneliklerini ödeme hizmeti Stripe üzerinden öder. Ödeme verilerini (ör. kart numarası) doğrudan Stripe'a girersin; biz bunları almayız. Stripe'a yalnızca kuruluş adını, fatura bilgilerini ve hesap sahibinin e-posta adresini iletiriz ve Stripe'tan ödeme ve abonelik durumunu ve faturaları alırız. Kendi kendini takip eden olarak bir koç tarafından devralınırsan aboneliğini Stripe'ta duraklatır ve koçluktan sonra devam ettiririz; bu sırada yalnızca abonelik kimlikleri ve tutarlar işlenir, sağlık veya antrenman verileri işlenmez. Hukuki dayanaklar GDPR Md. 6 f. 1 b. b ve c'dir. Fatura ve muhasebe belgelerini yasal sürelere göre (AO § 147, HGB § 257: on yıla kadar) saklarız.
 
@@ -116,7 +124,7 @@ Veri işleme sözleşmeleri yaptığımız aşağıdaki hizmet sağlayıcıları
 - Vercel Inc. (ABD) – web sitesinin ve uygulamanın barındırılması, Frankfurt am Main'da sunucu işlevleri (fra1 bölgesi), statik içerikler için dünya çapında dağıtım ağı.
 - Stripe Payments Europe Ltd. (İrlanda), Stripe Inc. (ABD) ile birlikte – ödeme işlemleri ve faturalar.
 - Alfahosting GmbH (Halle (Saale), Almanya) – sistem e-postalarının gönderilmesi.
-- Anthropic Ireland, Limited (İrlanda), Anthropic PBC (ABD) ile birlikte – yapay zekâ asistanı tarafından önerilerin hazırlanması; yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6a. bölüm); sohbette yanıt önerileri, yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6e. bölüm); ayrıca menü tarayıcı için menü fotoğraflarının değerlendirilmesi, yalnızca rızanla (bkz. 6b. bölüm); laboratuvar raporlarının okunması, yalnızca rızanla (bkz. 6d. bölüm). İşleme ABD'de gerçekleşebilir.
+- Anthropic Ireland, Limited (İrlanda), Anthropic PBC (ABD) ile birlikte – yapay zekâ asistanı tarafından önerilerin hazırlanması; yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6a. bölüm); sohbette yanıt önerileri, yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6e. bölüm); anamnez formundan plan taslaklarının oluşturulması, yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6f. bölüm); ayrıca menü tarayıcı için menü fotoğraflarının değerlendirilmesi, yalnızca rızanla (bkz. 6b. bölüm); laboratuvar raporlarının okunması, yalnızca rızanla (bkz. 6d. bölüm). İşleme ABD'de gerçekleşebilir.
 
 Merkezi ABD'de bulunan sağlayıcılarda ABD'den erişim olasılığı dışlanamaz. ABD'ye aktarımlar, sağlayıcı bu çerçeve kapsamında sertifikalı olduğu ölçüde AB Komisyonu'nun AB-ABD Veri Gizliliği Çerçevesi'ne ilişkin yeterlilik kararına, aksi halde AB Komisyonu'nun standart sözleşme hükümlerine (GDPR Md. 46 f. 2 b. c) dayanır. Diğer üçüncü kişilere aktarım yalnızca yasal olarak yükümlü olduğumuzda yapılır.
 
