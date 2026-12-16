@@ -23,6 +23,7 @@ import { seedLeadQuiz } from "./lead-quiz-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
+import { prepareChatReply } from "./chat-reply-demo.mjs";
 import { clearAppBranding, seedAppBranding } from "./app-branding-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -84,7 +85,9 @@ for (const [c, share] of [[jana, false], [lena, true]]) {
 // Team-Challenge mit zwei Teams und Schritten der letzten Tage
 const teamChallenge = await seedTeamChallenge(admin, { org: demoOrg, coachUserId });
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
-const fill = (p) => p.replace("{quizLead}", quizLead).replace("{teamChallenge}", teamChallenge).replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+// KI-Antwortvorschläge: Lenas Chat (Freischaltung + Nachrichten je Aufnahmesprache, siehe unten)
+const chatLena = await prepareChatReply(admin, { org: demoOrg });
+const fill = (p) => p.replace("{chatLena}", chatLena).replace("{quizLead}", quizLead).replace("{teamChallenge}", teamChallenge).replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -153,6 +156,8 @@ if (!pdfOnly) {
       await localizeShopping(admin, { org: demoOrg, clientId: lena.id, locale });
       // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
       if (list.some((a) => a.shot.focus === "scan:menu")) await prepareMenuScan(admin, { email: cfg.self.email, demoOrg, locale });
+      // KI-Antwortvorschläge: Lenas Chat in der Aufnahmesprache (Vorschläge vom lokalen KI-Ersatz)
+      if (list.some((a) => a.shot.path.includes("{chatLena}"))) await prepareChatReply(admin, { org: demoOrg, locale });
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)

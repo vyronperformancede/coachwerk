@@ -21,6 +21,7 @@ import { deDemo } from "./demo/de";
 import { deChurnRadar } from "./churn-radar/de";
 import { deLeadQuiz } from "./lead-quiz/de";
 import { deFormCheck } from "./formcheck/de";
+import { deChatReply } from "./chat-reply/de";
 import { deAppBranding } from "./app-branding/de";
 
 export const de = {
@@ -43,6 +44,7 @@ export const de = {
   churnRadar: deChurnRadar,
   leadQuiz: deLeadQuiz,
   formCheck: deFormCheck,
+  chatReply: deChatReply,
   appBranding: deAppBranding,
     common: {
     pagination: "Seitennavigation",
@@ -2254,6 +2256,7 @@ export const de = {
       lab_values: "Laborwerte-Dokumentation (optional, nach Prüfung)",
       cycle_tracking: "Zyklus-Tracker mit zyklusbasiertem Training und Kalorienziel (freiwillig)",
       lab_ai: "Laborbefunde per KI auslesen (optional, nach Prüfung)",
+      ai_chat_reply: "KI-Antwortvorschläge im Chat in deinem Stil",
       menu_ai: "Speisekarten-Scanner mit KI (passende Gerichte zu deinen Makros)",
       ai_assistant: "KI-Assistent für Check-ins (Entwürfe)",
     },
@@ -3096,6 +3099,7 @@ export const de = {
         privacy: { title: "Datenschutz und Sicherheit", items: "Mandantentrennung auf Datenbankebene|Anmeldung mit Face ID oder Fingerabdruck (Passkeys)|Zwei-Faktor-Anmeldung, private Dateiablage, kurze Download-Links|Datenexport und Löschanträge|Keine Gesundheitsdaten in Zahlungsdiensten, E-Mail-Betreffs oder Push-Nachrichten" },
       },
       inProgress: "In Arbeit: Online-Zahlung über das eigene Stripe-Konto des Coaches für Pakete und bezahlte Termine (nach rechtlicher Prüfung), Kalender-Synchronisierung mit Google und Outlook.",
+      chatReplyItem: "KI-Antwortvorschläge im Chat in deinem eigenen Stil: drei Vorschläge, gelernt aus deinen Nachrichten und Textbausteinen, gesendet wird nur per Klick (mit Einwilligung des Kunden)",
       cycleItem: "Zyklusbasiertes Training: Kundinnen lassen Intensität und Kalorien freiwillig an ihre Zyklusphase anpassen, Coaches sehen die Phase nur mit Freigabe",
       cycleItemSelf: "Zyklusbasiertes Training: Phase, Trainingsvorschlag und Kalorienzuschlag in der Lutealphase (freiwillig, privat)",
     },
@@ -3427,6 +3431,7 @@ export const de = {
       loyalty: { title: "Kunden binden", text: "Erfolgsgeschichten für deine Website, Geburtstags- und Jubiläumsgrüße automatisch und die tägliche Tagesform deiner Kunden auf einen Blick." },
       appBranding: { title: "Deine eigene Kunden-App", text: "Dein Logo, deine Farbe, dein App-Name und dein Icon auf dem Startbildschirm deiner Kunden. Auf Wunsch unter deiner eigenen Domain. Im Business-Tarif." },
       churnRadar: { title: "Abbruch-Radar", text: "Erkennt früh, welche Kunden abspringen könnten: weniger Logins, ausgelassene Check-ins, sinkende Stimmung. Mit Gründen und einem fertigen Nachrichtenvorschlag." },
+      chatReply: { title: "KI-Antworten in deinem Stil", text: "Die KI lernt deinen Ton aus deinen bisherigen Nachrichten und schlägt im Chat drei passende Antworten vor. Du wählst, passt an und sendest selbst – nichts geht automatisch raus." },
       menu: { title: "Übersichtliches Menü mit Erklärungen", text: "Die wichtigsten Punkte immer oben, der Rest in aufklappbaren Gruppen. Ein „?“ neben jedem Punkt erklärt kurz, wofür er da ist." },
     },
     featuresPaths: { label: "Funktionen für", coach: "Für Coaches", selbst: "Für Selbst-Tracker" },

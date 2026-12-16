@@ -10,10 +10,15 @@ import type { Locale } from "@/i18n/config";
 export interface Release {
   date: string; title: string; items: string[];
   /** Nur zeigen, wenn das Modul global freigeschaltet ist (z. B. Zyklus nach Rechtsprüfung). */
-  requires?: "cycle";
+  requires?: "cycle" | "chatReply";
 }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "KI-Antworten im Chat in deinem Stil", requires: "chatReply", items: [
+    "Im Chat mit einem Kunden schlägt dir die KI auf Knopfdruck drei Antworten vor: kurz, ausführlich oder mit Rückfrage.",
+    "Sie schreibt in deinem Ton. Dafür lernt sie aus deinen Textbausteinen, deinen eigenen Stil-Hinweisen und deinen bisherigen Nachrichten.",
+    "Du übernimmst einen Vorschlag ins Eingabefeld, passt ihn an und sendest selbst. Nichts geht automatisch raus, und jeder Kunde willigt vorher selbst ein.",
+  ] },
   { date: "2026-12-16", title: "Lead-Quiz für deine Coach-Website", items: [
     "Besucher deiner Website beantworten 6 kurze Fragen zu Ziel, Erfahrung, Trainingstagen, Ort, größter Hürde und Startzeitpunkt.",
     "Sie sehen sofort eine Plan-Vorschau mit Beispielwoche, Trainingsaufbau, Ernährungsschwerpunkt und den ersten 4 Wochen.",
@@ -169,6 +174,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "AI chat replies in your style", requires: "chatReply", items: [
+    "In a chat with a client, the AI suggests three replies at the push of a button: short, detailed or with a follow-up question.",
+    "It writes in your tone, learning from your snippets, your own style notes and your previous messages.",
+    "You move a suggestion into the input field, adjust it and send it yourself. Nothing goes out automatically, and every client consents beforehand.",
+  ] },
   { date: "2026-12-16", title: "Lead quiz for your coach website", items: [
     "Visitors to your website answer 6 quick questions about goal, experience, training days, location, biggest obstacle and start date.",
     "They instantly see a plan preview with a sample week, training structure, nutrition focus and the first 4 weeks.",
@@ -324,6 +334,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Sohbette senin tarzında YZ yanıtları", requires: "chatReply", items: [
+    "Bir danışanla sohbette YZ tek tıkla üç yanıt önerir: kısa, ayrıntılı veya soru içeren.",
+    "Senin üslubunla yazar; bunun için hazır metinlerinden, üslup notlarından ve önceki mesajlarından öğrenir.",
+    "Bir öneriyi giriş alanına alır, düzenler ve kendin gönderirsin. Hiçbir şey otomatik gitmez ve her danışan önceden kendisi onay verir.",
+  ] },
   { date: "2026-12-16", title: "Koç web siten için potansiyel danışan testi", items: [
     "Web siteni ziyaret edenler hedef, deneyim, antrenman günleri, yer, en büyük engel ve başlangıç zamanı hakkında 6 kısa soruyu yanıtlar.",
     "Hemen örnek hafta, antrenman yapısı, beslenme odağı ve ilk 4 haftayı içeren bir plan önizlemesi görürler.",
