@@ -411,6 +411,25 @@ export const helpTr: HelpTexts = {
         "Özellik Plus aboneliğinden itibaren dahildir. Koçu olan danışanlar, koçlarının tarifesi içeriyorsa kullanabilir.",
       ],
     },
+    "kuehlschrank-rezept": {
+      title: "Buzdolabı tarifi",
+      summary: "Buzdolabının fotoğrafını çek ve bugün kalan makrolarına uyan tarifler al.",
+      steps: [
+        "„Beslenme“yi aç. Bugün için en üstte „Bugün ne pişirsem? Buzdolabını çek“ kartını görürsün. Ona dokun.",
+        "İlk seferde, fotoğrafların günün kalan değerleriyle birlikte yapay zekâ hizmetine iletilmesine bir kez onay verirsin.",
+        "„Fotoğraf çek“ veya „Fotoğraflardan seç“e dokun. En fazla üç fotoğraf ekleyebilirsin, örneğin buzdolabı, dondurucu ve kiler. „Ayrıca elimde olanlar“ alanına fotoğrafta olmayan malzemeleri yazabilirsin.",
+        "İstersen „Vejetaryen“ veya „Yüksek protein“ gibi tercihleri, ne kadar vaktin olduğunu ve bugün sonra bir şey daha yiyip yemeyeceğini seç.",
+        "„Tarif öner“e dokun. Yaklaşık 15 ila 40 saniye sonra tahmini kalori ve makrolar, malzemeler ve hazırlanışıyla tek porsiyonluk üç tarif görürsün. En uygun olanı en üsttedir.",
+        "„Tanınan malzemeler“ altında yanlış veya bitmiş olan her şeye dokun, gerekirse bir şey ekle ve yeni fotoğraf çekmeden „Bu seçimle yeniden öner“ ile yeni tarifler al.",
+        "Öğünü seç ve pişirdiğin tarifte „Kaydet“e dokun. Tarif günlüğünde hızlı kayıt olarak görünür.",
+      ],
+      tips: [
+        "Tarifler ve besin değerleri tahmindir. Malzemelerin tazeliğini ve intoleransları kendin kontrol et.",
+        "Fotoğraflar ve sonuçlar saklanmaz. Yalnızca fotoğraflar veya malzeme listesi, kalan günlük değerlerin ve tercihlerin iletilir, adın iletilmez.",
+        "„Yeniden öner“ dahil her öneri aylık hakkından düşer. Kalan sayı düğmenin altında yazar. Onayını Ayarlar → Onaylar altından geri alırsın.",
+        "Özellik Plus aboneliğinden itibaren dahildir. Koçu olan danışanlar, koçlarının tarifesi içeriyorsa kullanabilir.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Öğün fotoğrafları",
       summary: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Koçla çalışan danışanlar koçlarından yorum alır.",
@@ -1119,6 +1138,21 @@ export const helpTr: HelpTexts = {
         "Fotoğraflar ve yapay zekâ sonuçları saklanmaz. Yalnızca danışanın kaydettiğini görürsün.",
         "Her danışanın aylık bir tarama sınırı vardır. Taramalar check-in asistanının yapay zekâ kotasına sayılmaz.",
         "Değerler tahmindir. Kesin değerler için danışan her zamanki gibi tek tek besinleri kaydeder.",
+      ],
+    },
+    "kuehlschrank-rezept-kunden": {
+      title: "Danışanlar için buzdolabı tarifi",
+      summary: "Danışanların buzdolabının fotoğrafını çeker ve kalan makrolarına uyan tarifler alır.",
+      steps: [
+        "Buzdolabı tarifi tarifene dahilse danışanların bugün için beslenme günlüğünde „Bugün ne pişirsem? Buzdolabını çek“ kartını görür.",
+        "Danışan ilk seferde kendisi onay verir, buzdolabının veya kilerin fotoğrafını çeker ve „Vejetaryen“ gibi tercihleri ya da mevcut süreyi seçer.",
+        "Temel, beslenme planındaki günlük hedefler veya danışanın kendi hedefleridir; o güne kadar yenenler düşülür.",
+        "Danışan pişirdiği tarifi tek dokunuşla hızlı kayıt olarak ekler. Bunu beslenme kaydında diğer kayıtlar gibi görürsün.",
+      ],
+      tips: [
+        "Fotoğraflar ve yapay zekâ sonuçları saklanmaz. Yalnızca danışanın kaydettiğini görürsün.",
+        "Her danışanın aylık bir öneri sınırı vardır. Bu, check-in asistanının yapay zekâ kotasından düşmez.",
+        "Tarifler tahmini besin değerleri olan önerilerdir ve beslenme planının yerini tutmaz.",
       ],
     },
     "mahlzeitenfotos-kommentieren": {

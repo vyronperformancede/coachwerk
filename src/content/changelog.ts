@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Kühlschrank-Rezept", items: [
+    "Kühlschrank oder Vorrat fotografieren: Die KI erkennt, was da ist, und schlägt drei Rezepte für eine Portion vor.",
+    "Die Rezepte passen zu deinen restlichen Werten von heute, mit Zutaten, Zubereitung und geschätzten Makros. Das passendste steht oben.",
+    "Wünsche wie vegetarisch oder viel Eiweiß und die verfügbare Zeit berücksichtigen; falsch erkannte Zutaten abwählen und neu vorschlagen lassen.",
+    "Das gekochte Rezept mit einem Tipp ins Tagebuch eintragen. Fotos und Ergebnisse werden nicht gespeichert, dein Name wird nicht übertragen.",
+  ] },
   { date: "2026-12-16", title: "Umsatz-Cockpit mit Prognose", items: [
     "Neu unter „Auswertung“: Umsatz diesen Monat, was bis Monatsende noch kommt, dein wiederkehrender Umsatz und eine Prognose für die nächsten 3 Monate.",
     "Die Prognose rechnet aus deinen Verträgen und trennt „sicher“ (Mindestlaufzeit, Kündigungsfrist) von „wahrscheinlich“. Kunden mit hohem Abbruchrisiko sind als gefährdet markiert.",
@@ -190,6 +196,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Fridge recipe", items: [
+    "Photograph your fridge or pantry: the AI recognises what you have and suggests three single-serving recipes.",
+    "The recipes fit what you have left for today, with ingredients, method and estimated macros. The best fit is at the top.",
+    "Take preferences such as vegetarian or high protein and the time you have into account; deselect wrongly recognised ingredients and get new suggestions.",
+    "Log the recipe you cooked to your diary in one tap. Photos and results are not stored, and your name is not transmitted.",
+  ] },
   { date: "2026-12-16", title: "Revenue cockpit with forecast", items: [
     "New under “Insights”: revenue this month, what is still coming by month end, your recurring revenue and a forecast for the next 3 months.",
     "The forecast is calculated from your contracts and separates “secured” (minimum term, notice period) from “likely”. Clients with a high churn risk are marked as at risk.",
@@ -366,6 +378,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Buzdolabı tarifi", items: [
+    "Buzdolabının veya kilerin fotoğrafını çek: Yapay zekâ elindekileri tanır ve tek porsiyonluk üç tarif önerir.",
+    "Tarifler bugün kalan değerlerine uyar; malzemeler, hazırlanışı ve tahmini makrolarla. En uygun olanı en üsttedir.",
+    "Vejetaryen veya yüksek protein gibi tercihleri ve ayırabileceğin süreyi dikkate al; yanlış tanınan malzemeleri çıkar ve yeniden öneri al.",
+    "Pişirdiğin tarifi tek dokunuşla günlüğe kaydet. Fotoğraflar ve sonuçlar saklanmaz, adın iletilmez.",
+  ] },
   { date: "2026-12-16", title: "Tahminli gelir kokpiti", items: [
     "„Analiz“ altında yeni: bu ayki gelir, ay sonuna kadar gelecek tutar, düzenli gelirin ve önümüzdeki 3 ayın tahmini.",
     "Tahmin sözleşmelerinden hesaplanır ve „güvenceli“ (asgari süre, fesih süresi) ile „muhtemel“i ayırır. Bırakma riski yüksek danışanlar risk altında olarak işaretlenir.",

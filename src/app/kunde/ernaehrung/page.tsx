@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { loadOrgFeatures } from "@/server/billing";
 import Link from "next/link";
-import { BarChart3, ChevronRight, Pill, ScanText, Settings, ShoppingCart, Timer } from "lucide-react";
+import { BarChart3, ChefHat, ChevronRight, Pill, ScanText, Settings, ShoppingCart, Timer } from "lucide-react";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -28,6 +28,7 @@ import { Badge } from "@/components/ui/feedback";
 import { applyCycleKcal } from "@/lib/cycle/phase";
 import { loadOwnCycleSync } from "@/server/cycle-sync";
 import { menuScanStatus } from "@/server/menu-scan";
+import { fridgeRecipeStatus } from "@/server/fridge-recipe";
 
 export const generateMetadata = () => pageMetadata("nutrition");
 
@@ -102,11 +103,12 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
     : applyCycleKcal({ kcal: own.kcal, protein_g: own.protein_g, carbs_g: own.carbs_g, fat_g: own.fat_g, fromPlan: false }, cycleKcal);
   const cycleNote = cycleKcal > 0 ? (planGoals ? "plan" : goals.kcal != null && !settings?.hide_calories ? "own" : null) : null;
   const dayType = planGoals ? (planDay!.kind === "custom" ? null : planDay!.kind) : own.dayType;
-  const [suggestions, fasts, supplements, menuScan] = await Promise.all([
+  const [suggestions, fasts, supplements, menuScan, fridge] = await Promise.all([
     isToday && settings?.adaptive_enabled ? loadSuggestions(clientId, 1) : Promise.resolve([]),
     isToday ? loadFasts(clientId, 2) : Promise.resolve([]),
     loadSupplementDay(clientId, date),
     isToday ? menuScanStatus(membership.organizationId) : Promise.resolve(null),
+    isToday ? fridgeRecipeStatus(membership.organizationId) : Promise.resolve(null),
   ]);
   const suggestion = suggestions[0] && (suggestions[0].status === "pending" || (await requestTime()) - new Date(suggestions[0].created_at).getTime() < 7 * 86_400_000) && suggestions[0].status !== "dismissed" && suggestions[0].status !== "accepted" ? suggestions[0] : null;
   const activeFast = fasts.find((f) => !f.ended_at) ?? null;
@@ -139,6 +141,17 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-semibold">{t("menuScan.entryTitle")}</span>
             <span className="block text-xs text-fg-3">{t("menuScan.entryText")}</span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-fg-3" aria-hidden />
+        </Link>
+      )}
+      {fridge && fridge.state !== "off" && fridge.state !== "trial" && (
+        <Link href="/kunde/ernaehrung/kuehlschrank" data-testid="fridge-link"
+          className="flex min-h-11 items-center gap-3 rounded-xl border border-gold/40 bg-surface px-4 py-3 hover:border-gold">
+          <ChefHat className="size-5 shrink-0 text-gold" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold">{t("fridge.entryTitle")}</span>
+            <span className="block text-xs text-fg-3">{t("fridge.entryText")}</span>
           </span>
           <ChevronRight className="size-4 shrink-0 text-fg-3" aria-hidden />
         </Link>

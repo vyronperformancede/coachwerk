@@ -6,6 +6,7 @@ import { berlinDay, localizeNutrition, resetTodayBreakfast, seedNutrition, selfC
 import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
+import { prepareFridgeRecipe } from "../help/fridge-recipe-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
 import { seedRevenue } from "../help/revenue-demo.mjs";
@@ -495,6 +496,25 @@ const menuSteps = [
   { scroll: 330, ms: 1800 }, { wait: 900 },
   { tap: true, target: 'main [data-testid="menu-dish"] button' }, { wait: 1600 },
 ];
+/** Kühlschrank-Rezept: Freischaltung, heutige Einträge und Einwilligung (fiktiver Kühlschrank: node scripts/help/fridge-demo-image.mjs). */
+async function prepareFridge(locale, who = "self") {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const email = who === "self" ? cfg.self.email : "kundin1@demo.coachwerk.invalid";
+  await prepareFridgeRecipe(svc(), { email, demoOrg: cfg.demoOrg, locale });
+}
+const fridgeSteps = [
+  { wait: 900 },
+  { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main [data-testid="fridge-link"]' }, { wait: 1000 },
+  { tap: true, files: () => ".tmp/fridge/fridge.jpg", target: 'main [data-testid="fridge-form"] section:first-of-type .grid button:nth-of-type(2)' }, { wait: 1300 },
+  { tap: true, target: 'main [role="group"] button:nth-of-type(4)' }, { wait: 700 },
+  { scrollTo: 'main [data-testid="fridge-submit"]', ms: 1200 }, { wait: 300 },
+  { tap: true, target: 'main [data-testid="fridge-submit"]' }, { wait: 1800 },
+  { scrollTo: 'main [data-testid="fridge-target"]', ms: 1000 }, { wait: 1400 },
+  { scroll: 420, ms: 2200 }, { wait: 900 },
+  { scroll: 380, ms: 2000 }, { wait: 700 },
+  { scrollTo: 'main [data-testid="fridge-recipe"] select', ms: 900 }, { wait: 500 },
+  { tap: true, target: 'main [data-testid="fridge-recipe"] button' }, { wait: 1800 },
+];
 
 export const CLIPS = [
   // ---- Coaches (Desktop) ----
@@ -937,6 +957,9 @@ export const CLIPS = [
   // Speisekarte fotografieren → Wunsch „Viel Eiweiß“ → passende Gerichte → eintragen
   { id: "self-menuScan", feature: "menuScan", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: (l) => prepareMenu(l, "self"), steps: menuSteps },
   { id: "coach-menuScan", feature: "menuScan", as: "client", device: "mobile", start: "/kunde/ernaehrung", prepare: (l) => prepareMenu(l, "client"), steps: menuSteps },
+  // Kühlschrank fotografieren → Wunsch „Viel Eiweiß“ → Rezepte mit Zutaten und Zubereitung → eintragen
+  { id: "self-fridge", feature: "fridge", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: (l) => prepareFridge(l, "self"), steps: fridgeSteps },
+  { id: "coach-fridge", feature: "fridge", as: "client", device: "mobile", start: "/kunde/ernaehrung", prepare: (l) => prepareFridge(l, "client"), steps: fridgeSteps },
   { id: "self-coachFinder", feature: "coachFinder", as: "self", device: "mobile", start: "/kunde/coach-finden", steps: [
     { wait: 600 },
     { tap: true, nav: true, from: "/kunde/coach-finden", target: 'main a[href^="/kunde/coach-finden/"]' }, { wait: 900 },
