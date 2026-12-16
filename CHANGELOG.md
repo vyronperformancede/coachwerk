@@ -8,6 +8,15 @@
 - Pose-Erkennung MediaPipe Pose Landmarker Lite (`@mediapipe/tasks-vision` 1.4.0, Apache-2.0) komplett im Browser; WebAssembly und Modell selbst gehostet unter `public/vendor/mediapipe-1.4.0` (Test prüft Gleichheit mit dem Paket). Keine Bilder verlassen das Gerät; die eingebaute Nutzungsstatistik der Bibliothek (odml.pa.googleapis.com) blockiert die CSP
 - Startseite, /funktionen, /preise-Listen, Hilfe-Artikel „KI-Formcheck per Kamera“ mit Screenshot und PDFs, Neuerungen, Funktionsvideos coach-formCheck und self-formCheck (de/en/tr); Testfigur-Kamerabild per `scripts/videos/formcheck-media.py` (keine echten Personen)
 
+## [Unreleased] – Speisekarten-Scanner mit KI (2026-12-16)
+
+### Neu
+- `/kunde/ernaehrung/speisekarte` (Kunden und Selbst-Tracker): 1–2 Fotos der Restaurantkarte, Wünsche (vegetarisch, vegan, wenig Kohlenhydrate, viel Eiweiß) und „letzte Mahlzeit / später noch etwas“ → Claude liest die Gerichte und schätzt Nährwerte; die Passung (0–100) zu den restlichen Tageswerten berechnet die App selbst (`src/lib/ai/menu-prompt.ts`), Top 3 + alle weiteren Gerichte, Eintragen als Schnelleintrag
+- Einstieg als Karte im Tagebuch (nur heute, nur wenn freigeschaltet); Fotos werden im Browser verkleinert, serverseitig ohne Metadaten neu kodiert und weder gespeichert noch geloggt; übertragen werden nur Fotos, Restwerte und Wünsche
+- Schranken: `ANTHROPIC_API_KEY`, Schalter `module.menu_ai` (standardmäßig AUS), Tariffunktion `menu_ai` (Coach- und Nutzer-Tarife, zusammen mit `nutrition`), kein Testzeitraum, eigene Einwilligung (`ai_menu_scan`), Monatslimit je Person (`system_settings` `ai.menu_scan`, Standard 20), 5 Scans je 10 Minuten
+- Migration `20261216004000_menu_scan`: Schalter, Einstellung, Tabelle `menu_scan_usage` (nur Zeitpunkt), Einwilligungstext, `my_menu_scan_status`, `menu_scan_consume` (nur Systemprozesse); RLS-, Unit- und E2E-Tests (gegen lokalen KI-Ersatz)
+- Tarif-Seiten zeigen optionale KI-Funktionen erst, wenn ein Tarif sie enthält; Startseite, /funktionen, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideos de/en/tr
+
 ## [Unreleased] – Eigene Zirkel und aufklappbare Zirkel-Vorlagen (2026-12-15)
 
 ### Neu

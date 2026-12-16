@@ -347,6 +347,24 @@ export const helpTr: HelpTexts = {
         "Gıda takviyeleri dengeli beslenmenin yerini tutmaz. İlaç kullanıyorsan veya önceden var olan bir hastalığın varsa önce doktoruna danış.",
       ],
     },
+    "speisekarten-scanner": {
+      title: "Menü tarayıcı",
+      summary: "Restoranda menünün fotoğrafını çek ve hangi yemeğin bugün kalan makrolarına en uygun olduğunu gör.",
+      steps: [
+        "„Beslenme“yi aç. Bugün için üstte „Dışarıda mı yiyorsun? Menüyü tara“ kartını görürsün. Ona dokun.",
+        "İlk seferde fotoğrafların, günün kalan değerlerinle birlikte yapay zekâ hizmetine iletilmesine bir kez onay verirsin.",
+        "„Fotoğraf çek“ veya „Fotoğraflardan seç“e dokun. Uzun menülerde ikinci bir sayfanın fotoğrafını da ekle.",
+        "İstersen „Vejetaryen“ veya „Yüksek protein“ gibi tercihleri ve bugün bundan sonra bir şey yiyip yemeyeceğini seç.",
+        "„Uygun yemekleri bul“a dokun. Yaklaşık 10 ila 30 saniye sonra tahmini kalori ve makrolarla, kısa bir açıklamayla ve çoğu zaman bir sipariş ipucuyla en uygun üç yemeği görürsün.",
+        "Öğünü seç ve „Kaydet“e dokun. Yemek günlüğüne hızlı kayıt olarak eklenir. „Diğer yemekler“ altında tanınan tüm yemekleri bulursun.",
+      ],
+      tips: [
+        "Değerler olağan bir restoran porsiyonu için tahminlerdir. Belirgin şekilde farklı olabilir ve alerjen bilgisi içermez.",
+        "Fotoğraflar ve sonuçlar saklanmaz. Yalnızca fotoğraflar, günün kalan değerlerin ve tercihlerin iletilir, adın iletilmez.",
+        "Ayda sınırlı sayıda tarama hakkın var; kalan sayı düğmenin altında görünür. Onayını Ayarlar → Onaylar altında geri alabilirsin.",
+        "Özellik Plus aboneliğinden itibaren dahildir. Koçu olan danışanlar, koçlarının tarifesi içeriyorsa kullanabilir.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Öğün fotoğrafları",
       summary: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Koçla çalışan danışanlar koçlarından yorum alır.",
@@ -922,6 +940,21 @@ export const helpTr: HelpTexts = {
         "Hedef değerleri olan aktif bir beslenme planı bu günlük hedeflerden önceliklidir.",
         "„Beslenmeyi yönet“ yetkisi olan ekip üyeleri değişiklik yapabilir. Danışanı yalnızca görebilenler her şeyi salt okunur görür.",
         "Öneriler hedefi haftada en fazla 250 kcal değiştirir ve asla 1.200 kcal'nin altına inmez.",
+      ],
+    },
+    "speisekarten-scanner-kunden": {
+      title: "Danışanlar için menü tarayıcı",
+      summary: "Danışanların restoranda menünün fotoğrafını çeker ve hangi yemeğin kalan makrolarına uyduğunu görür.",
+      steps: [
+        "Menü tarayıcı tarifene dahilse danışanların bugünkü beslenme günlüğünde „Dışarıda mı yiyorsun? Menüyü tara“ kartını görür.",
+        "Danışan bir kez onay verir, menünün fotoğrafını çeker ve „Vejetaryen“ veya „Yüksek protein“ gibi tercihleri seçer.",
+        "Temel, beslenme planındaki günlük hedefler veya danışanın kendi hedefleridir; o ana kadar yenenler düşülür.",
+        "Danışan seçtiği yemeği tek dokunuşla hızlı kayıt olarak ekler. Bunu beslenme kaydında diğer kayıtlar gibi görürsün.",
+      ],
+      tips: [
+        "Fotoğraflar ve yapay zekâ sonuçları saklanmaz. Yalnızca danışanın kaydettiğini görürsün.",
+        "Her danışanın aylık bir tarama sınırı vardır. Taramalar check-in asistanının yapay zekâ kotasına sayılmaz.",
+        "Değerler tahmindir. Kesin değerler için danışan her zamanki gibi tek tek besinleri kaydeder.",
       ],
     },
     "mahlzeitenfotos-kommentieren": {

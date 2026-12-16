@@ -54,7 +54,7 @@ describe("Sprachen", () => {
     const sameAllowed = new Set([
       "AMRAP", "EMOM", "Tabata", "Bar", "P", "ARR", "BIC", "Check-in", "Ctrl K", "Demo", "Deutsch", "English", "Form", "Form: {}", "IBAN", "Kettlebell", "Logo",
       "MRR", "No.", "Normal", "Online", "Online (Stripe)", "Open Food Facts", "PDF", "PayPal", "Platform", "Program",
-      "Protein", "Push", "RIR", "RPE", "Set", "Spam", "TRX", "Tempo", "Test", "Türkçe", "Video", "Webhook",
+      "Protein", "Push", "RIR", "RPE", "Set", "Spam", "TRX", "Tempo", "Test", "Türkçe", "Vegan", "Video", "Webhook",
       "RIR {}", "RPE {}", "{} kcal", "GPX", "Plan", "1 km", "{} /km", "{} bpm", "{} m", "cm", "g", "g/kg", "kcal", "kg", "km", "lb", "m", "ml", "%", "+{} ml", "{} kg", "{} km",
       "Squat", "Lunge", "Biceps curl", "{}×",
     ]);

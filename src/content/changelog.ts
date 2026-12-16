@@ -16,6 +16,12 @@ const de: Release[] = [
     "Nach dem Satz siehst du, wie viele Wiederholungen sauber waren, und trägst sie mit einem Tipp ein.",
     "Das Kamerabild wird nur auf deinem Gerät ausgewertet. Es wird nichts hochgeladen oder gespeichert.",
   ] },
+  { date: "2026-12-16", title: "Speisekarten-Scanner", items: [
+    "Im Restaurant die Speisekarte fotografieren: Die KI liest die Gerichte und schätzt Kalorien und Makros für eine übliche Portion.",
+    "Die App zeigt dir die drei Gerichte, die am besten zu deinen restlichen Werten von heute passen – mit kurzer Erklärung und Bestelltipp.",
+    "Wünsche wie vegetarisch, vegan, wenig Kohlenhydrate oder viel Eiweiß berücksichtigen; das gewählte Gericht mit einem Tipp ins Tagebuch eintragen.",
+    "Fotos und Ergebnisse werden nicht gespeichert, dein Name wird nicht übertragen.",
+  ] },
   { date: "2026-12-15", title: "Eigene Zirkel speichern", items: [
     "Unter „Meine Zirkel“ baust du dir eigene Zirkel aus beliebigen Übungen – mit Wiederholungen oder Zeit je Übung – und startest sie jederzeit wieder.",
     "Zirkel-Vorlagen lassen sich aufklappen: Du siehst alle Übungen, bevor du startest.",
@@ -131,6 +137,12 @@ const en: Release[] = [
     "After the set you see how many reps were clean and enter them with one tap.",
     "The camera image is analysed only on your device. Nothing is uploaded or stored.",
   ] },
+  { date: "2026-12-16", title: "Menu scanner", items: [
+    "Photograph the menu at a restaurant: the AI reads the dishes and estimates calories and macros for a typical portion.",
+    "The app shows you the three dishes that best fit what you have left for today – with a short explanation and an ordering tip.",
+    "Take preferences such as vegetarian, vegan, low carb or high protein into account; log the chosen dish to your diary in one tap.",
+    "Photos and results are not stored, and your name is not transmitted.",
+  ] },
   { date: "2026-12-15", title: "Save your own circuits", items: [
     "Under “My circuits” you build your own circuits from any exercises – with reps or time per exercise – and start them again anytime.",
     "Circuit templates can be expanded: you see all exercises before you start.",
@@ -245,6 +257,12 @@ const tr: Release[] = [
     "Squat, şınav, lunge, omuz press, biceps curl ve kalça kaldırma için – „Antrenman“ altında veya antrenman sırasında doğrudan egzersizde.",
     "Setten sonra kaç tekrarın temiz olduğunu görür ve tek dokunuşla kaydedersin.",
     "Kamera görüntüsü yalnızca cihazında analiz edilir. Hiçbir şey yüklenmez veya kaydedilmez.",
+  ] },
+  { date: "2026-12-16", title: "Menü tarayıcı", items: [
+    "Restoranda menünün fotoğrafını çek: Yapay zekâ yemekleri okur ve olağan bir porsiyon için kalori ve makroları tahmin eder.",
+    "Uygulama sana bugün kalan değerlerine en uygun üç yemeği gösterir – kısa bir açıklama ve sipariş ipucuyla.",
+    "Vejetaryen, vegan, az karbonhidrat veya yüksek protein gibi tercihleri dikkate al; seçtiğin yemeği tek dokunuşla günlüğe kaydet.",
+    "Fotoğraflar ve sonuçlar saklanmaz, adın iletilmez.",
   ] },
   { date: "2026-12-15", title: "Kendi devrelerini kaydet", items: [
     "„Devrelerim“ altında istediğin egzersizlerden kendi devrelerini oluşturursun – egzersiz başına tekrar veya süreyle – ve istediğin zaman yeniden başlatırsın.",

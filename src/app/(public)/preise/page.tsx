@@ -6,6 +6,7 @@ import { formatMoney, formatNumber } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { CONSUMER_FEATURES, FEATURES, loadConsumerPlans } from "@/server/billing";
+import { visibleFeatures } from "@/lib/plan-features";
 import { pricesVisible } from "@/server/plan-prices";
 import { yearlySavingMonths } from "@/lib/plan-pricing";
 import { Alert, Badge } from "@/components/ui/feedback";
@@ -71,7 +72,7 @@ async function CoachPlans({ t, locale, visitor }: { t: T; locale: Locale; visito
   const storage = (p: (typeof plans)[number]) => (p.contact_sales || p.storage_mb == null ? t("site.pricing.unlimited") : `${formatNumber(p.storage_mb / 1024, locale, 1)} GB`);
   const text = (p: (typeof plans)[number]) => (STANDARD_TEXTS.has(p.key) ? t(`site.pricing.plans.${p.key}` as MessageKey) : p.description);
   // KI-Assistent erst zeigen, wenn ein öffentlicher Tarif ihn enthält (bis zur Freigabe kein Werbeversprechen)
-  const featureKeys = FEATURES.filter((f) => f !== "core" && ((f !== "ai_assistant" && f !== "lab_ai") || plans.some((p) => p.features.includes(f))));
+  const featureKeys = visibleFeatures(FEATURES.filter((f) => f !== "core"), plans);
   // Angemeldete Coaches: laufender Tarif wird markiert, höhere Tarife bieten ein Upgrade an
   const mine = visitor.plan;
   const running = mine && ["active", "past_due"].includes(mine.status) ? mine : null;
@@ -237,7 +238,7 @@ async function ConsumerPlans({ t, locale, visitor }: { t: T; locale: Locale; vis
                 </div>
                 <p className="mt-3 text-sm text-fg-2">{CONSUMER_TEXTS.has(p.key) ? t(`site.pricing.self.plans.${p.key}${p.key === "consumer_premium" && !finderOpen ? "_soon" : ""}` as MessageKey) : p.description}</p>
                 <ul className="mt-4 space-y-2 text-sm">
-                  {CONSUMER_FEATURES.map((f) => {
+                  {visibleFeatures(CONSUMER_FEATURES, plans).map((f) => {
                     const has = p.features.includes(f);
                     return (
                       <li key={f} className={has ? "flex gap-2" : "flex gap-2 text-fg-3"}>
@@ -272,7 +273,7 @@ async function ConsumerPlans({ t, locale, visitor }: { t: T; locale: Locale; vis
               <tr><th scope="col" className="p-3 font-medium">{t("site.pricing.feature")}</th>{plans.map((p) => <th key={p.id} scope="col" className="p-3 text-center font-medium">{p.name}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {CONSUMER_FEATURES.map((f) => (
+              {visibleFeatures(CONSUMER_FEATURES, plans).map((f) => (
                 <tr key={f}>
                   <th scope="row" className="p-3 font-normal text-fg-2">{t(`billing.features.${f}` as MessageKey)}</th>
                   {plans.map((p) => (
