@@ -917,6 +917,24 @@ export const helpDe: HelpTexts = {
         "Änderungen werden als neue Version gespeichert. Der Kunde sieht sie erst nach dem Veröffentlichen.",
       ],
     },
+    "ki-planentwurf": {
+      title: "KI-Planentwurf aus der Anamnese",
+      summary: "Lass dir aus dem Anamnesebogen eines Kunden einen ersten Trainings- und Ernährungsplan entwerfen und passe ihn an.",
+      steps: [
+        "Einmalig: Aktiviere den KI-Planentwurf unter „Einstellungen“ und bestätige die Datenschutzhinweise.",
+        "Dein Kunde füllt den Anamnesebogen aus und willigt in seinen Einstellungen in den KI-Planentwurf ein. Ohne Einwilligung bleibt der Entwurf gesperrt.",
+        "Öffne die Kundenakte und tippe auf „KI-Planentwurf“. Oben siehst du, welche Angaben aus der Anamnese genutzt werden.",
+        "Wähle, ob Training, Ernährung oder beides entworfen werden soll, dazu Trainingstage, Dauer, Wochen und optional ein Kalorienziel und einen Hinweis an die KI.",
+        "Tippe auf „Entwurf erstellen“. Nach 20 bis 60 Sekunden siehst du Begründung, Prüfpunkte, Trainingstage mit Übungen und die Mahlzeiten mit Ziel- und Ist-Werten.",
+        "Wähle, welche Pläne du übernehmen willst, passe die Namen an und tippe auf „Als Entwurf übernehmen“.",
+        "Öffne den Plan im Editor, ändere, was du willst, veröffentliche ihn und weise ihn dem Kunden zu.",
+      ],
+      tips: [
+        "Die KI nutzt nur Übungen aus der Übungsbibliothek und Lebensmittel aus der Grunddatenbank. Die Nährwerte rechnet die App selbst, die Mengen sind schon auf das Kalorienziel abgestimmt.",
+        "Bei Verletzungen meidet die KI belastende Übungen und nennt, was du prüfen solltest. Angaben zu Medikamenten werden nie übertragen.",
+        "Namen und Kontaktdaten werden nicht übertragen. Bis zur Übernahme wird nichts gespeichert, jeder Entwurf zählt als eine Anfrage in deinem KI-Kontingent.",
+      ],
+    },
     "vorlagen-bibliothek": {
       title: "Vorlagen-Bibliothek: fertige Pläne nutzen",
       summary: "Starte sofort mit einem fertigen Trainings- oder Ernährungsplan und passe ihn an.",

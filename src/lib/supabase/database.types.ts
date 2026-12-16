@@ -3835,14 +3835,14 @@ isOneToOne: false
                   ]
                 },"organization_ai_settings": {
                   Row: {
-                    "changed_at": string,"changed_by": string | null,"chat_replies_enabled": boolean,"dictation_mode": string,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"terms_version": number
+                    "changed_at": string,"changed_by": string | null,"chat_replies_enabled": boolean,"dictation_mode": string,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"plan_draft_enabled": boolean,"terms_version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"plan_draft_enabled"?: boolean,"terms_version"?: number
                   }
                   Update: {
-                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"plan_draft_enabled"?: boolean,"terms_version"?: number
                   }
                   Relationships: [
                     {
@@ -5575,6 +5575,12 @@ isOneToOne: false
 "ai_consume_quota":
 { Args: { "p_feature": string,"p_org": string }; Returns: boolean
                            },
+"ai_plan_draft_consume":
+{ Args: { "p_client": string }; Returns: string
+                           },
+"ai_plan_draft_status":
+{ Args: { "p_client": string }; Returns: Json
+                           },
 "api_authenticate":
 { Args: { "p_hash": string }; Returns: {
               "allowed": boolean,"hits": number,"key_id": string,"mode": string,"organization_id": string,"rate_limit": number,"reason": string,"scopes": (string)[]
@@ -5931,6 +5937,9 @@ isOneToOne: false
                            },
 "my_account_locked":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"my_ai_plan_draft_offered":
+{ Args: { "p_org": string }; Returns: boolean
                            },
 "my_chat_reply_consent_offer":
 { Args: { "p_org": string }; Returns: Json

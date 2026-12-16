@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "KI-Planentwurf aus der Anamnese", items: [
+    "In der Kundenakte entwirft die KI per Klick aus Anamnesebogen, Zielen und Verletzungen einen kompletten Trainings- und Ernährungsplan.",
+    "Du siehst Begründung, Prüfpunkte, Trainingstage mit Übungen und Mahlzeiten mit Ziel- und Ist-Werten und übernimmst den Entwurf in deine Plan-Editoren.",
+    "Übungen kommen nur aus der Übungsbibliothek, Lebensmittel aus der Grunddatenbank, Nährwerte rechnet die App. Der Kunde willigt vorher ein, Namen und Kontaktdaten werden nicht übertragen.",
+  ] },
   { date: "2026-12-16", title: "KI-Antworten im Chat in deinem Stil", requires: "chatReply", items: [
     "Im Chat mit einem Kunden schlägt dir die KI auf Knopfdruck drei Antworten vor: kurz, ausführlich oder mit Rückfrage.",
     "Sie schreibt in deinem Ton. Dafür lernt sie aus deinen Textbausteinen, deinen eigenen Stil-Hinweisen und deinen bisherigen Nachrichten.",
@@ -169,6 +174,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "AI plan draft from the intake form", items: [
+    "In the client profile, the AI drafts a complete training and nutrition plan from the intake form, goals and injuries with one click.",
+    "You see the rationale, points to check, training days with exercises and meals with target and actual values, and adopt the draft into your plan editors.",
+    "Exercises come only from the exercise library, foods from the base database, and the app calculates the nutrition values. The client consents first; names and contact details are not sent.",
+  ] },
   { date: "2026-12-16", title: "AI chat replies in your style", requires: "chatReply", items: [
     "In a chat with a client, the AI suggests three replies at the push of a button: short, detailed or with a follow-up question.",
     "It writes in your tone, learning from your snippets, your own style notes and your previous messages.",
@@ -324,6 +334,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Anamnezden yapay zekâ plan taslağı", items: [
+    "Danışan dosyasında yapay zekâ tek tıkla anamnez formu, hedefler ve sakatlıklardan eksiksiz bir antrenman ve beslenme planı taslağı hazırlar.",
+    "Gerekçeyi, kontrol noktalarını, egzersizli antrenman günlerini ve hedef ile gerçek değerli öğünleri görür, taslağı plan düzenleyicilerine aktarırsın.",
+    "Egzersizler yalnızca egzersiz kütüphanesinden, besinler temel veritabanından gelir; besin değerlerini uygulama hesaplar. Danışan önceden onay verir, isim ve iletişim bilgileri aktarılmaz.",
+  ] },
   { date: "2026-12-16", title: "Sohbette senin tarzında YZ yanıtları", requires: "chatReply", items: [
     "Bir danışanla sohbette YZ tek tıkla üç yanıt önerir: kısa, ayrıntılı veya soru içeren.",
     "Senin üslubunla yazar; bunun için hazır metinlerinden, üslup notlarından ve önceki mesajlarından öğrenir.",

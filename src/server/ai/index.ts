@@ -4,6 +4,7 @@ import type { AiFeature } from "@/lib/ai/guard";
 import { CHECKIN_OUTPUT_SCHEMA, checkinOutputSchema, type CheckinAiOutput } from "@/lib/ai/checkin-prompt";
 import { LAB_OUTPUT_SCHEMA, labOutputSchema, type LabAiOutput } from "@/lib/ai/lab-prompt";
 import { MENU_OUTPUT_SCHEMA, menuOutputSchema, type MenuAiOutput } from "@/lib/ai/menu-prompt";
+import { planAiOutputSchema, planOutputSchema, type PlanAiOutput, type PlanMode } from "@/lib/ai/plan-prompt";
 import { CHAT_REPLY_OUTPUT_SCHEMA, chatReplyOutputSchema, type ChatReplyAiOutput } from "@/lib/ai/chat-reply-prompt";
 
 /**
@@ -153,6 +154,38 @@ export async function generateChatReplies(system: string, context: string): Prom
     let json: unknown;
     try { json = JSON.parse(text); } catch { return { ok: false, error: "invalid_output" }; }
     const parsed = chatReplyOutputSchema.safeParse(json);
+    return parsed.success ? { ok: true, data: parsed.data } : { ok: false, error: "invalid_output" };
+  } catch (e) {
+    console.error("ai_provider_error", e instanceof Anthropic.APIError ? e.status : "network");
+    return { ok: false, error: "provider_error" };
+  }
+}
+
+/** Standardmodell für den KI-Planentwurf; per AI_PLAN_MODEL änderbar. */
+export const DEFAULT_PLAN_MODEL = "claude-sonnet-5-5";
+
+/**
+ * Trainings- und/oder Ernährungsplan aus der Anamnese entwerfen. `system` enthält die Kataloge (stabil, gecacht),
+ * `userText` ist bereits pseudonymisiert. Ein- und Ausgaben werden weder gespeichert noch geloggt.
+ */
+export async function generatePlanDraft(system: string, userText: string, mode: PlanMode): Promise<AiResult<PlanAiOutput>> {
+  if (!aiStatus().available) return { ok: false, error: "not_configured" };
+  try {
+    const res = await getClient().beta.messages.create({
+      model: process.env.AI_PLAN_MODEL || DEFAULT_PLAN_MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: userText }],
+      output_config: { effort: "medium", format: { type: "json_schema", schema: planOutputSchema(mode) as unknown as Record<string, unknown> } },
+    }, { timeout: 150_000 });
+    if (res.stop_reason === "refusal") return { ok: false, error: "refused" };
+    if (res.stop_reason === "max_tokens") return { ok: false, error: "invalid_output" };
+    const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+    let json: unknown;
+    try { json = JSON.parse(text); } catch { return { ok: false, error: "invalid_output" }; }
+    const parsed = planAiOutputSchema.safeParse(json);
     return parsed.success ? { ok: true, data: parsed.data } : { ok: false, error: "invalid_output" };
   } catch (e) {
     console.error("ai_provider_error", e instanceof Anthropic.APIError ? e.status : "network");

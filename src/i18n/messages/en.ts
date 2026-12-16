@@ -17,6 +17,7 @@ import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
 import { enDemo } from "./demo/en";
 import { enChurnRadar } from "./churn-radar/en";
+import { enAiPlan } from "./ai-plan/en";
 import { enFormCheck } from "./formcheck/en";
 import { enChatReply } from "./chat-reply/en";
 import { enAppBranding } from "./app-branding/en";
@@ -39,6 +40,7 @@ export const en: Messages = {
   nutriGoals: enNutriGoals,
   demo: enDemo,
   churnRadar: enChurnRadar,
+  aiPlan: enAiPlan,
   formCheck: enFormCheck,
   chatReply: enChatReply,
   appBranding: enAppBranding,
@@ -380,7 +382,7 @@ export const en: Messages = {
       withdraw: "Withdraw",
       required: "Required to use the service – request account deletion to end it",
       draft: "Draft – legal review required",
-      kind: { terms: "Terms", consumer_terms: "Terms of use", privacy: "Privacy policy", health_data: "Processing of health data", progress_photos: "Progress photos", marketing_photos: "Use of photos for marketing", ai_processing: "AI processing", ai_lab_import: "AI reading of lab reports", ai_menu_scan: "Menu scanner (AI)", vialwerk_link: "Link with Vialwerk", other: "Other consent" },
+      kind: { terms: "Terms", consumer_terms: "Terms of use", privacy: "Privacy policy", health_data: "Processing of health data", progress_photos: "Progress photos", marketing_photos: "Use of photos for marketing", ai_processing: "AI processing", ai_lab_import: "AI reading of lab reports", ai_menu_scan: "Menu scanner (AI)", ai_plan_draft: "AI plan draft from the intake form", vialwerk_link: "Link with Vialwerk", other: "Other consent" },
     },
     fullName: "Name", orgName: "Business name", legalName: "Legal name", address: "Street and number", postalCode: "Postal code",
     city: "City", vatId: "VAT ID", accentColor: "Accent colour (white label)",
@@ -1811,6 +1813,7 @@ export const en: Messages = {
       ai_chat_reply: "AI reply suggestions in chat, in your style",
       menu_ai: "AI menu scanner (dishes that fit your macros)",
       ai_assistant: "AI assistant for check-ins (drafts)",
+      ai_plan_draft: "AI plan draft from the intake form (training and nutrition)",
     },
     banner: {
       trial: "Your trial ends on {date}.",
@@ -2638,7 +2641,7 @@ export const en: Messages = {
       intro: "All features of the coaching software and the client app at a glance. Every module described here is live, and we clearly mark anything that is still in progress.",
       groups: {
         clients: { title: "Clients and CRM", items: "Client profiles with profile picture, status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups|Global search across clients, plans, exercises, recipes and messages (Ctrl + K)|Short introductory tour on first login|Churn radar: spots clients at risk of dropping out from activity, check-ins, training, mood and payments and suggests a fitting message" },
-        training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 12 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own|Upload your own technique video for any exercise, library exercises included|Set alternatives per exercise that clients see first when swapping|Circuits: classic circuit, AMRAP (as many rounds as possible) and EMOM (one exercise every minute) with rounds, rests and time targets" },
+        training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 12 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own|Upload your own technique video for any exercise, library exercises included|Set alternatives per exercise that clients see first when swapping|Circuits: classic circuit, AMRAP (as many rounds as possible) and EMOM (one exercise every minute) with rounds, rests and time targets|AI plan draft from the intake form: the AI drafts a complete training and nutrition plan from the questionnaire, goals and injuries, you review it and adopt it as a draft (optional, depending on plan)" },
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics|Swap exercises with suggestions from the coach and similar exercises|The coach's technique video right next to the exercise|Interval timer (EMOM, AMRAP, Tabata, custom intervals) with beeps|Plate calculator: which plates go on each side of the bar|Running: plans from 5K to marathon, pace, personal bests, race prediction and GPX import with map|Guided circuit flow: round 1 of 3 shown big, automatic switch to the next exercise, rests with beep and vibration, result with round times|AI form check via camera: counts reps and gives technique cues (e.g. depth, knees, hips) for squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – the camera image stays on the device" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation|Calorie and weight display can be turned off for clients|Food log and water|Shopping list from the plan: sorted by store section, choose the period and number of people, tick off in the store, even offline|Meal prep amounts: what to prepare per box and in total|Meal photos: clients photograph their plate, you comment right on the photo|Own goals for training and rest days (carb cycling), even without a nutrition plan|Adaptive calorie goal: weekly suggestion from intake and weight trend – you confirm before anything changes|Fasting timer with history and a supplement plan to tick off, with adherence visible to the coach|AI menu scanner: clients photograph the restaurant menu and see which dish fits their remaining macros" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)|Dictate feedback instead of typing – can be switched off, optionally on the device only" },
@@ -2978,6 +2981,7 @@ export const en: Messages = {
       communication: { title: "Broadcasts, community and appointments", text: "One message to all clients or a group – right away or scheduled. Community with photos and videos. Reschedule appointments, the client is notified." },
       challenges: { title: "Team challenges with live leaderboard", text: "Steps, workouts, running kilometers or streaks: clients compete alone or in teams. The leaderboard updates live, and anyone can hide from it for others." },
       loyalty: { title: "Client retention", text: "Success stories for your website, automatic birthday and anniversary greetings and your clients' daily check at a glance." },
+      aiPlan: { title: "AI plan draft from the intake form", text: "One click and the AI drafts a complete training and nutrition plan from the questionnaire, goals and injuries. You review, adjust and publish." },
       appBranding: { title: "Your own client app", text: "Your logo, your colour, your app name and your icon on your clients' home screen. On your own domain if you like. In the Business plan." },
       churnRadar: { title: "Churn radar", text: "Spots early which clients might drop out: fewer logins, skipped check-ins, falling mood. With reasons and a ready-to-send message suggestion." },
       chatReply: { title: "AI replies in your style", text: "The AI learns your tone from your previous messages and suggests three fitting replies in the chat. You pick, adjust and send yourself – nothing goes out automatically." },
@@ -3021,6 +3025,7 @@ export const en: Messages = {
   pageTitles: {
     appBranding: "Client app branding",
     formCheck: "AI form check",
+    aiPlan: "AI plan draft",
     intervalTimer: "Interval timer",
     broadcasts: "Broadcasts",
     mealPhotos: "Meal photos",

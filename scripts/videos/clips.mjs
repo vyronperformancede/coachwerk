@@ -8,6 +8,7 @@ import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
+import { prepareAiPlan } from "../help/ai-plan-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
@@ -79,6 +80,13 @@ async function prepareChurnRadar(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   await seedChurnRadar(sb, { org: cfg.demoOrg, locale });
+}
+
+/** KI-Planentwurf: Freischaltung, Anamnese und Einwilligung für Lena; Entwurf kommt vom lokalen KI-Ersatz (fake-anthropic). */
+async function prepareAiPlanClip(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await prepareAiPlan(sb, { demoOrg: cfg.demoOrg, locale });
 }
 
 /** KI-Antwortvorschläge: Lenas Chat in der Aufnahmesprache, Funktion freigeschaltet (Vorschläge vom lokalen KI-Ersatz). */
@@ -596,6 +604,22 @@ export const CLIPS = [
     { scroll: 520, ms: 2200 }, { wait: 1500 },
   ] },
   // Abbruch-Radar: Dashboard-Kachel, Gründe je Kunde, Nachrichtenvorschlag senden, Bewertung erklärt
+  // KI-Planentwurf: aus dem Kundenprofil öffnen, Hinweis tippen, Entwurf prüfen und als Plan-Entwurf übernehmen
+  { id: "coach-aiPlan", feature: "aiPlan", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareAiPlanClip, steps: [
+    { wait: 700 },
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href$="/ki-plan"]' }, { wait: 1200 },
+    { scrollTo: '[data-testid="ai-plan"]', ms: 1400 }, { wait: 500 },
+    { type: { de: "Fokus Po und Rücken", en: "Focus on glutes and back", tr: "Kalça ve sırta odak" }, target: '[data-testid="ai-plan"] textarea[name="note"]' }, { wait: 500 },
+    { tap: true, target: '[data-testid="ai-plan"] button[type="submit"]' }, { wait: 2600 },
+    { scrollTo: '[data-testid="ai-plan-draft"]', ms: 1800 }, { wait: 2000 },
+    { scrollTo: '[data-testid="ai-plan-training"]', ms: 1800 }, { wait: 1400 },
+    { scroll: 520, ms: 2200 }, { wait: 900 },
+    { scrollTo: '[data-testid="ai-plan-nutrition"]', ms: 1800 }, { wait: 1600 },
+    { scrollTo: '[data-testid="ai-plan-save"]', ms: 1600 }, { wait: 500 },
+    { tap: true, target: '[data-testid="ai-plan-save"]' }, { wait: 2200 },
+    { tap: true, nav: true, from: "/app/kunden/{client}/ki-plan", target: '[data-testid="ai-plan-saved"] a[href^="/app/training/"]' }, { wait: 1200 },
+    { scroll: 480, ms: 2200 }, { wait: 1200 },
+  ] },
   { id: "coach-churnRadar", feature: "churnRadar", as: "coach", device: "desktop", start: "/app", prepare: prepareChurnRadar, steps: [
     { wait: 600 },
     { scrollTo: '[data-testid="dashboard-radar"]', ms: 2200 }, { wait: 1800 },
