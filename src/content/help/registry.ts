@@ -131,6 +131,7 @@ export const helpArticles = [
   { slug: "vertraege-und-pakete", area: "coach", group: "coach-business", shot: desktop("coach", "/app/vertraege/pakete"), appPaths: ["/app/vertraege"] },
   { slug: "zahlungen-und-rechnungen", area: "coach", group: "coach-business", shot: desktop("coach", "/app/zahlungen"), appPaths: ["/app/zahlungen"] },
   { slug: "rechnungsexport", area: "coach", group: "coach-business", shot: desktop("coach", "/app/zahlungen/export"), appPaths: ["/app/zahlungen/export"] },
+  { slug: "umsatz-cockpit", area: "coach", group: "coach-business", shot: desktop("coach", "/app/umsatz"), appPaths: ["/app/umsatz"] },
   { slug: "kurse", area: "coach", group: "coach-business", shot: desktop("coach", "/app/kurse"), appPaths: ["/app/kurse"] },
   { slug: "studio", area: "coach", group: "coach-business", shot: desktop("coach", "/app/studio"), appPaths: ["/app/studio"] },
   { slug: "statistiken-und-kundenbindung", area: "coach", group: "coach-business", shot: desktop("coach", "/app/statistiken"), appPaths: ["/app/statistiken"] },

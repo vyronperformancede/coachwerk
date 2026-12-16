@@ -12,6 +12,8 @@ import { getProfile, requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, EmptyState, StatCard } from "@/components/ui/feedback";
 import { loadChurnRadar } from "@/server/churn-radar";
+import { loadRevenueCockpit } from "@/server/revenue-cockpit";
+import { loadEntitlements } from "@/server/billing";
 import { reasonParams } from "@/lib/churn-radar";
 import type { MessageKey } from "@/i18n/translate";
 import { ButtonLink } from "@/components/ui/button";
@@ -46,10 +48,11 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
   ]);
   const s = (statsRaw ?? {}) as unknown as Stats;
   const x = (extraRaw ?? {}) as unknown as Extra;
-  const [unread, appointments, tz] = await Promise.all([
+  const [unread, appointments, tz, entitlements] = await Promise.all([
     permissions.has("messages.use") ? loadUnreadTotal() : Promise.resolve(0),
     permissions.has("calendar.manage") ? loadUpcoming(5, { hostId: profile?.id }) : Promise.resolve([]),
     loadOrgTz(membership.organizationId),
+    loadEntitlements(membership.organizationId),
   ]);
   const denied = sp.denied === "1";
   const firstName = (profile?.full_name || "").split(" ")[0];
@@ -61,6 +64,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
     : ["openCheckins", "overdueCheckins", "reviewCheckins"].includes(k) ? permissions.has("checkins.manage")
     : ["revenue", "openPayments", "failedPayments"].includes(k) ? Boolean(x.canSeePayments)
     : k === "churnRadar" ? permissions.has("clients.manage")
+    : k === "revenueCockpit" ? Boolean(x.canSeePayments) && Boolean(entitlements?.features.includes("finance"))
     : true;
   const available = [...STAT_WIDGETS, ...PANEL_WIDGETS].filter(allowed);
   const active = resolveWidgets(profile?.dashboard_widgets).filter(allowed);
@@ -85,6 +89,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
     cancellations: { value: x.cancellations ?? 0, icon: <UserMinus className="size-4" />, hint: period },
   };
   const radar = active.includes("churnRadar") ? (await loadChurnRadar(membership.organizationId)).filter((e) => e.level !== "low" && !e.contactedRecently) : [];
+  const cockpit = active.includes("revenueCockpit") ? await loadRevenueCockpit(membership.organizationId).catch(() => null) : null;
   const statKeys = active.filter((k): k is (typeof STAT_WIDGETS)[number] => (STAT_WIDGETS as readonly string[]).includes(k));
   const panelKeys = active.filter((k): k is (typeof PANEL_WIDGETS)[number] => (PANEL_WIDGETS as readonly string[]).includes(k));
 
@@ -127,6 +132,31 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
+        {panelKeys.includes("revenueCockpit") && cockpit && (
+          <Card style={{ order: panelKeys.indexOf("revenueCockpit") }} data-testid="dashboard-revenue">
+            <CardHeader title={t("revenue.widget.title")} action={<Link href="/app/umsatz" className="text-sm text-gold hover:text-gold-light">{t("revenue.widget.open")}</Link>} />
+            <CardBody className="space-y-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-sm text-fg-2">{t("revenue.kpi.thisMonth")}</span>
+                <span className="text-lg font-semibold tabular-nums">{formatMoney(cockpit.paidThisMonthCents, locale, cockpit.currency)}</span>
+              </div>
+              <div>
+                <p className="mb-1 text-xs text-fg-3">{t("revenue.widget.next")}</p>
+                <ul className="space-y-1 text-sm">
+                  {cockpit.forecast.map((m) => (
+                    <li key={m.month} className="flex justify-between gap-3">
+                      <span>{new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" }).format(new Date(`${m.month}-01T00:00:00Z`))}</span>
+                      <span className="tabular-nums">{formatMoney(m.securedCents + m.likelyCents, locale, cockpit.currency)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {cockpit.hints.length > 0 && (
+                <Link href="/app/umsatz" className="inline-flex min-h-8 items-center text-sm text-gold hover:text-gold-light">{t("revenue.widget.actions", { count: cockpit.hints.length })}</Link>
+              )}
+            </CardBody>
+          </Card>
+        )}
         {panelKeys.includes("churnRadar") && (
           <Card style={{ order: panelKeys.indexOf("churnRadar") }} data-testid="dashboard-radar">
             <CardHeader title={t("churnRadar.widget.title")} action={<Link href="/app/kundenbindung" className="text-sm text-gold hover:text-gold-light">{t("churnRadar.widget.all")}</Link>} />

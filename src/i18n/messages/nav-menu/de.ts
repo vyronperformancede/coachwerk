@@ -43,6 +43,7 @@ export const deNavMenu = {
     listing: "Dein öffentliches Profil für „Coach finden“, damit neue Kunden dich entdecken.",
     referral: "Andere Coaches einladen und dafür eine Belohnung erhalten.",
     reports: "Kennzahlen zu Kunden, Umsatz und Aktivität über einen Zeitraum.",
+    revenueCockpit: "Monatsumsatz, Prognose für 3 Monate und Hinweise wie auslaufende Verträge oder Upgrade-Kandidaten.",
     retention: "Abbruch-Radar: zeigt, welche Kunden abspringen könnten, mit Gründen und Nachrichtenvorschlag. Dazu Hinweise und Befragungen.",
     automations: "Wiederkehrende Abläufe automatisch erledigen lassen, etwa Begrüßungsnachrichten oder Erinnerungen.",
     team: "Mitarbeitende einladen und festlegen, was sie sehen und bearbeiten dürfen.",

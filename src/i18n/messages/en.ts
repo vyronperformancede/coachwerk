@@ -17,6 +17,7 @@ import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
 import { enDemo } from "./demo/en";
 import { enChurnRadar } from "./churn-radar/en";
+import { enRevenue } from "./revenue/en";
 import { enLeadQuiz } from "./lead-quiz/en";
 import { enAiPlan } from "./ai-plan/en";
 import { enFormCheck } from "./formcheck/en";
@@ -42,6 +43,7 @@ export const en: Messages = {
   nutriGoals: enNutriGoals,
   demo: enDemo,
   churnRadar: enChurnRadar,
+  revenue: enRevenue,
   leadQuiz: enLeadQuiz,
   aiPlan: enAiPlan,
   formCheck: enFormCheck,
@@ -182,6 +184,7 @@ export const en: Messages = {
     challenges: "Challenges",
     dataImport: "Data import",
     weeklyReports: "Weekly reports",
+    revenueCockpit: "Revenue cockpit",
     retention: "Retention",
     assessments: "Assessments",
     roadmap: "Roadmap",
@@ -204,7 +207,7 @@ export const en: Messages = {
       openCheckins: "Open check-ins", overdueCheckins: "Overdue check-ins", reviewCheckins: "Check-ins to review", unread: "Unread messages",
       openTasks: "Open tasks", overdueTasks: "Overdue tasks", followUps: "Follow-ups", sessionsToday: "Workouts completed today",
       sessions: "Completed workouts", revenue: "Coaching revenue", openPayments: "Open invoices", failedPayments: "Failed payments",
-      cancellations: "Cancellations", appointments: "Upcoming appointments", recentClients: "Newest clients", churnRadar: "Churn radar", upcomingEnds: "Coaching end dates",
+      cancellations: "Cancellations", appointments: "Upcoming appointments", recentClients: "Newest clients", churnRadar: "Churn radar", upcomingEnds: "Coaching end dates", revenueCockpit: "Revenue forecast",
     },
     customize: {
       title: "Customise dashboard",
@@ -1806,7 +1809,7 @@ export const en: Messages = {
       analytics: "Advanced statistics",
       team: "Staff management and coaching teams",
       branding: "Your own branding: logo, colour, app name and icon in the client app, your own domain",
-      finance: "Advanced financial overviews",
+      finance: "Revenue cockpit with 3-month forecast, renewal and upgrade hints",
       payments: "Client payments and “Book now” on your website",
       custom_automations: "Custom automations",
       integrations: "Advanced integrations",
@@ -2653,7 +2656,7 @@ export const en: Messages = {
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)|Dictate feedback instead of typing – can be switched off, optionally on the device only" },
         progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Pose guide: the last photo lies semi-transparent over the camera, with self-timer|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard|Year in review as a shareable story card for clients and self-trackers|Daily one-tap check of mood, energy and sleep with a 14-day trend and a hint after several bad days" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Edit and reschedule appointments – clients are notified automatically|Notifications in the app, by email and push|Team challenges with a live leaderboard: steps, workouts, running kilometers, active days or streaks, alone or in teams, with templates and leaderboard opt-out" },
-        business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Lead quiz for your coach website: 6 questions, an instant plan preview for prospects and pre-qualified leads (hot, warm, cold) straight in your pipeline|Coaching packages and contracts with digital confirmation|Charges, invoices, cancellation and correction documents and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports|Invoice export per month or fiscal year: DATEV booking batch (SKR03/SKR04) and CSV list for your tax advisor|Birthday and anniversary greetings as automations|Success stories: clients write and consent themselves, you approve them for your coach website|Success post: with the client's consent, their success story becomes an Instagram carousel, story or reel in your own branding, including a suggested caption" },
+        business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Lead quiz for your coach website: 6 questions, an instant plan preview for prospects and pre-qualified leads (hot, warm, cold) straight in your pipeline|Coaching packages and contracts with digital confirmation|Charges, invoices, cancellation and correction documents and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports|Revenue cockpit: monthly revenue, 3-month forecast (secured and likely) and hints on expiring contracts, cancellations and upgrade candidates|Invoice export per month or fiscal year: DATEV booking batch (SKR03/SKR04) and CSV list for your tax advisor|Birthday and anniversary greetings as automations|Success stories: clients write and consent themselves, you approve them for your coach website|Success post: with the client's consent, their success story becomes an Instagram carousel, story or reel in your own branding, including a suggested caption" },
         team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial|Support tickets with screenshots and PDF attachments|Clear menu in groups with a short explanation for every item|Client app in your own branding (Business): your logo, your colour, your app name and your icon on the home screen, on your own domain if you like" },
         selfTracking: { title: "For self-trackers", items: "Training, measurements, habits and cardio – no coach needed|Food diary with barcode scanner and weekly report (Plus and up)|Interval timer, plate calculator and “Swap exercise” during workouts|Progress photos with pose guide, reports and shareable progress cards|Free fitness calculators for calorie needs, macros and body fat, no sign-up|Training and rest-day goals, adaptive calorie goal, fasting timer and supplement plan (from Plus)|Running plans up to the marathon with GPX import and map|Circuit training with AMRAP and EMOM: build and save your own circuits or start ready-made circuit templates right away|AI menu scanner: photograph a restaurant menu and find the dish that fits your remaining macros (Plus and up)", finder: "Find and contact a coach (Premium) – your data only moves with your consent", finderSoon: "“Find a coach” (Premium) opens as soon as enough verified coaches have joined|Shopping list with meal prep amounts from your plan or diary (from Plus)" },
         privacy: { title: "Privacy and security", items: "Tenant isolation at database level|Sign-in with Face ID or fingerprint (passkeys)|Two-factor sign-in, private file storage, short-lived download links|Data export and deletion requests|No health data in payment services, email subjects or push notifications" },
@@ -2988,6 +2991,7 @@ export const en: Messages = {
       communication: { title: "Broadcasts, community and appointments", text: "One message to all clients or a group – right away or scheduled. Community with photos and videos. Reschedule appointments, the client is notified." },
       challenges: { title: "Team challenges with live leaderboard", text: "Steps, workouts, running kilometers or streaks: clients compete alone or in teams. The leaderboard updates live, and anyone can hide from it for others." },
       loyalty: { title: "Client retention", text: "Success stories for your website, automatic birthday and anniversary greetings and your clients' daily check at a glance." },
+      revenue: { title: "Revenue cockpit with forecast", text: "Monthly revenue, recurring revenue and a 3-month forecast from your contracts. Plus concrete hints: who is about to expire, who cancelled and who is ready for an upgrade." },
       socialPost: { title: "Success stories for Instagram", text: "With your client's consent, before/after photos, weight curve and personal records become a ready-made post, story or reel in your branding. The client decides what is shown." },
       aiPlan: { title: "AI plan draft from the intake form", text: "One click and the AI drafts a complete training and nutrition plan from the questionnaire, goals and injuries. You review, adjust and publish." },
       appBranding: { title: "Your own client app", text: "Your logo, your colour, your app name and your icon on your clients' home screen. On your own domain if you like. In the Business plan." },
@@ -3031,6 +3035,7 @@ export const en: Messages = {
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
   pageTitles: {
+    revenueCockpit: "Revenue cockpit",
     appBranding: "Client app branding",
     formCheck: "AI form check",
     aiPlan: "AI plan draft",

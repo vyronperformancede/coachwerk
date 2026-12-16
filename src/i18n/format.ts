@@ -10,8 +10,8 @@ export const formatNumber = (n: number, locale: Locale, digits = 0) =>
   new Intl.NumberFormat(tag(locale), { maximumFractionDigits: digits, minimumFractionDigits: 0 }).format(n);
 
 /** Beträge werden immer in kleinster Währungseinheit (Cent) gespeichert. */
-export const formatMoney = (cents: number, locale: Locale, currency = "EUR") =>
-  new Intl.NumberFormat(tag(locale), { style: "currency", currency }).format(cents / 100);
+export const formatMoney = (cents: number, locale: Locale, currency = "EUR", opts: Intl.NumberFormatOptions = {}) =>
+  new Intl.NumberFormat(tag(locale), { style: "currency", currency, ...opts }).format(cents / 100);
 
 export const KG_PER_LB = 0.45359237;
 export const CM_PER_IN = 2.54;

@@ -1367,6 +1367,24 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["For your tax advisor, export invoices under “Export (DATEV/CSV)”.", "Invoices cannot be issued without a tax number or VAT ID – also for small businesses (§ 14 UStG)."],
     },
+    "umsatz-cockpit": {
+      title: "Revenue cockpit with forecast",
+      summary: "See your monthly revenue, the 3-month forecast and where you should act now.",
+      steps: [
+        "Open “Insights” → “Revenue cockpit”. At the top you see revenue this month (with last month), what is still expected by month end, your recurring revenue per month and the forecast for the next 3 months.",
+        "The chart shows paid revenue of the last 12 months and, right of the dashed line, the forecast: solid means secured, hatched means likely.",
+        "An instalment is secured as long as the contract cannot end before it, because of the minimum term, notice period, fixed term or current renewal period. After that it counts as likely, if nobody cancels.",
+        "The table below lists secured, likely and the part at risk because of a high churn risk for each month.",
+        "“Act now” lists what brings in or saves revenue: overdue payments, cancellations, expiring contracts, clients with a high churn risk, open contract offers, upgrade candidates and active clients without a contract.",
+        "Every hint has a matching button, for example “Create renewal” (contract with client and package pre-filled) or “Offer upgrade”.",
+        "The “Revenue forecast” tile on the dashboard shows monthly revenue and the next 3 months at a glance.",
+      ],
+      tips: [
+        "The cockpit calculates without AI and without extra costs from your contracts, packages and payments. The more complete your contracts, the more accurate the forecast.",
+        "Upgrade suggestions only appear for clients without churn risk who have been on board for at least 2 months and are on a cheaper package than your next higher one.",
+        "Included in the Business plan. Visible to everyone with the “View payments” permission.",
+      ],
+    },
     rechnungsexport: {
       title: "Export invoices (DATEV and CSV)",
       summary: "Hand your invoices for a month or year to your tax advisor or bookkeeper.",

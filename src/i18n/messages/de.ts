@@ -19,6 +19,7 @@ import { deLoyalty } from "./loyalty/de";
 import { deNutriGoals } from "./nutrition-goals/de";
 import { deDemo } from "./demo/de";
 import { deChurnRadar } from "./churn-radar/de";
+import { deRevenue } from "./revenue/de";
 import { deLeadQuiz } from "./lead-quiz/de";
 import { deAiPlan } from "./ai-plan/de";
 import { deFormCheck } from "./formcheck/de";
@@ -44,6 +45,7 @@ export const de = {
   nutriGoals: deNutriGoals,
   demo: deDemo,
   churnRadar: deChurnRadar,
+  revenue: deRevenue,
   leadQuiz: deLeadQuiz,
   aiPlan: deAiPlan,
   formCheck: deFormCheck,
@@ -252,6 +254,7 @@ export const de = {
     challenges: "Challenges",
     dataImport: "Datenimport",
     weeklyReports: "Wochenberichte",
+    revenueCockpit: "Umsatz-Cockpit",
     retention: "Kundenbindung",
     assessments: "Leistungstests",
     roadmap: "Roadmap",
@@ -306,7 +309,7 @@ export const de = {
       openCheckins: "Offene Check-ins", overdueCheckins: "Überfällige Check-ins", reviewCheckins: "Check-ins zu prüfen", unread: "Ungelesene Nachrichten",
       openTasks: "Offene Aufgaben", overdueTasks: "Überfällige Aufgaben", followUps: "Wiedervorlagen", sessionsToday: "Trainings heute abgeschlossen",
       sessions: "Abgeschlossene Trainings", revenue: "Coaching-Einnahmen", openPayments: "Offene Forderungen", failedPayments: "Fehlgeschlagene Zahlungen",
-      cancellations: "Kündigungen", appointments: "Anstehende Termine", recentClients: "Neueste Kunden", churnRadar: "Abbruch-Radar", upcomingEnds: "Coaching-Enden",
+      cancellations: "Kündigungen", appointments: "Anstehende Termine", recentClients: "Neueste Kunden", churnRadar: "Abbruch-Radar", upcomingEnds: "Coaching-Enden", revenueCockpit: "Umsatz-Prognose",
     },
     customize: {
       title: "Dashboard anpassen",
@@ -2252,7 +2255,7 @@ export const de = {
       analytics: "Erweiterte Statistiken",
       team: "Mitarbeiterverwaltung und Coaching-Teams",
       branding: "Eigenes Branding: Logo, Farbe, App-Name und Icon in der Kunden-App, eigene Domain",
-      finance: "Erweiterte Finanzübersichten",
+      finance: "Umsatz-Cockpit mit 3-Monats-Prognose, Verlängerungs- und Upgrade-Hinweisen",
       payments: "Kundenzahlungen und „Jetzt buchen“ auf deiner Website",
       custom_automations: "Individuelle Automatisierungen",
       integrations: "Erweiterte Integrationen",
@@ -3099,7 +3102,7 @@ export const de = {
         checkins: { title: "Check-ins", items: "Eigene Formulare mit Skalen, Fragen, Bildern und Anhängen|Feste Intervalle, Erinnerungen und Überfällig-Hinweise|Vergleich mit früheren Check-ins|Schriftliches, Audio- und Video-Feedback|KI-Assistent schreibt Feedback-Entwürfe, du prüfst und sendest (Business, nur mit Einwilligung des Kunden)|Feedback diktieren statt tippen – abschaltbar, wahlweise nur auf dem Gerät" },
         progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Fortschrittsbilder mit Vergleich, privat gespeichert|Posen-Hilfe: das letzte Foto liegt halb durchsichtig über der Kamera, mit Selbstauslöser|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Kunden teilen ihren Fortschritt als Bild (Story oder Beitrag) – nur, was sie selbst auswählen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste|Jahresrückblick als teilbare Story-Karte für Kunden und Selbst-Tracker|Tägliche Ein-Tipp-Abfrage zu Stimmung, Energie und Schlaf mit 14-Tage-Verlauf und Hinweis bei mehreren schlechten Tagen" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Rundnachrichten an alle Kunden oder eine Gruppe, auch zeitgesteuert|Community mit Fotos, Videos, Umfragen und Moderation|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Termine bearbeiten und verschieben – Kunden werden automatisch benachrichtigt|Benachrichtigungen in der App, per E-Mail und Push|Team-Challenges mit Live-Rangliste: Schritte, Trainings, Laufkilometer, aktive Tage oder Serien, allein oder in Teams, mit Vorlagen und Opt-out aus der Rangliste" },
-        business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Lead-Quiz für die Coach-Website: 6 Fragen, sofortige Plan-Vorschau für Interessenten und vorqualifizierte Leads (heiß, warm, kalt) direkt in der Pipeline|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen, Storno- und Korrekturbelege und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte|Rechnungsexport pro Monat oder Geschäftsjahr: DATEV-Buchungsstapel (SKR03/SKR04) und CSV-Liste für die Steuerberatung|Geburtstags- und Jubiläumsgrüße als Automatisierung|Erfolgsgeschichten: Kunden schreiben selbst und willigen ein, du gibst sie für deine Coach-Website frei|Erfolgspost: aus der Erfolgsgeschichte eines Kunden wird mit seiner Einwilligung ein Instagram-Karussell, eine Story oder ein Reel im eigenen Branding, samt Textvorschlag" },
+        business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Lead-Quiz für die Coach-Website: 6 Fragen, sofortige Plan-Vorschau für Interessenten und vorqualifizierte Leads (heiß, warm, kalt) direkt in der Pipeline|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen, Storno- und Korrekturbelege und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte|Umsatz-Cockpit: Monatsumsatz, Prognose für 3 Monate (sicher und wahrscheinlich) und Hinweise zu auslaufenden Verträgen, Kündigungen und Upgrade-Kandidaten|Rechnungsexport pro Monat oder Geschäftsjahr: DATEV-Buchungsstapel (SKR03/SKR04) und CSV-Liste für die Steuerberatung|Geburtstags- und Jubiläumsgrüße als Automatisierung|Erfolgsgeschichten: Kunden schreiben selbst und willigen ein, du gibst sie für deine Coach-Website frei|Erfolgspost: aus der Erfolgsgeschichte eines Kunden wird mit seiner Einwilligung ein Instagram-Karussell, eine Story oder ein Reel im eigenen Branding, samt Textvorschlag" },
         team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial|Support-Tickets mit Screenshots und PDF-Anhängen|Übersichtliches Menü in Gruppen mit Kurzerklärung zu jedem Punkt|Kunden-App im eigenen Branding (Business): dein Logo, deine Farbe, dein App-Name und dein Icon auf dem Startbildschirm, auf Wunsch unter deiner eigenen Domain" },
         selfTracking: { title: "Für Selbst-Tracker", items: "Training, Messwerte, Gewohnheiten und Cardio – ganz ohne Coach|Ernährungstagebuch mit Barcode-Scanner und Wochenauswertung (ab Plus)|Intervall-Timer, Scheiben-Rechner und „Übung tauschen“ im Training|Fortschrittsfotos mit Posen-Hilfe, Berichte und teilbare Fortschrittskarten|Kostenlose Fitness-Rechner für Kalorienbedarf, Makros und Körperfett, ohne Anmeldung|Trainings- und Ruhetag-Ziele, adaptives Kalorienziel, Fastentimer und Supplement-Plan (ab Plus)|Laufpläne bis zum Marathon mit GPX-Import und Karte|Zirkeltraining mit AMRAP und EMOM: eigene Zirkel bauen und speichern oder fertige Zirkel-Vorlagen sofort starten|Speisekarten-Scanner mit KI: Restaurantkarte fotografieren und das passende Gericht zu deinen restlichen Makros finden (ab Plus)", finder: "Coach finden und anfragen (Premium) – deine Daten nimmst du nur mit, wenn du zustimmst", finderSoon: "„Coach finden“ (Premium) startet, sobald genug geprüfte Coaches dabei sind|Einkaufsliste mit Meal-Prep-Mengen aus deinem Plan oder Tagebuch (ab Plus)" },
         privacy: { title: "Datenschutz und Sicherheit", items: "Mandantentrennung auf Datenbankebene|Anmeldung mit Face ID oder Fingerabdruck (Passkeys)|Zwei-Faktor-Anmeldung, private Dateiablage, kurze Download-Links|Datenexport und Löschanträge|Keine Gesundheitsdaten in Zahlungsdiensten, E-Mail-Betreffs oder Push-Nachrichten" },
@@ -3435,6 +3438,7 @@ export const de = {
       communication: { title: "Rundnachrichten, Community und Termine", text: "Eine Nachricht an alle Kunden oder eine Gruppe – sofort oder geplant. Community mit Fotos und Videos. Termine verschieben, Kunde wird benachrichtigt." },
       challenges: { title: "Team-Challenges mit Live-Rangliste", text: "Schritte, Trainings, Laufkilometer oder Serien: Kunden treten allein oder in Teams an. Die Rangliste aktualisiert sich live, wer möchte, blendet sich für andere aus." },
       loyalty: { title: "Kunden binden", text: "Erfolgsgeschichten für deine Website, Geburtstags- und Jubiläumsgrüße automatisch und die tägliche Tagesform deiner Kunden auf einen Blick." },
+      revenue: { title: "Umsatz-Cockpit mit Prognose", text: "Monatsumsatz, wiederkehrender Umsatz und eine Prognose für 3 Monate aus deinen Verträgen. Dazu konkrete Hinweise: wer bald ausläuft, wer gekündigt hat und wer für ein Upgrade passt." },
       socialPost: { title: "Erfolgsgeschichten für Instagram", text: "Mit Einwilligung deines Kunden entsteht aus Vorher/Nachher, Gewichtsverlauf und Bestwerten ein fertiger Beitrag, eine Story oder ein Reel in deinem Branding. Der Kunde bestimmt, was gezeigt wird." },
       aiPlan: { title: "KI-Planentwurf aus der Anamnese", text: "Ein Klick, und die KI entwirft aus Fragebogen, Zielen und Verletzungen einen kompletten Trainings- und Ernährungsplan. Du prüfst, passt an und gibst frei." },
       appBranding: { title: "Deine eigene Kunden-App", text: "Dein Logo, deine Farbe, dein App-Name und dein Icon auf dem Startbildschirm deiner Kunden. Auf Wunsch unter deiner eigenen Domain. Im Business-Tarif." },
@@ -3481,6 +3485,7 @@ export const de = {
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
   pageTitles: {
+    revenueCockpit: "Umsatz-Cockpit",
     appBranding: "Kunden-App-Branding",
     formCheck: "KI-Formcheck",
     aiPlan: "KI-Planentwurf",

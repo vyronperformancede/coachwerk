@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "Umsatz-Cockpit mit Prognose", items: [
+    "Neu unter „Auswertung“: Umsatz diesen Monat, was bis Monatsende noch kommt, dein wiederkehrender Umsatz und eine Prognose für die nächsten 3 Monate.",
+    "Die Prognose rechnet aus deinen Verträgen und trennt „sicher“ (Mindestlaufzeit, Kündigungsfrist) von „wahrscheinlich“. Kunden mit hohem Abbruchrisiko sind als gefährdet markiert.",
+    "„Jetzt handeln“ zeigt, wo Umsatz wartet: auslaufende Verträge, Kündigungen, offene Angebote, überfällige Zahlungen und Kunden, die für ein Upgrade passen, jeweils mit passendem Knopf.",
+    "Neue Dashboard-Kachel „Umsatz-Prognose“. Ohne KI, ohne Zusatzkosten, im Tarif Business.",
+  ] },
   { date: "2026-12-16", title: "Erfolgspost für Social Media", items: [
     "Coaches machen aus der Erfolgsgeschichte eines Kunden mit einem Klick einen Instagram-Beitrag, eine Story oder ein kurzes Reel – mit Vorher/Nachher, Gewichtsverlauf, Bestwerten und Zitat im eigenen Branding.",
     "Gezeigt wird nur, was der Kunde selbst freigibt. Er wählt Fotos, Zahlen und wie sein Name erscheint und kann die Freigabe jederzeit widerrufen.",
@@ -184,6 +190,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "Revenue cockpit with forecast", items: [
+    "New under “Insights”: revenue this month, what is still coming by month end, your recurring revenue and a forecast for the next 3 months.",
+    "The forecast is calculated from your contracts and separates “secured” (minimum term, notice period) from “likely”. Clients with a high churn risk are marked as at risk.",
+    "“Act now” shows where revenue is waiting: expiring contracts, cancellations, open offers, overdue payments and clients ready for an upgrade, each with a matching button.",
+    "New dashboard tile “Revenue forecast”. No AI, no extra costs, in the Business plan.",
+  ] },
   { date: "2026-12-16", title: "Success post for social media", items: [
     "With one click, coaches turn a client's success story into an Instagram post, story or short reel – with before/after, weight curve, personal records and quote in their own branding.",
     "Only what the client approves is shown. Clients choose photos, numbers and how their name appears, and can withdraw consent at any time.",
@@ -354,6 +366,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Tahminli gelir kokpiti", items: [
+    "„Analiz“ altında yeni: bu ayki gelir, ay sonuna kadar gelecek tutar, düzenli gelirin ve önümüzdeki 3 ayın tahmini.",
+    "Tahmin sözleşmelerinden hesaplanır ve „güvenceli“ (asgari süre, fesih süresi) ile „muhtemel“i ayırır. Bırakma riski yüksek danışanlar risk altında olarak işaretlenir.",
+    "„Şimdi harekete geç“ gelirin nerede beklediğini gösterir: sona eren sözleşmeler, iptaller, açık teklifler, gecikmiş ödemeler ve yükseltmeye uygun danışanlar, her biri uygun bir düğmeyle.",
+    "Yeni pano kutucuğu „Gelir tahmini“. Yapay zekâ yok, ek maliyet yok, Business tarifesinde.",
+  ] },
   { date: "2026-12-16", title: "Sosyal medya için başarı gönderisi", items: [
     "Koçlar bir danışanın başarı hikâyesini tek tıkla Instagram gönderisi, hikâye veya kısa bir reel'e dönüştürür – önce/sonra, kilo eğrisi, kişisel rekorlar ve alıntıyla, kendi markalarıyla.",
     "Yalnızca danışanın onayladıkları gösterilir. Danışan fotoğrafları, rakamları ve isminin nasıl görüneceğini seçer, onayını istediği zaman geri çekebilir.",

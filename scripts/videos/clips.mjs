@@ -8,6 +8,7 @@ import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
+import { seedRevenue } from "../help/revenue-demo.mjs";
 import { seedLeadQuiz } from "../help/lead-quiz-demo.mjs";
 import { prepareAiPlan } from "../help/ai-plan-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
@@ -82,6 +83,14 @@ async function prepareChurnRadar(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   await seedChurnRadar(sb, { org: cfg.demoOrg, locale });
+}
+
+/** Umsatz-Cockpit: Abbruch-Radar-Kunden plus Pakete, Verträge und 12 Monate Zahlungen (nur lokal). */
+async function prepareRevenue(locale) {
+  await prepareChurnRadar(locale);
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await seedRevenue(sb, { org: cfg.demoOrg });
 }
 
 /** Lead-Quiz: Website veröffentlichen, Quiz an, Quiz-Interessenten neu (Texte in Aufnahmesprache), nur lokal. */
@@ -684,6 +693,17 @@ export const CLIPS = [
     { tap: true, target: '[data-testid="radar-message"] button[type="submit"]' }, { wait: 2600 },
     { tap: true, target: 'main details > summary' }, { wait: 600 },
     { scroll: 400, ms: 1600 }, { wait: 2200 },
+  ] },
+  // Umsatz-Cockpit: Dashboard-Kachel, Kennzahlen, Verlauf mit Prognose, Hinweise, Upgrade mit vorausgefülltem Vertrag
+  { id: "coach-revenue", feature: "revenue", as: "coach", device: "desktop", start: "/app", prepare: prepareRevenue, steps: [
+    { wait: 600 },
+    { scrollTo: '[data-testid="dashboard-revenue"]', ms: 2000 }, { wait: 1600 },
+    { tap: true, nav: true, from: "/app", target: '[data-testid="dashboard-revenue"] a[href="/app/umsatz"]' }, { wait: 2200 },
+    { scrollTo: '[data-testid="revenue-forecast"]', ms: 2000 }, { wait: 1800 },
+    { hover: true, target: '[data-testid="revenue-hints"] > li[data-kind="expiring"]' }, { wait: 1300 },
+    { hover: true, target: '[data-testid="revenue-hints"] > li[data-kind="atRisk"]' }, { wait: 1300 },
+    { hover: true, target: '[data-testid="revenue-hints"] > li[data-kind="upgrade"]' }, { wait: 1300 },
+    { tap: true, nav: true, from: "/app/umsatz", target: '[data-testid="revenue-hints"] > li[data-kind="upgrade"] a' }, { wait: 2800 },
   ] },
   // KI-Antworten im eigenen Stil: Vorschläge holen, einen übernehmen, anpassen, selbst senden
   { id: "coach-chatReply", feature: "chatReply", as: "coach", device: "desktop", start: startChatReply, steps: [

@@ -44,6 +44,7 @@ export const enNavMenu: Messages["navMenu"] = {
     listing: "Your public profile for “Find a coach”, so new clients can discover you.",
     referral: "Invite other coaches and get a reward.",
     reports: "Key figures on clients, revenue and activity over a period of time.",
+    revenueCockpit: "Monthly revenue, a 3-month forecast and hints such as expiring contracts or upgrade candidates.",
     retention: "Churn radar: shows which clients might drop out, with reasons and a suggested message. Plus hints and surveys.",
     automations: "Let recurring tasks run automatically, such as welcome messages or reminders.",
     team: "Invite staff and decide what they may see and edit.",
