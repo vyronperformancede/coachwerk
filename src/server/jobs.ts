@@ -6,6 +6,7 @@ import { deliverWebhooks } from "@/server/webhooks";
 import { processCoachingBilling } from "@/server/coaching-billing";
 import { resumeDuePauses } from "@/server/subscription-pause";
 import { processReferralRewards, sendTrialReminders } from "@/server/growth";
+import { notifyWeekRecaps } from "@/server/week-recap-notify";
 
 /**
  * Zentraler Systemjob (alle 5–15 Minuten per Cron aufrufen):
@@ -36,6 +37,7 @@ export async function runScheduledJobs() {
   await step("courseExpiry", async () => { const r = await db.rpc("expire_course_enrollments"); return r.error ? "error" : r.data; });
   await step("trialReminders", () => sendTrialReminders(100));
   await step("referralRewards", () => processReferralRewards(20));
+  await step("weekRecaps", () => notifyWeekRecaps());
   await step("emails", () => sendOutbox(50));
   await step("push", () => sendPushOutbox(200));
   await step("retention", async () => { const r = await db.rpc("run_retention"); return r.error ? "error" : r.data; });

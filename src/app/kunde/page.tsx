@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { OnboardingChecklist } from "@/components/growth/onboarding-checklist";
 import { InstallHint } from "@/components/pwa/install-hint";
-import { ClipboardCheck, Dumbbell, ListTodo, Play, Salad, Scale, Sparkles } from "lucide-react";
+import { ClipboardCheck, Clapperboard, Dumbbell, ListTodo, Play, Salad, Scale, Sparkles } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -18,6 +18,8 @@ import { BadgeIcon, badgeName } from "@/components/achievements/badge";
 import { ACHIEVEMENT_METRICS, type AchievementMetric } from "@/lib/achievements";
 import { isDone, isDueOn } from "@/lib/habits";
 import { isReviewSeason, yearOptions } from "@/lib/progress/year-review";
+import { defaultWeek, isTeaserDay } from "@/lib/progress/week-recap";
+import { countWeekWorkouts } from "@/server/week-recap";
 import { nextDueDate } from "@/lib/checkins/questions";
 import { isoDateInTz, weekdayIndex } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
@@ -83,6 +85,8 @@ export default async function ClientHome() {
     supabase.from("onboarding_responses").select("id").eq("client_id", me.id).maybeSingle(),
     loadUnseenAchievements(me.id),
   ]);
+  // Wochen-Video: montags bis mittwochs, wenn in der Vorwoche trainiert wurde
+  const weekTeaser = isTeaserDay(today) && (await countWeekWorkouts(supabase, me.id, defaultWeek(today), tz)) > 0;
   const { data: dailyToday } = await supabase.from("daily_checks").select("mood, energy, sleep").eq("client_id", me.id).eq("log_date", today).maybeSingle();
   const newAchievements = unseenAchievements.filter((a): a is { metric: AchievementMetric; threshold: number; tier: number } => (ACHIEVEMENT_METRICS as readonly string[]).includes(a.metric));
   // Persönlicher Bereich eines Selbst-Trackers: keine Coach-Hinweise (Anamnese, Pläne, Aufgaben)
@@ -168,6 +172,16 @@ export default async function ClientHome() {
         <Link href="/kunde/erfolgspost" className="flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="social-consent-banner">
           <span>{t("socialPost.client.banner")}</span>
           <span className="shrink-0 text-gold">{t("socialPost.client.bannerCta")}</span>
+        </Link>
+      )}
+      {weekTeaser && (
+        <Link href="/kunde/wochenvideo" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="week-video-teaser">
+          <Clapperboard className="size-5 shrink-0 text-gold" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium">{t("weekRecap.teaser.title")}</span>
+            <span className="block text-fg-2">{t("weekRecap.teaser.text")}</span>
+            <span className="mt-1 block font-medium text-gold">{t("weekRecap.teaser.cta")}</span>
+          </span>
         </Link>
       )}
       {isReviewSeason(today) && (
