@@ -63,7 +63,7 @@ test("Coach: Roadmap, Bericht freigeben und senden, Befragung, Leistungstest", a
   await expect(page.getByTestId("assessment-comparison")).toContainText("18");
 
   // Kundenbindung: Hinweise sachlich mit Grund
-  await page.goto("/app/kundenbindung?alle=1");
+  await page.goto("/app/kundenbindung?tab=overview&alle=1");
   await expect(page.getByTestId("engagement-list")).toContainText("Lea Langzeit");
   await expect(page.getByTestId("engagement-list")).toContainText("Befragung offen");
 });

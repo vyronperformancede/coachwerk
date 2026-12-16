@@ -3,7 +3,7 @@ export const STAT_WIDGETS = [
   "active", "newClients", "inactive", "expiring", "openCheckins", "overdueCheckins", "reviewCheckins", "unread",
   "openTasks", "overdueTasks", "followUps", "sessionsToday", "sessions", "revenue", "openPayments", "failedPayments", "cancellations",
 ] as const;
-export const PANEL_WIDGETS = ["appointments", "recentClients", "upcomingEnds"] as const;
+export const PANEL_WIDGETS = ["churnRadar", "appointments", "recentClients", "upcomingEnds"] as const;
 export const ALL_WIDGETS = [...STAT_WIDGETS, ...PANEL_WIDGETS] as const;
 export type WidgetKey = (typeof ALL_WIDGETS)[number];
 export const PERIODS = [7, 30, 90, 365] as const;

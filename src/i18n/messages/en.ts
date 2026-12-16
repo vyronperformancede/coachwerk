@@ -12,6 +12,7 @@ import { enRunning } from "./running/en";
 import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
 import { enDemo } from "./demo/en";
+import { enChurnRadar } from "./churn-radar/en";
 
 export const en: Messages = {
   ...enExt,
@@ -26,6 +27,7 @@ export const en: Messages = {
   loyalty: enLoyalty,
   nutriGoals: enNutriGoals,
   demo: enDemo,
+  churnRadar: enChurnRadar,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -181,7 +183,7 @@ export const en: Messages = {
       openCheckins: "Open check-ins", overdueCheckins: "Overdue check-ins", reviewCheckins: "Check-ins to review", unread: "Unread messages",
       openTasks: "Open tasks", overdueTasks: "Overdue tasks", followUps: "Follow-ups", sessionsToday: "Workouts completed today",
       sessions: "Completed workouts", revenue: "Coaching revenue", openPayments: "Open invoices", failedPayments: "Failed payments",
-      cancellations: "Cancellations", appointments: "Upcoming appointments", recentClients: "Newest clients", upcomingEnds: "Coaching end dates",
+      cancellations: "Cancellations", appointments: "Upcoming appointments", recentClients: "Newest clients", churnRadar: "Churn radar", upcomingEnds: "Coaching end dates",
     },
     customize: {
       title: "Customise dashboard",
@@ -1773,7 +1775,7 @@ export const en: Messages = {
       self_tracking: "Training, circuit training (AMRAP, EMOM), running plans with GPX import, measurements, habits and cardio",
       progress_photos: "Progress photos with comparison",
       coach_finder: "Find and contact a coach",
-      core: "Clients, training, workout tracker, circuit training, running, check-ins, progress, achievements, messages",
+      core: "Clients, training, workout tracker, circuit training, running, check-ins, progress, achievements, messages, churn radar",
       nutrition: "Nutrition plans, food diary, fasting timer and supplement plan",
       templates: "Template library with ready-made plans",
       automations: "Automations",
@@ -2618,7 +2620,7 @@ export const en: Messages = {
       heading: "Coaching software features",
       intro: "All features of the coaching software and the client app at a glance. Every module described here is live, and we clearly mark anything that is still in progress.",
       groups: {
-        clients: { title: "Clients and CRM", items: "Client profiles with profile picture, status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups|Global search across clients, plans, exercises, recipes and messages (Ctrl + K)|Short introductory tour on first login" },
+        clients: { title: "Clients and CRM", items: "Client profiles with profile picture, status, goals, tags and custom fields|Internal coach notes separate from client-visible notes|Groups, filters, bulk actions, CSV import and export|Tasks and follow-ups|Global search across clients, plans, exercises, recipes and messages (Ctrl + K)|Short introductory tour on first login|Churn radar: spots clients at risk of dropping out from activity, check-ins, training, mood and payments and suggests a fitting message" },
         training: { title: "Training planning", items: "Programmes with weeks, days, blocks and deload weeks|Sets, reps, RPE/RIR, tempo, rest, supersets and more|Templates, versioning, plan release from a date|Template library: 12 ready-made training plans to start right away (beginner to advanced, gym and home)|Exercise library with more than 250 exercises plus your own|Upload your own technique video for any exercise, library exercises included|Set alternatives per exercise that clients see first when swapping|Circuits: classic circuit, AMRAP (as many rounds as possible) and EMOM (one exercise every minute) with rounds, rests and time targets" },
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics|Swap exercises with suggestions from the coach and similar exercises|The coach's technique video right next to the exercise|Interval timer (EMOM, AMRAP, Tabata, custom intervals) with beeps|Plate calculator: which plates go on each side of the bar|Running: plans from 5K to marathon, pace, personal bests, race prediction and GPX import with map|Guided circuit flow: round 1 of 3 shown big, automatic switch to the next exercise, rests with beep and vibration, result with round times" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation, shopping list|Calorie and weight display can be turned off for clients|Food log, water, shopping list|Meal photos: clients photograph their plate, you comment right on the photo|Own goals for training and rest days (carb cycling), even without a nutrition plan|Adaptive calorie goal: weekly suggestion from intake and weight trend – you confirm before anything changes|Fasting timer with history and a supplement plan to tick off, with adherence visible to the coach" },
@@ -2951,6 +2953,7 @@ export const en: Messages = {
       privacy: { title: "Privacy by design", text: "Tenant isolation at database level, permission management, sign-in with Face ID or fingerprint and EU-hosting-ready architecture." },
       communication: { title: "Broadcasts, community and appointments", text: "One message to all clients or a group – right away or scheduled. Community with photos and videos. Reschedule appointments, the client is notified." },
       loyalty: { title: "Client retention", text: "Success stories for your website, automatic birthday and anniversary greetings and your clients' daily check at a glance." },
+      churnRadar: { title: "Churn radar", text: "Spots early which clients might drop out: fewer logins, skipped check-ins, falling mood. With reasons and a ready-to-send message suggestion." },
       menu: { title: "A clear menu with explanations", text: "The most important items always at the top, the rest in groups you can expand. A “?” next to each item briefly explains what it is for." },
     },
     featuresPaths: { label: "Features for", coach: "For coaches", selbst: "For self-trackers" },

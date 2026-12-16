@@ -259,9 +259,9 @@ export const enExt: ExtMessages = {
   },
   retention: {
     title: "Retention",
-    subtitle: "Factual hints where a personal conversation may help – no automated ratings.",
-    tabs: { overview: "Hints", surveys: "Surveys" },
-    signalsHint: "Each hint states its reason. There is deliberately no score or automated classification of clients.",
+    subtitle: "Spot early who might drop out and reach out in time. You always decide and write.",
+    tabs: { radar: "Churn radar", overview: "Hints", surveys: "Surveys" },
+    signalsHint: "Each hint states its reason. A churn-risk rating with a suggested message is in the churn radar.",
     inactiveFor: "No activity for",
     days: "{count} days",
     showAll: "All active clients",

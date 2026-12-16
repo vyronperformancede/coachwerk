@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Abbruch-Radar für Coaches (2026-12-16)
+
+### Neu
+- Abbruch-Radar als erster Reiter unter „Kundenbindung“ (`/app/kundenbindung`, Standard-Reiter): regelbasierte Risikobewertung je aktivem Kunden (0–100 Punkte, mittel ab 25, hoch ab 50) aus App-Inaktivität, ausgelassenen Check-ins (28 Tage), Rückgang bei Training und Ernährungstagebuch (14 Tage gegen die 28 Tage davor), Tages-Check (Stimmung/Energie), offenen oder fehlgeschlagenen Zahlungen, schlechter Bewertung (90 Tage) und baldigem Vertragsende; Logik in `src/lib/churn-radar.ts`, keine KI
+- Gründe je Kunde, Nachrichtenvorschlag passend zum stärksten Grund in der Sprache des Kunden, bearbeitbar, Senden in den Direktchat (`sendRadarMessageAction`, `messages.use`) oder Kopieren; „Angesprochen“, wenn der Coach in den letzten 7 Tagen geschrieben hat
+- Dashboard-Kachel „Abbruch-Radar“ (Panel-Widget `churnRadar`)
+- Migration `20261216000100_churn_radar`: RPC `client_churn_signals` (security invoker, nur Team-Mitglieder, Trainer nur zugewiesene Kunden); RLS- und Unit-Tests
+- Startseite, /funktionen, /preise-Text, Hilfe-Artikel „Abbruch-Radar“, Neuerungen, Funktionsvideo coach-churnRadar de/en/tr
+
 ## [Unreleased] – Eigene Zirkel und aufklappbare Zirkel-Vorlagen (2026-12-15)
 
 ### Neu

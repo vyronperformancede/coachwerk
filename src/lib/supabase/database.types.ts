@@ -5592,6 +5592,11 @@ isOneToOne: false
 "client_cancel_appointment":
 { Args: { "p_id": string,"p_reason"?: string }; Returns: undefined
                            },
+"client_churn_signals":
+{ Args: { "p_org": string }; Returns: {
+              "checkins_due_28": number,"checkins_missed_28": number,"client_id": string,"client_locale": string,"coaching_start": string,"contract_end": string,"created_at": string,"first_name": string,"has_account": boolean,"last_activity_at": string,"last_name": string,"last_rating": number,"last_staff_message_at": string,"mood_avg_7": number,"mood_avg_prev_21": number,"mood_count_7": number,"nutrition_days_14": number,"nutrition_days_prev_28": number,"payment_issues": number,"status": string,"workouts_14": number,"workouts_prev_28": number
+            }[]
+                           },
 "client_engagement":
 { Args: { "p_org": string }; Returns: {
               "client_id": string,"coaching_end": string,"contract_end": string,"first_name": string,"follow_up_at": string,"last_activity_at": string,"last_name": string,"last_rating": number,"open_checkins": number,"overdue_checkins": number,"status": string,"surveys_open": number

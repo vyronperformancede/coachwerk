@@ -10,6 +10,11 @@ import type { Locale } from "@/i18n/config";
 export interface Release { date: string; title: string; items: string[] }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "Abbruch-Radar für Coaches", items: [
+    "Das Abbruch-Radar unter „Kundenbindung“ zeigt früh, welche Kunden abspringen könnten: weniger in der App, ausgelassene Check-ins, weniger Training oder Ernährungseinträge, sinkende Stimmung, offene Zahlungen.",
+    "Jede Einstufung nennt ihre Gründe. Dazu gibt es einen fertigen Nachrichtenvorschlag in der Sprache des Kunden, den du anpasst und direkt in den Chat sendest.",
+    "Auf dem Dashboard zeigt die Kachel „Abbruch-Radar“ die dringendsten Kunden, die du noch nicht angesprochen hast. Ohne KI, ohne Zusatzkosten, für Kunden unsichtbar.",
+  ] },
   { date: "2026-12-15", title: "Eigene Zirkel speichern", items: [
     "Unter „Meine Zirkel“ baust du dir eigene Zirkel aus beliebigen Übungen – mit Wiederholungen oder Zeit je Übung – und startest sie jederzeit wieder.",
     "Zirkel-Vorlagen lassen sich aufklappen: Du siehst alle Übungen, bevor du startest.",
@@ -119,6 +124,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "Churn radar for coaches", items: [
+    "The churn radar under “Retention” shows early which clients might drop out: less time in the app, skipped check-ins, less training or fewer food entries, falling mood, open payments.",
+    "Every rating names its reasons. You also get a ready message suggestion in the client's language that you adjust and send straight to the chat.",
+    "On the dashboard, the “Churn radar” tile shows the most urgent clients you haven't contacted yet. No AI, no extra cost, invisible to clients.",
+  ] },
   { date: "2026-12-15", title: "Save your own circuits", items: [
     "Under “My circuits” you build your own circuits from any exercises – with reps or time per exercise – and start them again anytime.",
     "Circuit templates can be expanded: you see all exercises before you start.",
@@ -228,6 +238,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Koçlar için bırakma radarı", items: [
+    "„Bağlılık“ altındaki bırakma radarı hangi danışanların bırakabileceğini erkenden gösterir: uygulamada daha az zaman, atlanan check-in'ler, daha az antrenman veya beslenme kaydı, düşen ruh hali, açık ödemeler.",
+    "Her değerlendirme nedenlerini gösterir. Ayrıca danışanın dilinde hazır bir mesaj önerisi alırsın; düzenleyip doğrudan sohbete gönderirsin.",
+    "Panoda „Bırakma radarı“ kutusu henüz iletişime geçmediğin en acil danışanları gösterir. Yapay zeka yok, ek maliyet yok, danışanlar görmez.",
+  ] },
   { date: "2026-12-15", title: "Kendi devrelerini kaydet", items: [
     "„Devrelerim“ altında istediğin egzersizlerden kendi devrelerini oluşturursun – egzersiz başına tekrar veya süreyle – ve istediğin zaman yeniden başlatırsın.",
     "Devre şablonları açılabilir: Başlamadan önce tüm egzersizleri görürsün.",

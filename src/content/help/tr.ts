@@ -538,6 +538,24 @@ export const helpTr: HelpTexts = {
         "Otomatik iste: „Otomasyonlar“ içinde „Başarı hikâyesi iste“ eylemini kullan, örneğin koçluk yıl dönümünde.",
       ],
     },
+    "abbruch-radar": {
+      title: "Bırakma radarı",
+      summary: "Hangi danışanların bırakabileceğini erkenden fark et ve uygun bir mesaj gönder.",
+      steps: [
+        "„Bağlılık“ı aç. İlk sekme „Bırakma radarı“ yüksek ve orta riskli danışanları gösterir.",
+        "Her ismin altında nedenler yazar, örneğin „16 gündür uygulamada değil“ veya „3 check-in'den 2 tanesi atlandı“.",
+        "Uygulama etkinliği, atlanan check-in'ler, önceki haftalara göre daha az antrenman ve beslenme kaydı, günlük durum, gecikmiş veya başarısız ödemeler, kötü değerlendirmeler ve yakında biten bir sözleşme değerlendirilir.",
+        "„Mesaj hazırla“ya dokun. Uygulama en önemli nedene uygun bir metni danışanın dilinde önerir.",
+        "Metni düzenle ve „Mesajı gönder“e dokun. Danışanla sohbete normal bir mesaj olarak gider.",
+        "Son 7 gün içinde senden mesaj alan herkes „İletişime geçildi“ olarak işaretlenir ve listede aşağı kayar.",
+        "Panodaki „Bırakma radarı“ kutusu henüz iletişime geçmediğin en acil danışanları gösterir.",
+      ],
+      tips: [
+        "Radar yapay zeka olmadan ve ek maliyet olmadan çalışır. Danışanlar değerlendirmelerini asla görmez.",
+        "Uygulama erişimi olmayan danışanlar: Metni kopyala ve WhatsApp veya e-posta ile gönder.",
+        "Antrenörler yalnızca kendilerine atanmış danışanları görür.",
+      ],
+    },
     "kunden-binden": {
       title: "Danışan bağlılığı: günlük durum, doğum günü ve yıl dönümü",
       summary: "Danışanlarının nasıl olduğunu gör ve otomatik olarak tebrik et.",
@@ -1150,7 +1168,7 @@ export const helpTr: HelpTexts = {
       steps: [
         "Danışanlar, iptaller, gelir ve koçluk süresi için „Raporlar“ı aç.",
         "Dönemi en üstte seç.",
-        "„Bağlılık“ı aç. Orada bir süredir aktif olmayan danışanları görürsün.",
+        "„Bağlılık“ı aç. Bırakma radarı kimin bırakabileceğini gösterir; „İpuçları“ altında bir süredir aktif olmayan danışanları görürsün.",
         "Kısa anketler gönder ve cevapları oku.",
       ],
     },

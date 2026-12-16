@@ -10,7 +10,9 @@ import { loadOrgTz, loadUpcoming } from "@/server/calendar";
 import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { getProfile, requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { Alert, EmptyState, StatCard } from "@/components/ui/feedback";
+import { Alert, Badge, EmptyState, StatCard } from "@/components/ui/feedback";
+import { loadChurnRadar } from "@/server/churn-radar";
+import type { MessageKey } from "@/i18n/translate";
 import { ButtonLink } from "@/components/ui/button";
 import { ClientStatusBadge } from "@/components/clients/status-badge";
 import { requestTime } from "@/lib/time";
@@ -57,6 +59,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
     : k === "appointments" ? permissions.has("calendar.manage")
     : ["openCheckins", "overdueCheckins", "reviewCheckins"].includes(k) ? permissions.has("checkins.manage")
     : ["revenue", "openPayments", "failedPayments"].includes(k) ? Boolean(x.canSeePayments)
+    : k === "churnRadar" ? permissions.has("clients.manage")
     : true;
   const available = [...STAT_WIDGETS, ...PANEL_WIDGETS].filter(allowed);
   const active = resolveWidgets(profile?.dashboard_widgets).filter(allowed);
@@ -80,6 +83,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
     failedPayments: { value: x.failedPayments ?? 0, icon: <AlertTriangle className="size-4" />, href: "/app/zahlungen" },
     cancellations: { value: x.cancellations ?? 0, icon: <UserMinus className="size-4" />, hint: period },
   };
+  const radar = active.includes("churnRadar") ? (await loadChurnRadar(membership.organizationId)).filter((e) => e.level !== "low" && !e.contactedRecently) : [];
   const statKeys = active.filter((k): k is (typeof STAT_WIDGETS)[number] => (STAT_WIDGETS as readonly string[]).includes(k));
   const panelKeys = active.filter((k): k is (typeof PANEL_WIDGETS)[number] => (PANEL_WIDGETS as readonly string[]).includes(k));
 
@@ -122,6 +126,26 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
+        {panelKeys.includes("churnRadar") && (
+          <Card style={{ order: panelKeys.indexOf("churnRadar") }} data-testid="dashboard-radar">
+            <CardHeader title={t("churnRadar.widget.title")} action={<Link href="/app/kundenbindung" className="text-sm text-gold hover:text-gold-light">{t("churnRadar.widget.all")}</Link>} />
+            {radar.length ? (
+              <ul className="divide-y divide-line">
+                {radar.slice(0, 5).map((e) => (
+                  <li key={e.clientId}>
+                    <Link href="/app/kundenbindung" className="flex min-h-12 items-center justify-between gap-3 px-5 py-2.5 hover:bg-surface-2">
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm">{e.name}</span>
+                        {e.reasons[0] && <span className="block truncate text-xs text-fg-3">{t(`churnRadar.reasons.${e.reasons[0].key}` as MessageKey, e.reasons[0].params)}</span>}
+                      </span>
+                      <Badge tone={e.level === "high" ? "danger" : "warning"}>{t(`churnRadar.levelShort.${e.level}` as MessageKey)}</Badge>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : <CardBody><p className="text-sm text-fg-3">{t("churnRadar.widget.none")}</p></CardBody>}
+          </Card>
+        )}
         {panelKeys.includes("appointments") && (
           <Card style={{ order: panelKeys.indexOf("appointments") }}>
             <CardHeader title={t("dashboard.upcomingAppointments")} action={<Link href="/app/kalender" className="text-sm text-gold hover:text-gold-light">{t("nav.calendar")}</Link>} />

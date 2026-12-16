@@ -258,9 +258,9 @@ export const deExt = {
   },
   retention: {
     title: "Kundenbindung",
-    subtitle: "Sachliche Hinweise, wo ein persönliches Gespräch sinnvoll sein kann – keine automatischen Bewertungen.",
-    tabs: { overview: "Hinweise", surveys: "Befragungen" },
-    signalsHint: "Jeder Hinweis nennt seinen Grund. Es gibt bewusst keine Punktzahl oder automatische Einstufung von Kunden.",
+    subtitle: "Erkenne früh, wer abspringen könnte, und melde dich rechtzeitig. Entscheiden und schreiben tust immer du.",
+    tabs: { radar: "Abbruch-Radar", overview: "Hinweise", surveys: "Befragungen" },
+    signalsHint: "Jeder Hinweis nennt seinen Grund. Eine Einstufung nach Abbruchrisiko mit Nachrichtenvorschlag findest du im Abbruch-Radar.",
     inactiveFor: "Ohne Aktivität seit",
     days: "{count} Tagen",
     showAll: "Alle aktiven Kunden",

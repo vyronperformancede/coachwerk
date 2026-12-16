@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeartHandshake, MessageSquareHeart } from "lucide-react";
+import { HeartHandshake, MessageSquareHeart, Radar } from "lucide-react";
 import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { formatDate } from "@/i18n/format";
@@ -14,19 +14,23 @@ import { Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
-import { CreateSurveyForm } from "./forms";
+import { CreateSurveyForm, RadarMessage } from "./forms";
+import { loadChurnRadar } from "@/server/churn-radar";
+import { messageReason, CHURN_THRESHOLDS } from "@/lib/churn-radar";
+import { messagesFor } from "@/i18n/dictionaries";
+import { createTranslator } from "@/i18n/translate";
 import { createRetentionTaskAction } from "./actions";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const generateMetadata = () => pageMetadata("retention");
-const TABS = ["overview", "surveys"] as const;
+const TABS = ["radar", "overview", "surveys"] as const;
 type Tab = (typeof TABS)[number];
 const INACTIVE_DAYS = [7, 14, 30] as const;
 
 export default async function RetentionPage({ searchParams }: PageProps<"/app/kundenbindung">) {
   const { membership } = await requirePermission("clients.manage");
   const sp = await searchParams;
-  const tab: Tab = TABS.includes(sp.tab as Tab) ? (sp.tab as Tab) : "overview";
+  const tab: Tab = TABS.includes(sp.tab as Tab) ? (sp.tab as Tab) : "radar";
   const { t, locale } = await getT();
   const supabase = await createClient();
 
@@ -41,6 +45,59 @@ export default async function RetentionPage({ searchParams }: PageProps<"/app/ku
     </nav>
   );
   const header = <PageHeader title={t("retention.title")} description={t("retention.subtitle")} />;
+
+  if (tab === "radar") {
+    const all = sp.alle === "1";
+    const entries = await loadChurnRadar(membership.organizationId);
+    const atRisk = entries.filter((e) => e.level !== "low");
+    const list = all ? entries : atRisk;
+    const count = (level: "high" | "medium") => atRisk.filter((e) => e.level === level).length;
+    return (
+      <>
+        {header}{nav}
+        <p className="mb-3 max-w-3xl text-sm text-fg-2">{t("churnRadar.intro")}</p>
+        <div className="mb-4 flex flex-wrap items-center gap-2 text-sm" data-testid="radar-summary">
+          <Badge tone="danger">{t("churnRadar.summary.high")}: {count("high")}</Badge>
+          <Badge tone="warning">{t("churnRadar.summary.medium")}: {count("medium")}</Badge>
+          <Badge tone="gold">{t("churnRadar.summary.contacted")}: {atRisk.filter((e) => e.contactedRecently).length}</Badge>
+          <Link href={`/app/kundenbindung?tab=radar${all ? "" : "&alle=1"}`} className="min-h-9 rounded-full border border-line px-3 py-1.5 text-fg-3 hover:text-fg">
+            {all ? t("churnRadar.filter.risk") : t("churnRadar.filter.all")}
+          </Link>
+        </div>
+        {!list.length ? <EmptyState icon={<Radar className="size-6" aria-hidden />} title={t("churnRadar.empty")} text={t("churnRadar.emptyText")} /> : (
+          <Card><ul className="divide-y divide-line" data-testid="radar-list">
+            {list.map((e) => {
+              // Vorschlag in der Sprache des Kunden (falls bekannt), sonst in der des Coaches
+              const tc = e.locale && e.locale !== locale ? createTranslator(messagesFor(e.locale)) : t;
+              const suggestion = tc(`churnRadar.messages.${messageReason(e.reasons)}` as MessageKey, { name: e.firstName });
+              return (
+                <li key={e.clientId} className="flex flex-wrap items-start gap-x-4 gap-y-2 px-5 py-4" data-level={e.level}>
+                  <div className="min-w-48 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Link href={`/app/kunden/${e.clientId}`} className="font-medium hover:text-gold">{e.name}</Link>
+                      <Badge tone={e.level === "high" ? "danger" : e.level === "medium" ? "warning" : "success"}>{t(`churnRadar.levels.${e.level}` as MessageKey)}</Badge>
+                      <span className="text-xs tabular-nums text-fg-3" title={t("churnRadar.scoreHint", { medium: CHURN_THRESHOLDS.medium, high: CHURN_THRESHOLDS.high })}>{t("churnRadar.score", { score: e.score })}</span>
+                      {e.contactedRecently && e.lastStaffMessageAt && <Badge tone="gold">{t("churnRadar.contacted", { date: formatDate(e.lastStaffMessageAt, locale) })}</Badge>}
+                    </div>
+                    {e.reasons.length > 0 && (
+                      <ul className="space-y-0.5 text-sm text-fg-2">
+                        {e.reasons.map((r) => <li key={r.key} className="flex gap-2"><span aria-hidden className="text-fg-3">•</span>{t(`churnRadar.reasons.${r.key}` as MessageKey, r.params)}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                  {e.level !== "low" && <div className="w-full sm:w-auto sm:max-w-md sm:flex-1"><RadarMessage clientId={e.clientId} name={e.firstName} suggestion={suggestion} hasAccount={e.hasAccount} /></div>}
+                </li>
+              );
+            })}
+          </ul></Card>
+        )}
+        <details className="mt-4 max-w-3xl text-sm text-fg-3">
+          <summary className="cursor-pointer text-fg-2">{t("churnRadar.howTitle")}</summary>
+          <p className="mt-2">{t("churnRadar.how")} {t("churnRadar.scoreHint", { medium: CHURN_THRESHOLDS.medium, high: CHURN_THRESHOLDS.high })}</p>
+        </details>
+      </>
+    );
+  }
 
   if (tab === "surveys") {
     const [{ data: surveys }, { data: requests }] = await Promise.all([
@@ -103,12 +160,12 @@ export default async function RetentionPage({ searchParams }: PageProps<"/app/ku
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         <span className="text-fg-3">{t("retention.inactiveFor")}</span>
         {INACTIVE_DAYS.map((d) => (
-          <Link key={d} href={`/app/kundenbindung?tage=${d}${all ? "&alle=1" : ""}`} aria-current={d === days ? "true" : undefined}
+          <Link key={d} href={`/app/kundenbindung?tab=overview&tage=${d}${all ? "&alle=1" : ""}`} aria-current={d === days ? "true" : undefined}
             className={cn("min-h-9 rounded-full border px-3 py-1.5", d === days ? "border-gold text-fg" : "border-line text-fg-3 hover:text-fg")}>
             {t("retention.days", { count: d })}
           </Link>
         ))}
-        <Link href={`/app/kundenbindung?tage=${days}${all ? "" : "&alle=1"}`} className="min-h-9 rounded-full border border-line px-3 py-1.5 text-fg-3 hover:text-fg">
+        <Link href={`/app/kundenbindung?tab=overview&tage=${days}${all ? "" : "&alle=1"}`} className="min-h-9 rounded-full border border-line px-3 py-1.5 text-fg-3 hover:text-fg">
           {all ? t("retention.onlySignals") : t("retention.showAll")}
         </Link>
       </div>

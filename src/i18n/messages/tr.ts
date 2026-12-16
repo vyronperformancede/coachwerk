@@ -12,6 +12,7 @@ import { trRunning } from "./running/tr";
 import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
 import { trDemo } from "./demo/tr";
+import { trChurnRadar } from "./churn-radar/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -30,6 +31,7 @@ export const tr: Messages = {
   loyalty: trLoyalty,
   nutriGoals: trNutriGoals,
   demo: trDemo,
+  churnRadar: trChurnRadar,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -185,7 +187,7 @@ export const tr: Messages = {
       openCheckins: "Açık check-in'ler", overdueCheckins: "Gecikmiş check-in'ler", reviewCheckins: "İncelenecek check-in'ler", unread: "Okunmamış mesajlar",
       openTasks: "Açık görevler", overdueTasks: "Gecikmiş görevler", followUps: "Takipler", sessionsToday: "Bugün tamamlanan antrenmanlar",
       sessions: "Tamamlanan antrenmanlar", revenue: "Koçluk geliri", openPayments: "Açık faturalar", failedPayments: "Başarısız ödemeler",
-      cancellations: "İptaller", appointments: "Yaklaşan randevular", recentClients: "En yeni danışanlar", upcomingEnds: "Koçluk bitiş tarihleri",
+      cancellations: "İptaller", appointments: "Yaklaşan randevular", recentClients: "En yeni danışanlar", churnRadar: "Bırakma radarı", upcomingEnds: "Koçluk bitiş tarihleri",
     },
     customize: {
       title: "Paneli özelleştir",
@@ -1777,7 +1779,7 @@ export const tr: Messages = {
       self_tracking: "Antrenman, devre antrenmanı (AMRAP, EMOM), GPX içe aktarmalı koşu planları, ölçümler, alışkanlıklar ve kardiyo",
       progress_photos: "Karşılaştırmalı gelişim fotoğrafları",
       coach_finder: "Koç bul ve iletişime geç",
-      core: "Danışanlar, antrenman, antrenman takibi, devre antrenmanı, koşu antrenmanı, check-in'ler, ilerleme, başarılar, mesajlar",
+      core: "Danışanlar, antrenman, antrenman takibi, devre antrenmanı, koşu antrenmanı, check-in'ler, ilerleme, başarılar, mesajlar, bırakma radarı",
       nutrition: "Beslenme planları, besin günlüğü, oruç zamanlayıcısı ve takviye planı",
       templates: "Hazır planlarla şablon kütüphanesi",
       automations: "Otomasyonlar",
@@ -2622,7 +2624,7 @@ export const tr: Messages = {
       heading: "Koçluk yazılımının özellikleri",
       intro: "Koçluk yazılımının ve danışan uygulamasının tüm özellikleri bir bakışta. Burada anlatılan her modül kullanımda; henüz geliştirilmekte olanları açıkça belirtiyoruz.",
       groups: {
-        clients: { title: "Danışanlar ve CRM", items: "Profil fotoğrafı, durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler|Danışanlar, planlar, egzersizler, tarifler ve mesajlar genelinde arama (Ctrl + K)|İlk girişte kısa tanıtım turu" },
+        clients: { title: "Danışanlar ve CRM", items: "Profil fotoğrafı, durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler|Danışanlar, planlar, egzersizler, tarifler ve mesajlar genelinde arama (Ctrl + K)|İlk girişte kısa tanıtım turu|Bırakma radarı: etkinlik, check-in, antrenman, ruh hali ve ödemelerden bırakma riski olan danışanları fark eder ve uygun bir mesaj önerir" },
         training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 12 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi|Her egzersize, kütüphane egzersizleri dahil, kendi teknik videonu yükle|Danışanların değiştirirken ilk gördüğü alternatifleri egzersiz başına belirle|Devreler: klasik devre, AMRAP (mümkün olduğunca çok tur) ve EMOM (her dakika bir egzersiz); tur, dinlenme ve süre hedefleriyle" },
         tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Devam eden antrenmana egzersiz ekle veya çıkar|Sonradan senkronizasyonla çevrimdışı kayıt – başlatılan antrenmana her zaman devam edilebilir|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok|Koç önerileri ve benzer egzersizlerle egzersiz değiştirme|Koçun teknik videosu doğrudan egzersizin yanında|Sesli sinyalli interval zamanlayıcı (EMOM, AMRAP, Tabata, özel aralıklar)|Plaka hesaplayıcı: barın her iki tarafına hangi plakalar|Koşu: 5 km'den maratona planlar, tempo, kişisel rekorlar, yarış tahmini ve haritalı GPX içe aktarma|Yönlendirmeli devre akışı: 3 turdan 1. tur büyük gösterilir, sıradaki egzersize otomatik geçiş, sesli sinyal ve titreşimli dinlenmeler, tur süreleriyle sonuç" },
         nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Şablon kütüphanesinden 4 hazır beslenme planı (ör. yağ kaybı, kas gelişimi, vejetaryen)|Hafta şeridi, kalori halkası, tek dokunuşla ekleme ve „1 yemek kaşığı“ ya da „1 dilim“ gibi porsiyonlarla besin günlüğü|Yazarken temel besin veritabanı (Alman BLS 4.0) ve Almanya ile Türkiye’den yaklaşık 240.000 markalı ürün|iPhone’da da çalışan barkod tarayıcı|Ortalama, makro dağılımı, lif, şeker, tuz ve su içeren haftalık değerlendirme|Besin değeri hesaplamalı kendi besinlerin ve tariflerin, alışveriş listesi|Kalori ve kilo gösterimi danışanlar için kapatılabilir|Besin günlüğü, su, alışveriş listesi|Öğün fotoğrafları: Danışanlar tabaklarını fotoğraflar, sen doğrudan fotoğrafa yorum yaparsın|Beslenme planı olmadan da antrenman ve dinlenme günleri için ayrı hedefler (karbonhidrat döngüsü)|Uyarlanabilir kalori hedefi: alım ve kilo eğiliminden haftalık öneri – bir şey değişmeden önce sen onaylarsın|Geçmişli aralıklı oruç zamanlayıcısı ve işaretlenebilir takviye planı, alım düzeni koç tarafından görülebilir" },
@@ -2955,6 +2957,7 @@ export const tr: Messages = {
       privacy: { title: "Tasarımdan gizlilik", text: "Veritabanı düzeyinde müşteri izolasyonu, yetki yönetimi, Face ID veya parmak izi ile giriş ve AB barındırmaya hazır mimari." },
       communication: { title: "Toplu mesajlar, topluluk ve randevular", text: "Tüm danışanlara veya bir gruba tek mesaj – hemen ya da planlı. Fotoğraf ve videolu topluluk. Randevuyu ertele, danışana bildirim gider." },
       loyalty: { title: "Danışan bağlılığı", text: "Web siten için başarı hikâyeleri, otomatik doğum günü ve yıl dönümü tebrikleri ve danışanlarının günlük durumu tek bakışta." },
+      churnRadar: { title: "Bırakma radarı", text: "Hangi danışanların bırakabileceğini erkenden fark eder: daha az giriş, atlanan check-in'ler, düşen ruh hali. Nedenleri ve hazır bir mesaj önerisiyle." },
       menu: { title: "Açıklamalı, düzenli menü", text: "En önemli öğeler hep en üstte, gerisi açılabilir gruplarda. Her öğenin yanındaki “?” ne işe yaradığını kısaca açıklar." },
     },
     featuresPaths: { label: "Özellikler", coach: "Koçlar için", selbst: "Kendi takibini yapanlar için" },

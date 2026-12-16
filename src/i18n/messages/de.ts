@@ -14,6 +14,7 @@ import { deRunning } from "./running/de";
 import { deLoyalty } from "./loyalty/de";
 import { deNutriGoals } from "./nutrition-goals/de";
 import { deDemo } from "./demo/de";
+import { deChurnRadar } from "./churn-radar/de";
 
 export const de = {
   ...deExt,
@@ -28,6 +29,7 @@ export const de = {
   loyalty: deLoyalty,
   nutriGoals: deNutriGoals,
   demo: deDemo,
+  churnRadar: deChurnRadar,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -283,7 +285,7 @@ export const de = {
       openCheckins: "Offene Check-ins", overdueCheckins: "Überfällige Check-ins", reviewCheckins: "Check-ins zu prüfen", unread: "Ungelesene Nachrichten",
       openTasks: "Offene Aufgaben", overdueTasks: "Überfällige Aufgaben", followUps: "Wiedervorlagen", sessionsToday: "Trainings heute abgeschlossen",
       sessions: "Abgeschlossene Trainings", revenue: "Coaching-Einnahmen", openPayments: "Offene Forderungen", failedPayments: "Fehlgeschlagene Zahlungen",
-      cancellations: "Kündigungen", appointments: "Anstehende Termine", recentClients: "Neueste Kunden", upcomingEnds: "Coaching-Enden",
+      cancellations: "Kündigungen", appointments: "Anstehende Termine", recentClients: "Neueste Kunden", churnRadar: "Abbruch-Radar", upcomingEnds: "Coaching-Enden",
     },
     customize: {
       title: "Dashboard anpassen",
@@ -2219,7 +2221,7 @@ export const de = {
       self_tracking: "Training, Zirkeltraining (AMRAP, EMOM), Laufpläne mit GPX-Import, Messwerte, Gewohnheiten und Cardio",
       progress_photos: "Fortschrittsfotos mit Vergleich",
       coach_finder: "Coach finden und anfragen",
-      core: "Kunden, Training, Workout-Tracker, Zirkeltraining, Lauftraining, Check-ins, Fortschritt, Erfolge, Nachrichten",
+      core: "Kunden, Training, Workout-Tracker, Zirkeltraining, Lauftraining, Check-ins, Fortschritt, Erfolge, Nachrichten, Abbruch-Radar",
       nutrition: "Ernährungspläne, Ernährungstagebuch, Fastentimer und Supplement-Plan",
       templates: "Vorlagen-Bibliothek mit fertigen Plänen",
       automations: "Automatisierungen",
@@ -3064,7 +3066,7 @@ export const de = {
       heading: "Funktionen der Coaching-Software",
       intro: "Alle Funktionen der Coaching-Software und der Kunden-App im Überblick. Jedes hier beschriebene Modul ist umgesetzt, und was noch in Arbeit ist, kennzeichnen wir offen.",
       groups: {
-        clients: { title: "Kunden und CRM", items: "Kundenprofile mit Profilbild, Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen|Globale Suche über Kunden, Pläne, Übungen, Rezepte und Nachrichten (Strg + K)|Kurze Einführungstour beim ersten Login" },
+        clients: { title: "Kunden und CRM", items: "Kundenprofile mit Profilbild, Status, Zielen, Tags und eigenen Feldern|Interne Coach-Notizen getrennt von kundensichtbaren Notizen|Gruppen, Filter, Sammelaktionen, CSV-Import und -Export|Aufgaben und Wiedervorlagen|Globale Suche über Kunden, Pläne, Übungen, Rezepte und Nachrichten (Strg + K)|Kurze Einführungstour beim ersten Login|Abbruch-Radar: erkennt Kunden mit Abbruchrisiko an Aktivität, Check-ins, Training, Stimmung und Zahlungen und schlägt eine passende Nachricht vor" },
         training: { title: "Trainingsplanung", items: "Programme mit Wochen, Tagen, Blöcken und Deload-Wochen|Sätze, Wiederholungen, RPE/RIR, Tempo, Pausen, Supersätze und mehr|Vorlagen, Versionierung, Planfreigabe ab Datum|Vorlagen-Bibliothek: 12 fertige Trainingspläne zum Sofortstarten, darunter 4 Zirkel-Vorlagen (Einsteiger bis Erfahren, Studio und Zuhause)|Übungsbibliothek mit über 250 Übungen und eigenen Übungen|Eigene Technik-Videos zu jeder Übung hochladen, auch zu Bibliotheksübungen|Alternativen je Übung festlegen, die Kunden beim Tauschen zuerst sehen|Zirkel anlegen: klassischer Zirkel, AMRAP (so viele Runden wie möglich) und EMOM (jede Minute eine Übung) mit Runden, Pausen und Zeitvorgaben" },
         tracker: { title: "Workout-Tracker", items: "Training am Smartphone mit Pausen-Timer|Letzte Leistung und persönliche Rekorde im Blick|Übungen im laufenden Training hinzufügen oder wieder entfernen|Offline-Erfassung mit späterer Synchronisierung – ein begonnenes Training lässt sich jederzeit fortsetzen|Volumen, Sätze und geschätztes 1RM (Epley) – keine erfundenen Messwerte|Übung tauschen mit Vorschlägen vom Coach und ähnlichen Übungen|Technik-Video des Coaches direkt bei der Übung|Intervall-Timer (EMOM, AMRAP, Tabata, eigene Intervalle) mit Signaltönen|Scheiben-Rechner: welche Scheiben auf jede Seite der Stange|Lauftraining: Laufpläne für 5 km bis Marathon, Pace, Bestzeiten, Wettkampfprognose und GPX-Import mit Karte|Geführter Zirkel-Ablauf: Runde 1 von 3 groß im Blick, automatischer Wechsel zur nächsten Übung, Pausen mit Ton und Vibration, Ergebnis mit Rundenzeiten" },
         nutrition: { title: "Ernährung", items: "Ernährungspläne mit Makrozielen, Trainings- und Ruhetagen|4 fertige Ernährungspläne aus der Vorlagen-Bibliothek (z. B. Fettabbau, Muskelaufbau, vegetarisch)|Ernährungstagebuch mit Wochenleiste, Kalorienring, Ein-Tipp-Plus und Portionen wie „1 EL“ oder „1 Scheibe“|Grunddatenbank (Bundeslebensmittelschlüssel 4.0) und rund 240.000 Markenprodukte aus Deutschland und der Türkei schon beim Tippen|Barcode-Scanner, auch auf dem iPhone|Wochenauswertung mit Durchschnitt, Makroverteilung, Ballaststoffen, Zucker, Salz und Wasser|Eigene Lebensmittel und Rezepte mit Nährwertberechnung, Einkaufsliste|Kalorien- und Gewichtsanzeige für Kunden abschaltbar|Ernährungsprotokoll, Wasser, Einkaufsliste|Mahlzeitenfotos: Kunden fotografieren ihren Teller, du kommentierst direkt am Foto|Eigene Ziele für Trainings- und Ruhetage (Carb Cycling), auch ohne Ernährungsplan|Adaptives Kalorienziel: wöchentlicher Vorschlag aus Zufuhr und Gewichtstrend – du bestätigst, bevor sich etwas ändert|Fastentimer mit Verlauf und Supplement-Plan zum Abhaken, Einnahmetreue für den Coach sichtbar" },
@@ -3398,6 +3400,7 @@ export const de = {
       privacy: { title: "Datenschutz von Anfang an", text: "Mandantentrennung auf Datenbankebene, Rechteverwaltung, Anmeldung mit Face ID oder Fingerabdruck und EU-Hosting-fähige Architektur." },
       communication: { title: "Rundnachrichten, Community und Termine", text: "Eine Nachricht an alle Kunden oder eine Gruppe – sofort oder geplant. Community mit Fotos und Videos. Termine verschieben, Kunde wird benachrichtigt." },
       loyalty: { title: "Kunden binden", text: "Erfolgsgeschichten für deine Website, Geburtstags- und Jubiläumsgrüße automatisch und die tägliche Tagesform deiner Kunden auf einen Blick." },
+      churnRadar: { title: "Abbruch-Radar", text: "Erkennt früh, welche Kunden abspringen könnten: weniger Logins, ausgelassene Check-ins, sinkende Stimmung. Mit Gründen und einem fertigen Nachrichtenvorschlag." },
       menu: { title: "Übersichtliches Menü mit Erklärungen", text: "Die wichtigsten Punkte immer oben, der Rest in aufklappbaren Gruppen. Ein „?“ neben jedem Punkt erklärt kurz, wofür er da ist." },
     },
     featuresPaths: { label: "Funktionen für", coach: "Für Coaches", selbst: "Für Selbst-Tracker" },
