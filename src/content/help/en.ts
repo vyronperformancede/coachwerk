@@ -411,6 +411,25 @@ export const helpEn: HelpTexts = {
         "The feature is included from the Plus subscription. Coached clients can use it if their coach's plan includes it.",
       ],
     },
+    "kuehlschrank-rezept": {
+      title: "Fridge recipe",
+      summary: "Photograph your fridge and get recipes that fit your remaining macros for today.",
+      steps: [
+        "Open “Nutrition”. For today you see the card “What should I cook? Photograph your fridge” at the top. Tap it.",
+        "The first time, you give one-time consent for the photos to be sent to the AI service together with your remaining daily values.",
+        "Tap “Take photo” or “Choose from photos”. Up to three photos are possible, for example fridge, freezer and pantry. Under “Also available” you can type in ingredients that are not in the picture.",
+        "Optionally choose preferences such as “Vegetarian” or “High protein”, how much time you have and whether you will eat anything else today.",
+        "Tap “Suggest recipes”. After about 15 to 40 seconds you see three single-serving recipes with estimated calories and macros, ingredients and method. The best fit is at the top.",
+        "Under “Recognised ingredients”, tap anything that is wrong or already used up, add something if needed and get new recipes with “Suggest again with this selection”, without a new photo.",
+        "Choose the meal and tap “Log” on the recipe you cooked. It then appears as a quick entry in your diary.",
+      ],
+      tips: [
+        "Recipes and nutrition values are estimates. Check ingredients yourself for freshness and intolerances.",
+        "Photos and results are not stored. Only the photos or the ingredient list, your remaining daily values and your preferences are transmitted, not your name.",
+        "Every suggestion, including “suggest again”, counts towards your monthly allowance. The number left is shown below the button. You withdraw consent under Settings → Consents.",
+        "The feature is included from the Plus subscription. Coached clients can use it if their coach's plan includes it.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Meal photos",
       summary: "Photograph your plate right in the food diary. Coached clients get comments from their coach.",
@@ -1135,6 +1154,21 @@ export const helpEn: HelpTexts = {
         "Photos and AI results are not stored. You only see what the client logs.",
         "Each client has a monthly scan limit. Scans do not count towards the AI quota of your check-in assistant.",
         "The values are estimates. For exact values the client logs individual foods as usual.",
+      ],
+    },
+    "kuehlschrank-rezept-kunden": {
+      title: "Fridge recipe for clients",
+      summary: "Your clients photograph their fridge and get recipes that fit their remaining macros.",
+      steps: [
+        "If the fridge recipe is included in your plan, your clients see the card “What should I cook? Photograph your fridge” in the food diary for today.",
+        "The client gives consent once, photographs the fridge or pantry and chooses preferences such as “Vegetarian” or the time available.",
+        "It is based on the daily targets from your nutrition plan or the client's own goals, minus what they have already eaten.",
+        "The client logs the recipe they cooked as a quick entry in one tap. You see it like any other entry in the nutrition log.",
+      ],
+      tips: [
+        "Photos and AI results are not stored. You only see what the client logs.",
+        "Each client has a monthly suggestion limit. It does not count towards the AI allowance of your check-in assistant.",
+        "The recipes are suggestions with estimated nutrition values and do not replace your nutrition plan.",
       ],
     },
     "mahlzeitenfotos-kommentieren": {
