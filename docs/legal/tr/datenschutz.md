@@ -55,6 +55,14 @@ Bir öneri için fotoğrafları (önceden küçültülmüş ve çekim yeri gibi 
 
 Fotoğrafları ve önerileri saklamayız; aylık sınırı uygulamak için yalnızca bir taramanın zamanını ve hesabını kaydederiz (hesapla birlikte silinir). Beslenme günlüğüne yalnızca kendi kaydettiğin girer. Besin değerleri tahmindir; otomatik bir karar verilmez (GDPR Md. 22). Bir koçun danışanıysan kullanımdan koçun sorumludur ve verileri onun adına işleriz (bkz. 2. bölüm). Onayını istediğin zaman ayarlarda „Onaylar“ altında gelecekte geçerli olmak üzere geri çekebilirsin.
 
+## 6c. Döngü takibi ve döngüye dayalı antrenman
+
+Döngü takibi isteğe bağlıdır ve yalnızca çalışma alanın için etkinleştirilmişse kullanılabilir. Takibi açık rızanla kendin etkinleştirirsin (GDPR Md. 9 f. 2 b. a). Kayıtların (tarih, kanama yoğunluğu, belirtiler, genel durum, notlar) ve ayarların (ör. döngü türü, ortalama döngü ve regl süresi, son reglin başlangıcı) saklanır.
+
+Antrenmanın ve kalorinin döngü evresine göre uyarlanması ayrıca isteğe bağlıdır ve zamanını kaydettiğimiz ayrı bir rıza gerektirir. Evre, girdiğin bilgilerden sunucumuzda tahmin edilir (takvim hesabı); bu sırada üçüncü kişilere veya yapay zekâ hizmetlerine veri aktarılmaz. "Daha hafif başla" notu antrenmanınla birlikte saklanmaz. Evre tahmini teşhis, doğum kontrol yöntemi veya tıbbi tavsiye değildir; otomatik karar verilmez (GDPR Md. 22).
+
+Koçun döngü verilerini, evreni ve ayarlarını yalnızca açıkça paylaşırsan görür; paylaşımı istediğin zaman sonlandırabilirsin. Uyarlamaları kapattığında bu rızayı geri almış olursun. "Tüm döngü verilerini sil" ile tüm kayıtlar, ayarlar ve paylaşımlar kalıcı olarak silinir; en geç hesabınla birlikte silinirler. Rızanın geri alınması, o zamana kadar yapılan işlemenin hukuka uygunluğunu etkilemez. Bir koçun danışanıysan işlemeden koçun sorumludur ve verileri onun adına işleriz (bkz. bölüm 2).
+
 ## 7. Abonelik ve ödemeler
 Koçlar ve kendi kendini takip edenler aboneliklerini ödeme hizmeti Stripe üzerinden öder. Ödeme verilerini (ör. kart numarası) doğrudan Stripe'a girersin; biz bunları almayız. Stripe'a yalnızca kuruluş adını, fatura bilgilerini ve hesap sahibinin e-posta adresini iletiriz ve Stripe'tan ödeme ve abonelik durumunu ve faturaları alırız. Kendi kendini takip eden olarak bir koç tarafından devralınırsan aboneliğini Stripe'ta duraklatır ve koçluktan sonra devam ettiririz; bu sırada yalnızca abonelik kimlikleri ve tutarlar işlenir, sağlık veya antrenman verileri işlenmez. Hukuki dayanaklar GDPR Md. 6 f. 1 b. b ve c'dir. Fatura ve muhasebe belgelerini yasal sürelere göre (AO § 147, HGB § 257: on yıla kadar) saklarız.
 

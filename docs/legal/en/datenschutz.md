@@ -55,6 +55,14 @@ For a suggestion, we transmit the photos (reduced in size beforehand and without
 
 We store neither the photos nor the suggestions, only the time and account of a scan in order to enforce the monthly limit (deleted with the account). Only what you log yourself is added to the food diary. The nutritional values are estimates; no automated decision is made (Art. 22 GDPR). If you are a client of a coach, your coach is responsible for the use and we process the data on the coach's behalf (see Section 2). You can withdraw your consent at any time with effect for the future in the settings under “Consents”.
 
+## 6c. Cycle tracker and cycle-based training
+
+The cycle tracker is voluntary and only available if it is enabled for your workspace. You switch it on yourself with your explicit consent (Art. 9(2)(a) GDPR). We store your entries (date, flow, symptoms, wellbeing, notes) and your settings (e.g. type of cycle, average cycle and period length, start of your last period).
+
+Adapting training and calories to your cycle phase is additionally optional and requires a separate consent, the time of which we store. The phase is estimated on our server from your entries (calendar calculation); no data is passed to third parties or AI services. The "start lighter" notice is not stored with your workout. The phase estimate is not a diagnosis, not a method of contraception and not medical advice; no automated decision is made (Art. 22 GDPR).
+
+Your coach only sees your cycle data, phase and settings if you explicitly share them; you can end the share at any time. Switching the adaptations off withdraws that consent. "Delete all cycle data" permanently deletes all entries, settings and shares; at the latest they are deleted together with your account. Withdrawal does not affect the lawfulness of processing carried out before it. If you are a client of a coach, your coach is the controller and we process the data on their behalf (see section 2).
+
 ## 7. Subscription and payments
 Coaches and self-trackers pay for their subscription via the payment service Stripe. You enter the payment data (e.g. card number) directly at Stripe; we do not receive it. We only transmit the organisation name, billing details and the owner's email address to Stripe and receive the payment and subscription status as well as invoices from Stripe. If you as a self-tracker are taken over by a coach, we pause your subscription at Stripe and resume it after the coaching; only subscription identifiers and amounts are processed, no health or training data. The legal bases are Art. 6 (1) (b) and (c) GDPR. We keep invoices and accounting records in accordance with the statutory periods (Section 147 AO, Section 257 HGB: up to ten years).
 
