@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { unsubscribePushBeforeLogout } from "@/components/pwa/push-toggle";
-import { ArrowLeft, BarChart3, Building2, Lock, ScrollText, Bell, BookOpen, Workflow, CreditCard, Wallet, FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, LifeBuoy, TrendingUp, UserPlus, Users, UsersRound, X, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox, Star, Gift, TicketPercent, CircleHelp, Medal, LibraryBig, Link2, ChevronRight, Timer } from "lucide-react";
+import { ArrowLeft, BarChart3, Building2, Lock, ScrollText, Bell, BookOpen, Workflow, CreditCard, Wallet, FileSignature, Footprints, ListTodo, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, LogOut, Menu, MessageCircle, CalendarDays, Settings, ShieldCheck, LifeBuoy, TrendingUp, UserPlus, Users, UsersRound, X, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox, Star, Gift, TicketPercent, CircleHelp, Medal, LibraryBig, Link2, ChevronRight, Timer, Palette } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/feedback";
@@ -16,7 +16,7 @@ import { GlobalSearch, SearchButton } from "./global-search";
 import { TourGuide } from "./tour-guide";
 import type { TourKind } from "@/lib/tour";
 
-export const navIcons = { ArrowLeft, BarChart3, Building2, Lock, ScrollText, BookOpen, CreditCard, Wallet, Workflow, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, LifeBuoy, UserPlus, Users, UsersRound, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox, Star, Gift, TicketPercent, Medal, LibraryBig, Link2, Timer } as const;
+export const navIcons = { ArrowLeft, BarChart3, Building2, Lock, ScrollText, BookOpen, CreditCard, Wallet, Workflow, FileSignature, CalendarDays, MessageCircle, Footprints, ListTodo, TrendingUp, ClipboardCheck, Dumbbell, Home, Salad, LayoutDashboard, ListChecks, Settings, ShieldCheck, LifeBuoy, UserPlus, Users, UsersRound, FileText, HeartHandshake, Gauge, Route, MessageSquareHeart, Film, Group, MessagesSquare, Trophy, FileUp, Webhook, Activity, Globe, GraduationCap, MapPin, QrCode, FlaskConical, CalendarHeart, IdCard, UserSearch, Inbox, Star, Gift, TicketPercent, Medal, LibraryBig, Link2, Timer, Palette } as const;
 
 /** Upgrade-Hinweis für gesperrte Menüpunkte (Tarif nicht enthalten). Gibt nichts frei – nur Information und Link. */
 function UpgradeDialog({ item, onClose, onNavigate }: { item: NavItem; onClose: () => void; onNavigate?: () => void }) {
@@ -290,8 +290,19 @@ function PlanBox({ plan, onNavigate }: { plan: ShellPlan; onNavigate?: () => voi
   );
 }
 
+/** Coach-Branding der Kunden-App: eigenes Logo bzw. App-Name statt A-I-1-Logo. */
+export interface ShellBrand { name: string; logoSrc: string | null }
+
+function ShellLogo({ custom, compact = false }: { custom?: ShellBrand; compact?: boolean }) {
+  if (!custom) return <Logo compact={compact} />;
+  return custom.logoSrc
+    // eslint-disable-next-line @next/next/no-img-element -- öffentliche, bereits optimierte WebP-Datei des Coaches
+    ? <img src={custom.logoSrc} alt={custom.name} data-testid="shell-brand-logo" className={cn("w-auto shrink-0 object-contain object-left", compact ? "h-9 max-w-[170px]" : "h-12 max-w-[200px]")} />
+    : <span data-testid="shell-brand-name" className={cn("truncate font-semibold text-gold", compact ? "text-base" : "text-lg")}>{custom.name}</span>;
+}
+
 export function AppShell({
-  items, userName, orgName, children, poweredBy, notifications, plan, search, tour, avatarSrc,
+  items, userName, orgName, children, poweredBy, notifications, plan, search, tour, avatarSrc, customBrand,
 }: {
   items: NavItem[]; userName: string; orgName: string; children: ReactNode; poweredBy?: boolean; notifications?: { href: string; count: number }; plan?: ShellPlan;
   /** Globale Suche (Coach-Portal bzw. Kunden-App) */
@@ -300,6 +311,8 @@ export function AppShell({
   tour?: { kind: TourKind; auto: boolean };
   /** eigenes Profilbild (signierte URL) */
   avatarSrc?: string | null;
+  /** Coach-Branding (Business): ersetzt das Produktlogo in Seitenleiste und Kopfzeile */
+  customBrand?: ShellBrand;
 }) {
   const { t } = useT();
   const pathname = usePathname();
@@ -318,7 +331,7 @@ export function AppShell({
     <div className="flex h-full flex-col">
       <div className="px-4 pb-4 pt-5">
         <div className="flex items-center justify-between gap-2">
-          <Logo />
+          <ShellLogo custom={customBrand} />
           {notifications && <span className="hidden lg:block"><NotificationBell {...notifications} /></span>}
         </div>
         <p className="mt-4 truncate text-xs font-medium uppercase tracking-wider text-fg-3" title={orgName}>{orgName}</p>
@@ -361,7 +374,7 @@ export function AppShell({
       <aside className="hidden print:!hidden border-r border-line bg-bg-2 lg:sticky lg:top-0 lg:block lg:h-dvh">{sidebar}</aside>
 
       <header className="print:!hidden sticky top-0 z-30 box-content flex h-14 items-center justify-between border-b border-line bg-bg/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
-        <Logo compact />
+        <ShellLogo custom={customBrand} compact />
         <span className="flex items-center gap-1">
         {search && <SearchButton variant="icon" />}
         <HelpLink pathname={pathname} />
