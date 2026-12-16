@@ -8,6 +8,7 @@ import { trAchievements } from "./achievements/tr";
 import { trNavMenu } from "./nav-menu/tr";
 import { trTrainingTools } from "./training-tools/tr";
 import { trCircuit } from "./circuit/tr";
+import { trMenuScan } from "./menu-scan/tr";
 import { trRunning } from "./running/tr";
 import { trLoyalty } from "./loyalty/tr";
 import { trNutriGoals } from "./nutrition-goals/tr";
@@ -26,6 +27,7 @@ export const tr: Messages = {
   navMenu: trNavMenu,
   trainingTools: trTrainingTools,
   circuit: trCircuit,
+  menuScan: trMenuScan,
   running: trRunning,
   loyalty: trLoyalty,
   nutriGoals: trNutriGoals,
@@ -367,7 +369,7 @@ export const tr: Messages = {
       withdraw: "Geri çek",
       required: "Hizmeti kullanmak için gerekli – sonlandırmak için hesabının silinmesini talep et",
       draft: "Taslak – hukuki inceleme gerekli",
-      kind: { terms: "Kullanım koşulları", consumer_terms: "Bireysel kullanım koşulları", privacy: "Gizlilik politikası", health_data: "Sağlık verilerinin işlenmesi", progress_photos: "İlerleme fotoğrafları", marketing_photos: "Fotoğrafların pazarlamada kullanımı", ai_processing: "Yapay zekâ ile işleme", ai_lab_import: "Laboratuvar raporlarının yapay zekâ ile okunması", vialwerk_link: "Vialwerk bağlantısı", other: "Diğer onay" },
+      kind: { terms: "Kullanım koşulları", consumer_terms: "Bireysel kullanım koşulları", privacy: "Gizlilik politikası", health_data: "Sağlık verilerinin işlenmesi", progress_photos: "İlerleme fotoğrafları", marketing_photos: "Fotoğrafların pazarlamada kullanımı", ai_processing: "Yapay zekâ ile işleme", ai_lab_import: "Laboratuvar raporlarının yapay zekâ ile okunması", ai_menu_scan: "Menü tarayıcı (yapay zekâ)", vialwerk_link: "Vialwerk bağlantısı", other: "Diğer onay" },
     },
     fullName: "Ad", orgName: "İşletme adı", legalName: "Resmî unvan", address: "Sokak ve numara", postalCode: "Posta kodu",
     city: "Şehir", vatId: "KDV numarası", accentColor: "Vurgu rengi (beyaz etiket)",
@@ -1795,6 +1797,7 @@ export const tr: Messages = {
       lab_values: "Laboratuvar değerleri kaydı (isteğe bağlı, inceleme sonrası)",
       cycle_tracking: "Gönüllü döngü takibi (isteğe bağlı, inceleme sonrası)",
       lab_ai: "Laboratuvar raporlarını yapay zekâ ile okuma (isteğe bağlı, inceleme sonrası)",
+      menu_ai: "Yapay zekâ destekli menü tarayıcı (makrolarına uygun yemekler)",
       ai_assistant: "Check-in'ler için yapay zekâ asistanı (taslaklar)",
     },
     banner: {

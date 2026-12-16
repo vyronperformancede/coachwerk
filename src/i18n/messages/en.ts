@@ -8,6 +8,7 @@ import { enAchievements } from "./achievements/en";
 import { enNavMenu } from "./nav-menu/en";
 import { enTrainingTools } from "./training-tools/en";
 import { enCircuit } from "./circuit/en";
+import { enMenuScan } from "./menu-scan/en";
 import { enRunning } from "./running/en";
 import { enLoyalty } from "./loyalty/en";
 import { enNutriGoals } from "./nutrition-goals/en";
@@ -22,6 +23,7 @@ export const en: Messages = {
   navMenu: enNavMenu,
   trainingTools: enTrainingTools,
   circuit: enCircuit,
+  menuScan: enMenuScan,
   running: enRunning,
   loyalty: enLoyalty,
   nutriGoals: enNutriGoals,
@@ -363,7 +365,7 @@ export const en: Messages = {
       withdraw: "Withdraw",
       required: "Required to use the service – request account deletion to end it",
       draft: "Draft – legal review required",
-      kind: { terms: "Terms", consumer_terms: "Terms of use", privacy: "Privacy policy", health_data: "Processing of health data", progress_photos: "Progress photos", marketing_photos: "Use of photos for marketing", ai_processing: "AI processing", ai_lab_import: "AI reading of lab reports", vialwerk_link: "Link with Vialwerk", other: "Other consent" },
+      kind: { terms: "Terms", consumer_terms: "Terms of use", privacy: "Privacy policy", health_data: "Processing of health data", progress_photos: "Progress photos", marketing_photos: "Use of photos for marketing", ai_processing: "AI processing", ai_lab_import: "AI reading of lab reports", ai_menu_scan: "Menu scanner (AI)", vialwerk_link: "Link with Vialwerk", other: "Other consent" },
     },
     fullName: "Name", orgName: "Business name", legalName: "Legal name", address: "Street and number", postalCode: "Postal code",
     city: "City", vatId: "VAT ID", accentColor: "Accent colour (white label)",
@@ -1791,6 +1793,7 @@ export const en: Messages = {
       lab_values: "Lab value documentation (optional, after review)",
       cycle_tracking: "Voluntary cycle tracker (optional, after review)",
       lab_ai: "Read lab reports with AI (optional, after review)",
+      menu_ai: "AI menu scanner (dishes that fit your macros)",
       ai_assistant: "AI assistant for check-ins (drafts)",
     },
     banner: {
