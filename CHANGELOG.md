@@ -8,7 +8,7 @@
 - Einstieg als Karte im Tagebuch (nur heute, nur wenn freigeschaltet); Fotos im Browser verkleinert, serverseitig ohne Metadaten neu kodiert, weder gespeichert noch geloggt
 - Schranken: `ANTHROPIC_API_KEY`, Schalter `module.fridge_ai` (standardmäßig AUS), Tariffunktion `fridge_ai` (Coach- und Nutzer-Tarife, zusammen mit `nutrition`), kein Testzeitraum, eigene Einwilligung (`ai_fridge_recipe`), Monatslimit je Person (`system_settings` `ai.fridge_recipe`, Standard 20), 5 Vorschläge je 10 Minuten; Modell `claude-sonnet-5-5` (`AI_FRIDGE_MODEL` änderbar)
 - Migration `20261217000100_fridge_recipe`: Schalter, Einstellung, Tabelle `fridge_recipe_usage` (nur Zeitpunkt), Einwilligungstext, `my_fridge_recipe_status`, `fridge_recipe_consume` (nur Systemprozesse); RLS-, Unit- und E2E-Tests (gegen lokalen KI-Ersatz)
-- Datenschutzerklärung Abschnitt 6g + Anthropic in der Empfängerliste (de/en/tr); Startseite, /funktionen, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideos de/en/tr
+- Datenschutzerklärung Abschnitt 6h + Anthropic in der Empfängerliste (de/en/tr); Startseite, /funktionen, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideos de/en/tr
 
 ## [Unreleased] – Umsatz-Cockpit mit Prognose (2026-12-16)
 

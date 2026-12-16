@@ -86,7 +86,7 @@ For a draft, we transmit your answers in the health questionnaire (e.g. goals, t
 
 The draft is only visible to your coach and is not stored unless they adopt it. Your coach reviews and edits it before assigning a plan to you; no automated decision is made (Art. 22 GDPR). Apart from that, we only store the time of use to enforce the usage quota. Your coach is the controller; we process the data on their behalf (see Section 2). You can withdraw your consent at any time with effect for the future in the settings; after that, no further data is transmitted to Anthropic.
 
-## 6g. Fridge recipe
+## 6h. Fridge recipe
 
 With the fridge recipe you can take up to three photos of your fridge, freezer or pantry and get recipes suggested that fit your remaining daily values. The feature is optional, included only in certain plans and used only if you have expressly consented to it in the app (Art. 6(1)(a) GDPR; insofar as your nutrition values allow conclusions about your health, Art. 9(2)(a) GDPR).
 
@@ -132,7 +132,7 @@ We use the following service providers, with whom data processing agreements are
 - Vercel Inc. (USA) – hosting of the website and application, server functions in Frankfurt am Main (region fra1), worldwide delivery network for static content.
 - Stripe Payments Europe Ltd. (Ireland) with Stripe Inc. (USA) – payment processing and invoices.
 - Alfahosting GmbH (Halle (Saale), Germany) – sending system emails.
-- Anthropic Ireland, Limited (Ireland) with Anthropic PBC (USA) – creation of suggestions by the AI assistant, only after activation by the coach and with your consent (see Section 6a), reply suggestions in chat, only after activation by the coach and with your consent (see Section 6e), creation of plan drafts from the health questionnaire, only after activation by the coach and with your consent (see Section 6f), analysis of menu photos for the menu scanner, only with your consent (see Section 6b), analysis of fridge photos for the fridge recipe, only with your consent (see Section 6g), and reading of lab reports, only with your consent (see Section 6d). Processing may take place in the USA.
+- Anthropic Ireland, Limited (Ireland) with Anthropic PBC (USA) – creation of suggestions by the AI assistant, only after activation by the coach and with your consent (see Section 6a), reply suggestions in chat, only after activation by the coach and with your consent (see Section 6e), creation of plan drafts from the health questionnaire, only after activation by the coach and with your consent (see Section 6f), analysis of menu photos for the menu scanner, only with your consent (see Section 6b), analysis of fridge photos for the fridge recipe, only with your consent (see Section 6h), and reading of lab reports, only with your consent (see Section 6d). Processing may take place in the USA.
 
 For providers based in the USA, access from the USA cannot be ruled out. Transfers to the USA are based on the European Commission's adequacy decision on the EU-US Data Privacy Framework, insofar as the provider is certified under it, and otherwise on the European Commission's standard contractual clauses (Art. 46 (2) (c) GDPR). Data is only passed on to other third parties if we are legally obliged to do so.
 
