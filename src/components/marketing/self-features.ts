@@ -1,4 +1,4 @@
-import { Camera, Footprints, Repeat, Dumbbell, LineChart, ListTodo, Medal, Salad, Smile, Sparkles, Timer, TimerReset, UserSearch } from "lucide-react";
+import { CalendarHeart, Camera, Footprints, Repeat, Dumbbell, LineChart, ListTodo, Medal, Salad, Smile, Sparkles, Timer, TimerReset, UserSearch } from "lucide-react";
 
 /** Funktionen für Selbst-Tracker, jeweils mit dem kleinsten Nutzer-Abo, das sie enthält (siehe Preisseite). */
 export const SELF_FEATURES = [
@@ -11,9 +11,16 @@ export const SELF_FEATURES = [
   { key: "achievements", Icon: Medal, from: "basic" },
   { key: "yearReview", Icon: Sparkles, from: "basic" },
   { key: "dailyCheck", Icon: Smile, from: "basic" },
+  { key: "cycleSync", Icon: CalendarHeart, from: "basic" },
   { key: "nutrition", Icon: Salad, from: "plus" },
   { key: "mealPhotos", Icon: Camera, from: "plus" },
   { key: "nutritionGoals", Icon: Timer, from: "plus" },
   { key: "photos", Icon: Camera, from: "plus" },
   { key: "coachFinder", Icon: UserSearch, from: "premium" },
 ] as const;
+
+/** Zyklusbasiertes Training erst bewerben, wenn der globale Schalter (nach Rechtsprüfung) an ist. */
+export const withCycleFeature = <T extends { key: string }>(list: readonly T[], cycleOn: boolean): T[] =>
+  list.filter((f) => cycleOn || f.key !== "cycleSync");
+/** Gleiches für Video-IDs (`coach-cycleSync`, `self-cycleSync`). */
+export const withCycleVideo = (ids: readonly string[], cycleOn: boolean): string[] => ids.filter((id) => cycleOn || !id.endsWith("-cycleSync"));

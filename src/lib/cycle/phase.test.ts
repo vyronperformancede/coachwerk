@@ -99,7 +99,7 @@ describe("cycleAdvice", () => {
     expect(at(9)).toEqual({ intensity: "push", lighterPct: 0, kcalDelta: 0, byWellbeing: false });
     expect(at(14).intensity).toBe("push");
     expect(at(18)).toEqual({ intensity: "moderate", lighterPct: 0, kcalDelta: 150, byWellbeing: false });
-    expect(at(26)).toEqual({ intensity: "moderate", lighterPct: 10, kcalDelta: 150, byWellbeing: false });
+    expect(at(26)).toEqual({ intensity: "easy", lighterPct: 10, kcalDelta: 150, byWellbeing: false });
   });
   it("Kalorien nur, wenn eingeschaltet", () => {
     expect(at(18, { adapt_nutrition: false }).kcalDelta).toBe(0);

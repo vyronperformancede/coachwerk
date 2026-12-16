@@ -17,6 +17,7 @@ import { localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
+import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -64,8 +65,14 @@ for (const c of [jana, lena]) {
   const row = (await admin.from("clients").select("id, organization_id, user_id").eq("id", jana.id).single()).data;
   await seedOwnCircuit(admin, { org: row.organization_id, clientId: row.id, userId: row.user_id });
 }
+// Zyklusbasiertes Training: Jana (eigene Anpassung) und Lena (Freigabe an den Demo-Coach)
+for (const [c, share] of [[jana, false], [lena, true]]) {
+  const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
+  const member = share ? (await admin.from("organization_members").select("id").eq("organization_id", row.organization_id).eq("user_id", coachUserId).single()).data.id : null;
+  await seedCycle(admin, { org: row.organization_id, clientId: row.id, shareWithMember: member });
+}
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
-const fill = (p) => p.replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+const fill = (p) => p.replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -124,6 +131,7 @@ if (!pdfOnly) {
       await localizeSupplements(admin, locale);
       await localizeRunning(admin, locale);
       await localizeCircuits(admin, locale);
+      await localizeCycle(admin, locale);
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)

@@ -155,6 +155,24 @@ export const helpDe: HelpTexts = {
         "Du kannst den Zirkel pausieren, das Fenster schließen und später fortsetzen. Der Ablauf bleibt gespeichert, auch offline.",
       ],
     },
+    "zyklusbasiertes-training": {
+      title: "Zyklusbasiertes Training",
+      summary: "Lass Trainingsintensität und Kalorienziel freiwillig an deine Zyklusphase anpassen.",
+      steps: [
+        "Öffne „Zyklus“ im Menü. Ist der Tracker noch aus, aktivierst du ihn mit deiner Einwilligung. Der Bereich erscheint nur, wenn er in deinem Zugang freigeschaltet ist.",
+        "Trag unter „Einstellungen für die Anpassung“ den ersten Tag deiner letzten Periode, die ungefähre Zykluslänge und die Dauer der Periode ein. Alternativ trägst du die Blutungstage im Tagebuch ein.",
+        "Wähle, was angepasst werden soll: Training (Hinweise und Vorschlag für leichtere Tage) und/oder Kalorienziel in der Lutealphase. Bestätige einmalig die Einwilligung und speichere.",
+        "Die Karte zeigt deine geschätzte Phase, den Zyklustag, die nächste Periode und einen Vorschlag für die Trainingsintensität.",
+        "Im Training siehst du die Phase über dem heutigen Training. An leichteren Tagen startest du mit „Leichter starten (−10 %)“, dann sind die geplanten Gewichte 10 % niedriger. Jeden Satz kannst du trotzdem frei ändern.",
+        "Im Ernährungstagebuch wird dein eigenes Kalorienziel in der Lutealphase um den gewählten Zuschlag erhöht (Standard 150 kcal, über Kohlenhydrate). Ein Plan vom Coach bleibt unverändert.",
+      ],
+      tips: [
+        "Je mehr Perioden du einträgst, desto genauer wird die Schätzung. Ab zwei Perioden berechnet die App die Zykluslänge selbst.",
+        "Mit hormoneller Verhütung gibt es keine natürlichen Phasen, deshalb passt die App dann nichts nach Phase an. Trägst du eine niedrige Tagesform ein, schlägt sie trotzdem einen leichteren Tag vor.",
+        "Niemand sieht deine Zyklusdaten, solange du sie nicht freigibst. Schaltest du beide Anpassungen aus, wird die Einwilligung widerrufen. Mit „Alle Zyklusdaten löschen“ ist alles weg.",
+        "Allgemeine Orientierung, kein medizinischer Rat und keine Verhütungsmethode.",
+      ],
+    },
     "eigene-zirkel": {
       title: "Eigene Zirkel bauen und speichern",
       summary: "Stell dir einen Zirkel aus beliebigen Übungen zusammen, speichere ihn und starte ihn jederzeit wieder.",
@@ -827,6 +845,22 @@ export const helpDe: HelpTexts = {
       tips: [
         "In der Vorlagen-Bibliothek findest du vier fertige Zirkel-Pläne: Ganzkörper zu Hause, AMRAP mit Kettlebell, EMOM Athletik und Studio-Zirkel an Maschinen.",
         "Kunden können im freien Training auch selbst Zirkel bilden oder die Zirkel-Vorlagen starten.",
+      ],
+    },
+    "zyklus-kundinnen": {
+      title: "Zyklusbasiertes Training bei Kundinnen",
+      summary: "Sieh die Zyklusphase einer Kundin, wenn sie dir ihre Daten freigibt, und plane passend.",
+      steps: [
+        "Kundinnen aktivieren den Zyklus-Tracker und die Anpassung selbst und freiwillig in ihrer App. Du kannst das nicht für sie einschalten.",
+        "Gibt eine Kundin dir ihre Zyklusdaten frei, öffne ihre Kundenakte und dann „Freigegebene Gesundheitsdaten“.",
+        "Oben siehst du die geschätzte Phase mit Zyklustag, Phasenleiste und dem Vorschlag für die Trainingsintensität.",
+        "Darunter steht, ob sie Trainingsanpassung und Kalorienzuschlag in der Lutealphase eingeschaltet hat.",
+        "Nutze das für deine Planung, zum Beispiel schwere Einheiten eher in die Follikelphase und Deload-Tage vor die Periode.",
+      ],
+      tips: [
+        "Die Freigabe kann die Kundin jederzeit widerrufen. Dann siehst du sofort nichts mehr.",
+        "Der Kalorienzuschlag gilt nur für die eigenen Tagesziele der Kundin, nie für deinen Ernährungsplan.",
+        "Gib keine medizinischen Ratschläge auf Basis der Phase. Bei Beschwerden gehört die Kundin zur Ärztin oder zum Arzt.",
       ],
     },
     "lauftraining-kunden": {

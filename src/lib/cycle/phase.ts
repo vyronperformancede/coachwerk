@@ -138,8 +138,8 @@ export function cycleAdvice(info: PhaseResult, settings: CycleSettingsLite | nul
   const lateLuteal = info.phase === "luteal" && info.cycleDay > info.cycleLength - 5;
   let intensity: Intensity =
     info.phase === "menstrual" ? "easy" : info.phase === "follicular" || info.phase === "ovulatory" ? "push" : "moderate";
-  if (lowDay) intensity = "easy";
-  const lighterPct = intensity === "easy" || lateLuteal ? LIGHTER_PCT : 0;
+  if (lowDay || lateLuteal) intensity = "easy";
+  const lighterPct = intensity === "easy" ? LIGHTER_PCT : 0;
   const kcalDelta = settings.adapt_nutrition && info.phase === "luteal" ? clamp(Math.round(settings.luteal_kcal), LUTEAL_KCAL.min, LUTEAL_KCAL.max) : 0;
   return { intensity, lighterPct, kcalDelta, byWellbeing: lowDay };
 }

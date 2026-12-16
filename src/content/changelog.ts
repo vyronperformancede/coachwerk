@@ -7,9 +7,19 @@ import type { Locale } from "@/i18n/config";
  * Jede Sprache hat dieselben Einträge in derselben Reihenfolge (Unit-Test prüft das).
  * Neue Funktionen: Eintrag oben ergänzen – in de, en und tr.
  */
-export interface Release { date: string; title: string; items: string[] }
+export interface Release {
+  date: string; title: string; items: string[];
+  /** Nur zeigen, wenn das Modul global freigeschaltet ist (z. B. Zyklus nach Rechtsprüfung). */
+  requires?: "cycle";
+}
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "Zyklusbasiertes Training", requires: "cycle", items: [
+    "Freiwillig für Frauen: Die App schätzt deine Zyklusphase aus deinen Einträgen und zeigt dir passende Trainingshinweise.",
+    "An leichteren Tagen startest du dein Training mit einem Tipp 10 % leichter. Jeden Satz kannst du trotzdem frei anpassen.",
+    "Auf Wunsch steigt dein eigenes Kalorienziel in der Lutealphase leicht an (Standard +150 kcal).",
+    "Deine Daten bleiben privat: Coaches sehen die Phase nur, wenn du sie freigibst. Abschalten und Löschen geht jederzeit.",
+  ] },
   { date: "2026-12-15", title: "Eigene Zirkel speichern", items: [
     "Unter „Meine Zirkel“ baust du dir eigene Zirkel aus beliebigen Übungen – mit Wiederholungen oder Zeit je Übung – und startest sie jederzeit wieder.",
     "Zirkel-Vorlagen lassen sich aufklappen: Du siehst alle Übungen, bevor du startest.",
@@ -119,6 +129,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "Cycle-based training", requires: "cycle", items: [
+    "Voluntary for women: the app estimates your cycle phase from your entries and shows you fitting training tips.",
+    "On lighter days you start your workout 10% lighter with one tap. You can still adjust every set freely.",
+    "If you like, your own calorie goal rises slightly in the luteal phase (+150 kcal by default).",
+    "Your data stays private: coaches only see the phase if you share it. You can switch it off and delete it at any time.",
+  ] },
   { date: "2026-12-15", title: "Save your own circuits", items: [
     "Under “My circuits” you build your own circuits from any exercises – with reps or time per exercise – and start them again anytime.",
     "Circuit templates can be expanded: you see all exercises before you start.",
@@ -228,6 +244,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Döngüye göre antrenman", requires: "cycle", items: [
+    "Kadınlar için gönüllü: Uygulama kayıtlarından döngü evreni tahmin eder ve sana uygun antrenman ipuçları gösterir.",
+    "Daha hafif günlerde antrenmanına tek dokunuşla %10 daha hafif başlarsın. Her seti yine de serbestçe değiştirebilirsin.",
+    "İstersen luteal evrede kendi kalori hedefin biraz artar (varsayılan +150 kcal).",
+    "Verilerin gizli kalır: Koçlar evreyi yalnızca sen paylaşırsan görür. İstediğin zaman kapatıp silebilirsin.",
+  ] },
   { date: "2026-12-15", title: "Kendi devrelerini kaydet", items: [
     "„Devrelerim“ altında istediğin egzersizlerden kendi devrelerini oluşturursun – egzersiz başına tekrar veya süreyle – ve istediğin zaman yeniden başlatırsın.",
     "Devre şablonları açılabilir: Başlamadan önce tüm egzersizleri görürsün.",
