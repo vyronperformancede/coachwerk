@@ -20,6 +20,12 @@ const de: Release[] = [
     "Auf Wunsch steigt dein eigenes Kalorienziel in der Lutealphase leicht an (Standard +150 kcal).",
     "Deine Daten bleiben privat: Coaches sehen die Phase nur, wenn du sie freigibst. Abschalten und Löschen geht jederzeit.",
   ] },
+  { date: "2026-12-16", title: "Einkaufsliste mit Meal-Prep", items: [
+    "Aus dem Ernährungsplan entsteht automatisch eine Einkaufsliste, sortiert nach Supermarkt-Abteilungen. Ohne Plan nutzt sie dein Tagebuch der letzten 7 Tage.",
+    "Wähle Startdatum, 3 bis 14 Tage und für wie viele Personen du kochst – alle Mengen rechnen sofort mit, Rezepte werden in Zutaten aufgelöst.",
+    "Im Laden abhaken, Erledigtes ausblenden, eigene Artikel ergänzen und die Liste teilen. Funktioniert auch ohne Netz.",
+    "Neuer Reiter „Meal-Prep“: wie viele Boxen du brauchst und was in jede Box kommt.",
+  ] },
   { date: "2026-12-16", title: "KI-Formcheck per Kamera", items: [
     "Handy hinstellen und trainieren: Die App zählt deine Wiederholungen, sagt sie an und gibt Technik-Hinweise – etwa wenn die Knie nach innen fallen, die Hüfte durchhängt oder du nicht tief genug gehst.",
     "Für Kniebeuge, Liegestütz, Ausfallschritt, Schulterdrücken, Bizepscurl und Hüftheben – unter „Training“ oder direkt bei der Übung im laufenden Training.",
@@ -147,6 +153,12 @@ const en: Release[] = [
     "If you like, your own calorie goal rises slightly in the luteal phase (+150 kcal by default).",
     "Your data stays private: coaches only see the phase if you share it. You can switch it off and delete it at any time.",
   ] },
+  { date: "2026-12-16", title: "Shopping list with meal prep", items: [
+    "Your nutrition plan automatically turns into a shopping list sorted by store section. Without a plan it uses your diary of the last 7 days.",
+    "Pick the start date, 3 to 14 days and how many people you cook for – all amounts update instantly, recipes are broken down into ingredients.",
+    "Tick items off in the store, hide ticked items, add your own items and share the list. Works without signal, too.",
+    "New “Meal prep” tab: how many boxes you need and what goes into each one.",
+  ] },
   { date: "2026-12-16", title: "AI form check via camera", items: [
     "Prop up your phone and train: the app counts your reps, calls them out and gives technique cues – for example when your knees cave in, your hips sag or you don't go deep enough.",
     "For squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – under “Training” or right at the exercise during a workout.",
@@ -273,6 +285,12 @@ const tr: Release[] = [
     "Daha hafif günlerde antrenmanına tek dokunuşla %10 daha hafif başlarsın. Her seti yine de serbestçe değiştirebilirsin.",
     "İstersen luteal evrede kendi kalori hedefin biraz artar (varsayılan +150 kcal).",
     "Verilerin gizli kalır: Koçlar evreyi yalnızca sen paylaşırsan görür. İstediğin zaman kapatıp silebilirsin.",
+  ] },
+  { date: "2026-12-16", title: "Meal prep ile alışveriş listesi", items: [
+    "Beslenme planından otomatik olarak market reyonlarına göre sıralı bir alışveriş listesi oluşur. Plan yoksa son 7 günün günlüğü kullanılır.",
+    "Başlangıç tarihini, 3 ile 14 gün arasını ve kaç kişi için yemek yaptığını seç – tüm miktarlar anında güncellenir, tarifler malzemelerine ayrılır.",
+    "Markette işaretle, işaretlenenleri gizle, kendi ürünlerini ekle ve listeyi paylaş. İnternet olmadan da çalışır.",
+    "Yeni “Meal prep” sekmesi: kaç kaba ihtiyacın olduğunu ve her kaba ne gireceğini gösterir.",
   ] },
   { date: "2026-12-16", title: "Kamerayla yapay zekâ form kontrolü", items: [
     "Telefonu yerleştir ve antrenman yap: Uygulama tekrarlarını sayar, sesli söyler ve teknik ipuçları verir – örneğin dizlerin içe düştüğünde, kalçan düştüğünde veya yeterince derine inmediğinde.",

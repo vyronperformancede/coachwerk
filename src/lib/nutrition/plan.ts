@@ -11,6 +11,8 @@ export interface FoodRef {
   per100: Per100;
   serving_size: number | null;
   source: string;
+  /** Herkunftsschlüssel, z. B. BLS-Code (für die Abteilung in der Einkaufsliste) */
+  source_ref?: string | null;
   /** Mikronährstoffe je 100 g/ml (nur vorhandene Angaben) */
   micros?: Micros;
   /**
@@ -31,7 +33,7 @@ export interface RecipeRef {
   servings: number;
   /** Nährwerte pro Portion (null = mindestens eine Zutat ohne Angabe). */
   perServing: NutrientValues;
-  ingredients: { amount: number; food: { id: string; name: string; unit: string; micros?: Micros } }[];
+  ingredients: { amount: number; food: { id: string; name: string; unit: string; micros?: Micros; source?: string; source_ref?: string | null; portions?: FoodPortion[] } }[];
 }
 export type ItemRef = FoodRef | RecipeRef;
 
