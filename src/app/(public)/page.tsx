@@ -27,6 +27,7 @@ const FEATURES = [
   { key: "clients", Icon: Users },
   { key: "training", Icon: Dumbbell },
   { key: "templates", Icon: LibraryBig },
+  { key: "aiPlan", Icon: Sparkles },
   { key: "exerciseVideos", Icon: Clapperboard },
   { key: "running", Icon: Footprints },
   { key: "circuits", Icon: Repeat },

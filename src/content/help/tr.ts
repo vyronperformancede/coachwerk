@@ -912,6 +912,24 @@ export const helpTr: HelpTexts = {
         "Değişiklikler yeni bir sürüm olarak kaydedilir. Danışan onları ancak yayınladıktan sonra görür.",
       ],
     },
+    "ki-planentwurf": {
+      title: "Anamnezden yapay zekâ plan taslağı",
+      summary: "Danışanın anamnez formundan ilk antrenman ve beslenme planını taslak olarak hazırlat ve uyarla.",
+      steps: [
+        "Bir kez: „Ayarlar“ altında yapay zekâ plan taslağını etkinleştir ve gizlilik notlarını onayla.",
+        "Danışanın anamnez formunu doldurur ve ayarlarında yapay zekâ plan taslağına onay verir. Onay olmadan taslak kilitli kalır.",
+        "Danışan dosyasını aç ve „Yapay zekâ plan taslağı“na dokun. Üstte anamnezden hangi bilgilerin kullanıldığını görürsün.",
+        "Antrenman, beslenme veya ikisinin birden hazırlanmasını seç; antrenman günleri, süre, hafta sayısı ve isteğe bağlı olarak kalori hedefi ile yapay zekâya bir not ekle.",
+        "„Taslak oluştur“a dokun. 20 ila 60 saniye sonra gerekçeyi, kontrol noktalarını, egzersizli antrenman günlerini ve hedef ile gerçek değerli öğünleri görürsün.",
+        "Hangi planları aktaracağını seç, adlarını uyarla ve „Taslak olarak aktar“a dokun.",
+        "Planı düzenleyicide aç, istediğini değiştir, yayınla ve danışana ata.",
+      ],
+      tips: [
+        "Yapay zekâ yalnızca egzersiz kütüphanesindeki egzersizleri ve temel veritabanındaki besinleri kullanır. Besin değerlerini uygulama kendisi hesaplar, miktarlar kalori hedefine göre ayarlanmıştır.",
+        "Sakatlıklarda yapay zekâ zorlayıcı egzersizlerden kaçınır ve kontrol etmen gerekenleri belirtir. İlaç bilgileri asla aktarılmaz.",
+        "İsimler ve iletişim bilgileri aktarılmaz. Taslağı aktarana kadar hiçbir şey kaydedilmez; her taslak yapay zekâ kotanda bir istek sayılır.",
+      ],
+    },
     "vorlagen-bibliothek": {
       title: "Şablon kütüphanesi: hazır planları kullan",
       summary: "Hazır bir antrenman veya beslenme planıyla hemen başla ve onu uyarla.",

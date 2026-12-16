@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – KI-Planentwurf aus der Anamnese (2026-12-16)
+
+### Neu
+- Coach-Seite `/app/kunden/[id]/ki-plan` (Button „KI-Planentwurf“ in der Kundenakte): Claude Sonnet 5.5 (`AI_PLAN_MODEL`) entwirft aus Anamnesebogen, Zielen, Einschränkungen, Alter, Gewicht und Größe einen Trainingsplan (Tage, Übungen per Slug der globalen Bibliothek, Wochen-Progression inkl. Entlastung) und/oder Ernährungsplan (Tagestypen, Mahlzeiten mit BLS-Codes der kuratierten Grunddatenbank); Nährwerte und Skalierung auf das Kalorienziel rechnet die App (`src/lib/ai/plan-prompt.ts`)
+- Prüfschritt mit Begründung, Prüfpunkten und Hinweis bei medizinischen Angaben; Übernahme als unveröffentlichte, kundenbezogene Entwürfe in die normalen Plan-Editoren (`saveAiPlanAction`), nichts wird vorher gespeichert
+- Gates (Standard AUS): `ANTHROPIC_API_KEY`, Schalter `module.ai_plan_draft`, Tariffunktion `ai_plan_draft`, kein Testzeitraum, Aktivierung der Organisation (`organization_ai_settings.plan_draft_enabled`), Einwilligung des Kunden (`ai_plan_draft`), KI-Kontingent (`ai_consume_quota`, Funktion `plan_draft`); Pseudonymisierung, Medikamenten-/Substanzangaben werden nie übertragen
+- Migration `20261216007300_ai_plan_draft`; Einwilligungskarte für Kunden in den Einstellungen und Hinweis nach dem Anamnesebogen; Unit-Tests, RLS-Tests
+- Startseite, /funktionen, /preise (Funktionsname, sichtbar sobald ein Tarif sie enthält), Hilfe-Artikel „KI-Planentwurf“, Neuerungen, Funktionsvideo coach-aiPlan de/en/tr
+
 ## [Unreleased] – KI-Antwortvorschläge im Coach-Chat (2026-12-16)
 
 ### Neu
