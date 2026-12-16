@@ -484,6 +484,22 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["The image is created only on your device. We don't store it."],
     },
+    wochenvideo: {
+      title: "Weekly video",
+      summary: "Your last week as a short video to watch, save and share – with workouts, personal records and the comparison with the week before.",
+      steps: [
+        "On Mondays you get the notification “Your weekly video is ready” if you trained the week before. From Monday to Wednesday the hint is also on the home screen. You can always open the video via “Progress” › “Weekly video”.",
+        "The video starts right away. Under “Week” you choose the current week or one of the last four weeks.",
+        "Pick up to five values, for example workouts, training time, weight lifted, new personal records or distance. Your weight is never preselected.",
+        "Optional: show your first name and a link at the end.",
+        "Tap “Share video” or “Save video”. Stay on the page until the video is ready (about 15 seconds).",
+      ],
+      tips: [
+        "The video is made on your device only. We don't upload or store anything.",
+        "Health values such as lab results, cycle, body fat or photos never appear in the video.",
+        "You can turn off the notification under “Settings” › “Notifications” (training area).",
+      ],
+    },
     jahresrueckblick: {
       title: "Year in review",
       summary: "Your training year as a story card to share – with workouts, personal bests and your favourite exercise.",

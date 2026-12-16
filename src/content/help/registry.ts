@@ -66,6 +66,7 @@ export const helpArticles = [
   { slug: "messwerte", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt"), appPaths: ["/kunde/fortschritt"] },
   { slug: "fortschrittsfotos", area: "selbst-tracker", group: "self-progress" },
   { slug: "fortschritt-teilen", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt/teilen"), appPaths: ["/kunde/fortschritt/teilen"] },
+  { slug: "wochenvideo", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/wochenvideo", "[data-testid=week-video-canvas]"), appPaths: ["/kunde/wochenvideo"] },
   { slug: "jahresrueckblick", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/jahresrueckblick"), appPaths: ["/kunde/jahresrueckblick"] },
   { slug: "erfolge", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/erfolge"), appPaths: ["/kunde/erfolge"] },
   { slug: "tagesform", area: "selbst-tracker", group: "self-daily", shot: mobile("self", "/kunde", "[data-testid=daily-check]") },
