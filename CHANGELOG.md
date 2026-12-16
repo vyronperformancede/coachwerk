@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Wochen-Video für Kunden und Selbst-Tracker (2026-12-17)
+
+### Neu
+- Wochen-Video (`/kunde/wochenvideo`): persönlicher Wochenrückblick als kurzes Video (9:16, ohne Ton), im Browser per Canvas gezeichnet (Intro, je Kennzahl eine Szene mit hochzählendem Wert und Ring, Abspann mit Übersicht) und per MediaRecorder als MP4 (sonst WebM) gespeichert oder über das Teilen-Menü geteilt; nichts wird hochgeladen
+- Kennzahlen Mo–So in der Zeitzone der Organisation, serverseitig über RLS (keine Migration): Trainings, Trainingszeit, bewegtes Gewicht, neue Bestwerte (mit bestem Gewichtsrekord), Aktivitäten/Strecke, erledigte Gewohnheiten, Ernährungstage, neue Abzeichen, Trainingswochen in Folge, Gewichtsveränderung (nie vorausgewählt, nicht bei `hide_body_weight`); Vergleich zur Vorwoche; laufende Woche und vier Vorwochen wählbar
+- Coach-Branding (Business): Kunden mit Kunden-App-Branding sehen Logo, Akzentfarbe und App-Namen des Coaches
+- Systemjob `weekRecaps`: montags ab 9 Uhr Ortszeit (Nachholen bis Mittwoch) Benachrichtigung `week_recap.ready` (Kategorie Training, Push nach Einstellungen, einmal je Woche per `dedupe_key`) an alle mit mindestens einem Training in der Vorwoche; Hinweis auf der Startseite Mo–Mi
+- Startseite (Coach und Selbst-Tracker), /funktionen, Hilfe-Center (Anleitung „Wochen-Video“), Neuerungen, Funktionsvideo self-weekRecap de/en/tr; Unit-Tests
+
 ## [Unreleased] – Umsatz-Cockpit mit Prognose (2026-12-16)
 
 ### Neu

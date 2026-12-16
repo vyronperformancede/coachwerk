@@ -15,6 +15,7 @@ import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mj
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
 import { seedSocialPost } from "../help/social-post-demo.mjs";
+import { seedWeekRecap } from "../help/week-recap-demo.mjs";
 import { prepareChatReply } from "../help/chat-reply-demo.mjs";
 import { clearAppBranding, resetAppBrandingFields, seedAppBranding } from "../help/app-branding-demo.mjs";
 
@@ -284,6 +285,12 @@ export async function prepareLoyalty(locale = "de") {
 }
 
 /** Ernährungstagebuch: Frühstück von heute leeren und Lebensmittelnamen auf die Aufnahmesprache umstellen (nur lokal). */
+async function prepareWeekRecap() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await seedWeekRecap(sb, { email: cfg.self.email });
+}
+
 async function resetNutrition(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
@@ -845,6 +852,18 @@ export const CLIPS = [
     { tap: true, target: '[data-testid="daily-sleep-3"]' }, { wait: 1300 },
     { go: "/kunde/fortschritt" }, { wait: 300 },
     { scrollTo: '[data-testid="daily-check-history"]', ms: 2600 }, { wait: 2600 },
+  ] },
+  // Wochen-Video: Name an, Link aus, dann läuft das Video; danach Gewicht statt Strecke wählen
+  { id: "self-weekRecap", feature: "weekRecap", as: "self", device: "mobile", start: "/kunde/wochenvideo", prepare: prepareWeekRecap, steps: [
+    { wait: 900 },
+    { scroll: 1500, ms: 1800 }, { wait: 300 },
+    { tap: true, target: '[data-testid="week-name"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="week-link"]' }, { wait: 300 },
+    { scroll: -2000, ms: 1200 }, { wait: 19500 },
+    { scroll: 900, ms: 1800 }, { wait: 300 },
+    { tap: true, target: '[data-testid="week-stat-activity_km"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="week-stat-weight"]' }, { wait: 600 },
+    { scroll: -2000, ms: 1200 }, { wait: 9000 },
   ] },
   // Jahresrückblick: Hinweis auf der Startseite, Werte wählen, Vorschau der Story-Karte
   { id: "self-yearReview", feature: "yearReview", as: "self", device: "mobile", start: "/kunde", steps: [
