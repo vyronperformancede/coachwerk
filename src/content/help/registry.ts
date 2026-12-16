@@ -118,6 +118,7 @@ export const helpArticles = [
   { slug: "fortschritt-und-berichte", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/kunden/{client}/fortschritt"), appPaths: ["/app/kunden/[id]/fortschritt", "/app/berichte"] },
   { slug: "roadmap-und-tests", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/assessments"), appPaths: ["/app/assessments", "/app/roadmap-vorlagen", "/app/kunden/[id]/roadmap", "/app/kunden/[id]/assessments"] },
   { slug: "nachrichten-coach", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/nachrichten"), appPaths: ["/app/nachrichten"] },
+  { slug: "ki-antworten-chat", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/nachrichten/{chatLena}", "click:[data-testid=chat-reply-button]", 2500) },
   { slug: "rundnachrichten", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/nachrichten/rundnachrichten"), appPaths: ["/app/nachrichten/rundnachrichten"] },
   { slug: "videos-und-videoanalyse", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/videos"), appPaths: ["/app/videos", "/app/videoanalyse"] },
   { slug: "community-und-challenges", area: "coach", group: "coach-communication", shot: desktop("coach", "/app/community/{space}"), appPaths: ["/app/community"] },

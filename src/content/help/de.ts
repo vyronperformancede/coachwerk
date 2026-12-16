@@ -1173,6 +1173,23 @@ export const helpDe: HelpTexts = {
         "Unter „Einstellungen & Bausteine“ speicherst du Texte, die du oft schreibst.",
       ],
     },
+    "ki-antworten-chat": {
+      title: "KI-Antworten in deinem Stil",
+      summary: "Im Chat mit einem Kunden schlägt dir die KI drei Antworten in deinem Ton vor. Du wählst, passt an und sendest selbst.",
+      steps: [
+        "Öffne „Nachrichten“ und dann „Einstellungen & Bausteine“. Schalte unter „KI-Antwortvorschläge im Chat“ die Funktion ein (Inhaber oder Admin).",
+        "Schreib optional deine Stil-Hinweise, zum Beispiel „Ich duze, schreibe kurz, Emojis selten“. Deine Textbausteine helfen der KI ebenfalls.",
+        "Dein Kunde willigt einmal in seiner App unter „Einstellungen“ ein. Ohne Einwilligung zeigt der Knopf nur einen Hinweis.",
+        "Öffne den Chat mit dem Kunden und tippe auf das Funkeln-Symbol neben dem Eingabefeld.",
+        "Du bekommst drei Vorschläge: kurz, ausführlich und mit Rückfrage. Tippe bei einem auf „Übernehmen“.",
+        "Der Text steht jetzt im Eingabefeld. Ändere ihn, wie du willst, und sende ihn wie gewohnt.",
+      ],
+      tips: [
+        "Nichts wird automatisch gesendet. Die KI kennt nur den Chatverlauf, also ergänze Termine oder Zahlen selbst.",
+        "Geht es um Medikamente, Diagnosen oder Substanzen, gibt es bewusst keine Vorschläge.",
+        "Je mehr du selbst schreibst, desto besser trifft die KI deinen Ton. Jeder Vorschlag zählt einmal zum KI-Kontingent deines Tarifs.",
+      ],
+    },
     "rundnachrichten": {
       title: "Rundnachrichten",
       summary: "Eine Nachricht an alle Kunden oder eine Gruppe, sofort oder geplant.",

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
-import { FileText, Link2, Mic, MoreHorizontal, Paperclip, Pencil, Reply, SendHorizontal, Square, Trash2, X, Zap } from "lucide-react";
+import { FileText, Link2, Mic, MoreHorizontal, Paperclip, Pencil, Reply, SendHorizontal, Sparkles, Square, Trash2, X, Zap } from "lucide-react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { createClient } from "@/lib/supabase/client";
 import { uploadFile, type UploadScope } from "@/lib/files/upload-client";
 import { deleteMessageAction, editMessageAction, markReadAction, sendMessageAction, type SendInput } from "@/server/messaging-actions";
 import { intlTag } from "@/i18n/config";
+import { ChatReplyPanel } from "@/components/messages/chat-reply-panel";
 
 type LinkType = "workout_program" | "nutrition_plan" | "checkin";
 type Kind = "text" | "voice" | "image" | "video" | "file" | "system";
@@ -46,6 +47,8 @@ export interface ChatViewProps {
   snippets: { id: string; title: string; body: string }[];
   area: "app" | "kunde";
   tz: string;
+  /** KI-Antwortvorschläge (nur Coach-Bereich, Direktchat mit Kunde); null = ausgeblendet. */
+  aiReply?: "ready" | "no_consent" | null;
 }
 
 interface Pending { input: SendInput; createdAt: string; status: "sending" | "failed"; preview: string }
@@ -205,6 +208,7 @@ export function ChatView(props: ChatViewProps) {
           editing={editing}
           linkOptions={props.linkOptions}
           snippets={props.snippets}
+          aiReply={props.aiReply ?? null}
           onCancel={() => { setReplyTo(null); setEditing(null); }}
           onSend={async (input, preview) => { setReplyTo(null); return send(input, preview); }}
           onEdited={() => { setEditing(null); router.refresh(); }}
@@ -354,16 +358,16 @@ function Attachment({ m }: { m: ViewMessage }) {
 // ---------------------------------------------------------------------------
 
 function Composer({
-  conversationId, replyTo, replyName, editing, linkOptions, snippets, onCancel, onSend, onEdited, onError,
+  conversationId, replyTo, replyName, editing, linkOptions, snippets, aiReply, onCancel, onSend, onEdited, onError,
 }: {
   conversationId: string; replyTo: ViewMessage | null; replyName: string; editing: ViewMessage | null;
-  linkOptions: ChatViewProps["linkOptions"]; snippets: ChatViewProps["snippets"];
+  linkOptions: ChatViewProps["linkOptions"]; snippets: ChatViewProps["snippets"]; aiReply: "ready" | "no_consent" | null;
   onCancel: () => void; onSend: (input: SendInput, preview: string) => Promise<boolean>; onEdited: () => void; onError: (e: string) => void;
 }) {
   const { t } = useT();
   const [text, setText] = useState(editing?.body ?? "");
   const [link, setLink] = useState<ChatViewProps["linkOptions"][number] | null>(null);
-  const [panel, setPanel] = useState<"none" | "link" | "snippets">("none");
+  const [panel, setPanel] = useState<"none" | "link" | "snippets" | "ai">("none");
   const [uploading, setUploading] = useState(false);
   const [busy, start] = useTransition();
   const fileInput = useRef<HTMLInputElement>(null);
@@ -440,6 +444,11 @@ function Composer({
           items={snippets.map((s) => ({ key: s.id, label: s.title, hint: s.body, onPick: () => { setText((v) => (v ? `${v}\n${s.body}` : s.body)); setPanel("none"); area.current?.focus(); } }))} />
       )}
 
+      {panel === "ai" && aiReply && (
+        <ChatReplyPanel conversationId={conversationId} state={aiReply} onClose={() => setPanel("none")}
+          onPick={(body) => { setText(body); setPanel("none"); area.current?.focus(); }} />
+      )}
+
       <div className="flex items-end gap-2">
         {!editing && (
           <div className="flex shrink-0 items-center">
@@ -457,6 +466,11 @@ function Composer({
             <IconButton label={t("messages.composer.link")} onClick={() => setPanel((p) => (p === "link" ? "none" : "link"))}><Link2 className="size-[18px]" aria-hidden /></IconButton>
             {snippets.length > 0 && (
               <IconButton label={t("messages.composer.snippets")} onClick={() => setPanel((p) => (p === "snippets" ? "none" : "snippets"))}><Zap className="size-[18px]" aria-hidden /></IconButton>
+            )}
+            {aiReply && (
+              <IconButton label={t("chatReply.button")} onClick={() => setPanel((p) => (p === "ai" ? "none" : "ai"))} testId="chat-reply-button">
+                <Sparkles className="size-[18px] text-gold" aria-hidden />
+              </IconButton>
             )}
           </div>
         )}
@@ -483,9 +497,9 @@ function Composer({
   );
 }
 
-function IconButton({ label, onClick, children, disabled }: { label: string; onClick: () => void; children: React.ReactNode; disabled?: boolean }) {
+function IconButton({ label, onClick, children, disabled, testId }: { label: string; onClick: () => void; children: React.ReactNode; disabled?: boolean; testId?: string }) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled} title={label}
+    <button type="button" onClick={onClick} disabled={disabled} title={label} data-testid={testId}
       className="flex size-11 items-center justify-center rounded-lg text-fg-2 hover:bg-surface hover:text-fg disabled:opacity-50">
       {children}<span className="sr-only">{label}</span>
     </button>

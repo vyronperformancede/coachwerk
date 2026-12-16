@@ -18,6 +18,7 @@ import { enNutriGoals } from "./nutrition-goals/en";
 import { enDemo } from "./demo/en";
 import { enChurnRadar } from "./churn-radar/en";
 import { enFormCheck } from "./formcheck/en";
+import { enChatReply } from "./chat-reply/en";
 
 export const en: Messages = {
   ...enExt,
@@ -38,6 +39,7 @@ export const en: Messages = {
   demo: enDemo,
   churnRadar: enChurnRadar,
   formCheck: enFormCheck,
+  chatReply: enChatReply,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -1803,6 +1805,7 @@ export const en: Messages = {
       lab_values: "Lab value documentation (optional, after review)",
       cycle_tracking: "Cycle tracker with cycle-based training and calorie goal (voluntary)",
       lab_ai: "Read lab reports with AI (optional, after review)",
+      ai_chat_reply: "AI reply suggestions in chat, in your style",
       menu_ai: "AI menu scanner (dishes that fit your macros)",
       ai_assistant: "AI assistant for check-ins (drafts)",
     },
@@ -2644,6 +2647,7 @@ export const en: Messages = {
         privacy: { title: "Privacy and security", items: "Tenant isolation at database level|Sign-in with Face ID or fingerprint (passkeys)|Two-factor sign-in, private file storage, short-lived download links|Data export and deletion requests|No health data in payment services, email subjects or push notifications" },
       },
       inProgress: "In progress: online payments via the coach's own Stripe account for packages and paid appointments (after legal review), calendar sync with Google and Outlook.",
+      chatReplyItem: "AI reply suggestions in chat in your own style: three suggestions learned from your messages and snippets, sent only when you click (with the client's consent)",
       cycleItem: "Cycle-based training: clients can have intensity and calories adjusted to their cycle phase, coaches only see the phase when it is shared",
       cycleItemSelf: "Cycle-based training: phase, training suggestion and luteal phase calorie extra (voluntary, private)",
     },
@@ -2972,6 +2976,7 @@ export const en: Messages = {
       challenges: { title: "Team challenges with live leaderboard", text: "Steps, workouts, running kilometers or streaks: clients compete alone or in teams. The leaderboard updates live, and anyone can hide from it for others." },
       loyalty: { title: "Client retention", text: "Success stories for your website, automatic birthday and anniversary greetings and your clients' daily check at a glance." },
       churnRadar: { title: "Churn radar", text: "Spots early which clients might drop out: fewer logins, skipped check-ins, falling mood. With reasons and a ready-to-send message suggestion." },
+      chatReply: { title: "AI replies in your style", text: "The AI learns your tone from your previous messages and suggests three fitting replies in the chat. You pick, adjust and send yourself – nothing goes out automatically." },
       menu: { title: "A clear menu with explanations", text: "The most important items always at the top, the rest in groups you can expand. A “?” next to each item briefly explains what it is for." },
     },
     featuresPaths: { label: "Features for", coach: "For coaches", selbst: "For self-trackers" },
