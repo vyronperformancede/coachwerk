@@ -7,7 +7,8 @@ import type { MessageKey } from "@/i18n/translate";
 import { Alert, Badge } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
 import { ButtonLink } from "@/components/ui/button";
-import { SELF_FEATURES } from "@/components/marketing/self-features";
+import { SELF_FEATURES, withCycleFeature, withCycleVideo } from "@/components/marketing/self-features";
+import { cycleModuleEnabled } from "@/server/billing";
 import { getSiteVisitor } from "@/server/site-visitor";
 import { CheckList, CtaBand, PageIntro } from "@/components/marketing/sections";
 import { siteMetadata } from "@/lib/site-meta";
@@ -29,13 +30,14 @@ const GROUPS = [
 export default async function FeaturesPage({ searchParams }: PageProps<"/funktionen">) {
   const [{ t, locale }, supabase, finderOpen, visitor, sp] = await Promise.all([getT(), createClient(), loadMarketplaceOpen(), getSiteVisitor(), searchParams]);
   const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
+  const cycleOn = await cycleModuleEnabled();
   const fuer = typeof sp.fuer === "string" ? sp.fuer : null;
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   const videoProps = (id: string) => ({ src: `/videos/funktionen/${locale}/${id}.mp4`, poster: `/videos/funktionen/${locale}/${id}.webp`,
     playLabel: t("marketing.featureVideo.play"), closeLabel: t("common.close"), note: t("marketing.featureVideo.note") });
   // Kurzvideos je Bereich, direkt unter der Überschrift: am Smartphone zwei kleine Kacheln nebeneinander, das Video öffnet im Hochformat
   const videos = (group: string) => {
-    const ids = FEATURE_GROUP_VIDEOS[group] ?? [];
+    const ids = withCycleVideo(FEATURE_GROUP_VIDEOS[group] ?? [], cycleOn);
     if (ids.length === 0) return null;
     return (
       <div className="mt-3" data-testid="features-videos">
@@ -66,7 +68,7 @@ export default async function FeaturesPage({ searchParams }: PageProps<"/funktio
       {path === "selbst" ? (
         <section className="mx-auto max-w-6xl px-4 pb-12" data-testid="features-self">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SELF_FEATURES.map(({ key, Icon, from }) => (
+            {withCycleFeature(SELF_FEATURES, cycleOn).map(({ key, Icon, from }) => (
               <div key={key} className="min-w-0 rounded-[var(--radius-card)] border border-line bg-surface p-5" data-feature={key}>
                 {FEATURE_VIDEOS.has(`self-${key}`) && <FeatureVideo {...videoProps(`self-${key}`)} title={t(`marketing.featuresSelf.${key}.title`)} />}
                 <div className="flex items-start justify-between gap-2">
@@ -80,7 +82,7 @@ export default async function FeaturesPage({ searchParams }: PageProps<"/funktio
           </div>
           <div className="mt-4 rounded-[var(--radius-card)] border border-gold/50 bg-surface p-5">
             <h2 className="flex items-center gap-2 text-lg font-semibold"><UserRound className="size-5 text-gold" aria-hidden />{t("site.features.groups.selfTracking.title")}</h2>
-            <CheckList items={`${t("site.features.groups.selfTracking.items")}|${t(finderOpen ? "site.features.groups.selfTracking.finder" : "site.features.groups.selfTracking.finderSoon")}`} className="mt-3 space-y-2" />
+            <CheckList items={`${t("site.features.groups.selfTracking.items")}${cycleOn ? `|${t("site.features.cycleItemSelf")}` : ""}|${t(finderOpen ? "site.features.groups.selfTracking.finder" : "site.features.groups.selfTracking.finderSoon")}`} className="mt-3 space-y-2" />
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <Link href="/preise?fuer=selbst" className="inline-flex items-center gap-1 text-gold underline underline-offset-2">{t("marketing.featuresComparePlans")} <ArrowRight className="size-4" aria-hidden /></Link>
               <Link href="/rechner" className="inline-flex items-center gap-1 text-gold underline underline-offset-2">{t("calculators.navLabel")} <ArrowRight className="size-4" aria-hidden /></Link>
@@ -95,7 +97,7 @@ export default async function FeaturesPage({ searchParams }: PageProps<"/funktio
               <div key={key} className="min-w-0 rounded-[var(--radius-card)] border border-line bg-surface p-5">
                 <h2 className="flex items-center gap-2 text-lg font-semibold"><Icon className="size-5 text-gold" aria-hidden />{t(`site.features.groups.${key}.title` as MessageKey)}</h2>
                 {videos(key)}
-                <CheckList items={t(`site.features.groups.${key}.items` as MessageKey)} className="mt-4 space-y-2" />
+                <CheckList items={`${t(`site.features.groups.${key}.items` as MessageKey)}${key === "training" && cycleOn ? `|${t("site.features.cycleItem")}` : ""}`} className="mt-4 space-y-2" />
               </div>
             ))}
           </div>

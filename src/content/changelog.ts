@@ -7,7 +7,11 @@ import type { Locale } from "@/i18n/config";
  * Jede Sprache hat dieselben Einträge in derselben Reihenfolge (Unit-Test prüft das).
  * Neue Funktionen: Eintrag oben ergänzen – in de, en und tr.
  */
-export interface Release { date: string; title: string; items: string[] }
+export interface Release {
+  date: string; title: string; items: string[];
+  /** Nur zeigen, wenn das Modul global freigeschaltet ist (z. B. Zyklus nach Rechtsprüfung). */
+  requires?: "cycle";
+}
 
 const de: Release[] = [
   { date: "2026-12-16", title: "Team-Challenges mit Live-Rangliste", items: [
@@ -16,6 +20,12 @@ const de: Release[] = [
     "Teams: Kunden wählen ihr Team selbst oder der Coach teilt zu. Gewertet wird der Durchschnitt pro Mitglied oder die Summe.",
     "Team-Rangliste und Einzelrangliste aktualisieren sich live, mit Medaillen für die ersten drei.",
     "Wer möchte, blendet sich für andere aus der Rangliste aus und zählt trotzdem für sein Team.",
+  ] },
+  { date: "2026-12-16", title: "Zyklusbasiertes Training", requires: "cycle", items: [
+    "Freiwillig für Frauen: Die App schätzt deine Zyklusphase aus deinen Einträgen und zeigt dir passende Trainingshinweise.",
+    "An leichteren Tagen startest du dein Training mit einem Tipp 10 % leichter. Jeden Satz kannst du trotzdem frei anpassen.",
+    "Auf Wunsch steigt dein eigenes Kalorienziel in der Lutealphase leicht an (Standard +150 kcal).",
+    "Deine Daten bleiben privat: Coaches sehen die Phase nur, wenn du sie freigibst. Abschalten und Löschen geht jederzeit.",
   ] },
   { date: "2026-12-16", title: "Einkaufsliste mit Meal-Prep", items: [
     "Aus dem Ernährungsplan entsteht automatisch eine Einkaufsliste, sortiert nach Supermarkt-Abteilungen. Ohne Plan nutzt sie dein Tagebuch der letzten 7 Tage.",
@@ -151,6 +161,12 @@ const en: Release[] = [
     "Team and individual leaderboards update live, with medals for the top three.",
     "Anyone who wants to can hide from the leaderboard for others and still count for their team.",
   ] },
+  { date: "2026-12-16", title: "Cycle-based training", requires: "cycle", items: [
+    "Voluntary for women: the app estimates your cycle phase from your entries and shows you fitting training tips.",
+    "On lighter days you start your workout 10% lighter with one tap. You can still adjust every set freely.",
+    "If you like, your own calorie goal rises slightly in the luteal phase (+150 kcal by default).",
+    "Your data stays private: coaches only see the phase if you share it. You can switch it off and delete it at any time.",
+  ] },
   { date: "2026-12-16", title: "Shopping list with meal prep", items: [
     "Your nutrition plan automatically turns into a shopping list sorted by store section. Without a plan it uses your diary of the last 7 days.",
     "Pick the start date, 3 to 14 days and how many people you cook for – all amounts update instantly, recipes are broken down into ingredients.",
@@ -284,6 +300,12 @@ const tr: Release[] = [
     "Takımlar: Danışanlar takımını kendisi seçer ya da koç atar. Puan, üye başına ortalama veya toplamdır.",
     "Takım ve bireysel sıralama canlı güncellenir, ilk üçe madalya.",
     "İsteyen kendini diğerleri için sıralamada gizler ve yine de takımı için sayılır.",
+  ] },
+  { date: "2026-12-16", title: "Döngüye göre antrenman", requires: "cycle", items: [
+    "Kadınlar için gönüllü: Uygulama kayıtlarından döngü evreni tahmin eder ve sana uygun antrenman ipuçları gösterir.",
+    "Daha hafif günlerde antrenmanına tek dokunuşla %10 daha hafif başlarsın. Her seti yine de serbestçe değiştirebilirsin.",
+    "İstersen luteal evrede kendi kalori hedefin biraz artar (varsayılan +150 kcal).",
+    "Verilerin gizli kalır: Koçlar evreyi yalnızca sen paylaşırsan görür. İstediğin zaman kapatıp silebilirsin.",
   ] },
   { date: "2026-12-16", title: "Meal prep ile alışveriş listesi", items: [
     "Beslenme planından otomatik olarak market reyonlarına göre sıralı bir alışveriş listesi oluşur. Plan yoksa son 7 günün günlüğü kullanılır.",

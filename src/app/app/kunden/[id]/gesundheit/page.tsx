@@ -9,6 +9,9 @@ import { requireStaff } from "@/server/auth";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, PageHeader } from "@/components/ui/feedback";
 import { pageMetadata } from "@/lib/page-meta";
+import { isoDateInTz } from "@/server/training";
+import { loadCycleState } from "@/server/cycle-sync";
+import { CyclePhaseCard } from "@/components/cycle/phase-card";
 
 export const generateMetadata = () => pageMetadata("sharedHealthData");
 
@@ -19,12 +22,14 @@ export default async function SharedHealthPage({ params }: PageProps<"/app/kunde
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { t, locale } = await getT();
   const supabase = await createClient();
-  const { data: client } = await supabase.from("clients").select("id, first_name, last_name").eq("id", id).maybeSingle();
+  const { data: client } = await supabase.from("clients").select("id, first_name, last_name, organization_id").eq("id", id).maybeSingle();
   if (!client) notFound();
   const [{ data: lab }, { data: cycle }] = await Promise.all([
     supabase.from("lab_results").select("id, measured_on, marker, value, value_text, unit, ref_low, ref_high, ref_text, lab_name, notes, file_id").eq("client_id", id).order("marker").order("measured_on", { ascending: false }).limit(500),
     supabase.from("cycle_entries").select("id, entry_date, flow, symptoms, wellbeing, notes").eq("client_id", id).order("entry_date", { ascending: false }).limit(120),
   ]);
+  // Phase nur, wenn die Kundin den Zyklus freigegeben hat (RLS auf Einstellungen und Einträgen)
+  const cycleState = cycle?.length ? await loadCycleState(id, client.organization_id, isoDateInTz(new Date())) : null;
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <Link href={`/app/kunden/${id}`} className="inline-flex min-h-11 items-center gap-1 text-sm text-fg-2 hover:text-fg"><ArrowLeft className="size-4" aria-hidden />{[client.first_name, client.last_name].filter(Boolean).join(" ")}</Link>
@@ -50,6 +55,17 @@ export default async function SharedHealthPage({ params }: PageProps<"/app/kunde
             </table>
           </CardBody>
         </Card>
+      )}
+      {cycleState && (
+        <div className="space-y-2">
+          <CyclePhaseCard state={cycleState} audience="coach" />
+          <p className="text-xs text-fg-3">
+            {t("cycleSync.coach.adaptTraining", { state: t(cycleState.settings.adapt_training && cycleState.settings.sync_consent_at ? "cycleSync.coach.on" : "cycleSync.coach.off") })}
+            {" · "}
+            {t("cycleSync.coach.adaptNutrition", { state: cycleState.settings.adapt_nutrition && cycleState.settings.sync_consent_at ? `+${cycleState.settings.luteal_kcal} kcal` : t("cycleSync.coach.off") })}
+          </p>
+          <p className="text-xs text-fg-3">{t("cycleSync.coach.hint")}</p>
+        </div>
       )}
       {!!cycle?.length && (
         <Card>

@@ -52,7 +52,7 @@ describe("Tarife", () => {
       expect(pr.amount_cents).toBeNull();
       expect(pr.stripe_price_id).toBeNull();
     }
-    expect(plans[0].features).toEqual(["self_tracking"]);
+    expect(plans[0].features).toEqual(["self_tracking", "cycle_tracking"]);
     expect(plans[2].features).toContain("coach_finder");
     expect((await admin().from("subscription_plans").select("key").eq("key", "business").single()).data).toBeTruthy();
   });

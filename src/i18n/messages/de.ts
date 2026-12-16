@@ -10,6 +10,7 @@ import { deAchievements } from "./achievements/de";
 import { deNavMenu } from "./nav-menu/de";
 import { deTrainingTools } from "./training-tools/de";
 import { deCircuit } from "./circuit/de";
+import { deCycleSync } from "./cycle-sync/de";
 import { deShopping } from "./shopping/de";
 import { deMenuScan } from "./menu-scan/de";
 import { deRunning } from "./running/de";
@@ -28,6 +29,7 @@ export const de = {
   navMenu: deNavMenu,
   trainingTools: deTrainingTools,
   circuit: deCircuit,
+  cycleSync: deCycleSync,
   shopping: deShopping,
   menuScan: deMenuScan,
   running: deRunning,
@@ -2243,7 +2245,7 @@ export const de = {
       integrations: "Erweiterte Integrationen",
       marketplace: "Steckbrief in „Coach finden“ (ohne Vermittlungsgebühr)",
       lab_values: "Laborwerte-Dokumentation (optional, nach Prüfung)",
-      cycle_tracking: "Freiwilliger Zyklus-Tracker (optional, nach Prüfung)",
+      cycle_tracking: "Zyklus-Tracker mit zyklusbasiertem Training und Kalorienziel (freiwillig)",
       lab_ai: "Laborbefunde per KI auslesen (optional, nach Prüfung)",
       menu_ai: "Speisekarten-Scanner mit KI (passende Gerichte zu deinen Makros)",
       ai_assistant: "KI-Assistent für Check-ins (Entwürfe)",
@@ -3086,6 +3088,8 @@ export const de = {
         privacy: { title: "Datenschutz und Sicherheit", items: "Mandantentrennung auf Datenbankebene|Anmeldung mit Face ID oder Fingerabdruck (Passkeys)|Zwei-Faktor-Anmeldung, private Dateiablage, kurze Download-Links|Datenexport und Löschanträge|Keine Gesundheitsdaten in Zahlungsdiensten, E-Mail-Betreffs oder Push-Nachrichten" },
       },
       inProgress: "In Arbeit: Online-Zahlung über das eigene Stripe-Konto des Coaches für Pakete und bezahlte Termine (nach rechtlicher Prüfung), Kalender-Synchronisierung mit Google und Outlook.",
+      cycleItem: "Zyklusbasiertes Training: Kundinnen lassen Intensität und Kalorien freiwillig an ihre Zyklusphase anpassen, Coaches sehen die Phase nur mit Freigabe",
+      cycleItemSelf: "Zyklusbasiertes Training: Phase, Trainingsvorschlag und Kalorienzuschlag in der Lutealphase (freiwillig, privat)",
     },
     audiencePages: {
       faqTitle: "Häufige Fragen",
@@ -3397,6 +3401,7 @@ export const de = {
       running: { title: "Lauftraining bis Marathon", text: "Laufpläne für 5 km, 10 km, Halbmarathon und Marathon mit Zieltempos. Du siehst Läufe mit Pace und Puls, Wochenkilometer, Bestzeiten und GPX-Strecken auf der Karte." },
       formCheck: { title: "KI-Formcheck per Kamera", text: "Deine Kunden stellen das Handy hin, die App zählt Wiederholungen und warnt bei typischen Technikfehlern wie einknickenden Knien. Läuft direkt im Browser, ohne Upload und ohne Zusatzkosten." },
       circuits: { title: "Zirkel, AMRAP und EMOM", text: "Übungen im Plan zum Zirkel zusammenfassen. Kunden werden Runde für Runde geführt, du siehst Runden und Rundenzeiten." },
+      cycleSync: { title: "Zyklusbasiertes Training", text: "Kundinnen können Training und Kalorien freiwillig an ihre Zyklusphase anpassen lassen. Du siehst die Phase nur, wenn sie dir ihre Daten freigibt." },
       checkins: { title: "Check-ins", text: "Eigene Formulare, Erinnerungen und strukturiertes Feedback." },
       progress: { title: "Fortschritt", text: "Messwerte, Fortschrittsbilder und Verläufe – privat gespeichert." },
       nutrition: { title: "Ernährung", text: "Makro-Ziele, Mahlzeitenpläne und ein Tagebuch mit Lebensmitteldatenbank, Barcode-Scanner, Wochenauswertung und Mahlzeitenfotos." },
@@ -3423,6 +3428,7 @@ export const de = {
       running: { title: "Laufen bis zum Marathon", text: "Laufplan für 5 km bis Marathon, Läufe mit Pace und Puls, GPX-Import aus Strava, Garmin oder deiner Uhr mit Karte, Höhenprofil und Kilometer-Splits." },
       formCheck: { title: "KI-Formcheck per Kamera", text: "Handy hinstellen und trainieren: Die App zählt deine Wiederholungen, sagt sie an und gibt Technik-Hinweise, etwa wenn die Knie nach innen fallen oder die Hüfte durchhängt. Das Kamerabild bleibt auf deinem Gerät." },
       circuits: { title: "Zirkeltraining", text: "Klassischer Zirkel, AMRAP oder EMOM: Die App führt dich Runde für Runde, wechselt automatisch zur nächsten Übung und meldet Pausen mit Ton und Vibration. Eigene Zirkel speicherst du zum Wiederverwenden." },
+      cycleSync: { title: "Zyklusbasiertes Training", text: "Die App schätzt deine Zyklusphase, schlägt passende Trainingsintensität und leichtere Tage vor und erhöht auf Wunsch dein Kalorienziel in der Lutealphase. Freiwillig, privat, jederzeit löschbar." },
       progress: { title: "Messwerte und Fortschritt", text: "Gewicht, Umfänge und Ziele erfassen und den Verlauf in Diagrammen sehen." },
       habits: { title: "Gewohnheiten und Cardio", text: "Tägliche Gewohnheiten abhaken sowie Cardio und Aktivitäten erfassen – ohne Druck." },
       nutrition: { title: "Ernährung", text: "Tagebuch mit Suche beim Tippen, Ein-Tipp-Plus, Barcode-Scanner, Portionen, Makros, Wasser, Wochenauswertung und Fotos deiner Teller." },
