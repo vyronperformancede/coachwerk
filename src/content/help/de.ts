@@ -138,6 +138,24 @@ export const helpDe: HelpTexts = {
         "Der Bildschirm bleibt an, solange der Timer läuft. Signaltöne kannst du mit dem Lautsprecher-Symbol ausschalten.",
       ],
     },
+    "ki-formcheck": {
+      title: "KI-Formcheck per Kamera",
+      summary: "Handy hinstellen, trainieren: Die App zählt deine Wiederholungen und gibt Technik-Hinweise – das Kamerabild bleibt auf deinem Gerät.",
+      steps: [
+        "Öffne „Training“ und tippe auf „KI-Formcheck“. Im laufenden Training findest du bei passenden Übungen (z. B. Kniebeuge oder Liegestütz) den Knopf „Formcheck“.",
+        "Wähle die Übung: Kniebeuge, Liegestütz, Ausfallschritt, Schulterdrücken, Bizepscurl oder Hüftheben. Darunter steht, wo das Handy am besten steht.",
+        "Stell das Handy 2–3 m entfernt auf und tippe auf „Kamera starten“. Beim ersten Mal lädt die App das KI-Modell (etwa 20 MB) und fragt nach dem Kamerazugriff.",
+        "Geh in die Startposition, bis „Bereit. Leg los!“ erscheint, und trainiere ganz normal. Oben links zählt die App jede vollständige Wiederholung mit und sagt sie an.",
+        "Fällt ihr etwas auf, wird das Skelett orange und unten steht der Hinweis, z. B. „Knie nach außen drücken“. Unvollständige Wiederholungen werden nicht gezählt.",
+        "Tippe auf „Satz beenden“: Du siehst, wie viele Wiederholungen sauber waren und worauf du achten solltest. Im Training trägst du die Wiederholungen mit einem Tipp in den nächsten Satz ein.",
+      ],
+      tips: [
+        "Seitlich zur Kamera prüft die App bei der Kniebeuge Tiefe und Oberkörper, frontal die Knie. Oben rechts siehst du, welche Ansicht sie erkannt hat.",
+        "Gutes Licht, eng anliegende Kleidung und ein freier Hintergrund verbessern die Erkennung.",
+        "„Nur Skelett zeigen“ blendet dein Kamerabild aus. Die Ansage schaltest du mit „Ansage“ an oder aus.",
+        "Das Kamerabild wird nur auf deinem Gerät ausgewertet, nichts wird hochgeladen oder gespeichert. Der Formcheck ist eine Hilfe und ersetzt keinen Trainer.",
+      ],
+    },
     "zirkeltraining": {
       title: "Zirkeltraining mit AMRAP und EMOM",
       summary: "Die App führt dich Runde für Runde durch deinen Zirkel – mit Timer, Signaltönen und Vibration.",

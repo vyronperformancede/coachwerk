@@ -10,6 +10,12 @@ import type { Locale } from "@/i18n/config";
 export interface Release { date: string; title: string; items: string[] }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "KI-Formcheck per Kamera", items: [
+    "Handy hinstellen und trainieren: Die App zählt deine Wiederholungen, sagt sie an und gibt Technik-Hinweise – etwa wenn die Knie nach innen fallen, die Hüfte durchhängt oder du nicht tief genug gehst.",
+    "Für Kniebeuge, Liegestütz, Ausfallschritt, Schulterdrücken, Bizepscurl und Hüftheben – unter „Training“ oder direkt bei der Übung im laufenden Training.",
+    "Nach dem Satz siehst du, wie viele Wiederholungen sauber waren, und trägst sie mit einem Tipp ein.",
+    "Das Kamerabild wird nur auf deinem Gerät ausgewertet. Es wird nichts hochgeladen oder gespeichert.",
+  ] },
   { date: "2026-12-15", title: "Eigene Zirkel speichern", items: [
     "Unter „Meine Zirkel“ baust du dir eigene Zirkel aus beliebigen Übungen – mit Wiederholungen oder Zeit je Übung – und startest sie jederzeit wieder.",
     "Zirkel-Vorlagen lassen sich aufklappen: Du siehst alle Übungen, bevor du startest.",
@@ -119,6 +125,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "AI form check via camera", items: [
+    "Prop up your phone and train: the app counts your reps, calls them out and gives technique cues – for example when your knees cave in, your hips sag or you don't go deep enough.",
+    "For squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – under “Training” or right at the exercise during a workout.",
+    "After the set you see how many reps were clean and enter them with one tap.",
+    "The camera image is analysed only on your device. Nothing is uploaded or stored.",
+  ] },
   { date: "2026-12-15", title: "Save your own circuits", items: [
     "Under “My circuits” you build your own circuits from any exercises – with reps or time per exercise – and start them again anytime.",
     "Circuit templates can be expanded: you see all exercises before you start.",
@@ -228,6 +240,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Kamerayla yapay zekâ form kontrolü", items: [
+    "Telefonu yerleştir ve antrenman yap: Uygulama tekrarlarını sayar, sesli söyler ve teknik ipuçları verir – örneğin dizlerin içe düştüğünde, kalçan düştüğünde veya yeterince derine inmediğinde.",
+    "Squat, şınav, lunge, omuz press, biceps curl ve kalça kaldırma için – „Antrenman“ altında veya antrenman sırasında doğrudan egzersizde.",
+    "Setten sonra kaç tekrarın temiz olduğunu görür ve tek dokunuşla kaydedersin.",
+    "Kamera görüntüsü yalnızca cihazında analiz edilir. Hiçbir şey yüklenmez veya kaydedilmez.",
+  ] },
   { date: "2026-12-15", title: "Kendi devrelerini kaydet", items: [
     "„Devrelerim“ altında istediğin egzersizlerden kendi devrelerini oluşturursun – egzersiz başına tekrar veya süreyle – ve istediğin zaman yeniden başlatırsın.",
     "Devre şablonları açılabilir: Başlamadan önce tüm egzersizleri görürsün.",

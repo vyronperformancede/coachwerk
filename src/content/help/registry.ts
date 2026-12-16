@@ -19,6 +19,8 @@ export interface HelpShot {
   device: "mobile" | "desktop";
   /** Optional: Element (CSS-Selektor), das vor der Aufnahme in die Bildmitte gescrollt wird; mit Präfix „click:“ wird es angeklickt. */
   focus?: string;
+  /** Optional: Wartezeit in ms nach dem Klick (z. B. Formcheck: Modell laden, Fake-Kamera zählt Wiederholungen). */
+  wait?: number;
 }
 
 export interface HelpArticleMeta {
@@ -29,7 +31,8 @@ export interface HelpArticleMeta {
   appPaths?: string[];
 }
 
-const m = (device: HelpShot["device"]) => (as: HelpShot["as"], path: string, focus?: string): HelpShot => (focus ? { as, path, device, focus } : { as, path, device });
+const m = (device: HelpShot["device"]) => (as: HelpShot["as"], path: string, focus?: string, wait?: number): HelpShot =>
+  ({ as, path, device, ...(focus ? { focus } : {}), ...(wait ? { wait } : {}) });
 const mobile = m("mobile");
 const desktop = m("desktop");
 
@@ -41,6 +44,7 @@ export const helpArticles = [
   { slug: "startseite", area: "selbst-tracker", group: "self-start", shot: mobile("self", "/kunde"), appPaths: ["/kunde"] },
   { slug: "training-aufzeichnen", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training"), appPaths: ["/kunde/training"] },
   { slug: "trainings-werkzeuge", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/timer"), appPaths: ["/kunde/training/timer"] },
+  { slug: "ki-formcheck", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/formcheck", "click:[data-testid=form-check-start]", 9000), appPaths: ["/kunde/training/formcheck"] },
   { slug: "zirkeltraining", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training", "[data-testid=circuit-presets]") },
   { slug: "eigene-zirkel", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training", "[data-testid=own-circuits]"), appPaths: ["/kunde/training/zirkel/neu", "/kunde/training/zirkel/[id]"] },
   { slug: "laufplan", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/laufen"), appPaths: ["/kunde/laufen", "/kunde/laufen/plan"] },
