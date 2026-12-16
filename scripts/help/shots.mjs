@@ -19,6 +19,7 @@ import { localizeRunning, seedRunning } from "./running-demo.mjs";
 import { prepareMenuScan } from "./menu-scan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
+import { seedRevenue } from "./revenue-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
@@ -64,6 +65,7 @@ const shoppingPlan = await seedShoppingPlan(admin, { org: demoOrg, coachUserId, 
 // Zirkeltraining: Zirkel-Plan (Entwurf) für den Coach, Zirkel-Ergebnisse für Lena und Jana
 const circuitProgram = await seedCircuitProgram(admin, { org: demoOrg, coachUserId });
 await seedChurnRadar(admin, { org: demoOrg });
+await seedRevenue(admin, { org: demoOrg });
 for (const c of [jana, lena]) {
   const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
   await seedCircuitSessions(admin, { org: row.organization_id, clientId: row.id });

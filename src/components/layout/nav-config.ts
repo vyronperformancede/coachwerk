@@ -103,6 +103,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/empfehlen", label: "nav.referral", icon: "Gift", ownerOnly: true, flag: "referral.program", group: "sales" },
   // Auswertung
   { href: "/app/statistiken", label: "nav.reports", icon: "BarChart3", permission: "reports.view", feature: "analytics", group: "insights" },
+  { href: "/app/umsatz", label: "nav.revenueCockpit", icon: "TrendingUp", permission: "payments.view", feature: "finance", group: "insights" },
   { href: "/app/kundenbindung", label: "nav.retention", icon: "HeartHandshake", permission: "clients.manage", group: "insights" },
   { href: "/app/automatisierungen", label: "nav.automations", icon: "Workflow", permission: "automations.manage", feature: "automations", group: "insights" },
   // Verwaltung

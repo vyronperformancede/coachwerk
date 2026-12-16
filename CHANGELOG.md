@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] – Umsatz-Cockpit mit Prognose (2026-12-16)
+
+### Neu
+- Umsatz-Cockpit `/app/umsatz` (Menü „Auswertung“, Tarif-Funktion `finance` = Business, Berechtigung `payments.view`): Umsatz im laufenden Monat mit Vormonat, bis Monatsende erwartet, wiederkehrender Umsatz (MRR, Quartal/Jahr anteilig), Prognose für 3 Monate
+- Prognose regelbasiert aus Verträgen (`src/lib/revenue-cockpit.ts`, keine KI): Abbuchungstermine ab Start bzw. nach Probezeit im Abrechnungstakt; „sicher“ bis zum frühestmöglichen Vertragsende (Mindestlaufzeit, Kündigungsfrist ab heute, feste Laufzeit, laufende Verlängerungsperiode, wirksame Kündigung), danach „wahrscheinlich“; „gefährdet“ = wahrscheinlicher Anteil bei hohem Abbruchrisiko; offene Einzelzahlungen ohne Vertrag nach Fälligkeit; Fremdwährungen ausgenommen
+- Diagramm 12 Monate Ist + 3 Monate Prognose (gestapelt, schraffiert für wahrscheinlich), Tabelle je Monat
+- „Jetzt handeln“: überfällige Zahlungen, wirksame Kündigungen und auslaufende Verträge (60 Tage, nicht bei Folgevertrag), hohes Abbruchrisiko, Vertragsangebote seit ≥ 3 Tagen offen, Upgrade-Kandidaten (kein Risiko, ≥ 60 Tage, nächstteureres wiederkehrendes Paket), aktive Kunden ohne Vertrag; Knöpfe mit vorausgefülltem neuen Vertrag
+- Dashboard-Kachel „Umsatz-Prognose“ (Panel-Widget `revenueCockpit`)
+- Keine Migration (liest Verträge, Zahlungen, Pakete und Abbruch-Radar per RLS); `formatMoney` nimmt optionale Format-Optionen
+- Startseite, /funktionen (Geschäft + Video), /preise (Funktion „finance“ jetzt als Umsatz-Cockpit beschrieben), Hilfe-Artikel „Umsatz-Cockpit mit Prognose“, Neuerungen, Funktionsvideo coach-revenue de/en/tr
+
 ## [Unreleased] – Abbruch-Radar für Coaches (2026-12-16)
 
 ### Neu

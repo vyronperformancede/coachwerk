@@ -1283,6 +1283,24 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Für die Steuerberatung exportierst du Rechnungen unter „Export (DATEV/CSV)“.", "Ohne Steuernummer oder USt-IdNr. lässt sich keine Rechnung erstellen – auch nicht als Kleinunternehmer (§ 14 UStG)."],
     },
+    "umsatz-cockpit": {
+      title: "Umsatz-Cockpit mit Prognose",
+      summary: "Sieh deinen Monatsumsatz, die Prognose für 3 Monate und wo du jetzt handeln solltest.",
+      steps: [
+        "Öffne „Auswertung“ → „Umsatz-Cockpit“. Oben stehen der Umsatz diesen Monat (mit Vormonat), was bis Monatsende noch erwartet wird, dein wiederkehrender Umsatz pro Monat und die Prognose für die nächsten 3 Monate.",
+        "Das Diagramm zeigt die bezahlten Umsätze der letzten 12 Monate und rechts der gestrichelten Linie die Prognose: voll gefüllt ist sicher erwartet, schraffiert ist wahrscheinlich.",
+        "Sicher ist eine Rate, solange der Vertrag vorher nicht enden kann, also wegen Mindestlaufzeit, Kündigungsfrist, fester Laufzeit oder laufender Verlängerung. Danach zählt sie als wahrscheinlich, falls niemand kündigt.",
+        "Die Tabelle darunter nennt pro Monat Sicher, Wahrscheinlich und den Teil, der wegen hohem Abbruchrisiko gefährdet ist.",
+        "„Jetzt handeln“ listet, was Umsatz bringt oder rettet: überfällige Zahlungen, Kündigungen, auslaufende Verträge, Kunden mit hohem Abbruchrisiko, offene Vertragsangebote, Upgrade-Kandidaten und aktive Kunden ohne Vertrag.",
+        "Jeder Hinweis hat einen passenden Knopf, zum Beispiel „Verlängerung anlegen“ (Vertrag mit Kunde und Paket vorausgefüllt) oder „Upgrade anbieten“.",
+        "Die Kachel „Umsatz-Prognose“ auf dem Dashboard zeigt den Monatsumsatz und die nächsten 3 Monate auf einen Blick.",
+      ],
+      tips: [
+        "Das Cockpit rechnet ohne KI und ohne Zusatzkosten aus deinen Verträgen, Paketen und Zahlungen. Je vollständiger die Verträge gepflegt sind, desto genauer die Prognose.",
+        "Upgrade-Vorschläge kommen nur für Kunden ohne Abbruchrisiko, die seit mindestens 2 Monaten dabei sind und ein günstigeres Paket als dein nächsthöheres haben.",
+        "Enthalten im Tarif Business. Sichtbar für alle mit der Berechtigung „Zahlungen ansehen“.",
+      ],
+    },
     rechnungsexport: {
       title: "Rechnungen exportieren (DATEV und CSV)",
       summary: "Gib deine Rechnungen pro Monat oder Jahr an Steuerberatung oder Buchhaltung weiter.",

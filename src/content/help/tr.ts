@@ -1278,6 +1278,24 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Mali müşavirin için faturaları „Dışa aktar (DATEV/CSV)“ altında dışa aktar.", "Vergi numarası veya KDV kimlik numarası olmadan fatura oluşturulamaz – küçük işletmeler için de (§ 14 UStG)."],
     },
+    "umsatz-cockpit": {
+      title: "Tahminli gelir kokpiti",
+      summary: "Aylık gelirini, 3 aylık tahmini ve şimdi nerede harekete geçmen gerektiğini gör.",
+      steps: [
+        "„Analiz“ → „Gelir kokpiti“ bölümünü aç. Üstte bu ayki gelir (geçen ayla birlikte), ay sonuna kadar beklenen tutar, aylık düzenli gelirin ve önümüzdeki 3 ayın tahmini yer alır.",
+        "Grafik son 12 ayın ödenmiş gelirini ve kesikli çizginin sağında tahmini gösterir: dolu kısım güvenceli, taralı kısım muhtemel.",
+        "Bir taksit, sözleşme ondan önce bitemediği sürece güvencelidir: asgari süre, fesih süresi, sabit süre veya geçerli yenileme dönemi nedeniyle. Sonrası, kimse iptal etmezse muhtemel sayılır.",
+        "Alttaki tablo her ay için güvenceli, muhtemel ve yüksek bırakma riski nedeniyle risk altındaki kısmı gösterir.",
+        "„Şimdi harekete geç“ gelir getiren veya kurtaran her şeyi listeler: gecikmiş ödemeler, iptaller, sona eren sözleşmeler, yüksek bırakma riskli danışanlar, açık sözleşme teklifleri, yükseltme adayları ve sözleşmesiz aktif danışanlar.",
+        "Her ipucunun uygun bir düğmesi vardır, örneğin „Yenileme oluştur“ (danışan ve paket önceden doldurulmuş sözleşme) veya „Yükseltme öner“.",
+        "Panodaki „Gelir tahmini“ kutucuğu aylık geliri ve önümüzdeki 3 ayı bir bakışta gösterir.",
+      ],
+      tips: [
+        "Kokpit, sözleşmelerinden, paketlerinden ve ödemelerinden yapay zekâ olmadan ve ek maliyet olmadan hesaplar. Sözleşmeler ne kadar eksiksizse tahmin o kadar doğru olur.",
+        "Yükseltme önerileri yalnızca bırakma riski olmayan, en az 2 aydır aktif ve bir üst paketinden daha ucuz bir pakette olan danışanlar için çıkar.",
+        "Business tarifesine dahildir. „Ödemeleri görüntüle“ yetkisi olan herkes görebilir.",
+      ],
+    },
     rechnungsexport: {
       title: "Faturaları dışa aktar (DATEV ve CSV)",
       summary: "Bir ayın veya yılın faturalarını mali müşavirine ya da muhasebene ilet.",
