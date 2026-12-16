@@ -21,6 +21,7 @@ import { prepareAiPlan } from "./ai-plan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
 import { seedRevenue } from "./revenue-demo.mjs";
+import { seedForecast } from "./forecast-demo.mjs";
 import { seedLeadQuiz } from "./lead-quiz-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
@@ -90,6 +91,8 @@ for (const [c, share] of [[jana, false], [lena, true]]) {
 const teamChallenge = await seedTeamChallenge(admin, { org: demoOrg, coachUserId });
 // Erfolgspost: Freigabe von Lena mit fiktiven Vorher/Nachher-Bildern und Gewichtsverlauf
 await seedSocialPost(admin, { org: demoOrg });
+// nach dem Erfolgspost-Beispiel (nutzt Lenas Gewichtsverlauf)
+await seedForecast(admin, { jana, lena });
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
 // KI-Antwortvorschläge: Lenas Chat (Freischaltung + Nachrichten je Aufnahmesprache, siehe unten)
 const chatLena = await prepareChatReply(admin, { org: demoOrg });

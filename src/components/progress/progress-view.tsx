@@ -5,7 +5,8 @@ import { formatDate } from "@/i18n/format";
 import type { MessageKey, TranslateFn } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile } from "@/server/auth";
-import { loadGoals, loadMetricDefs, loadPhotos, loadSeries } from "@/server/progress";
+import { loadGoalForecasts, loadGoals, loadMetricDefs, loadPhotos, loadSeries } from "@/server/progress";
+import { FORECAST_TONE, isForecastMetric } from "@/lib/progress/forecast";
 import { deleteMeasurementAction, deleteProgressPhotoAction, setGoalStatusAction, setPhotoConsentAction } from "@/server/progress-actions";
 import { aggregate, defaultGranularity, goalLine, goalProgress, movingAverage, rangeStart, RANGES, toDisplay, unitLabel, type Granularity, type MetricDef, type RangeKey, type UnitSystem } from "@/lib/progress/series";
 import { isoDateInTz } from "@/lib/training-schedule";
@@ -15,6 +16,7 @@ import { Badge } from "@/components/ui/feedback";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
 import { ProgressLineChart } from "./line-chart";
+import { GoalForecastCard } from "./goal-forecast";
 import { GoalForm, MeasurementForm, MetricDefinitionForm, PhotoCompare, PhotoUpload } from "./progress-forms";
 
 export function metricLabel(m: MetricDef, t: TranslateFn) {
@@ -51,6 +53,8 @@ export async function ProgressView({ clientId, orgId, mode, basePath, reportPath
   const [{ points: rawStored, entries }, goals, photos] = await Promise.all([
     loadSeries(supabase, clientId, metric.key, from), loadGoals(supabase, clientId), loadPhotos(supabase, clientId),
   ]);
+  const forecasts = await loadGoalForecasts(supabase, { clientId, orgId, today, sys, defs, goals });
+  const metricForecast = forecasts.find((f) => f.goal.metric_key === metric.key);
   const conv = (v: number) => toDisplay(v, metric.unit, sys);
   const unit = unitLabel(metric.unit, sys, metric.customUnit);
   const raw = rawStored.map((p) => ({ date: p.date, value: conv(p.value) }));
@@ -85,6 +89,16 @@ export async function ProgressView({ clientId, orgId, mode, basePath, reportPath
         ))}
       </nav>
 
+      {metricForecast && (
+        <Card id="prognose" className="scroll-mt-20">
+          <CardHeader title={`${t("progress.forecast.title")}: ${metricLabel(metric, t)} → ${withUnit(metricForecast.targetDisplay)}`} description={t("progress.forecast.description")} />
+          <CardBody>
+            <GoalForecastCard forecast={metricForecast.forecast} metricKey={metric.key} metricLabel={metricLabel(metric, t)} unit={unit} decimals={metric.decimals}
+              targetDate={metricForecast.goal.target_date} today={today} mode={mode} />
+          </CardBody>
+        </Card>
+      )}
+
       <Card>
         <CardHeader title={metricLabel(metric, t)} description={!metric.manual ? t("progress.derivedHint") : undefined} />
         <CardBody className="space-y-4">
@@ -111,6 +125,7 @@ export async function ProgressView({ clientId, orgId, mode, basePath, reportPath
           )}
           <ProgressLineChart points={shown} average={avg} goal={goalPts} unit={unit} locale={locale} decimals={metric.decimals}
             labels={{ values: t("progress.values"), average: t("progress.average"), goal: t("progress.goal"), empty: t("progress.empty"), chart: metricLabel(metric, t) }} />
+          {!metricForecast && isForecastMetric(metric.key) && !activeGoal && canEdit && <p className="text-sm text-fg-2">{t("progress.forecast.noGoal", { metric: metricLabel(metric, t) })}</p>}
           <p className="text-xs text-fg-3">{t("progress.noMedical")}</p>
         </CardBody>
       </Card>
@@ -175,6 +190,17 @@ export async function ProgressView({ clientId, orgId, mode, basePath, reportPath
                       <p className="mt-1 text-xs text-fg-3">
                         {g.start_value !== null && `${nf(cv(g.start_value))} ${u} · `}{formatDate(g.start_date, locale)}{g.target_date && ` → ${formatDate(g.target_date, locale)}`}
                       </p>
+                      {(() => {
+                        const fc = forecasts.find((x) => x.goal.id === g.id)?.forecast;
+                        if (!fc) return null;
+                        return (
+                          <p className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                            <Badge tone={FORECAST_TONE[fc.status]}>{t(`progress.forecast.status.${fc.status}` as MessageKey)}</Badge>
+                            {fc.eta && fc.status !== "reached" && fc.status !== "tooFar" && <span className="text-fg-2">{t("progress.forecast.goalEta", { date: formatDate(fc.eta, locale, "UTC") })}</span>}
+                            {g.metric_key !== metric.key && <Link href={`${basePath}?${new URLSearchParams({ metric: g.metric_key, range }).toString()}#prognose`} className="text-gold hover:underline">{t("progress.forecast.open")}</Link>}
+                          </p>
+                        );
+                      })()}
                       {g.note && <p className="mt-1 text-fg-2">{g.note}</p>}
                       {canEdit && g.status === "active" && (
                         <div className="mt-2 flex gap-2">

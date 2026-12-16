@@ -440,6 +440,24 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Kendini hep aynı saatte tart, örneğin sabah kalktıktan sonra."],
     },
+    "ziel-prognose": {
+      title: "Hedef tahmini: Hedefime ne zaman ulaşırım?",
+      summary: "Temponla hedefine ne zaman ulaşacağını gör ve kaydırıcıyla başka tempoları dene.",
+      steps: [
+        "„İlerleme“ altında „Hedef belirle“ ile bir hedef belirle, örneğin vücut ağırlığı 75 kg, mümkünse bir hedef tarihiyle.",
+        "Düzenli ölçüm gir. Tahmin için 10 güne yayılan en az 4 ölçüm gerekir, sonuncusu 3 haftadan eski olmamalı.",
+        "İlerleme sayfasının üstünde „Tahmin“ kartı görünür: „Böyle devam edersen hedefine … tarihinde ulaşırsın“, ayrıca haftalık mevcut tempon.",
+        "Hedef tarihi varsa planda mı, önünde mi yoksa gerisinde mi olduğunu ve hedef tarihi için haftada hangi tempo gerektiğini görürsün.",
+        "Grafik ölçümlerini, eğilimi ve kesikli çizgiyle hedef değere kadar tahmini gösterir.",
+        "„Ya şöyle olsaydı …“ altında kaydırıcıyı başka bir haftalık tempoya getir. Tarih ve grafik hemen güncellenir. „Mevcut tempo“ kaydırıcıyı sıfırlar.",
+        "Ana sayfandaki „Hedef tahmini“ kartı beklenen tarihi bir bakışta gösterir.",
+      ],
+      tips: [
+        "Tahmin, geçmiş değerlerinden (son 4 ila 12 haftanın eğilimi) yapılan bir kestirimdir, garanti değildir. Kilo günden güne değişir, düzenli tartılmak tahmini daha doğru yapar.",
+        "Haftada vücut ağırlığının %1'inden fazlası çok iddialı kabul edilir. Daha sakin bir tempo genelde daha kolay sürdürülür.",
+        "Kilo, yağ oranı, çevre ölçüleri ve özel ölçümler için çalışır, yapay zekâ olmadan ve ek ücret olmadan.",
+      ],
+    },
     fortschrittsfotos: {
       title: "İlerleme fotoğrafları",
       summary: "Fotoğraflar değişimi çoğu zaman tartıdan daha iyi gösterir. Plus paketinden itibaren dahildir.",
@@ -1208,6 +1226,22 @@ export const helpTr: HelpTexts = {
         "Geri bildirim ancak sen gönder'e dokunduğunda danışana gider.",
       ],
       tips: ["Yapay zekâ hiçbir şeye karar vermez. Her zaman sen kontrol edersin. Girdiler ve cevaplar saklanmaz."],
+    },
+    "ziel-prognose-kunden": {
+      title: "Danışanlar için hedef tahmini",
+      summary: "Danışan dosyasında, bir danışanın aynı tempoyla hedefine ne zaman ulaşacağını ve planda olup olmadığını gör.",
+      steps: [
+        "Danışan dosyasında „İlerleme“ altında bir hedef belirle, örneğin bir hedef tarihine kadar vücut ağırlığı 75 kg. Danışanlar kendi hedeflerini de oluşturabilir.",
+        "Yeterli ölçüm olduğunda (10 güne yayılan en az 4, sonuncusu 3 haftadan eski değil) „Tahmin“ kartı şunu gösterir: „Aynı tempoyla hedefe … tarihinde ulaşılır.“",
+        "Rozet durumu gösterir: Planda, Planın önünde, Planın gerisinde, Durgunluk, Ters yönde veya Hedefe ulaşıldı.",
+        "Hedef tarihi varsa, hedef tarihi için haftada hangi tempo gerektiği de görünür.",
+        "„Ya şöyle olsaydı …“ kaydırıcısıyla danışanına farklı bir haftalık temponun ne anlama geleceğini göster, örneğin check-in görüşmesinde.",
+        "Danışan genel bakışındaki „Hedef tahmini“ kartı tüm aktif hedefleri tarih ve durumla listeler, hedef listesinde her hedefin beklenen tarihi yazar.",
+      ],
+      tips: [
+        "Tahmin kurallara dayanır (son 4 ila 12 haftanın eğilim çizgisi), yapay zekâ olmadan ve ek ücret olmadan. Bir kestirimdir, garanti değildir.",
+        "Danışanlar aynı tahmini kendi uygulamalarında „Böyle devam edersen …“ şeklinde görür.",
+      ],
     },
     "fortschritt-und-berichte": {
       title: "İlerleme ve haftalık raporlar",

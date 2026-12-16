@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Ziel-Prognose mit Was-wäre-wenn-Regler (2026-12-16)
+
+### Neu
+- Prognose-Karte auf der Fortschrittsseite (`/kunde/fortschritt`, `/app/kunden/[id]/fortschritt`, Anker `#prognose`) für aktive Ziele mit Körperwerten (Gewicht, Körperfett, Umfänge) und eigenen Messwerten: „Wenn du so weitermachst, erreichst du dein Ziel am …“ (Coach: „Bei gleichem Tempo …“), Tempo pro Woche, nötiges Tempo fürs Zieldatum, Status (erreicht, im Plan ±7 Tage, vor/hinter dem Plan, Stillstand, gegenläufig, > 2 Jahre, zu wenig Daten)
+- Regelbasiert (`src/lib/progress/forecast.ts`, keine KI): lineare Regression über das kürzeste Fenster (28/42/56/84 Tage) mit ≥ 4 Messungen über ≥ 10 Tage, letzte Messung ≤ 21 Tage alt; Werte in der Anzeigeeinheit des Profils (metrisch/imperial)
+- Kurve mit Messwerten, Trendlinie, gestrichelter Prognose, Zielwert und Zieldatum; Was-wäre-wenn-Regler für das Wochentempo (Spanne aus Trend, nötigem Tempo und Abstand), Hinweis bei mehr als 1 % Körpergewicht pro Woche
+- Kurzkarte „Ziel-Prognose“ auf der Startseite von Kunden und Selbst-Trackern (Gewicht ausgeblendet, wenn „Körpergewicht ausblenden“ aktiv) und in der Kundenakte; voraussichtliches Datum je Ziel in der Zielliste
+- Keine Migration (liest `goals` und `body_measurements` per RLS), kein Tarif-Schloss (wie Messwerte und Ziele)
+- Startseite (Coach + Selbst-Tracker), /funktionen, Hilfe-Artikel „Ziel-Prognose“ (Selbst-Tracker) und „Ziel-Prognose für Kunden“ (Coach), Neuerungen, Funktionsvideos coach-forecast und self-forecast de/en/tr
+
 ## [Unreleased] – Umsatz-Cockpit mit Prognose (2026-12-16)
 
 ### Neu

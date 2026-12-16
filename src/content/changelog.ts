@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "Ziel-Prognose: Wann erreichst du dein Ziel?", items: [
+    "Neu auf der Fortschrittsseite: „Wenn du so weitermachst, erreichst du dein Ziel am …“ – berechnet aus dem Trend deiner Messwerte, mit Kurve bis zum Zielwert.",
+    "Mit Zieldatum siehst du, ob du im Plan bist und welches Tempo pro Woche nötig wäre.",
+    "Mit dem Regler „Was wäre, wenn …“ probierst du ein anderes Wochentempo aus und siehst sofort das neue Datum.",
+    "Für Kunden, Selbst-Tracker und in der Kundenakte für Coaches. Ohne KI, ohne Zusatzkosten, in allen Tarifen.",
+  ] },
   { date: "2026-12-16", title: "Umsatz-Cockpit mit Prognose", items: [
     "Neu unter „Auswertung“: Umsatz diesen Monat, was bis Monatsende noch kommt, dein wiederkehrender Umsatz und eine Prognose für die nächsten 3 Monate.",
     "Die Prognose rechnet aus deinen Verträgen und trennt „sicher“ (Mindestlaufzeit, Kündigungsfrist) von „wahrscheinlich“. Kunden mit hohem Abbruchrisiko sind als gefährdet markiert.",
@@ -190,6 +196,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "Goal forecast: when will you reach your goal?", items: [
+    "New on the progress page: “If you keep this up, you will reach your goal on …” – calculated from the trend of your measurements, with a chart up to the target value.",
+    "With a target date you can see whether you are on track and which pace per week would be needed.",
+    "Use the “What if …” slider to try a different weekly pace and see the new date immediately.",
+    "For clients, self-trackers and in the client file for coaches. No AI, no extra costs, in all plans.",
+  ] },
   { date: "2026-12-16", title: "Revenue cockpit with forecast", items: [
     "New under “Insights”: revenue this month, what is still coming by month end, your recurring revenue and a forecast for the next 3 months.",
     "The forecast is calculated from your contracts and separates “secured” (minimum term, notice period) from “likely”. Clients with a high churn risk are marked as at risk.",
@@ -366,6 +378,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Hedef tahmini: Hedefine ne zaman ulaşırsın?", items: [
+    "İlerleme sayfasında yeni: „Böyle devam edersen hedefine … tarihinde ulaşırsın“ – ölçümlerinin eğiliminden hesaplanır, hedef değere kadar grafikle.",
+    "Hedef tarihi varsa planda olup olmadığını ve haftada hangi tempo gerektiğini görürsün.",
+    "„Ya şöyle olsaydı …“ kaydırıcısıyla farklı bir haftalık tempo dene ve yeni tarihi hemen gör.",
+    "Danışanlar, kendi takibini yapanlar ve koçlar için danışan dosyasında. Yapay zekâ yok, ek maliyet yok, tüm tarifelerde.",
+  ] },
   { date: "2026-12-16", title: "Tahminli gelir kokpiti", items: [
     "„Analiz“ altında yeni: bu ayki gelir, ay sonuna kadar gelecek tutar, düzenli gelirin ve önümüzdeki 3 ayın tahmini.",
     "Tahmin sözleşmelerinden hesaplanır ve „güvenceli“ (asgari süre, fesih süresi) ile „muhtemel“i ayırır. Bırakma riski yüksek danışanlar risk altında olarak işaretlenir.",

@@ -30,6 +30,7 @@ import { ClientTaskList } from "./task-list";
 import { pageMetadata } from "@/lib/page-meta";
 import { loadAppBranding } from "@/server/app-branding";
 import { DailyCheckCard } from "@/components/loyalty/daily-check-card";
+import { GoalForecastSummary } from "@/components/progress/goal-forecast-summary";
 
 // Startseite liegt im selben Segment wie das Layout: dessen Titelvorlage (Coach-Branding) greift hier nicht, daher direkt
 export async function generateMetadata() {
@@ -276,6 +277,8 @@ export default async function ClientHome() {
           <CardBody><AppointmentCard a={nextAppts[0]} href="/kunde/kalender" t={t} locale={locale} tz={tz} showDate showClient={false} /></CardBody>
         </Card>
       )}
+
+      <GoalForecastSummary clientId={me.id} orgId={membership.organizationId} today={today} basePath="/kunde/fortschritt" mode="client" hideWeight={hideWeight} />
 
       <div className="grid gap-5 sm:grid-cols-2">
         {!hideWeight && (
