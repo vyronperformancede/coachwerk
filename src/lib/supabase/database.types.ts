@@ -1333,6 +1333,26 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"coach_reply_styles": {
+                  Row: {
+                    "notes": string,"organization_id": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "notes"?: string,"organization_id": string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "notes"?: string,"organization_id"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "coach_reply_styles_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"coach_requests": {
                   Row: {
                     "appointment_id": string | null,"billing_error": string | null,"billing_state": string,"billing_updated_at": string | null,"client_id": string | null,"closed_at": string | null,"closed_reason": string | null,"coach_agreed_at": string | null,"consent_at": string,"created_at": string,"ended_at": string | null,"id": string,"import_categories": (string)[],"imported_at": string | null,"lead_id": string | null,"linked_at": string | null,"message": string,"organization_id": string,"personal_org_id": string,"proposal_note": string | null,"proposed_by": string | null,"requester_id": string,"status": string,"updated_at": string,"user_agreed_at": string | null
@@ -3815,14 +3835,14 @@ isOneToOne: false
                   ]
                 },"organization_ai_settings": {
                   Row: {
-                    "changed_at": string,"changed_by": string | null,"dictation_mode": string,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"plan_draft_enabled": boolean,"terms_version": number
+                    "changed_at": string,"changed_by": string | null,"chat_replies_enabled": boolean,"dictation_mode": string,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"plan_draft_enabled": boolean,"terms_version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "changed_at"?: string,"changed_by"?: string | null,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"plan_draft_enabled"?: boolean,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"plan_draft_enabled"?: boolean,"terms_version"?: number
                   }
                   Update: {
-                    "changed_at"?: string,"changed_by"?: string | null,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"plan_draft_enabled"?: boolean,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"plan_draft_enabled"?: boolean,"terms_version"?: number
                   }
                   Relationships: [
                     {
@@ -5631,6 +5651,15 @@ isOneToOne: false
               "color": string,"is_mine": boolean,"members": number,"name": string,"rank": number,"team_id": string,"value": number
             }[]
                            },
+"chat_reply_advertised":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"chat_reply_consented_clients":
+{ Args: { "p_clients": (string)[] }; Returns: string[]
+                           },
+"chat_reply_status":
+{ Args: { "p_org": string }; Returns: string
+                           },
 "checkout_price":
 { Args: { "p_interval": Database["public"]['Enums']["plan_interval"],"p_org": string,"p_plan": string }; Returns: {
               "amount_cents": number,"currency": string,"ends_at": string,"label": string,"stripe_price_id": string,"variant": string
@@ -5911,6 +5940,9 @@ isOneToOne: false
                            },
 "my_ai_plan_draft_offered":
 { Args: { "p_org": string }; Returns: boolean
+                           },
+"my_chat_reply_consent_offer":
+{ Args: { "p_org": string }; Returns: Json
                            },
 "my_coach_request":
 { Args: Record<PropertyKey, never>; Returns: Json

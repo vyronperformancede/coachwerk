@@ -15,6 +15,8 @@ import { aiStatus } from "@/server/ai";
 import { AiConsentForm } from "@/components/ai/ai-settings-forms";
 import { AiPlanConsentForm } from "@/components/ai/plan-draft";
 import { aiPlanOfferedToMe } from "@/server/ai-plan";
+import { ChatReplyConsentForm } from "@/components/messages/chat-reply-forms";
+import { chatReplyConsentOffer } from "@/server/chat-reply";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
@@ -42,6 +44,7 @@ export default async function ClientSettingsPage() {
   const aiPlanOffered = !personal && await aiPlanOfferedToMe(membership.organizationId);
   const aiPlanConsented = aiPlanOffered && profile ? Boolean((await supabase.from("consent_records").select("id, consent_documents!inner(kind)")
     .eq("user_id", profile.id).eq("consent_documents.kind", "ai_plan_draft").eq("granted", true).is("withdrawn_at", null).limit(1)).data?.length) : false;
+  const chatAi = personal ? { offered: false, consent: false } : await chatReplyConsentOffer(membership.organizationId);
   const avatarSrc = await signAvatar(avatarFileId);
   const birthDate = personal ? null : (await supabase.from("clients").select("birth_date").eq("id", clientId).maybeSingle()).data?.birth_date ?? null;
   const referralUrl = code && orgSlug ? `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/bewerbung/${orgSlug}?ref=${code}` : null;
@@ -81,6 +84,11 @@ export default async function ClientSettingsPage() {
       {aiPlanOffered && (
         <Card id="ki-planentwurf"><CardHeader title={t("aiPlan.consent.title")} description={t("aiPlan.consent.text")} /><CardBody>
           {aiPlanConsented ? <p className="text-sm text-fg-2">{t("aiPlan.consent.granted")}</p> : <AiPlanConsentForm />}
+        </CardBody></Card>
+      )}
+      {chatAi.offered && (
+        <Card id="ki-chat-einwilligung"><CardHeader title={t("chatReply.consent.title")} description={t("chatReply.consent.text")} /><CardBody>
+          {chatAi.consent ? <p className="text-sm text-fg-2">{t("chatReply.consent.granted")}</p> : <ChatReplyConsentForm />}
         </CardBody></Card>
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}

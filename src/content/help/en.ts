@@ -1205,6 +1205,23 @@ export const helpEn: HelpTexts = {
         "Under “Settings & snippets” you save texts you write often.",
       ],
     },
+    "ki-antworten-chat": {
+      title: "AI replies in your style",
+      summary: "In a chat with a client, the AI suggests three replies in your tone. You pick, adjust and send them yourself.",
+      steps: [
+        "Open “Messages” and then “Settings & snippets”. Turn on the feature under “AI reply suggestions in chat” (owner or admin).",
+        "Optionally write your style notes, for example “casual, short, few emojis”. Your snippets also help the AI.",
+        "Your client consents once in their app under “Settings”. Without consent the button only shows a note.",
+        "Open the chat with the client and tap the sparkle icon next to the input field.",
+        "You get three suggestions: short, detailed and with a follow-up question. Tap “Use” on one of them.",
+        "The text is now in the input field. Change it as you like and send it as usual.",
+      ],
+      tips: [
+        "Nothing is sent automatically. The AI only knows the chat history, so add appointments or numbers yourself.",
+        "If the conversation is about medication, diagnoses or substances, there are deliberately no suggestions.",
+        "The more you write yourself, the better the AI matches your tone. Each suggestion counts once against your plan's AI quota.",
+      ],
+    },
     "rundnachrichten": {
       title: "Broadcasts",
       summary: "One message to all clients or a group, right away or scheduled.",

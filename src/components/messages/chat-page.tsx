@@ -4,6 +4,7 @@ import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { Avatar } from "@/components/ui/feedback";
 import { loadConversation, loadLinkOptions, loadMessages, loadReadStates, loadSnippets, type LinkOption } from "@/server/messaging";
+import { chatReplyChatState } from "@/server/chat-reply";
 import { ChatView } from "./chat-view";
 import { ConversationAdmin, ConversationPersonalControls } from "./conversation-admin";
 
@@ -16,11 +17,12 @@ export async function ChatPage({ conversation, userId, area, before, tz, canMode
 }) {
   const { t } = await getT();
   const base = area === "app" ? "/app/nachrichten" : "/kunde/nachrichten";
-  const [{ messages, hasMore }, readStates, linkOptions, snippets] = await Promise.all([
+  const [{ messages, hasMore }, readStates, linkOptions, snippets, aiReply] = await Promise.all([
     loadMessages(conversation.id, before),
     conversation.readReceipts ? loadReadStates(conversation.id) : Promise.resolve({}),
     conversation.clientId ? loadLinkOptions(conversation.clientId) : Promise.resolve([] as LinkOption[]),
     area === "app" ? loadSnippets() : Promise.resolve([]),
+    area === "app" && conversation.kind === "direct" && conversation.canPost ? chatReplyChatState(conversation.organizationId, conversation.clientId) : Promise.resolve(null),
   ]);
   const olderHref = hasMore && messages[0] ? `${base}/${conversation.id}?before=${encodeURIComponent(messages[0].createdAt)}` : null;
   const Icon = conversation.kind === "announcement" ? Megaphone : Users;
@@ -67,6 +69,7 @@ export async function ChatPage({ conversation, userId, area, before, tz, canMode
         messages={messages} olderHref={olderHref} canPost={conversation.canPost} archived={conversation.archived}
         canModerate={canModerate} readReceipts={conversation.readReceipts} readStates={readStates}
         linkOptions={linkOptions} snippets={snippets.map((s) => ({ id: s.id, title: s.title, body: s.body }))} area={area} tz={tz}
+        aiReply={aiReply}
       />
     </div>
   );

@@ -8,7 +8,7 @@ import { Alert, Badge } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
 import { ButtonLink } from "@/components/ui/button";
 import { SELF_FEATURES, withCycleFeature, withCycleVideo } from "@/components/marketing/self-features";
-import { cycleModuleEnabled } from "@/server/billing";
+import { chatReplyAdvertised, cycleModuleEnabled } from "@/server/billing";
 import { getSiteVisitor } from "@/server/site-visitor";
 import { CheckList, CtaBand, PageIntro } from "@/components/marketing/sections";
 import { siteMetadata } from "@/lib/site-meta";
@@ -30,14 +30,14 @@ const GROUPS = [
 export default async function FeaturesPage({ searchParams }: PageProps<"/funktionen">) {
   const [{ t, locale }, supabase, finderOpen, visitor, sp] = await Promise.all([getT(), createClient(), loadMarketplaceOpen(), getSiteVisitor(), searchParams]);
   const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
-  const cycleOn = await cycleModuleEnabled();
+  const [cycleOn, chatOn] = await Promise.all([cycleModuleEnabled(), chatReplyAdvertised()]);
   const fuer = typeof sp.fuer === "string" ? sp.fuer : null;
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   const videoProps = (id: string) => ({ src: `/videos/funktionen/${locale}/${id}.mp4`, poster: `/videos/funktionen/${locale}/${id}.webp`,
     playLabel: t("marketing.featureVideo.play"), closeLabel: t("common.close"), note: t("marketing.featureVideo.note") });
   // Kurzvideos je Bereich, direkt unter der Überschrift: am Smartphone zwei kleine Kacheln nebeneinander, das Video öffnet im Hochformat
   const videos = (group: string) => {
-    const ids = withCycleVideo(FEATURE_GROUP_VIDEOS[group] ?? [], cycleOn);
+    const ids = withCycleVideo(FEATURE_GROUP_VIDEOS[group] ?? [], cycleOn).filter((id) => chatOn || id !== "coach-chatReply");
     if (ids.length === 0) return null;
     return (
       <div className="mt-3" data-testid="features-videos">
@@ -97,7 +97,7 @@ export default async function FeaturesPage({ searchParams }: PageProps<"/funktio
               <div key={key} className="min-w-0 rounded-[var(--radius-card)] border border-line bg-surface p-5">
                 <h2 className="flex items-center gap-2 text-lg font-semibold"><Icon className="size-5 text-gold" aria-hidden />{t(`site.features.groups.${key}.title` as MessageKey)}</h2>
                 {videos(key)}
-                <CheckList items={`${t(`site.features.groups.${key}.items` as MessageKey)}${key === "training" && cycleOn ? `|${t("site.features.cycleItem")}` : ""}`} className="mt-4 space-y-2" />
+                <CheckList items={`${t(`site.features.groups.${key}.items` as MessageKey)}${key === "training" && cycleOn ? `|${t("site.features.cycleItem")}` : ""}${key === "communication" && chatOn ? `|${t("site.features.chatReplyItem")}` : ""}`} className="mt-4 space-y-2" />
               </div>
             ))}
           </div>
