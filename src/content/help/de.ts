@@ -503,6 +503,22 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Das Bild entsteht nur auf deinem Gerät. Wir speichern es nicht."],
     },
+    wochenvideo: {
+      title: "Wochen-Video",
+      summary: "Deine letzte Woche als kurzes Video zum Anschauen, Speichern und Teilen – mit Trainings, Bestwerten und dem Vergleich zur Vorwoche.",
+      steps: [
+        "Montags bekommst du die Benachrichtigung „Dein Wochen-Video ist fertig“, wenn du in der Vorwoche trainiert hast. Montag bis Mittwoch steht der Hinweis auch auf der Startseite. Jederzeit erreichst du das Video über „Fortschritt“ › „Wochen-Video“.",
+        "Das Video startet sofort. Über „Woche“ wählst du die laufende Woche oder eine der letzten vier Wochen.",
+        "Wähle bis zu fünf Werte, zum Beispiel Trainings, Trainingszeit, bewegtes Gewicht, neue Bestwerte oder Strecke. Dein Gewicht ist nie vorausgewählt.",
+        "Optional: Vornamen und Link im Abspann zeigen.",
+        "Tippe auf „Video teilen“ oder „Video speichern“. Bleib auf der Seite, bis das Video fertig ist (etwa 15 Sekunden).",
+      ],
+      tips: [
+        "Das Video entsteht nur auf deinem Gerät. Wir laden nichts hoch und speichern nichts.",
+        "Gesundheitswerte wie Laborwerte, Zyklus, Körperfett oder Fotos kommen nie ins Video.",
+        "Die Benachrichtigung kannst du unter „Einstellungen“ › „Benachrichtigungen“ (Bereich Training) abschalten.",
+      ],
+    },
     jahresrueckblick: {
       title: "Jahresrückblick",
       summary: "Dein Trainingsjahr als Story-Karte zum Teilen – mit Trainings, Bestleistungen und deiner Lieblingsübung.",

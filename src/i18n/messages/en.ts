@@ -25,6 +25,7 @@ import { enFormCheck } from "./formcheck/en";
 import { enSocialPost } from "./social-post/en";
 import { enChatReply } from "./chat-reply/en";
 import { enAppBranding } from "./app-branding/en";
+import { enWeekRecap } from "./week-recap/en";
 
 export const en: Messages = {
   ...enExt,
@@ -52,6 +53,7 @@ export const en: Messages = {
   socialPost: enSocialPost,
   chatReply: enChatReply,
   appBranding: enAppBranding,
+  weekRecap: enWeekRecap,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -2126,6 +2128,7 @@ export const en: Messages = {
     types: {
       testimonials: { requested: "Your coach asks you for a short success story." },
       social_post: { requested: "Your coach is asking you to approve a success post for social media.", granted: "A client has approved a success post for social media.", withdrawn: "A client has withdrawn consent for success posts. Please delete posts already published." },
+      week_recap: { ready: "Your weekly video is ready: take a look at your last week." },
       achievements: { unlocked: "Congratulations! New badges unlocked: {count}" },
       referral: { rewarded: "Someone you referred is now paying: you received a free month as credit." },
       client: {
@@ -2657,7 +2660,7 @@ export const en: Messages = {
         tracker: { title: "Workout tracker", items: "Training on the phone with rest timer|Last performance and personal records at a glance|Add or remove exercises during a running workout|Offline logging with later synchronisation – a started workout can always be resumed|Volume, sets and estimated 1RM (Epley) – no invented metrics|Swap exercises with suggestions from the coach and similar exercises|The coach's technique video right next to the exercise|Interval timer (EMOM, AMRAP, Tabata, custom intervals) with beeps|Plate calculator: which plates go on each side of the bar|Running: plans from 5K to marathon, pace, personal bests, race prediction and GPX import with map|Guided circuit flow: round 1 of 3 shown big, automatic switch to the next exercise, rests with beep and vibration, result with round times|AI form check via camera: counts reps and gives technique cues (e.g. depth, knees, hips) for squats, push-ups, lunges, shoulder presses, biceps curls and hip raises – the camera image stays on the device|Recovery light from sleep, resting heart rate and HRV (Apple Health via shortcut or manual entry): on red days the workout starts lighter automatically, the coach only sees the values when shared" },
         nutrition: { title: "Nutrition", items: "Nutrition plans with macro targets, training and rest days|4 ready-made nutrition plans from the template library (e.g. fat loss, muscle gain, vegetarian)|Food diary with week strip, calorie ring, one-tap plus and portions like “1 tbsp” or “1 slice”|Base food database (German Nutrient Database BLS 4.0) and around 240,000 branded products from Germany and Türkiye while you type|Barcode scanner, also on iPhone|Weekly report with average, macro split, fibre, sugar, salt and water|Own foods and recipes with nutrient calculation|Calorie and weight display can be turned off for clients|Food log and water|Shopping list from the plan: sorted by store section, choose the period and number of people, tick off in the store, even offline|Meal prep amounts: what to prepare per box and in total|Meal photos: clients photograph their plate, you comment right on the photo|Own goals for training and rest days (carb cycling), even without a nutrition plan|Adaptive calorie goal: weekly suggestion from intake and weight trend – you confirm before anything changes|Fasting timer with history and a supplement plan to tick off, with adherence visible to the coach|AI menu scanner: clients photograph the restaurant menu and see which dish fits their remaining macros" },
         checkins: { title: "Check-ins", items: "Custom forms with scales, questions, photos and attachments|Fixed intervals, reminders and overdue notices|Comparison with previous check-ins|Written, audio and video feedback|AI assistant drafts feedback, you review and send it (Business, only with the client’s consent)|Dictate feedback instead of typing – can be switched off, optionally on the device only" },
-        progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Pose guide: the last photo lies semi-transparent over the camera, with self-timer|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard|Year in review as a shareable story card for clients and self-trackers|Daily one-tap check of mood, energy and sleep with a 14-day trend and a hint after several bad days" },
+        progress: { title: "Progress and habits", items: "Measurements, goals and trend charts|Progress photos with comparison, stored privately|Pose guide: the last photo lies semi-transparent over the camera, with self-timer|Habits without pressure, with coach comments|Plan and log cardio and activities|Clients share their progress as an image (story or post) – only what they choose|Achievement badges for workouts, streaks, personal bests and habits – no leaderboard|Year in review as a shareable story card for clients and self-trackers|Daily one-tap check of mood, energy and sleep with a 14-day trend and a hint after several bad days|Weekly video: every Monday a short personal video of the past week with workouts, personal records and a comparison with the week before, to save and share" },
         communication: { title: "Communication and appointments", items: "Direct and group chats with images, voice messages and files|Broadcasts to all clients or a group, also scheduled|Community with photos, videos, polls and moderation|Snippets, welcome and away messages|Availability, online booking and ICS export|Edit and reschedule appointments – clients are notified automatically|Notifications in the app, by email and push|Team challenges with a live leaderboard: steps, workouts, running kilometers, active days or streaks, alone or in teams, with templates and leaderboard opt-out" },
         business: { title: "Business", items: "Application forms, lead pipeline and referral codes|Lead quiz for your coach website: 6 questions, an instant plan preview for prospects and pre-qualified leads (hot, warm, cold) straight in your pipeline|Coaching packages and contracts with digital confirmation|Charges, invoices, cancellation and correction documents and payment overview|“Book now” on your own coach website: payment straight to your own Stripe account, client, contract and invitation are created automatically|Automations, statistics and reports|Revenue cockpit: monthly revenue, 3-month forecast (secured and likely) and hints on expiring contracts, cancellations and upgrade candidates|Invoice export per month or fiscal year: DATEV booking batch (SKR03/SKR04) and CSV list for your tax advisor|Birthday and anniversary greetings as automations|Success stories: clients write and consent themselves, you approve them for your coach website|Success post: with the client's consent, their success story becomes an Instagram carousel, story or reel in your own branding, including a suggested caption" },
         team: { title: "Team and platform", items: "Roles and fine-grained permissions|Document library with read confirmation|Client app as an installable web app|German, English and Turkish, metric and imperial|Support tickets with screenshots and PDF attachments|Clear menu in groups with a short explanation for every item|Client app in your own branding (Business): your logo, your colour, your app name and your icon on the home screen, on your own domain if you like" },
@@ -2995,6 +2998,7 @@ export const en: Messages = {
       communication: { title: "Broadcasts, community and appointments", text: "One message to all clients or a group – right away or scheduled. Community with photos and videos. Reschedule appointments, the client is notified." },
       challenges: { title: "Team challenges with live leaderboard", text: "Steps, workouts, running kilometers or streaks: clients compete alone or in teams. The leaderboard updates live, and anyone can hide from it for others." },
       loyalty: { title: "Client retention", text: "Success stories for your website, automatic birthday and anniversary greetings and your clients' daily check at a glance." },
+      weekRecap: { title: "Weekly video for your clients", text: "Every Monday your clients automatically get their personal weekly video: workouts, personal records and the comparison with the week before. Motivating and gladly shared." },
       revenue: { title: "Revenue cockpit with forecast", text: "Monthly revenue, recurring revenue and a 3-month forecast from your contracts. Plus concrete hints: who is about to expire, who cancelled and who is ready for an upgrade." },
       socialPost: { title: "Success stories for Instagram", text: "With your client's consent, before/after photos, weight curve and personal records become a ready-made post, story or reel in your branding. The client decides what is shown." },
       aiPlan: { title: "AI plan draft from the intake form", text: "One click and the AI drafts a complete training and nutrition plan from the questionnaire, goals and injuries. You review, adjust and publish." },
@@ -3025,6 +3029,7 @@ export const en: Messages = {
       nutritionGoals: { title: "Goals, fasting & supplements", text: "Different goals on training and rest days, a calorie goal that adapts weekly to your progress, a fasting timer and supplements to tick off." },
       achievements: { title: "Achievements and badges", text: "Badges for workouts, training weeks in a row, personal bests, habits, cardio and nutrition – with progress towards the next goal." },
       yearReview: { title: "Year in review", text: "Your year as a story card: workouts, weight moved, personal bests, active days and your favourite exercise – you choose what is shown." },
+      weekRecap: { title: "Weekly video", text: "Every Monday your last week as a short video: workouts, personal records, kilometres and the comparison with the week before. To save and share, you choose what is shown." },
       dailyCheck: { title: "Daily check in one tap", text: "Log mood, energy and sleep every day with one tap each and see the last 14 days." },
       coachFinder: { title: "Find a coach", text: "Discover suitable coaches, send a request and book an intro call – your data comes with you if you agree." },
     },
@@ -3165,6 +3170,7 @@ export const en: Messages = {
     sharedHealthData: "Shared health data",
     shareProgress: "Share progress",
     yearReview: "Year in review",
+    weekRecap: "Weekly video",
     testimonial: "Success story",
     socialPost: "Success post",
     cancelSubscription: "Cancel subscription",

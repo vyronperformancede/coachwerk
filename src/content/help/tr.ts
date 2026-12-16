@@ -499,6 +499,22 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Görsel yalnızca senin cihazında oluşturulur. Biz onu saklamayız."],
     },
+    wochenvideo: {
+      title: "Haftalık video",
+      summary: "Geçen haftan izlemek, kaydetmek ve paylaşmak için kısa bir video olarak – antrenmanlar, kişisel rekorlar ve önceki haftayla karşılaştırmayla.",
+      steps: [
+        "Önceki hafta antrenman yaptıysan pazartesi günleri „Haftalık videon hazır“ bildirimini alırsın. Pazartesiden çarşambaya kadar bu ipucu ana sayfada da görünür. Videoya her zaman „İlerleme“ › „Haftalık video“ üzerinden ulaşırsın.",
+        "Video hemen başlar. „Hafta“ altında içinde bulunduğun haftayı veya son dört haftadan birini seçersin.",
+        "En fazla beş değer seç, örneğin antrenmanlar, antrenman süresi, kaldırılan ağırlık, yeni kişisel rekorlar veya mesafe. Kilon asla önceden seçilmez.",
+        "İsteğe bağlı: sonda adını ve bağlantıyı göster.",
+        "„Videoyu paylaş“a veya „Videoyu kaydet“e dokun. Video hazır olana kadar sayfada kal (yaklaşık 15 saniye).",
+      ],
+      tips: [
+        "Video yalnızca senin cihazında oluşur. Hiçbir şey yüklemiyor ve saklamıyoruz.",
+        "Laboratuvar değerleri, döngü, vücut yağı veya fotoğraflar gibi sağlık değerleri asla videoda yer almaz.",
+        "Bildirimi „Ayarlar“ › „Bildirimler“ (antrenman alanı) altından kapatabilirsin.",
+      ],
+    },
     jahresrueckblick: {
       title: "Yıllık özet",
       summary: "Antrenman yılın paylaşmak için bir hikâye kartı olarak – antrenmanlar, kişisel rekorlar ve favori egzersizinle.",
