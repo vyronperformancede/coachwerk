@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] – Urlaubsvertretung für Coaches (2026-12-17)
+
+### Neu
+- Seite `/app/vertretung` (Menü „Verwaltung“, Tarif-Funktion `team` = Business): Vertretung planen (wer ist abwesend, wer vertritt, Zeitraum in Kalendertagen der Org-Zeitzone, höchstens 92 Tage), Umfang Chat und/oder Check-ins, Hinweise an die Vertretung, Kunden im Chat informieren (Systemnachricht `substitute` in der App-Sprache des Kunden de/en/tr, sofort als Vorankündigung; bei Stornierung zurückgezogen)
+- Vertreter-Ansicht: betreute Kunden mit ungelesenen Nachrichten und offenen Check-ins, Chat öffnen, Übergabe-Notiz (bis 14 Tage nach Ende); Dashboard-Hinweis „Du vertrittst …“; In-App-Hinweise bei Eintragung und Ende; Rückblick mit Zahlen (Nachrichten, bearbeitete Check-ins, Rückmeldungen)
+- Begrenzter Zugriff per RLS: neue Funktion `private.covers_client(client, scope)` nur in `clients_select` (Stammzeile), Direktchat (`is_conversation_member`, `ensure_direct_conversation`), Check-in-Policies und Check-in-Dateien (`files_select`, `client_files_read` nur für `checkin`/`checkin_feedback`); `can_staff_access_client` bleibt unverändert, daher keine Pläne, Messwerte, Fotos, Notizen, Aufgaben, Zahlungen. Zugriff nur im Zeitraum, mit Tarif-Funktion `team` und passendem Recht (`messages.use`/`checkins.manage`)
+- Check-in-Ansicht im Vertretungsmodus ohne Kundenakte, KI-Assistent, Aufgaben, Cockpit und Audio/Video-Feedback; Kundenakte leitet Vertretungen auf `/app/vertretung` um
+- Migration `20261217000100_coach_substitutions`: Tabelle `coach_substitutions` (keine Überschneidung je Coach per Exclusion-Constraint, kein Vertretungs-Ring), RPCs `create_substitution`, `end_substitution`, `save_substitution_handover`, `activate_my_substitutions`, `substitution_clients`, `substitution_summary`, `client_access_mode`, Systemjob `process_substitutions` (Chat-Aufnahme bei Beginn, Abschluss mit Chat-Austritt und Hinweis an den Coach); Audit-Log ohne Inhalte; RLS- und Unit-Tests
+- AVV Ziffer 6 (de/en/tr): Maßnahme Urlaubsvertretung ergänzt
+- Startseite, /funktionen (Team), /preise (Funktion „team“), Hilfe-Artikel „Urlaubsvertretung“, Neuerungen, Funktionsvideo coach-substitution de/en/tr
+
 ## [Unreleased] – Umsatz-Cockpit mit Prognose (2026-12-16)
 
 ### Neu

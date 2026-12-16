@@ -879,6 +879,24 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Wie viele Teammitglieder du haben kannst, hängt von deinem Tarif ab."],
     },
+    urlaubsvertretung: {
+      title: "Urlaubsvertretung",
+      summary: "Ein Kollege aus deinem Team übernimmt Chat und Check-ins deiner Kunden, solange du weg bist.",
+      steps: [
+        "Öffne „Urlaubsvertretung“ unter „Verwaltung“.",
+        "Wähle unter „Wer vertritt?“ ein Teammitglied und trage den Zeitraum ein, höchstens 92 Tage.",
+        "Lege fest, was die Vertretung übernimmt: Chat, Check-ins oder beides.",
+        "Lass „Kunden im Chat informieren“ an. Deine Kunden bekommen dann sofort einen kurzen Hinweis, wer sie in dieser Zeit betreut, in ihrer App-Sprache.",
+        "Schreib bei Bedarf Hinweise für die Vertretung, zum Beispiel Besonderheiten einzelner Kunden, und speichere.",
+        "Ab dem ersten Tag sieht die Vertretung deine Kunden auf ihrer Seite „Urlaubsvertretung“ mit ungelesenen Nachrichten und offenen Check-ins und antwortet direkt im Chat.",
+        "Am Ende endet der Zugriff automatisch. Du bekommst einen Hinweis und siehst, wie viele Nachrichten und Check-ins erledigt wurden, dazu die Übergabe-Notiz der Vertretung.",
+      ],
+      tips: [
+        "Die Vertretung sieht nur Name, Chat und Check-ins deiner Kunden. Trainings- und Ernährungspläne, Messwerte, Fotos, Notizen und Zahlungen bleiben gesperrt.",
+        "Du kannst eine geplante Vertretung stornieren oder eine laufende vorzeitig beenden. Bei einer Stornierung wird die Vorankündigung im Chat zurückgezogen.",
+        "Die Teamleitung kann Vertretungen auch für andere Coaches planen. Die Funktion ist im Tarif Business enthalten.",
+      ],
+    },
     "kunde-anlegen": {
       title: "Kunden anlegen und einladen",
       summary: "So kommt ein Kunde in dein Coaching und in die App.",

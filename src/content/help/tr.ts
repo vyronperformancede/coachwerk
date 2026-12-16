@@ -874,6 +874,24 @@ export const helpTr: HelpTexts = {
       ],
       tips: ["Kaç ekip üyen olabileceği paketine bağlıdır."],
     },
+    urlaubsvertretung: {
+      title: "Tatil vekaleti",
+      summary: "Sen yokken ekibinden bir meslektaşın danışanlarının sohbetini ve check-in'lerini devralır.",
+      steps: [
+        "„Yönetim“ altında „Tatil vekaleti“ni aç.",
+        "„Kim vekalet ediyor?“ altında bir ekip üyesi seç ve en fazla 92 günlük dönemi gir.",
+        "Vekilin neyi devralacağını seç: sohbet, check-in'ler veya ikisi.",
+        "„Danışanları sohbette bilgilendir“ seçeneğini açık bırak. Danışanların bu süre boyunca onlarla kimin ilgileneceğini anlatan kısa notu kendi uygulama dillerinde hemen görür.",
+        "Gerekirse vekil için not yaz, örneğin tek tek danışanlarla ilgili özel durumlar, ve kaydet.",
+        "İlk günden itibaren vekil, danışanlarını kendi „Tatil vekaleti“ sayfasında okunmamış mesajlar ve açık check-in'lerle görür ve doğrudan sohbette yanıtlar.",
+        "Sonunda erişim otomatik biter. Bir bildirim alırsın, kaç mesaj ve check-in'in yapıldığını ve vekilin devir notunu görürsün.",
+      ],
+      tips: [
+        "Vekil yalnızca danışanlarının adını, sohbetini ve check-in'lerini görür. Antrenman ve beslenme planları, ölçümler, fotoğraflar, notlar ve ödemeler kapalı kalır.",
+        "Planlanan bir vekaleti iptal edebilir veya süren bir vekaleti erken bitirebilirsin. İptal edersen sohbetteki ön bilgilendirme geri çekilir.",
+        "Ekip yönetimi diğer koçlar için de vekalet planlayabilir. Bu özellik Business tarifesinde vardır.",
+      ],
+    },
     "kunde-anlegen": {
       title: "Danışan ekle ve davet et",
       summary: "Bir danışan koçluğuna ve uygulamaya nasıl katılır.",

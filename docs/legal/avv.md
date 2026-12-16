@@ -31,6 +31,7 @@ Der Auftragsverarbeiter setzt nur Personen ein, die zur Vertraulichkeit verpflic
 ## 6. Technische und organisatorische Maßnahmen (Art. 32 DSGVO)
 - Verschlüsselte Übertragung (TLS) und verschlüsselte Speicherung bei den Unterauftragsverarbeitern
 - Strikte Mandantentrennung auf Datenbankebene (Row Level Security) und rollenbasiertes Rechtekonzept
+- Urlaubsvertretung: Zugriff eines vom Verantwortlichen bestimmten Teammitglieds derselben Organisation nur für einen festgelegten Zeitraum (höchstens 92 Tage) und nur auf Name, Direktchat und Check-ins der betroffenen Kundinnen und Kunden; Beginn und Ende automatisch; Anlegen und Beenden werden ohne Inhalte protokolliert
 - Zwei-Faktor-Anmeldung, Passwort-Mindestlänge, Begrenzung von Anmeldeversuchen
 - Privater Dateispeicher, Abruf nur über kurzlebige signierte Links nach Rechteprüfung; Entfernen von Bild-Metadaten
 - Protokollierung sicherheitsrelevanter Vorgänge ohne Inhalte; keine sensiblen Daten in Protokollen, URLs oder Benachrichtigungstexten
