@@ -48,6 +48,7 @@ const FEATURES = [
   { key: "communication", Icon: Megaphone },
   { key: "challenges", Icon: Trophy },
   { key: "loyalty", Icon: HeartHandshake },
+  { key: "weekRecap", Icon: Clapperboard },
   { key: "socialPost", Icon: GalleryHorizontalEnd },
   { key: "churnRadar", Icon: Radar },
   { key: "chatReply", Icon: Sparkles },

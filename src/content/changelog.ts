@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Wochen-Video", items: [
+    "Jeden Montag gibt es deine letzte Woche als kurzes Video: Trainings, Trainingszeit, bewegtes Gewicht, neue Bestwerte, Kilometer und der Vergleich zur Vorwoche, mit hochzählenden Zahlen.",
+    "Du wählst bis zu fünf Werte, auf Wunsch mit Vornamen und Link, und speicherst oder teilst das Video direkt als Story oder Reel. Dein Gewicht ist nie vorausgewählt.",
+    "Das Video entsteht nur auf deinem Gerät. Für Kunden mit eigenem Coach-Branding erscheint es in Logo und Farbe des Coaches.",
+  ] },
   { date: "2026-12-17", title: "Urlaubsvertretung für Coaches", items: [
     "Neu unter „Verwaltung“: Plane eine Vertretung aus deinem Team, die in deinem Urlaub Chat und Check-ins deiner Kunden übernimmt.",
     "Deine Kunden bekommen auf Wunsch sofort einen kurzen Hinweis im Chat, wer sie betreut, und schreiben einfach wie gewohnt weiter.",
@@ -195,6 +200,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Weekly video", items: [
+    "Every Monday you get your last week as a short video: workouts, training time, weight lifted, new personal records, kilometres and the comparison with the week before, with counting numbers.",
+    "You pick up to five values, optionally with your first name and a link, and save or share the video straight away as a story or reel. Your weight is never preselected.",
+    "The video is made on your device only. For clients with their coach's own branding it appears in the coach's logo and colour.",
+  ] },
   { date: "2026-12-17", title: "Holiday cover for coaches", items: [
     "New under “Admin”: plan cover from your team that takes over chat and check-ins for your clients while you are on holiday.",
     "If you like, your clients immediately get a short note in the chat saying who looks after them, and simply keep writing as usual.",
@@ -376,6 +386,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Haftalık video", items: [
+    "Her pazartesi geçen haftan kısa bir video olarak: antrenmanlar, antrenman süresi, kaldırılan ağırlık, yeni kişisel rekorlar, kilometreler ve önceki haftayla karşılaştırma, artan sayılarla.",
+    "En fazla beş değer seçersin, istersen adın ve bir bağlantıyla, videoyu doğrudan hikâye veya reel olarak kaydeder ya da paylaşırsın. Kilon asla önceden seçilmez.",
+    "Video yalnızca senin cihazında oluşur. Koçunun kendi markasını kullanan danışanlar için koçun logosu ve rengiyle görünür.",
+  ] },
   { date: "2026-12-17", title: "Koçlar için tatil vekaleti", items: [
     "„Yönetim“ altında yeni: Tatildeyken danışanlarının sohbetini ve check-in'lerini devralacak bir ekip üyesini vekil olarak planla.",
     "İstersen danışanların sohbette onlarla kimin ilgileneceğini anlatan kısa bir notu hemen görür ve her zamanki gibi yazmaya devam eder.",
