@@ -109,7 +109,7 @@ Wir setzen folgende Dienstleister ein, mit denen Verträge zur Auftragsverarbeit
 - Vercel Inc. (USA) – Hosting der Website und Anwendung, Serverfunktionen in Frankfurt am Main (Region fra1), weltweites Auslieferungsnetz für statische Inhalte.
 - Stripe Payments Europe Ltd. (Irland) mit Stripe Inc. (USA) – Zahlungsabwicklung und Rechnungen.
 - Alfahosting GmbH (Halle (Saale), Deutschland) – Versand von System-E-Mails.
-- Anthropic Ireland, Limited (Irland) mit Anthropic PBC (USA) – Erstellung von Vorschlägen durch den KI-Assistenten, nur nach Aktivierung durch den Coach und mit deiner Einwilligung (siehe Abschnitt 6a), sowie Auswertung von Speisekarten-Fotos für den Speisekarten-Scanner, nur mit deiner Einwilligung (siehe Abschnitt 6b). Die Verarbeitung kann in den USA stattfinden.
+- Anthropic Ireland, Limited (Irland) mit Anthropic PBC (USA) – Erstellung von Vorschlägen durch den KI-Assistenten, nur nach Aktivierung durch den Coach und mit deiner Einwilligung (siehe Abschnitt 6a),, Auswertung von Speisekarten-Fotos für den Speisekarten-Scanner, nur mit deiner Einwilligung (siehe Abschnitt 6b), sowie Auslesen von Laborbefunden, nur mit deiner Einwilligung (siehe Abschnitt 6d). Die Verarbeitung kann in den USA stattfinden.
 
 Bei den Anbietern mit Sitz in den USA kann ein Zugriff aus den USA nicht ausgeschlossen werden. Übermittlungen in die USA stützen sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit der Anbieter danach zertifiziert ist, und im Übrigen auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Eine Weitergabe an sonstige Dritte erfolgt nur, wenn wir gesetzlich dazu verpflichtet sind.
 
