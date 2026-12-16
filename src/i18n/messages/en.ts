@@ -8,6 +8,7 @@ import { enAchievements } from "./achievements/en";
 import { enNavMenu } from "./nav-menu/en";
 import { enTrainingTools } from "./training-tools/en";
 import { enCircuit } from "./circuit/en";
+import { enCycleSync } from "./cycle-sync/en";
 import { enShopping } from "./shopping/en";
 import { enMenuScan } from "./menu-scan/en";
 import { enRunning } from "./running/en";
@@ -25,6 +26,7 @@ export const en: Messages = {
   navMenu: enNavMenu,
   trainingTools: enTrainingTools,
   circuit: enCircuit,
+  cycleSync: enCycleSync,
   shopping: enShopping,
   menuScan: enMenuScan,
   running: enRunning,
@@ -1795,7 +1797,7 @@ export const en: Messages = {
       integrations: "Advanced integrations",
       marketplace: "Listing in “Find a coach” (no commission)",
       lab_values: "Lab value documentation (optional, after review)",
-      cycle_tracking: "Voluntary cycle tracker (optional, after review)",
+      cycle_tracking: "Cycle tracker with cycle-based training and calorie goal (voluntary)",
       lab_ai: "Read lab reports with AI (optional, after review)",
       menu_ai: "AI menu scanner (dishes that fit your macros)",
       ai_assistant: "AI assistant for check-ins (drafts)",
@@ -2638,6 +2640,8 @@ export const en: Messages = {
         privacy: { title: "Privacy and security", items: "Tenant isolation at database level|Sign-in with Face ID or fingerprint (passkeys)|Two-factor sign-in, private file storage, short-lived download links|Data export and deletion requests|No health data in payment services, email subjects or push notifications" },
       },
       inProgress: "In progress: online payments via the coach's own Stripe account for packages and paid appointments (after legal review), calendar sync with Google and Outlook.",
+      cycleItem: "Cycle-based training: clients can have intensity and calories adjusted to their cycle phase, coaches only see the phase when it is shared",
+      cycleItemSelf: "Cycle-based training: phase, training suggestion and luteal phase calorie extra (voluntary, private)",
     },
     audiencePages: {
       faqTitle: "Frequently asked questions",
@@ -2946,6 +2950,7 @@ export const en: Messages = {
       running: { title: "Running up to the marathon", text: "Running plans for 5K, 10K, half marathon and marathon with target paces. See runs with pace and heart rate, weekly distance, personal bests and GPX routes on the map." },
       formCheck: { title: "AI form check via camera", text: "Your clients prop up their phone, the app counts reps and warns about typical technique faults such as caving knees. Runs right in the browser, without uploads and at no extra cost." },
       circuits: { title: "Circuits, AMRAP and EMOM", text: "Group exercises in the plan into a circuit. Clients are guided round by round, you see rounds and round times." },
+      cycleSync: { title: "Cycle-based training", text: "Clients can choose to have training and calories adjusted to their cycle phase. You only see the phase if she shares her data with you." },
       clients: { title: "Client management", text: "Profiles with photo, status, goals, notes and tasks. One search finds clients, plans and messages instantly." },
       training: { title: "Training plans", text: "Programs with weeks, days and exercises, versioning and a template library with ready-made plans to start right away." },
       checkins: { title: "Check-ins", text: "Custom forms, reminders and structured feedback." },
@@ -2973,6 +2978,7 @@ export const en: Messages = {
       running: { title: "Running up to the marathon", text: "Running plan from 5K to marathon, runs with pace and heart rate, GPX import from Strava, Garmin or your watch with map, elevation profile and kilometre splits." },
       formCheck: { title: "AI form check via camera", text: "Prop up your phone and train: the app counts your reps, calls them out and gives technique cues, for example when your knees cave in or your hips sag. The camera image stays on your device." },
       circuits: { title: "Circuit training", text: "Classic circuit, AMRAP or EMOM: the app guides you round by round, moves on to the next exercise automatically and signals rests with beeps and vibration. Save your own circuits to reuse them." },
+      cycleSync: { title: "Cycle-based training", text: "The app estimates your cycle phase, suggests a fitting training intensity and lighter days, and can raise your calorie goal in the luteal phase. Voluntary, private, deletable at any time." },
       progress: { title: "Measurements and progress", text: "Log weight, circumferences and goals and see the trend in charts." },
       habits: { title: "Habits and cardio", text: "Tick off daily habits and log cardio and activities – without pressure." },
       nutrition: { title: "Nutrition", text: "Diary with search as you type, one-tap plus, barcode scanner, portions, macros, water, weekly report and photos of your plates." },

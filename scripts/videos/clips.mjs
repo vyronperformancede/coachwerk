@@ -7,6 +7,7 @@ import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals
 import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
+import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -57,6 +58,21 @@ async function prepareCircuits(locale, who) {
   await seedOwnCircuit(sb, { org: self.organization_id, clientId: self.id, userId: uid, locale });
   await localizeCircuits(sb, locale);
   return pid;
+}
+
+/** Zyklusbasiertes Training: Zyklusdaten mit Anpassung für Jana (selbst) und Lena (Freigabe an den Demo-Coach), lokal. */
+async function prepareCycle(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const uid = (await sb.auth.admin.listUsers({ perPage: 1000 })).data.users.find((u) => u.email === cfg.self.email)?.id;
+  const self = (await sb.from("clients").select("id, organization_id").eq("user_id", uid).single()).data;
+  const lena = (await sb.from("clients").select("id, organization_id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
+  const owner = (await sb.from("organization_members").select("id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single()).data;
+  await seedCycle(sb, { org: self.organization_id, clientId: self.id });
+  await seedCyclePlan(sb, { org: self.organization_id, clientId: self.id, userId: uid, locale });
+  await sb.from("workout_sessions").delete().eq("client_id", self.id).in("status", ["in_progress", "paused"]);
+  await seedCycle(sb, { org: lena.organization_id, clientId: lena.id, shareWithMember: owner.id });
+  await localizeCycle(sb, locale);
 }
 
 /** Passkeys des Selbst-Trackers entfernen, damit jede Sprache mit leerer Liste beginnt (nur lokal). */
@@ -561,6 +577,13 @@ export const CLIPS = [
     { go: "/app/kunden/{client}" }, { wait: 400 },
     { scrollTo: '[data-testid="coach-circuit-result"]', ms: 2400 }, { wait: 3200 },
   ] },
+  // Kundenakte → freigegebene Gesundheitsdaten: Zyklusphase mit Phasenleiste und Vorschlag
+  { id: "coach-cycleSync", feature: "cycleSync", as: "coach", device: "desktop", start: async (l) => { await prepareCycle(l); return "/app/kunden/{client}"; }, steps: [
+    { wait: 900 },
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href$="/gesundheit"]' }, { wait: 1400 },
+    { scrollTo: '[data-testid="cycle-phase-bar"]', ms: 1600 }, { wait: 3600 },
+    { scroll: 420, ms: 2000 }, { wait: 1600 },
+  ] },
   // KI-Formcheck (Kundin Lena, Kamera frontal): Kniebeugen zählen, Knie-Hinweis, Auswertung
   { id: "coach-formCheck", feature: "formCheck", as: "client", device: "desktop", camera: "formcheck-squat-front", start: "/kunde/training/formcheck", steps: [
     { eval: "localStorage.setItem('cw-form-check', JSON.stringify({ voice: false, skeletonOnly: false }))" },
@@ -570,6 +593,14 @@ export const CLIPS = [
     { scrollTo: '[data-testid="form-check-summary"]', ms: 1400 }, { wait: 3200 },
   ] },
   // ---- Selbst-Tracker (Smartphone) ----
+  // Zyklus: Phase und Vorschlag → Einstellungen → Training mit Phasenkarte → Tagebuch mit Kalorienzuschlag
+  { id: "self-cycleSync", feature: "cycleSync", as: "self", device: "mobile", start: async (l) => { await prepareCycle(l); return "/kunde/zyklus"; }, steps: [
+    { wait: 600 }, { scrollTo: '[data-testid="cycle-phase-card"]', ms: 1600 }, { wait: 3200 },
+    { scrollTo: '[data-testid="cycle-sync-settings"]', ms: 1800 }, { wait: 2000 },
+    { go: "/kunde/training" }, { wait: 1600 }, { scrollTo: '[data-testid="cycle-lighter"]', ms: 1200 }, { wait: 800 },
+    { tap: true, nav: true, from: "/kunde/training", target: '[data-testid="cycle-lighter"] a' }, { wait: 3200 },
+    { go: "/kunde/ernaehrung" }, { wait: 600 }, { scrollTo: '[data-testid="cycle-kcal"]', ms: 1000 }, { wait: 2800 },
+  ] },
   // Zirkel-Vorlage starten → geführter Ablauf: Übung, Erledigt, Pause mit Countdown, nächste Übung → Sätze abgehakt
   { id: "self-circuits", feature: "circuits", as: "self", device: "mobile", start: async (l) => { await prepareCircuits(l, "self"); return "/kunde/training"; }, steps: [
     { wait: 500 }, { scrollTo: '[data-testid="own-circuits"]', ms: 1800 }, { wait: 600 },

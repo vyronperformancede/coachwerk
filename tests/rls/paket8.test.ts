@@ -77,3 +77,37 @@ describe("Zyklus-Tracker", () => {
     expect((await admin().from("health_shares").select("id").eq("client_id", cl1).eq("module", "cycle")).data).toEqual([]);
   });
 });
+
+describe("Zyklusbasiertes Training", () => {
+  it("Anpassung nur mit Einwilligung; Coach liest Einstellungen nur mit Freigabe, ändern nie", async () => {
+    await flags(true);
+    expect((await c1.client.from("cycle_settings").insert({ client_id: cl1, organization_id: org })).error).toBeNull();
+    // Anpassung ohne Einwilligung scheitert an der Prüfregel
+    expect((await c1.client.from("cycle_settings").update({ adapt_training: true }).eq("client_id", cl1)).error?.message).toContain("cycle_settings_sync_consent");
+    expect((await c1.client.from("cycle_settings").update({
+      adapt_training: true, adapt_nutrition: true, luteal_kcal: 200, cycle_type: "natural", avg_cycle_length: 30, last_period_start: "2026-12-01",
+      sync_consent_at: new Date().toISOString(),
+    }).eq("client_id", cl1)).error).toBeNull();
+    // Ungültige Werte
+    expect((await c1.client.from("cycle_settings").update({ luteal_kcal: 900 }).eq("client_id", cl1)).error).not.toBeNull();
+    expect((await c1.client.from("cycle_settings").update({ cycle_type: "x" }).eq("client_id", cl1)).error).not.toBeNull();
+    // Ohne Freigabe sieht weder Coach noch andere Kundin etwas
+    expect((await coach.client.from("cycle_settings").select("client_id")).data).toEqual([]);
+    expect((await c2.client.from("cycle_settings").select("client_id")).data).toEqual([]);
+    await c1.client.from("health_shares").insert({ organization_id: org, client_id: cl1, member_id: coachMember, module: "cycle" });
+    expect((await coach.client.from("cycle_settings").select("adapt_training, luteal_kcal")).data).toEqual([{ adapt_training: true, luteal_kcal: 200 }]);
+    expect((await other.client.from("cycle_settings").select("client_id")).data).toEqual([]);
+    // Coach kann nichts ändern (Update trifft keine Zeile)
+    await coach.client.from("cycle_settings").update({ luteal_kcal: 0 }).eq("client_id", cl1);
+    expect((await admin().from("cycle_settings").select("luteal_kcal").eq("client_id", cl1).single()).data?.luteal_kcal).toBe(200);
+    // Globaler Schalter aus: auch mit Freigabe nichts sichtbar; öffentliche Abfrage zeigt den Schalter
+    await flags(false);
+    expect((await coach.client.from("cycle_settings").select("client_id")).data).toEqual([]);
+    expect((await owner.client.rpc("cycle_module_enabled")).data).toBe(false);
+    await flags(true);
+    expect((await owner.client.rpc("cycle_module_enabled")).data).toBe(true);
+    // Vollständige Löschung entfernt auch die Einstellungen
+    await c1.client.rpc("delete_cycle_data");
+    expect((await admin().from("cycle_settings").select("client_id").eq("client_id", cl1)).data).toEqual([]);
+  });
+});

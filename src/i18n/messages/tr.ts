@@ -8,6 +8,7 @@ import { trAchievements } from "./achievements/tr";
 import { trNavMenu } from "./nav-menu/tr";
 import { trTrainingTools } from "./training-tools/tr";
 import { trCircuit } from "./circuit/tr";
+import { trCycleSync } from "./cycle-sync/tr";
 import { trShopping } from "./shopping/tr";
 import { trMenuScan } from "./menu-scan/tr";
 import { trRunning } from "./running/tr";
@@ -29,6 +30,7 @@ export const tr: Messages = {
   navMenu: trNavMenu,
   trainingTools: trTrainingTools,
   circuit: trCircuit,
+  cycleSync: trCycleSync,
   shopping: trShopping,
   menuScan: trMenuScan,
   running: trRunning,
@@ -1799,7 +1801,7 @@ export const tr: Messages = {
       integrations: "Gelişmiş entegrasyonlar",
       marketplace: "„Koç bul“ listesinde profil kartı (komisyonsuz)",
       lab_values: "Laboratuvar değerleri kaydı (isteğe bağlı, inceleme sonrası)",
-      cycle_tracking: "Gönüllü döngü takibi (isteğe bağlı, inceleme sonrası)",
+      cycle_tracking: "Döngüye göre antrenman ve kalori hedefli döngü takibi (gönüllü)",
       lab_ai: "Laboratuvar raporlarını yapay zekâ ile okuma (isteğe bağlı, inceleme sonrası)",
       menu_ai: "Yapay zekâ destekli menü tarayıcı (makrolarına uygun yemekler)",
       ai_assistant: "Check-in'ler için yapay zekâ asistanı (taslaklar)",
@@ -2642,6 +2644,8 @@ export const tr: Messages = {
         privacy: { title: "Gizlilik ve güvenlik", items: "Veritabanı düzeyinde müşteri izolasyonu|Face ID veya parmak izi ile giriş (passkey)|İki adımlı giriş, gizli dosya depolama, kısa ömürlü indirme bağlantıları|Veri dışa aktarma ve silme talepleri|Ödeme servislerinde, e-posta konularında veya push bildirimlerinde sağlık verisi yok" },
       },
       inProgress: "Geliştiriliyor: paketler ve ücretli randevular için koçun kendi Stripe hesabı üzerinden online ödemeler (hukuki inceleme sonrası), Google ve Outlook ile takvim senkronizasyonu.",
+      cycleItem: "Döngüye göre antrenman: danışanlar yoğunluğu ve kaloriyi isteğe bağlı olarak döngü evrelerine göre uyarlatır, koçlar evreyi yalnızca paylaşım varsa görür",
+      cycleItemSelf: "Döngüye göre antrenman: evre, antrenman önerisi ve luteal evrede kalori eki (gönüllü, gizli)",
     },
     audiencePages: {
       faqTitle: "Sıkça sorulan sorular",
@@ -2950,6 +2954,7 @@ export const tr: Messages = {
       running: { title: "Maratona kadar koşu", text: "5 km, 10 km, yarı maraton ve maraton için hedef tempolu koşu planları. Tempo ve nabızlı koşuları, haftalık kilometreyi, kişisel rekorları ve haritada GPX rotalarını gör." },
       formCheck: { title: "Kamerayla yapay zekâ form kontrolü", text: "Danışanların telefonu yerleştirir, uygulama tekrarları sayar ve içe düşen dizler gibi tipik teknik hatalarda uyarır. Doğrudan tarayıcıda, yükleme olmadan ve ek maliyetsiz çalışır." },
       circuits: { title: "Devre, AMRAP ve EMOM", text: "Plandaki egzersizleri devrede topla. Danışanlar tur tur yönlendirilir, turları ve tur sürelerini görürsün." },
+      cycleSync: { title: "Döngüye göre antrenman", text: "Danışanlar antrenmanı ve kaloriyi isteğe bağlı olarak döngü evrelerine göre uyarlatabilir. Evreyi yalnızca verilerini seninle paylaşırsa görürsün." },
       clients: { title: "Danışan yönetimi", text: "Fotoğraflı profiller, durum, hedefler, notlar ve görevler. Tek bir arama danışanları, planları ve mesajları anında bulur." },
       training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, sürümleme ve hemen başlamak için hazır planlar içeren şablon kütüphanesi." },
       checkins: { title: "Check-in'ler", text: "Özel formlar, hatırlatmalar ve yapılandırılmış geri bildirim." },
@@ -2977,6 +2982,7 @@ export const tr: Messages = {
       running: { title: "Maratona kadar koşu", text: "5 km'den maratona koşu planı, tempo ve nabızlı koşular, Strava, Garmin veya saatinden harita, yükseklik profili ve kilometre splitleri ile GPX içe aktarma." },
       formCheck: { title: "Kamerayla yapay zekâ form kontrolü", text: "Telefonu yerleştir ve antrenman yap: Uygulama tekrarlarını sayar, sesli söyler ve teknik ipuçları verir; örneğin dizlerin içe düştüğünde veya kalçan düştüğünde. Kamera görüntüsü cihazında kalır." },
       circuits: { title: "Devre antrenmanı", text: "Klasik devre, AMRAP veya EMOM: Uygulama seni tur tur yönlendirir, sıradaki egzersize otomatik geçer ve dinlenmeleri sesli sinyal ve titreşimle bildirir. Kendi devrelerini tekrar kullanmak için kaydedersin." },
+      cycleSync: { title: "Döngüye göre antrenman", text: "Uygulama döngü evreni tahmin eder, uygun antrenman yoğunluğu ve daha hafif günler önerir, istersen luteal evrede kalori hedefini artırır. Gönüllü, gizli, istediğin zaman silinebilir." },
       progress: { title: "Ölçümler ve ilerleme", text: "Kilo, çevre ölçüleri ve hedefleri kaydet, gelişimi grafiklerde gör." },
       habits: { title: "Alışkanlıklar ve kardiyo", text: "Günlük alışkanlıkları işaretle, kardiyo ve aktiviteleri kaydet – baskı olmadan." },
       nutrition: { title: "Beslenme", text: "Yazarken arama, tek dokunuşla ekleme, barkod tarayıcı, porsiyonlar, makrolar, su, haftalık değerlendirme ve tabak fotoğraflarınla günlük." },

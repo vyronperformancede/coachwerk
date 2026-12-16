@@ -40,8 +40,10 @@ const emptySet = (prev?: TrackerSet): TrackerSet => ({
   duration_seconds: prev?.duration_seconds ?? null, distance_m: prev?.distance_m ?? null, completed: false, completed_at: null,
 });
 
-export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos }: {
+export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos, notice }: {
   sessionId: string | null;
+  /** Hinweis oben (z. B. „Gewichte um 10 % reduziert“), wird nicht mit dem Training gespeichert */
+  notice?: string;
   serverState: TrackerState | null;
   template: Omit<TrackerState, "id" | "started_at" | "updatedAt"> | null;
   previous: PreviousPerformance;
@@ -337,6 +339,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
         {!online && <p className="mt-2 text-xs text-warning">{t("workout.offline")}</p>}
       </div>
 
+      {notice && !sessionId && <Alert tone="info" className="mb-4" data-testid="tracker-notice">{notice}</Alert>}
       {paused && <Alert tone="info" className="mb-4">{t("workout.pause")} – <button type="button" className="underline" onClick={() => mutate((s) => ({ ...s, status: "in_progress", paused_seconds: s.paused_seconds + Math.floor((Date.now() - Date.parse(s.paused_at ?? new Date().toISOString())) / 1000), paused_at: null }), { immediate: true })}>{t("workout.resume")}</button></Alert>}
 
       {confirm && (

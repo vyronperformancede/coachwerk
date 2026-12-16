@@ -2203,14 +2203,14 @@ isOneToOne: false
                   ]
                 },"cycle_settings": {
                   Row: {
-                    "client_id": string,"enabled_at": string,"organization_id": string
+                    "adapt_nutrition": boolean,"adapt_training": boolean,"avg_cycle_length": number,"client_id": string,"cycle_type": string,"enabled_at": string,"last_period_start": string | null,"luteal_kcal": number,"organization_id": string,"period_length": number,"sync_consent_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "client_id": string,"enabled_at"?: string,"organization_id": string
+                    "adapt_nutrition"?: boolean,"adapt_training"?: boolean,"avg_cycle_length"?: number,"client_id": string,"cycle_type"?: string,"enabled_at"?: string,"last_period_start"?: string | null,"luteal_kcal"?: number,"organization_id": string,"period_length"?: number,"sync_consent_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "client_id"?: string,"enabled_at"?: string,"organization_id"?: string
+                    "adapt_nutrition"?: boolean,"adapt_training"?: boolean,"avg_cycle_length"?: number,"client_id"?: string,"cycle_type"?: string,"enabled_at"?: string,"last_period_start"?: string | null,"luteal_kcal"?: number,"organization_id"?: string,"period_length"?: number,"sync_consent_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -5722,6 +5722,9 @@ isOneToOne: false
                            },
 "create_workout_program":
 { Args: { "p_description"?: string,"p_is_template"?: boolean,"p_name": string,"p_org": string }; Returns: string
+                           },
+"cycle_module_enabled":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "decide_nutrition_target_suggestion":
 { Args: { "p_accept": boolean,"p_id": string,"p_kcal"?: number }; Returns: undefined

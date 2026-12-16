@@ -126,3 +126,39 @@ export async function deleteCycleDataAction(_prev: ActionState, form: FormData):
   revalidatePath("/kunde/zyklus");
   redirect("/kunde/zyklus?geloescht=1");
 }
+
+// --- Zyklusbasiertes Training und Ernährung ------------------------------------------
+
+/**
+ * Einstellungen für die Anpassung speichern. Anpassungen (Training/Kalorien) brauchen eine eigene,
+ * ausdrückliche Einwilligung; der Zeitpunkt der ersten Einwilligung bleibt erhalten, bis alles abgeschaltet wird.
+ */
+export async function saveCycleSyncAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { clientId } = await requireClient();
+  const parsed = z.object({
+    cycle_type: z.enum(["natural", "hormonal", "irregular"]),
+    avg_cycle_length: z.coerce.number().int().min(21).max(45),
+    period_length: z.coerce.number().int().min(2).max(10),
+    last_period_start: z.union([z.literal(""), dateIso]).transform((v) => v || null),
+    luteal_kcal: z.coerce.number().int().min(0).max(300),
+  }).safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { error: "errors.validation" };
+  const today = new Date().toISOString().slice(0, 10);
+  if (parsed.data.last_period_start && parsed.data.last_period_start > today) return { error: "errors.validation" };
+  const adaptTraining = form.get("adapt_training") === "on";
+  const adaptNutrition = form.get("adapt_nutrition") === "on";
+  const consent = form.get("sync_consent") === "on";
+  const supabase = await createClient();
+  const { data: current } = await supabase.from("cycle_settings").select("sync_consent_at").eq("client_id", clientId).maybeSingle();
+  if (!current) return { error: "health.errors.moduleOff" };
+  const wantsSync = adaptTraining || adaptNutrition;
+  if (wantsSync && !consent && !current.sync_consent_at) return { error: "cycleSync.errors.consent" };
+  // Abschalten beider Anpassungen widerruft die Einwilligung
+  const sync_consent_at = wantsSync ? (current.sync_consent_at ?? new Date().toISOString()) : null;
+  const { error } = await supabase.from("cycle_settings").update({
+    ...parsed.data, adapt_training: adaptTraining, adapt_nutrition: adaptNutrition, sync_consent_at,
+  }).eq("client_id", clientId);
+  if (error) return { error: mapError(error.message) };
+  for (const p of ["/kunde/zyklus", "/kunde/training", "/kunde/ernaehrung", "/kunde"]) revalidatePath(p);
+  return { ok: true, message: "cycleSync.settings.saved" };
+}
