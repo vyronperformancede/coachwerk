@@ -55,6 +55,22 @@ Bir öneri için fotoğrafları (önceden küçültülmüş ve çekim yeri gibi 
 
 Fotoğrafları ve önerileri saklamayız; aylık sınırı uygulamak için yalnızca bir taramanın zamanını ve hesabını kaydederiz (hesapla birlikte silinir). Beslenme günlüğüne yalnızca kendi kaydettiğin girer. Besin değerleri tahmindir; otomatik bir karar verilmez (GDPR Md. 22). Bir koçun danışanıysan kullanımdan koçun sorumludur ve verileri onun adına işleriz (bkz. 2. bölüm). Onayını istediğin zaman ayarlarda „Onaylar“ altında gelecekte geçerli olmak üzere geri çekebilirsin.
 
+## 6c. Döngü takibi ve döngüye dayalı antrenman
+
+Döngü takibi isteğe bağlıdır ve yalnızca çalışma alanın için etkinleştirilmişse kullanılabilir. Takibi açık rızanla kendin etkinleştirirsin (GDPR Md. 9 f. 2 b. a). Kayıtların (tarih, kanama yoğunluğu, belirtiler, genel durum, notlar) ve ayarların (ör. döngü türü, ortalama döngü ve regl süresi, son reglin başlangıcı) saklanır.
+
+Antrenmanın ve kalorinin döngü evresine göre uyarlanması ayrıca isteğe bağlıdır ve zamanını kaydettiğimiz ayrı bir rıza gerektirir. Evre, girdiğin bilgilerden sunucumuzda tahmin edilir (takvim hesabı); bu sırada üçüncü kişilere veya yapay zekâ hizmetlerine veri aktarılmaz. "Daha hafif başla" notu antrenmanınla birlikte saklanmaz. Evre tahmini teşhis, doğum kontrol yöntemi veya tıbbi tavsiye değildir; otomatik karar verilmez (GDPR Md. 22).
+
+Koçun döngü verilerini, evreni ve ayarlarını yalnızca açıkça paylaşırsan görür; paylaşımı istediğin zaman sonlandırabilirsin. Uyarlamaları kapattığında bu rızayı geri almış olursun. "Tüm döngü verilerini sil" ile tüm kayıtlar, ayarlar ve paylaşımlar kalıcı olarak silinir; en geç hesabınla birlikte silinirler. Rızanın geri alınması, o zamana kadar yapılan işlemenin hukuka uygunluğunu etkilemez. Bir koçun danışanıysan işlemeden koçun sorumludur ve verileri onun adına işleriz (bkz. bölüm 2).
+
+## 6d. Laboratuvar değerleri ve laboratuvar raporlarının yapay zekâ ile okunması
+
+Laboratuvar değerleri isteğe bağlı bir günlüktür ve yalnızca çalışma alanın için etkinleştirilmişse kullanılabilir. Girdiğin bilgileri yalnızca açık rızanla saklarız (GDPR Md. 9 f. 2 b. a): tarih, ölçüm, değer ve birim, referans aralığı, laboratuvar veya kaynak, notlar ve istersen rapor dosyası (PDF veya görsel, gizli olarak saklanır). Değerler yalnızca belgeleme amaçlıdır; bunları değerlendirmeyiz, teşhis koymayız ve otomatik karar vermeyiz (GDPR Md. 22). Ölçümlere ilişkin açıklamalar genel bilgilerdir.
+
+Varsayılan olarak laboratuvar değerlerini ve raporlarını kimse göremez, koçun da göremez. Tek tek koçlara okuma erişimi verebilir ve bunu istediğin zaman geri alabilirsin. Tek tek değerleri istediğin zaman silebilirsin; en geç hesabınla birlikte tüm değerler ve raporlar silinir.
+
+Yapay zekâ ile okuma (isteğe bağlı): Bu işlev tarifene dahilse ve bir koçun danışanıysan koçun tarafından etkinleştirilmişse, bir raporu otomatik olarak okutabilirsin. Bu yalnızca ayrı açık rızanla gerçekleşir (GDPR Md. 9 f. 2 b. a). Bunun için raporu Anthropic'e (Anthropic Ireland, Limited, İrlanda, Anthropic PBC, ABD ile) aktarırız. Metin içeren PDF dosyalarında ad, iletişim bilgileri ve doğum tarihini önceden değiştiririz; fotoğraflar ve taramalar görsel olarak aktarılır, bu nedenle üzerlerinde görünen bilgiler de aktarılabilir. İşleme ABD'de gerçekleşebilir (bkz. bölüm 12). Anthropic verileri modellerini eğitmek için kullanmaz ve kendi açıklamasına göre girdileri ve çıktıları genellikle 30 gün içinde siler. Yapay zekâ sonucunu saklamayız; yalnızca kontrol edip onayladığın değerler kaydedilir. Rızanı ayarlarda „Rızalar“ bölümünden istediğin zaman ileriye dönük olarak geri alabilirsin; değerleri elle girmeye devam edebilirsin. Bir koçun danışanıysan işlemeden koçun sorumludur ve verileri onun adına işleriz (bkz. bölüm 2).
+
 ## 7. Abonelik ve ödemeler
 Koçlar ve kendi kendini takip edenler aboneliklerini ödeme hizmeti Stripe üzerinden öder. Ödeme verilerini (ör. kart numarası) doğrudan Stripe'a girersin; biz bunları almayız. Stripe'a yalnızca kuruluş adını, fatura bilgilerini ve hesap sahibinin e-posta adresini iletiriz ve Stripe'tan ödeme ve abonelik durumunu ve faturaları alırız. Kendi kendini takip eden olarak bir koç tarafından devralınırsan aboneliğini Stripe'ta duraklatır ve koçluktan sonra devam ettiririz; bu sırada yalnızca abonelik kimlikleri ve tutarlar işlenir, sağlık veya antrenman verileri işlenmez. Hukuki dayanaklar GDPR Md. 6 f. 1 b. b ve c'dir. Fatura ve muhasebe belgelerini yasal sürelere göre (AO § 147, HGB § 257: on yıla kadar) saklarız.
 
