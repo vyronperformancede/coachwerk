@@ -600,7 +600,7 @@ export const CLIPS = [
     { tap: true, target: 'input[name="consent"]' }, { wait: 300 },
     { tap: true, target: '[data-testid="quiz-submit"]' }, { wait: 1800 },
     { go: "/app/interessenten" }, { wait: 1200 },
-    { tap: true, nav: true, from: "/app/interessenten", target: 'main a[href^="/app/interessenten/"]:has-text("Lea")' }, { wait: 1200 },
+    { tap: true, nav: true, from: "/app/interessenten", target: 'main a[href^="/app/interessenten/"]:has(p:text-is("Lea"))' }, { wait: 1200 },
     { tap: true, target: '[data-testid="lead-quiz-card"] details > summary' }, { wait: 700 },
     { scroll: 420, ms: 2200 }, { wait: 1800 },
   ] },
