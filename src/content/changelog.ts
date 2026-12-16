@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-16", title: "Erfolgspost für Social Media", items: [
+    "Coaches machen aus der Erfolgsgeschichte eines Kunden mit einem Klick einen Instagram-Beitrag, eine Story oder ein kurzes Reel – mit Vorher/Nachher, Gewichtsverlauf, Bestwerten und Zitat im eigenen Branding.",
+    "Gezeigt wird nur, was der Kunde selbst freigibt. Er wählt Fotos, Zahlen und wie sein Name erscheint und kann die Freigabe jederzeit widerrufen.",
+    "Dazu gibt es einen Textvorschlag mit Hashtags in Deutsch, Englisch oder Türkisch.",
+  ] },
   { date: "2026-12-16", title: "KI-Planentwurf aus der Anamnese", items: [
     "In der Kundenakte entwirft die KI per Klick aus Anamnesebogen, Zielen und Verletzungen einen kompletten Trainings- und Ernährungsplan.",
     "Du siehst Begründung, Prüfpunkte, Trainingstage mit Übungen und Mahlzeiten mit Ziel- und Ist-Werten und übernimmst den Entwurf in deine Plan-Editoren.",
@@ -174,6 +179,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-16", title: "Success post for social media", items: [
+    "With one click, coaches turn a client's success story into an Instagram post, story or short reel – with before/after, weight curve, personal records and quote in their own branding.",
+    "Only what the client approves is shown. Clients choose photos, numbers and how their name appears, and can withdraw consent at any time.",
+    "A suggested caption with hashtags in German, English or Turkish is included.",
+  ] },
   { date: "2026-12-16", title: "AI plan draft from the intake form", items: [
     "In the client profile, the AI drafts a complete training and nutrition plan from the intake form, goals and injuries with one click.",
     "You see the rationale, points to check, training days with exercises and meals with target and actual values, and adopt the draft into your plan editors.",
@@ -334,6 +344,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-16", title: "Sosyal medya için başarı gönderisi", items: [
+    "Koçlar bir danışanın başarı hikâyesini tek tıkla Instagram gönderisi, hikâye veya kısa bir reel'e dönüştürür – önce/sonra, kilo eğrisi, kişisel rekorlar ve alıntıyla, kendi markalarıyla.",
+    "Yalnızca danışanın onayladıkları gösterilir. Danışan fotoğrafları, rakamları ve isminin nasıl görüneceğini seçer, onayını istediği zaman geri çekebilir.",
+    "Almanca, İngilizce veya Türkçe hashtag'li bir metin önerisi de sunulur.",
+  ] },
   { date: "2026-12-16", title: "Anamnezden yapay zekâ plan taslağı", items: [
     "Danışan dosyasında yapay zekâ tek tıkla anamnez formu, hedefler ve sakatlıklardan eksiksiz bir antrenman ve beslenme planı taslağı hazırlar.",
     "Gerekçeyi, kontrol noktalarını, egzersizli antrenman günlerini ve hedef ile gerçek değerli öğünleri görür, taslağı plan düzenleyicilerine aktarırsın.",

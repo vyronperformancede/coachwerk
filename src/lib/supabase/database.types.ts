@@ -1191,6 +1191,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_social_consents": {
+                  Row: {
+                    "allow_photos": boolean,"allow_strength": boolean,"allow_training": boolean,"allow_weight": boolean,"client_id": string,"consent_at": string | null,"created_at": string,"display_name": string | null,"id": string,"name_mode": string | null,"organization_id": string,"quote": string | null,"requested_at": string | null,"requested_by": string | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "allow_photos"?: boolean,"allow_strength"?: boolean,"allow_training"?: boolean,"allow_weight"?: boolean,"client_id": string,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"name_mode"?: string | null,"organization_id": string,"quote"?: string | null,"requested_at"?: string | null,"requested_by"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "allow_photos"?: boolean,"allow_strength"?: boolean,"allow_training"?: boolean,"allow_weight"?: boolean,"client_id"?: string,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"name_mode"?: string | null,"organization_id"?: string,"quote"?: string | null,"requested_at"?: string | null,"requested_by"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_social_consents_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_social_consents_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_status_events": {
                   Row: {
                     "changed_at": string,"client_id": string,"from_status": Database["public"]['Enums']["client_status"] | null,"id": number,"organization_id": string,"to_status": Database["public"]['Enums']["client_status"]
@@ -5877,6 +5903,9 @@ isOneToOne: false
 "generate_report_drafts":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"grant_social_consent":
+{ Args: { "p_client": string,"p_consent": boolean,"p_name_mode": string,"p_photos": boolean,"p_quote": string,"p_strength": boolean,"p_training": boolean,"p_weight": boolean }; Returns: undefined
+                           },
 "group_member_count":
 { Args: { "p_group": string }; Returns: number
                            },
@@ -6134,6 +6163,9 @@ isOneToOne: false
 "request_course_purchase":
 { Args: { "p_course": string }; Returns: string
                            },
+"request_social_consent":
+{ Args: { "p_client": string }; Returns: string
+                           },
 "request_testimonial":
 { Args: { "p_client": string }; Returns: string
                            },
@@ -6244,6 +6276,9 @@ isOneToOne: false
                            },
 "withdraw_contract":
 { Args: { "p_contract": string }; Returns: undefined
+                           },
+"withdraw_social_consent":
+{ Args: { "p_client": string }; Returns: undefined
                            },
 "withdraw_testimonial":
 { Args: { "p_client": string }; Returns: undefined
