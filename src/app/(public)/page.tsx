@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { ArrowRight, CalendarHeart, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Trophy, Users, CircleHelp, Radar } from "lucide-react";
+import { ArrowRight, CalendarHeart, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Trophy, Users, CircleHelp, Radar, Sparkles } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -27,6 +27,7 @@ const FEATURES = [
   { key: "clients", Icon: Users },
   { key: "training", Icon: Dumbbell },
   { key: "templates", Icon: LibraryBig },
+  { key: "aiPlan", Icon: Sparkles },
   { key: "exerciseVideos", Icon: Clapperboard },
   { key: "running", Icon: Footprints },
   { key: "circuits", Icon: Repeat },

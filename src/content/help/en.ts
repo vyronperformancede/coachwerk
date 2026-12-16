@@ -893,6 +893,24 @@ export const helpEn: HelpTexts = {
         "Changes are saved as a new version. The client sees them only after you publish.",
       ],
     },
+    "ki-planentwurf": {
+      title: "AI plan draft from the intake form",
+      summary: "Have a first training and nutrition plan drafted from a client's intake form and adjust it.",
+      steps: [
+        "Once: activate the AI plan draft under “Settings” and confirm the privacy notes.",
+        "Your client fills in the intake form and consents to the AI plan draft in their settings. Without consent the draft stays locked.",
+        "Open the client profile and tap “AI plan draft”. At the top you see which intake answers are used.",
+        "Choose whether training, nutrition or both should be drafted, plus training days, duration, weeks and optionally a calorie target and a note to the AI.",
+        "Tap “Create draft”. After 20 to 60 seconds you see the rationale, points to check, training days with exercises and the meals with target and actual values.",
+        "Choose which plans to adopt, adjust the names and tap “Adopt as draft”.",
+        "Open the plan in the editor, change whatever you like, publish it and assign it to the client.",
+      ],
+      tips: [
+        "The AI only uses exercises from the exercise library and foods from the base database. The app calculates the nutrition values itself, and amounts are already matched to the calorie target.",
+        "For injuries the AI avoids stressful exercises and lists what you should check. Medication details are never sent.",
+        "Names and contact details are not sent. Nothing is stored until you adopt the draft, and each draft counts as one request in your AI quota.",
+      ],
+    },
     "vorlagen-bibliothek": {
       title: "Template library: use ready-made plans",
       summary: "Start right away with a ready-made training or nutrition plan and adjust it.",

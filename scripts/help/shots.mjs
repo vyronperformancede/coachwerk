@@ -17,6 +17,7 @@ import { berlinDay, localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
 import { prepareMenuScan } from "./menu-scan-demo.mjs";
+import { prepareAiPlan } from "./ai-plan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
@@ -149,6 +150,8 @@ if (!pdfOnly) {
       await localizeShopping(admin, { org: demoOrg, clientId: lena.id, locale });
       // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
       if (list.some((a) => a.shot.focus === "scan:menu")) await prepareMenuScan(admin, { email: cfg.self.email, demoOrg, locale });
+      // KI-Planentwurf: Schalter, Freischaltung, Anamnese und Einwilligung der Demo-Kundin in der Aufnahmesprache
+      if (list.some((a) => a.shot.focus === "scan:aiplan")) await prepareAiPlan(admin, { demoOrg, locale });
       mkdirSync(`public/hilfe/${locale}`, { recursive: true });
       for (const a of list) {
         // Gleiche Adresse mit #anker würde nur springen statt neu zu laden (Sprachwechsel ginge verloren)
@@ -166,6 +169,13 @@ if (!pdfOnly) {
           await page.locator('[data-testid="menu-results"]').waitFor({ timeout: 60_000 });
           await page.locator('[data-testid="menu-target"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
           await page.evaluate(() => scrollBy(0, -76));
+          await page.waitForTimeout(400);
+        } else if (a.shot.focus === "scan:aiplan") {
+          // Entwurf vom lokalen KI-Ersatz erstellen lassen und den Prüfschritt zeigen
+          await page.locator('[data-testid="ai-plan"] button[type=submit]').click();
+          await page.locator('[data-testid="ai-plan-training"]').waitFor({ timeout: 60_000 });
+          await page.locator('[data-testid="ai-plan-draft"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
+          await page.evaluate(() => scrollBy(0, -24));
           await page.waitForTimeout(400);
         } else if (a.shot.focus?.startsWith("click:")) { await page.locator(a.shot.focus.slice(6)).first().click(); await page.waitForTimeout(a.shot.wait ?? 500); }
         else if (a.shot.focus) { await page.locator(a.shot.focus).first().evaluate((el) => el.scrollIntoView({ block: "center" })); await page.waitForTimeout(300); }

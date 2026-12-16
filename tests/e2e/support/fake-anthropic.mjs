@@ -2,6 +2,7 @@
 // Anfrage, damit der Test prüfen kann, was übertragen worden wäre. Start: node tests/e2e/support/fake-anthropic.mjs 4010
 import { createServer } from "node:http";
 import { menuAiResponse } from "./menu-demo.mjs";
+import { planAiResponse } from "./plan-demo.mjs";
 
 let last = null;
 const port = Number(process.argv[2] ?? 4010);
@@ -14,6 +15,18 @@ createServer((req, res) => {
     const text = JSON.stringify(last.body.messages ?? []);
     // Speisekarten-Scanner: feste, fiktive Karte; Sprache aus dem Systemprompt
     const system = JSON.stringify(last.body.system ?? "");
+    // KI-Planentwurf: fester, fiktiver Plan; Umfang aus dem Ausgabeschema, Sprache aus dem Systemprompt
+    if (system.includes("Übungsliste")) {
+      const locale = system.includes("Schreibe alle Texte auf English") ? "en" : system.includes("Schreibe alle Texte auf Türkçe") ? "tr" : "de";
+      const props = last.body.output_config?.format?.schema?.properties ?? {};
+      const mode = props.training && props.nutrition ? "both" : props.training ? "training" : "nutrition";
+      res.writeHead(200, { "content-type": "application/json", "request-id": "req_fake_plan" });
+      res.end(JSON.stringify({
+        id: "msg_fake_plan", type: "message", role: "assistant", model: last.body.model, stop_reason: "end_turn", stop_sequence: null,
+        content: [{ type: "text", text: JSON.stringify(planAiResponse(locale, mode)) }], usage: { input_tokens: 12400, output_tokens: 4200 },
+      }));
+      return;
+    }
     if (system.includes("Speisekarte")) {
       const locale = system.includes("English") ? "en" : system.includes("Türkçe") ? "tr" : "de";
       res.writeHead(200, { "content-type": "application/json", "request-id": "req_fake_menu" });
