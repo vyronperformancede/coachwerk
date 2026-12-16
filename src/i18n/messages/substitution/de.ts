@@ -38,7 +38,7 @@ export const deSubstitution = {
   clients: "Betreute Kunden",
   noClients: "{coach} hat keine zugewiesenen Kunden.",
   openChat: "Chat öffnen",
-  openCheckins: "{count} Check-ins offen",
+  openCheckins: "Check-ins offen: {count}",
   allCheckins: "Zu den Check-ins",
   unread: "{count} ungelesen",
   noAccount: "Kein App-Zugang",

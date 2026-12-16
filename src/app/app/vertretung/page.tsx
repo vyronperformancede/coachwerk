@@ -82,7 +82,7 @@ export default async function SubstitutionPage() {
         {s.handover_note && s.substitute_member_id !== membership.memberId && (
           <p className="whitespace-pre-wrap rounded-lg border border-gold/40 px-3 py-2 text-sm"><span className="block text-xs text-gold">{t("substitution.handover")}</span>{s.handover_note}</p>
         )}
-        {s.substitute_member_id === membership.memberId && s.status !== "planned" && s.status !== "cancelled"
+        {s.substitute_member_id === membership.memberId && s.status === "ended"
           && now - new Date(s.ends_at).getTime() < 14 * 86_400_000 && (
           <HandoverForm id={s.id} coach={nameOf(s.absent_member_id)} note={s.handover_note} />
         )}
@@ -125,7 +125,12 @@ export default async function SubstitutionPage() {
         </Alert>
       ))}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <Card>
+        <CardHeader title={t("substitution.listTitle")} />
+        {!current.length ? <CardBody><p className="text-sm text-fg-3">{t("substitution.empty")}</p></CardBody>
+          : <ul className="divide-y divide-line">{current.map(subCard)}</ul>}
+      </Card>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Card>
           <CardHeader title={t("substitution.newTitle")} />
           <CardBody>
@@ -144,11 +149,6 @@ export default async function SubstitutionPage() {
         </Card>
       </div>
 
-      <Card>
-        <CardHeader title={t("substitution.listTitle")} />
-        {!current.length ? <CardBody><p className="text-sm text-fg-3">{t("substitution.empty")}</p></CardBody>
-          : <ul className="divide-y divide-line">{current.map(subCard)}</ul>}
-      </Card>
       {past.length > 0 && (
         <Card>
           <CardHeader title={t("substitution.pastTitle")} />

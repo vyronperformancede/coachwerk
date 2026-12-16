@@ -10,6 +10,7 @@ import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessio
 import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
 import { seedRevenue } from "../help/revenue-demo.mjs";
 import { seedLeadQuiz } from "../help/lead-quiz-demo.mjs";
+import { clearSubstitutions, ensureColleague } from "../help/substitution-demo.mjs";
 import { prepareAiPlan } from "../help/ai-plan-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
@@ -91,6 +92,14 @@ async function prepareRevenue(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   await seedRevenue(sb, { org: cfg.demoOrg });
+}
+
+/** Urlaubsvertretung: Kollegin „Mara Klein“ im Demo-Team, keine bestehenden Vertretungen/Hinweise (nur lokal). */
+async function prepareSubstitution() {
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: org } = await sb.from("organizations").select("id").eq("slug", "demo-coaching").single();
+  await ensureColleague(sb, { org: org.id });
+  await clearSubstitutions(sb, { org: org.id });
 }
 
 /** Lead-Quiz: Website veröffentlichen, Quiz an, Quiz-Interessenten neu (Texte in Aufnahmesprache), nur lokal. */
@@ -628,6 +637,19 @@ export const CLIPS = [
     { scrollTo: '[data-testid="site-stories"]', ms: 2600 }, { wait: 2200 },
     { go: "/app/automatisierungen" }, { wait: 400 },
     { scroll: 520, ms: 2200 }, { wait: 1500 },
+  ] },
+  // Urlaubsvertretung: Kollegin wählen, Zeitraum, Hinweise, speichern; danach Hinweis im Chat einer Kundin
+  { id: "coach-substitution", feature: "substitution", as: "coach", device: "desktop", start: "/app/vertretung", prepare: prepareSubstitution, steps: [
+    { wait: 900 },
+    { hover: true, target: 'select[name="substitute"]' },
+    { run: async (page) => { await page.locator('select[name="substitute"]').selectOption({ label: "Mara Klein" }); await page.waitForTimeout(600); } },
+    { hover: true, target: 'input[name="to"]' },
+    { run: async (page) => { const d = new Date(Date.now() + 13 * 86_400_000).toISOString().slice(0, 10); await page.locator('input[name="to"]').fill(d); await page.waitForTimeout(600); } },
+    { type: { de: "Lena: Knie schonen, keine Sprünge.", en: "Lena: go easy on the knee, no jumps.", tr: "Lena: dizini koru, sıçrama yok." }, target: 'textarea[name="briefing"]' }, { wait: 500 },
+    { tap: true, target: '[data-testid="substitution-form"] button[type="submit"]' }, { wait: 1800 },
+    { scrollTo: '[data-testid="substitution-row"]', ms: 1400 }, { wait: 1800 },
+    { go: "/app/nachrichten" }, { wait: 800 },
+    { tap: true, nav: true, from: "/app/nachrichten", target: 'main a[href^="/app/nachrichten/"]:has-text("Lena")' }, { wait: 2600 },
   ] },
   // Lead-Quiz: Knopf auf der Coach-Website, 6 Fragen, Plan-Vorschau, Antworten senden, bewerteter Lead im CRM
   { id: "coach-leadQuiz", feature: "leadQuiz", as: "coach", device: "desktop", start: "/coach/demo-coaching", prepare: prepareLeadQuiz, steps: [

@@ -40,7 +40,7 @@ export const enSubstitution: typeof deSubstitution = {
   clients: "Clients you look after",
   noClients: "{coach} has no assigned clients.",
   openChat: "Open chat",
-  openCheckins: "{count} check-ins open",
+  openCheckins: "Open check-ins: {count}",
   allCheckins: "Go to check-ins",
   unread: "{count} unread",
   noAccount: "No app access",

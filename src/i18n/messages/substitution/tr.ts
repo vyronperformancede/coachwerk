@@ -40,7 +40,7 @@ export const trSubstitution: typeof deSubstitution = {
   clients: "İlgilendiğin danışanlar",
   noClients: "{coach} kişisine atanmış danışan yok.",
   openChat: "Sohbeti aç",
-  openCheckins: "{count} açık check-in",
+  openCheckins: "Açık check-in: {count}",
   allCheckins: "Check-in'lere git",
   unread: "{count} okunmamış",
   noAccount: "Uygulama erişimi yok",

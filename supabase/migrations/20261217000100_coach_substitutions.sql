@@ -42,6 +42,8 @@ alter table public.coach_substitutions add constraint coach_substitutions_no_ove
   absent_member_id with =, tstzrange(starts_at, ends_at) with &&
 ) where (cancelled_at is null);
 create trigger coach_substitutions_touch before update on public.coach_substitutions for each row execute function private.touch_updated_at();
+-- Demo-Zugang per Link: keine Vertretungen anlegen (würde Hinweise an Demo-Kunden schreiben)
+create trigger demo_guard before insert on public.coach_substitutions for each row execute function private.block_demo_session();
 
 alter table public.coach_substitutions enable row level security;
 -- Lesen: beteiligte Personen und Teamverwaltung; Schreiben nur über RPCs
