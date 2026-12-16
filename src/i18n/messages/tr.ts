@@ -1794,6 +1794,7 @@ export const tr: Messages = {
     portalHint: "Paket değişikliği, iptal, ödeme yöntemi ve fatura adresini güvenli Stripe müşteri portalında yönet.",
     invoices: "Faturalar",
     noInvoices: "Henüz fatura yok.",
+    billingQuestions: "Bir fatura veya ödemeyle ilgili sorun mu var?",
     invoiceStatus: { draft: "Taslak", open: "Açık", paid: "Ödendi", uncollectible: "Tahsil edilemez", void: "Geçersiz" },
     viewInvoice: "Görüntüle",
     downloadPdf: "PDF",
@@ -2809,6 +2810,7 @@ export const tr: Messages = {
       p3: "Platform geliştirilme aşamasında. Değişiklikleri “Yenilikler” sayfasında şeffaf şekilde yayınlıyoruz.",
     },
     contact: {
+      direct: { title: "Doğrudan e-posta ile", support: "Uygulama ve hesap yardımı", billing: "Faturalar ve ödemeler", partner: "İş birlikleri, influencer ve basın", privacy: "Gizlilik ve veri talepleri", note: "Lütfen e-posta ile sağlık verisi gönderme." },
       title: "İletişim",
       intro: "Soru, geri bildirim veya özellik isteği mi var? Formu kullanarak bize yaz. Lütfen sağlık verisi gönderme.",
       name: "Ad", email: "E-posta adresi", topic: "Konu", message: "Mesaj",
@@ -2864,6 +2866,7 @@ export const tr: Messages = {
       breadcrumb: "Gezinti yolu",
       moreHelp: "Cevap bulamadın mı?",
       contactUs: "Bize ulaş",
+      orMail: "E-posta ile destek:",
     },
     changelog: { title: "Yenilikler", intro: "Platformda nelerin değiştiği (en yeniler önce)." },
     status: {

@@ -16,6 +16,7 @@ import { PromoCodeBox } from "@/components/billing/promo-code";
 import { activePromo } from "@/server/promo";
 import { describePromo } from "@/lib/promo";
 import { pageMetadata } from "@/lib/page-meta";
+import { contactEmails } from "@/config/legal";
 
 export const generateMetadata = () => pageMetadata("myPlan");
 
@@ -101,6 +102,7 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
       </div>
       {running && <p className="text-sm text-fg-2">{t("consumerBilling.changeViaPortal")}</p>}
       <p className="text-xs text-fg-3">{t("consumerBilling.dataNote")}</p>
+      <p className="text-xs text-fg-3">{t("billing.billingQuestions")} <a href={`mailto:${contactEmails.billing}`} className="text-gold hover:underline">{contactEmails.billing}</a></p>
     </div>
   );
 }

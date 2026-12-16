@@ -1790,6 +1790,7 @@ export const en: Messages = {
     portalHint: "Manage plan changes, cancellation, payment method and billing address in the secure Stripe customer portal.",
     invoices: "Invoices",
     noInvoices: "No invoices yet.",
+    billingQuestions: "Questions about an invoice or payment?",
     invoiceStatus: { draft: "Draft", open: "Open", paid: "Paid", uncollectible: "Uncollectible", void: "Void" },
     viewInvoice: "View",
     downloadPdf: "PDF",
@@ -2805,6 +2806,7 @@ export const en: Messages = {
       p3: "The platform is under construction. We publish changes transparently on the “What's new” page.",
     },
     contact: {
+      direct: { title: "Directly by email", support: "Help with the app and your account", billing: "Invoices and payments", partner: "Partnerships, influencers and press", privacy: "Privacy and data requests", note: "Please do not send health data by email." },
       title: "Contact",
       intro: "Questions, feedback or a feature request? Write to us using the form. Please do not send health data.",
       name: "Name", email: "Email address", topic: "Topic", message: "Message",
@@ -2860,6 +2862,7 @@ export const en: Messages = {
       breadcrumb: "Breadcrumb",
       moreHelp: "Didn't find an answer?",
       contactUs: "Get in touch",
+      orMail: "Support by email:",
     },
     changelog: { title: "What's new", intro: "What has changed in the platform (newest first)." },
     status: {

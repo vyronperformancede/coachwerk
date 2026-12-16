@@ -851,7 +851,7 @@ export const helpEn: HelpTexts = {
         "To cancel, tap “Cancel contracts here” and confirm with “Cancel now”. You get a confirmation by email. Alternatively you can pause for 1 to 3 months.",
         "Enter a promo code in the “Promo code” field before you pay.",
       ],
-      tips: ["Menu items with a lock are not in your plan. Tap one to see which plan includes it."],
+      tips: ["Menu items with a lock are not in your plan. Tap one to see which plan includes it.", "Questions about an invoice or payment? Write to rechnung@a-i-1.de."],
     },
     "einstellungen-coach": {
       title: "Settings in the coach portal",

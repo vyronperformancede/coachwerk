@@ -12,6 +12,9 @@
 ## İletişim
 Telefon: {{phone}}
 E-posta: {{email}}
+Destek: {{supportEmail}}
+Faturalar ve ödemeler: {{billingEmail}}
+İş birlikleri ve basın: {{partnerEmail}}
 
 ## Sicil kaydı
 {{register}}
