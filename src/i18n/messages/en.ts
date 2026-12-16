@@ -23,6 +23,7 @@ import { enAiPlan } from "./ai-plan/en";
 import { enFormCheck } from "./formcheck/en";
 import { enSocialPost } from "./social-post/en";
 import { enChatReply } from "./chat-reply/en";
+import { enVoiceCheckin } from "./voice-checkin/en";
 import { enAppBranding } from "./app-branding/en";
 
 export const en: Messages = {
@@ -49,6 +50,7 @@ export const en: Messages = {
   formCheck: enFormCheck,
   socialPost: enSocialPost,
   chatReply: enChatReply,
+  voiceCheckin: enVoiceCheckin,
   appBranding: enAppBranding,
   common: {
     pagination: "Pagination",
@@ -390,7 +392,7 @@ export const en: Messages = {
       withdraw: "Withdraw",
       required: "Required to use the service – request account deletion to end it",
       draft: "Draft – legal review required",
-      kind: { terms: "Terms", consumer_terms: "Terms of use", privacy: "Privacy policy", health_data: "Processing of health data", progress_photos: "Progress photos", marketing_photos: "Use of photos for marketing", ai_processing: "AI processing", ai_lab_import: "AI reading of lab reports", ai_menu_scan: "Menu scanner (AI)", ai_plan_draft: "AI plan draft from the intake form", vialwerk_link: "Link with Vialwerk", other: "Other consent" },
+      kind: { terms: "Terms", consumer_terms: "Terms of use", privacy: "Privacy policy", health_data: "Processing of health data", progress_photos: "Progress photos", marketing_photos: "Use of photos for marketing", ai_processing: "AI processing", ai_lab_import: "AI reading of lab reports", ai_menu_scan: "Menu scanner (AI)", ai_plan_draft: "AI plan draft from the intake form", ai_voice_checkin: "Check-in by voice (AI)", vialwerk_link: "Link with Vialwerk", other: "Other consent" },
     },
     fullName: "Name", orgName: "Business name", legalName: "Legal name", address: "Street and number", postalCode: "Postal code",
     city: "City", vatId: "VAT ID", accentColor: "Accent colour (white label)",
@@ -1819,6 +1821,7 @@ export const en: Messages = {
       cycle_tracking: "Cycle tracker with cycle-based training and calorie goal (voluntary)",
       lab_ai: "Read lab reports with AI (optional, after review)",
       ai_chat_reply: "AI reply suggestions in chat, in your style",
+      ai_voice_checkin: "Check-in by voice: client speaks, AI fills in and summarises",
       menu_ai: "AI menu scanner (dishes that fit your macros)",
       ai_assistant: "AI assistant for check-ins (drafts)",
       ai_plan_draft: "AI plan draft from the intake form (training and nutrition)",
@@ -2664,6 +2667,7 @@ export const en: Messages = {
       },
       inProgress: "In progress: online payments via the coach's own Stripe account for packages and paid appointments (after legal review), calendar sync with Google and Outlook.",
       chatReplyItem: "AI reply suggestions in chat in your own style: three suggestions learned from your messages and snippets, sent only when you click (with the client's consent)",
+      voiceCheckinItem: "Check-in by voice: clients talk for 30 seconds, the AI pre-fills the questions and summarises for you (with the client's consent)",
       cycleItem: "Cycle-based training: clients can have intensity and calories adjusted to their cycle phase, coaches only see the phase when it is shared",
       cycleItemSelf: "Cycle-based training: phase, training suggestion and luteal phase calorie extra (voluntary, private)",
     },
@@ -2998,6 +3002,7 @@ export const en: Messages = {
       appBranding: { title: "Your own client app", text: "Your logo, your colour, your app name and your icon on your clients' home screen. On your own domain if you like. In the Business plan." },
       churnRadar: { title: "Churn radar", text: "Spots early which clients might drop out: fewer logins, skipped check-ins, falling mood. With reasons and a ready-to-send message suggestion." },
       chatReply: { title: "AI replies in your style", text: "The AI learns your tone from your previous messages and suggests three fitting replies in the chat. You pick, adjust and send yourself – nothing goes out automatically." },
+      voiceCheckin: { title: "Check-in by voice", text: "Your clients speak their check-in into their phone in 30 seconds. The AI fills in the questions, the client checks them, and you get a short summary with everything you shouldn't miss." },
       menu: { title: "A clear menu with explanations", text: "The most important items always at the top, the rest in groups you can expand. A “?” next to each item briefly explains what it is for." },
     },
     featuresPaths: { label: "Features for", coach: "For coaches", selbst: "For self-trackers" },

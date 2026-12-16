@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Check-in per Sprache (2026-12-17)
+
+### Neu
+- Kunden sprechen ihren Check-in ein (Spracherkennung des Browsers über den vorhandenen Diktat-Knopf, bevorzugt auf dem Gerät) oder tippen frei; „Antworten ausfüllen lassen“ ordnet die Aussagen per Claude (Sonnet 5.5, Effort low, strukturierte Ausgabe) den Fragen zu und schreibt eine Zusammenfassung mit bis zu 4 Stichpunkten für den Coach
+- Werte werden lokal streng gegen den Fragen-Snapshot geprüft (`src/lib/ai/voice-checkin-prompt.ts`: Zahlen im Bereich, Skalen auf Schrittweite, Ja/Nein in de/en/tr, nur vorhandene Optionen); Foto-/Datei-Fragen nie; nicht zuordenbare Punkte landen in der Notiz; vorausgefüllte Fragen tragen „von KI ausgefüllt“, bis der Kunde sie ändert; eingereicht wird nur per Klick des Kunden
+- Datenschutz: keine Tonaufnahme an die Plattform; Namen/Kontakte pseudonymisiert; Sätze zu Medikamenten, Substanzen, Diagnosen, Therapien werden vor der Übertragung entfernt (bleiben im Text für den Coach); Text + Zusammenfassung in `checkin_voice_notes`, für das Team erst nach dem Einreichen sichtbar (RLS), vom Kunden löschbar, solange der Check-in bearbeitbar ist
+- Coach: Karte „Per Sprache eingereicht“ im Check-in mit Zusammenfassung, Stichpunkten und Text; Aktivierung in den Einstellungen (Inhaber/Admin)
+- Schranken: API-Schlüssel, Schalter `module.ai_voice_checkin` (AUS), Tariffunktion `ai_voice_checkin` (in keinem Tarif), kein Testzeitraum, Aktivierung der Organisation, Einwilligung `ai_voice_checkin`, KI-Kontingent (`voice_checkin`), 5 Anfragen je 10 Minuten; Migration `20261217004200_voice_checkin.sql`
+- Startseite, /funktionen (Check-ins + Video), Neuerungen nur nach Freischaltung (`voice_checkin_advertised`); /preise über die Tariffunktion; Hilfe-Artikel „Check-in per Sprache“ (+ PDFs); Datenschutz §6g/§12 und AVV §1/§6/§7/§8 in de/en/tr; Funktionsvideo coach-voiceCheckin de/en/tr
+
 ## [Unreleased] – Umsatz-Cockpit mit Prognose (2026-12-16)
 
 ### Neu

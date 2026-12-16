@@ -67,6 +67,12 @@ export const chatReplyAdvertised = cache(async (): Promise<boolean> => {
   return (await supabase.rpc("chat_reply_advertised")).data === true;
 });
 
+/** Check-in per Sprache: öffentlich erst bewerben, wenn freigeschaltet und in einem buchbaren Tarif. */
+export const voiceCheckinAdvertised = cache(async (): Promise<boolean> => {
+  const supabase = await createClient();
+  return (await supabase.rpc("voice_checkin_advertised")).data === true;
+});
+
 /** Funktionsliste für öffentliche Tarifübersichten: zyklusbasiertes Training erst nach Freischaltung zeigen. */
 export const advertisedFeatures = <T extends string>(list: readonly T[], cycleOn: boolean): T[] => list.filter((f) => cycleOn || f !== "cycle_tracking");
 

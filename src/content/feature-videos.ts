@@ -4,7 +4,7 @@
  * aus marketing.features (Coach) bzw. marketing.featuresSelf (Selbst-Tracker) ist.
  */
 export const FEATURE_VIDEOS = new Set([
-  "coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits", "coach-formCheck", "coach-checkins", "coach-progress",
+  "coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits", "coach-formCheck", "coach-checkins", "coach-voiceCheckin", "coach-progress",
   "coach-nutrition", "coach-mealPhotos", "coach-menuScan", "coach-nutritionGoals", "coach-shopping", "coach-booking", "coach-leadQuiz", "coach-invoiceExport", "coach-dictation",
   "coach-privacy", "coach-communication", "coach-chatReply", "coach-challenges", "coach-loyalty", "coach-socialPost", "coach-churnRadar", "coach-appBranding", "coach-menu", "coach-cycleSync", "coach-aiPlan", "coach-revenue",
   "self-training", "self-trainingTools", "self-running", "self-circuits", "self-formCheck", "self-photos", "self-progress", "self-habits", "self-achievements", "self-yearReview",
@@ -17,7 +17,7 @@ export const FEATURE_GROUP_VIDEOS: Record<string, readonly string[]> = {
   training: ["coach-training", "coach-aiPlan", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits", "coach-formCheck", "coach-cycleSync"],
   tracker: ["self-training", "self-trainingTools", "self-formCheck", "self-circuits", "self-running", "self-cycleSync"],
   nutrition: ["coach-nutrition", "coach-mealPhotos", "coach-menuScan", "coach-nutritionGoals", "coach-shopping"],
-  checkins: ["coach-checkins", "coach-dictation"],
+  checkins: ["coach-checkins", "coach-voiceCheckin", "coach-dictation"],
   progress: ["coach-progress", "self-photos", "self-achievements", "self-yearReview"],
   communication: ["coach-communication", "coach-chatReply", "coach-challenges", "coach-loyalty"],
   business: ["coach-revenue", "coach-booking", "coach-leadQuiz", "coach-invoiceExport", "coach-socialPost"],

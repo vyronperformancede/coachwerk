@@ -21,6 +21,8 @@ import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
 import { DictationSettingsForm } from "@/components/dictation/dictation-settings-form";
 import { loadDictationMode } from "@/server/dictation";
+import { VoiceCheckinActivateForm } from "@/components/checkins/voice-checkin";
+import { voiceCheckinOrgState } from "@/server/voice-checkin";
 
 export const generateMetadata = () => pageMetadata("settings");
 
@@ -57,6 +59,8 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
   const planAiEnabled = planAiIncluded
     ? Boolean((await supabase.from("organization_ai_settings").select("plan_draft_enabled").eq("organization_id", membership.organizationId).maybeSingle()).data?.plan_draft_enabled)
     : false;
+  // Check-in per Sprache (eigener Schalter; nur sichtbar, wenn die Funktion im Tarif freigeschaltet ist)
+  const voiceState = await voiceCheckinOrgState(membership.organizationId);
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <PageHeader title={t("settings.title")} />
@@ -120,6 +124,17 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
           <CardBody className="space-y-3">
             <p className="text-sm text-fg-2">{t("aiPlan.activate.notes")}</p>
             {permissions.has("organization.manage") && <AiPlanActivateForm enabled={planAiEnabled} />}
+          </CardBody>
+        </Card>
+      )}
+      {voiceState !== "off" && (
+        <Card id="sprach-check-in">
+          <CardHeader title={t("voiceCheckin.settings.title")} description={t("voiceCheckin.settings.text")}
+            action={<Badge tone={voiceState === "ready" ? "success" : undefined}>{voiceState === "ready" ? t("ai.settings.statusOn") : t("ai.settings.statusOff")}</Badge>} />
+          <CardBody className="space-y-3">
+            <p className="text-sm text-fg-2">{t("voiceCheckin.settings.notes")}</p>
+            {voiceState === "trial" ? <Alert tone="info">{t("voiceCheckin.settings.trial")}</Alert>
+              : permissions.has("organization.manage") && <VoiceCheckinActivateForm enabled={voiceState === "ready"} />}
           </CardBody>
         </Card>
       )}

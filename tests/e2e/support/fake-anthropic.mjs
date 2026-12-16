@@ -3,6 +3,7 @@
 import { createServer } from "node:http";
 import { menuAiResponse } from "./menu-demo.mjs";
 import { planAiResponse } from "./plan-demo.mjs";
+import { voiceAiResponse } from "./voice-demo.mjs";
 
 let last = null;
 const port = Number(process.argv[2] ?? 4010);
@@ -33,6 +34,16 @@ createServer((req, res) => {
       res.end(JSON.stringify({
         id: "msg_fake_menu", type: "message", role: "assistant", model: last.body.model, stop_reason: "end_turn", stop_sequence: null,
         content: [{ type: "text", text: JSON.stringify(menuAiResponse(locale)) }], usage: { input_tokens: 3900, output_tokens: 1700 },
+      }));
+      return;
+    }
+    // Check-in per Sprache: feste, fiktive Antworten zu den Fragen im Kontext; Sprache aus dem Systemprompt
+    if (system.includes("wöchentlichen Check-in auszufüllen")) {
+      const locale = system.includes("points auf English") ? "en" : system.includes("points auf Türkçe") ? "tr" : "de";
+      res.writeHead(200, { "content-type": "application/json", "request-id": "req_fake_voice" });
+      res.end(JSON.stringify({
+        id: "msg_fake_voice", type: "message", role: "assistant", model: last.body.model, stop_reason: "end_turn", stop_sequence: null,
+        content: [{ type: "text", text: JSON.stringify(voiceAiResponse(locale, JSON.parse(text)[0]?.content ?? "")) }], usage: { input_tokens: 2100, output_tokens: 520 },
       }));
       return;
     }

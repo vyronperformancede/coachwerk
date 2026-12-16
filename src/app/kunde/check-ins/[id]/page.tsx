@@ -13,11 +13,14 @@ import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
 import { CheckinForm } from "./checkin-form";
 import { pageMetadata } from "@/lib/page-meta";
+import { loadVoiceNote, voiceCheckinOffer } from "@/server/voice-checkin";
+import { voiceQuestions } from "@/lib/ai/voice-checkin-prompt";
+import type { VoiceOffer } from "@/components/checkins/voice-checkin";
 
 export const generateMetadata = () => pageMetadata("checkin");
 
 export default async function ClientCheckinPage({ params }: PageProps<"/kunde/check-ins/[id]">) {
-  const { clientId } = await requireClient();
+  const { clientId, membership } = await requireClient();
   const { id } = await params;
   const { t, locale } = await getT();
   const supabase = await createClient();
@@ -26,6 +29,15 @@ export default async function ClientCheckinPage({ params }: PageProps<"/kunde/ch
   const today = isoDateInTz(new Date(requestTime()));
   const [{ answers, attachments }, feedback] = await Promise.all([loadAnswers(supabase, id), loadFeedback(supabase, id)]);
   const editable = checkin.status === "open" || checkin.status === "submitted";
+  // Check-in per Sprache: nur, wenn der Coach es anbietet und es Fragen gibt, die sich per Sprache beantworten lassen
+  let voice: VoiceOffer = null;
+  if (editable && voiceQuestions(checkin.questions).length) {
+    const offer = await voiceCheckinOffer(membership.organizationId);
+    if (offer.offered) {
+      const note = offer.consent ? await loadVoiceNote(checkin.id) : null;
+      voice = { state: offer.consent ? "ready" : "consent", summary: note?.summary ?? null, points: note?.points ?? [], transcript: note?.transcript ?? null };
+    }
+  }
 
   return (
     <>
@@ -56,7 +68,7 @@ export default async function ClientCheckinPage({ params }: PageProps<"/kunde/ch
         <>
           {checkin.status === "submitted" && <Alert tone="info" className="mb-4">{t("checkinClient.editHint")}</Alert>}
           <CheckinForm id={checkin.id} status={checkin.status} questions={checkin.questions} initialAnswers={answers}
-            initialAttachments={attachments} initialNote={checkin.client_note ?? ""} initialCall={checkin.call_requested} />
+            initialAttachments={attachments} initialNote={checkin.client_note ?? ""} initialCall={checkin.call_requested} voice={voice} />
         </>
       ) : (
         <>

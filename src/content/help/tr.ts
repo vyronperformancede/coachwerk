@@ -1172,6 +1172,23 @@ export const helpTr: HelpTexts = {
         "Bir check-in zamanı geldiğinde danışana hatırlatma gider.",
       ],
     },
+    "sprach-check-in": {
+      title: "Sesli check-in",
+      summary: "Danışanların check-in'lerini sesle söyler. Yapay zekâ soruları doldurur ve haftayı senin için özetler.",
+      steps: [
+        "„Ayarlar“ı aç ve „Sesli check-in“i etkinleştir (sahip veya yönetici). Kart yalnızca paketin bu özelliği içeriyorsa görünür.",
+        "Danışanın bir sonraki check-in'de üstte „Sesli check-in“ kartını görür ve bir kez onay verir. Onay vermezse her zamanki gibi doldurur.",
+        "Danışan „Şimdi konuş“a dokunur ve yaklaşık 30 saniye haftasını anlatır, örneğin kilo, uyku, antrenman ve nasıl hissettiği. Yazmak da mümkün.",
+        "„Cevapları doldur“ ile yapay zekâ değerleri uygun sorulara yerleştirir. Önceden doldurulan sorular „yapay zekâ doldurdu“ ile işaretlenir.",
+        "Danışan cevapları kontrol eder, değiştirir ve check-in'i kendisi gönderir. Fotoğrafları her zamanki gibi yükler.",
+        "Check-in'de üstte özet, en önemli noktalar ve metnin tamamıyla „Sesle gönderildi“ kartını görürsün.",
+      ],
+      tips: [
+        "Konuşma tanımayı danışanın tarayıcısı yapar. Ses kaydı saklamayız, yalnızca kontrol edilmiş metni ve özeti saklarız.",
+        "İlaç, teşhis veya tedaviyle ilgili cümleler asla yapay zekâya gitmez. Ama sen bunları danışanın metninde görürsün.",
+        "Özeti ancak check-in gönderildikten sonra görürsün. Her doldurma, paketinin yapay zekâ kotasından bir kez düşer.",
+      ],
+    },
     "check-ins-pruefen": {
       title: "Check-in'leri incele ve cevapla",
       summary: "Hızlı ve iyi geri bildirim nasıl verilir.",

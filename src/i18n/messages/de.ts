@@ -25,6 +25,7 @@ import { deAiPlan } from "./ai-plan/de";
 import { deFormCheck } from "./formcheck/de";
 import { deSocialPost } from "./social-post/de";
 import { deChatReply } from "./chat-reply/de";
+import { deVoiceCheckin } from "./voice-checkin/de";
 import { deAppBranding } from "./app-branding/de";
 
 export const de = {
@@ -51,6 +52,7 @@ export const de = {
   formCheck: deFormCheck,
   socialPost: deSocialPost,
   chatReply: deChatReply,
+  voiceCheckin: deVoiceCheckin,
   appBranding: deAppBranding,
     common: {
     pagination: "Seitennavigation",
@@ -587,7 +589,7 @@ export const de = {
       withdraw: "Widerrufen",
       required: "Für die Nutzung erforderlich – zum Beenden Kontolöschung beantragen",
       draft: "Entwurf – rechtlich zu prüfen",
-      kind: { terms: "AGB", consumer_terms: "Nutzungsbedingungen", privacy: "Datenschutzerklärung", health_data: "Verarbeitung von Gesundheitsdaten", progress_photos: "Fortschrittsfotos", marketing_photos: "Nutzung von Fotos für Marketing", ai_processing: "KI-Verarbeitung", ai_lab_import: "KI-Auslesen von Laborbefunden", ai_menu_scan: "Speisekarten-Scanner (KI)", ai_plan_draft: "KI-Planentwurf aus der Anamnese", vialwerk_link: "Verknüpfung mit Vialwerk", other: "Sonstige Einwilligung" },
+      kind: { terms: "AGB", consumer_terms: "Nutzungsbedingungen", privacy: "Datenschutzerklärung", health_data: "Verarbeitung von Gesundheitsdaten", progress_photos: "Fortschrittsfotos", marketing_photos: "Nutzung von Fotos für Marketing", ai_processing: "KI-Verarbeitung", ai_lab_import: "KI-Auslesen von Laborbefunden", ai_menu_scan: "Speisekarten-Scanner (KI)", ai_plan_draft: "KI-Planentwurf aus der Anamnese", ai_voice_checkin: "Check-in per Sprache (KI)", vialwerk_link: "Verknüpfung mit Vialwerk", other: "Sonstige Einwilligung" },
     },
     fullName: "Name",
     orgName: "Unternehmensname",
@@ -2265,6 +2267,7 @@ export const de = {
       cycle_tracking: "Zyklus-Tracker mit zyklusbasiertem Training und Kalorienziel (freiwillig)",
       lab_ai: "Laborbefunde per KI auslesen (optional, nach Prüfung)",
       ai_chat_reply: "KI-Antwortvorschläge im Chat in deinem Stil",
+      ai_voice_checkin: "Check-in per Sprache: Kunde spricht, KI füllt aus und fasst zusammen",
       menu_ai: "Speisekarten-Scanner mit KI (passende Gerichte zu deinen Makros)",
       ai_assistant: "KI-Assistent für Check-ins (Entwürfe)",
       ai_plan_draft: "KI-Planentwurf aus der Anamnese (Training und Ernährung)",
@@ -3110,6 +3113,7 @@ export const de = {
       },
       inProgress: "In Arbeit: Online-Zahlung über das eigene Stripe-Konto des Coaches für Pakete und bezahlte Termine (nach rechtlicher Prüfung), Kalender-Synchronisierung mit Google und Outlook.",
       chatReplyItem: "KI-Antwortvorschläge im Chat in deinem eigenen Stil: drei Vorschläge, gelernt aus deinen Nachrichten und Textbausteinen, gesendet wird nur per Klick (mit Einwilligung des Kunden)",
+      voiceCheckinItem: "Check-in per Sprache: Kunden sprechen 30 Sekunden, die KI füllt die Fragen vor und fasst für dich zusammen (mit Einwilligung des Kunden)",
       cycleItem: "Zyklusbasiertes Training: Kundinnen lassen Intensität und Kalorien freiwillig an ihre Zyklusphase anpassen, Coaches sehen die Phase nur mit Freigabe",
       cycleItemSelf: "Zyklusbasiertes Training: Phase, Trainingsvorschlag und Kalorienzuschlag in der Lutealphase (freiwillig, privat)",
     },
@@ -3445,6 +3449,7 @@ export const de = {
       appBranding: { title: "Deine eigene Kunden-App", text: "Dein Logo, deine Farbe, dein App-Name und dein Icon auf dem Startbildschirm deiner Kunden. Auf Wunsch unter deiner eigenen Domain. Im Business-Tarif." },
       churnRadar: { title: "Abbruch-Radar", text: "Erkennt früh, welche Kunden abspringen könnten: weniger Logins, ausgelassene Check-ins, sinkende Stimmung. Mit Gründen und einem fertigen Nachrichtenvorschlag." },
       chatReply: { title: "KI-Antworten in deinem Stil", text: "Die KI lernt deinen Ton aus deinen bisherigen Nachrichten und schlägt im Chat drei passende Antworten vor. Du wählst, passt an und sendest selbst – nichts geht automatisch raus." },
+      voiceCheckin: { title: "Check-in per Sprache", text: "Deine Kunden sprechen ihren Check-in in 30 Sekunden ins Handy. Die KI füllt die Fragen aus, der Kunde prüft, und du bekommst eine kurze Zusammenfassung mit allem, was du nicht übersehen solltest." },
       menu: { title: "Übersichtliches Menü mit Erklärungen", text: "Die wichtigsten Punkte immer oben, der Rest in aufklappbaren Gruppen. Ein „?“ neben jedem Punkt erklärt kurz, wofür er da ist." },
     },
     featuresPaths: { label: "Funktionen für", coach: "Für Coaches", selbst: "Für Selbst-Tracker" },

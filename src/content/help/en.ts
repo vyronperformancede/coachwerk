@@ -1172,6 +1172,23 @@ export const helpEn: HelpTexts = {
         "The client gets a reminder when a check-in is due.",
       ],
     },
+    "sprach-check-in": {
+      title: "Check-in by voice",
+      summary: "Your clients speak their check-in. The AI fills in the questions and summarises the week for you.",
+      steps: [
+        "Open “Settings” and switch on “Check-in by voice” (owner or admin). The card only appears if your plan includes the feature.",
+        "At their next check-in your client sees the “Check-in by voice” card at the top and consents once. Without consent they fill in as usual.",
+        "The client taps “Speak now” and talks about their week for about 30 seconds, for example weight, sleep, training and how they feel. Typing works too.",
+        "With “Fill in my answers” the AI puts the values into the matching questions. Pre-filled questions are marked “filled in by AI”.",
+        "The client checks and changes the answers and submits the check-in themselves. Photos are uploaded as usual.",
+        "In the check-in you see the “Submitted by voice” card at the top with the summary, the key points and the full text.",
+      ],
+      tips: [
+        "Speech recognition is done by the client's browser. We store no audio recording, only the checked text and the summary.",
+        "Sentences about medication, diagnoses or treatments are never sent to the AI. You still see them in the client's text.",
+        "You only see the summary after the check-in is submitted. Each fill-in counts once towards your plan's AI quota.",
+      ],
+    },
     "check-ins-pruefen": {
       title: "Review and answer check-ins",
       summary: "How to give good feedback quickly.",
