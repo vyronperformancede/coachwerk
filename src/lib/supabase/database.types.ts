@@ -2645,6 +2645,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"fridge_recipe_usage": {
+                  Row: {
+                    "created_at": string,"id": string,"organization_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"organization_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"organization_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fridge_recipe_usage_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"goals": {
                   Row: {
                     "client_id": string,"created_at": string,"created_by": string | null,"id": string,"metric_key": string,"note": string | null,"organization_id": string,"start_date": string,"start_value": number | null,"status": string,"target_date": string | null,"target_value": number,"updated_at": string
@@ -5946,6 +5966,9 @@ isOneToOne: false
 "finish_webhook_delivery":
 { Args: { "p_error": string,"p_id": string,"p_ok": boolean,"p_status": number }; Returns: undefined
                            },
+"fridge_recipe_consume":
+{ Args: { "p_org": string,"p_user": string }; Returns: string
+                           },
 "generate_due_checkins":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -6032,6 +6055,9 @@ isOneToOne: false
 { Args: { "p_request": string }; Returns: Json
                            },
 "my_entitlements":
+{ Args: { "p_org": string }; Returns: Json
+                           },
+"my_fridge_recipe_status":
 { Args: { "p_org": string }; Returns: Json
                            },
 "my_lab_ai_consent":

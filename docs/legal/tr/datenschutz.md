@@ -86,7 +86,15 @@ Bir taslak için anamnez formundaki yanıtlarını (ör. hedefler, antrenman den
 
 Taslak yalnızca koçun tarafından görülebilir ve koçun onu devralmadıkça saklanmaz. Koçun, sana bir plan atamadan önce taslağı kendisi kontrol eder ve düzenler; otomatik karar verilmez (GDPR Md. 22). Bunun dışında yalnızca kullanım kotasına uymak için kullanım zamanını saklarız. Sorumlu koçundur; verileri onun adına işleriz (bkz. bölüm 2). Rızanı istediğin zaman ayarlardan ileriye dönük olarak geri alabilirsin; bundan sonra Anthropic'e başka veri iletilmez.
 
-## 6g. Sesli check-in
+## 6h. Buzdolabı tarifi
+
+Buzdolabı tarifi ile buzdolabının, dondurucunun veya kilerin en fazla üç fotoğrafını çekebilir ve günün kalan değerlerine uygun tarif önerileri alabilirsin. Özellik isteğe bağlıdır, yalnızca belirli tarifelerde bulunur ve yalnızca uygulamada açıkça onay verdiysen kullanılır (GDPR Md. 6/1-a; beslenme değerlerinden sağlığına ilişkin sonuçlar çıkarılabildiği ölçüde GDPR Md. 9/2-a).
+
+Bir öneri için fotoğrafları (önceden küçültülmüş ve çekim yeri gibi meta veriler olmadan) veya yeni bir öneride yalnızca kontrol ettiğin malzeme listesini, kendi yazdığın malzemeleri, günün kalan değerlerini (kalori, protein, karbonhidrat, yağ) ve seçtiğin tercihleri (ör. vejetaryen, hazırlama süresi) Anthropic'e (Anthropic Ireland, Limited, İrlanda, Anthropic PBC, ABD ile birlikte) iletiriz. Adını, e-posta adresini veya diğer hesap bilgilerini iletmeyiz; fotoğrafta görünen bilgiler, örneğin etiketler, notlar veya kişiler, yer alabilir. İşleme ABD'de gerçekleşebilir (bkz. 12. bölüm). Anthropic verileri modellerini eğitmek için kullanmaz ve kendi açıklamasına göre girdileri ve çıktıları genellikle 30 gün içinde siler.
+
+Fotoğrafları ve tarifleri saklamayız; aylık sınırı uygulamak için yalnızca bir önerinin zamanını ve hesabını kaydederiz (hesapla birlikte silinir). Beslenme günlüğüne yalnızca kendi kaydettiğin girer. Tarifler ve besin değerleri tahmindir; otomatik bir karar verilmez (GDPR Md. 22). Bir koçun danışanıysan kullanımdan koçun sorumludur ve verileri onun adına işleriz (bkz. 2. bölüm). Onayını istediğin zaman ayarlarda „Onaylar“ altında gelecekte geçerli olmak üzere geri çekebilirsin.
+
+## 6i. Sesli check-in
 
 Koçlar, her soruyu tek tek doldurmak yerine check-in'ini sesle söylemeni sunabilir. Bu işlev varsayılan olarak kapalıdır, yalnızca belirli tarifelere dahildir ve yalnızca koçun bunu çalışma alanı için etkinleştirmişse ve sen açık rıza vermişsen kullanılır (GDPR Md. 6 f. 1 b. a ve Md. 9 f. 2 b. a). Rıza vermezsen check-in'i her zamanki gibi doldurursun.
 
@@ -132,7 +140,7 @@ Veri işleme sözleşmeleri yaptığımız aşağıdaki hizmet sağlayıcıları
 - Vercel Inc. (ABD) – web sitesinin ve uygulamanın barındırılması, Frankfurt am Main'da sunucu işlevleri (fra1 bölgesi), statik içerikler için dünya çapında dağıtım ağı.
 - Stripe Payments Europe Ltd. (İrlanda), Stripe Inc. (ABD) ile birlikte – ödeme işlemleri ve faturalar.
 - Alfahosting GmbH (Halle (Saale), Almanya) – sistem e-postalarının gönderilmesi.
-- Anthropic Ireland, Limited (İrlanda), Anthropic PBC (ABD) ile birlikte – yapay zekâ asistanı tarafından önerilerin hazırlanması; yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6a. bölüm); sohbette yanıt önerileri, yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6e. bölüm); anamnez formundan plan taslaklarının oluşturulması, yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6f. bölüm); check-in'lerin sesle önceden doldurulması ve özetlenmesi, yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6g. bölüm); ayrıca menü tarayıcı için menü fotoğraflarının değerlendirilmesi, yalnızca rızanla (bkz. 6b. bölüm); laboratuvar raporlarının okunması, yalnızca rızanla (bkz. 6d. bölüm). İşleme ABD'de gerçekleşebilir.
+- Anthropic Ireland, Limited (İrlanda), Anthropic PBC (ABD) ile birlikte – yapay zekâ asistanı tarafından önerilerin hazırlanması; yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6a. bölüm); sohbette yanıt önerileri, yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6e. bölüm); anamnez formundan plan taslaklarının oluşturulması, yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6f. bölüm); check-in'lerin sesle önceden doldurulması ve özetlenmesi, yalnızca koç tarafından etkinleştirildikten sonra ve rızanla (bkz. 6i. bölüm); ayrıca menü tarayıcı için menü fotoğraflarının değerlendirilmesi, yalnızca rızanla (bkz. 6b. bölüm); buzdolabı tarifi için buzdolabı fotoğraflarının değerlendirilmesi, yalnızca rızanla (bkz. 6h. bölüm); laboratuvar raporlarının okunması, yalnızca rızanla (bkz. 6d. bölüm). İşleme ABD'de gerçekleşebilir.
 
 Merkezi ABD'de bulunan sağlayıcılarda ABD'den erişim olasılığı dışlanamaz. ABD'ye aktarımlar, sağlayıcı bu çerçeve kapsamında sertifikalı olduğu ölçüde AB Komisyonu'nun AB-ABD Veri Gizliliği Çerçevesi'ne ilişkin yeterlilik kararına, aksi halde AB Komisyonu'nun standart sözleşme hükümlerine (GDPR Md. 46 f. 2 b. c) dayanır. Diğer üçüncü kişilere aktarım yalnızca yasal olarak yükümlü olduğumuzda yapılır.
 

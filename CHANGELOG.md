@@ -10,6 +10,16 @@
 - Schranken: API-Schlüssel, Schalter `module.ai_voice_checkin` (AUS), Tariffunktion `ai_voice_checkin` (in keinem Tarif), kein Testzeitraum, Aktivierung der Organisation, Einwilligung `ai_voice_checkin`, KI-Kontingent (`voice_checkin`), 5 Anfragen je 10 Minuten; Migration `20261217004200_voice_checkin.sql`
 - Startseite, /funktionen (Check-ins + Video), Neuerungen nur nach Freischaltung (`voice_checkin_advertised`); /preise über die Tariffunktion; Hilfe-Artikel „Check-in per Sprache“ (+ PDFs); Datenschutz §6g/§12 und AVV §1/§6/§7/§8 in de/en/tr; Funktionsvideo coach-voiceCheckin de/en/tr
 
+## [Unreleased] – Kühlschrank-Rezept mit KI (2026-12-17)
+
+### Neu
+- `/kunde/ernaehrung/kuehlschrank` (Kunden und Selbst-Tracker): 1–3 Fotos von Kühlschrank/Vorrat und optional eingetippte Zutaten, Wünsche (vegetarisch, vegan, wenig Kohlenhydrate, viel Eiweiß), Zeit (15/30/60 Min.) und „letzte Mahlzeit / später noch etwas“ → Claude erkennt die Zutaten und schlägt 3 Rezepte für eine Portion vor (Zutaten mit Menge und Herkunft Foto/eingetippt/Grundzutat/fehlt, Schritte, geschätzte Makros); die Passung zu den Restwerten berechnet die App selbst (gleiche Formel wie Speisekarten-Scanner, Abzug für fehlende Zutaten und überschrittene Zeit, `src/lib/ai/fridge-prompt.ts`)
+- Erkannte Zutaten prüfen (abwählen, ergänzen) und „neu vorschlagen“ ohne Foto (nur Text, günstiger); Eintragen als Schnelleintrag
+- Einstieg als Karte im Tagebuch (nur heute, nur wenn freigeschaltet); Fotos im Browser verkleinert, serverseitig ohne Metadaten neu kodiert, weder gespeichert noch geloggt
+- Schranken: `ANTHROPIC_API_KEY`, Schalter `module.fridge_ai` (standardmäßig AUS), Tariffunktion `fridge_ai` (Coach- und Nutzer-Tarife, zusammen mit `nutrition`), kein Testzeitraum, eigene Einwilligung (`ai_fridge_recipe`), Monatslimit je Person (`system_settings` `ai.fridge_recipe`, Standard 20), 5 Vorschläge je 10 Minuten; Modell `claude-sonnet-5-5` (`AI_FRIDGE_MODEL` änderbar)
+- Migration `20261217000100_fridge_recipe`: Schalter, Einstellung, Tabelle `fridge_recipe_usage` (nur Zeitpunkt), Einwilligungstext, `my_fridge_recipe_status`, `fridge_recipe_consume` (nur Systemprozesse); RLS-, Unit- und E2E-Tests (gegen lokalen KI-Ersatz)
+- Datenschutzerklärung Abschnitt 6h + Anthropic in der Empfängerliste (de/en/tr); Startseite, /funktionen, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideos de/en/tr
+
 ## [Unreleased] – Wochen-Video für Kunden und Selbst-Tracker (2026-12-17)
 
 ### Neu
