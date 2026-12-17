@@ -1,0 +1,43 @@
+# Türkische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+paused-bench-press|Barın göğüs üzerinde kısa süre beklediği bench press.|Bench press gibi hazırlan;Barı göğsünün üzerinde bir iki saniye sabit tut;Yaylanmadan yukarı it|Bekleme sırasında gerginliği kaybetmek;Barı göğse bırakmak
+spoto-press|Göğsün hemen üstünde bekleme yapılan bench press.|Barı kontrollü indir;Göğsünün iki üç santim üstünde dur;Yukarı it|Göğse değmek;Bar yolunu değiştirmek
+cable-chest-press|İki kablo makarası arasında ayakta pres hareketi.|Kablolar göğüs hizasında, adım pozisyonu;Tutamakları öne it;Kontrollü şekilde geri dön|Üst gövdenin devrilmesi;Belin çukurlaşması
+single-arm-dumbbell-bench|Tek dambılla bench press, gövde dengesini de zorlar.|Tek dambılla benche uzan;Dambılı göğsünün yanına indir;Dönmeden yukarı it|Leğenin dönmesi;Boştaki kolun kontrolsüz olması
+deficit-deadlift|Daha uzun hareket açıklığı için alçak bir platformdan deadlift.|3–5 cm yüksekliğinde bir platforma çık;Deadlift gibi hazırlan;Barı vücuduna yakın kaldır|Sırtın daha fazla yuvarlanması;Platformun çok yüksek olması
+trap-bar-deadlift|Altıgen trap bar ile daha dik pozisyonda deadlift.|Trap barın içine geç, ortadan tut;Kalça ve dizleri bük, sırt nötr;Doğrul|Kalçanın önden fırlaması;Sırtın yuvarlanması
+seal-row|Yüksek düz bench üzerinde yüzüstü row.|Yükseltilmiş benche yüzüstü uzan;Barı benche doğru çek;Kontrollü şekilde indir|Göğsün kalkması;Momentum kullanmak
+single-arm-cable-row|Hafif rotasyonla tek kol kablo row.|Tutamağı tek elle tut;Kalçana doğru çek;Kolunu hafif rotasyonla uzat|Üst gövdenin aşırı dönmesi;Omzun yukarı kalkması
+single-arm-lat-pulldown|Taraflar arası farklar için tek tutamakla lat pulldown.|Üst kabloda tek tutamak;Dirseğini kalçana doğru çek;Yavaşça geri dön|Yana bükülmek;Momentum kullanmak
+neutral-grip-pull-up|Avuç içleri birbirine bakarken paralel tutamaklarda barfiks.|Paralel tutamakları kavra;Göğsünü tutamaklara çek;Kontrollü şekilde in|Momentum kullanmak;Yarım tekrarlar
+weighted-pull-up|Ağırlık kemeri veya bacaklar arasında dambılla barfiks.|Ek ağırlığı güvenli şekilde bağla;Temiz bir barfiks yap;Kontrollü şekilde in|Çok fazla ağırlık;Sallanmak
+negative-pull-up|Barfiksin üst pozisyonundan yavaşça inme.|Üst pozisyona sıçra veya bas;Üç beş saniyede kontrollü in;Tekrarla|Kendini bırakmak;Çok fazla tekrar
+seated-barbell-press|Dik bench üzerinde halterle omuz pres.|Dik otur, bar omuz hizasında;Başının üstüne it;Kontrollü şekilde indir|Belin çukurlaşması;Barın yüzden uzaklaşması
+single-arm-shoulder-press|Gövde dengesiyle ayakta tek kol pres.|Dambıl omuz hizasında;Dik şekilde yukarı it;Kontrollü şekilde geri dön|Yana yaslanmak;Belin çukurlaşması
+lean-away-lateral-raise|Bir desteğe tutunup yana yaslanarak tek kol lateral raise.|Bir direğe tutun ve yana yaslan;Dambılı yana kaldır;Yavaşça indir|Çok ağır ağırlık;Momentum kullanmak
+cable-rear-delt-fly|Arka omuz için çapraz kablo çekişi.|Kabloları omuz hizasında çapraz tut;Kollarını yana ve geriye götür;Kontrollü şekilde geri dön|Kolları çok bükmek;Omuzları yukarı kaldırmak
+cable-hammer-curl|Alt kabloda halatla hammer curl.|Halat nötr tutuşta;Omuzlarına doğru bük;Kontrollü şekilde geri dön|Dirseklerin kayması;Momentum kullanmak
+bayesian-curl|Kabloya sırtını dönerek gerilmiş pozisyondan tek kol curl.|Sırtın kabloya dönük, kol vücudun arkasında;Ön kolunu öne ve yukarı bük;Kontrollü şekilde geri dön|Üst kolun öne gitmesi;Çok ağır ağırlık
+machine-preacher-curl|Makinede yönlendirilmiş biceps curl.|Oturak yüksekliğini ayarla, üst kollar pedde;Tutamakları bük;Yavaşça uzat|Ağırlığı bırakmak;Kalçanın kalkması
+dumbbell-skull-crusher|Nötr tutuşta iki dambılla yatarak triceps extension.|Dambıllar göğsünün üstünde;Başının yanına indir;Uzat|Üst kolların hareket etmesi;Dirseklerin açılması
+machine-dip|Makinede yönlendirilmiş dips hareketi.|Oturağı ayarla;Tutamakları aşağı it;Kontrollü şekilde geri dön|Omuzların öne yuvarlanması;Momentum kullanmak
+single-arm-pushdown|Tek tutamakla triceps pushdown.|Üst kabloda tek tutamak;Kolunu aşağı doğru uzat;Kontrollü şekilde geri dön|Dirseğin kayması;Üst gövdenin dönmesi
+pause-squat|En alt noktada kısa bekleme yapılan squat.|Squat gibi hazırlan;Altta iki saniye bekle;Yaylanmadan doğrul|Gerginliği kaybetmek;Kontrolsüz şekilde çok derine inmek
+safety-bar-squat|Omuz dostu safety squat bar ile squat.|Barı yerleştir, tutamaklar vücudun önünde;Derin squat yap;Doğrul|Üst gövdenin öne devrilmesi;Dizlerin içe çökmesi
+belt-squat|Omurgaya yük bindirmeden kalça kemerindeki ağırlıkla squat.|Kemeri tak;Derin squat yap;Doğrul|Yarım tekrarlar;Dizlerin içe çökmesi
+pendulum-squat|Yay şeklinde hareket yolu olan pendulum makinesinde squat.|Omuzlar pedlerin altında;Derin squat yap;Yukarı it|Kalçanın pedden ayrılması;Yarım hareket
+cossack-squat|Karşı bacak düzken yana squat.|Geniş duruş;Ağırlığını bir bacağa ver ve derin squat yap;Taraf değiştir|Topuğun kalkması;Sırtın yuvarlanması
+curtsy-lunge|Destek bacağının arkasına çapraz adımla lunge.|Çapraz geriye adım at;Aşağı in;Ayakta duruşa geri dön|Dizin içe düşmesi;Üst gövdenin dönmesi
+split-squat|Statik lunge pozisyonunda aşağı yukarı hareket.|Adım pozisyonu;Dik şekilde aşağı in;Adım atmadan doğrul|Duruşun çok kısa olması;Dizin içe çökmesi
+dumbbell-rdl|Arka uyluk için dambıllarla kalçadan eğilme.|Dambıllar uylukların önünde;Kalçanı geriye it;Doğrul|Sırtın yuvarlanması;Dizlerin çok bükülmesi
+kettlebell-deadlift|Ayakların arasında kettlebell ile yeni başlayanlara uygun deadlift.|Kettlebell ayaklarının arasında;Kalçadan eğil ve kavra;Doğrul|Sırtın yuvarlanması;Kalçadan eğilmek yerine çömelmek
+b-stance-hip-thrust|Yükün bir bacağa odaklandığı hip thrust.|Bir ayak önde, diğeri hafif geride;Kalçanı aç, ön bacaktan it;İndir|Leğenin devrilmesi;Belin çukurlaşması
+smith-hip-thrust|Yönlendirilmiş barla hip thrust.|Üst sırt benchte, bar kalçanın üzerinde;Kalçanı aç;İndir|Belin çukurlaşması;Ayakların yanlış konumu
+donkey-calf-raise|Üst gövde öne eğikken baldır kaldırma.|Üst gövde öne eğik, ayak parmak uçları kenarda;Topuklarını kaldır;Derine indir|Dizleri bükmek;Yarım hareket
+side-plank-hip-dip|Kalçayı indirip kaldırarak dinamik yan plank.|Yan plank;Kalçanı hafifçe indir;Tekrar kaldır|Üst gövdenin dönmesi;Çok hızlı yapmak
+plank-shoulder-tap|Şınav pozisyonunda sırayla omuzlara dokunma.|Yüksek plank, ayaklar biraz daha açık;Bir elini karşı omza götür;Kalçayı döndürmeden değiştir|Kalçanın sallanması;Belin çukurlaşması
+weighted-plank|Üst sırtta ağırlık plakasıyla ön kol plankı.|Ön kol plankı;Plakayı bir partnere yerleştirt;Pozisyonu koru|Belin çukurlaşması;Plakanın bel üzerinde olması
+farmer-carry-kettlebell|Kavrama gücü ve duruş için iki kettlebell taşıma.|Kettlebell'leri yerden al;Dik yürü;Düz sırtla yere bırak|Omuzların öne düşmesi;Kısa, aceleci adımlar
+overhead-carry|Dambıl baş üstündeyken yürüme.|Dambıl baş üstünde, kol düz;Dik yürü;Taraf değiştir|Belin çukurlaşması;Kolun bükülmesi
+sprint-intervals|Molalarla kısa ve hızlı koşular.|İyice ısın;Tam dinlenmeyle kısa sprintler;Soğuma koşusu yap|Isınmadan başlamak;Molaların çok kısa olması
+hill-walk|Yokuşlu arazide yürüme.|Düzenli tempo;Yokuş yukarı kısa adımlar;Yokuş aşağı kontrollü|Başlangıç temposunun çok yüksek olması;Uygun olmayan ayakkabı
+ski-erg|Kayaklı koşudaki gibi çekme hareketiyle dayanıklılık antrenmanı.|Tutamaklar baş üstünde;Kalçadan eğilerek ve kollarla aşağı çek;Doğrul|Sadece kolları kullanmak;Kambur sırt

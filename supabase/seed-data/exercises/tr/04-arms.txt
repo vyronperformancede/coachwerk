@@ -1,0 +1,29 @@
+# Türkische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+barbell-curl|Halterle yapılan temel biseps egzersizi.|Barı omuz genişliğinde alttan kavra;Dirsekler yanlarda, ön kollarını bük;Kontrollü şekilde indir|Sırttan hız almak;Dirseklerin öne kayması
+ez-bar-curl|Bilekleri daha az zorlayan EZ barla biseps curl.|EZ barı açılı kısımlarından kavra;Barı omuzlarına doğru bük;Yavaşça indir|Yarım tekrarlar;Üst gövdenin sallanması
+dumbbell-curl|Dambılla aynı anda veya dönüşümlü biseps curl.|Dambıllar yanlarda, avuç içleri öne dönük;Dambılları omuzlarına doğru bük;Kontrollü şekilde indir|Hız almak;Dirseklerin kalkması
+hammer-curl|Biseps, brakialis ve ön kol için nötr tutuşla curl.|Dambılları başparmaklar yukarıda tut;Dambılları bük, tutuş nötr kalsın;İndir|Dirseklerin öne gitmesi;Hız almak
+incline-dumbbell-curl|Eğimli bench'te gerilmiş başlangıç pozisyonundan curl.|Eğimli bench'e otur, kollarını sarkıt;Üst kollarını oynatmadan dambılları bük;Yavaşça indir|Omuzların öne yuvarlanması;Fazla ağırlık
+preacher-curl|Bisepsi izole etmek için preacher bench'te curl.|Üst kollarını pede yerleştir;Barı yukarı bük;Neredeyse tam açılana kadar kontrollü şekilde indir|Ağırlığı aşağıda bırakıvermek;Kalçanın kalkması
+concentration-curl|Dirsek uyluğa dayalı, oturarak tek kol curl.|Dirseğini uyluğunun iç kısmına daya;Dambılı omzuna doğru bük;Yavaşça indir|Üst gövdenin yardım etmesi;Kolun tam açılmaması
+cable-curl|Alt makarada biseps curl.|Alt kablodaki barı kavra;Omzuna doğru bük;Kontrollü şekilde geri bırak|Dirseklerin geriye gitmesi;Hız almak
+spider-curl|Eğimli bench'te yüzüstü, kollar dik sarkarken curl.|Eğimli bench'e yüzüstü uzan;Dambılları yukarı bük;Yavaşça indir|Üst kolların sallanması;Fazla ağırlık
+reverse-curl|Ön kol ekstansörleri ve brakialis için üstten tutuşla curl.|Barı omuz genişliğinde üstten kavra;Omzuna doğru bük;İndir|Bileklerin bükülmesi;Hız almak
+wrist-curl|Ön kol fleksörleri için izolasyon egzersizi.|Ön kollar uyluklarda, avuç içleri yukarı;Bileklerini yukarı bük;Yavaşça indir|Ön kolların kalkması;Fazla ağırlık
+reverse-wrist-curl|Ön kol ekstansörleri için izolasyon egzersizi.|Ön kollar uyluklarda, avuç içleri aşağı;Bileklerini yukarı kaldır;İndir|Fazla ağırlık;Hız almak
+farmers-walk|Kavrama gücü ve gövde stabilitesi için iki elde ağır yüklerle yürümek.|Ağır dambılları yanlardan al;Dik şekilde kısa adımlarla yürü;Kontrollü şekilde yere bırak|Omuzların öne düşmesi;Alırken sırtın yuvarlanması
+dead-hang|Kavrama gücü için barfiks barında pasif veya aktif asılma.|Barı omuz genişliğinde kavra;Kollar düz şekilde asıl, omuzlar hafif aktif;Pozisyonu koru|Aniden atlayıp inmek;Şikayet varken omuzları tamamen gevşek bırakmak
+plate-pinch|Ağırlık plakalarını parmaklar ve başparmak arasında tutmak.|İki plakayı düz yüzleri dışarıda kalacak şekilde birleştir;Parmak uçlarınla tut;Pozisyonu koru|Plakaların ayağa düşmesi;Fazla ağır plakalar
+close-grip-bench-press|Tricepsi vurgulamak için omuz genişliğinde tutuşla bench press.|Barı omuz genişliğinde kavra;Dirsekler vücuda yakın şekilde göğsün alt kısmına indir;Yukarı it|Çok dar tutuş bilekleri zorlar;Dirseklerin açılması
+skull-crusher|EZ barla sırt üstü triseps açma.|Barı göğsünün üzerinde tut;Ön kollarını bükerek barı alnına doğru indir;Aç, üst kollar sabit kalsın|Dirseklerin dışa kaçması;Üst kolların da hareket etmesi
+overhead-triceps-extension|Tek dambılla baş üstünde triseps açma.|Dambılı iki elle baş üstünde tut;Başının arkasına indir;Aç|Belin çukurlaşması;Dirseklerin fazla açılması
+triceps-pushdown|Üst makarada bar veya halatla kolları aşağı açmak.|Üst kablodaki tutamağı kavra;Dirsekler yanlarda, kollarını aşağı aç;Kontrollü şekilde geri bırak|Dirseklerin öne kayması;Vücutla üzerine yüklenmek
+rope-pushdown|Hareketin sonunda halatı iki yana açarak triseps pushdown.|Halatı kavra, dirsekler yanlarda;Aşağı aç ve halatın uçlarını iki yana ayır;Kontrollü şekilde geri bırak|Omuzların yardım etmesi;Kolun tam açılmaması
+overhead-cable-extension|Kabloya sırtını dönerek baş üstünde triseps açma.|Halatı kavra, istasyona sırtını dönerek dur;Kollarını öne ve yukarı aç;Kontrollü şekilde bük|Dirseklerin fazla hareket etmesi;Belin çukurlaşması
+triceps-kickback|Öne eğik duruşta kolu geriye açmak.|Üst gövdeni öne eğ, üst kol vücuda paralel;Ön kolunu geriye aç;Yavaşça geri getir|Üst kolun düşmesi;Hız almak
+bench-dip|Eller vücudun arkasındaki bir bench'te, dips.|Ellerini omuz genişliğinde bench kenarına koy;Vücudunu kontrollü şekilde indir;Yukarı it|Omuz şikayeti varken fazla derine inmek;Omuzların öne yuvarlanması
+triceps-dip|Paralel barda üst gövde dik, dips.|Barlara yaslan, üst gövde dik;Üst kollar yaklaşık paralel olana kadar in;Yukarı it|Omuzların kulaklara doğru kalkması;Kontrolsüz iniş
+jm-press|Dar tutuş bench press ile yatarak triseps açmanın karışımı.|Barı dar kavra;Dirsekler önde, barı çenene doğru indir;Aç|Fazla ağırlık;Belirsiz bar yolu
+diamond-push-up|Ellerin birbirine yakın olduğu şınav.|Başparmaklar ve işaret parmakları göğsün altında üçgen oluştursun;Göğsünü ellerine doğru indir;Yukarı it|Kalçanın sarkması;Dirseklerin fazla dışa açılması
+band-curl|Direnç bandıyla biseps curl.|Bandın üzerine bas, uçlarını kavra;Omuzlarına doğru bük;Kontrollü şekilde geri bırak|Dirseklerin kayması;Bandın fazla gevşek olması
+band-triceps-extension|Direnç bandıyla baş üstünde triseps açma.|Bandı ayağının altına sabitle, uçlar başının arkasında;Kollarını yukarı aç;Kontrollü şekilde bük|Belin çukurlaşması;Dirseklerin açılması

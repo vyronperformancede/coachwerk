@@ -15,7 +15,7 @@ import { addExerciseAlternativeAction, archiveExerciseAction, deleteExerciseVide
 import { ExerciseVideoManager } from "@/components/training/exercise-video-manager";
 import { ExerciseAlternatives } from "@/components/training/exercise-alternatives";
 import { pageMetadata } from "@/lib/page-meta";
-import { exerciseName, exerciseSecondaryName } from "@/lib/exercise-name";
+import { exerciseName, exerciseSecondaryName, exerciseTexts } from "@/lib/exercise-name";
 
 export const generateMetadata = () => pageMetadata("exercise");
 
@@ -32,6 +32,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
   const isCustom = e.organization_id !== null;
   const slug = librarySlug(e);
   const muscleImage = muscleImageUrl(slug, locale);
+  const texts = exerciseTexts(e, locale);
   const canEdit = isCustom && permissions.has("exercises.manage") && sp.edit === "1";
 
   // Eigenes Video der Organisation (neuestes fertiges) und hinterlegte Alternativen (beide Richtungen)
@@ -91,7 +92,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
         {e.is_unilateral && <Badge>{t("training.unilateral")}</Badge>}
       </div>
       {(e.primary_muscle === "rehab_general" || e.primary_muscle === "mobility") && <Alert tone="info">{t("training.rehabNotice")}</Alert>}
-      {e.description && <p className="text-fg-2">{e.description}</p>}
+      {texts.description && <p className="text-fg-2">{texts.description}</p>}
       {muscleImage && (
         <Card><CardHeader title={t("training.muscleImageTitle")} /><CardBody className="space-y-3">
           {/* eslint-disable-next-line @next/next/no-img-element -- statisches, bereits optimiertes WebP */}
@@ -123,14 +124,14 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
         <ExerciseAlternatives exerciseId={e.id} items={alternatives} canEdit={canManage}
           search={searchExercisesAction} addAction={addExerciseAlternativeAction} removeAction={removeExerciseAlternativeAction} />
       </CardBody></Card>
-      {e.instructions.length > 0 && (
+      {texts.instructions.length > 0 && (
         <Card><CardHeader title={t("training.instructions")} /><CardBody>
-          <ol className="list-decimal space-y-1 pl-5 text-fg-2">{e.instructions.map((s, i) => <li key={i}>{s}</li>)}</ol>
+          <ol className="list-decimal space-y-1 pl-5 text-fg-2">{texts.instructions.map((s, i) => <li key={i}>{s}</li>)}</ol>
         </CardBody></Card>
       )}
-      {e.common_mistakes.length > 0 && (
+      {texts.mistakes.length > 0 && (
         <Card><CardHeader title={t("training.mistakes")} /><CardBody>
-          <ul className="list-disc space-y-1 pl-5 text-fg-2">{e.common_mistakes.map((s, i) => <li key={i}>{s}</li>)}</ul>
+          <ul className="list-disc space-y-1 pl-5 text-fg-2">{texts.mistakes.map((s, i) => <li key={i}>{s}</li>)}</ul>
         </CardBody></Card>
       )}
       {e.tags.length > 0 && <p className="text-sm text-fg-3">{t("training.tags")}: {e.tags.join(", ")}</p>}

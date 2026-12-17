@@ -1,0 +1,25 @@
+# Türkische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+plank|Tüm gövde kasları için statik tutma egzersizi.|Ön kollar omuzların altında;Vücut düz bir çizgi oluştursun, karın ve kalçayı sık;Pozisyonu koru ve sakin nefes al|Kalçanın aşağı sarkması;Kalçanın çok yukarıda olması
+side-plank|Yan karın kasları için yan tutma egzersizi.|Bir ön kol üzerinde yana destek al;Kalçanı kaldır, vücut tek çizgide;Pozisyonu koru|Kalçanın düşmesi;Omzun yukarı kalkması
+crunch|Üst gövdeyi kıvırarak yapılan klasik karın egzersizi.|Sırt üstü yat, ayaklar yerde;Üst gövdeni kıvır, kürek kemikleri yerden kalksın;Yavaşça geri in|Başından çekmek;Momentum kullanmak
+reverse-crunch|Sırt üstü yatarken leğeni göğse doğru kıvırma.|Sırt üstü yat, dizler 90 derece;Leğenini yerden kıvırarak kaldır;Kontrollü şekilde indir|Bacaklardan momentum almak;İnerken belin çukurlaşması
+hanging-leg-raise|Barda asılıyken düz bacakları kaldırma.|Bara asıl;Bacaklarını kontrollü kaldır ve leğenini kıvır;Yavaşça indir|Sallanmak;Sadece kalça fleksörlerini kullanmak
+hanging-knee-raise|Barda asılıyken dizleri kaldırma.|Bara asıl;Dizlerini göğsüne çek;Kontrollü şekilde indir|Sallanmak;Çok hızlı yapmak
+lying-leg-raise|Sırt üstü yatarken bacakları kaldırma.|Sırt üstü yat, eller kalçanın altında;Bacaklarını kaldır;Beli çukurlaştırmadan yavaşça indir|Belin çukurlaşması;Bacakları bırakmak
+cable-crunch|Üst kablo makarasında diz çökerek üst gövdeyi kıvırma.|Diz çök, halat başının yanında;Üst gövdeni kıvır;Kontrollü şekilde geri dön|Kıvırmak yerine kalçadan eğilmek;Kollarla çekmek
+ab-wheel-rollout|Diz çökme pozisyonundan karın tekerleğiyle ileri yuvarlanma.|Diz çök, eller tekerlekte;Beli çukurlaştırmadan ileri yuvarlan;Geri yuvarlan|Belin çukurlaşması;Çok ileri gitmek
+dead-bug|Sırt üstü yatarken çapraz kol ve bacak hareketleriyle koordinasyon odaklı gövde egzersizi.|Sırt üstü yat, kollar yukarıda ve dizler 90 derece;Karşı kol ve bacağı uzat;Geri dön ve taraf değiştir|Belin yerden kalkması;Çok hızlı yapmak
+bird-dog|Dört ayak pozisyonunda denge egzersizi.|Dört ayak pozisyonuna geç;Karşı kol ve bacağı uzat;Kısa tut ve değiştir|Leğenin yana devrilmesi;Belin çukurlaşması
+pallof-press|Kablo makinesinde anti-rotasyon egzersizi.|Kabloya yan dur, tutamak göğsünün önünde;Dönmeden kollarını ileri uzat;Geri getir|Üst gövdenin dönmesi;Çok ağır ağırlık
+russian-twist|Oturarak yapılan rotasyon egzersizi.|Otur, üst gövde hafif geride;Üst gövdeni sırayla iki yana döndür;Kontrolü koru|Kambur sırt;Sadece kolları hareket ettirmek
+mountain-climber|Şınav pozisyonunda dizleri sırayla çekerek yapılan dinamik egzersiz.|Şınav pozisyonu;Dizlerini sırayla göğsüne çek;Tempoyu koru|Kalçanın yukarıda olması;Omuzların ellerin gerisinde kalması
+hollow-hold|Sırt üstü yatarken kollar ve bacaklar havada tutma pozisyonu.|Sırt üstü yat, bel yerde;Kollarını ve bacaklarını kaldır;Pozisyonu koru|Belin yerden kalkması;Boynun gerilmesi
+bicycle-crunch|Çapraz rotasyonlu crunch.|Sırt üstü yat, eller şakaklarda;Dirseği karşı dize götür;Taraf değiştir|Başından çekmek;Çok hızlı yapmak
+v-up|Üst gövde ve bacakları aynı anda kaldırma.|Sırt üstü yat, kollar başın üstünde;Üst gövde ve bacakları V şeklinde kaldır;Kontrollü şekilde indir|Momentum kullanmak;Belin çukurlaşması
+toes-to-bar|Asılıyken ayakları bara kadar getirme.|Bara asıl;Ayaklarını bara kaldır;Kontrollü şekilde indir|Aşırı sallanmak;Tutuşu kaybetmek
+woodchopper|Kablo makinesinde çapraz rotasyon hareketi.|Kabloya yan dur, tutamak yukarıda;Gövdeni döndürerek çapraz aşağı çek;Kontrollü şekilde geri dön|Sadece kollarla çekmek;Sırtın yuvarlanması
+suitcase-carry|Yan gövde dengesi için tek taraflı ağırlıkla yürüme.|Ağırlık tek tarafta;Yana eğilmeden dik yürü;Taraf değiştir|Yana bükülmek;Omzun düşmesi
+stir-the-pot|Pilates topu üzerinde ön kol plankı ve dairesel hareketler.|Ön kollar topun üzerinde, vücut tek çizgide;Ön kollarınla küçük daireler çiz;Yön değiştir|Kalçanın sarkması;Çok büyük daireler
+copenhagen-plank|Adduktorlar için üst bacak bench üzerinde yan plank.|Yan yat, üst bacak bench üzerinde;Kalçanı kaldır;Pozisyonu koru|Kalçanın sarkması;Yeni başlayanlar için kaldıraç çok uzun
+sit-up|Sırt üstü pozisyondan tam doğrulma.|Sırt üstü yat, ayaklar yerde;Üst gövdeni oturma pozisyonuna kadar kaldır;Kontrollü şekilde geri in|Boyundan çekmek;Momentum kullanmak
+decline-crunch|Daha yüksek yoğunluk için decline bench üzerinde crunch.|Ayaklar sabitlenmiş;Üst gövdeni kıvır;Yavaşça geri in|Çok geriye gitmek;Momentum kullanmak

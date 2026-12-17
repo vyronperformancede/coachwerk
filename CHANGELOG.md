@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Übungsbeschreibungen auf Englisch und Türkisch (2026-12-17)
+
+### Geändert
+- Neue Spalten `exercises.description_en/_tr`, `instructions_en/_tr`, `common_mistakes_en/_tr` (Migration `20261217020000_exercise_texts_i18n.sql`, erzeugt per `node scripts/build-exercise-texts-i18n.mjs` aus `supabase/seed-data/exercises/{en,tr}/`; das Skript prüft gegen die deutsche Quelle, dass jede der 260 Übungen genau einmal mit gleich vielen Schritten und Fehlern übersetzt ist)
+- Übungsdetailseite zeigt Beschreibung, Ausführung und häufige Fehler über `exerciseTexts()` in der Oberflächensprache (Türkisch → Englisch → Deutsch); eigene Übungen bleiben, wie der Coach sie geschrieben hat
+
 ## [Unreleased] – Türkische Übungsnamen (2026-12-17)
 
 ### Geändert

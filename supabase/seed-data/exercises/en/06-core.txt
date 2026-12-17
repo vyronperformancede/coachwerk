@@ -1,0 +1,25 @@
+# Englische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+plank|Static hold for the entire core musculature.|Forearms under your shoulders;Body forms a straight line, brace abs and glutes;Hold and breathe calmly|Hips sagging;Hips too high
+side-plank|Side hold for the oblique abdominal muscles.|Support yourself sideways on one forearm;Lift your hips, body in line;Hold|Hips dropping;Shoulder shrugging up
+crunch|Classic ab exercise curling up the upper body.|Lie on your back, feet flat;Curl up your upper body until the shoulder blades leave the floor;Lower slowly|Pulling on your head;Using momentum
+reverse-crunch|Curling the pelvis towards the chest while lying on your back.|Lie on your back, knees at 90 degrees;Curl your pelvis off the floor;Lower under control|Momentum from the legs;Arching the back when lowering
+hanging-leg-raise|Raising straight legs while hanging from a bar.|Hang from the bar;Raise your legs under control and curl the pelvis;Lower slowly|Swinging;Only using the hip flexors
+hanging-knee-raise|Raising the knees while hanging from a bar.|Hang from the bar;Pull your knees to your chest;Lower under control|Swinging;Too fast
+lying-leg-raise|Raising the legs while lying on your back.|Lie on your back, hands under your glutes;Raise your legs;Lower slowly without arching your back|Arched lower back;Letting the legs drop
+cable-crunch|Curling the upper body while kneeling at a high cable pulley.|Kneel, rope next to your head;Curl your upper body;Return under control|Bending at the hips instead of curling;Pulling with the arms
+ab-wheel-rollout|Rolling out with the ab wheel from a kneeling position.|Kneel, hands on the wheel;Roll forward without arching your back;Roll back|Arched lower back;Rolling out too far
+dead-bug|Coordination core exercise on your back with opposite arm and leg movements.|Lie on your back, arms up and knees at 90 degrees;Extend the opposite arm and leg;Return and switch sides|Lower back lifting off;Too fast
+bird-dog|Stability exercise on all fours.|On all fours;Extend the opposite arm and leg;Hold briefly and switch|Pelvis tilting;Arched lower back
+pallof-press|Anti-rotation exercise at the cable.|Stand side-on to the cable, handle in front of your chest;Press your arms forward without rotating;Bring them back|Upper body rotating along;Weight too heavy
+russian-twist|Seated rotation exercise.|Sit with your upper body leaning back slightly;Rotate your upper body from side to side;Stay controlled|Rounded back;Only moving the arms
+mountain-climber|Dynamic exercise from the push-up position, alternating knee drives.|Push-up position;Drive your knees to your chest alternately;Keep the pace|Hips too high;Shoulders behind the hands
+hollow-hold|Hold on your back with arms and legs raised.|Lie on your back, lower back on the floor;Raise your arms and legs;Hold|Lower back lifting off;Tense neck
+bicycle-crunch|Crunch with opposite-side rotation.|Lie on your back, hands at your temples;Elbow to the opposite knee;Switch sides|Pulling on your head;Too fast
+v-up|Raising the upper body and legs at the same time.|Lie on your back, arms overhead;Raise upper body and legs into a V;Lower under control|Using momentum;Arched lower back
+toes-to-bar|Bringing the feet up to the bar while hanging.|Hang from the bar;Raise your feet to the bar;Lower under control|Excessive swinging;Losing your grip
+woodchopper|Diagonal rotation movement at the cable.|Stand side-on to the cable, handle high;Pull diagonally down while rotating your torso;Return under control|Only pulling with the arms;Back rounding
+suitcase-carry|Walking with a one-sided load for lateral core stability.|Weight on one side;Walk upright without leaning to the side;Switch sides|Bending to the side;Shoulder dropping
+stir-the-pot|Forearm plank on an exercise ball with circular movements.|Forearms on the ball, body in line;Make small circles with your forearms;Change direction|Hips sagging;Circles too big
+copenhagen-plank|Side plank with the top leg on a bench for the adductors.|Lie on your side, top leg on the bench;Lift your hips;Hold|Hips sagging;Lever too long for beginners
+sit-up|Full sit-up from lying on your back.|Lie on your back, feet flat;Raise your upper body all the way to sitting;Lower under control|Pulling on the neck;Using momentum
+decline-crunch|Crunch on the decline bench for higher intensity.|Feet secured;Curl your upper body;Lower slowly|Going back too far;Using momentum

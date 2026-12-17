@@ -1,0 +1,11 @@
+# Englische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+clamshell|General strengthening exercise for the lateral hip muscles while lying on your side.|Lie on your side, knees bent, band above the knees;Open the top knee, feet stay together;Close under control|Pelvis rolling backwards;Band too strong
+side-lying-leg-raise|Raising the top leg sideways while lying on your side.|Lie on your side, legs straight;Raise the top leg slightly back and up;Lower slowly|Pelvis tilting;Leg moving forward
+scapular-push-up|Moving the shoulder blades in the push-up position with straight arms.|Push-up position;Let your shoulder blades sink together;Push them apart|Bending the arms;Hips sagging
+chin-tuck|General posture exercise for the neck muscles.|Sit or stand upright;Push your chin straight back;Hold briefly and release|Tilting the head down;Too much force
+prone-y-t-w|Raising the arms in Y, T and W shapes while lying face down.|Lie face down, forehead on a towel;Raise your arms in a Y, T and W shape one after another;Lower under control|Overextending the neck;Using momentum
+heel-slide|Sliding the heel while lying on your back for general knee mobility.|Lie on your back, legs straight;Slide your heel towards your glutes;Straighten back out|Painful end positions;Pelvis lifting
+quad-set|Isometric contraction of the front thigh.|Sit or lie with the leg straight;Press the back of your knee into the surface;Hold for a few seconds|Holding your breath;Glutes tensing instead
+single-leg-balance|Balance training on one leg.|Stand on one leg, knee slightly bent;Hold the position;Switch sides|No support despite balance problems;Hips tilting
+wrist-mobility|Gentle wrist movements in all directions.|On all fours or standing;Circle your wrists and stretch them gently;Breathe calmly|Too much pressure;Ignoring pain
+diaphragmatic-breathing|Conscious belly breathing while lying on your back for relaxation.|Lie on your back, one hand on your belly;Breathe in through your nose, belly rises;Breathe out slowly|Shoulders rising;Breathing too fast
