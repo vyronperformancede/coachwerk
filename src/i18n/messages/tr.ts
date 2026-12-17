@@ -525,7 +525,7 @@ export const tr: Messages = {
     clockHint: "Antrenman süresi, “Başlat”a dokunduğunda veya ilk setini işaretlediğinde başlar.",
     finishConfirm: "Antrenman bitirilsin mi? İşaretlenmemiş setler sayılmaz.", pause: "Duraklat", resume: "Devam et", abandon: "Antrenmanı sil",
     abandonConfirm: "Bu antrenmandan vazgeçilsin mi?", skip: "Egzersizi atla", skipped: "Atlandı", addSet: "Set ekle",
-    removeSet: "Seti kaldır", removeExercise: "Egzersizi kaldır", removeExerciseConfirm: "“{name}” tüm setleriyle antrenmandan kaldırılsın mı?", removeExerciseYes: "Kaldır", openLocal: "Devam eden bir antrenmanın var: {title}", replace: "Egzersizi değiştir", addExercise: "Egzersiz ekle", set: "Set", warmup: "I",
+    removeSet: "Seti kaldır", removeExercise: "Egzersizi kaldır", removeExerciseConfirm: "“{name}” tüm setleriyle antrenmandan kaldırılsın mı?", removeExerciseYes: "Kaldır", exerciseInfo: "Egzersiz bilgisi", exerciseInfoLoading: "Yükleniyor …", exerciseInfoEmpty: "Bu egzersiz için henüz bir açıklama yok.", exerciseInfoError: "Açıklama şu anda yüklenemiyor. Bağlantını kontrol et ve tekrar dene.", openLocal: "Devam eden bir antrenmanın var: {title}", replace: "Egzersizi değiştir", addExercise: "Egzersiz ekle", set: "Set", warmup: "I",
     weight: "kg", reps: "Tekrar", rpe: "RPE", rir: "RIR", time: "Sn", distance: "m", done: "Tamam", target: "Hedef",
     previous: "Geçen sefer", pr: "Rekor", newPr: "Yeni rekor!", restTimer: "Dinlenme", restSkip: "Dinlenmeyi bitir", restAdd: "+15 sn",
     autoRest: "Otomatik dinlenme sayacı", duration: "Süre", volume: "Hacim", totalSets: "Setler", totalReps: "Tekrarlar",
@@ -3085,7 +3085,7 @@ export const tr: Messages = {
     featuresIntroSelf: "Koçsuz, sadece senin için: antrenman, beslenme ve ilerlemeyi tek uygulamada takip et. Basic kapsamında 7 gün ücretsiz.",
     featuresSelf: {
       passkey: { title: "Face ID ile giriş", text: "Bir kez ayarla, sonra şifresiz giriş yap: Face ID, parmak izi veya Windows Hello ile. Biyometrik veriler cihazında kalır." },
-      training: { title: "Antrenmanını takip et", text: "Dinlenme zamanlayıcısı, son performans, kişisel rekorlar ve her egzersiz için kas görselleriyle serbest antrenman – çevrimdışı da." },
+      training: { title: "Antrenmanını takip et", text: "Dinlenme zamanlayıcısı, son performans, kişisel rekorlar, her egzersiz için kas görselleri ve egzersiz bilgisiyle (uygulama, sık yapılan hatalar) serbest antrenman – çevrimdışı da." },
       trainingTools: { title: "Antrenman araçları", text: "EMOM, AMRAP ve Tabata için interval zamanlayıcı, halter için plaka hesaplayıcı ve alet doluysa „Egzersizi değiştir“." },
       running: { title: "Maratona kadar koşu", text: "5 km'den maratona koşu planı, tempo ve nabızlı koşular, Strava, Garmin veya saatinden harita, yükseklik profili ve kilometre splitleri ile GPX içe aktarma." },
       formCheck: { title: "Kamerayla yapay zekâ form kontrolü", text: "Telefonu yerleştir ve antrenman yap: Uygulama tekrarlarını sayar, sesli söyler ve teknik ipuçları verir; örneğin dizlerin içe düştüğünde veya kalçan düştüğünde. Kamera görüntüsü cihazında kalır." },

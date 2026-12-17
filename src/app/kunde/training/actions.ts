@@ -9,7 +9,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { z } from "zod";
 import { loadExerciseVideos, type ExerciseVideo } from "@/server/exercise-videos";
 import { getLocale } from "@/i18n/server";
-import { exerciseName } from "@/lib/exercise-name";
+import { exerciseName, exerciseTexts } from "@/lib/exercise-name";
 
 export type SyncResult = { ok: true; syncedAt: number } | { ok: false; error: string };
 
@@ -100,4 +100,19 @@ export async function exerciseSwapSuggestionsAction(exerciseId: string): Promise
     .slice(0, 8).map(hit);
   const videos = await loadExerciseVideos(supabase, [...coach, ...similar].map((e) => e.id));
   return { coach, similar, videos };
+}
+
+export type ExerciseInfo = { description: string | null; instructions: string[]; mistakes: string[]; rehab: boolean };
+
+/** Beschreibung, Ausführung und häufige Fehler einer Übung in der Sprache der Oberfläche (Info-Knopf im Training). */
+export async function exerciseInfoAction(exerciseId: string): Promise<ExerciseInfo | null> {
+  const { membership } = await requireClient();
+  if (!z.string().uuid().safeParse(exerciseId).success) return null;
+  const [supabase, locale] = await Promise.all([createClient(), getLocale()]);
+  const { data: ex } = await supabase.from("exercises")
+    .select("primary_muscle, description, description_en, description_tr, instructions, instructions_en, instructions_tr, common_mistakes, common_mistakes_en, common_mistakes_tr")
+    .eq("id", exerciseId).or(`organization_id.is.null,organization_id.eq.${membership.organizationId}`).maybeSingle();
+  if (!ex) return null;
+  const texts = exerciseTexts(ex, locale);
+  return { ...texts, rehab: ex.primary_muscle === "rehab_general" || ex.primary_muscle === "mobility" };
 }

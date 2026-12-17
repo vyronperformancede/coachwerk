@@ -115,6 +115,7 @@ export const helpDe: HelpTexts = {
       ],
       tips: [
         "Bei jeder Übung zeigt ein Bild, welche Muskeln arbeiten.",
+        "Tippe bei einer Übung auf das „i“, dann siehst du Beschreibung, Ausführung und häufige Fehler in deiner Sprache.",
         "Du kannst ein Training pausieren und später fortsetzen.",
         "Übung aus Versehen hinzugefügt? Tippe bei der Übung auf den Mülleimer oben rechts.",
         "Verlässt du ein laufendes Training, holst du es unter „Training“ mit „Training fortsetzen“ zurück.",

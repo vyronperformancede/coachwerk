@@ -521,7 +521,7 @@ export const en: Messages = {
     clockHint: "The workout clock starts when you tap “Start” or tick off your first set.",
     finishConfirm: "Finish workout? Unchecked sets will not count.", pause: "Pause", resume: "Resume", abandon: "Discard",
     abandonConfirm: "Discard this workout?", skip: "Skip exercise", skipped: "Skipped", addSet: "Add set",
-    removeSet: "Remove set", removeExercise: "Remove exercise", removeExerciseConfirm: "Remove “{name}” and all its sets from the workout?", removeExerciseYes: "Remove", openLocal: "You have a workout in progress: {title}", replace: "Replace exercise", addExercise: "Add exercise", set: "Set", warmup: "W",
+    removeSet: "Remove set", removeExercise: "Remove exercise", removeExerciseConfirm: "Remove “{name}” and all its sets from the workout?", removeExerciseYes: "Remove", exerciseInfo: "Exercise info", exerciseInfoLoading: "Loading …", exerciseInfoEmpty: "There is no description for this exercise yet.", exerciseInfoError: "The description can’t be loaded right now. Check your connection and try again.", openLocal: "You have a workout in progress: {title}", replace: "Replace exercise", addExercise: "Add exercise", set: "Set", warmup: "W",
     weight: "kg", reps: "Reps", rpe: "RPE", rir: "RIR", time: "Sec", distance: "m", done: "Done", target: "Target",
     previous: "Last time", pr: "Record", newPr: "New record!", restTimer: "Rest", restSkip: "End rest", restAdd: "+15 s",
     autoRest: "Automatic rest timer", duration: "Duration", volume: "Volume", totalSets: "Sets", totalReps: "Reps",
@@ -3081,7 +3081,7 @@ export const en: Messages = {
     featuresIntroSelf: "Just for you, without a coach: track training, nutrition and progress in one app. 7 days free with the Basic scope.",
     featuresSelf: {
       passkey: { title: "Sign in with Face ID", text: "Set it up once, then sign in without a password: with Face ID, fingerprint or Windows Hello. Biometrics stay on your device." },
-      training: { title: "Track your workouts", text: "Free workouts with rest timer, last performance, personal records and muscle images for every exercise – even offline." },
+      training: { title: "Track your workouts", text: "Free workouts with rest timer, last performance, personal records, muscle images and exercise info (steps, common mistakes) for every exercise – even offline." },
       trainingTools: { title: "Training tools", text: "Interval timer for EMOM, AMRAP and Tabata, plate calculator for the barbell and “Swap exercise” when a machine is taken." },
       running: { title: "Running up to the marathon", text: "Running plan from 5K to marathon, runs with pace and heart rate, GPX import from Strava, Garmin or your watch with map, elevation profile and kilometre splits." },
       formCheck: { title: "AI form check via camera", text: "Prop up your phone and train: the app counts your reps, calls them out and gives technique cues, for example when your knees cave in or your hips sag. The camera image stays on your device." },

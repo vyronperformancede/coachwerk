@@ -6,6 +6,7 @@
 //   DEMO_PASSWORD=… node scripts/help/shots.mjs            Screenshots (public/hilfe/<sprache>/<slug>.webp) + PDFs
 //   DEMO_PASSWORD=… node scripts/help/shots.mjs --pdf      nur PDFs (assets/help-pdf/<bereich>-<sprache>.pdf)
 //   … --only=<slug,slug>                                   nur bestimmte Screenshots
+//   … --locales=<de,en,tr>                                 nur bestimmte Sprachen
 //
 // Die Artikel und ihre Screenshot-Seiten stehen in src/content/help/registry.ts.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -27,6 +28,7 @@ import { seedLeadQuiz } from "./lead-quiz-demo.mjs";
 import { clearSubstitutions, seedSubstitution } from "./substitution-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
+import { localizeDemoTraining } from "./training-demo.mjs";
 import { seedRecovery } from "./recovery-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
 import { localizeSocialPost, seedSocialPost } from "./social-post-demo.mjs";
@@ -42,7 +44,7 @@ const DEMO_PASSWORD = process.env.DEMO_PASSWORD;
 if (!DEMO_PASSWORD) { console.error("DEMO_PASSWORD (Ausgabe von pnpm demo:seed) fehlt."); process.exit(1); }
 const pdfOnly = process.argv.includes("--pdf");
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
-const LOCALES = ["de", "en", "tr"];
+const LOCALES = process.argv.find((a) => a.startsWith("--locales="))?.slice(10).split(",") ?? ["de", "en", "tr"];
 
 // Registry ohne TypeScript-Build lesen: Einträge per Regex aus der Quelldatei
 const src = readFileSync("src/content/help/registry.ts", "utf8");
@@ -172,6 +174,7 @@ if (!pdfOnly) {
       await seedLeadQuiz(admin, { org: demoOrg, locale });
       await localizeChallenges(admin, locale);
       await localizeCycle(admin, locale);
+      await localizeDemoTraining(admin, { demoOrg, selfEmail: cfg.self.email }, locale);
       await localizeShopping(admin, { org: demoOrg, clientId: lena.id, locale });
       await localizeSocialPost(admin, { org: demoOrg, locale });
       // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
