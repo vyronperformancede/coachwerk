@@ -103,7 +103,7 @@ export const helpEn: HelpTexts = {
       summary: "How to record your workout set by set.",
       steps: [
         "Tap “Training” at the bottom.",
-        "Tap “Free workout”, or “Start workout” if you have a plan.",
+        "Tap “Free workout”, or “Start workout” if you have a plan. In a free workout the clock only starts when you tap “Start” or tick off your first set.",
         "Use “Add exercise” to add your exercises. Tap an exercise and the window closes. “In workout” shows what is already there.",
         "Enter weight and reps and tick the set. The rest timer starts after that.",
         "Under “Last time” you see what you did the last time.",

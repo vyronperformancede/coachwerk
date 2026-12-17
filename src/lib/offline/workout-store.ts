@@ -51,7 +51,8 @@ export async function pendingSessions(): Promise<TrackerState[]> {
   if (!available()) return [];
   try {
     const all = await tx<TrackerState[]>("readonly", (s) => s.getAll());
-    return all.filter((x) => x.syncedAt === null || x.updatedAt > x.syncedAt);
+    // Noch nicht gestartetes freies Training bleibt bis zum Start nur auf dem Gerät
+    return all.filter((x) => !x.not_started && (x.syncedAt === null || x.updatedAt > x.syncedAt));
   } catch { return []; }
 }
 
@@ -65,4 +66,13 @@ export async function latestOpenLocalSession(): Promise<TrackerState | undefined
       .filter((x) => (x.status === "in_progress" || x.status === "paused") && Date.parse(x.started_at) >= cutoff)
       .sort((a, b) => Date.parse(b.started_at) - Date.parse(a.started_at))[0];
   } catch { return undefined; }
+}
+
+/** Leere, nie gestartete freie Trainings entfernen (z. B. nur geöffnet und wieder verlassen). */
+export async function deleteEmptyUnstartedSessions(): Promise<void> {
+  if (!available()) return;
+  try {
+    const all = await tx<TrackerState[]>("readonly", (s) => s.getAll());
+    for (const x of all) if (x.not_started && x.exercises.length === 0) await deleteLocalSession(x.id);
+  } catch { /* ignorieren */ }
 }

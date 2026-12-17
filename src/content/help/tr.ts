@@ -103,7 +103,7 @@ export const helpTr: HelpTexts = {
       summary: "Antrenmanını set set nasıl kaydedersin.",
       steps: [
         "Alttaki „Antrenman“a dokun.",
-        "„Serbest antrenman“a ya da planın varsa „Antrenmanı başlat“a dokun.",
+        "„Serbest antrenman“a ya da planın varsa „Antrenmanı başlat“a dokun. Serbest antrenmanda süre, „Başlat“a dokunduğunda veya ilk setini işaretlediğinde başlar.",
         "„Egzersiz ekle“ ile egzersizlerini ekle. Bir egzersize dokun, pencere kapanır. „Antrenmanda“ zaten ekli olanları gösterir.",
         "Ağırlığı ve tekrarı gir, seti işaretle. Ardından dinlenme sayacı başlar.",
         "„Geçen sefer“ altında son seferde ne yaptığını görürsün.",
