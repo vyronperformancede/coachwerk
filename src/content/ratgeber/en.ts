@@ -1,4 +1,6 @@
 import type { GuideTexts } from "./types";
+import { guideEnMore } from "./more-en";
+import { guideEnMore2 } from "./more2-en";
 
 export const guideEn: GuideTexts = {
   "online-coaching-starten": {
@@ -213,4 +215,6 @@ export const guideEn: GuideTexts = {
       { q: "What if a client doesn't send a check-in?", a: "Send a friendly reminder and ask why. Often there was a difficult week behind it, and that is exactly when contact matters most." },
     ],
   },
+  ...guideEnMore,
+  ...guideEnMore2,
 };

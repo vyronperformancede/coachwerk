@@ -3105,7 +3105,7 @@ export const de = {
   site: {
     nav: { main: "Hauptnavigation", guides: "Ratgeber", product: "Produkt", company: "Unternehmen", features: "Funktionen", pricing: "Preise", faq: "FAQ", help: "Hilfe", about: "Über uns", contact: "Kontakt", changelog: "Neuerungen", status: "Systemstatus", audiences: "Für wen", menu: "Menü", cancel: "Verträge kündigen", withdrawal: "Widerruf", language: "Sprache wählen" },
     meta: {
-      home: { title: "Coaching-Software und Fitness-Coach-App", description: "Coaching-Software mit Kunden-App: Trainings- und Ernährungspläne, Check-ins, Fortschritt und Nachrichten an einem Ort. 7 Tage kostenlos testen." },
+      home: { title: "Coaching-Software und Fitness-Coach-App", description: "Coaching-Plattform für Fitness- und Ernährungscoaches: Trainings- und Ernährungspläne, Check-ins und Kunden-App an einem Ort. 7 Tage kostenlos testen." },
       features: { title: "Funktionen der Coaching-Software", description: "CRM, Trainingspläne, Workout-Tracker, Ernährung, Check-ins, Fortschritt, Nachrichten, Kalender und Verträge: alle Module im Überblick." },
       onlineCoaches: { title: "Coaching-Software für Online-Coaches", description: "Coaching-Software für Online-Coaches: Check-ins, Trainings- und Ernährungspläne, Fortschrittsfotos und Nachrichten in einer App. 7 Tage kostenlos testen." },
       personalTrainers: { title: "Software für Personal Trainer", description: "Software für Personal Trainer: Online-Terminbuchung, Trainingspläne, Workout-Tracker, Pakete und Verträge in einer App. 7 Tage kostenlos testen." },
@@ -3144,6 +3144,7 @@ export const de = {
         },
         startSelf: "Für mich starten",
       },
+      guidesTitle: "Ratgeber für Coaches und Selbst-Tracker", guidesText: "Praxiswissen zu Online-Coaching, Training und Ernährung: verständlich erklärt, mit Rechenbeispielen und ohne Heilversprechen.", allGuides: "Alle Ratgeber lesen",
       audiencesTitle: "Für dein Coaching-Modell",
       howTitle: "So startest du",
       steps: {

@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
+import { guideText, type GuideSlug } from "@/content/ratgeber";
+
+/** Ratgeber-Auswahl auf der Startseite (interne Links für Google und Besucher) */
+const HOME_GUIDES: GuideSlug[] = ["fitness-coaching-plattform", "kunden-gewinnen-online-coaching", "trainingsplan-erstellen"];
 import { AudioLines, Palmtree, ChefHat, ArrowRight, CalendarHeart, HeartPulse, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Trophy, Users, CircleHelp, Radar, Palette, Sparkles, GalleryHorizontalEnd, ListChecks, TrendingUp, CalendarClock } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
@@ -228,6 +232,24 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           <h2 className="text-2xl font-semibold tracking-tight">{t("calculators.hub.title")}</h2>
           <p className="mt-2 max-w-2xl text-fg-2">{t("calculators.hub.intro")}</p>
           <div className="mt-8"><CalculatorCards /></div>
+        </div>
+      </section>
+      <section className="border-t border-line py-16" data-testid="home-guides">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-2xl font-semibold tracking-tight">{t("site.home.guidesTitle")}</h2>
+          <p className="mt-2 max-w-2xl text-fg-2">{t("site.home.guidesText")}</p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {HOME_GUIDES.map((slug) => {
+              const g = guideText(locale, slug);
+              return (
+                <li key={slug} className="relative rounded-[var(--radius-card)] border border-line bg-surface p-5 transition-colors hover:border-gold/50">
+                  <h3 className="font-semibold"><Link href={`/ratgeber/${slug}`} className="after:absolute after:inset-0">{g.title}</Link></h3>
+                  <p className="mt-2 text-sm text-fg-2">{g.description}</p>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href="/ratgeber" className="mt-6 inline-flex items-center gap-1 text-sm text-gold underline underline-offset-2">{t("site.home.allGuides")} <ArrowRight className="size-4" aria-hidden /></Link>
         </div>
       </section>
       <section className="border-t border-line bg-bg-2 py-16">

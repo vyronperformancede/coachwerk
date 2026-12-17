@@ -8,7 +8,18 @@
 - Übungssuche (Bibliothek, Planeditor, Kunden-Tracker, globale Suche) findet auch türkische Namen; Sortierung auf Türkisch nach `name_tr`; eigene Übungen mit optionalem Feld „Türkischer Name“
 - Vorlagen-Vorschau nutzt `exerciseName()` (zeigte auf Türkisch Deutsch)
 - Jahresrückblick (Lieblingsübung) und Kundenbericht (Top-Übungen, Rekorde) übersetzen gespeicherte Übungsnamen über `translateSnapshotNames()` (`src/server/exercise-names.ts`); vorher immer Deutsch
-- Funktionsvideos: `scripts/videos/record.mjs` setzt Trainings-Demotexte (Planname, Woche, Tage, Einheiten) in die Sprache des Clips; 13 Clips mit Übungen in en und tr neu aufgenommen (vorher deutsche Übungsnamen)
+- Funktionsvideos: `scripts/videos/record.mjs` setzt Trainings-Demotexte (Planname, Woche, Tage, Einheiten) in die Sprache des Clips; 13 Clips mit Übungen in en und tr neu aufgenommen (vorher deutsche Übungsnamen); Demo-Zirkeltrainings (`scripts/help/circuit-demo.mjs`) speichern den Übungsnamen statt des Slugs
+
+## [Unreleased] – Acht weitere Ratgeber (2026-12-17)
+
+### Neu
+- Ratgeber (de/en/tr): Personal Trainer und Online-Coaching, Ernährungscoaching online, Abnehmen ohne Muskelverlust, Muskelaufbau für Anfänger, Fortschritt messen, Kunden motivieren, Datenschutz im Fitness-Coaching (DSGVO-Checkliste, keine Rechtsberatung), Gewohnheiten aufbauen; untereinander und mit Rechnern verlinkt
+
+## [Unreleased] – Fünf neue Ratgeber (2026-12-17)
+
+### Neu
+- Ratgeber: Fitness-Coaching-Plattform, Kunden gewinnen als Online-Coach, Preise im Online-Coaching kalkulieren, Makros berechnen, Trainingsplan erstellen (de/en/tr), automatisch in der Sitemap
+- Startseite: Abschnitt mit drei Ratgebern; Beschreibung der Startseite für Google nennt jetzt „Coaching-Plattform für Fitness- und Ernährungscoaches“
 
 ## [Unreleased] – Check-in per Sprache (2026-12-17)
 

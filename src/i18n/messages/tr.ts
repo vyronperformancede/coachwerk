@@ -2661,7 +2661,7 @@ export const tr: Messages = {
   site: {
     nav: { main: "Ana gezinme", guides: "Rehberler", product: "Ürün", company: "Şirket", features: "Özellikler", pricing: "Fiyatlar", faq: "SSS", help: "Yardım", about: "Hakkımızda", contact: "İletişim", changelog: "Yenilikler", status: "Sistem durumu", audiences: "Kimler için", menu: "Menü", cancel: "Sözleşmeleri feshet", withdrawal: "Cayma hakkı", language: "Dil seç" },
     meta: {
-      home: { title: "Koçluk yazılımı ve fitness koçu uygulaması", description: "Danışan uygulamalı koçluk yazılımı: antrenman ve beslenme planları, check-in'ler, ilerleme ve mesajlar tek yerde. 7 gün ücretsiz dene." },
+      home: { title: "Koçluk yazılımı ve fitness koçu uygulaması", description: "Fitness ve beslenme koçları için koçluk platformu: danışan uygulaması, antrenman ve beslenme planları, check-in'ler ve ilerleme tek yerde. 7 gün ücretsiz dene." },
       features: { title: "Koçluk yazılımının özellikleri", description: "CRM, antrenman planları, antrenman takibi, beslenme, check-in'ler, ilerleme, mesajlaşma, takvim ve sözleşmeler: tüm modüller bir bakışta." },
       onlineCoaches: { title: "Online koçlar için koçluk yazılımı", description: "Online koçlar için koçluk yazılımı: check-in'ler, antrenman ve beslenme planları, ilerleme fotoğrafları ve mesajlar tek uygulamada. 7 gün ücretsiz dene." },
       personalTrainers: { title: "Kişisel antrenörler için yazılım", description: "Kişisel antrenörler için yazılım: online randevu, antrenman planları, antrenman takibi, paketler ve sözleşmeler tek uygulamada. 7 gün ücretsiz dene." },
@@ -2700,6 +2700,7 @@ export const tr: Messages = {
         },
         startSelf: "Kendim için başla",
       },
+      guidesTitle: "Koçlar ve kendi takibini yapanlar için rehberler", guidesText: "Online koçluk, antrenman ve beslenme hakkında pratik bilgiler: anlaşılır şekilde, hesaplama örnekleriyle ve sağlık vaadi olmadan.", allGuides: "Tüm rehberleri oku",
       audiencesTitle: "Koçluk modeline göre",
       howTitle: "Nasıl başlanır",
       steps: {
