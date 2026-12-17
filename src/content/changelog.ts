@@ -14,6 +14,9 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Freies Training: Zeit startet erst, wenn du loslegst", items: [
+    "Beim Öffnen von „Freies Training“ läuft die Trainingszeit noch nicht. Sie startet mit „Start“ oder automatisch, sobald du den ersten Satz abhakst. So zählt die Zeit fürs Übungen-Aussuchen nicht mit.",
+  ] },
   { date: "2026-12-17", title: "Übungsbeschreibungen auf Englisch und Türkisch", items: [
     "Beschreibung, Ausführungsschritte und häufige Fehler aller 260 Übungen der Bibliothek gibt es jetzt auch auf Englisch und Türkisch. Die App zeigt automatisch die Fassung in deiner Sprache.",
   ] },
@@ -236,6 +239,9 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Free workout: the clock starts when you do", items: [
+    "Opening “Free workout” no longer starts the workout clock. It starts when you tap “Start” or automatically when you tick off your first set, so picking exercises does not count.",
+  ] },
   { date: "2026-12-17", title: "Exercise descriptions in English and Turkish", items: [
     "Description, steps and common mistakes for all 260 library exercises are now also available in English and Turkish. The app automatically shows the version in your language.",
   ] },
@@ -458,6 +464,9 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Serbest antrenman: süre sen başladığında başlar", items: [
+    "„Serbest antrenman“ı açmak artık süreyi başlatmıyor. Süre „Başlat“a dokunduğunda ya da ilk setini işaretlediğinde otomatik başlar; egzersiz seçerken geçen zaman sayılmaz.",
+  ] },
   { date: "2026-12-17", title: "Egzersiz açıklamaları İngilizce ve Türkçe", items: [
     "Kütüphanedeki 260 egzersizin tamamının açıklaması, uygulama adımları ve sık yapılan hataları artık İngilizce ve Türkçe de mevcut. Uygulama senin dilindeki sürümü otomatik olarak gösterir.",
   ] },

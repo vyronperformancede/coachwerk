@@ -517,6 +517,8 @@ export const en: Messages = {
     title: "Training", today: "Today's workout", noPlan: "Your coach has not released a training plan yet.", noPlanSelf: "You don't have a fixed plan yet. Just start a free workout.",
     restDay: "Today is a rest day.", upcoming: "This week", start: "Start workout", continue: "Continue workout",
     freeWorkout: "Free workout", finish: "Finish workout",
+    startClock: "Start",
+    clockHint: "The workout clock starts when you tap “Start” or tick off your first set.",
     finishConfirm: "Finish workout? Unchecked sets will not count.", pause: "Pause", resume: "Resume", abandon: "Discard",
     abandonConfirm: "Discard this workout?", skip: "Skip exercise", skipped: "Skipped", addSet: "Add set",
     removeSet: "Remove set", removeExercise: "Remove exercise", removeExerciseConfirm: "Remove “{name}” and all its sets from the workout?", removeExerciseYes: "Remove", openLocal: "You have a workout in progress: {title}", replace: "Replace exercise", addExercise: "Add exercise", set: "Set", warmup: "W",
