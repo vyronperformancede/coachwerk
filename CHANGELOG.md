@@ -10,6 +10,14 @@
 - Schranken: API-Schlüssel, Schalter `module.ai_voice_checkin` (AUS), Tariffunktion `ai_voice_checkin` (in keinem Tarif), kein Testzeitraum, Aktivierung der Organisation, Einwilligung `ai_voice_checkin`, KI-Kontingent (`voice_checkin`), 5 Anfragen je 10 Minuten; Migration `20261217004200_voice_checkin.sql`
 - Startseite, /funktionen (Check-ins + Video), Neuerungen nur nach Freischaltung (`voice_checkin_advertised`); /preise über die Tariffunktion; Hilfe-Artikel „Check-in per Sprache“ (+ PDFs); Datenschutz §6g/§12 und AVV §1/§6/§7/§8 in de/en/tr; Funktionsvideo coach-voiceCheckin de/en/tr
 
+
+## [Unreleased] – E-Mail-Adressen auf a-i-1.de (2026-12-17)
+
+### Geändert
+- Neue Postfächer zentral in `src/config/legal.ts` (`supportEmail`, `billingEmail`, `partnerEmail`, Helfer `contactEmails`): support@, rechnung@, partner@a-i-1.de
+- Kontaktseite: Kasten „Direkt per E-Mail“ (Support, Rechnungen, Kooperationen, Datenschutz); Hilfe-Center: Support-Adresse; Abo-Seiten (Coach und Selbst-Tracker) und Hilfe-Artikel „Tarif wählen und Abo verwalten“: rechnung@ für Fragen zu Rechnungen; Impressum de/en/tr mit den drei Adressen
+- Plattform-Mails (Testphase, Empfehlungen, Bestellung) mit Reply-To support@a-i-1.de; Coach-Mails weiterhin ohne Reply-To
+- `.env.example`: Absender `no-reply@a-i-1.de` (Umstellung von SMTP in Vercel und Supabase Auth erfolgt in den Einstellungen, nicht im Code)
 ## [Unreleased] – Erholungsampel aus Wearable-Daten (2026-12-17)
 
 ### Neu

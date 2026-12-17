@@ -34,6 +34,12 @@ export const legalOperator = {
   contentResponsible: "Vahdet Özel, Leinsamenweg 114, 50933 Köln",
   /** E-Mail für Datenschutzanfragen (leer = allgemeine E-Mail) */
   privacyEmail: "datenschutz@a-i-1.de",
+  /** Support-Postfach für Hilfe zu App und Konto (optional) */
+  supportEmail: "support@a-i-1.de",
+  /** Postfach für Abo-Rechnungen und Zahlungsfragen (optional) */
+  billingEmail: "rechnung@a-i-1.de",
+  /** Postfach für Kooperationen, Influencer und Presse (optional) */
+  partnerEmail: "partner@a-i-1.de",
   /** Datenschutzbeauftragte(r) mit Kontakt (optional) */
   dataProtectionOfficer: "",
   /** Zuständige Datenschutz-Aufsichtsbehörde (Bundesland des Sitzes) */
@@ -42,11 +48,20 @@ export const legalOperator = {
   jurisdiction: "",
 } as const;
 
+/** Öffentliche Postfächer für App, Hilfe-Center und Kontaktseite (leer = allgemeine E-Mail) */
+export const contactEmails = {
+  general: legalOperator.email,
+  support: legalOperator.supportEmail || legalOperator.email,
+  billing: legalOperator.billingEmail || legalOperator.email,
+  partner: legalOperator.partnerEmail || legalOperator.email,
+  privacy: legalOperator.privacyEmail || legalOperator.email,
+} as const;
+
 /** Stand der aktivierten Rechtstexte (wird in den Texten angezeigt) */
 export const legalEffectiveDate = "17.12.2026";
 
 const required = ["name", "street", "postalCode", "city", "email", "phone", "contentResponsible", "supervisoryAuthority"] as const;
-const optional = ["representative", "register", "vatId", "dataProtectionOfficer"] as const;
+const optional = ["representative", "register", "vatId", "dataProtectionOfficer", "supportEmail", "billingEmail", "partnerEmail"] as const;
 
 export type LegalKey = keyof typeof legalOperator;
 

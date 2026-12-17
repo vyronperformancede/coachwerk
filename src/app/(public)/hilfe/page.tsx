@@ -6,6 +6,7 @@ import { HelpSearch } from "@/components/help/help-search";
 import { areaText, articlesOf, helpAreas, searchIndex, type HelpArea } from "@/content/help";
 import { canSeeAdminHelp } from "@/server/help";
 import { siteMetadata } from "@/lib/site-meta";
+import { contactEmails } from "@/config/legal";
 
 export const generateMetadata = () => siteMetadata("help", "/hilfe");
 
@@ -45,6 +46,7 @@ export default async function HelpPage() {
         </div>
         <p className="mt-10 text-sm text-fg-2">
           {t("site.help.moreHelp")} <Link href="/faq" className="text-gold underline underline-offset-2">{t("site.nav.faq")}</Link> · <Link href="/kontakt" className="text-gold underline underline-offset-2">{t("site.help.contactUs")}</Link>
+          {" · "}{t("site.help.orMail")} <a href={`mailto:${contactEmails.support}`} className="text-gold underline underline-offset-2">{contactEmails.support}</a>
         </p>
       </section>
     </>
