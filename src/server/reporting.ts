@@ -1,5 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { getLocale } from "@/i18n/server";
+import { translateSnapshotNames } from "@/server/exercise-names";
 import { loadOrgTz } from "@/server/calendar";
 import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
@@ -50,7 +52,15 @@ export async function loadOrgReport(orgId: string, from: string, to: string): Pr
 export async function loadClientReport(clientId: string, from: string, to: string): Promise<ClientReportData | null> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("client_report", { p_client: clientId, p_from: from, p_to: to });
-  return error ? null : (data as unknown as ClientReportData);
+  if (error) return null;
+  const report = data as unknown as ClientReportData;
+  // Übungsnamen sind Schnappschüsse aus den Sätzen: in die Sprache der Oberfläche übersetzen
+  if (report?.training) {
+    const tr = report.training;
+    const name = await translateSnapshotNames([...tr.topExercises.map((e) => e.name), ...tr.records.map((r) => r.name)], await getLocale());
+    report.training = { ...tr, topExercises: tr.topExercises.map((e) => ({ ...e, name: name(e.name) })), records: tr.records.map((r) => ({ ...r, name: name(r.name), nameEn: null })) };
+  }
+  return report;
 }
 
 /** Zeitraum für Kundenberichte: Woche, 30 Tage, gesamtes Coaching oder individuell. */

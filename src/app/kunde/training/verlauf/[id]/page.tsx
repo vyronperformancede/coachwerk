@@ -23,7 +23,7 @@ export default async function SessionDetailPage({ params }: PageProps<"/kunde/tr
   const supabase = await createClient();
   const { data: s } = await supabase.from("workout_sessions").select("*").eq("id", id).eq("client_id", clientId).maybeSingle();
   if (!s) notFound();
-  const { data: sets } = await supabase.from("workout_sets").select("*, exercises(name_de, name_en)").eq("session_id", id).order("exercise_order").order("set_index");
+  const { data: sets } = await supabase.from("workout_sets").select("*, exercises(name_de, name_en, name_tr)").eq("session_id", id).order("exercise_order").order("set_index");
   const groups = new Map<number, { name: string; sets: NonNullable<typeof sets> }>();
   for (const row of sets ?? []) {
     const g = groups.get(row.exercise_order) ?? { name: snapshotExerciseName(row.exercise_name, row.exercises, locale), sets: [] };

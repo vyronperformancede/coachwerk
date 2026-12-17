@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Übungsnamen auf Türkisch", items: [
+    "Auf Türkisch zeigt die App jetzt türkische Übungsnamen (z. B. „Barfiks“, „Şınav“, „Halter ile Squat“), wie auf den Muskelbildern. Gängige Studiobegriffe bleiben, wie sie sind.",
+    "Die Übungssuche findet Übungen auf Deutsch, Englisch und Türkisch. Eigene Übungen können zusätzlich einen türkischen Namen bekommen.",
+    "Lieblingsübung im Jahresrückblick und Top-Übungen im Kundenbericht erscheinen jetzt in deiner Sprache.",
+  ] },
   { date: "2026-12-17", title: "13 neue Ratgeber", items: [
     "Acht weitere Ratgeber: hybrides Coaching für Personal Trainer, Ernährungscoaching online, Abnehmen ohne Muskelverlust, Muskelaufbau für Anfänger, Fortschritt messen, Kunden motivieren, Datenschutz im Coaching und Gewohnheiten aufbauen.",
     "Neue Ratgeber zu Coaching-Plattformen, Kundengewinnung, Preisen im Online-Coaching, Makros und Trainingsplänen, auf Deutsch, Englisch und Türkisch.",
@@ -228,6 +233,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Exercise names in Turkish", items: [
+    "In Turkish, the app now shows Turkish exercise names (e.g. “Barfiks”, “Şınav”, “Halter ile Squat”), just like the muscle images. Common gym terms stay as they are.",
+    "Exercise search finds exercises in German, English and Turkish. Your own exercises can also get a Turkish name.",
+    "The favourite exercise in the year in review and the top exercises in client reports now appear in your language.",
+  ] },
   { date: "2026-12-17", title: "13 new guides", items: [
     "Eight more guides: hybrid coaching for personal trainers, nutrition coaching online, losing weight without losing muscle, building muscle for beginners, measuring progress, motivating clients, data protection in coaching and building habits.",
     "New guides on coaching platforms, getting clients, pricing online coaching, macros and training plans, in German, English and Turkish.",
@@ -442,6 +452,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Türkçe egzersiz adları", items: [
+    "Uygulama Türkçede artık kas görsellerindeki gibi Türkçe egzersiz adlarını gösteriyor (ör. „Barfiks“, „Şınav“, „Halter ile Squat“). Salonlarda yaygın terimler olduğu gibi kalıyor.",
+    "Egzersiz araması Almanca, İngilizce ve Türkçe adlarla bulur. Kendi egzersizlerine de Türkçe bir ad verebilirsin.",
+    "Yıllık özetteki favori egzersiz ve danışan raporundaki en çok yapılan egzersizler artık senin dilinde görünüyor.",
+  ] },
   { date: "2026-12-17", title: "13 yeni rehber", items: [
     "Sekiz rehber daha: kişisel antrenörler için hibrit koçluk, online beslenme koçluğu, kas kaybetmeden kilo vermek, yeni başlayanlar için kas gelişimi, ilerlemeyi ölçmek, danışanları motive etmek, koçlukta veri koruma ve alışkanlık edinmek.",
     "Koçluk platformları, danışan kazanma, online koçlukta fiyatlandırma, makrolar ve antrenman planları hakkında Almanca, İngilizce ve Türkçe yeni rehberler.",

@@ -61,6 +61,7 @@ const lines = (max: number) =>
 export const exerciseFormSchema = z.object({
   name_de: z.string().trim().min(2).max(120),
   name_en: z.string().trim().max(120).optional().transform((s) => s || null),
+  name_tr: z.string().trim().max(120).optional().transform((s) => s || null),
   primary_muscle: z.enum(MUSCLES),
   secondary_muscles: z.array(z.enum(MUSCLES)).max(8).default([]),
   equipment: z.enum(EQUIPMENTS),

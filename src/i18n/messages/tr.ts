@@ -460,7 +460,7 @@ export const tr: Messages = {
     library: "Egzersiz kütüphanesi", libraryHint: "{count} egzersiz", customExercises: "Kendi egzersizlerin", allExercises: "Tüm egzersizler",
     newExercise: "Kendi egzersizini oluştur", searchExercises: "Egzersiz ara …", muscle: "Kas grubu",
     secondaryMuscles: "İkincil kas grupları", equipment: "Ekipman", difficulty: "Zorluk", measure: "Kayıt türü",
-    unilateral: "Tek taraflı egzersiz", nameDe: "Almanca ad", nameEn: "İngilizce ad", instructions: "Uygulama",
+    unilateral: "Tek taraflı egzersiz", nameDe: "Almanca ad", nameEn: "İngilizce ad", nameTr: "Türkçe ad", instructions: "Uygulama",
     instructionsHint: "Her satıra bir adım.", mistakes: "Sık yapılan hatalar", mistakesHint: "Her satıra bir madde.", tags: "Etiketler", tagsHint: "Virgülle ayır.", goal: "Hedef",
     similar: "Benzer egzersizler", media: "Video veya görsel", videoUrl: "Video bağlantısı (https)",
     videoHint: "Kendi videona bağlantı (ör. liste dışı YouTube veya Vimeo). Yalnızca haklarına sahip olduğun içerikleri kullan.",

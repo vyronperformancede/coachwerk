@@ -47,11 +47,11 @@ export default async function ClientTrainingPage() {
   const rec = recovery?.result.light === "yellow" || recovery?.result.light === "red" ? recovery : null;
   const presetSlugs = [...new Set(circuitPresets.flatMap((p) => p.day.exercises.map((e) => e.slug)))];
   const [{ data: libRows }, { data: ownRows }] = await Promise.all([
-    supabase.from("exercises").select("slug, name_de, name_en").is("organization_id", null).in("slug", presetSlugs),
+    supabase.from("exercises").select("slug, name_de, name_en, name_tr").is("organization_id", null).in("slug", presetSlugs),
     supabase.from("client_circuits").select("id, name, config, exercises").eq("client_id", clientId).order("updated_at", { ascending: false }).limit(30),
   ]);
   const ownIds = [...new Set((ownRows ?? []).flatMap((o) => parseOwnExercises(o.exercises).map((e) => e.exercise_id)))];
-  const { data: ownEx } = ownIds.length ? await supabase.from("exercises").select("id, name_de, name_en").in("id", ownIds) : { data: [] as { id: string; name_de: string; name_en: string | null }[] };
+  const { data: ownEx } = ownIds.length ? await supabase.from("exercises").select("id, name_de, name_en, name_tr").in("id", ownIds) : { data: [] as { id: string; name_de: string; name_en: string | null; name_tr: string | null }[] };
   const { assignment, todayIdx, todayDay } = today_;
   const plan = today_.plan ? { ...today_.plan, weekLabel: today_.plan.weekLabel ?? t("training.editor.week", { n: today_.plan.weekIndex + 1 }) } : null;
 

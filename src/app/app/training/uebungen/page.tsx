@@ -32,7 +32,7 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/app/tr
 
   let req = supabase
     .from("exercises")
-    .select("id, name_de, name_en, primary_muscle, equipment, difficulty, organization_id", { count: "exact" })
+    .select("id, name_de, name_en, name_tr, primary_muscle, equipment, difficulty, organization_id", { count: "exact" })
     .is("archived_at", null)
     .or(`organization_id.is.null,organization_id.eq.${membership.organizationId}`);
   if (query.source === "custom") req = req.not("organization_id", "is", null);
@@ -40,9 +40,9 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/app/tr
   if (query.muscle) req = req.eq("primary_muscle", query.muscle);
   if (query.equipment) req = req.eq("equipment", query.equipment);
   const q = query.q?.replace(/[,()*%\\:"']/g, " ").trim();
-  if (q) req = req.or(`name_de.ilike.%${q}%,name_en.ilike.%${q}%`);
+  if (q) req = req.or(`name_de.ilike.%${q}%,name_en.ilike.%${q}%,name_tr.ilike.%${q}%`);
   const from = (query.page - 1) * PAGE_SIZE;
-  const { data: exercises, count } = await req.order(locale === "de" ? "name_de" : "name_en").range(from, from + PAGE_SIZE - 1);
+  const { data: exercises, count } = await req.order(locale === "de" ? "name_de" : locale === "tr" ? "name_tr" : "name_en").range(from, from + PAGE_SIZE - 1);
   const pages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
 
   const qs = (page: number) => {

@@ -1,5 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { getLocale } from "@/i18n/server";
+import { translateSnapshotNames } from "@/server/exercise-names";
 import { publicEnv } from "@/lib/env";
 import { getProfile } from "@/server/auth";
 import { loadOrgTz } from "@/server/calendar";
@@ -31,10 +33,13 @@ export async function loadYearReview(opts: { clientId: string; personal: boolean
     opts.personal ? supabase.rpc("my_referral_code").then((r) => r.data ?? null, () => null) : Promise.resolve(null),
   ]);
   if (error) throw new Error("year_in_review_failed");
+  const values = toYearValues(data ?? []);
+  const top = values.top_exercise;
+  if (top?.label) top.label = (await translateSnapshotNames([top.label], await getLocale()))(top.label);
   const base = publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
   return {
     year: opts.year,
-    values: toYearValues(data ?? []),
+    values,
     unitSystem: (profile?.unit_system as UnitSystem) ?? "metric",
     firstName: (profile?.full_name ?? "").trim().split(/\s+/)[0] || null,
     link: code ? `${base}/e/${code}` : base,

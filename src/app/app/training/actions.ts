@@ -141,14 +141,14 @@ export async function searchExercisesAction(query: string, muscle: string | null
   const [supabase, locale] = await Promise.all([createClient(), getLocale()]);
   let req = supabase
     .from("exercises")
-    .select("id, name_de, name_en, primary_muscle, equipment, measure, organization_id")
+    .select("id, name_de, name_en, name_tr, primary_muscle, equipment, measure, organization_id")
     .is("archived_at", null)
     .or(`organization_id.is.null,organization_id.eq.${membership.organizationId}`);
   const q = query.replace(/[,()*%\\:"']/g, " ").trim().slice(0, 60);
-  if (q) req = req.or(`name_de.ilike.%${q}%,name_en.ilike.%${q}%`);
+  if (q) req = req.or(`name_de.ilike.%${q}%,name_en.ilike.%${q}%,name_tr.ilike.%${q}%`);
   const m = z.enum(["chest", "back", "shoulders", "biceps", "triceps", "forearms", "quadriceps", "hamstrings", "glutes", "calves", "abs", "full_body", "mobility", "cardio", "rehab_general"]).safeParse(muscle);
   if (m.success) req = req.eq("primary_muscle", m.data);
-  const { data } = await req.order(locale === "de" ? "name_de" : "name_en").limit(40);
+  const { data } = await req.order(locale === "de" ? "name_de" : locale === "tr" ? "name_tr" : "name_en").limit(40);
   return (data ?? []).map((e) => ({
     id: e.id, name: exerciseName(e, locale), primary_muscle: e.primary_muscle, equipment: e.equipment, measure: e.measure, custom: e.organization_id !== null,
   }));
@@ -158,6 +158,7 @@ function readExerciseForm(form: FormData) {
   return {
     name_de: form.get("name_de") ?? "",
     name_en: form.get("name_en") ?? undefined,
+    name_tr: form.get("name_tr") ?? undefined,
     primary_muscle: form.get("primary_muscle"),
     secondary_muscles: form.getAll("secondary_muscles"),
     equipment: form.get("equipment"),

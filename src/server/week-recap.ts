@@ -63,7 +63,7 @@ export async function loadWeekRecap(opts: { clientId: string; orgId: string; per
       .gte("log_date", prevMonday).lte("log_date", sunday).limit(2000),
     supabase.from("nutrition_logs").select("log_date").eq("client_id", clientId).gte("log_date", prevMonday).lte("log_date", sunday).limit(3000),
     supabase.from("client_achievements").select("unlocked_at").eq("client_id", clientId).gte("unlocked_at", fromTs).lt("unlocked_at", toTs).limit(200),
-    supabase.from("personal_records").select("exercise_id, kind, weight_kg, value, achieved_at, exercises(name_de, name_en)").eq("client_id", clientId)
+    supabase.from("personal_records").select("exercise_id, kind, weight_kg, value, achieved_at, exercises(name_de, name_en, name_tr)").eq("client_id", clientId)
       .gte("achieved_at", fromTs).lt("achieved_at", toTs).limit(500),
     supabase.from("client_nutrition_settings").select("hide_body_weight").eq("client_id", clientId).maybeSingle(),
     supabase.from("body_measurements").select("measured_on, value").eq("client_id", clientId).eq("metric_key", "weight")
@@ -117,7 +117,7 @@ export async function loadWeekRecap(opts: { clientId: string; orgId: string; per
   const badgeCount = (badges ?? []).filter((b) => inWeek(day(b.unlocked_at))).length;
 
   const unitSystem = (profile?.unit_system as UnitSystem) ?? "metric";
-  type PrRow = { exercise_id: string; kind: string; weight_kg: number | null; value: number; achieved_at: string; exercises: { name_de: string; name_en: string | null } | null };
+  type PrRow = { exercise_id: string; kind: string; weight_kg: number | null; value: number; achieved_at: string; exercises: { name_de: string; name_en: string | null; name_tr: string | null } | null };
   const weekPrs = ((prs ?? []) as unknown as PrRow[]).filter((r) => inWeek(day(r.achieved_at)));
   const records = new Set(weekPrs.map((r) => r.exercise_id)).size;
   const top = weekPrs.filter((r) => r.kind === "max_weight" && r.exercises).sort((a, b) => Number(b.value) - Number(a.value))[0];

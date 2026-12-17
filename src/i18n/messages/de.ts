@@ -683,6 +683,7 @@ export const de = {
     unilateral: "Einseitige Übung",
     nameDe: "Deutscher Name",
     nameEn: "Englischer Name",
+    nameTr: "Türkischer Name",
     instructions: "Ausführung",
     instructionsHint: "Ein Schritt pro Zeile.",
     mistakes: "Häufige Technikfehler",

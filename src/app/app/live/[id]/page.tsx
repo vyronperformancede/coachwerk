@@ -38,7 +38,7 @@ export default async function LiveSessionPage({ params }: PageProps<"/app/live/[
     ? await supabase.from("workout_sets").select("*").in("session_id", ids).order("exercise_order").order("set_index")
     : { data: [] as never[] };
   const exIds = [...new Set((sets ?? []).map((s) => s.exercise_id).filter((x): x is string => !!x))];
-  const { data: exInfo } = exIds.length ? await supabase.from("exercises").select("id, name_de, name_en, measure").in("id", exIds) : { data: [] as { id: string; name_de: string; name_en: string | null; measure: string }[] };
+  const { data: exInfo } = exIds.length ? await supabase.from("exercises").select("id, name_de, name_en, name_tr, measure").in("id", exIds) : { data: [] as { id: string; name_de: string; name_en: string | null; name_tr: string | null; measure: string }[] };
 
   const athletes = (sessions ?? []).map((s) => {
     const exercises: TrackerExercise[] = [];

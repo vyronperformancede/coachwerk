@@ -284,7 +284,7 @@ export default async function TrainingAnalysisPage({ params, searchParams }: Pag
   const [rule, current, { data: log }, history] = await Promise.all([
     loadProgressionRule(client.organization_id, id),
     loadCurrentPlan(id, period.today),
-    supabase.from("training_adjustments").select("id, exercise_name, kind, decision, reason, before, after, created_at, exercises(name_de, name_en)").eq("client_id", id).order("created_at", { ascending: false }).limit(30),
+    supabase.from("training_adjustments").select("id, exercise_name, kind, decision, reason, before, after, created_at, exercises(name_de, name_en, name_tr)").eq("client_id", id).order("created_at", { ascending: false }).limit(30),
     loadTrainingData(id, shiftIso(period.today, -180), period.today),
   ]);
   const exercises = current?.plan.days.filter((d) => !d.is_rest).flatMap((d) => d.exercises.filter((e) => e.measure === "reps_weight").map((e) => ({ ...e, dayName: d.name || t(`training.weekdays.${d.day_index}` as MessageKey) }))) ?? [];

@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getT } from "@/i18n/server";
-import { contentLocale, intlTag, type Locale } from "@/i18n/config";
+import { intlTag, type Locale } from "@/i18n/config";
+import { exerciseName } from "@/lib/exercise-name";
 import { formatNumber } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
@@ -76,9 +77,8 @@ function exerciseLine(e: TemplateExercise, t: T, locale: Locale): string {
 
 async function TrainingPreview({ tpl, t, locale }: { tpl: TrainingTemplate; t: T; locale: Locale }) {
   const supabase = await createClient();
-  const { data } = await supabase.from("exercises").select("slug, name_de, name_en").is("organization_id", null).in("slug", trainingSlugs(tpl));
-  const lang = contentLocale(locale);
-  const names = new Map((data ?? []).map((x) => [x.slug, (lang === "en" ? x.name_en : null) ?? x.name_de]));
+  const { data } = await supabase.from("exercises").select("slug, name_de, name_en, name_tr").is("organization_id", null).in("slug", trainingSlugs(tpl));
+  const names = new Map((data ?? []).map((x) => [x.slug, exerciseName(x, locale)]));
   return (
     <>
       {tpl.weeks.map((w, wi) => (
