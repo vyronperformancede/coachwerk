@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] – Admin-Auswertungen: Umsatz, Trichter, Kosten, Handlungsbedarf (2026-12-17)
+
+### Neu
+- Super-Admin `/admin/umsatz`: wiederkehrender Umsatz aus Stripe, bezahlte Rechnungen je Monat, Prognose mit Reglern (Startwerte aus echten Zahlen), Kleinunternehmer-Wächter (§ 19 UStG, 25.000 €/100.000 €, Warnung ab einstellbarem Prozentsatz) und Wochenbericht per E-Mail (montags ab 7 Uhr, Job-Schritt `adminWeeklyReport`)
+- `/admin/aufgaben`: Testphasen, die bald enden, und Zahlungsprobleme mit Erinnerungsmail per Klick (höchstens alle 72 h je Organisation)
+- `/admin/trichter`: Registriert → aktiv → Test → zahlend nach Herkunft (Empfehlung, Gutschein, UTM-Link, freiwillige Angabe bei der Registrierung)
+- `/admin/kosten`: Abo-Umsatz, Stripe-Gebühr und geschätzte KI-Kosten je Organisation, Fixkosten, Marge
+- `/admin/nutzung`: Nutzung der Funktionen über alle Organisationen (ohne Inhalte)
+- `/admin/gutscheine`: je Code zahlende/gekündigte Abos und Monatsumsatz, Kampagnen-Übersicht
+- Registrierung: optionale Frage „Wie hast du von uns erfahren?“, UTM-Parameter werden übernommen (Tabelle `signup_attribution`, nur für Super-Admins lesbar; Migration `20261217030000_admin_insights.sql`); Datenschutzerklärung de/en/tr §5 ergänzt
+
 ## [Unreleased] – Übungsinfo in der Übungsauswahl, Scroll-Sperre bei Popups (2026-12-17)
 
 ### Neu

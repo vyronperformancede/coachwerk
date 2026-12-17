@@ -29,6 +29,7 @@ import { trVoiceCheckin } from "./voice-checkin/tr";
 import { trAppBranding } from "./app-branding/tr";
 import { trWeekRecap } from "./week-recap/tr";
 import { trSubstitution } from "./substitution/tr";
+import { trAdminInsights } from "./admin-insights/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -64,6 +65,7 @@ export const tr: Messages = {
   appBranding: trAppBranding,
   weekRecap: trWeekRecap,
   substitution: trSubstitution,
+  adminInsights: trAdminInsights,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -2384,6 +2386,29 @@ export const tr: Messages = {
     },
   },
   emails: {
+    reminder: {
+      trial: { subject: "Deneme süren yakında bitiyor", body: "Merhaba {name},\n\n{product} deneme süren {date} tarihinde bitiyor. Kesintisiz devam etmek için şimdi tarifeni seç:\n{link}\n\nSorun mu var veya kurulumda yardıma mı ihtiyacın var? Bu e-postayı yanıtlaman yeterli.\n\nSevgiler\n{product} ekibin" },
+      payment: { subject: "Lütfen ödemeni kontrol et", body: "Merhaba {name},\n\n{product} aboneliğinin son ödemesi maalesef tahsil edilemedi. Erişimin kesintisiz devam etsin diye lütfen ödeme bilgilerini kontrol et:\n{link}\n\nSorun olursa bu e-postayı yanıtlaman yeterli.\n\nSevgiler\n{product} ekibin" },
+    },
+    report: {
+      subject: "{date} haftalık raporu",
+      intro: "Merhaba,\n\nişte {product} için son 7 günün rakamları:",
+      mrr: "Aylık tekrarlayan gelir: {amount}",
+      paying: "Ödeyen müşteriler: {coaches} koç, {self} bireysel kullanıcı",
+      signups: "Yeni hesaplar: {coaches} koç, {self} bireysel kullanıcı",
+      newPaying: "Yeni ödeyen: {count}",
+      canceled: "İptaller: {count}",
+      paid: "7 günde ödenen: {amount}",
+      year: "{year} yılı şimdiye kadarki gelir: {amount}",
+      trials: "7 gün içinde biten deneme süreçleri: {count}",
+      problems: "Ödeme sorunları: {count}",
+      errors: "Sistem hataları: {count}",
+      tickets: "Açık destek talepleri: {count}",
+      sbOk: "Küçük işletme sınırı: 25.000 €'nun %{pct}'ine ulaşıldı.",
+      sbWarn: "Dikkat, küçük işletme sınırı: 25.000 €'nun %{pct}'ine ulaşıldı, yıl sonu tahmini {amount}.",
+      sbOver: "Küçük işletme sınırı aşıldı. Lütfen vergi danışmanınla görüş.",
+      outro: "Tüm ayrıntılar yönetim alanında: {link}",
+    },
     booking: {
       subject: "{organization} rezervasyonun",
       bodyInvite: "Merhaba {name},\n\n{organization} üzerinden “{package}” rezervasyonun için teşekkürler.\nTutar: {amount}\n\nKoçluğunun başlayabilmesi için şimdi hesabını oluştur:\n{link}\n\nBağlantı {date} tarihine kadar geçerlidir. Bu e-posta adresiyle kaydol.",
@@ -3238,6 +3263,11 @@ export const tr: Messages = {
     lead: "Potansiyel danışan",
     newLead: "Yeni potansiyel danışan",
     imprint: "Künye",
+    adminRevenue: "Gelir ve tahmin",
+    adminFunnel: "Müşteri hunisi",
+    adminCosts: "Maliyet ve marj",
+    adminActions: "Yapılacaklar",
+    adminUsage: "Özellik kullanımı",
     promoCodes: "İndirim kodları",
     groupClass: "Grup dersi",
     groups: "Gruplar",

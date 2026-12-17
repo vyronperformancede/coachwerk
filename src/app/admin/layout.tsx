@@ -8,6 +8,11 @@ export const generateMetadata = () => pageMetadata("superAdmin", { robots: { ind
 
 const adminNav: NavItem[] = [
   { href: "/admin", label: "nav.admin", icon: "ShieldCheck" },
+  { href: "/admin/umsatz", label: "adminInsights.nav.revenue", icon: "TrendingUp" },
+  { href: "/admin/aufgaben", label: "adminInsights.nav.actions", icon: "ListTodo" },
+  { href: "/admin/trichter", label: "adminInsights.nav.funnel", icon: "UserPlus" },
+  { href: "/admin/kosten", label: "adminInsights.nav.costs", icon: "Wallet" },
+  { href: "/admin/nutzung", label: "adminInsights.nav.usage", icon: "Activity" },
   { href: "/admin/organisationen", label: "admin.nav.orgs", icon: "Building2" },
   { href: "/admin/benutzer", label: "admin.nav.users", icon: "UsersRound" },
   { href: "/admin/tarife", label: "nav.adminPlans", icon: "CreditCard" },

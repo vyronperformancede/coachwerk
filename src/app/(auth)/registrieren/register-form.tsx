@@ -5,6 +5,7 @@ import { MailCheck } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/form";
+import { SignupSourceField, type Utm } from "@/components/auth/signup-source";
 import { FormError, useFieldError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { registerAction } from "../actions";
@@ -12,7 +13,7 @@ import { AccountTypeChoice, TermsLabel } from "@/components/auth/account-type-ch
 import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import type { OAuthProvider } from "@/lib/oauth";
 
-export function RegisterForm({ next, offerSelfTracking = false, initialType = "coach", referralCode, oauthProviders = [] }: { next?: string; offerSelfTracking?: boolean; initialType?: "coach" | "self"; referralCode?: string; oauthProviders?: OAuthProvider[] }) {
+export function RegisterForm({ next, offerSelfTracking = false, initialType = "coach", referralCode, oauthProviders = [], utm }: { next?: string; offerSelfTracking?: boolean; initialType?: "coach" | "self"; referralCode?: string; oauthProviders?: OAuthProvider[]; utm?: Utm }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(registerAction, initialState);
   const keep = useKeepForm(action, state);
@@ -64,6 +65,7 @@ export function RegisterForm({ next, offerSelfTracking = false, initialType = "c
       <Field label={t("auth.register.passwordConfirm")} error={fe("passwordConfirm")}>
         {(p) => <Input {...p} name="passwordConfirm" type="password" autoComplete="new-password" required />}
       </Field>
+      {!next?.startsWith("/einladung") && <SignupSourceField utm={utm} />}
       <Button type="submit" className="w-full" loading={pending}>{t("auth.register.submit")}</Button>
     </form>
   );

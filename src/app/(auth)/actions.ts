@@ -14,6 +14,18 @@ import type { ActionState } from "@/lib/action-state";
 import { normalizeReferralCode } from "@/lib/growth";
 import { SIGNUP_INTENT_COOKIE } from "@/lib/oauth";
 import { requireUser } from "@/server/auth";
+import { cleanUtm, isSignupSource } from "@/lib/admin-insights";
+
+/** Herkunft eines neuen Kontos (freiwillige Angabe und UTM-Werte des Registrierungslinks); nur bekannte Werte. */
+function signupAttribution(form: FormData) {
+  const source = form.get("signupSource");
+  return {
+    ...(isSignupSource(source) ? { signup_source: source } : {}),
+    ...(cleanUtm(form.get("utm_source")) ? { utm_source: cleanUtm(form.get("utm_source")) } : {}),
+    ...(cleanUtm(form.get("utm_medium")) ? { utm_medium: cleanUtm(form.get("utm_medium")) } : {}),
+    ...(cleanUtm(form.get("utm_campaign"), 60) ? { utm_campaign: cleanUtm(form.get("utm_campaign"), 60) } : {}),
+  };
+}
 
 export async function loginAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const ip = await clientIp();
@@ -84,6 +96,7 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
         full_name: parsed.data.fullName, adult_confirmed: true, terms_accepted: true, locale: await getLocale(),
         ...(accountType ? { account_type: accountType } : {}),
         ...(referralCode ? { referral_code: referralCode } : {}),
+        ...(invited ? {} : signupAttribution(form)),
       },
       emailRedirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}`,
     },
@@ -122,6 +135,14 @@ export async function completeSocialSignupAction(_prev: ActionState, form: FormD
     p_invited: invited,
   });
   if (error && error.message !== "signup_not_pending") return { error: "errors.generic", data: { fullName: parsed.data.fullName } };
+  // Herkunft (freiwillig); Fehler hier dürfen den Abschluss nicht verhindern
+  const attribution = invited ? {} : signupAttribution(form);
+  if (Object.keys(attribution).length) {
+    await supabase.rpc("record_signup_source", {
+      p_source: attribution.signup_source ?? "", p_utm_source: attribution.utm_source ?? undefined,
+      p_utm_medium: attribution.utm_medium ?? undefined, p_utm_campaign: attribution.utm_campaign ?? undefined,
+    }).then(() => null, () => null);
+  }
   (await cookies()).delete(SIGNUP_INTENT_COOKIE);
   redirect(invited ? next : "/onboarding");
 }
