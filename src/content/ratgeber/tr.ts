@@ -1,4 +1,5 @@
 import type { GuideTexts } from "./types";
+import { guideTrMore } from "./more-tr";
 
 export const guideTr: GuideTexts = {
   "online-coaching-starten": {
@@ -209,4 +210,5 @@ export const guideTr: GuideTexts = {
       { q: "Danışan check-in göndermezse ne yapmalı?", a: "Nazikçe hatırlat ve nedenini sor. Çoğu zaman arkasında zor bir hafta vardır; tam da o zaman iletişim en önemlisidir." },
     ],
   },
+  ...guideTrMore,
 };

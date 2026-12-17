@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Fünf neue Ratgeber (2026-12-17)
+
+### Neu
+- Ratgeber: Fitness-Coaching-Plattform, Kunden gewinnen als Online-Coach, Preise im Online-Coaching kalkulieren, Makros berechnen, Trainingsplan erstellen (de/en/tr), automatisch in der Sitemap
+- Startseite: Abschnitt mit drei Ratgebern; Beschreibung der Startseite für Google nennt jetzt „Coaching-Plattform für Fitness- und Ernährungscoaches“
+
 ## [Unreleased] – Check-in per Sprache (2026-12-17)
 
 ### Neu
