@@ -14,6 +14,23 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Erholungsampel aus Wearable-Daten", items: [
+    "Schlaf, Ruhepuls und HRV ergeben jeden Morgen eine Ampel: Die App vergleicht die Werte der letzten Nacht mit deinem eigenen Durchschnitt.",
+    "An roten Tagen startet dein Training automatisch leichter (−20 % Gewicht, ein Satz weniger), an gelben Tagen gibt es einen Vorschlag mit −10 %. „Normal trainieren“ geht immer.",
+    "Werte von Hand eintragen oder automatisch per Kurzbefehl aus Apple Health senden – auch von Garmin, Oura, Polar oder Whoop, wenn sie dorthin synchronisieren.",
+    "Freiwillig und privat: Coaches sehen die Werte nur mit deiner Freigabe. Abschalten und Löschen geht jederzeit.",
+  ] },
+  { date: "2026-12-17", title: "Kühlschrank-Rezept", items: [
+    "Kühlschrank oder Vorrat fotografieren: Die KI erkennt, was da ist, und schlägt drei Rezepte für eine Portion vor.",
+    "Die Rezepte passen zu deinen restlichen Werten von heute, mit Zutaten, Zubereitung und geschätzten Makros. Das passendste steht oben.",
+    "Wünsche wie vegetarisch oder viel Eiweiß und die verfügbare Zeit berücksichtigen; falsch erkannte Zutaten abwählen und neu vorschlagen lassen.",
+    "Das gekochte Rezept mit einem Tipp ins Tagebuch eintragen. Fotos und Ergebnisse werden nicht gespeichert, dein Name wird nicht übertragen.",
+  ] },
+  { date: "2026-12-17", title: "Wochen-Video", items: [
+    "Jeden Montag gibt es deine letzte Woche als kurzes Video: Trainings, Trainingszeit, bewegtes Gewicht, neue Bestwerte, Kilometer und der Vergleich zur Vorwoche, mit hochzählenden Zahlen.",
+    "Du wählst bis zu fünf Werte, auf Wunsch mit Vornamen und Link, und speicherst oder teilst das Video direkt als Story oder Reel. Dein Gewicht ist nie vorausgewählt.",
+    "Das Video entsteht nur auf deinem Gerät. Für Kunden mit eigenem Coach-Branding erscheint es in Logo und Farbe des Coaches.",
+  ] },
   { date: "2026-12-16", title: "Ziel-Prognose: Wann erreichst du dein Ziel?", items: [
     "Neu auf der Fortschrittsseite: „Wenn du so weitermachst, erreichst du dein Ziel am …“ – berechnet aus dem Trend deiner Messwerte, mit Kurve bis zum Zielwert.",
     "Mit Zieldatum siehst du, ob du im Plan bist und welches Tempo pro Woche nötig wäre.",
@@ -196,6 +213,23 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Recovery light from wearable data", items: [
+    "Sleep, resting heart rate and HRV turn into a traffic light every morning: the app compares last night's values with your own average.",
+    "On red days your workout starts lighter automatically (−20% weight, one set fewer); on yellow days you get a suggestion with −10%. “Train normally” is always possible.",
+    "Enter values manually or send them automatically from Apple Health via a shortcut – also from Garmin, Oura, Polar or Whoop if they sync there.",
+    "Voluntary and private: coaches only see the values if you share them. You can switch it off and delete it at any time.",
+  ] },
+  { date: "2026-12-17", title: "Fridge recipe", items: [
+    "Photograph your fridge or pantry: the AI recognises what you have and suggests three single-serving recipes.",
+    "The recipes fit what you have left for today, with ingredients, method and estimated macros. The best fit is at the top.",
+    "Take preferences such as vegetarian or high protein and the time you have into account; deselect wrongly recognised ingredients and get new suggestions.",
+    "Log the recipe you cooked to your diary in one tap. Photos and results are not stored, and your name is not transmitted.",
+  ] },
+  { date: "2026-12-17", title: "Weekly video", items: [
+    "Every Monday you get your last week as a short video: workouts, training time, weight lifted, new personal records, kilometres and the comparison with the week before, with counting numbers.",
+    "You pick up to five values, optionally with your first name and a link, and save or share the video straight away as a story or reel. Your weight is never preselected.",
+    "The video is made on your device only. For clients with their coach's own branding it appears in the coach's logo and colour.",
+  ] },
   { date: "2026-12-16", title: "Goal forecast: when will you reach your goal?", items: [
     "New on the progress page: “If you keep this up, you will reach your goal on …” – calculated from the trend of your measurements, with a chart up to the target value.",
     "With a target date you can see whether you are on track and which pace per week would be needed.",
@@ -378,6 +412,23 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Giyilebilir cihaz verilerinden toparlanma lambası", items: [
+    "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür: Uygulama dün geceki değerleri kendi ortalamanla karşılaştırır.",
+    "Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar (−%20 ağırlık, bir set eksik); sarı günlerde −%10 ile bir öneri alırsın. „Normal antrenman“ her zaman mümkün.",
+    "Değerleri elle gir veya bir kestirmeyle Apple Health'ten otomatik gönder – oraya senkronize ediyorsa Garmin, Oura, Polar veya Whoop'tan da.",
+    "Gönüllü ve gizli: Koçlar değerleri yalnızca sen paylaşırsan görür. İstediğin zaman kapatıp silebilirsin.",
+  ] },
+  { date: "2026-12-17", title: "Buzdolabı tarifi", items: [
+    "Buzdolabının veya kilerin fotoğrafını çek: Yapay zekâ elindekileri tanır ve tek porsiyonluk üç tarif önerir.",
+    "Tarifler bugün kalan değerlerine uyar; malzemeler, hazırlanışı ve tahmini makrolarla. En uygun olanı en üsttedir.",
+    "Vejetaryen veya yüksek protein gibi tercihleri ve ayırabileceğin süreyi dikkate al; yanlış tanınan malzemeleri çıkar ve yeniden öneri al.",
+    "Pişirdiğin tarifi tek dokunuşla günlüğe kaydet. Fotoğraflar ve sonuçlar saklanmaz, adın iletilmez.",
+  ] },
+  { date: "2026-12-17", title: "Haftalık video", items: [
+    "Her pazartesi geçen haftan kısa bir video olarak: antrenmanlar, antrenman süresi, kaldırılan ağırlık, yeni kişisel rekorlar, kilometreler ve önceki haftayla karşılaştırma, artan sayılarla.",
+    "En fazla beş değer seçersin, istersen adın ve bir bağlantıyla, videoyu doğrudan hikâye veya reel olarak kaydeder ya da paylaşırsın. Kilon asla önceden seçilmez.",
+    "Video yalnızca senin cihazında oluşur. Koçunun kendi markasını kullanan danışanlar için koçun logosu ve rengiyle görünür.",
+  ] },
   { date: "2026-12-16", title: "Hedef tahmini: Hedefine ne zaman ulaşırsın?", items: [
     "İlerleme sayfasında yeni: „Böyle devam edersen hedefine … tarihinde ulaşırsın“ – ölçümlerinin eğiliminden hesaplanır, hedef değere kadar grafikle.",
     "Hedef tarihi varsa planda olup olmadığını ve haftada hangi tempo gerektiğini görürsün.",

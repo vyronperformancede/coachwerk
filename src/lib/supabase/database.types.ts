@@ -2613,6 +2613,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"fridge_recipe_usage": {
+                  Row: {
+                    "created_at": string,"id": string,"organization_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"organization_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"organization_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fridge_recipe_usage_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"goals": {
                   Row: {
                     "client_id": string,"created_at": string,"created_by": string | null,"id": string,"metric_key": string,"note": string | null,"organization_id": string,"start_date": string,"start_value": number | null,"status": string,"target_date": string | null,"target_value": number,"updated_at": string
@@ -4499,6 +4519,84 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"recovery_ingest_tokens": {
+                  Row: {
+                    "client_id": string,"created_at": string,"last_used_at": string | null,"organization_id": string,"token_hash": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"last_used_at"?: string | null,"organization_id": string,"token_hash": string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"last_used_at"?: string | null,"organization_id"?: string,"token_hash"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recovery_ingest_tokens_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recovery_ingest_tokens_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"recovery_logs": {
+                  Row: {
+                    "client_id": string,"created_at": string,"hrv_ms": number | null,"log_date": string,"organization_id": string,"resting_hr": number | null,"sleep_minutes": number | null,"source": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"hrv_ms"?: number | null,"log_date": string,"organization_id": string,"resting_hr"?: number | null,"sleep_minutes"?: number | null,"source"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"hrv_ms"?: number | null,"log_date"?: string,"organization_id"?: string,"resting_hr"?: number | null,"sleep_minutes"?: number | null,"source"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recovery_logs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recovery_logs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"recovery_settings": {
+                  Row: {
+                    "adapt_training": boolean,"client_id": string,"consent_at": string,"created_at": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "adapt_training"?: boolean,"client_id": string,"consent_at"?: string,"created_at"?: string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "adapt_training"?: boolean,"client_id"?: string,"consent_at"?: string,"created_at"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recovery_settings_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recovery_settings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"referral_codes": {
                   Row: {
                     "client_id": string | null,"code": string,"created_at": string,"id": string,"is_active": boolean,"label": string | null,"organization_id": string
@@ -5881,6 +5979,9 @@ isOneToOne: false
 "delete_my_coach_review":
 { Args: { "p_review": string }; Returns: undefined
                            },
+"delete_recovery_data":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "duplicate_nutrition_plan":
 { Args: { "p_client"?: string,"p_is_template"?: boolean,"p_name": string,"p_plan": string }; Returns: string
                            },
@@ -5913,6 +6014,9 @@ isOneToOne: false
                            },
 "finish_webhook_delivery":
 { Args: { "p_error": string,"p_id": string,"p_ok": boolean,"p_status": number }; Returns: undefined
+                           },
+"fridge_recipe_consume":
+{ Args: { "p_org": string,"p_user": string }; Returns: string
                            },
 "generate_due_checkins":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -6000,6 +6104,9 @@ isOneToOne: false
 { Args: { "p_request": string }; Returns: Json
                            },
 "my_entitlements":
+{ Args: { "p_org": string }; Returns: Json
+                           },
+"my_fridge_recipe_status":
 { Args: { "p_org": string }; Returns: Json
                            },
 "my_lab_ai_consent":
@@ -6142,6 +6249,17 @@ isOneToOne: false
 "record_refund":
 { Args: { "p_amount_cents": number,"p_payment": string }; Returns: undefined
                            },
+"recovery_ingest":
+{ Args: { "p_day": string,"p_hash": string,"p_hrv": number,"p_rhr": number,"p_sleep": number }; Returns: string
+                           },
+"recovery_module_enabled":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"recovery_token_status":
+{ Args: { "p_client": string }; Returns: {
+              "created_at": string,"last_used_at": string
+            }[]
+                           },
 "referral_code_bonus":
 { Args: { "p_code": string }; Returns: number
                            },
@@ -6195,6 +6313,9 @@ isOneToOne: false
 "respond_request_slot":
 { Args: { "p_accept": boolean,"p_request": string }; Returns: undefined
                            },
+"revoke_recovery_token":
+{ Args: { "p_client": string }; Returns: undefined
+                           },
 "run_retention":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -6243,6 +6364,9 @@ isOneToOne: false
                            },
 "set_own_birth_date":
 { Args: { "p_client": string,"p_date": string }; Returns: undefined
+                           },
+"set_recovery_token":
+{ Args: { "p_client": string,"p_hash": string }; Returns: undefined
                            },
 "set_testimonial_status":
 { Args: { "p_id": string,"p_status": string }; Returns: undefined

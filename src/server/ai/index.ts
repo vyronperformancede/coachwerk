@@ -4,6 +4,7 @@ import type { AiFeature } from "@/lib/ai/guard";
 import { CHECKIN_OUTPUT_SCHEMA, checkinOutputSchema, type CheckinAiOutput } from "@/lib/ai/checkin-prompt";
 import { LAB_OUTPUT_SCHEMA, labOutputSchema, type LabAiOutput } from "@/lib/ai/lab-prompt";
 import { MENU_OUTPUT_SCHEMA, menuOutputSchema, type MenuAiOutput } from "@/lib/ai/menu-prompt";
+import { FRIDGE_OUTPUT_SCHEMA, fridgeOutputSchema, type FridgeAiOutput } from "@/lib/ai/fridge-prompt";
 import { planAiOutputSchema, planOutputSchema, type PlanAiOutput, type PlanMode } from "@/lib/ai/plan-prompt";
 import { CHAT_REPLY_OUTPUT_SCHEMA, chatReplyOutputSchema, type ChatReplyAiOutput } from "@/lib/ai/chat-reply-prompt";
 
@@ -186,6 +187,39 @@ export async function generatePlanDraft(system: string, userText: string, mode: 
     let json: unknown;
     try { json = JSON.parse(text); } catch { return { ok: false, error: "invalid_output" }; }
     const parsed = planAiOutputSchema.safeParse(json);
+    return parsed.success ? { ok: true, data: parsed.data } : { ok: false, error: "invalid_output" };
+  } catch (e) {
+    console.error("ai_provider_error", e instanceof Anthropic.APIError ? e.status : "network");
+    return { ok: false, error: "provider_error" };
+  }
+}
+
+/** Standardmodell für das Kühlschrank-Rezept; per AI_FRIDGE_MODEL änderbar (z. B. claude-haiku-5-5 nach Test). */
+export const DEFAULT_FRIDGE_MODEL = "claude-sonnet-5-5";
+
+/** Zutaten auf Kühlschrank-Fotos erkennen (oder geprüfte Liste) und Rezepte vorschlagen. Fotos und Ergebnis werden weder gespeichert noch geloggt. */
+export async function generateFridgeRecipes(system: string, userText: string, images: { base64: string; mediaType: "image/jpeg" }[]): Promise<AiResult<FridgeAiOutput>> {
+  if (!aiStatus().available) return { ok: false, error: "not_configured" };
+  const content: Anthropic.Beta.BetaContentBlockParam[] = [
+    ...images.map((img) => ({ type: "image" as const, source: { type: "base64" as const, media_type: img.mediaType, data: img.base64 } })),
+    { type: "text", text: userText },
+  ];
+  try {
+    const res = await getClient().beta.messages.create({
+      model: process.env.AI_FRIDGE_MODEL || DEFAULT_FRIDGE_MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content }],
+      output_config: { effort: "low", format: { type: "json_schema", schema: FRIDGE_OUTPUT_SCHEMA as unknown as Record<string, unknown> } },
+    });
+    if (res.stop_reason === "refusal") return { ok: false, error: "refused" };
+    if (res.stop_reason === "max_tokens") return { ok: false, error: "invalid_output" };
+    const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+    let json: unknown;
+    try { json = JSON.parse(text); } catch { return { ok: false, error: "invalid_output" }; }
+    const parsed = fridgeOutputSchema.safeParse(json);
     return parsed.success ? { ok: true, data: parsed.data } : { ok: false, error: "invalid_output" };
   } catch (e) {
     console.error("ai_provider_error", e instanceof Anthropic.APIError ? e.status : "network");

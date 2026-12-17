@@ -20,6 +20,8 @@ import { LocalOpenSession } from "./local-open-session";
 import { pageMetadata } from "@/lib/page-meta";
 import { loadOwnCycleSync } from "@/server/cycle-sync";
 import { CyclePhaseCard } from "@/components/cycle/phase-card";
+import { loadRecoveryState } from "@/server/recovery";
+import { RecoveryCard } from "@/components/recovery/recovery-card";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -29,17 +31,20 @@ export default async function ClientTrainingPage() {
   const supabase = await createClient();
   const today = isoDateInTz(new Date());
 
-  const [today_, { data: open }, { data: recent }, cycle] = await Promise.all([
+  const [today_, { data: open }, { data: recent }, cycle, recovery] = await Promise.all([
     loadTodayPlan(clientId, today),
     supabase.from("workout_sessions").select("id, title, started_at").eq("client_id", clientId).in("status", ["in_progress", "paused"])
       .order("started_at", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("workout_sessions").select("id, title, finished_at").eq("client_id", clientId).eq("status", "completed")
       .order("finished_at", { ascending: false }).limit(3),
     loadOwnCycleSync(clientId, membership.organizationId, today),
+    loadRecoveryState(clientId, today, { withFeel: true }),
   ]);
   // Zyklusbasiertes Training: nur mit eingeschalteter Anpassung und Einwilligung
   const cycleSync = cycle?.settings.adapt_training ? cycle : null;
   const lighterPct = cycleSync?.advice.lighterPct ?? 0;
+  // Erholungsampel: gelb = Vorschlag, rot = Training startet automatisch leichter (abschaltbar in den Einstellungen)
+  const rec = recovery?.result.light === "yellow" || recovery?.result.light === "red" ? recovery : null;
   const presetSlugs = [...new Set(circuitPresets.flatMap((p) => p.day.exercises.map((e) => e.slug)))];
   const [{ data: libRows }, { data: ownRows }] = await Promise.all([
     supabase.from("exercises").select("slug, name_de, name_en").is("organization_id", null).in("slug", presetSlugs),
@@ -102,6 +107,8 @@ export default async function ClientTrainingPage() {
         </Alert>
       )}
 
+      {recovery && <RecoveryCard state={recovery} date={today} variant="compact" />}
+
       {cycleSync && <CyclePhaseCard state={cycleSync} variant="compact" />}
 
       <Card>
@@ -127,10 +134,27 @@ export default async function ClientTrainingPage() {
                   {t("circuit.label", { key: c.key })}: {circuitSummary(t, c, todayDay.exercises.filter((e) => e.group_key === c.key).length)}
                 </p>
               ))}
+              {rec ? (() => {
+                const base = `/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}`;
+                const lighter = `${base}&leichter=${rec.adjust.pct}${rec.adjust.dropSets ? "&weniger=1" : ""}&grund=erholung`;
+                return rec.adjust.auto ? (
+                  <div className="space-y-2" data-testid="recovery-auto">
+                    <ButtonLink href={lighter} size="lg" className="w-full"><Play className="size-5" aria-hidden />{t("workout.start")}</ButtonLink>
+                    <p className="text-xs text-fg-3">{t("recovery.training.autoLighter", { pct: rec.adjust.pct })}</p>
+                    <ButtonLink href={base} variant="secondary" className="w-full">{t("recovery.training.startNormal")}</ButtonLink>
+                  </div>
+                ) : (
+                  <div className="space-y-2" data-testid="recovery-lighter">
+                    <ButtonLink href={base} size="lg" className="w-full"><Play className="size-5" aria-hidden />{t("workout.start")}</ButtonLink>
+                    <ButtonLink href={lighter} variant="secondary" className="w-full">{t("recovery.training.startLighter", { pct: rec.adjust.pct })}</ButtonLink>
+                  </div>
+                );
+              })() : (
               <ButtonLink href={`/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}`} size="lg" className="w-full">
                 <Play className="size-5" aria-hidden />{t("workout.start")}
               </ButtonLink>
-              {lighterPct > 0 && (
+              )}
+              {!rec && lighterPct > 0 && (
                 <div className="space-y-1" data-testid="cycle-lighter">
                   <ButtonLink href={`/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}&leichter=${lighterPct}`} variant="secondary" className="w-full">
                     {t("cycleSync.lighterStart", { pct: lighterPct })}

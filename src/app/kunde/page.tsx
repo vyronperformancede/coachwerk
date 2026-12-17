@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { OnboardingChecklist } from "@/components/growth/onboarding-checklist";
 import { InstallHint } from "@/components/pwa/install-hint";
-import { ClipboardCheck, Dumbbell, ListTodo, Play, Salad, Scale, Sparkles } from "lucide-react";
+import { ClipboardCheck, Clapperboard, Dumbbell, ListTodo, Play, Salad, Scale, Sparkles } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -18,6 +18,8 @@ import { BadgeIcon, badgeName } from "@/components/achievements/badge";
 import { ACHIEVEMENT_METRICS, type AchievementMetric } from "@/lib/achievements";
 import { isDone, isDueOn } from "@/lib/habits";
 import { isReviewSeason, yearOptions } from "@/lib/progress/year-review";
+import { defaultWeek, isTeaserDay } from "@/lib/progress/week-recap";
+import { countWeekWorkouts } from "@/server/week-recap";
 import { nextDueDate } from "@/lib/checkins/questions";
 import { isoDateInTz, weekdayIndex } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
@@ -31,6 +33,8 @@ import { pageMetadata } from "@/lib/page-meta";
 import { loadAppBranding } from "@/server/app-branding";
 import { DailyCheckCard } from "@/components/loyalty/daily-check-card";
 import { GoalForecastSummary } from "@/components/progress/goal-forecast-summary";
+import { loadRecoveryState } from "@/server/recovery";
+import { RecoveryCard } from "@/components/recovery/recovery-card";
 
 // Startseite liegt im selben Segment wie das Layout: dessen Titelvorlage (Coach-Branding) greift hier nicht, daher direkt
 export async function generateMetadata() {
@@ -84,7 +88,11 @@ export default async function ClientHome() {
     supabase.from("onboarding_responses").select("id").eq("client_id", me.id).maybeSingle(),
     loadUnseenAchievements(me.id),
   ]);
+  // Wochen-Video: montags bis mittwochs, wenn in der Vorwoche trainiert wurde
+  const weekTeaser = isTeaserDay(today) && (await countWeekWorkouts(supabase, me.id, defaultWeek(today), tz)) > 0;
   const { data: dailyToday } = await supabase.from("daily_checks").select("mood, energy, sleep").eq("client_id", me.id).eq("log_date", today).maybeSingle();
+  // Erholungsampel nur, wenn eingeschaltet (Einwilligung); Tagesform fließt mit ein
+  const recovery = await loadRecoveryState(me.id, today, { withFeel: true });
   const newAchievements = unseenAchievements.filter((a): a is { metric: AchievementMetric; threshold: number; tier: number } => (ACHIEVEMENT_METRICS as readonly string[]).includes(a.metric));
   // Persönlicher Bereich eines Selbst-Trackers: keine Coach-Hinweise (Anamnese, Pläne, Aufgaben)
   const personal = membership.kind === "personal";
@@ -171,6 +179,16 @@ export default async function ClientHome() {
           <span className="shrink-0 text-gold">{t("socialPost.client.bannerCta")}</span>
         </Link>
       )}
+      {weekTeaser && (
+        <Link href="/kunde/wochenvideo" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="week-video-teaser">
+          <Clapperboard className="size-5 shrink-0 text-gold" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium">{t("weekRecap.teaser.title")}</span>
+            <span className="block text-fg-2">{t("weekRecap.teaser.text")}</span>
+            <span className="mt-1 block font-medium text-gold">{t("weekRecap.teaser.cta")}</span>
+          </span>
+        </Link>
+      )}
       {isReviewSeason(today) && (
         <Link href="/kunde/jahresrueckblick" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="year-review-teaser">
           <Sparkles className="size-5 shrink-0 text-gold" aria-hidden />
@@ -213,6 +231,8 @@ export default async function ClientHome() {
       </nav>
 
       <DailyCheckCard key={today} initial={{ mood: dailyToday?.mood ?? null, energy: dailyToday?.energy ?? null, sleep: dailyToday?.sleep ?? null }} />
+
+      {recovery && <RecoveryCard state={recovery} date={today} variant="compact" />}
 
       <Card>
         <CardHeader title={t("client.todayTraining")} description={plan.assignment?.workout_programs?.name ?? undefined} />

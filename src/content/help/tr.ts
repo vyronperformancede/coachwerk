@@ -187,6 +187,40 @@ export const helpTr: HelpTexts = {
         "Genel bir yönlendirmedir; tıbbi tavsiye ve doğum kontrol yöntemi değildir.",
       ],
     },
+    "erholungsampel": {
+      title: "Giyilebilir cihaz verilerinden toparlanma lambası",
+      summary: "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür. Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar.",
+      steps: [
+        "Menüde „Toparlanma“yı aç ve toparlanma lambasını onayınla aç.",
+        "„Değerleri gir“ altında dün gecenin değerlerini gir: uyku süresi, dinlenme nabzı ve HRV. Bunları saatinin veya yüzüğünün uygulamasında bulursun. Ya da Apple Health'in otomatik göndermesine izin ver (ayrı makale).",
+        "Üstteki kart lambayı, her değeri ve kendi ortalamanı gösterir. Altında son 14 günü görürsün.",
+        "Yeşil: Plana göre antrenman yap. Sarı: Antrenmanda „Daha hafif başla (−%10)“ bulunur. Kırmızı: Başlat düğmesi antrenmanını otomatik olarak %20 daha az ağırlık ve egzersiz başına bir çalışma seti eksik ile başlatır. „Normal antrenman“ plana göre başlatır.",
+        "„Antrenman uyarlaması“ altında kırmızı günlerde otomatik başlangıcı kapatabilirsin; o zaman orada da yalnızca öneri alırsın.",
+      ],
+      tips: [
+        "İlk 4 gün uygulama normal değerlerini öğrenir. O zamana kadar yalnızca uyku ve günlük form sayılır.",
+        "Ana sayfada enerji veya uykuyu 1 ya da 2 olarak değerlendirdiysen bu da hesaba katılır.",
+        "Paylaşmadığın sürece kimse değerlerini görmez. „Tüm toparlanma verilerini sil“ onayın dahil her şeyi kaldırır.",
+        "Genel yönlendirme, tıbbi değerlendirme değildir. Ateşin veya alışılmadık derecede yüksek nabzın varsa antrenman yapma.",
+      ],
+    },
+    "erholung-apple-health": {
+      title: "Toparlanma değerleri Apple Health'ten otomatik",
+      summary: "Bir kestirme ile iPhone'un uyku, dinlenme nabzı ve HRV'yi her sabah otomatik gönderir.",
+      steps: [
+        "„Toparlanma“yı aç ve „Apple Health'ten otomatik“ altında „Kişisel anahtar oluştur“a dokun. Adres ve anahtar yalnızca şimdi gösterilir.",
+        "iPhone'da „Kestirmeler“ uygulamasını aç ve yeni bir kestirme oluştur.",
+        "Üç kez „Sağlık Örneklerini Bul“ ekle: Uyku Analizi (değer „Uykuda“, son 1 gün), Dinlenme Kalp Atış Hızı ve Kalp Atış Hızı Değişkenliği (her biri son 1 gün). Ardından her biri için „Ayrıntıları Al“ ile süreyi veya değeri al.",
+        "„URL'nin İçeriğini Al“ ekle: uygulamadaki adres, yöntem POST, „Authorization“ başlığı = „Bearer “ ve anahtar, istek gövdesi JSON ile sleep, restingHr ve hrv alanları.",
+        "„Otomasyon“ altında kişisel bir „Günün Saati“ otomasyonu oluştur (ör. her gün 8:00, „Hemen Çalıştır“) ve kestirmeyi seç.",
+        "İlk çalıştırmadan sonra uygulamada „Son alınan değerler“ görünür ve lamba belirlenir.",
+      ],
+      tips: [
+        "Apple Health'e yazan her saatle çalışır, ör. Apple Watch, Garmin, Oura, Polar veya Whoop.",
+        "Anahtar yalnızca değer gönderebilir, okuyamaz. Telefonunu kaybedersen anahtarı uygulamada sil ve yenisini oluştur.",
+        "Elle girdiğin değerlerin üzerine yalnızca Apple Health aynı gün için bir değer gönderirse yazılır.",
+      ],
+    },
     "eigene-zirkel": {
       title: "Kendi devreni oluştur ve kaydet",
       summary: "İstediğin egzersizlerden bir devre oluştur, kaydet ve istediğin zaman yeniden başlat.",
@@ -411,6 +445,25 @@ export const helpTr: HelpTexts = {
         "Özellik Plus aboneliğinden itibaren dahildir. Koçu olan danışanlar, koçlarının tarifesi içeriyorsa kullanabilir.",
       ],
     },
+    "kuehlschrank-rezept": {
+      title: "Buzdolabı tarifi",
+      summary: "Buzdolabının fotoğrafını çek ve bugün kalan makrolarına uyan tarifler al.",
+      steps: [
+        "„Beslenme“yi aç. Bugün için en üstte „Bugün ne pişirsem? Buzdolabını çek“ kartını görürsün. Ona dokun.",
+        "İlk seferde, fotoğrafların günün kalan değerleriyle birlikte yapay zekâ hizmetine iletilmesine bir kez onay verirsin.",
+        "„Fotoğraf çek“ veya „Fotoğraflardan seç“e dokun. En fazla üç fotoğraf ekleyebilirsin, örneğin buzdolabı, dondurucu ve kiler. „Ayrıca elimde olanlar“ alanına fotoğrafta olmayan malzemeleri yazabilirsin.",
+        "İstersen „Vejetaryen“ veya „Yüksek protein“ gibi tercihleri, ne kadar vaktin olduğunu ve bugün sonra bir şey daha yiyip yemeyeceğini seç.",
+        "„Tarif öner“e dokun. Yaklaşık 15 ila 40 saniye sonra tahmini kalori ve makrolar, malzemeler ve hazırlanışıyla tek porsiyonluk üç tarif görürsün. En uygun olanı en üsttedir.",
+        "„Tanınan malzemeler“ altında yanlış veya bitmiş olan her şeye dokun, gerekirse bir şey ekle ve yeni fotoğraf çekmeden „Bu seçimle yeniden öner“ ile yeni tarifler al.",
+        "Öğünü seç ve pişirdiğin tarifte „Kaydet“e dokun. Tarif günlüğünde hızlı kayıt olarak görünür.",
+      ],
+      tips: [
+        "Tarifler ve besin değerleri tahmindir. Malzemelerin tazeliğini ve intoleransları kendin kontrol et.",
+        "Fotoğraflar ve sonuçlar saklanmaz. Yalnızca fotoğraflar veya malzeme listesi, kalan günlük değerlerin ve tercihlerin iletilir, adın iletilmez.",
+        "„Yeniden öner“ dahil her öneri aylık hakkından düşer. Kalan sayı düğmenin altında yazar. Onayını Ayarlar → Onaylar altından geri alırsın.",
+        "Özellik Plus aboneliğinden itibaren dahildir. Koçu olan danışanlar, koçlarının tarifesi içeriyorsa kullanabilir.",
+      ],
+    },
     mahlzeitenfotos: {
       title: "Öğün fotoğrafları",
       summary: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Koçla çalışan danışanlar koçlarından yorum alır.",
@@ -482,6 +535,22 @@ export const helpTr: HelpTexts = {
         "„Paylaş“a veya „İndir“e dokun.",
       ],
       tips: ["Görsel yalnızca senin cihazında oluşturulur. Biz onu saklamayız."],
+    },
+    wochenvideo: {
+      title: "Haftalık video",
+      summary: "Geçen haftan izlemek, kaydetmek ve paylaşmak için kısa bir video olarak – antrenmanlar, kişisel rekorlar ve önceki haftayla karşılaştırmayla.",
+      steps: [
+        "Önceki hafta antrenman yaptıysan pazartesi günleri „Haftalık videon hazır“ bildirimini alırsın. Pazartesiden çarşambaya kadar bu ipucu ana sayfada da görünür. Videoya her zaman „İlerleme“ › „Haftalık video“ üzerinden ulaşırsın.",
+        "Video hemen başlar. „Hafta“ altında içinde bulunduğun haftayı veya son dört haftadan birini seçersin.",
+        "En fazla beş değer seç, örneğin antrenmanlar, antrenman süresi, kaldırılan ağırlık, yeni kişisel rekorlar veya mesafe. Kilon asla önceden seçilmez.",
+        "İsteğe bağlı: sonda adını ve bağlantıyı göster.",
+        "„Videoyu paylaş“a veya „Videoyu kaydet“e dokun. Video hazır olana kadar sayfada kal (yaklaşık 15 saniye).",
+      ],
+      tips: [
+        "Video yalnızca senin cihazında oluşur. Hiçbir şey yüklemiyor ve saklamıyoruz.",
+        "Laboratuvar değerleri, döngü, vücut yağı veya fotoğraflar gibi sağlık değerleri asla videoda yer almaz.",
+        "Bildirimi „Ayarlar“ › „Bildirimler“ (antrenman alanı) altından kapatabilirsin.",
+      ],
     },
     jahresrueckblick: {
       title: "Yıllık özet",
@@ -1042,6 +1111,22 @@ export const helpTr: HelpTexts = {
         "Evreye dayanarak tıbbi tavsiye verme. Şikâyetleri varsa danışan doktoruna başvurmalı.",
       ],
     },
+    "erholung-kunden": {
+      title: "Danışanlarda toparlanma lambası",
+      summary: "Danışanların seninle paylaştığında uyku, dinlenme nabzı, HRV ve toparlanma lambalarını gör.",
+      steps: [
+        "Danışanlar toparlanma lambasını kendi uygulamalarında kendileri ve gönüllü olarak açar. Bunu onlar için yapamazsın.",
+        "Bir danışan toparlanma değerlerini seninle paylaşırsa danışan dosyasını ve ardından „Paylaşılan sağlık verileri“ni aç.",
+        "Üstte bugünkü lambayı, her değerin kendi ortalamasıyla karşılaştırmasını ve son 14 günü görürsün.",
+        "Altında, kırmızı günlerde antrenmanın otomatik olarak daha hafif başlayıp başlamadığını ve son günlerin değerlerini içeren bir tablo görürsün.",
+        "Bunu planlaman için kullan, ör. art arda birkaç kırmızı günden sonra daha hafif bir hafta.",
+      ],
+      tips: [
+        "Danışan paylaşımı istediği zaman geri alabilir. O zaman hemen hiçbir şey göremezsin.",
+        "Kırmızı günlerde antrenman %20 daha az ağırlık ve bir çalışma seti eksik ile başlar; sarı günlerde %10 daha az ile bir öneri vardır. Danışan her seti serbestçe değiştirebilir.",
+        "Değerlere dayanarak tıbbi tavsiye verme.",
+      ],
+    },
     "lauftraining-kunden": {
       title: "Danışanlarının koşu antrenmanı",
       summary: "Danışanlarına 5 km'den maratona koşu planı ver; koşuları, haftalık kilometreyi, kişisel rekorları ve GPX rotalarını gör.",
@@ -1137,6 +1222,21 @@ export const helpTr: HelpTexts = {
         "Fotoğraflar ve yapay zekâ sonuçları saklanmaz. Yalnızca danışanın kaydettiğini görürsün.",
         "Her danışanın aylık bir tarama sınırı vardır. Taramalar check-in asistanının yapay zekâ kotasına sayılmaz.",
         "Değerler tahmindir. Kesin değerler için danışan her zamanki gibi tek tek besinleri kaydeder.",
+      ],
+    },
+    "kuehlschrank-rezept-kunden": {
+      title: "Danışanlar için buzdolabı tarifi",
+      summary: "Danışanların buzdolabının fotoğrafını çeker ve kalan makrolarına uyan tarifler alır.",
+      steps: [
+        "Buzdolabı tarifi tarifene dahilse danışanların bugün için beslenme günlüğünde „Bugün ne pişirsem? Buzdolabını çek“ kartını görür.",
+        "Danışan ilk seferde kendisi onay verir, buzdolabının veya kilerin fotoğrafını çeker ve „Vejetaryen“ gibi tercihleri ya da mevcut süreyi seçer.",
+        "Temel, beslenme planındaki günlük hedefler veya danışanın kendi hedefleridir; o güne kadar yenenler düşülür.",
+        "Danışan pişirdiği tarifi tek dokunuşla hızlı kayıt olarak ekler. Bunu beslenme kaydında diğer kayıtlar gibi görürsün.",
+      ],
+      tips: [
+        "Fotoğraflar ve yapay zekâ sonuçları saklanmaz. Yalnızca danışanın kaydettiğini görürsün.",
+        "Her danışanın aylık bir öneri sınırı vardır. Bu, check-in asistanının yapay zekâ kotasından düşmez.",
+        "Tarifler tahmini besin değerleri olan önerilerdir ve beslenme planının yerini tutmaz.",
       ],
     },
     "mahlzeitenfotos-kommentieren": {

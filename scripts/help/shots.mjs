@@ -17,6 +17,7 @@ import { berlinDay, localizeNutrition, selfClient } from "./nutrition-demo.mjs";
 import { localizeSupplements } from "./nutrition-goals-demo.mjs";
 import { localizeRunning, seedRunning } from "./running-demo.mjs";
 import { prepareMenuScan } from "./menu-scan-demo.mjs";
+import { prepareFridgeRecipe } from "./fridge-recipe-demo.mjs";
 import { prepareAiPlan } from "./ai-plan-demo.mjs";
 import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircuit } from "./circuit-demo.mjs";
 import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
@@ -25,6 +26,7 @@ import { seedForecast } from "./forecast-demo.mjs";
 import { seedLeadQuiz } from "./lead-quiz-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
+import { seedRecovery } from "./recovery-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
 import { localizeSocialPost, seedSocialPost } from "./social-post-demo.mjs";
 import { prepareChatReply } from "./chat-reply-demo.mjs";
@@ -86,6 +88,12 @@ for (const [c, share] of [[jana, false], [lena, true]]) {
   const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
   const member = share ? (await admin.from("organization_members").select("id").eq("organization_id", row.organization_id).eq("user_id", coachUserId).single()).data.id : null;
   await seedCycle(admin, { org: row.organization_id, clientId: row.id, shareWithMember: member });
+}
+// Erholungsampel: 3 Wochen Werte, heute rot (Jana selbst, Lena mit Freigabe an den Demo-Coach)
+for (const [c, share] of [[jana, false], [lena, true]]) {
+  const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
+  const member = share ? (await admin.from("organization_members").select("id").eq("organization_id", row.organization_id).eq("user_id", coachUserId).single()).data.id : null;
+  await seedRecovery(admin, { org: row.organization_id, clientId: row.id, shareWithMember: member });
 }
 // Team-Challenge mit zwei Teams und Schritten der letzten Tage
 const teamChallenge = await seedTeamChallenge(admin, { org: demoOrg, coachUserId });
@@ -166,6 +174,8 @@ if (!pdfOnly) {
       await localizeSocialPost(admin, { org: demoOrg, locale });
       // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
       if (list.some((a) => a.shot.focus === "scan:menu")) await prepareMenuScan(admin, { email: cfg.self.email, demoOrg, locale });
+      // Kühlschrank-Rezept: wie oben (Foto: node scripts/help/fridge-demo-image.mjs)
+      if (list.some((a) => a.shot.focus === "scan:fridge")) await prepareFridgeRecipe(admin, { email: cfg.self.email, demoOrg, locale });
       // KI-Planentwurf: Schalter, Freischaltung, Anamnese und Einwilligung der Demo-Kundin in der Aufnahmesprache
       if (list.some((a) => a.shot.focus === "scan:aiplan")) await prepareAiPlan(admin, { demoOrg, locale });
       // KI-Antwortvorschläge: Lenas Chat in der Aufnahmesprache (Vorschläge vom lokalen KI-Ersatz)
@@ -189,6 +199,15 @@ if (!pdfOnly) {
           await page.locator('[data-testid="menu-scan-submit"]').click();
           await page.locator('[data-testid="menu-results"]').waitFor({ timeout: 60_000 });
           await page.locator('[data-testid="menu-target"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
+          await page.evaluate(() => scrollBy(0, -76));
+          await page.waitForTimeout(400);
+        } else if (a.shot.focus === "scan:fridge") {
+          // fiktiven Kühlschrank hochladen, Rezepte vom lokalen KI-Ersatz holen und das erste Rezept zeigen
+          await page.locator('[data-testid="fridge-photo-input"]').setInputFiles(".tmp/fridge/fridge.jpg");
+          await page.locator('[data-testid="fridge-submit"]').click();
+          await page.locator('[data-testid="fridge-results"]').waitFor({ timeout: 60_000 });
+          await page.waitForTimeout(800);
+          await page.locator('[data-testid="fridge-target"]').evaluate((el) => el.scrollIntoView({ block: "start" }));
           await page.evaluate(() => scrollBy(0, -76));
           await page.waitForTimeout(400);
         } else if (a.shot.focus === "scan:aiplan") {
