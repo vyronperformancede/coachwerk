@@ -1,0 +1,43 @@
+# Englische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+paused-bench-press|Bench press with a short pause of the bar on the chest.|Set up as for the bench press;Hold the bar still on your chest for one to two seconds;Press up without bouncing|Losing tension during the pause;Resting the bar on the chest
+spoto-press|Bench press with a pause just above the chest.|Lower the bar under control;Stop two to three centimetres above your chest;Press up|Touching the chest;Changing the bar path
+cable-chest-press|Standing press between two cable pulleys.|Cables at chest height, staggered stance;Press the handles forward;Return under control|Upper body tipping;Arched lower back
+single-arm-dumbbell-bench|Bench press with just one dumbbell, also challenging core stability.|Lie on the bench with one dumbbell;Lower the dumbbell next to your chest;Press up without twisting|Pelvis rotating;Free arm uncontrolled
+deficit-deadlift|Deadlift from a low platform for a longer range of motion.|Stand on a 3–5 cm platform;Set up as for the deadlift;Lift the bar close to your body|Back rounding more;Platform too high
+trap-bar-deadlift|Deadlift with the hexagonal trap bar, more upright position.|Stand inside the trap bar, grip in the middle;Bend hips and knees, back neutral;Stand up|Hips shooting up;Back rounding
+seal-row|Row lying face down on a high flat bench.|Lie face down on the raised bench;Pull the bar to the bench;Lower under control|Chest lifting off;Using momentum
+single-arm-cable-row|One-arm cable row with slight rotation.|Grip the handle with one hand;Pull to your hip;Extend the arm with slight rotation|Upper body rotating too much;Shoulder shrugging up
+single-arm-lat-pulldown|Lat pulldown with one handle to address side-to-side differences.|Single handle on the high cable;Pull your elbow to your hip;Return slowly|Bending to the side;Using momentum
+neutral-grip-pull-up|Pull-up on parallel handles with palms facing each other.|Grab the parallel handles;Pull your chest to the handles;Lower under control|Using momentum;Half reps
+weighted-pull-up|Pull-up with a dip belt or dumbbell between the legs.|Attach the extra weight securely;Perform a clean pull-up;Lower under control|Too much weight;Swinging
+negative-pull-up|Slow lowering from the top pull-up position.|Jump or step into the top position;Lower under control for three to five seconds;Repeat|Dropping down;Too many reps
+seated-barbell-press|Barbell shoulder press on an upright bench.|Sit upright, bar at shoulder height;Press overhead;Lower under control|Arched lower back;Bar drifting away from the face
+single-arm-shoulder-press|Standing one-arm press with core stabilisation.|Dumbbell at shoulder height;Press straight up;Return under control|Leaning to the side;Arched lower back
+lean-away-lateral-raise|One-arm lateral raise while leaning away from a support.|Hold on to a post and lean away;Raise the dumbbell to the side;Lower slowly|Weight too heavy;Using momentum
+cable-rear-delt-fly|Crossed cable pull for the rear shoulder.|Grip the cables crossed at shoulder height;Move your arms out and back;Return under control|Bending the arms a lot;Shrugging the shoulders
+cable-hammer-curl|Hammer curls at the low cable with a rope.|Rope in a neutral grip;Curl towards your shoulders;Return under control|Elbows drifting;Using momentum
+bayesian-curl|One-arm curl facing away from the cable from a stretched position.|Back to the cable, arm behind your body;Curl the forearm forward and up;Return under control|Upper arm moving forward;Weight too heavy
+machine-preacher-curl|Guided biceps curls on the machine.|Set the seat height, upper arms on the pad;Curl the handles;Extend slowly|Letting the weight drop;Glutes lifting
+dumbbell-skull-crusher|Lying triceps extension with two dumbbells in a neutral grip.|Dumbbells above your chest;Lower them next to your head;Extend|Upper arms moving;Elbows flaring
+machine-dip|Guided dip movement on the machine.|Adjust the seat;Push the handles down;Return under control|Shoulders rolling forward;Using momentum
+single-arm-pushdown|Triceps pushdown with one handle.|Single handle on the high cable;Extend your arm downwards;Return under control|Elbow drifting;Upper body rotating
+pause-squat|Squat with a short pause in the bottom position.|Set up as for the squat;Hold for two seconds at the bottom;Stand up without bouncing|Losing tension;Going too deep without control
+safety-bar-squat|Squat with the safety squat bar, easier on the shoulders.|Position the bar, handles in front of your body;Squat deep;Stand up|Upper body tipping forward;Knees caving in
+belt-squat|Squat with the weight on a hip belt without loading the spine.|Put on the belt;Squat deep;Stand up|Half reps;Knees caving in
+pendulum-squat|Squat on the pendulum machine with an arc-shaped path.|Shoulders under the pads;Squat deep;Press up|Glutes coming off the pad;Partial movement
+cossack-squat|Lateral squat with the opposite leg straight.|Wide stance;Shift your weight onto one leg and squat deep;Switch sides|Heel lifting;Back rounding
+curtsy-lunge|Lunge stepping diagonally behind the standing leg.|Step diagonally back;Lower down;Return to standing|Knee caving in;Upper body rotating
+split-squat|Static lunge position with up and down movement.|Staggered stance;Lower straight down;Stand up without stepping|Stance too short;Knee caving in
+dumbbell-rdl|Hip hinge with dumbbells for the back of the thighs.|Dumbbells in front of your thighs;Push your hips back;Stand up|Back rounding;Knees bent too much
+kettlebell-deadlift|Beginner-friendly deadlift with a kettlebell between the feet.|Kettlebell between your feet;Hinge at the hips and grab it;Stand up|Back rounding;Squatting instead of hinging
+b-stance-hip-thrust|Hip thrust with the load focused on one leg.|One foot forward, the other slightly staggered;Extend your hips, drive through the front leg;Lower|Pelvis tilting;Arched lower back
+smith-hip-thrust|Hip thrust with a guided bar.|Upper back on the bench, bar on your hips;Extend your hips;Lower|Arched lower back;Feet positioned wrongly
+donkey-calf-raise|Calf raise with the upper body bent forward.|Upper body bent forward, balls of the feet on the edge;Raise your heels;Lower deep|Bending the knees;Partial movement
+side-plank-hip-dip|Dynamic side plank lowering and raising the hips.|Side plank;Lower your hips slightly;Raise them again|Upper body rotating;Too fast
+plank-shoulder-tap|Push-up position alternately tapping the shoulders.|High plank, feet slightly wider;One hand to the opposite shoulder;Switch without rotating the hips|Hips swaying;Arched lower back
+weighted-plank|Forearm plank with a weight plate on the upper back.|Forearm plank;Have a partner place the plate;Hold|Arched lower back;Plate on the lower back
+farmer-carry-kettlebell|Carrying two kettlebells for grip strength and posture.|Pick up the kettlebells;Walk upright;Set them down with a straight back|Shoulders slumping forward;Short, hurried steps
+overhead-carry|Walking with a dumbbell held overhead.|Dumbbell overhead, arm straight;Walk upright;Switch sides|Arched lower back;Arm bending
+sprint-intervals|Short, fast runs with breaks.|Warm up thoroughly;Short sprints with full recovery;Cool down|Starting without a warm-up;Breaks too short
+hill-walk|Walking on rising terrain.|Steady pace;Short steps uphill;Controlled downhill|Starting pace too high;Unsuitable shoes
+ski-erg|Endurance training with a pulling motion like cross-country skiing.|Handles overhead;Pull down using hip hinge and arms;Stand back up|Only using the arms;Rounded back

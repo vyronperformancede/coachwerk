@@ -1,0 +1,40 @@
+# Türkische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+back-squat|Tüm bacak kasları için halter üst sırttayken yapılan temel egzersiz.|Barı üst sırtına yerleştir, ayaklar omuz genişliğinde, ayak uçları hafif dışa;Kalça ve dizleri aynı anda bük, dizler ayak uçlarını takip etsin;En alt noktadan güçlü şekilde doğrul, sırt nötr|Dizlerin içe çökmesi;Topukların kalkması
+front-squat|Bar boynun önünde, omuzların ön kısmında squat.|Bar omuzların önünde, dirsekler yukarıda;Dik kalarak aşağı in;Doğrul, dirsekler yukarıda kalsın|Dirseklerin düşmesi;Üst gövdenin öne devrilmesi
+goblet-squat|Göğsün önünde dambıl veya kettlebell tutarak, yeni başlayanlara çok uygun squat.|Ağırlığı göğsünün önünde tut;Dik kalarak derin çömel, dirsekler dizlerin arasında;Doğrul|Topukların kalkması;Sırtın yuvarlanması
+box-squat|Derinliği kontrol etmek için kısa süre bir kutuya oturarak yapılan squat.|Kutuyu arkana yerleştir;Gerginliği kaybetmeden kontrollü şekilde otur;Kalçadan iterek doğrul|Kutuya kendini bırakmak;Sallanmak
+smith-squat|Smith makinesinde yönlendirilmiş squat.|Ayaklar barın biraz önünde;Kontrollü şekilde çömel;Doğrul|Ayakların fazla geride olması;Dizlerin içe çökmesi
+hack-squat|Sırt pedi olan hack squat makinesinde squat.|Omuzlar pedlerin altında, ayaklar omuz genişliğinde;Derin çömel;Dizleri kilitlemeden yukarı it|Kalçanın pedden ayrılması;Yarım tekrarlar
+leg-press|Leg press makinesinde yönlendirilmiş bacak itişi.|Ayaklar platformda omuz genişliğinde;Kızağı kontrollü şekilde indir, bel pedde kalsın;Yukarı it, dizleri kilitleme|Kalçanın kalkması;Sonda dizleri kilitlemek
+leg-extension|Ön uyluk için izolasyon egzersizi.|Diz eklemi makinenin dönme noktası hizasında;Bacaklarını aç;Kontrollü şekilde indir|Ağırlığı bırakıvermek;Kalçanın kalkması
+bulgarian-split-squat|Arka ayak bench'te, tek bacak squat.|Arka ayağını bench'e koy, ön ayak epey önde;Dümdüz aşağı in;Ön bacağın üzerinden doğrul|Ön dizin içe çökmesi;Çok kısa duruş
+walking-lunge|Öne doğru dönüşümlü lunge.|Öne büyük bir adım at;Arka dizini yere doğru indir;Arka bacağını öne getir|Üst gövdenin devrilmesi;Dizin içe çökmesi
+reverse-lunge|Dizler için daha dostça, geriye lunge.|Geriye adım at;Arka dizini indir;Ayağa kalk|Çok kısa adım;Dengeyi kaybetmek
+step-up|Bir kutuya veya bench'e çıkmak.|Ayağını tamamen kutuya koy;Üstteki bacakla yukarı it;Kontrollü şekilde in|Alttaki bacakla itmek;Çok yüksek kutu
+pistol-squat|Serbest bacak öne uzatılmış tek bacak squat.|Tek bacak üzerinde dur, diğeri önde;Derin çömel;Doğrul|Topuğun kalkması;Dizin içe çökmesi
+bodyweight-squat|Kendi vücut ağırlığıyla temel squat.|Ayaklar omuz genişliğinde;Kalçayı geriye ve aşağı götür;Doğrul|Topukların kalkması;Dizlerin içe çökmesi
+wall-sit|Sırt duvara dayalı tutma egzersizi.|Sırtını duvara daya, dizler yaklaşık 90 derece;Pozisyonu koru;Sakin nefes al|Dizlerin ayak uçlarını geçmesi;Elleri uyluklara dayamak
+sissy-squat|Ön uyluğu vurgulamak için geriye yaslanarak squat.|Bir desteğe tutun;Dizlerini öne it ve üst gövdeni geriye yasla;Doğrul|Diz şikayeti varken yapmak;Kontrolsüz yapmak
+leg-curl-lying|Makinede arka uyluk için izolasyon egzersizi.|Yüzüstü uzan, ped topukların üzerinde;Bacaklarını kalçana doğru bük;Yavaşça aç|Kalçanın kalkması;Hız almak
+leg-curl-seated|Oturarak, gerilmiş başlangıç pozisyonundan arka bacak curl.|Dizler dönme noktası hizasında, uyluk pedini sabitle;Bacaklarını bük;Kontrollü şekilde aç|Ağırlığı çarptırmak;Bacağın tam açılmaması
+nordic-curl|Topuklar sabitken arka bacak için eksantrik egzersiz.|Diz çök, topuklar sabit;Üst gövdeni kontrollü şekilde öne indir;Ellerinle karşıla ve geri it|Kalçanın kırılması;Çok hızlı düşmek
+single-leg-rdl|Arka bacak, kalça ve denge için tek bacak kalça menteşesi.|Tek bacak üzerinde, dambıl karşı elde;Üst gövde öne, serbest bacak geriye;Doğrul|Kalçanın açılarak dönmesi;Sırtın yuvarlanması
+stiff-leg-deadlift|Dizler neredeyse düz deadlift varyasyonu.|Dizler çok az bükülü;Gerilme hissedene kadar barı indir;Doğrul|Sırtın yuvarlanması;Fazla ağır
+glute-ham-raise|Arka bacak ve kalça için GHD bench'inde egzersiz.|Ayaklar sabit, dizler pedin arkasında;Üst gövdeni indir;Dizlerini bükerek doğrul|Kalçanın kırılması;Hız almak
+cable-pull-through|Kabloda kalça açma; kalça menteşesini öğrenmek için iyi.|Kabloya sırtını dön, halat bacaklarının arasında;Kalçanı geriye it;Kalçanı güçlü şekilde öne aç|Kollarla çekmek;Sırtın yuvarlanması
+hip-thrust|Kalça kasları için üst sırt bench'te, kalça açma.|Üst sırt bench'e dayalı, pedli bar kalçanda;Kalçanı yukarı it, çene göğse;Kontrollü şekilde indir|Beli çukurlaştırarak fazla açmak;Ayakların fazla önde olması
+glute-bridge|Sırt üstü yatarak kalça kaldırma.|Sırt üstü yat, ayaklar yerde;Vücudun düz bir çizgi olana kadar kalçanı kaldır;İndir|Belin çukurlaşması;Ayak parmaklarından itmek
+single-leg-glute-bridge|Tek bacakla kalça kaldırma.|Bir ayak yerde, diğer bacak düz;Kalçanı kaldır;İndir|Leğenin yana devrilmesi;Belin çukurlaşması
+cable-kickback|Alt makarada kalçayı geriye açma.|Ayak bilekliğini tak, istasyona tutun;Bacağını geriye aç;Kontrollü şekilde geri getir|Belin çukurlaşması;Hız almak
+hip-abduction-machine|Yan kalça kasları için makinede bacakları dışa açmak.|Otur, pedler dizlerin dış tarafında;Bacaklarını dışa it;Yavaşça geri dön|Hız almak;Üst gövdenin hareket etmesi
+hip-adduction-machine|Adduktorlar için makinede bacakları birleştirmek.|Pedler dizlerin iç tarafında;Bacaklarını birbirine bastır;Kontrollü şekilde aç|Fazla açmak;Hız almak
+banded-lateral-walk|Dizlerde veya ayak bileklerinde mini bantla yana adımlar.|Bandı tak, dizler hafif bükülü;Gerginliği koruyarak yana adım at;Yön değiştir|Ayakları tamamen birleştirmek;Üst gövdenin sallanması
+sumo-deadlift|Geniş duruşlu ve bacakların içinden tutuşlu deadlift.|Geniş duruş, ayak uçları dışa;Barı bacakların içinden kavra, göğüs önde;Kalça ve dizleri aç|Dizlerin içe çökmesi;Kalçanın erkenden fırlaması
+kettlebell-swing|Kettlebell ile patlayıcı kalça açma.|Kettlebell'i bacaklarının arasından salla, kalça geride;Kalçanı patlayıcı şekilde aç;Kettlebell'i göğüs hizasına kadar savrulmaya bırak|Kalçadan kırılmak yerine çömelmek;Kollarla kaldırmak
+frog-pump|Ayak tabanları birleşik kalça kaldırma.|Ayak tabanları birleşik, dizler dışa;Kalçanı kaldır;İndir|Belin çukurlaşması;Çok hızlı
+standing-calf-raise|Makinede veya ağırlıkla ayakta baldır kaldırma.|Ayak tabanının ön kısmı kenarda;Topuklarını olabildiğince yükselt;Topuklarını derin indir|Tam hareket yapmadan sekmek;Dizleri bükmek
+seated-calf-raise|Soleus kasına odaklanan, oturarak baldır kaldırma.|Ped dizlerinin üzerinde;Topuklarını kaldır;Derin indir|Çok hızlı;Kısmi hareket
+single-leg-calf-raise|Bir basamakta tek bacakla baldır kaldırma.|Basamağa çık, duvara tutun;Topuğunu kaldır;Derin indir|Hız almak;Dizi bükmek
+leg-press-calf-raise|Leg press makinesinde baldır çalışması.|Ayak tabanının ön kısmı alt kenarda;Platformu ayak tabanının ön kısmıyla it;Kontrollü şekilde geri dön|Ayakların platformdan kayması;Dizler bükülü
+smith-calf-raise|Yönlendirilmiş barla ayakta baldır kaldırma.|Ayak tabanının ön kısmı yükseltinin üzerinde;Topuklarını kaldır;İndir|Sekmek;Dengeyi kaybetmek
+tibialis-raise|Ön kaval kemiği kası için ayak uçlarını kaldırma.|Sırtın duvara dayalı, topuklar önde;Ayak uçlarını kaldır;İndir|Çok küçük hareket;Kalçanın duvardan ayrılması

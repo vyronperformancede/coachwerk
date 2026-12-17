@@ -1,0 +1,48 @@
+# Türkische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+power-clean|Olimpik kaldırış varyasyonu: barı yerden patlayıcı şekilde ön tutuş pozisyonuna çek.|Başlangıç pozisyonu deadlift gibi;Barı kalça açılımıyla patlayıcı şekilde hızlandır;Barın altına gir ve ön tutuş pozisyonunda yakala|Kollarla çok erken çekmek;Eğitmen olmadan ağır çalışmak
+hang-clean|Dizlerin üstündeki pozisyondan clean.|Barı uyluk hizasında tut;Kalçanı patlayıcı şekilde aç;Barı ön tutuş pozisyonunda yakala|Sırtın yuvarlanması;Kalça açılımının eksik olması
+push-press|Kısa bir diz bükmeden aldığı ivmeyle baş üstü pres.|Bar omuzların önünde;Dizlerini kısa bük ve patlayıcı şekilde aç;İvmeyi kullanarak barı başının üstüne it|Dizleri çok derin bükmek;Belin çukurlaşması
+thruster|Front squat ve hemen ardından baş üstü pres.|Bar ön tutuş pozisyonunda;Derin squat yap;Doğrulurken barı başının üstüne it|Dirseklerin düşmesi;Akıcı tek hareket yerine ayrı hareketler
+dumbbell-thruster|Dambıllarla squat ve ardından baş üstü pres.|Dambıllar omuzlarda;Squat yap;Doğrul ve it|Belin çukurlaşması;Dizlerin içe çökmesi
+burpee|Çömelme, şınav ve sıçramayı birleştiren tüm vücut egzersizi.|Çömel, ellerini yere koy;Ayaklarını geriye at, istersen şınav çek;Ayaklarını geri getir ve doğrul ya da sıçra|Kalçanın sarkması;Kontrolsüz iniş
+turkish-get-up|Kettlebell baş üstündeyken sırt üstü pozisyondan ayağa kalkma.|Sırt üstü yat, kettlebell omzunun üstünde dik;Dirsek, el ve diz üzerinden belirli adımlarla ayağa kalk;Ters sırayla geri dön|Kettlebell'i gözden kaçırmak;Çok ağır ağırlık
+kettlebell-clean|Kettlebell'i rack pozisyonuna çekme.|Kettlebell bacaklarının arasında;Kalçanı aç ve kettlebell'i vücuduna yakın götür;Rack pozisyonunda yakala|Kettlebell'in ön kola çarpması;Kolla çekmek
+kettlebell-snatch|Kettlebell'i salınımdan tek hareketle baş üstüne taşıma.|Bacaklarının arasından salla;Kalçanı patlayıcı şekilde aç;Kettlebell'i baş üstünde yakala|Kolun yukarıda bükülmesi;Kontrolsüz çarpma
+man-maker|Dambıllarla şınav, row, clean ve presin birleşimi.|Dambıllar üzerinde şınav ve her tarafa bir row;Sıçrayarak kalk ve dambılları clean yap;Baş üstüne it|Gövde gerginliğini kaybetmek;Çok ağır dambıllar
+sled-push|Yüklü kızağı itme.|Eller tutamaklarda, vücut öne eğik;Güçlü ve kısa adımlar;Düzenli şekilde it|Kambur sırt;Çok uzun adımlar
+wall-ball|Sağlık topuyla squat ve duvardaki hedefe atış.|Top göğsünün önünde;Squat yap;Doğrulurken topu hedefe at ve yakala|Topun vücuttan çok uzak olması;Yarım squat
+medicine-ball-slam|Slam topunu güçlü şekilde yere çarpma.|Top başının üstünde;Güçlü şekilde yere çarp;Topu düz sırtla yerden al|Topu alırken sırtın yuvarlanması;Uygun olmayan top
+bear-crawl|Dizler havada, dört ayak pozisyonunda ilerleme.|Dört ayak pozisyonu, dizler yerin hemen üstünde;Çapraz el ve ayakla ileri hareket et;Sırtını düz tut|Kalçanın çok yukarıda olması;Çok uzun adımlar
+box-jump|Sağlam bir kutuya çift ayakla sıçrama.|Kutunun önünde dur;Kollarını geri savur ve patlayıcı şekilde sıçra;Kutuya yumuşak in, aşağı adım at|Yüksek tekrarlarda aşağı atlamak;Kutunun çok yüksek olması
+jump-squat|Patlayıcı dikey sıçramalı squat.|Squat yap;Patlayıcı şekilde yukarı sıçra;Yumuşak in ve yaylan|Sert iniş;Dizlerin içe çökmesi
+broad-jump|Durarak çift ayakla ileri sıçrama.|Kollarını geri savur, kalçadan bük;Patlayıcı şekilde ileri sıçra;Dengeli in|Dengesiz iniş;Dizlerin içe çökmesi
+jumping-jack|Kolları ve bacakları açıp kapatarak ritmik sıçrama.|Ayaklar bitişik, kollar aşağıda;Sıçrayarak bacakları aç ve kolları kaldır;Sıçrayarak geri dön|Sert iniş;Ritimsiz olmak
+high-knees|Dizleri yükseğe çekerek yerinde koşma.|Dik dur;Dizlerini sırayla kalça hizasına kaldır;Kollarını aktif kullan|Geriye yaslanmak;Topuk üzerine inmek
+jump-rope|İp atlama.|İpi bileklerinden çevir;Ayak parmak uçlarında hafifçe sıçra;Ritmi koru|Çok yüksek sıçramak;Kolların vücuttan çok uzak olması
+running|Açık havada veya pistte koşu.|Hafifçe ısın;Düzenli bir tempo seç;Soğuma koşusu yap|Çok hızlı başlamak;Yüksek tempoda sert topuk basışı
+treadmill|Koşu bandında yürüme veya koşma.|Düşük hızla başla;Tempo ve eğimi ayarla;Yavaşça soğu|Tutunma koluna tutunmak;Ön kenara çok yakın durmak
+incline-walk|Koşu bandında eğimli tempolu yürüyüş.|Eğimi ayarla;Dik ve tempolu yürü;Tutunmadan|Korkuluğa tutunmak;Eğimin çok yüksek olması
+cycling|Açık havada veya kondisyon bisikletinde bisiklet.|Sele yüksekliğini ayarla;Düzenli pedal çevir;Yükü artır|Yanlış sele yüksekliği;Direncin çok yüksek olması
+stationary-bike|Kondisyon bisikletinde dayanıklılık antrenmanı.|Seleyi ayarla;Direnci seç;Düzenli pedal çevir|Direncin çok yüksek olması;Kambur sırt
+elliptical|Eliptik bisiklette eklem dostu dayanıklılık antrenmanı.|Makineye çık, tutamakları kavra;Düzenli hareket et;Direnci ayarla|Tutamaklara yaslanmak;Direncin çok düşük olması
+rowing-machine|Kürek makinesinde tüm vücut dayanıklılık antrenmanı.|Önce bacaklarla it, sonra gövdeni geriye al, sonra kollarla çek;Ters sırayla geri dön;Ritmi koru|Sadece kollarla çekmek;Kambur sırt
+stair-climber|Merdiven makinesinde basamak çıkma.|Dik dur;Düzenli adım at;Tempoyu ayarla|Tutamaklara yaslanmak;Çok hızlı yapmak
+swimming|Suda dayanıklılık antrenmanı.|Isınma yüzüşü yap;Düzenli tempo tut;Soğuma yüzüşü yap|Mola vermeden kendini zorlamak;Yanlış nefes tekniği
+walking|Düşük eşikli aktivite olarak tempolu yürüyüş.|Rahat ayakkabı giy;Tempolu yürü;Süreyi kademeli artır|Çok hızlı başlamak;Kötü ayakkabı
+assault-bike|Yoğun interval antrenmanı için kol kollu, hava dirençli bisiklet.|Seleyi ayarla;Kolları ve bacakları aynı anda kullan;Intervalleri yönet|Çok hızlı başlamak;Selenin yanlış ayarlanması
+battle-rope|Ağır halatlarla dalga hareketleri.|Dizler hafif bükük, halat uçlarını tut;Sırayla veya aynı anda dalga oluştur;Gövdeni sabit tut|Kambur sırt;Sadece ellerden çalışmak
+shadow-boxing|Dayanıklılık antrenmanı olarak partnersiz boks hareketleri.|Temel duruşa geç;Yumrukları gevşek ve kontrollü at;Ayak hareketlerini ekle|Dirsekleri tamamen kilitlemek;Gardın olmaması
+hip-flexor-stretch|Yarım diz çökme pozisyonunda kalça fleksörü esnetmesi.|Yarım diz çökme pozisyonu;Leğenini dikleştir ve kalçanı öne it;Pozisyonu koru ve sakin nefes al|Belin çukurlaşması;Aşırı gerginlik
+hamstring-stretch|Arka uyluk esnetmesi.|Bir bacak düz şekilde yükseltinin üzerinde;Düz sırtla üst gövdeni öne eğ;Pozisyonu koru|Kambur sırt;Yaylanmak
+pigeon-stretch|Kalça ve kalça çevresi kasları için esneme.|Ön bacak vücudun önünde bükülü;Arka bacak düz;Üst gövdeni öne doğru bırak|Leğenin yana devrilmesi;Diz ağrısını görmezden gelmek
+worlds-greatest-stretch|Kalça, göğüs omurgası ve bacak arkası için birleşik mobilite.|Lunge pozisyonu, el ayağın iç yanında;Üst gövdeni ön bacak tarafına doğru aç;Taraf değiştir|Çok hızlı yapmak;Arka dizin düşmesi
+cat-cow|Dört ayak pozisyonunda omurga mobilitesi.|Dört ayak pozisyonuna geç;Sırtını yuvarla;Sırtını nazikçe çukurlaştırarak indir|Çok hızlı yapmak;Ağrılı uç pozisyonlar
+thoracic-rotation|Yan yatarak veya dört ayak pozisyonunda göğüs omurgası rotasyon mobilitesi.|Yan yat, dizler bükülü;Üstteki kolu aç ve üst gövdeni döndür;Geri dön|Dizlerin ayrılması;Momentum kullanmak
+shoulder-dislocate|Bir sopayı veya bandı başın üstünden arkaya götürüp geri getirme.|Sopayı geniş tut;Düz kollarla başının üstünden arkaya götür;Öne geri getir|Tutuşun çok dar olması;Belin çukurlaşması
+deep-squat-hold|Kalça ve ayak bileği mobilitesini geliştirmek için derin squat pozisyonunda bekleme.|Derin squat pozisyonuna in;Göğüs dik, topuklar yerde;Pozisyonu koru|Topukların kalkması;Ağrıyı görmezden gelmek
+ankle-mobility|Ayak bileği mobilitesini geliştirmek için dizi duvara doğru götürme.|Ayak duvarın önünde;Dizini ayak parmaklarının üzerinden duvara götür, topuk yerde kalsın;Geri dön|Topuğun kalkması;Dizin içe düşmesi
+childs-pose|Sırt ve omuzlar için rahatlatıcı esneme.|Diz çök, kalça topuklara doğru;Kollarını öne uzat;Sakin nefes al|Rahatsız edici diz yükünü görmezden gelmek;Nefesi tutmak
+foam-roll-quads|Foam roller ile ön uyluğa kendi kendine masaj.|Yüzüstü roller üzerine uzan;Dizden kalçaya doğru yavaşça yuvarla;Baskıyı ayarla|Çok hızlı yuvarlamak;Doğrudan eklemlerin üzerinden geçmek
+foam-roll-back|Üst sırta kendi kendine masaj.|Roller üst sırtının altında;Kalçanı kaldır ve yavaşça yuvarla;Boyun gevşek|Bel bölgesinde yuvarlamak;Çok hızlı yapmak
+ninety-ninety|Oturarak kalçanın iç ve dış rotasyonu arasında geçiş.|Otur, iki diz de 90 derece;Dizlerini diğer tarafa devir;Üst gövde dik|Ellerle çok fazla destek almak;Çok hızlı yapmak
+wall-slide|Omuz mobilitesi ve duruş için kolları duvarda yukarı kaydırma.|Sırt ve kollar duvarda;Kollarını yukarı kaydır;Yavaşça geri indir|Belin çukurlaşması;Kolların duvardan ayrılması

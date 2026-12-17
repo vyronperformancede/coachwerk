@@ -14,6 +14,9 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Übungsbeschreibungen auf Englisch und Türkisch", items: [
+    "Beschreibung, Ausführungsschritte und häufige Fehler aller 260 Übungen der Bibliothek gibt es jetzt auch auf Englisch und Türkisch. Die App zeigt automatisch die Fassung in deiner Sprache.",
+  ] },
   { date: "2026-12-17", title: "Übungsnamen auf Türkisch", items: [
     "Auf Türkisch zeigt die App jetzt türkische Übungsnamen (z. B. „Barfiks“, „Şınav“, „Halter ile Squat“), wie auf den Muskelbildern. Gängige Studiobegriffe bleiben, wie sie sind.",
     "Die Übungssuche findet Übungen auf Deutsch, Englisch und Türkisch. Eigene Übungen können zusätzlich einen türkischen Namen bekommen.",
@@ -233,6 +236,9 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Exercise descriptions in English and Turkish", items: [
+    "Description, steps and common mistakes for all 260 library exercises are now also available in English and Turkish. The app automatically shows the version in your language.",
+  ] },
   { date: "2026-12-17", title: "Exercise names in Turkish", items: [
     "In Turkish, the app now shows Turkish exercise names (e.g. “Barfiks”, “Şınav”, “Halter ile Squat”), just like the muscle images. Common gym terms stay as they are.",
     "Exercise search finds exercises in German, English and Turkish. Your own exercises can also get a Turkish name.",
@@ -452,6 +458,9 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Egzersiz açıklamaları İngilizce ve Türkçe", items: [
+    "Kütüphanedeki 260 egzersizin tamamının açıklaması, uygulama adımları ve sık yapılan hataları artık İngilizce ve Türkçe de mevcut. Uygulama senin dilindeki sürümü otomatik olarak gösterir.",
+  ] },
   { date: "2026-12-17", title: "Türkçe egzersiz adları", items: [
     "Uygulama Türkçede artık kas görsellerindeki gibi Türkçe egzersiz adlarını gösteriyor (ör. „Barfiks“, „Şınav“, „Halter ile Squat“). Salonlarda yaygın terimler olduğu gibi kalıyor.",
     "Egzersiz araması Almanca, İngilizce ve Türkçe adlarla bulur. Kendi egzersizlerine de Türkçe bir ad verebilirsin.",

@@ -1,0 +1,29 @@
+# Englische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+barbell-curl|Basic biceps exercise with a barbell.|Underhand grip on the bar at shoulder width;Curl your forearms up, elbows at your sides;Lower under control|Swinging from the back;Elbows drifting forward
+ez-bar-curl|Biceps curls with an EZ bar, easier on the wrists.|Grip the EZ bar at the angled parts;Curl the bar towards your shoulders;Lower slowly|Half reps;Upper body swinging
+dumbbell-curl|Biceps curls with dumbbells, together or alternating.|Dumbbells at your sides, palms facing forward;Curl the dumbbells towards your shoulders;Lower under control|Momentum;Elbows lifting
+hammer-curl|Neutral-grip curls for biceps, brachialis and forearm.|Hold the dumbbells with thumbs up;Curl the dumbbells, grip stays neutral;Lower|Elbows moving forward;Momentum
+incline-dumbbell-curl|Curls on an incline bench from a stretched starting position.|Sit on the incline bench and let your arms hang;Curl the dumbbells without moving your upper arms;Lower slowly|Shoulders rolling forward;Too much weight
+preacher-curl|Curls on a preacher bench to isolate the biceps.|Rest your upper arms on the pad;Curl the bar up;Lower under control to almost full extension|Dropping the weight at the bottom;Lifting your glutes
+concentration-curl|Seated single-arm curl with the elbow braced against the thigh.|Brace your elbow against the inside of your thigh;Curl the dumbbell to your shoulder;Lower slowly|Upper body helping;Incomplete extension
+cable-curl|Biceps curls on the low cable.|Grip the bar on the low cable;Curl to your shoulders;Return under control|Elbows moving back;Momentum
+spider-curl|Curls lying face down on an incline bench with arms hanging straight down.|Lie face down on the incline bench;Curl the dumbbells up;Lower slowly|Upper arms swinging;Too much weight
+reverse-curl|Overhand curls for the forearm extensors and brachialis.|Overhand grip on the bar at shoulder width;Curl to your shoulders;Lower|Wrists bending;Momentum
+wrist-curl|Isolation exercise for the forearm flexors.|Forearms on your thighs, palms up;Curl your wrists up;Lower slowly|Forearms lifting off;Too much weight
+reverse-wrist-curl|Isolation exercise for the forearm extensors.|Forearms on your thighs, palms down;Extend your wrists upwards;Lower|Too much weight;Momentum
+farmers-walk|Walking with heavy weights in both hands for grip strength and core stability.|Pick up heavy dumbbells at your sides;Walk upright with short steps;Set them down under control|Shoulders slumping forward;Rounded back when picking up
+dead-hang|Passive or active hanging from a pull-up bar for grip strength.|Grip the bar at shoulder width;Hang with straight arms, shoulders slightly engaged;Hold the position|Jumping off abruptly;Shoulders fully passive despite discomfort
+plate-pinch|Holding weight plates between fingers and thumb.|Put two plates together, smooth sides out;Hold them with your fingertips;Hold the position|Plates dropping on your feet;Plates too heavy
+close-grip-bench-press|Bench press with a shoulder-width grip to emphasise the triceps.|Grip the bar at shoulder width;Lower to your lower chest, elbows close to your body;Press up|Grip too narrow strains the wrists;Elbows flared
+skull-crusher|Lying triceps extension with an EZ bar.|Hold the bar above your chest;Bend your forearms and lower the bar towards your forehead;Extend, upper arms stay still|Elbows drifting out;Upper arms moving along
+overhead-triceps-extension|Overhead triceps extension with one dumbbell.|Hold the dumbbell overhead with both hands;Lower it behind your head;Extend|Arched lower back;Elbows flared wide
+triceps-pushdown|Extending the arms on the high cable with a bar or rope.|Take the handle on the high cable;Extend your arms down, elbows at your sides;Return under control|Elbows drifting forward;Leaning your body onto it
+rope-pushdown|Rope triceps pushdown, pulling the rope apart at the end of the movement.|Grip the rope, elbows at your sides;Extend down and pull the rope ends apart;Return under control|Shoulders helping;Incomplete extension
+overhead-cable-extension|Overhead triceps extension with your back to the cable.|Grip the rope, stand with your back to the tower;Extend your arms forward and up;Bend under control|Elbows moving a lot;Arched lower back
+triceps-kickback|Extending the arm backwards in a bent-over stance.|Lean your upper body forward, upper arm parallel to your body;Extend your forearm backwards;Return slowly|Upper arm dropping;Momentum
+bench-dip|Dips with your hands on a bench behind your body.|Hands shoulder-width on the edge of the bench;Lower your body under control;Press up|Going too deep with shoulder pain;Shoulders rolling forward
+triceps-dip|Dips on parallel bars with an upright upper body.|Support yourself on the bars, upper body upright;Lower until your upper arms are roughly parallel;Press up|Shoulders shrugging towards the ears;Uncontrolled lowering
+jm-press|A mix of close-grip bench press and lying triceps extension.|Grip the bar close;Lower the bar towards your chin, elbows forward;Extend|Too much weight;Unclear bar path
+diamond-push-up|Push-up with your hands close together.|Thumbs and index fingers form a triangle under your chest;Lower your chest to your hands;Press up|Hips sagging;Elbows flaring far out
+band-curl|Biceps curls with a resistance band.|Stand on the band, grip the ends;Curl to your shoulders;Return under control|Elbows drifting;Band too slack
+band-triceps-extension|Overhead triceps extension with a resistance band.|Anchor the band under your foot, ends behind your head;Extend your arms up;Bend under control|Arched lower back;Elbows flared

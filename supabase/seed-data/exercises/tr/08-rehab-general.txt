@@ -1,0 +1,11 @@
+# Türkische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+clamshell|Yan yatarken yan kalça kasları için genel güçlendirme egzersizi.|Yan yat, dizler bükülü, bant dizlerin üstünde;Üstteki dizini aç, ayaklar bitişik kalsın;Kontrollü şekilde kapat|Leğenin geriye dönmesi;Bandın çok sert olması
+side-lying-leg-raise|Yan yatarken üst bacağı yana kaldırma.|Yan yat, bacaklar düz;Üst bacağını hafif geriye ve yukarı kaldır;Yavaşça indir|Leğenin devrilmesi;Bacağın öne gitmesi
+scapular-push-up|Kollar düzken şınav pozisyonunda kürek kemiklerini hareket ettirme.|Şınav pozisyonu;Kürek kemiklerini birbirine doğru indir;Ayrı it|Kolları bükmek;Kalçanın sarkması
+chin-tuck|Boyun kasları için genel duruş egzersizi.|Dik otur veya dur;Çeneni düz şekilde geriye it;Kısa tut ve bırak|Başı aşağı eğmek;Çok fazla kuvvet
+prone-y-t-w|Yüzüstü yatarken kolları Y, T ve W şeklinde kaldırma.|Yüzüstü yat, alnın bir havlunun üzerinde;Kollarını sırayla Y, T ve W şeklinde kaldır;Kontrollü şekilde indir|Boynu aşırı germek;Momentum kullanmak
+heel-slide|Genel diz hareketliliği için sırt üstü yatarken topuğu kaydırma.|Sırt üstü yat, bacaklar düz;Topuğunu kalçana doğru kaydır;Tekrar uzat|Ağrılı uç pozisyonlar;Leğenin kalkması
+quad-set|Ön uyluğu izometrik olarak kasma.|Otur veya uzan, bacak düz;Diz arkasını zemine doğru bastır;Birkaç saniye tut|Nefesi tutmak;Bunun yerine kalçayı kasmak
+single-leg-balance|Tek ayak üzerinde denge antrenmanı.|Tek ayak üzerinde dur, diz hafif bükük;Pozisyonu koru;Taraf değiştir|Denge sorununda destek almamak;Kalçanın devrilmesi
+wrist-mobility|Bileklerin her yöne nazik hareketleri.|Dört ayak pozisyonunda veya ayakta;Bileklerini çevir ve nazikçe esnet;Sakin nefes al|Çok fazla baskı;Ağrıyı görmezden gelmek
+diaphragmatic-breathing|Rahatlamak için sırt üstü yatarken bilinçli karın nefesi.|Sırt üstü yat, bir elin karnında;Burnundan nefes al, karnın yükselsin;Yavaşça nefes ver|Omuzların kalkması;Çok hızlı nefes almak

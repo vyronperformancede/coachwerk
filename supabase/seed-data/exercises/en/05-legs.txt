@@ -1,0 +1,40 @@
+# Englische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+back-squat|Compound exercise with the barbell on the upper back for all leg muscles.|Rest the bar on your upper back, feet shoulder-width, toes slightly out;Bend hips and knees at the same time, knees tracking over the toes;Drive up powerfully from the bottom, back neutral|Knees caving in;Heels lifting
+front-squat|Squat with the bar resting on the front of the shoulders in front of the neck.|Bar on the front of your shoulders, elbows high;Squat down staying upright;Stand up, elbows stay high|Elbows dropping;Upper body tipping forward
+goblet-squat|Squat holding a dumbbell or kettlebell in front of the chest, very beginner-friendly.|Hold the weight in front of your chest;Squat deep staying upright, elbows between your knees;Stand up|Heels lifting;Back rounding
+box-squat|Squat with a brief sit on a box to control depth.|Place the box behind you;Sit down under control without losing tension;Stand up driving from the hips|Dropping onto the box;Rocking
+smith-squat|Guided squat on the Smith machine.|Feet slightly in front of the bar;Bend under control;Stand up|Feet too far back;Knees caving in
+hack-squat|Squat on the hack squat machine with back pad.|Shoulders under the pads, feet shoulder-width;Squat deep;Press up without locking the knees|Glutes coming off the pad;Half reps
+leg-press|Guided leg pressing movement on the leg press.|Feet shoulder-width on the platform;Lower the sled under control, lower back stays on the pad;Press up, don't lock out the knees|Glutes lifting;Knees locking at the top
+leg-extension|Isolation exercise for the front of the thigh.|Knee joint aligned with the machine's pivot;Extend your legs;Lower under control|Dropping the weight;Glutes lifting
+bulgarian-split-squat|Single-leg squat with the rear foot on a bench.|Rear foot on the bench, front foot well forward;Lower straight down;Stand up through the front leg|Front knee caving in;Stance too short
+walking-lunge|Alternating forward lunges.|Take a big step forward;Lower the back knee towards the floor;Bring the back leg forward|Upper body tipping;Knee caving in
+reverse-lunge|Backward lunge, a more knee-friendly variation.|Step back;Lower the back knee;Return to standing|Step too short;Losing balance
+step-up|Stepping up onto a box or bench.|Place your whole foot on the box;Press up through the top leg;Step down under control|Pushing off with the bottom leg;Box too high
+pistol-squat|Single-leg squat with the free leg extended forward.|Stand on one leg, the other forward;Squat deep;Stand up|Heel lifting;Knee caving in
+bodyweight-squat|Basic squat with your own bodyweight.|Feet shoulder-width;Hips back and down;Stand up|Heels lifting;Knees caving in
+wall-sit|Isometric hold with your back against a wall.|Back against the wall, knees at about 90 degrees;Hold the position;Breathe calmly|Knees past the toes;Resting your hands on your thighs
+sissy-squat|Squat with a backward lean to emphasise the front of the thigh.|Hold on to a support;Push your knees forward and lean your upper body back;Stand up|Doing it with knee pain;Uncontrolled
+leg-curl-lying|Isolation exercise for the back of the thigh on a machine.|Lie face down, pad above your heels;Curl your lower legs towards your glutes;Extend slowly|Hips lifting;Momentum
+leg-curl-seated|Hamstring curl on the seated machine from a stretched starting position.|Knees aligned with the pivot, secure the thigh pad;Curl your legs;Extend under control|Letting the weight slam;Incomplete extension
+nordic-curl|Eccentric hamstring exercise with your heels anchored.|Kneel with your heels anchored;Lower your upper body forward under control;Catch yourself with your hands and push back|Hips bending;Falling too fast
+single-leg-rdl|Single-leg hip hinge for hamstrings, glutes and balance.|Stand on one leg, dumbbell in the opposite hand;Upper body forward, free leg back;Stand up|Hips rotating open;Back rounding
+stiff-leg-deadlift|Deadlift variation with almost straight knees.|Knees only slightly bent;Lower the bar until you feel the stretch;Stand up|Back rounding;Too heavy
+glute-ham-raise|Exercise on the GHD bench for hamstrings and glutes.|Feet anchored, knees behind the pad;Lower your upper body;Come up by bending your knees|Hips bending;Momentum
+cable-pull-through|Hip extension on a cable, good for learning the hip hinge.|Back to the cable, rope between your legs;Push your hips back;Drive your hips forward powerfully|Pulling with the arms;Back rounding
+hip-thrust|Hip extension with the upper back on a bench for the glutes.|Upper back against the bench, padded bar on your hips;Drive your hips up, chin towards chest;Lower under control|Overextending into an arched back;Feet too far forward
+glute-bridge|Hip raise lying on your back.|Lie on your back, feet flat;Raise your hips until your body forms a line;Lower|Arched lower back;Pushing through the toes
+single-leg-glute-bridge|Hip raise on one leg.|One foot flat, the other leg straight;Raise your hips;Lower|Pelvis tilting to the side;Arched lower back
+cable-kickback|Hip extension backwards on the low cable.|Put on the ankle strap, hold on to the tower;Extend your leg back;Return under control|Arched lower back;Momentum
+hip-abduction-machine|Spreading the legs on the machine for the side glutes.|Sit with the pads on the outside of your knees;Push your legs outwards;Return slowly|Momentum;Upper body moving
+hip-adduction-machine|Bringing the legs together on the machine for the adductors.|Pads on the inside of your knees;Squeeze your legs together;Open under control|Opening too far;Momentum
+banded-lateral-walk|Side steps with a mini band around the knees or ankles.|Put on the band, knees slightly bent;Take side steps keeping tension;Change direction|Bringing the feet fully together;Upper body bobbing
+sumo-deadlift|Deadlift with a wide stance and a grip inside the legs.|Wide stance, toes pointing out;Grip the bar inside your legs, chest up;Extend hips and knees|Knees caving in;Hips shooting up
+kettlebell-swing|Explosive hip extension with a kettlebell.|Swing the kettlebell between your legs, hips back;Extend your hips explosively;Let the kettlebell swing to chest height|Squatting instead of hinging;Lifting with the arms
+frog-pump|Hip raise with the soles of the feet together.|Soles together, knees out;Raise your hips;Lower|Arched lower back;Too fast
+standing-calf-raise|Standing calf raise on a machine or with weight.|Balls of your feet on the edge;Raise your heels as high as possible;Lower your heels deep|Bouncing without full range;Bending the knees
+seated-calf-raise|Seated calf raise focusing on the soleus.|Pad on your knees;Raise your heels;Lower deep|Too fast;Partial range
+single-leg-calf-raise|Single-leg calf raise on a step.|Stand on a step, hold on to the wall;Raise your heel;Lower deep|Momentum;Bending the knee
+leg-press-calf-raise|Calf training on the leg press.|Balls of your feet on the lower edge;Push the platform away with the balls of your feet;Return under control|Feet slipping off the platform;Knees bent
+smith-calf-raise|Standing calf raise with a guided bar.|Balls of your feet on a raised surface;Raise your heels;Lower|Bouncing;Losing balance
+tibialis-raise|Raising the toes for the front shin muscle.|Back against the wall, heels forward;Raise your toes;Lower|Too small a movement;Glutes leaving the wall

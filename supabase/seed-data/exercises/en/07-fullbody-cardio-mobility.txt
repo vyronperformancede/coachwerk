@@ -1,0 +1,48 @@
+# Englische Texte zur Übungsbibliothek: slug|Beschreibung|Schritte (;)|Fehler (;)
+power-clean|Olympic lifting variation: explosively pull the bar from the floor into the front rack position.|Start position as for the deadlift;Accelerate the bar explosively through hip extension;Drop under the bar and catch it in the front rack position|Pulling with the arms too early;Practising heavy without coaching
+hang-clean|Clean from a position above the knees.|Hold the bar at thigh height;Extend your hips explosively;Catch the bar in the front rack position|Rounding the back;Missing hip extension
+push-press|Overhead press with drive from a short dip.|Bar on the front of your shoulders;Dip briefly at the knees and extend explosively;Use the drive to press the bar overhead|Dipping too deep;Arched lower back
+thruster|Front squat followed directly by an overhead press.|Bar in the front rack position;Squat deep;Press the bar overhead as you stand up|Elbows dropping;Separate movements instead of one fluid motion
+dumbbell-thruster|Squat with dumbbells followed by an overhead press.|Dumbbells on your shoulders;Squat down;Stand up and press|Arched lower back;Knees caving in
+burpee|Full-body exercise combining squat, push-up and jump.|Squat down, hands on the floor;Jump your feet back, optional push-up;Jump your feet in and stand up or jump|Hips sagging;Uncontrolled landing
+turkish-get-up|Standing up from lying on your back with a kettlebell held overhead.|Lie on your back, kettlebell vertical above your shoulder;Stand up in set steps via elbow, hand and knee;Return in reverse order|Losing sight of the kettlebell;Weight too heavy
+kettlebell-clean|Cleaning the kettlebell into the rack position.|Kettlebell between your legs;Extend your hips and keep the kettlebell close to your body;Catch it in the rack position|Kettlebell slamming onto the forearm;Pulling with the arm
+kettlebell-snatch|Kettlebell from the swing to overhead in one movement.|Swing between your legs;Extend your hips explosively;Catch the kettlebell overhead|Arm bending at the top;Uncontrolled impact
+man-maker|Combination of push-up, row, clean and press with dumbbells.|Push-up on the dumbbells with one row per side;Jump up and clean the dumbbells;Press overhead|Losing core tension;Dumbbells too heavy
+sled-push|Pushing a loaded sled.|Hands on the handles, body leaning forward;Powerful, short steps;Push steadily|Rounded back;Steps too long
+wall-ball|Squat with a medicine ball and a throw at a target on the wall.|Ball in front of your chest;Squat;Throw the ball to the target as you stand up and catch it|Ball too far from the body;Half squats
+medicine-ball-slam|Powerfully slamming a slam ball onto the floor.|Ball overhead;Slam it powerfully onto the floor;Pick up the ball with a straight back|Rounded back when picking it up;Unsuitable ball
+bear-crawl|Moving on all fours with the knees hovering.|On all fours, knees just above the floor;Move forward with opposite hand and foot;Keep your back flat|Hips too high;Steps too long
+box-jump|Two-footed jump onto a stable box.|Stand in front of the box;Swing back and jump explosively;Land softly on the box, step down|Jumping down at high rep counts;Box too high
+jump-squat|Squat with an explosive vertical jump.|Squat;Jump up explosively;Land softly and absorb|Hard landing;Knees caving in
+broad-jump|Two-footed standing jump forward.|Swing your arms back, bend at the hips;Jump forward explosively;Land in a stable position|Unstable landing;Knees caving in
+jumping-jack|Rhythmic jumping, opening and closing arms and legs.|Feet together, arms down;Jump your legs apart and raise your arms;Jump back|Hard landing;Out of rhythm
+high-knees|Running on the spot with high knees.|Stand upright;Bring your knees up to hip height alternately;Actively swing your arms|Leaning back;Landing on the heel
+jump-rope|Skipping with a jump rope.|Turn the rope from your wrists;Jump lightly on the balls of your feet;Keep the rhythm|Jumping too high;Arms too far from the body
+running|Running outdoors or on the track.|Warm up easily;Choose a steady pace;Cool down|Starting too fast;Heavy heel strike at high pace
+treadmill|Walking or running on the treadmill.|Start at a low speed;Adjust pace and incline;Slow down gradually|Holding on to the handrail;Too close to the front edge
+incline-walk|Brisk walking on an inclined treadmill.|Set the incline;Walk briskly and upright;Without holding on|Holding on to the rail;Incline too steep
+cycling|Cycling outdoors or on an exercise bike.|Adjust the saddle height;Pedal steadily;Increase the load|Wrong saddle height;Resistance too high
+stationary-bike|Endurance training on the exercise bike.|Adjust the saddle;Choose the resistance;Pedal steadily|Resistance too high;Rounded back
+elliptical|Joint-friendly endurance training on the cross trainer.|Step on, grab the handles;Move steadily;Adjust the resistance|Leaning on the handles;Resistance too low
+rowing-machine|Full-body endurance training on the rowing machine.|Drive with the legs, then lean back, then pull with the arms;Return in reverse order;Keep the rhythm|Pulling only with the arms;Rounded back
+stair-climber|Climbing stairs on the stair machine.|Stand upright;Step steadily;Adjust the pace|Leaning on the handles;Too fast
+swimming|Endurance training in the water.|Swim a warm-up;Keep a steady pace;Swim a cool-down|Overdoing it without breaks;Poor breathing technique
+walking|Brisk walking as a low-threshold activity.|Comfortable footwear;Walk briskly;Increase duration gradually|Starting too fast;Poor footwear
+assault-bike|Air-resistance bike with arm handles for intense intervals.|Adjust the saddle;Use arms and legs at the same time;Control the intervals|Starting too fast;Saddle set incorrectly
+battle-rope|Wave movements with heavy ropes.|Knees slightly bent, hold the rope ends;Create waves alternately or together;Keep your core stable|Rounded back;Working only from the hands
+shadow-boxing|Boxing movements without a partner as endurance training.|Take your stance;Punch loosely and with control;Add footwork|Locking out the elbows;No guard
+hip-flexor-stretch|Hip flexor stretch in a half-kneeling position.|Half-kneeling position;Tuck the pelvis and push the hips forward;Hold and breathe calmly|Arched lower back;Too much tension
+hamstring-stretch|Stretch for the back of the thigh.|One leg straight on a raised surface;Lean your upper body forward with a straight back;Hold|Rounded back;Bouncing
+pigeon-stretch|Stretch for the glutes and hip muscles.|Front leg bent in front of your body;Back leg straight;Let your upper body sink forward|Pelvis tilting sideways;Ignoring knee pain
+worlds-greatest-stretch|Combined mobility for the hips, thoracic spine and back of the legs.|Lunge, hand on the inside next to your foot;Rotate your upper body open towards the front leg;Switch sides|Too fast;Back knee sinking
+cat-cow|Spinal mobility on all fours.|On all fours;Round your back;Gently lower your back into an arch|Too fast;Painful end positions
+thoracic-rotation|Rotational mobility of the thoracic spine lying on your side or on all fours.|Lie on your side, knees bent;Open the top arm and rotate your upper body;Return|Knees separating;Using momentum
+shoulder-dislocate|Moving a stick or band over your head to the back and returning.|Grip the stick wide;Move it over your head to the back with straight arms;Bring it back to the front|Grip too narrow;Arched lower back
+deep-squat-hold|Holding the deep squat position to improve hip and ankle mobility.|Sink into a deep squat;Chest up, heels on the floor;Hold|Heels lifting;Ignoring pain
+ankle-mobility|Driving the knee towards the wall to improve ankle mobility.|Foot in front of the wall;Drive your knee over your toes towards the wall, heel stays down;Return|Heel lifting;Knee caving in
+childs-pose|Relaxing stretch for the back and shoulders.|Kneel, glutes towards your heels;Stretch your arms forward;Breathe calmly|Ignoring uncomfortable knee strain;Holding your breath
+foam-roll-quads|Self-massage of the front thigh with the foam roller.|Lie face down on the roller;Roll slowly from knee to hip;Control the pressure|Rolling too fast;Rolling directly over joints
+foam-roll-back|Self-massage of the upper back.|Roller under your upper back;Lift your hips and roll slowly;Neck relaxed|Rolling the lower back;Too fast
+ninety-ninety|Switching between internal and external hip rotation while seated.|Sit with both knees at 90 degrees;Tilt your knees to the other side;Upper body upright|Leaning heavily on the hands;Too fast
+wall-slide|Sliding the arms up the wall for shoulder mobility and posture.|Back and arms against the wall;Slide your arms up;Return slowly|Arched lower back;Arms coming off the wall
