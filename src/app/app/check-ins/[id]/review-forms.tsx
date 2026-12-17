@@ -14,7 +14,7 @@ import { addCheckinFeedbackAction, addMediaFeedbackAction, createTaskFromCheckin
 import { DictationButton } from "@/components/dictation/dictation-button";
 import type { DictationMode } from "@/lib/dictation";
 
-export function FeedbackComposer({ checkinId, clientId, dictation = "off" }: { checkinId: string; clientId: string; dictation?: DictationMode }) {
+export function FeedbackComposer({ checkinId, clientId, dictation = "off", textOnly = false }: { checkinId: string; clientId: string; dictation?: DictationMode; textOnly?: boolean }) {
   const { t } = useT();
   const [state, action, pending] = useActionState(addCheckinFeedbackAction, initialState);
   const ref = useRef<HTMLFormElement>(null);
@@ -31,8 +31,8 @@ export function FeedbackComposer({ checkinId, clientId, dictation = "off" }: { c
           <Button type="submit" loading={pending} className="ml-auto">{t("checkins.review.send")}</Button>
         </div>
       </form>
-      <AudioRecorder checkinId={checkinId} clientId={clientId} />
-      <VideoUpload checkinId={checkinId} clientId={clientId} />
+      {!textOnly && <AudioRecorder checkinId={checkinId} clientId={clientId} />}
+      {!textOnly && <VideoUpload checkinId={checkinId} clientId={clientId} />}
     </div>
   );
 }

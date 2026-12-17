@@ -23,6 +23,7 @@ import { localizeCircuits, seedCircuitProgram, seedCircuitSessions, seedOwnCircu
 import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
 import { seedRevenue } from "./revenue-demo.mjs";
 import { seedLeadQuiz } from "./lead-quiz-demo.mjs";
+import { clearSubstitutions, seedSubstitution } from "./substitution-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
 import { seedRecovery } from "./recovery-demo.mjs";
@@ -187,6 +188,8 @@ if (!pdfOnly) {
         // Coach-Branding nur für den eigenen Artikel (sonst zeigen alle Kunden-App-Bilder das fiktive Branding)
         const branded = a.slug === "kunden-app-branding";
         if (branded) await seedAppBranding(admin, { org: demoOrg });
+        // Urlaubsvertretung nur für den eigenen Artikel (sonst erscheint der Hinweis in anderen Chat-Bildern)
+        if (a.slug === "urlaubsvertretung") await seedSubstitution(admin, { org: demoOrg, locale });
         await page.goto(fill(a.shot.path));
         await settle(page);
         // Pfad mit #anker: Abschnitt an den oberen Rand scrollen (z. B. Übungsvideo weiter unten auf der Seite)
@@ -224,6 +227,7 @@ if (!pdfOnly) {
         writeFileSync(out, await sharp(png).webp({ quality: device === "mobile" ? 72 : 78 }).toBuffer());
         console.log(`✓ ${out}`);
         if (branded) await clearAppBranding(admin, demoOrg);
+        if (a.slug === "urlaubsvertretung") await clearSubstitutions(admin, { org: demoOrg });
       }
     }
     await ctx.close();

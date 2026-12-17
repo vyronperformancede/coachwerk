@@ -36,6 +36,11 @@ const de: Release[] = [
     "Du wählst bis zu fünf Werte, auf Wunsch mit Vornamen und Link, und speicherst oder teilst das Video direkt als Story oder Reel. Dein Gewicht ist nie vorausgewählt.",
     "Das Video entsteht nur auf deinem Gerät. Für Kunden mit eigenem Coach-Branding erscheint es in Logo und Farbe des Coaches.",
   ] },
+  { date: "2026-12-17", title: "Urlaubsvertretung für Coaches", items: [
+    "Neu unter „Verwaltung“: Plane eine Vertretung aus deinem Team, die in deinem Urlaub Chat und Check-ins deiner Kunden übernimmt.",
+    "Deine Kunden bekommen auf Wunsch sofort einen kurzen Hinweis im Chat, wer sie betreut, und schreiben einfach wie gewohnt weiter.",
+    "Die Vertretung sieht nur Name, Chat und Check-ins, nur im gewählten Zeitraum. Danach bekommst du eine Übergabe-Notiz und siehst, was erledigt wurde. Im Tarif Business.",
+  ] },
   { date: "2026-12-16", title: "Umsatz-Cockpit mit Prognose", items: [
     "Neu unter „Auswertung“: Umsatz diesen Monat, was bis Monatsende noch kommt, dein wiederkehrender Umsatz und eine Prognose für die nächsten 3 Monate.",
     "Die Prognose rechnet aus deinen Verträgen und trennt „sicher“ (Mindestlaufzeit, Kündigungsfrist) von „wahrscheinlich“. Kunden mit hohem Abbruchrisiko sind als gefährdet markiert.",
@@ -234,6 +239,11 @@ const en: Release[] = [
     "You pick up to five values, optionally with your first name and a link, and save or share the video straight away as a story or reel. Your weight is never preselected.",
     "The video is made on your device only. For clients with their coach's own branding it appears in the coach's logo and colour.",
   ] },
+  { date: "2026-12-17", title: "Holiday cover for coaches", items: [
+    "New under “Admin”: plan cover from your team that takes over chat and check-ins for your clients while you are on holiday.",
+    "If you like, your clients immediately get a short note in the chat saying who looks after them, and simply keep writing as usual.",
+    "Your cover only sees name, chat and check-ins, and only during the chosen period. Afterwards you get a handover note and see what was done. In the Business plan.",
+  ] },
   { date: "2026-12-16", title: "Revenue cockpit with forecast", items: [
     "New under “Insights”: revenue this month, what is still coming by month end, your recurring revenue and a forecast for the next 3 months.",
     "The forecast is calculated from your contracts and separates “secured” (minimum term, notice period) from “likely”. Clients with a high churn risk are marked as at risk.",
@@ -431,6 +441,11 @@ const tr: Release[] = [
     "Her pazartesi geçen haftan kısa bir video olarak: antrenmanlar, antrenman süresi, kaldırılan ağırlık, yeni kişisel rekorlar, kilometreler ve önceki haftayla karşılaştırma, artan sayılarla.",
     "En fazla beş değer seçersin, istersen adın ve bir bağlantıyla, videoyu doğrudan hikâye veya reel olarak kaydeder ya da paylaşırsın. Kilon asla önceden seçilmez.",
     "Video yalnızca senin cihazında oluşur. Koçunun kendi markasını kullanan danışanlar için koçun logosu ve rengiyle görünür.",
+  ] },
+  { date: "2026-12-17", title: "Koçlar için tatil vekaleti", items: [
+    "„Yönetim“ altında yeni: Tatildeyken danışanlarının sohbetini ve check-in'lerini devralacak bir ekip üyesini vekil olarak planla.",
+    "İstersen danışanların sohbette onlarla kimin ilgileneceğini anlatan kısa bir notu hemen görür ve her zamanki gibi yazmaya devam eder.",
+    "Vekil yalnızca adı, sohbeti ve check-in'leri, yalnızca seçilen dönemde görür. Sonrasında bir devir notu alır ve neler yapıldığını görürsün. Business tarifesinde.",
   ] },
   { date: "2026-12-16", title: "Tahminli gelir kokpiti", items: [
     "„Analiz“ altında yeni: bu ayki gelir, ay sonuna kadar gelecek tutar, düzenli gelirin ve önümüzdeki 3 ayın tahmini.",

@@ -40,6 +40,7 @@ export const deNavMenu = {
     payments: "Zahlungen und Rechnungen deiner Kunden, inklusive Export für die Buchhaltung.",
     website: "Deine eigene Coach-Website mit Angeboten und Kontaktformular gestalten.",
     appBranding: "Kunden-App mit deinem Logo, deiner Farbe und deinem App-Namen, auf Wunsch unter eigener Domain.",
+    substitution: "Ein Kollege übernimmt Chat und Check-ins deiner Kunden, solange du im Urlaub bist.",
     listing: "Dein öffentliches Profil für „Coach finden“, damit neue Kunden dich entdecken.",
     referral: "Andere Coaches einladen und dafür eine Belohnung erhalten.",
     reports: "Kennzahlen zu Kunden, Umsatz und Aktivität über einen Zeitraum.",

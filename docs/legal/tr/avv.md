@@ -31,6 +31,7 @@ Veri İşleyen yalnızca gizlilik yükümlülüğü altına alınmış veya yasa
 ## 6. Teknik ve organizasyonel tedbirler (GDPR Md. 32)
 - Şifreli iletim (TLS) ve alt veri işleyenlerde şifreli depolama
 - Veritabanı düzeyinde katı kiracı ayrımı (row level security) ve rol tabanlı yetki konsepti
+- Tatil vekaleti: Sorumlunun belirlediği aynı kuruluştan bir ekip üyesinin erişimi yalnızca belirlenen bir süre için (en fazla 92 gün) ve yalnızca ilgili danışanların adı, doğrudan sohbeti ve check-in'leriyle sınırlıdır; otomatik başlar ve biter; oluşturma ve bitirme içerik olmadan kaydedilir
 - İki adımlı giriş, asgari şifre uzunluğu, giriş denemelerinin sınırlandırılması
 - Özel dosya depolama, yalnızca yetki kontrolünden sonra kısa ömürlü imzalı bağlantılarla erişim; görsel meta verilerinin kaldırılması
 - Güvenlikle ilgili işlemlerin içerik olmadan kaydedilmesi; kayıtlarda, URL'lerde veya bildirim metinlerinde hassas veri bulunmaması

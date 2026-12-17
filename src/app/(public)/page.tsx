@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { AudioLines, ChefHat, ArrowRight, CalendarHeart, HeartPulse, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Trophy, Users, CircleHelp, Radar, Palette, Sparkles, GalleryHorizontalEnd, ListChecks, TrendingUp } from "lucide-react";
+import { AudioLines, Palmtree, ChefHat, ArrowRight, CalendarHeart, HeartPulse, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Trophy, Users, CircleHelp, Radar, Palette, Sparkles, GalleryHorizontalEnd, ListChecks, TrendingUp } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -56,6 +56,7 @@ const FEATURES = [
   { key: "churnRadar", Icon: Radar },
   { key: "chatReply", Icon: Sparkles },
   { key: "appBranding", Icon: Palette },
+  { key: "substitution", Icon: Palmtree },
   { key: "revenue", Icon: TrendingUp },
   { key: "menu", Icon: CircleHelp },
 ] as const;

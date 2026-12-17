@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -52,6 +52,8 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
 
   const { data: client } = await supabase.from("clients").select("*").eq("id", id).maybeSingle();
   if (!client) notFound();
+  // Urlaubsvertretung: nur Chat und Check-ins, keine Kundenakte
+  if (client.user_id !== user.id && (await supabase.rpc("client_access_mode", { p_client: id })).data === "cover") redirect("/app/vertretung");
 
   const canManage = permissions.has("clients.manage");
   const canReassign = permissions.has("clients.reassign");

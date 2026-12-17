@@ -31,6 +31,7 @@ The Processor only uses persons who are bound to confidentiality or are subject 
 ## 6. Technical and organisational measures (Art. 32 GDPR)
 - Encrypted transmission (TLS) and encrypted storage at the sub-processors
 - Strict tenant separation at database level (row level security) and role-based permission concept
+- Holiday cover: access by a team member of the same organisation designated by the controller only for a fixed period (at most 92 days) and only to name, direct chat and check-ins of the clients concerned; starts and ends automatically; creating and ending cover is logged without content
 - Two-factor sign-in, minimum password length, limitation of sign-in attempts
 - Private file storage, access only via short-lived signed links after a permission check; removal of image metadata
 - Logging of security-relevant events without content; no sensitive data in logs, URLs or notification texts

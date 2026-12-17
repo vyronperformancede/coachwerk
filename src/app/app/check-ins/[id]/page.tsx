@@ -38,6 +38,8 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
   const checkin = await loadCheckin(supabase, id);
   if (!checkin) notFound();
   const today = isoDateInTz(new Date(requestTime()));
+  // Urlaubsvertretung: Check-in bearbeiten ja, Kundenakte/KI/Aufgaben nein
+  const cover = (await supabase.rpc("client_access_mode", { p_client: checkin.client_id })).data === "cover";
   const [{ answers, attachments }, previous, feedback, { data: tasks }, { data: queue }] = await Promise.all([
     loadAnswers(supabase, id),
     loadPreviousCheckin(supabase, checkin.client_id, checkin.due_date, id),
@@ -55,7 +57,7 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
   const clientName = client ? `${client.first_name} ${client.last_name}`.trim() : "";
   const hasSubmission = checkin.status !== "open" || Object.keys(answers).length > 0;
   // KI-Assistent: nur mit Anbieter, Tariffunktion (inkl. globalem Schalter) und für eingereichte Check-ins
-  const aiIncluded = aiStatus().available && checkin.status !== "open"
+  const aiIncluded = !cover && aiStatus().available && checkin.status !== "open"
     && Boolean((await loadEntitlements(membership.organizationId))?.features.includes("ai_assistant"));
   const [aiSettings, aiConsent] = aiIncluded ? await Promise.all([
     supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle().then((r) => Boolean(r.data?.enabled)),
@@ -70,13 +72,13 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <Link href={`/app/check-ins${qs}`} className="inline-block text-sm text-fg-2 hover:text-fg">← {t("checkins.review.back")}</Link>
         <span className="flex flex-wrap items-center gap-2">
-          <ButtonLink href={`/app/videos/aufnahme?kunde=${checkin.client_id}&kontext=checkin&id=${id}`} variant="secondary" size="sm">{t("recorder.forCheckin")}</ButtonLink>
+          {!cover && <ButtonLink href={`/app/videos/aufnahme?kunde=${checkin.client_id}&kontext=checkin&id=${id}`} variant="secondary" size="sm">{t("recorder.forCheckin")}</ButtonLink>}
           {next ? <ButtonLink href={`/app/check-ins/${next.id}${qs}`} variant="secondary" size="sm">{t("cockpit.next", { count: ordered.filter((c) => c.id !== id).length })} →</ButtonLink>
             : <span className="text-sm text-fg-3">{t("cockpit.noNext")}</span>}
         </span>
       </div>
       <PageHeader
-        title={<>{checkin.title} · <Link href={`/app/kunden/${checkin.client_id}`} className="hover:text-gold">{clientName}</Link></>}
+        title={<>{checkin.title} · {cover ? clientName : <Link href={`/app/kunden/${checkin.client_id}`} className="hover:text-gold">{clientName}</Link>}</>}
         description={<span className="flex flex-wrap items-center gap-2">
           <span>{t("checkins.due", { date: formatDate(checkin.due_date, locale) })}</span>
           {checkin.submitted_at && <span>· {t("checkins.submittedAt", { date: formatDateTime(checkin.submitted_at, locale) })}</span>}
@@ -103,6 +105,7 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
           </div>
         }
       />
+      {cover && <Alert tone="info" className="mb-3">{t("substitution.coverHint")}</Alert>}
       <p className="mb-4 text-xs text-fg-3">{t("checkins.review.noMedicalHint")}</p>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
@@ -192,10 +195,10 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
                   ))}
                 </ul>
               )}
-              <FeedbackComposer checkinId={id} clientId={checkin.client_id} dictation={await loadDictationMode(membership.organizationId)} />
+              <FeedbackComposer checkinId={id} clientId={checkin.client_id} dictation={await loadDictationMode(membership.organizationId)} textOnly={cover} />
             </CardBody>
           </Card>
-          <Card>
+          {!cover && <Card>
             <CardHeader title={t("checkins.review.createTask")} />
             <CardBody className="space-y-3">
               {!!tasks?.length && (
@@ -205,13 +208,15 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
               )}
               <TaskFromCheckinForm checkinId={id} />
             </CardBody>
-          </Card>
+          </Card>}
         </div>
       </div>
 
-      <h2 className="mb-3 mt-8 text-lg font-semibold">{t("cockpit.title")}</h2>
-      <CheckinCockpit clientId={checkin.client_id} dueDate={checkin.due_date} previousDue={previous?.due_date ?? null} today={today}
-        canNotesInternal={permissions.has("clients.notes_internal")} permissions={permissions} />
+      {!cover && <>
+        <h2 className="mb-3 mt-8 text-lg font-semibold">{t("cockpit.title")}</h2>
+        <CheckinCockpit clientId={checkin.client_id} dueDate={checkin.due_date} previousDue={previous?.due_date ?? null} today={today}
+          canNotesInternal={permissions.has("clients.notes_internal")} permissions={permissions} />
+      </>}
     </>
   );
 }

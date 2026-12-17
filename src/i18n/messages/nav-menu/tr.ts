@@ -41,6 +41,7 @@ export const trNavMenu: Messages["navMenu"] = {
     payments: "Danışanlarının ödemeleri ve faturaları, muhasebe için dışa aktarma dahil.",
     website: "Tekliflerin ve iletişim formuyla kendi koç web siteni tasarla.",
     appBranding: "Logon, rengin ve uygulama adınla danışan uygulaması, istersen kendi alan adında.",
+    substitution: "Sen tatildeyken bir meslektaşın danışanlarının sohbetini ve check-in'lerini devralır.",
     listing: "“Koç bul” için herkese açık profilin; yeni danışanlar seni böyle bulur.",
     referral: "Başka koçları davet et ve ödül kazan.",
     reports: "Belirli bir dönem için danışan, gelir ve etkinlik rakamları.",
