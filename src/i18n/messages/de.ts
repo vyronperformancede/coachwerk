@@ -3064,7 +3064,7 @@ export const de = {
       nutritionCoaches: { title: "Software für Ernährungscoaches", description: "Software für Ernährungscoaches: Ernährungspläne mit Makrozielen, Ernährungstagebuch mit Barcode-Scanner und Feedback zu Mahlzeitenfotos." },
       pricing: { title: "Preise der Coaching-Software und Fitness-App-Abos", description: "Coach-Tarife und Nutzer-Abos für Selbst-Tracker im Vergleich: monatlich oder jährlich, jederzeit kündbar, 7 Tage kostenlos testen." },
       faq: { title: "Häufige Fragen zur Coaching-Software", description: "Antworten zu Funktionen, Datenschutz (DSGVO), Tarifen, Kunden-App und Einrichtung der Coaching-Software A-I-1 by VYRON." },
-      about: { title: "Über uns: die Coaching-Software von VYRON", description: "Wer hinter der Coaching-Software von VYRON steht und warum wir sie für Online-Coaches, Personal Trainer und Ernährungscoaches bauen." },
+      about: { title: "Über uns: die All-in-One-Fitness-Plattform von VYRON", description: "Wer hinter der Fitness- und Coaching-Plattform von VYRON steht und warum wir sie für Coaches, ihre Kunden und Selbst-Tracker bauen." },
       contact: { title: "Kontakt zum Team der Coaching-Software", description: "Fragen zu Funktionen, Tarifen oder Datenschutz? Schreib uns über das Kontaktformular, wir melden uns per E-Mail bei dir." },
       help: { title: "Hilfe-Center: Anleitungen für Coaches und Kunden", description: "Schritt-für-Schritt-Anleitungen mit Screenshots zu Einrichtung, Kunden, Trainings- und Ernährungsplänen, Check-ins, App und Datenschutz." },
       changelog: { title: "Neuerungen und Updates der Coaching-Software", description: "Neue Funktionen und Verbesserungen der Coaching-Software und der Kunden-App im Überblick, laufend aktualisiert." },
@@ -3262,7 +3262,7 @@ export const de = {
     },
     about: {
       title: "Über uns",
-      p1: "{product} ist Teil der VYRON-Produktfamilie. Wir entwickeln eine Coaching-Plattform, die Coaches die Organisation abnimmt – damit mehr Zeit für das eigentliche Coaching bleibt.",
+      p1: "{product} ist Teil der VYRON-Produktfamilie. Wir entwickeln eine All-in-One-Fitness-Plattform für Coaches, ihre Kundinnen und Kunden und Selbst-Tracker: Sie nimmt Coaches die Organisation ab und gibt allen, die allein trainieren, Training, Ernährung und Fortschritt in einer App.",
       p2: "Unsere Grundsätze: Datenschutz von Anfang an, ehrliche Funktionen statt Versprechen, keine erfundenen Zahlen oder Bewertungen und ein klares, ruhiges Design.",
       p3: "Die Plattform befindet sich im Aufbau. Neuerungen veröffentlichen wir transparent auf der Seite „Neuerungen“.",
     },

@@ -2621,7 +2621,7 @@ export const tr: Messages = {
       nutritionCoaches: { title: "Beslenme koçları için yazılım", description: "Beslenme koçları için yazılım: makro hedefli beslenme planları, barkod tarayıcılı beslenme günlüğü ve öğün fotoğraflarına geri bildirim." },
       pricing: { title: "Koçluk yazılımı ve fitness uygulaması abonelik fiyatları", description: "Koç paketleri ve kendi takibini yapanlar için kullanıcı abonelikleri karşılaştırması: aylık veya yıllık, istediğin zaman iptal, 7 gün ücretsiz deneme." },
       faq: { title: "Koçluk yazılımı hakkında sıkça sorulan sorular", description: "A-I-1 by VYRON koçluk yazılımının özellikleri, gizlilik (KVKK/GDPR), paketler, danışan uygulaması ve kurulumu hakkında cevaplar." },
-      about: { title: "Hakkımızda: VYRON koçluk yazılımı", description: "VYRON koçluk yazılımının arkasında kimin olduğu ve onu neden online koçlar, kişisel antrenörler ve beslenme koçları için geliştirdiğimiz." },
+      about: { title: "Hakkımızda: VYRON'un hepsi bir arada fitness platformu", description: "VYRON fitness ve koçluk platformunun arkasında kimin olduğu ve onu neden koçlar, danışanları ve kendi takibini yapanlar için geliştirdiğimiz." },
       contact: { title: "Koçluk yazılımı ekibiyle iletişim", description: "Özellikler, paketler veya veri koruma hakkında sorun mu var? İletişim formu üzerinden bize yaz, sana e-postayla dönüş yapalım." },
       help: { title: "Yardım merkezi: koçlar ve danışanlar için rehberler", description: "Kurulum, danışanlar, antrenman ve beslenme planları, check-in'ler, uygulama ve gizlilik hakkında ekran görüntülü adım adım rehberler." },
       changelog: { title: "Koçluk yazılımındaki yenilikler", description: "Koçluk yazılımı ve danışan uygulamasındaki yeni özellikler ve iyileştirmeler bir bakışta, sürekli güncellenir." },
@@ -2819,7 +2819,7 @@ export const tr: Messages = {
     },
     about: {
       title: "Hakkımızda",
-      p1: "{product}, VYRON ürün ailesinin bir parçasıdır. Koçların idari yükünü alan bir koçluk platformu geliştiriyoruz – böylece asıl koçluğa daha fazla zaman kalır.",
+      p1: "{product}, VYRON ürün ailesinin bir parçasıdır. Koçlar, danışanları ve kendi takibini yapanlar için hepsi bir arada bir fitness platformu geliştiriyoruz: Koçların idari yükünü alır, kendi başına antrenman yapan herkese antrenman, beslenme ve ilerlemeyi tek bir uygulamada sunar.",
       p2: "İlkelerimiz: baştan itibaren gizlilik, vaatler yerine dürüst özellikler, uydurma sayı veya yorum yok ve net, sakin bir tasarım.",
       p3: "Platform geliştirilme aşamasında. Değişiklikleri “Yenilikler” sayfasında şeffaf şekilde yayınlıyoruz.",
     },
