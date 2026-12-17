@@ -3,7 +3,7 @@
  * dezente Achsen, Tooltip über <title>. Die Werte stehen zusätzlich in einer Tabelle darunter.
  */
 export function BarChart({ data, label, format }: { data: { key: string; label: string; value: number }[]; label: string; format: (v: number) => string }) {
-  const W = 640, H = 200, PAD = { l: 40, r: 8, t: 12, b: 28 };
+  const W = 640, H = 200, PAD = { l: 60, r: 8, t: 12, b: 28 };
   const max = Math.max(1, ...data.map((d) => d.value));
   const step = Math.pow(10, Math.floor(Math.log10(max)));
   const top = Math.ceil(max / step) * step;

@@ -7,6 +7,7 @@ import { stripeConfig } from "@/lib/stripe";
 import { requireSuperAdmin } from "@/server/auth";
 import { stripeLivemode } from "@/server/promo";
 import { describePromo, type PromoAudience } from "@/lib/promo";
+import { pct } from "@/lib/admin-insights";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, EmptyState, PageHeader, StatCard } from "@/components/ui/feedback";
 import { ActionForm } from "@/components/ui/action-form";
@@ -23,6 +24,7 @@ interface Row {
   duration: "once" | "repeating" | "forever"; durationMonths: number | null; maxRedemptions: number | null; expiresAt: string | null;
   firstTimeOnly: boolean; livemode: boolean; active: boolean; created_at: string;
   redemptions: number; activeSubscriptions: number; revenueCents: number; firstDiscountCents: number;
+  payingSubscriptions?: number; canceledSubscriptions?: number; mrrCents?: number;
 }
 
 /** Gutscheincodes für Aktionen (Instagram, Influencer): anlegen, deaktivieren, Auswertung je Code. */
@@ -38,6 +40,14 @@ export default async function AdminPromoCodesPage() {
   const site = publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
   const sum = (k: "redemptions" | "activeSubscriptions" | "revenueCents") => rows.reduce((a, r) => a + Number(r[k] ?? 0), 0);
   const configured = stripeConfig().configured;
+  // Zusammenfassung je Kampagne (z. B. alle Codes der Coach-Kooperationen), sortiert nach Umsatz
+  const campaigns = [...rows.reduce((m, r) => {
+    const c = m.get(r.campaign) ?? { campaign: r.campaign, codes: 0, redemptions: 0, paying: 0, mrrCents: 0, revenueCents: 0 };
+    c.codes++; c.redemptions += Number(r.redemptions); c.paying += Number(r.payingSubscriptions ?? 0);
+    c.mrrCents += Number(r.mrrCents ?? 0); c.revenueCents += Number(r.revenueCents);
+    return m.set(r.campaign, c);
+  }, new Map<string, { campaign: string; codes: number; redemptions: number; paying: number; mrrCents: number; revenueCents: number }>()).values()]
+    .sort((a, b) => b.revenueCents - a.revenueCents || b.redemptions - a.redemptions);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -92,6 +102,41 @@ export default async function AdminPromoCodesPage() {
       </Card>
 
       <section className="space-y-3" aria-labelledby="codes-h">
+        {campaigns.length > 0 && (
+          <Card>
+            <CardHeader title={t("adminInsights.promo.campaignsTitle")} description={t("adminInsights.promo.campaignsHint")} />
+            <CardBody>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm tabular-nums" data-testid="promo-campaigns">
+                  <thead className="text-left text-xs text-fg-3">
+                    <tr>
+                      <th className="py-2 pr-4 font-medium">{t("adminInsights.promo.campaign")}</th>
+                      <th className="px-3 py-2 text-right font-medium">{t("adminInsights.promo.codes")}</th>
+                      <th className="px-3 py-2 text-right font-medium">{t("adminInsights.promo.redemptions")}</th>
+                      <th className="px-3 py-2 text-right font-medium">{t("adminInsights.promo.paying")}</th>
+                      <th className="px-3 py-2 text-right font-medium">{t("adminInsights.promo.conversion")}</th>
+                      <th className="px-3 py-2 text-right font-medium">{t("adminInsights.promo.mrr")}</th>
+                      <th className="py-2 pl-3 text-right font-medium">{t("adminInsights.promo.revenue")}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {campaigns.map((c) => (
+                      <tr key={c.campaign}>
+                        <td className="py-2 pr-4">{c.campaign}</td>
+                        <td className="px-3 py-2 text-right">{formatNumber(c.codes, locale)}</td>
+                        <td className="px-3 py-2 text-right">{formatNumber(c.redemptions, locale)}</td>
+                        <td className="px-3 py-2 text-right">{formatNumber(c.paying, locale)}</td>
+                        <td className="px-3 py-2 text-right">{formatNumber(pct(c.paying, c.redemptions), locale, 1)} %</td>
+                        <td className="px-3 py-2 text-right">{formatMoney(c.mrrCents, locale)}</td>
+                        <td className="py-2 pl-3 text-right">{formatMoney(c.revenueCents, locale)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </CardBody>
+          </Card>
+        )}
         <h2 id="codes-h" className="text-lg font-semibold">{t("promo.admin.list")}</h2>
         {rows.length === 0 ? <EmptyState title={t("promo.admin.empty")} text={t("promo.admin.emptyText")} /> : rows.map((r) => {
           const link = `${site}/?code=${encodeURIComponent(r.code)}`;
@@ -123,11 +168,14 @@ export default async function AdminPromoCodesPage() {
                     </form>
                   </div>
                 </div>
-                <dl className="grid grid-cols-2 gap-3 border-t border-line pt-3 text-sm sm:grid-cols-4">
+                <dl className="grid grid-cols-2 gap-3 border-t border-line pt-3 text-sm sm:grid-cols-4 lg:grid-cols-7">
                   <div><dt className="text-xs text-fg-3">{t("promo.admin.stats.redemptions")}</dt><dd className="font-semibold tabular-nums">{formatNumber(r.redemptions, locale)}{r.maxRedemptions ? ` / ${formatNumber(r.maxRedemptions, locale)}` : ""}</dd></div>
                   <div><dt className="text-xs text-fg-3">{t("promo.admin.stats.activeSubscriptions")}</dt><dd className="font-semibold tabular-nums">{formatNumber(r.activeSubscriptions, locale)}</dd></div>
                   <div><dt className="text-xs text-fg-3">{t("promo.admin.stats.revenue")}</dt><dd className="font-semibold tabular-nums">{formatMoney(r.revenueCents, locale, r.currency)}</dd></div>
                   <div><dt className="text-xs text-fg-3">{t("promo.admin.stats.discount")}</dt><dd className="font-semibold tabular-nums">{formatMoney(r.firstDiscountCents, locale, r.currency)}</dd></div>
+                  <div><dt className="text-xs text-fg-3">{t("adminInsights.promo.paying")}</dt><dd className="font-semibold tabular-nums">{formatNumber(r.payingSubscriptions ?? 0, locale)}</dd></div>
+                  <div><dt className="text-xs text-fg-3">{t("adminInsights.promo.canceled")}</dt><dd className="font-semibold tabular-nums">{formatNumber(r.canceledSubscriptions ?? 0, locale)}</dd></div>
+                  <div><dt className="text-xs text-fg-3">{t("adminInsights.promo.mrr")}</dt><dd className="font-semibold tabular-nums">{formatMoney(r.mrrCents ?? 0, locale, r.currency)}</dd></div>
                 </dl>
               </CardBody>
             </Card>

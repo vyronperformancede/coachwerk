@@ -8,6 +8,7 @@ import { FormError, useFieldError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { AccountTypeChoice, TermsLabel } from "@/components/auth/account-type-choice";
 import { completeSocialSignupAction } from "../../actions";
+import { SignupSourceField } from "@/components/auth/signup-source";
 
 export function CompleteSignupForm({ next, offerSelfTracking, initialType, defaultName, referralCode }: {
   next: string; offerSelfTracking: boolean; initialType: "coach" | "self"; defaultName: string; referralCode?: string;
@@ -29,6 +30,7 @@ export function CompleteSignupForm({ next, offerSelfTracking, initialType, defau
       </Field>
       <Checkbox name="adult" label={t("auth.register.adult")} error={fe("adult")} required />
       <Checkbox name="terms" required error={fe("terms")} label={<TermsLabel isSelf={isSelf} />} />
+      {!next.startsWith("/einladung") && <SignupSourceField />}
       <Button type="submit" className="w-full" loading={pending}>{t("auth.social.completeSubmit")}</Button>
     </form>
   );

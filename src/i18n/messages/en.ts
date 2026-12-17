@@ -29,6 +29,7 @@ import { enVoiceCheckin } from "./voice-checkin/en";
 import { enAppBranding } from "./app-branding/en";
 import { enWeekRecap } from "./week-recap/en";
 import { enSubstitution } from "./substitution/en";
+import { enAdminInsights } from "./admin-insights/en";
 
 export const en: Messages = {
   ...enExt,
@@ -60,6 +61,7 @@ export const en: Messages = {
   appBranding: enAppBranding,
   weekRecap: enWeekRecap,
   substitution: enSubstitution,
+  adminInsights: enAdminInsights,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -2380,6 +2382,29 @@ export const en: Messages = {
     },
   },
   emails: {
+    reminder: {
+      trial: { subject: "Your trial ends soon", body: "Hi {name},\n\nyour {product} trial ends on {date}. To continue without interruption, choose your plan now:\n{link}\n\nDo you have questions or need help setting up? Just reply to this email.\n\nBest regards\nYour {product} team" },
+      payment: { subject: "Please check your payment", body: "Hi {name},\n\nunfortunately the last payment for your {product} subscription could not be collected. Please check your payment details so your access continues without interruption:\n{link}\n\nIf you have questions, just reply to this email.\n\nBest regards\nYour {product} team" },
+    },
+    report: {
+      subject: "Weekly report of {date}",
+      intro: "Hi,\n\nhere are the {product} figures for the last 7 days:",
+      mrr: "Recurring monthly revenue: {amount}",
+      paying: "Paying customers: {coaches} coaches, {self} self-trackers",
+      signups: "New accounts: {coaches} coaches, {self} self-trackers",
+      newPaying: "Newly paying: {count}",
+      canceled: "Cancellations: {count}",
+      paid: "Paid in 7 days: {amount}",
+      year: "Revenue {year} so far: {amount}",
+      trials: "Trials ending within 7 days: {count}",
+      problems: "Payment problems: {count}",
+      errors: "System errors: {count}",
+      tickets: "Open support tickets: {count}",
+      sbOk: "Small business limit: {pct} % of €25,000 reached.",
+      sbWarn: "Attention, small business limit: {pct} % of €25,000 reached, projection to year end {amount}.",
+      sbOver: "Small business limit exceeded. Please check with your tax advisor.",
+      outro: "All details in the admin area: {link}",
+    },
     booking: {
       subject: "Your booking with {organization}",
       bodyInvite: "Hello {name},\n\nthank you for booking “{package}” with {organization}.\nAmount: {amount}\n\nSet up your account now so your coaching can start:\n{link}\n\nThe link is valid until {date}. Sign up with this email address.",
@@ -3234,6 +3259,11 @@ export const en: Messages = {
     lead: "Lead",
     newLead: "New lead",
     imprint: "Legal notice",
+    adminRevenue: "Revenue & forecast",
+    adminFunnel: "Customer funnel",
+    adminCosts: "Costs & margin",
+    adminActions: "Action needed",
+    adminUsage: "Feature usage",
     promoCodes: "Promo codes",
     groupClass: "Group class",
     groups: "Groups",

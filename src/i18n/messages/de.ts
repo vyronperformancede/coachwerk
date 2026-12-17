@@ -31,6 +31,7 @@ import { deVoiceCheckin } from "./voice-checkin/de";
 import { deAppBranding } from "./app-branding/de";
 import { deWeekRecap } from "./week-recap/de";
 import { deSubstitution } from "./substitution/de";
+import { deAdminInsights } from "./admin-insights/de";
 
 export const de = {
   ...deExt,
@@ -62,6 +63,7 @@ export const de = {
   appBranding: deAppBranding,
   weekRecap: deWeekRecap,
   substitution: deSubstitution,
+  adminInsights: deAdminInsights,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -2833,6 +2835,29 @@ export const de = {
     },
   },
   emails: {
+    reminder: {
+      trial: { subject: "Deine Testphase endet bald", body: "Hallo {name},\n\ndeine Testphase bei {product} endet am {date}. Damit du ohne Unterbrechung weitermachen kannst, wähle jetzt deinen Tarif:\n{link}\n\nHast du Fragen oder brauchst du Hilfe beim Einrichten? Antworte einfach auf diese E-Mail.\n\nViele Grüße\nDein {product}-Team" },
+      payment: { subject: "Bitte prüfe deine Zahlung", body: "Hallo {name},\n\nleider konnte die letzte Zahlung für dein Abo bei {product} nicht eingezogen werden. Bitte prüfe deine Zahlungsdaten, damit dein Zugang ohne Unterbrechung weiterläuft:\n{link}\n\nBei Fragen antworte einfach auf diese E-Mail.\n\nViele Grüße\nDein {product}-Team" },
+    },
+    report: {
+      subject: "Wochenbericht vom {date}",
+      intro: "Hallo,\n\nhier sind die Zahlen von {product} für die letzten 7 Tage:",
+      mrr: "Wiederkehrender Monatsumsatz: {amount}",
+      paying: "Zahlende Kunden: {coaches} Coaches, {self} Selbst-Tracker",
+      signups: "Neue Konten: {coaches} Coaches, {self} Selbst-Tracker",
+      newPaying: "Neu zahlend: {count}",
+      canceled: "Kündigungen: {count}",
+      paid: "Bezahlt in 7 Tagen: {amount}",
+      year: "Umsatz {year} bisher: {amount}",
+      trials: "Testphasen, die in 7 Tagen enden: {count}",
+      problems: "Zahlungsprobleme: {count}",
+      errors: "Fehler im System: {count}",
+      tickets: "Offene Support-Tickets: {count}",
+      sbOk: "Kleinunternehmer-Grenze: {pct} % von 25.000 € erreicht.",
+      sbWarn: "Achtung, Kleinunternehmer-Grenze: {pct} % von 25.000 € erreicht, Hochrechnung bis Jahresende {amount}.",
+      sbOver: "Kleinunternehmer-Grenze überschritten. Bitte mit dem Steuerberater klären.",
+      outro: "Alle Details im Admin-Bereich: {link}",
+    },
     booking: {
       subject: "Deine Buchung bei {organization}",
       bodyInvite: "Hallo {name},\n\ndanke für deine Buchung von „{package}“ bei {organization}.\nBetrag: {amount}\n\nRichte jetzt dein Konto ein, damit dein Coaching starten kann:\n{link}\n\nDer Link ist bis {date} gültig. Melde dich mit dieser E-Mail-Adresse an.",
@@ -3691,6 +3716,11 @@ export const de = {
     lead: "Interessent",
     newLead: "Interessent anlegen",
     imprint: "Impressum",
+    adminRevenue: "Umsatz & Prognose",
+    adminFunnel: "Kunden-Trichter",
+    adminCosts: "Kosten & Marge",
+    adminActions: "Handlungsbedarf",
+    adminUsage: "Funktionsnutzung",
     promoCodes: "Gutscheine",
     groupClass: "Gruppenstunde",
     groups: "Gruppen",

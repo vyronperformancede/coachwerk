@@ -7,6 +7,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { formatBytes, loadPlatformStats } from "@/server/admin";
 import { createClient } from "@/lib/supabase/server";
 import type { MessageKey } from "@/i18n/translate";
+import Link from "next/link";
+import { loadActionList, loadRevenueOverview } from "@/server/admin-insights";
+import { smallBusinessAlert, smallBusinessStatus } from "@/lib/admin-insights";
 
 export default async function AdminHome() {
   await requireSuperAdmin(); // Layout und Seite rendern parallel – Prüfung auch hier
@@ -17,10 +20,26 @@ export default async function AdminHome() {
   const cancels = ((await (await createClient()).rpc("cancellation_stats", { p_days: 90 })).data ?? null) as
     { byReason: Record<string, number>; byOutcome: Record<string, number>; comments: { reason: string | null; comment: string; at: string }[] } | null;
   const byPlan = Object.entries(s.subscriptions.byPlan).sort((a, b) => b[1] - a[1]);
+  // Hinweise aus den Auswertungen (Fehler einer Auswertung blenden nur den Hinweis aus)
+  const [overview, actions] = await Promise.all([loadRevenueOverview().catch(() => null), loadActionList().catch(() => null)]);
+  const sbAlert = overview ? smallBusinessAlert(smallBusinessStatus(Number(overview.paidThisYearCents), overview.mrrCents, overview.smallBusiness ?? {}, new Date())) : "ok";
+  const openActions = actions ? actions.trials.length + actions.payments.length : 0;
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <PageHeader title={t("admin.title")} description={t("admin.overviewText")} />
       <Alert tone="info">{t("admin.notice")}</Alert>
+      {sbAlert !== "ok" && (
+        <Alert tone={sbAlert === "over" ? "danger" : "warning"} title={t(sbAlert === "over" ? "adminInsights.home.sbOver" : "adminInsights.home.sbWarn")}>
+          <Link href="/admin/umsatz#kleinunternehmer" className="text-gold underline underline-offset-2">{t("adminInsights.smallBusiness.open")}</Link>
+        </Alert>
+      )}
+      {actions && openActions > 0 && (
+        <Alert tone="warning" title={t("adminInsights.actions.title")}>
+          <Link href="/admin/aufgaben" className="text-gold underline underline-offset-2">
+            {t("adminInsights.actions.homeHint", { trials: actions.trials.length, payments: actions.payments.length })}
+          </Link>
+        </Alert>
+      )}
       <section aria-label={t("admin.overview")} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label={t("admin.stats.orgs")} value={n(s.organizations.total)}
           hint={t("admin.stats.orgsHint", { active: s.organizations.active, suspended: s.organizations.suspended, new: s.organizations.new30 })} />

@@ -121,6 +121,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"admin_reminders": {
+                  Row: {
+                    "created_at": string,"id": string,"kind": string,"organization_id": string,"sent_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"kind": string,"organization_id": string,"sent_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"kind"?: string,"organization_id"?: string,"sent_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "admin_reminders_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"ai_usage_events": {
                   Row: {
                     "created_at": string,"feature": string,"id": string,"organization_id": string
@@ -4875,6 +4895,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"signup_attribution": {
+                  Row: {
+                    "created_at": string,"source": string | null,"user_id": string,"utm_campaign": string | null,"utm_medium": string | null,"utm_source": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"source"?: string | null,"user_id": string,"utm_campaign"?: string | null,"utm_medium"?: string | null,"utm_source"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"source"?: string | null,"user_id"?: string,"utm_campaign"?: string | null,"utm_medium"?: string | null,"utm_source"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"stripe_customers": {
                   Row: {
                     "created_at": string,"organization_id": string,"stripe_customer_id": string
@@ -5726,6 +5760,9 @@ isOneToOne: false
 "add_conversation_members":
 { Args: { "p_client_ids": (string)[],"p_conv": string,"p_staff_ids": (string)[] }; Returns: undefined
                            },
+"admin_action_list":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "admin_create_promo_code":
 { Args: { "p": Json }; Returns: string
                            },
@@ -5734,6 +5771,12 @@ isOneToOne: false
                            },
 "admin_extend_trial":
 { Args: { "p_days": number,"p_org": string,"p_reason": string }; Returns: undefined
+                           },
+"admin_feature_usage":
+{ Args: { "p_days"?: number }; Returns: Json
+                           },
+"admin_funnel":
+{ Args: { "p_days"?: number,"p_kind"?: string }; Returns: Json
                            },
 "admin_grant_plan":
 { Args: { "p_org": string,"p_plan": string,"p_reason": string,"p_until": string }; Returns: undefined
@@ -5756,13 +5799,22 @@ isOneToOne: false
 "admin_open_contact_requests":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"admin_org_costs":
+{ Args: { "p_days"?: number }; Returns: Json
+                           },
 "admin_platform_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "admin_promo_code_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"admin_queue_reminder":
+{ Args: { "p_bodies": Json,"p_kind": string,"p_org": string,"p_subject_key": string }; Returns: undefined
+                           },
 "admin_referral_stats":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_revenue_overview":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "admin_review_listing":
@@ -5778,6 +5830,9 @@ isOneToOne: false
 { Args: { "p_locked": boolean,"p_reason": string,"p_user": string }; Returns: undefined
                            },
 "admin_system_status":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_weekly_snapshot":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "agree_coach_request":
@@ -6330,6 +6385,9 @@ isOneToOne: false
                            },
 "record_refund":
 { Args: { "p_amount_cents": number,"p_payment": string }; Returns: undefined
+                           },
+"record_signup_source":
+{ Args: { "p_source": string,"p_utm_campaign"?: string,"p_utm_medium"?: string,"p_utm_source"?: string }; Returns: undefined
                            },
 "recovery_ingest":
 { Args: { "p_day": string,"p_hash": string,"p_hrv": number,"p_rhr": number,"p_sleep": number }; Returns: string
