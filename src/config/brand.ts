@@ -16,7 +16,7 @@ export const brand = {
   /** Alternativtext der Bildmarke (Logo-Grafiken) */
   logoAlt: "A-I-1 by VYRON",
   /** Untertitel (Englisch, sprachunabhängig) */
-  tagline: "All-in-One Coaching Platform",
+  tagline: "All in One Fitness Platform",
   /** Offizieller Slogan (sprachunabhängig, als HTML-Text) */
   claim: "ONE BRAND. ONE VISION. ONE SYSTEM.",
   poweredBy: "Powered by A-I-1 by VYRON",
