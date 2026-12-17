@@ -14,6 +14,10 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Übungsinfo schon beim Aussuchen", items: [
+    "Auch in „Übung auswählen“ hat jede Übung jetzt ein „i“: Beschreibung, Ausführung und häufige Fehler ansehen, bevor du sie hinzufügst. Gilt im Training, bei eigenen Zirkeln und für Coaches im Planer und Live-Training.",
+    "Ist ein Fenster wie die Übungsauswahl offen, scrollt die Seite dahinter nicht mehr mit.",
+  ] },
   { date: "2026-12-17", title: "Freies Training: Zeit startet erst, wenn du loslegst", items: [
     "Beim Öffnen von „Freies Training“ läuft die Trainingszeit noch nicht. Sie startet mit „Start“ oder automatisch, sobald du den ersten Satz abhakst. So zählt die Zeit fürs Übungen-Aussuchen nicht mit.",
   ] },
@@ -240,6 +244,10 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Exercise info while picking", items: [
+    "“Choose exercise” now has an “i” on every exercise too: see the description, steps and common mistakes before you add it. Works in workouts, own circuits and for coaches in the plan builder and live training.",
+    "While a window such as the exercise picker is open, the page behind it no longer scrolls.",
+  ] },
   { date: "2026-12-17", title: "Free workout: the clock starts when you do", items: [
     "Opening “Free workout” no longer starts the workout clock. It starts when you tap “Start” or automatically when you tick off your first set, so picking exercises does not count.",
   ] },
@@ -466,6 +474,10 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Seçerken egzersiz bilgisi", items: [
+    "„Egzersiz seç“ penceresinde de artık her egzersizde bir „i“ var: eklemeden önce açıklamayı, uygulama adımlarını ve sık yapılan hataları gör. Antrenmanda, kendi devrelerinde ve koçlar için plan oluşturucuda ve canlı antrenmanda çalışır.",
+    "Egzersiz seçimi gibi bir pencere açıkken arkadaki sayfa artık kaymaz.",
+  ] },
   { date: "2026-12-17", title: "Serbest antrenman: süre sen başladığında başlar", items: [
     "„Serbest antrenman“ı açmak artık süreyi başlatmıyor. Süre „Başlat“a dokunduğunda ya da ilk setini işaretlediğinde otomatik başlar; egzersiz seçerken geçen zaman sayılmaz.",
   ] },

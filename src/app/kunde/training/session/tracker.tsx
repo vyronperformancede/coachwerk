@@ -649,6 +649,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
       <ExercisePicker
         open={picker !== null}
         onClose={() => setPicker(null)}
+        loadInfo={exerciseInfoAction}
         search={searchExercisesForClientAction}
         inWorkout={picker?.mode === "add" ? state.exercises.reduce<Record<string, number>>((acc, e) => {
           if (e.exercise_id) acc[e.exercise_id] = (acc[e.exercise_id] ?? 0) + 1;

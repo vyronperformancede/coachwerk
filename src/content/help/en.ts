@@ -111,7 +111,7 @@ export const helpEn: HelpTexts = {
       ],
       tips: [
         "Each exercise shows a picture of the muscles that work.",
-        "Tap the “i” on an exercise to see its description, steps and common mistakes in your language.",
+        "Tap the “i” on an exercise to see its description, steps and common mistakes in your language. The “i” is also in “Choose exercise”.",
         "You can pause a workout and continue later.",
         "Added an exercise by mistake? Tap the bin at the top right of the exercise.",
         "If you leave a running workout, go to “Training” and tap “Continue workout” to get it back.",

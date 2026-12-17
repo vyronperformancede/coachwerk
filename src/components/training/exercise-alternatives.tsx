@@ -9,6 +9,7 @@ import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { ExercisePicker, type PickerHit } from "@/components/training/exercise-picker";
 import type { ActionState } from "@/lib/action-state";
+import { exerciseInfoForStaffAction } from "@/app/app/training/actions";
 
 /** Coach pflegt Alternativen einer Übung (Vorschläge beim Tauschen im Kunden-Training). */
 export function ExerciseAlternatives({ exerciseId, items, canEdit, search, addAction, removeAction }: {
@@ -49,7 +50,7 @@ export function ExerciseAlternatives({ exerciseId, items, canEdit, search, addAc
           <Plus className="size-4" aria-hidden />{t("trainingTools.swap.coachAdd")}
         </Button>
       )}
-      <ExercisePicker open={open} onClose={() => setOpen(false)} search={search}
+      <ExercisePicker open={open} onClose={() => setOpen(false)} search={search} loadInfo={exerciseInfoForStaffAction}
         onPick={(hit) => {
           setOpen(false);
           if (hit.id === exerciseId) return;

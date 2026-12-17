@@ -466,7 +466,7 @@ export const en: Messages = {
     muscleImageShow: "Show muscles",
     muscleImageDownload: "Download image",
     muscleImageLangs: { de: "German", en: "English", tr: "Turkish" },
-    libraryBadge: "Library", customBadge: "Custom", pickerInWorkout: "In workout", pickerInWorkoutCount: "{count}× in workout", archive: "Archive",
+    libraryBadge: "Library", customBadge: "Custom", pickerInWorkout: "In workout", pickerInfo: "About {name}", pickerInWorkoutCount: "{count}× in workout", archive: "Archive",
     noExercises: "No exercises found.", exerciseSaved: "Exercise saved.",
     difficulties: { "1": "Beginner", "2": "Intermediate", "3": "Advanced" },
     muscles: {
