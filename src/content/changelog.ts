@@ -14,6 +14,10 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Fünf neue Ratgeber", items: [
+    "Neue Ratgeber zu Coaching-Plattformen, Kundengewinnung, Preisen im Online-Coaching, Makros und Trainingsplänen, auf Deutsch, Englisch und Türkisch.",
+    "Auf der Startseite findest du jetzt eine Auswahl der Ratgeber.",
+  ] },
   { date: "2026-12-17", title: "Check-in per Sprache", requires: "voiceCheckin", items: [
     "Deine Kunden sprechen ihren Check-in einfach ins Handy, zum Beispiel: „82,4 Kilo, vier Trainings, Schlaf eher mittel, das Knie zwickt.“",
     "Die KI trägt Gewicht, Skalen, Ja/Nein-Fragen und Texte in die passenden Fragen ein. Der Kunde prüft alles und sendet selbst ab.",
@@ -223,6 +227,10 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Five new guides", items: [
+    "New guides on coaching platforms, getting clients, pricing online coaching, macros and training plans, in German, English and Turkish.",
+    "The home page now shows a selection of guides.",
+  ] },
   { date: "2026-12-17", title: "Check-in by voice", requires: "voiceCheckin", items: [
     "Your clients simply speak their check-in into their phone, for example: “82.4 kilos, four workouts, sleep so-so, knee twinges.”",
     "The AI puts weight, scales, yes/no answers and texts into the matching questions. The client checks everything and submits it themselves.",
@@ -432,6 +440,10 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Beş yeni rehber", items: [
+    "Koçluk platformları, danışan kazanma, online koçlukta fiyatlandırma, makrolar ve antrenman planları hakkında Almanca, İngilizce ve Türkçe yeni rehberler.",
+    "Ana sayfada artık rehberlerden bir seçki bulunuyor.",
+  ] },
   { date: "2026-12-17", title: "Sesli check-in", requires: "voiceCheckin", items: [
     "Danışanların check-in'lerini telefona söylemesi yeterli, örneğin: „82,4 kilo, dört antrenman, uyku orta, diz sızlıyor.“",
     "Yapay zekâ kilo, ölçek, evet/hayır cevaplarını ve metinleri uygun sorulara yerleştirir. Danışan her şeyi kontrol eder ve kendisi gönderir.",

@@ -2657,7 +2657,7 @@ export const en: Messages = {
   site: {
     nav: { main: "Main navigation", guides: "Guides", product: "Product", company: "Company", features: "Features", pricing: "Pricing", faq: "FAQ", help: "Help", about: "About", contact: "Contact", changelog: "What's new", status: "System status", audiences: "Who it's for", menu: "Menu", cancel: "Cancel contracts", withdrawal: "Withdrawal", language: "Choose language" },
     meta: {
-      home: { title: "Coaching software and fitness coach app", description: "Coaching software with a client app: training and nutrition plans, check-ins, progress and messages in one place. Try it free for 7 days." },
+      home: { title: "Coaching software and fitness coach app", description: "Coaching platform for fitness and nutrition coaches: client app, training and nutrition plans, check-ins and progress in one place. Try it free for 7 days." },
       features: { title: "Coaching software features", description: "CRM, training plans, workout tracker, nutrition, check-ins, progress, messaging, calendar and contracts: every module at a glance." },
       onlineCoaches: { title: "Coaching software for online coaches", description: "Coaching software for online coaches: check-ins, training and nutrition plans, progress photos and messages in one client app. Try it free for 7 days." },
       personalTrainers: { title: "Software for personal trainers", description: "Software for personal trainers: online booking, training plans, workout tracker, packages and contracts in one app. Try it free for 7 days." },
@@ -2696,6 +2696,7 @@ export const en: Messages = {
         },
         startSelf: "Start for myself",
       },
+      guidesTitle: "Guides for coaches and self-trackers", guidesText: "Practical knowledge about online coaching, training and nutrition: clearly explained, with worked examples and without health claims.", allGuides: "Read all guides",
       audiencesTitle: "For your coaching model",
       howTitle: "How to get started",
       steps: {

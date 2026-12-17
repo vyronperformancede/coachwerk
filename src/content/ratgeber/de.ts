@@ -1,4 +1,5 @@
 import type { GuideTexts } from "./types";
+import { guideDeMore } from "./more-de";
 
 /** Ratgeber-Artikel auf Deutsch (Quelle). Keine Heilversprechen, keine erfundenen Zahlen. */
 export const guideDe: GuideTexts = {
@@ -282,4 +283,5 @@ export const guideDe: GuideTexts = {
       { q: "Was tun, wenn ein Kunde keinen Check-in sendet?", a: "Erinnere freundlich und frage nach dem Grund. Oft steckt eine schwierige Woche dahinter. Genau dann ist der Kontakt besonders wichtig." },
     ],
   },
+  ...guideDeMore,
 };
