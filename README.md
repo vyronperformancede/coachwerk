@@ -1,6 +1,6 @@
 # A-I-1 by VYRON (Projektname: Coachwerk)
 
-Mandantenfähige Coaching-Plattform (SaaS) für Online-Coaches, Personal Trainer, Ernährungscoaches,
+Mandantenfähige All-in-One-Fitness-Plattform (SaaS) für Selbst-Tracker, Online-Coaches, Personal Trainer, Ernährungscoaches,
 Coaching-Teams und deren Kundinnen und Kunden. Teil der VYRON-Produktfamilie.
 
 > **Status:** in Entwicklung. Welche Module fertig, getestet oder offen sind, steht ausschließlich in

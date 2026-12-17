@@ -2664,7 +2664,7 @@ export const en: Messages = {
       nutritionCoaches: { title: "Software for nutrition coaches", description: "Software for nutrition coaches: nutrition plans with macro targets, a food diary with barcode scanner and feedback on meal photos." },
       pricing: { title: "Pricing for the coaching software and fitness app plans", description: "Coach plans and user subscriptions for self-trackers compared: monthly or yearly, cancel anytime, 7-day free trial." },
       faq: { title: "Coaching software FAQ", description: "Answers about features, privacy (GDPR), plans, the client app and setting up the coaching software A-I-1 by VYRON." },
-      about: { title: "About us: the coaching software by VYRON", description: "Who is behind the coaching software by VYRON and why we build it for online coaches, personal trainers and nutrition coaches." },
+      about: { title: "About us: the all-in-one fitness platform by VYRON", description: "Who is behind the fitness and coaching platform by VYRON and why we build it for coaches, their clients and self-trackers." },
       contact: { title: "Contact the coaching software team", description: "Questions about features, plans or data protection? Write to us using the contact form and we will get back to you by email." },
       help: { title: "Help centre: guides for coaches and clients", description: "Step-by-step guides with screenshots on setup, clients, training and nutrition plans, check-ins, the app and privacy." },
       changelog: { title: "What's new in the coaching software", description: "New features and improvements to the coaching software and the client app at a glance, updated continuously." },
@@ -2862,7 +2862,7 @@ export const en: Messages = {
     },
     about: {
       title: "About us",
-      p1: "{product} is part of the VYRON product family. We are building a coaching platform that takes the admin off coaches' hands – so there is more time for actual coaching.",
+      p1: "{product} is part of the VYRON product family. We are building an all-in-one fitness platform for coaches, their clients and self-trackers: it takes the admin off coaches' hands and gives everyone who trains on their own training, nutrition and progress in one app.",
       p2: "Our principles: privacy from the start, honest features instead of promises, no invented numbers or reviews, and a clear, calm design.",
       p3: "The platform is under construction. We publish changes transparently on the “What's new” page.",
     },

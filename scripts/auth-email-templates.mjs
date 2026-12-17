@@ -63,7 +63,7 @@ function html(lang, kind) {
     ? p(fill(m.text)) + `<p style="margin:8px 0 18px;font-size:28px;letter-spacing:6px;font-weight:bold;color:#CFAE5A;"><span class="gmail-screen"><span class="gmail-difference">{{ .Token }}</span></span></p>` + p(L.ignore)
     : p(fill(m.text)) + button(m.button, URL) + p(`${L.fallback}<br>${link(URL)}`) + p(L.ignore);
   return renderEmail({
-    lang, title: fill(m.title), bodyHtml: body, product: PRODUCT, claim: "ONE BRAND. ONE VISION. ONE SYSTEM.", tagline: "All-in-One Coaching Platform",
+    lang, title: fill(m.title), bodyHtml: body, product: PRODUCT, claim: "ONE BRAND. ONE VISION. ONE SYSTEM.", tagline: "All in One Fitness Platform",
     footer: L.footer, siteUrl: SITE,
   });
 }
