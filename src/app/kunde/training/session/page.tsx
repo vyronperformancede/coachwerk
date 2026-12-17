@@ -15,7 +15,8 @@ import { parseCircuitResults, parseCircuits, type CircuitConfig } from "@/lib/wo
 import { circuitPreset } from "@/content/templates/circuits";
 import { parseOwnExercises } from "@/lib/workout/own-circuit";
 import type { TrackerCircuit } from "@/lib/workout/tracker-model";
-import { LIGHTER_PCT, lighterWeight } from "@/lib/cycle/phase";
+import { lighterWeight } from "@/lib/cycle/phase";
+import { adjustedSets, LIGHTER_STEPS } from "@/lib/recovery/score";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -34,8 +35,10 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   const assignmentId = uuid.safeParse(sp.assignment);
   const preset = typeof sp.preset === "string" && !dayId.success && !sessionId.success ? circuitPreset(sp.preset) : null;
   const ownId = !dayId.success && !sessionId.success && !preset ? uuid.safeParse(sp.own) : null;
-  // Zyklus-Vorschlag „Leichter starten“: nur der feste Prozentsatz, nur beim Start eines Plantags
-  const lighter = dayId.success && sp.leichter === String(LIGHTER_PCT) ? LIGHTER_PCT : 0;
+  // „Leichter starten“ (Zyklus oder Erholungsampel): nur feste Stufen, nur beim Start eines Plantags
+  const lighter = dayId.success ? (LIGHTER_STEPS.find((p) => sp.leichter === String(p)) ?? 0) : 0;
+  const dropSets = lighter && sp.weniger === "1" ? 1 : 0;
+  const byRecovery = lighter > 0 && sp.grund === "erholung";
 
   let serverState: TrackerState | null = null;
   let template: Omit<TrackerState, "id" | "started_at" | "updatedAt"> | null = null;
@@ -117,7 +120,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
           // Zirkel: ein Satz je Runde (AMRAP: Runden kommen beim Training dazu), keine Aufwärmsätze
           sets: circuit
             ? Array.from({ length: circuit.mode === "amrap" ? 1 : circuit.rounds }, () => mk(p.set_type === "warmup" ? "work" : p.set_type))
-            : [...Array.from({ length: p.warmup_sets }, () => mk("warmup")), ...Array.from({ length: p.sets }, () => mk(p.set_type))],
+            : [...Array.from({ length: p.warmup_sets }, () => mk("warmup")), ...Array.from({ length: adjustedSets(p.sets, dropSets) }, () => mk(p.set_type))],
         };
       });
     template = {
@@ -217,7 +220,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       template={template}
       previous={previous}
       records={records}
-      notice={lighter ? t("cycleSync.lighterActive", { pct: lighter }) : undefined}
+      notice={!lighter ? undefined : byRecovery ? t(dropSets ? "recovery.training.activeNoticeSets" : "recovery.training.activeNotice", { pct: lighter }) : t("cycleSync.lighterActive", { pct: lighter })}
     />
   );
 }

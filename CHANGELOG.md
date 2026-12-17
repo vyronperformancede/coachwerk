@@ -10,6 +10,16 @@
 - Schranken: API-Schlüssel, Schalter `module.ai_voice_checkin` (AUS), Tariffunktion `ai_voice_checkin` (in keinem Tarif), kein Testzeitraum, Aktivierung der Organisation, Einwilligung `ai_voice_checkin`, KI-Kontingent (`voice_checkin`), 5 Anfragen je 10 Minuten; Migration `20261217004200_voice_checkin.sql`
 - Startseite, /funktionen (Check-ins + Video), Neuerungen nur nach Freischaltung (`voice_checkin_advertised`); /preise über die Tariffunktion; Hilfe-Artikel „Check-in per Sprache“ (+ PDFs); Datenschutz §6g/§12 und AVV §1/§6/§7/§8 in de/en/tr; Funktionsvideo coach-voiceCheckin de/en/tr
 
+## [Unreleased] – Erholungsampel aus Wearable-Daten (2026-12-17)
+
+### Neu
+- Seite `/kunde/erholung` (Menü „Erholung“, Kunden und Selbst-Tracker, kein Tarif-Gate, globaler Schalter `module.recovery`): Einwilligung (Art. 9 DSGVO), Werte je Nacht (Schlaf, Ruhepuls, HRV) von Hand, Ampel mit Einzelwerten und 14-Tage-Verlauf, Einstellung „an roten Tagen automatisch leichter“, Freigabe an Coaches, „Alle Erholungsdaten löschen“
+- Ampel regelbasiert (`src/lib/recovery/score.ts`): Vergleich mit eigenem Median der letzten 28 Tage (ab 4 Tagen), HRV ≥ 93/85 %, Ruhepuls ≤ +3/+7, Schlaf ≥ 7/6 h, Tagesform (Energie/Schlaf ≤ 2) zählt mit; gelb = Vorschlag −10 %, rot = Start-Knopf mit −20 % Gewicht und einem Arbeitssatz weniger (`?leichter=20&weniger=1&grund=erholung`), „Normal trainieren“ bleibt
+- Apple Health per iOS-Kurzbefehl: persönlicher Schlüssel (`rcv_…`, nur SHA-256-Hash gespeichert), `POST /api/erholung/apple` (Bearer, Rate-Limit, tolerante Werte: Listen, Einheiten, Dauern; heute bis 7 Tage zurück; fehlende Felder lassen vorhandene Werte stehen)
+- Karten im Training und auf der Startseite, Coach-Ansicht in „Freigegebene Gesundheitsdaten“ (nur mit Freigabe, Modul `recovery` in `health_shares`)
+- Migration `20261217001100_recovery`: `recovery_settings`, `recovery_logs`, `recovery_ingest_tokens` (keine Rechte für angemeldete Nutzer), RPCs `set_recovery_token`, `revoke_recovery_token`, `recovery_token_status`, `recovery_ingest` (nur Service-Rolle), `delete_recovery_data`, `recovery_module_enabled`; Datenexport enthält Werte und Einstellungen; RLS- und Unit-Tests
+- Datenschutzerklärung Abschnitt 6g (de/en/tr), Startseite, /funktionen (Workout-Tracker + Videos), /preise (Funktionsbeschreibung), Hilfe-Center (3 Artikel), Neuerungen, Funktionsvideos coach-recovery und self-recovery de/en/tr
+
 ## [Unreleased] – Kühlschrank-Rezept mit KI (2026-12-17)
 
 ### Neu

@@ -25,6 +25,7 @@ import { seedRevenue } from "./revenue-demo.mjs";
 import { seedLeadQuiz } from "./lead-quiz-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
+import { seedRecovery } from "./recovery-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "./shopping-demo.mjs";
 import { localizeSocialPost, seedSocialPost } from "./social-post-demo.mjs";
 import { prepareChatReply } from "./chat-reply-demo.mjs";
@@ -87,6 +88,12 @@ for (const [c, share] of [[jana, false], [lena, true]]) {
   const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
   const member = share ? (await admin.from("organization_members").select("id").eq("organization_id", row.organization_id).eq("user_id", coachUserId).single()).data.id : null;
   await seedCycle(admin, { org: row.organization_id, clientId: row.id, shareWithMember: member });
+}
+// Erholungsampel: 3 Wochen Werte, heute rot (Jana selbst, Lena mit Freigabe an den Demo-Coach)
+for (const [c, share] of [[jana, false], [lena, true]]) {
+  const row = (await admin.from("clients").select("id, organization_id").eq("id", c.id).single()).data;
+  const member = share ? (await admin.from("organization_members").select("id").eq("organization_id", row.organization_id).eq("user_id", coachUserId).single()).data.id : null;
+  await seedRecovery(admin, { org: row.organization_id, clientId: row.id, shareWithMember: member });
 }
 // Team-Challenge mit zwei Teams und Schritten der letzten Tage
 const teamChallenge = await seedTeamChallenge(admin, { org: demoOrg, coachUserId });

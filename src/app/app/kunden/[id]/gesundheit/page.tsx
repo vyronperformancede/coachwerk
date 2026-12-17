@@ -12,6 +12,9 @@ import { pageMetadata } from "@/lib/page-meta";
 import { isoDateInTz } from "@/server/training";
 import { loadCycleState } from "@/server/cycle-sync";
 import { CyclePhaseCard } from "@/components/cycle/phase-card";
+import { loadRecoveryState } from "@/server/recovery";
+import { RecoveryCard } from "@/components/recovery/recovery-card";
+import { formatSleep } from "@/lib/recovery/score";
 
 export const generateMetadata = () => pageMetadata("sharedHealthData");
 
@@ -30,12 +33,15 @@ export default async function SharedHealthPage({ params }: PageProps<"/app/kunde
   ]);
   // Phase nur, wenn die Kundin den Zyklus freigegeben hat (RLS auf Einstellungen und Einträgen)
   const cycleState = cycle?.length ? await loadCycleState(id, client.organization_id, isoDateInTz(new Date())) : null;
+  // Erholung nur mit Freigabe des Kunden (RLS auf Einstellungen und Werten)
+  const today = isoDateInTz(new Date());
+  const recovery = await loadRecoveryState(id, today);
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <Link href={`/app/kunden/${id}`} className="inline-flex min-h-11 items-center gap-1 text-sm text-fg-2 hover:text-fg"><ArrowLeft className="size-4" aria-hidden />{[client.first_name, client.last_name].filter(Boolean).join(" ")}</Link>
       <PageHeader title={t("health.staffTitle")} description={t("health.staffSubtitle")} />
       <Alert tone="warning">{t("health.staffDisclaimer")}</Alert>
-      {!lab?.length && !cycle?.length && <p className="text-sm text-fg-3">{t("health.nothingShared")}</p>}
+      {!lab?.length && !cycle?.length && !recovery && <p className="text-sm text-fg-3">{t("health.nothingShared")}</p>}
       {!!lab?.length && (
         <Card>
           <CardHeader title={t("health.labTitle")} />
@@ -78,6 +84,33 @@ export default async function SharedHealthPage({ params }: PageProps<"/app/kunde
             </ul>
           </CardBody>
         </Card>
+      )}
+      {recovery && (
+        <div className="space-y-2" data-testid="recovery-shared">
+          <h2 className="text-lg font-semibold">{t("recovery.coach.title")}</h2>
+          <RecoveryCard state={recovery} date={today} audience="coach" />
+          <p className="text-xs text-fg-3">{t("recovery.coach.adapt", { state: t(recovery.settings.adapt_training ? "recovery.coach.on" : "recovery.coach.off") })}</p>
+          {recovery.logs.length > 0 && (
+            <Card>
+              <CardBody className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="text-fg-3"><tr><th className="py-1 pr-3 font-medium">{t("recovery.coach.table.date")}</th><th className="pr-3 font-medium">{t("recovery.metrics.sleep")}</th><th className="pr-3 font-medium">{t("recovery.metrics.rhr")}</th><th className="font-medium">{t("recovery.metrics.hrv")}</th></tr></thead>
+                  <tbody className="divide-y divide-line">
+                    {[...recovery.logs].reverse().slice(0, 14).map((l) => (
+                      <tr key={l.log_date}>
+                        <td className="py-2 pr-3">{formatDate(l.log_date, locale)}</td>
+                        <td className="pr-3">{l.sleep_minutes != null ? formatSleep(l.sleep_minutes) : "–"}</td>
+                        <td className="pr-3">{l.resting_hr != null ? t("recovery.units.bpm", { value: l.resting_hr }) : "–"}</td>
+                        <td>{l.hrv_ms != null ? t("recovery.units.ms", { value: l.hrv_ms }) : "–"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </CardBody>
+            </Card>
+          )}
+          <p className="text-xs text-fg-3">{t("recovery.coach.hint")}</p>
+        </div>
       )}
     </div>
   );
