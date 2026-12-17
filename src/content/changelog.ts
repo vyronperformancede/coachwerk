@@ -41,6 +41,12 @@ const de: Release[] = [
     "Deine Kunden bekommen auf Wunsch sofort einen kurzen Hinweis im Chat, wer sie betreut, und schreiben einfach wie gewohnt weiter.",
     "Die Vertretung sieht nur Name, Chat und Check-ins, nur im gewählten Zeitraum. Danach bekommst du eine Übergabe-Notiz und siehst, was erledigt wurde. Im Tarif Business.",
   ] },
+  { date: "2026-12-16", title: "Ziel-Prognose: Wann erreichst du dein Ziel?", items: [
+    "Neu auf der Fortschrittsseite: „Wenn du so weitermachst, erreichst du dein Ziel am …“ – berechnet aus dem Trend deiner Messwerte, mit Kurve bis zum Zielwert.",
+    "Mit Zieldatum siehst du, ob du im Plan bist und welches Tempo pro Woche nötig wäre.",
+    "Mit dem Regler „Was wäre, wenn …“ probierst du ein anderes Wochentempo aus und siehst sofort das neue Datum.",
+    "Für Kunden, Selbst-Tracker und in der Kundenakte für Coaches. Ohne KI, ohne Zusatzkosten, in allen Tarifen.",
+  ] },
   { date: "2026-12-16", title: "Umsatz-Cockpit mit Prognose", items: [
     "Neu unter „Auswertung“: Umsatz diesen Monat, was bis Monatsende noch kommt, dein wiederkehrender Umsatz und eine Prognose für die nächsten 3 Monate.",
     "Die Prognose rechnet aus deinen Verträgen und trennt „sicher“ (Mindestlaufzeit, Kündigungsfrist) von „wahrscheinlich“. Kunden mit hohem Abbruchrisiko sind als gefährdet markiert.",
@@ -244,6 +250,12 @@ const en: Release[] = [
     "If you like, your clients immediately get a short note in the chat saying who looks after them, and simply keep writing as usual.",
     "Your cover only sees name, chat and check-ins, and only during the chosen period. Afterwards you get a handover note and see what was done. In the Business plan.",
   ] },
+  { date: "2026-12-16", title: "Goal forecast: when will you reach your goal?", items: [
+    "New on the progress page: “If you keep this up, you will reach your goal on …” – calculated from the trend of your measurements, with a chart up to the target value.",
+    "With a target date you can see whether you are on track and which pace per week would be needed.",
+    "Use the “What if …” slider to try a different weekly pace and see the new date immediately.",
+    "For clients, self-trackers and in the client file for coaches. No AI, no extra costs, in all plans.",
+  ] },
   { date: "2026-12-16", title: "Revenue cockpit with forecast", items: [
     "New under “Insights”: revenue this month, what is still coming by month end, your recurring revenue and a forecast for the next 3 months.",
     "The forecast is calculated from your contracts and separates “secured” (minimum term, notice period) from “likely”. Clients with a high churn risk are marked as at risk.",
@@ -446,6 +458,12 @@ const tr: Release[] = [
     "„Yönetim“ altında yeni: Tatildeyken danışanlarının sohbetini ve check-in'lerini devralacak bir ekip üyesini vekil olarak planla.",
     "İstersen danışanların sohbette onlarla kimin ilgileneceğini anlatan kısa bir notu hemen görür ve her zamanki gibi yazmaya devam eder.",
     "Vekil yalnızca adı, sohbeti ve check-in'leri, yalnızca seçilen dönemde görür. Sonrasında bir devir notu alır ve neler yapıldığını görürsün. Business tarifesinde.",
+  ] },
+  { date: "2026-12-16", title: "Hedef tahmini: Hedefine ne zaman ulaşırsın?", items: [
+    "İlerleme sayfasında yeni: „Böyle devam edersen hedefine … tarihinde ulaşırsın“ – ölçümlerinin eğiliminden hesaplanır, hedef değere kadar grafikle.",
+    "Hedef tarihi varsa planda olup olmadığını ve haftada hangi tempo gerektiğini görürsün.",
+    "„Ya şöyle olsaydı …“ kaydırıcısıyla farklı bir haftalık tempo dene ve yeni tarihi hemen gör.",
+    "Danışanlar, kendi takibini yapanlar ve koçlar için danışan dosyasında. Yapay zekâ yok, ek maliyet yok, tüm tarifelerde.",
   ] },
   { date: "2026-12-16", title: "Tahminli gelir kokpiti", items: [
     "„Analiz“ altında yeni: bu ayki gelir, ay sonuna kadar gelecek tutar, düzenli gelirin ve önümüzdeki 3 ayın tahmini.",

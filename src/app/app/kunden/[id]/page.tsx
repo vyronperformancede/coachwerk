@@ -28,6 +28,7 @@ import { ClientContractPanel } from "@/components/contracts/client-contract-pane
 import { ClientPaymentsPanel } from "@/components/payments/client-payments-panel";
 import { loadOrgFeatures } from "@/server/billing";
 import { loadOrgTz } from "@/server/calendar";
+import { GoalForecastSummary } from "@/components/progress/goal-forecast-summary";
 import { ClientAchievementsPanel } from "@/components/achievements/client-achievements-panel";
 import { DailyCheckHistory } from "@/components/loyalty/daily-check-history";
 import { isoDateInTz } from "@/lib/training-schedule";
@@ -203,6 +204,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         </div>
 
         <div className="min-w-0 space-y-6">
+          {permissions.has("progress.view") && (
+            <GoalForecastSummary clientId={client.id} orgId={membership.organizationId} today={isoDateInTz(new Date(requestTime()), orgTz)} basePath={`/app/kunden/${client.id}/fortschritt`} mode="coach" />
+          )}
           {permissions.has("progress.view") && <ClientAchievementsPanel clientId={client.id} tz={orgTz} />}
           <ClientTestimonialPanel clientId={client.id} linked={Boolean(client.user_id)} tz={orgTz} />
           {permissions.has("progress.view") && membership.kind !== "personal" && <ClientSocialPostPanel clientId={client.id} tz={orgTz} />}

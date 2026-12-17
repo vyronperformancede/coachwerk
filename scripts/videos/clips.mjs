@@ -10,6 +10,7 @@ import { prepareFridgeRecipe } from "../help/fridge-recipe-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
 import { seedRevenue } from "../help/revenue-demo.mjs";
+import { seedForecast } from "../help/forecast-demo.mjs";
 import { seedLeadQuiz } from "../help/lead-quiz-demo.mjs";
 import { clearSubstitutions, ensureColleague } from "../help/substitution-demo.mjs";
 import { prepareAiPlan } from "../help/ai-plan-demo.mjs";
@@ -97,6 +98,35 @@ async function prepareRevenue(locale) {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   await seedRevenue(sb, { org: cfg.demoOrg });
 }
+
+/** Ziel-Prognose: Gewichtsziele und Verläufe für Jana (im Plan) und Lena (hinter dem Plan), nur lokal. */
+async function prepareForecast() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = svc();
+  await seedSocialPost(sb, { org: cfg.demoOrg });
+  const lena = (await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
+  await seedForecast(sb, { jana: await selfClient(sb, cfg.self.email), lena });
+}
+
+/** Was-wäre-wenn-Regler weich auf einen Anteil (0–1) seiner Spanne schieben, mit eingeblendetem Zeiger. */
+const slideForecast = (to, ms = 1800) => async (page) => {
+  await page.evaluate(async ([to, ms]) => {
+    const el = document.querySelector('[data-testid="forecast-slider"]');
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    const min = Number(el.min), max = Number(el.max), step = Number(el.step);
+    const from = Number(el.value), target = min + (max - min) * to;
+    const n = Math.max(8, Math.round(ms / 50));
+    window.__curShow?.(true);
+    for (let i = 1; i <= n; i++) {
+      const raw = from + ((target - from) * i) / n;
+      set.call(el, String(Math.round(raw / step) * step));
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      const r = el.getBoundingClientRect();
+      window.__curMove?.(r.left + (r.width * (Number(el.value) - min)) / (max - min), r.top + r.height / 2);
+      await new Promise((res) => setTimeout(res, ms / n));
+    }
+  }, [to, ms]);
+};
 
 /** Urlaubsvertretung: Kollegin „Mara Klein“ im Demo-Team, keine bestehenden Vertretungen/Hinweise (nur lokal). */
 async function prepareSubstitution() {
@@ -801,6 +831,16 @@ export const CLIPS = [
     { hover: true, target: '[data-testid="revenue-hints"] > li[data-kind="upgrade"]' }, { wait: 1300 },
     { tap: true, nav: true, from: "/app/umsatz", target: '[data-testid="revenue-hints"] > li[data-kind="upgrade"] a' }, { wait: 2800 },
   ] },
+  // Ziel-Prognose in der Kundenakte: Kurzkarte, Prognose-Karte, Tempo fürs Zieldatum (Hinweis), Was-wäre-wenn-Regler
+  { id: "coach-forecast", feature: "forecast", as: "coach", device: "desktop", start: "/app/kunden/{client}", prepare: prepareForecast, steps: [
+    { wait: 700 },
+    { hover: true, target: '[data-testid="goal-forecast-summary"] a' }, { wait: 1200 },
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: '[data-testid="goal-forecast-summary"] a' }, { wait: 1200 },
+    { scrollTo: '[data-testid="goal-forecast"]', ms: 1400 }, { wait: 1600 },
+    { tap: true, target: '[data-testid="forecast-required"]' }, { wait: 2200 },
+    { run: slideForecast(0.5, 1800) }, { wait: 1800 },
+    { tap: true, target: '[data-testid="forecast-reset"]' }, { wait: 1800 },
+  ] },
   // KI-Antworten im eigenen Stil: Vorschläge holen, einen übernehmen, anpassen, selbst senden
   { id: "coach-chatReply", feature: "chatReply", as: "coach", device: "desktop", start: startChatReply, steps: [
     { wait: 1200 },
@@ -946,6 +986,16 @@ export const CLIPS = [
     { tap: true, target: 'main a[href*="metric=waist"]' }, { wait: 1500 },
     { tap: true, target: 'main a[href*="metric=steps"]' }, { wait: 1500 },
     { scroll: 500, ms: 2000 },
+  ] },
+  // Ziel-Prognose: Kurzkarte auf der Startseite, Prognose mit Kurve, Regler schneller und langsamer
+  { id: "self-forecast", feature: "forecast", as: "self", device: "mobile", start: "/kunde", prepare: prepareForecast, steps: [
+    { wait: 600 },
+    { scrollTo: '[data-testid="goal-forecast-summary"]', ms: 1600 }, { wait: 1200 },
+    { tap: true, nav: true, from: "/kunde", target: '[data-testid="goal-forecast-summary"] a' }, { wait: 2000 },
+    { scrollTo: '[data-testid="goal-forecast"] figure', ms: 1600 }, { wait: 900 },
+    { run: slideForecast(0.85, 2000) }, { wait: 1800 },
+    { run: slideForecast(0.25, 2000) }, { wait: 1800 },
+    { tap: true, target: '[data-testid="forecast-reset"]' }, { wait: 1600 },
   ] },
   { id: "self-habits", feature: "habits", as: "self", device: "mobile", start: "/kunde/gewohnheiten", prepare: resetHabits, steps: [
     { tap: true, target: 'main button[aria-pressed="false"]' }, { wait: 1200 },

@@ -1,7 +1,8 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
-import { BUILTIN_METRICS, type MetricDef, type Point } from "@/lib/progress/series";
+import { aggregate, BUILTIN_METRICS, toDisplay, unitLabel, type MetricDef, type Point, type UnitSystem } from "@/lib/progress/series";
+import { addDays, forecastGoal, isForecastMetric, type Forecast } from "@/lib/progress/forecast";
 import { isoDateInTz } from "@/lib/training-schedule";
 
 type DB = SupabaseClient<Database>;
@@ -61,4 +62,36 @@ export async function loadPhotos(supabase: DB, clientId: string): Promise<PhotoI
     return [{ id: `c-${a.file_id}`, file_id: a.file_id, view: CHECKIN_VIEWS[a.question_key], label: null, date: isoDateInTz(new Date(c.submitted_at)), fromCheckin: true, consent: null }];
   });
   return [...own, ...fromCheckins].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export interface GoalForecast {
+  goal: Awaited<ReturnType<typeof loadGoals>>[number];
+  def: MetricDef;
+  /** Anzeigeeinheit */
+  unit: string;
+  forecast: Forecast;
+  /** Zielwerte in Anzeigeeinheit */
+  targetDisplay: number;
+}
+
+/**
+ * Prognosen für alle aktiven Ziele mit prognosefähiger Kennzahl (Werte in Anzeigeeinheit).
+ * Ausgewertet werden die letzten 90 Tage, unabhängig vom gewählten Zeitraum der Kurve.
+ */
+export async function loadGoalForecasts(supabase: DB, opts: { clientId: string; orgId: string; today: string; sys: UnitSystem; defs?: MetricDef[]; goals?: Awaited<ReturnType<typeof loadGoals>> }): Promise<GoalForecast[]> {
+  const [defs, goals] = await Promise.all([opts.defs ?? loadMetricDefs(supabase, opts.orgId), opts.goals ?? loadGoals(supabase, opts.clientId)]);
+  const active = goals.filter((g) => g.status === "active" && isForecastMetric(g.metric_key));
+  const from = addDays(opts.today, -89);
+  return Promise.all(active.flatMap((g) => {
+    const def = defs.find((d) => d.key === g.metric_key);
+    if (!def) return [];
+    return [(async () => {
+      const { points } = await loadSeries(supabase, opts.clientId, g.metric_key, from);
+      const conv = (v: number) => toDisplay(v, def.unit, opts.sys);
+      const daily = aggregate(points.map((p) => ({ date: p.date, value: conv(p.value) })), "day", def.agg);
+      const targetDisplay = conv(g.target_value);
+      const forecast = forecastGoal({ start_value: g.start_value === null ? null : conv(g.start_value), target_value: targetDisplay, start_date: g.start_date, target_date: g.target_date }, daily, opts.today);
+      return { goal: g, def, unit: unitLabel(def.unit, opts.sys, def.customUnit), forecast, targetDisplay };
+    })()];
+  }));
 }

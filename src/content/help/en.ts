@@ -493,6 +493,24 @@ export const helpEn: HelpTexts = {
       ],
       tips: ["Weigh yourself at the same time each day, for example in the morning after getting up."],
     },
+    "ziel-prognose": {
+      title: "Goal forecast: when will I reach my goal?",
+      summary: "See when you will reach your goal at your pace, and try other paces with the slider.",
+      steps: [
+        "Under “Progress”, use “Set goal” to set a goal, for example body weight 75 kg, ideally with a target date.",
+        "Log measurements regularly. A forecast needs at least 4 measurements over 10 days, the latest no older than 3 weeks.",
+        "At the top of the progress page, the “Forecast” card appears: “If you keep this up, you will reach your goal on …”, plus your current pace per week.",
+        "With a target date you can see whether you are on track, ahead or behind, and which weekly pace the target date would need.",
+        "The chart shows your measurements, the trend and, dashed, the forecast up to the target value.",
+        "Under “What if …”, move the slider to a different weekly pace. Date and chart update immediately. “Current pace” resets the slider.",
+        "On your home screen, the “Goal forecast” card shows the expected date at a glance.",
+      ],
+      tips: [
+        "The forecast is an estimate from your past values (trend of the last 4 to 12 weeks), not a guarantee. Weight fluctuates from day to day, weighing regularly makes it more accurate.",
+        "More than 1% of body weight per week is considered very ambitious. A calmer pace is usually easier to sustain.",
+        "Works for weight, body fat, circumferences and custom measurements, without AI and at no extra cost.",
+      ],
+    },
     fortschrittsfotos: {
       title: "Progress photos",
       summary: "Photos often show change better than the scale. Included from the Plus plan.",
@@ -1343,6 +1361,22 @@ export const helpEn: HelpTexts = {
         "Only when you tap send does the feedback go to the client.",
       ],
       tips: ["The AI decides nothing. You always check yourself. Inputs and replies are not stored."],
+    },
+    "ziel-prognose-kunden": {
+      title: "Goal forecast for clients",
+      summary: "See in the client file when a client will reach their goal at the current pace and whether they are on track.",
+      steps: [
+        "In the client file under “Progress”, set a goal, for example body weight 75 kg by a target date. Clients can also create their own goals.",
+        "As soon as there are enough measurements (at least 4 over 10 days, the latest no older than 3 weeks), the “Forecast” card shows: “At the current pace, the goal will be reached on …”",
+        "The badge shows the status: On track, Ahead of plan, Behind plan, Plateau, Moving away or Goal reached.",
+        "With a target date, it also shows which weekly pace the target date would need.",
+        "Use the “What if …” slider to show your client what a different weekly pace would mean, for example during a check-in call.",
+        "In the client overview, the “Goal forecast” card lists all active goals with date and status, and the goal list shows the expected date for each goal.",
+      ],
+      tips: [
+        "The forecast is rule-based (trend line of the last 4 to 12 weeks), without AI and at no extra cost. It is an estimate, not a guarantee.",
+        "Clients see the same forecast in their app, phrased as “If you keep this up …”.",
+      ],
     },
     "fortschritt-und-berichte": {
       title: "Progress and weekly reports",

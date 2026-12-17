@@ -497,6 +497,24 @@ export const helpDe: HelpTexts = {
       ],
       tips: ["Wiege dich am besten immer zur gleichen Zeit, zum Beispiel morgens nach dem Aufstehen."],
     },
+    "ziel-prognose": {
+      title: "Ziel-Prognose: Wann erreiche ich mein Ziel?",
+      summary: "Sieh, wann du dein Ziel bei deinem Tempo erreichst, und probier mit dem Regler andere Tempos aus.",
+      steps: [
+        "Lege unter „Fortschritt“ mit „Ziel festlegen“ ein Ziel fest, zum Beispiel Körpergewicht 75 kg, gern mit Zieldatum.",
+        "Trage regelmäßig Messwerte ein. Für eine Prognose braucht es mindestens 4 Messungen über 10 Tage, die letzte nicht älter als 3 Wochen.",
+        "Oben auf der Fortschrittsseite erscheint die Karte „Prognose“: „Wenn du so weitermachst, erreichst du dein Ziel am …“, dazu dein aktuelles Tempo pro Woche.",
+        "Mit Zieldatum siehst du, ob du im Plan, vor oder hinter dem Plan bist und welches Tempo pro Woche für das Zieldatum nötig wäre.",
+        "Die Kurve zeigt deine Messwerte, den Trend und gestrichelt die Prognose bis zum Zielwert.",
+        "Unter „Was wäre, wenn …“ schiebst du den Regler auf ein anderes Wochentempo. Datum und Kurve passen sich sofort an. „Aktuelles Tempo“ setzt den Regler zurück.",
+        "Auf deiner Startseite zeigt die Karte „Ziel-Prognose“ das voraussichtliche Datum auf einen Blick.",
+      ],
+      tips: [
+        "Die Prognose ist eine Schätzung aus deinen bisherigen Werten (Trend der letzten 4 bis 12 Wochen), keine Garantie. Gewicht schwankt von Tag zu Tag, regelmäßiges Wiegen macht sie genauer.",
+        "Mehr als 1 % des Körpergewichts pro Woche gilt als sehr ehrgeizig. Ein ruhigeres Tempo ist meist leichter durchzuhalten.",
+        "Funktioniert für Gewicht, Körperfett, Umfänge und eigene Messwerte, ohne KI und ohne Zusatzkosten.",
+      ],
+    },
     fortschrittsfotos: {
       title: "Fortschrittsfotos",
       summary: "Fotos zeigen Veränderungen oft besser als die Waage. Enthalten ab dem Tarif Plus.",
@@ -1348,6 +1366,22 @@ export const helpDe: HelpTexts = {
         "Erst wenn du auf Senden tippst, geht das Feedback an den Kunden.",
       ],
       tips: ["Die KI entscheidet nichts. Du prüfst immer selbst. Eingaben und Antworten werden nicht gespeichert."],
+    },
+    "ziel-prognose-kunden": {
+      title: "Ziel-Prognose für Kunden",
+      summary: "Sieh in der Kundenakte, wann ein Kunde sein Ziel bei gleichem Tempo erreicht und ob er im Plan liegt.",
+      steps: [
+        "Lege in der Kundenakte unter „Fortschritt“ ein Ziel fest, zum Beispiel Körpergewicht 75 kg bis zu einem Zieldatum. Kunden können ihre Ziele auch selbst anlegen.",
+        "Sobald genug Messwerte da sind (mindestens 4 über 10 Tage, die letzte nicht älter als 3 Wochen), zeigt die Karte „Prognose“: „Bei gleichem Tempo wird das Ziel am … erreicht.“",
+        "Das Abzeichen zeigt den Stand: Im Plan, Vor dem Plan, Hinter dem Plan, Stillstand, Gegenläufig oder Ziel erreicht.",
+        "Mit Zieldatum steht darunter, welches Tempo pro Woche für das Zieldatum nötig wäre.",
+        "Mit dem Regler „Was wäre, wenn …“ zeigst du deinem Kunden, was ein anderes Wochentempo bedeuten würde, zum Beispiel im Check-in-Gespräch.",
+        "In der Kundenübersicht zeigt die Karte „Ziel-Prognose“ alle aktiven Ziele mit Datum und Status, in der Zielliste steht das voraussichtliche Datum bei jedem Ziel.",
+      ],
+      tips: [
+        "Die Prognose rechnet regelbasiert (Trendlinie der letzten 4 bis 12 Wochen), ohne KI und ohne Zusatzkosten. Sie ist eine Schätzung, keine Garantie.",
+        "Kunden sehen dieselbe Prognose in ihrer App, mit „Wenn du so weitermachst …“ in Du-Form.",
+      ],
     },
     "fortschritt-und-berichte": {
       title: "Fortschritt und Wochenberichte",

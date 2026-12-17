@@ -46,6 +46,16 @@
 - Coach-Branding (Business): Kunden mit Kunden-App-Branding sehen Logo, Akzentfarbe und App-Namen des Coaches
 - Systemjob `weekRecaps`: montags ab 9 Uhr Ortszeit (Nachholen bis Mittwoch) Benachrichtigung `week_recap.ready` (Kategorie Training, Push nach Einstellungen, einmal je Woche per `dedupe_key`) an alle mit mindestens einem Training in der Vorwoche; Hinweis auf der Startseite Mo–Mi
 - Startseite (Coach und Selbst-Tracker), /funktionen, Hilfe-Center (Anleitung „Wochen-Video“), Neuerungen, Funktionsvideo self-weekRecap de/en/tr; Unit-Tests
+## [Unreleased] – Ziel-Prognose mit Was-wäre-wenn-Regler (2026-12-16)
+
+### Neu
+- Prognose-Karte auf der Fortschrittsseite (`/kunde/fortschritt`, `/app/kunden/[id]/fortschritt`, Anker `#prognose`) für aktive Ziele mit Körperwerten (Gewicht, Körperfett, Umfänge) und eigenen Messwerten: „Wenn du so weitermachst, erreichst du dein Ziel am …“ (Coach: „Bei gleichem Tempo …“), Tempo pro Woche, nötiges Tempo fürs Zieldatum, Status (erreicht, im Plan ±7 Tage, vor/hinter dem Plan, Stillstand, gegenläufig, > 2 Jahre, zu wenig Daten)
+- Regelbasiert (`src/lib/progress/forecast.ts`, keine KI): lineare Regression über das kürzeste Fenster (28/42/56/84 Tage) mit ≥ 4 Messungen über ≥ 10 Tage, letzte Messung ≤ 21 Tage alt; Werte in der Anzeigeeinheit des Profils (metrisch/imperial)
+- Kurve mit Messwerten, Trendlinie, gestrichelter Prognose, Zielwert und Zieldatum; Was-wäre-wenn-Regler für das Wochentempo (Spanne aus Trend, nötigem Tempo und Abstand), Hinweis bei mehr als 1 % Körpergewicht pro Woche
+- Kurzkarte „Ziel-Prognose“ auf der Startseite von Kunden und Selbst-Trackern (Gewicht ausgeblendet, wenn „Körpergewicht ausblenden“ aktiv) und in der Kundenakte; voraussichtliches Datum je Ziel in der Zielliste
+- Keine Migration (liest `goals` und `body_measurements` per RLS), kein Tarif-Schloss (wie Messwerte und Ziele)
+- Startseite (Coach + Selbst-Tracker), /funktionen, Hilfe-Artikel „Ziel-Prognose“ (Selbst-Tracker) und „Ziel-Prognose für Kunden“ (Coach), Neuerungen, Funktionsvideos coach-forecast und self-forecast de/en/tr
+
 
 ## [Unreleased] – Urlaubsvertretung für Coaches (2026-12-17)
 
