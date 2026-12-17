@@ -68,7 +68,7 @@ function insertText(el: HTMLTextAreaElement | HTMLInputElement, text: string) {
   el.setSelectionRange(caret, caret);
 }
 
-export function DictationButton({ target, mode }: { target: RefObject<HTMLTextAreaElement | HTMLInputElement | null>; mode: DictationMode }) {
+export function DictationButton({ target, mode, startLabel }: { target: RefObject<HTMLTextAreaElement | HTMLInputElement | null>; mode: DictationMode; startLabel?: MessageKey }) {
   const { t, locale } = useT();
   const lang = dictationLang(locale);
   const [state, setState] = useState<"checking" | "ready" | "download" | "unsupported">("checking");
@@ -154,7 +154,7 @@ export function DictationButton({ target, mode }: { target: RefObject<HTMLTextAr
         ) : listening ? (
           <Button type="button" variant="secondary" size="sm" onClick={stop}><Square className="size-4" aria-hidden />{t("bizTools.dictation.stop")}</Button>
         ) : (
-          <Button type="button" variant="secondary" size="sm" onClick={start}><Mic className="size-4" aria-hidden />{t("bizTools.dictation.start")}</Button>
+          <Button type="button" variant="secondary" size="sm" onClick={start}><Mic className="size-4" aria-hidden />{t(startLabel ?? "bizTools.dictation.start")}</Button>
         )}
         <span className="text-xs text-fg-3">{onDevice ? t("bizTools.dictation.onDevice") : state === "ready" ? t("bizTools.dictation.viaBrowser") : null}</span>
       </div>

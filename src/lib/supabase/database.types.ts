@@ -901,6 +901,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"checkin_voice_notes": {
+                  Row: {
+                    "checkin_id": string,"client_id": string,"created_at": string,"filled_keys": (string)[],"organization_id": string,"points": (string)[],"summary": string,"transcript": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "checkin_id": string,"client_id": string,"created_at"?: string,"filled_keys"?: (string)[],"organization_id": string,"points"?: (string)[],"summary": string,"transcript": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "checkin_id"?: string,"client_id"?: string,"created_at"?: string,"filled_keys"?: (string)[],"organization_id"?: string,"points"?: (string)[],"summary"?: string,"transcript"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checkin_voice_notes_checkin_id_fkey"
+      columns: ["checkin_id"]
+isOneToOne: true
+      referencedRelation: "checkins"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_voice_notes_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checkin_voice_notes_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"checkins": {
                   Row: {
                     "call_requested": boolean,"client_id": string,"client_note": string | null,"completed_at": string | null,"created_at": string,"created_by": string | null,"due_date": string,"id": string,"needs_followup": boolean,"organization_id": string,"questions": NonNullable<Json>,"reviewed_at": string | null,"reviewed_by": string | null,"schedule_id": string | null,"status": Database["public"]['Enums']["checkin_status"],"submitted_at": string | null,"template_id": string | null,"title": string,"updated_at": string
@@ -3933,14 +3965,14 @@ isOneToOne: false
                   ]
                 },"organization_ai_settings": {
                   Row: {
-                    "changed_at": string,"changed_by": string | null,"chat_replies_enabled": boolean,"dictation_mode": string,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"plan_draft_enabled": boolean,"terms_version": number
+                    "changed_at": string,"changed_by": string | null,"chat_replies_enabled": boolean,"dictation_mode": string,"enabled": boolean,"lab_import_enabled": boolean,"organization_id": string,"plan_draft_enabled": boolean,"terms_version": number,"voice_checkin_enabled": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"plan_draft_enabled"?: boolean,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id": string,"plan_draft_enabled"?: boolean,"terms_version"?: number,"voice_checkin_enabled"?: boolean
                   }
                   Update: {
-                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"plan_draft_enabled"?: boolean,"terms_version"?: number
+                    "changed_at"?: string,"changed_by"?: string | null,"chat_replies_enabled"?: boolean,"dictation_mode"?: string,"enabled"?: boolean,"lab_import_enabled"?: boolean,"organization_id"?: string,"plan_draft_enabled"?: boolean,"terms_version"?: number,"voice_checkin_enabled"?: boolean
                   }
                   Relationships: [
                     {
@@ -6190,6 +6222,9 @@ isOneToOne: false
               "conversation_id": string,"unread": number
             }[]
                            },
+"my_voice_checkin_offer":
+{ Args: { "p_org": string }; Returns: Json
+                           },
 "notify_payment_failed":
 { Args: { "p_contract": string }; Returns: undefined
                            },
@@ -6480,6 +6515,18 @@ isOneToOne: false
                            },
 "update_conversation":
 { Args: { "p_archived": boolean,"p_conv": string,"p_read_receipts": boolean,"p_title": string }; Returns: undefined
+                           },
+"voice_checkin_advertised":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"voice_checkin_consume":
+{ Args: { "p_checkin": string,"p_user": string }; Returns: string
+                           },
+"voice_checkin_save":
+{ Args: { "p_checkin": string,"p_filled": (string)[],"p_points": (string)[],"p_summary": string,"p_transcript": string,"p_user": string }; Returns: boolean
+                           },
+"voice_checkin_status":
+{ Args: { "p_org": string }; Returns: string
                            },
 "void_payment":
 { Args: { "p_payment": string }; Returns: undefined

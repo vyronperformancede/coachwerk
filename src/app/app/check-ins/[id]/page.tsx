@@ -23,6 +23,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { loadEntitlements } from "@/server/billing";
 import { aiStatus } from "@/server/ai";
 import { CheckinAssistant } from "@/components/ai/checkin-assistant";
+import { VoiceNoteCard } from "@/components/checkins/voice-note-card";
+import { loadVoiceNote } from "@/server/voice-checkin";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const generateMetadata = () => pageMetadata("checkin");
@@ -61,6 +63,9 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
     supabase.from("organization_ai_settings").select("enabled").eq("organization_id", membership.organizationId).maybeSingle().then((r) => Boolean(r.data?.enabled)),
     supabase.rpc("client_ai_consent", { p_client: checkin.client_id }).then((r) => Boolean(r.data)),
   ]) : [false, false];
+
+  // Check-in per Sprache: Text + Zusammenfassung (RLS zeigt sie dem Team erst nach dem Einreichen)
+  const voiceNote = checkin.status !== "open" ? await loadVoiceNote(id) : null;
 
   return (
     <>
@@ -105,6 +110,7 @@ export default async function CheckinReviewPage({ params, searchParams }: PagePr
 
       <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
         <div className="space-y-6">
+          {voiceNote && <VoiceNoteCard note={voiceNote} t={t} />}
           {checkin.client_note && (
             <Alert tone="info" title={t("checkins.review.clientNote")}><p className="whitespace-pre-wrap">{checkin.client_note}</p></Alert>
           )}

@@ -21,6 +21,7 @@ import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
 import { seedSocialPost } from "../help/social-post-demo.mjs";
 import { seedWeekRecap } from "../help/week-recap-demo.mjs";
 import { prepareChatReply } from "../help/chat-reply-demo.mjs";
+import { prepareVoiceCheckin, VOICE_IDS } from "../help/voice-checkin-demo.mjs";
 import { clearAppBranding, resetAppBrandingFields, seedAppBranding } from "../help/app-branding-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -268,6 +269,36 @@ function fakeSpeech(locale) {
   Object.defineProperty(navigator, "userAgentData", { get: () => ({ brands: [{ brand: "Google Chrome", version: "158" }], mobile: false, platform: "Linux" }) });
   window.SpeechRecognition = FakeRecognition;
   window.webkitSpeechRecognition = FakeRecognition;
+}
+
+/** Sprach-Check-in: gefälschte Spracherkennung „spricht“ den fiktiven Check-in von Lena (nur im Aufnahme-Browser). */
+function fakeVoiceSpeech(locale) {
+  const TEXT = ({"de":"Also, heute morgen 82,4 Kilo. Training lief gut, alle vier Einheiten geschafft, würde sagen neun von zehn. Ernährung so sieben, am Samstag war Geburtstag, da gab's Kuchen. Geschlafen hab ich im Schnitt sieben Stunden, Qualität mittel, so sechs. Energie war gut, acht. Stress eher hoch wegen Arbeit, sieben. Schritte ungefähr neuntausend am Tag. Das linke Knie zwickt bei Ausfallschritten ein bisschen. Nächste Woche bin ich Mittwoch und Donnerstag auf Dienstreise.","en":"So, 82.4 kilos this morning. Training went well, got all four sessions in, I'd say nine out of ten. Nutrition about seven, Saturday was a birthday so there was cake. Slept seven hours on average, quality so-so, about six. Energy was good, eight. Stress fairly high because of work, seven. Around nine thousand steps a day. My left knee twinges a bit on lunges. Next week I'm on a business trip Wednesday and Thursday.","tr":"Bu sabah 82,4 kilo. Antrenman iyi geçti, dört antrenmanın hepsini yaptım, ondan dokuz diyebilirim. Beslenme yedi gibi, cumartesi doğum günü vardı, pasta yedik. Ortalama yedi saat uyudum, kalite orta, altı gibi. Enerji iyiydi, sekiz. İş yüzünden stres biraz yüksek, yedi. Günde yaklaşık dokuz bin adım. Hamle hareketlerinde sol dizim biraz sızlıyor. Gelecek hafta çarşamba ve perşembe iş seyahatindeyim."})[locale] ?? "";
+  class FakeRecognition {
+    static available() { return Promise.resolve("available"); }
+    static install() { return Promise.resolve(true); }
+    start() {
+      const words = TEXT.split(" "); let i = 0;
+      const ev = (t, fin) => { const r = [{ transcript: t }]; r.isFinal = fin; return { resultIndex: 0, results: [r] }; };
+      this.timer = setInterval(() => {
+        i++;
+        if (i <= words.length) this.onresult?.(ev(words.slice(0, i).join(" "), false));
+        else { clearInterval(this.timer); this.onresult?.(ev(TEXT, true)); setTimeout(() => this.onend?.(), 400); }
+      }, 110);
+    }
+    stop() { clearInterval(this.timer); this.onend?.(); }
+    abort() { this.stop(); }
+  }
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith("aio.dictation")) localStorage.removeItem(k); } catch {}
+  Object.defineProperty(navigator, "userAgentData", { get: () => ({ brands: [{ brand: "Google Chrome", version: "158" }], mobile: true, platform: "Android" }) });
+  window.SpeechRecognition = FakeRecognition;
+  window.webkitSpeechRecognition = FakeRecognition;
+}
+async function startVoiceCheckin(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await prepareVoiceCheckin(sb, { org: cfg.demoOrg, locale });
+  return `/kunde/check-ins/${VOICE_IDS.open}`;
 }
 
 /** Demo-Website mit online buchbaren Paketen in der Sprache des Clips (nur lokal; Stripe-Konto ist ein Platzhalter). */
@@ -826,6 +857,15 @@ export const CLIPS = [
       await ta.pressSequentially({ de: " Bis Donnerstag!", en: " See you Thursday!", tr: " Perşembe görüşürüz!" }[lang] ?? " Bis Donnerstag!", { delay: 110 });
     } }, { wait: 900 },
     { tap: true, target: 'textarea[id^="composer-"] ~ button' }, { wait: 2400 },
+  ] },
+  // Sprach-Check-in: Kundin spricht ~30 s, KI füllt die Fragen aus und fasst für den Coach zusammen
+  { id: "coach-voiceCheckin", feature: "voiceCheckin", as: "client", device: "mobile", start: startVoiceCheckin, init: fakeVoiceSpeech, steps: [
+    { wait: 900 },
+    { tap: true, target: { role: "button", name: /Jetzt einsprechen|Speak now|Şimdi konuş/ } }, { wait: 1200 },
+    { tap: true, target: { role: "button", name: /Verstanden|Understood|Anladım/ } }, { wait: 9500 },
+    { tap: true, target: '[data-testid="voice-fill"]' }, { wait: 2600 },
+    { scrollTo: '[data-testid="voice-summary"]', ms: 1400 }, { wait: 2200 },
+    { scroll: 700, ms: 2600 }, { wait: 800 }, { scroll: 700, ms: 2600 }, { wait: 1200 },
   ] },
   // Kunden-App-Branding: App-Name und Farbe eintragen, Vorschau aktualisiert sich, Logo/Icon, eigene Domain mit DNS-Eintrag
   { id: "coach-appBranding", feature: "appBranding", as: "coach", device: "desktop", start: "/app/branding", prepare: prepareAppBranding, cleanup: cleanupAppBranding, steps: [

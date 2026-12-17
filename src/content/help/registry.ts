@@ -123,6 +123,7 @@ export const helpArticles = [
   { slug: "lebensmittel-und-rezepte", area: "coach", group: "coach-nutrition", shot: desktop("coach", "/app/ernaehrung/rezepte"), appPaths: ["/app/ernaehrung/lebensmittel", "/app/ernaehrung/rezepte"] },
   { slug: "check-ins-einrichten", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/check-ins?tab=templates"), appPaths: ["/app/check-ins/vorlagen"] },
   { slug: "check-ins-pruefen", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/check-ins/{checkin}"), appPaths: ["/app/check-ins"] },
+  { slug: "sprach-check-in", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/check-ins/{voiceCheckin}") },
   { slug: "ki-assistent", area: "coach", group: "coach-checkins" },
   { slug: "diktieren", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/einstellungen", "#diktat") },
   { slug: "ziel-prognose-kunden", area: "coach", group: "coach-checkins", shot: desktop("coach", "/app/kunden/{client}/fortschritt?metric=weight", "#prognose") },
