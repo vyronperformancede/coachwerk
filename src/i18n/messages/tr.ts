@@ -470,7 +470,7 @@ export const tr: Messages = {
     muscleImageShow: "Kasları göster",
     muscleImageDownload: "Görseli indir",
     muscleImageLangs: { de: "Almanca", en: "İngilizce", tr: "Türkçe" },
-    libraryBadge: "Kütüphane", customBadge: "Kendi", pickerInWorkout: "Antrenmanda", pickerInWorkoutCount: "Antrenmanda {count}×", archive: "Arşivle",
+    libraryBadge: "Kütüphane", customBadge: "Kendi", pickerInWorkout: "Antrenmanda", pickerInfo: "{name} hakkında bilgi", pickerInWorkoutCount: "Antrenmanda {count}×", archive: "Arşivle",
     noExercises: "Egzersiz bulunamadı.", exerciseSaved: "Egzersiz kaydedildi.",
     difficulties: { "1": "Başlangıç", "2": "Orta seviye", "3": "İleri seviye" },
     muscles: {

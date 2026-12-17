@@ -12,7 +12,7 @@ import { Input, Select } from "@/components/ui/form";
 import { NumberInput } from "@/components/ui/number-input";
 import { ExercisePicker, type PickerHit } from "@/components/training/exercise-picker";
 import { CIRCUIT_MODES, DEFAULT_CIRCUIT, formatSeconds, normalizeCircuit, plannedSeconds, type CircuitConfig, type CircuitMode } from "@/lib/workout/circuit";
-import { searchExercisesForClientAction } from "../actions";
+import { exerciseInfoAction, searchExercisesForClientAction } from "../actions";
 import { deleteOwnCircuitAction, saveOwnCircuitAction } from "./actions";
 
 type Kind = "reps" | "seconds" | "free";
@@ -184,6 +184,7 @@ export function OwnCircuitForm({ initial }: { initial?: OwnCircuitInitial }) {
         open={picker}
         onClose={() => setPicker(false)}
         search={searchExercisesForClientAction}
+        loadInfo={exerciseInfoAction}
         inWorkout={rows.reduce<Record<string, number>>((acc, r) => { acc[r.exercise_id] = (acc[r.exercise_id] ?? 0) + 1; return acc; }, {})}
         onPick={(hit: PickerHit) => {
           setRows((r) => (r.length >= 12 ? r : [...r, {

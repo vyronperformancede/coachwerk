@@ -12,7 +12,7 @@ import { cn } from "@/components/ui/cn";
 import { ExercisePicker } from "@/components/training/exercise-picker";
 import { activeSeconds, formatDuration, sessionStats, type TrackerExercise, type TrackerSet } from "@/lib/workout/tracker-model";
 import { exercisesFromDay, finishLive, newSet, toLiveSync, type LiveState, type PlanDayOption } from "@/lib/workout/live-model";
-import { searchExercisesAction } from "@/app/app/training/actions";
+import { exerciseInfoForStaffAction, searchExercisesAction } from "@/app/app/training/actions";
 import { syncLiveSessionAction } from "../actions";
 
 const DEFAULT_REST = 90;
@@ -225,7 +225,7 @@ export function LiveTracker({ initial, planDays }: { initial: LiveState; planDay
         <Textarea {...p} rows={2} maxLength={4000} value={state.notes} onChange={(e) => update((s) => ({ ...s, notes: e.target.value }))} />
       )}</Field>
 
-      <ExercisePicker open={picker} onClose={() => setPicker(false)} search={searchExercisesAction}
+      <ExercisePicker open={picker} onClose={() => setPicker(false)} search={searchExercisesAction} loadInfo={exerciseInfoForStaffAction}
         onPick={(hit) => updateAthlete((exs) => [...exs, {
           key: crypto.randomUUID(), exercise_id: hit.id, name: hit.name, measure: hit.measure, planned_exercise_id: null, group_key: "",
           rest_seconds: null, target: "", notes: "", skipped: false, sets: [newSet()],

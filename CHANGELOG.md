@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Übungsinfo in der Übungsauswahl, Scroll-Sperre bei Popups (2026-12-17)
+
+### Neu
+- `ExercisePicker` mit optionalem `loadInfo`: Info-Knopf („i“) je Zeile öffnet `ExerciseInfoDialog` (neben dem Auswahl-Dialog gerendert, Auswahl bleibt offen). Kunden-Tracker und eigene Zirkel nutzen `exerciseInfoAction`, Coach-Planer, Live-Training und Übungsalternativen das neue `exerciseInfoForStaffAction` (requireStaff, Zod, RLS)
+
+### Geändert
+- Hintergrund scrollt nicht mehr, solange ein modaler Dialog (`dialog:modal`), das mobile Menü oder die Tour offen ist (`html:has(...)` in `globals.css`, `scrollbar-gutter: stable` gegen Springen am Desktop)
+
 ## [Unreleased] – Übungsinfo im Training (2026-12-17)
 
 ### Neu

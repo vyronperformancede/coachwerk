@@ -104,6 +104,18 @@ html, body {
   }
 }
 
+/* Offenes Popup (modaler Dialog, mobiles Menü, Tour): Hintergrundseite scrollt nicht mit.
+   scrollbar-gutter hält auf dem Desktop den Platz der Leiste frei, damit nichts springt. */
+html:has(dialog:modal),
+html:has([aria-modal="true"]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+html:has(dialog:modal) body,
+html:has([aria-modal="true"]) body {
+  overflow: hidden;
+}
+
 /* Dialoge: Inhalt nie breiter als das Fenster, kein seitliches Nachschwingen */
 dialog {
   overflow-x: hidden;

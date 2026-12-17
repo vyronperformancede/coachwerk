@@ -10,7 +10,7 @@ import type { ActionState } from "@/lib/action-state";
 import type { Json } from "@/lib/supabase/database.types";
 import { assignmentSchema, exerciseFormSchema, programStructureSchema, type Muscle } from "@/lib/validation/training";
 import { getLocale } from "@/i18n/server";
-import { exerciseName } from "@/lib/exercise-name";
+import { exerciseName, exerciseTexts } from "@/lib/exercise-name";
 
 const uuid = z.string().uuid();
 
@@ -152,6 +152,18 @@ export async function searchExercisesAction(query: string, muscle: string | null
   return (data ?? []).map((e) => ({
     id: e.id, name: exerciseName(e, locale), primary_muscle: e.primary_muscle, equipment: e.equipment, measure: e.measure, custom: e.organization_id !== null,
   }));
+}
+
+/** Beschreibung, Ausführung und häufige Fehler einer Übung in der Sprache der Oberfläche (Info-Knopf in der Übungsauswahl). */
+export async function exerciseInfoForStaffAction(exerciseId: string): Promise<{ description: string | null; instructions: string[]; mistakes: string[]; rehab: boolean } | null> {
+  const { membership } = await requireStaff();
+  if (!z.string().uuid().safeParse(exerciseId).success) return null;
+  const [supabase, locale] = await Promise.all([createClient(), getLocale()]);
+  const { data: ex } = await supabase.from("exercises")
+    .select("primary_muscle, description, description_en, description_tr, instructions, instructions_en, instructions_tr, common_mistakes, common_mistakes_en, common_mistakes_tr")
+    .eq("id", exerciseId).or(`organization_id.is.null,organization_id.eq.${membership.organizationId}`).maybeSingle();
+  if (!ex) return null;
+  return { ...exerciseTexts(ex, locale), rehab: ex.primary_muscle === "rehab_general" || ex.primary_muscle === "mobility" };
 }
 
 function readExerciseForm(form: FormData) {

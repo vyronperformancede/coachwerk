@@ -12,7 +12,7 @@ import { Card } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { SET_TYPES, type SetType } from "@/lib/validation/training";
-import { saveProgramStructureAction, searchExercisesAction } from "../actions";
+import { exerciseInfoForStaffAction, saveProgramStructureAction, searchExercisesAction } from "../actions";
 import { circuitOf, cloneDay, cloneWeek, newKey, toStructure, type EditorDay, type EditorExercise, type EditorWeek } from "./editor-types";
 import { CIRCUIT_MODES, DEFAULT_CIRCUIT, nextCircuitKey, normalizeCircuit, plannedSeconds, type CircuitConfig } from "@/lib/workout/circuit";
 import { formatDuration } from "@/lib/workout/tracker-model";
@@ -164,6 +164,7 @@ export function ProgramBuilder({ versionId, initial }: { versionId: string; init
         open={pickerFor !== null}
         onClose={() => setPickerFor(null)}
         search={searchExercisesAction}
+        loadInfo={exerciseInfoForStaffAction}
         onPick={(hit) => {
           if (!pickerFor) return;
           const ex: EditorExercise = {

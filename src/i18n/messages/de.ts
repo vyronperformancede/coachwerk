@@ -704,6 +704,7 @@ export const de = {
     libraryBadge: "Bibliothek",
     customBadge: "Eigene",
     pickerInWorkout: "Im Training",
+    pickerInfo: "Info zu {name}",
     pickerInWorkoutCount: "{count}× im Training",
     archive: "Archivieren",
     noExercises: "Keine Übungen gefunden.",
