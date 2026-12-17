@@ -12,6 +12,9 @@
 ## Kontakt
 Telefon: {{phone}}
 E-Mail: {{email}}
+Support: {{supportEmail}}
+Rechnungen und Zahlungen: {{billingEmail}}
+Kooperationen und Presse: {{partnerEmail}}
 
 ## Registereintrag
 {{register}}

@@ -29,6 +29,7 @@ import { deSocialPost } from "./social-post/de";
 import { deChatReply } from "./chat-reply/de";
 import { deAppBranding } from "./app-branding/de";
 import { deWeekRecap } from "./week-recap/de";
+import { deSubstitution } from "./substitution/de";
 
 export const de = {
   ...deExt,
@@ -58,6 +59,7 @@ export const de = {
   chatReply: deChatReply,
   appBranding: deAppBranding,
   weekRecap: deWeekRecap,
+  substitution: deSubstitution,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -289,6 +291,7 @@ export const de = {
     automations: "Automatisierungen",
     website: "Website",
     appBranding: "App-Branding",
+    substitution: "Urlaubsvertretung",
     courses: "Kurse & Programme",
     studio: "Studio & Check-in",
     labValues: "Laborwerte",
@@ -2288,6 +2291,7 @@ export const de = {
     portalHint: "Tarifwechsel, Kündigung, Zahlungsmethode und Rechnungsadresse verwaltest du im sicheren Stripe-Kundenportal.",
     invoices: "Rechnungen",
     noInvoices: "Noch keine Rechnungen.",
+    billingQuestions: "Fragen zu einer Rechnung oder Zahlung?",
     invoiceStatus: { draft: "Entwurf", open: "Offen", paid: "Bezahlt", uncollectible: "Uneinbringlich", void: "Storniert" },
     viewInvoice: "Ansehen",
     downloadPdf: "PDF",
@@ -2308,7 +2312,7 @@ export const de = {
       calendar: "Terminbuchung",
       crm: "CRM: Interessenten, Lead-Quiz und Verträge",
       analytics: "Erweiterte Statistiken",
-      team: "Mitarbeiterverwaltung und Coaching-Teams",
+      team: "Mitarbeiterverwaltung, Coaching-Teams und Urlaubsvertretung",
       branding: "Eigenes Branding: Logo, Farbe, App-Name und Icon in der Kunden-App, eigene Domain",
       finance: "Umsatz-Cockpit mit 3-Monats-Prognose, Verlängerungs- und Upgrade-Hinweisen",
       payments: "Kundenzahlungen und „Jetzt buchen“ auf deiner Website",
@@ -2671,6 +2675,8 @@ export const de = {
         finder_ended: "Eine Betreuung über „Coach finden“ wurde beendet.",
         finder_request: "Neue Anfrage aus „Coach finden“.",
         quiz_lead: "Neues Lead-Quiz: Ein Interessent hat dir seine Antworten geschickt.",
+        substitution_assigned: "Du wurdest als Vertretung eingetragen. Sieh dir die Hinweise an.",
+        substitution_ended: "Deine Vertretung ist beendet. Sieh dir die Übergabe an.",
         finder_withdrawn: "Eine Anfrage aus „Coach finden“ wurde zurückgezogen.",
         finder_scheduled: "Dein Terminvorschlag wurde angenommen.",
         finder_reschedule: "Bitte schlag für eine Anfrage einen anderen Termin vor.",
@@ -3160,7 +3166,7 @@ export const de = {
         progress: { title: "Fortschritt und Gewohnheiten", items: "Messwerte, Ziele und Verlaufsdiagramme|Ziel-Prognose: wann ein Ziel bei gleichem Tempo erreicht wird, mit Kurve, Im-Plan-Hinweis und Was-wäre-wenn-Regler|Fortschrittsbilder mit Vergleich, privat gespeichert|Posen-Hilfe: das letzte Foto liegt halb durchsichtig über der Kamera, mit Selbstauslöser|Gewohnheiten ohne Druck, mit Coach-Kommentaren|Cardio und Aktivitäten planen und erfassen|Kunden teilen ihren Fortschritt als Bild (Story oder Beitrag) – nur, was sie selbst auswählen|Erfolge und Abzeichen für Trainings, Serien, Bestleistungen und Gewohnheiten – ohne Rangliste|Jahresrückblick als teilbare Story-Karte für Kunden und Selbst-Tracker|Tägliche Ein-Tipp-Abfrage zu Stimmung, Energie und Schlaf mit 14-Tage-Verlauf und Hinweis bei mehreren schlechten Tagen|Wochen-Video: jeden Montag ein kurzes persönliches Video der letzten Woche mit Trainings, Bestwerten und Vergleich zur Vorwoche, zum Speichern und Teilen" },
         communication: { title: "Kommunikation und Termine", items: "Einzel- und Gruppenchats mit Bildern, Sprachnachrichten und Dateien|Rundnachrichten an alle Kunden oder eine Gruppe, auch zeitgesteuert|Community mit Fotos, Videos, Umfragen und Moderation|Textbausteine, Willkommens- und Abwesenheitsnachrichten|Verfügbarkeiten, Online-Terminbuchung und ICS-Export|Termine bearbeiten und verschieben – Kunden werden automatisch benachrichtigt|Benachrichtigungen in der App, per E-Mail und Push|Team-Challenges mit Live-Rangliste: Schritte, Trainings, Laufkilometer, aktive Tage oder Serien, allein oder in Teams, mit Vorlagen und Opt-out aus der Rangliste" },
         business: { title: "Geschäft", items: "Bewerbungsformulare, Interessenten-Pipeline und Empfehlungscodes|Lead-Quiz für die Coach-Website: 6 Fragen, sofortige Plan-Vorschau für Interessenten und vorqualifizierte Leads (heiß, warm, kalt) direkt in der Pipeline|Coaching-Pakete und Verträge mit digitaler Bestätigung|Forderungen, Rechnungen, Storno- und Korrekturbelege und Zahlungsübersicht|„Jetzt buchen“ auf der eigenen Coach-Website: Zahlung direkt aufs eigene Stripe-Konto, Kunde, Vertrag und Einladung entstehen automatisch|Automatisierungen, Statistiken und Berichte|Umsatz-Cockpit: Monatsumsatz, Prognose für 3 Monate (sicher und wahrscheinlich) und Hinweise zu auslaufenden Verträgen, Kündigungen und Upgrade-Kandidaten|Rechnungsexport pro Monat oder Geschäftsjahr: DATEV-Buchungsstapel (SKR03/SKR04) und CSV-Liste für die Steuerberatung|Geburtstags- und Jubiläumsgrüße als Automatisierung|Erfolgsgeschichten: Kunden schreiben selbst und willigen ein, du gibst sie für deine Coach-Website frei|Erfolgspost: aus der Erfolgsgeschichte eines Kunden wird mit seiner Einwilligung ein Instagram-Karussell, eine Story oder ein Reel im eigenen Branding, samt Textvorschlag" },
-        team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial|Support-Tickets mit Screenshots und PDF-Anhängen|Übersichtliches Menü in Gruppen mit Kurzerklärung zu jedem Punkt|Kunden-App im eigenen Branding (Business): dein Logo, deine Farbe, dein App-Name und dein Icon auf dem Startbildschirm, auf Wunsch unter deiner eigenen Domain" },
+        team: { title: "Team und Plattform", items: "Rollen und fein einstellbare Berechtigungen|Dokumentenbibliothek mit Lesebestätigung|Kunden-App als installierbare Web-App|Deutsch, Englisch und Türkisch, metrisch und imperial|Support-Tickets mit Screenshots und PDF-Anhängen|Übersichtliches Menü in Gruppen mit Kurzerklärung zu jedem Punkt|Kunden-App im eigenen Branding (Business): dein Logo, deine Farbe, dein App-Name und dein Icon auf dem Startbildschirm, auf Wunsch unter deiner eigenen Domain|Urlaubsvertretung (Business): ein Teammitglied übernimmt Chat und Check-ins für einen festen Zeitraum, mit begrenztem Zugriff, Hinweis an die Kunden und Übergabe-Notiz" },
         selfTracking: { title: "Für Selbst-Tracker", items: "Training, Messwerte, Gewohnheiten und Cardio – ganz ohne Coach|Ernährungstagebuch mit Barcode-Scanner und Wochenauswertung (ab Plus)|Intervall-Timer, Scheiben-Rechner und „Übung tauschen“ im Training|Fortschrittsfotos mit Posen-Hilfe, Berichte und teilbare Fortschrittskarten|Kostenlose Fitness-Rechner für Kalorienbedarf, Makros und Körperfett, ohne Anmeldung|Trainings- und Ruhetag-Ziele, adaptives Kalorienziel, Fastentimer und Supplement-Plan (ab Plus)|Laufpläne bis zum Marathon mit GPX-Import und Karte|Zirkeltraining mit AMRAP und EMOM: eigene Zirkel bauen und speichern oder fertige Zirkel-Vorlagen sofort starten|Speisekarten-Scanner mit KI: Restaurantkarte fotografieren und das passende Gericht zu deinen restlichen Makros finden (ab Plus)|Kühlschrank-Rezept mit KI: Kühlschrank fotografieren und Rezepte bekommen, die zu deinen restlichen Makros passen (ab Plus)|Ziel-Prognose mit Kurve und Was-wäre-wenn-Regler: wann du dein Ziel bei deinem Tempo erreichst", finder: "Coach finden und anfragen (Premium) – deine Daten nimmst du nur mit, wenn du zustimmst", finderSoon: "„Coach finden“ (Premium) startet, sobald genug geprüfte Coaches dabei sind|Einkaufsliste mit Meal-Prep-Mengen aus deinem Plan oder Tagebuch (ab Plus)" },
         privacy: { title: "Datenschutz und Sicherheit", items: "Mandantentrennung auf Datenbankebene|Anmeldung mit Face ID oder Fingerabdruck (Passkeys)|Zwei-Faktor-Anmeldung, private Dateiablage, kurze Download-Links|Datenexport und Löschanträge|Keine Gesundheitsdaten in Zahlungsdiensten, E-Mail-Betreffs oder Push-Nachrichten" },
       },
@@ -3304,6 +3310,7 @@ export const de = {
       p3: "Die Plattform befindet sich im Aufbau. Neuerungen veröffentlichen wir transparent auf der Seite „Neuerungen“.",
     },
     contact: {
+      direct: { title: "Direkt per E-Mail", support: "Hilfe zu App und Konto", billing: "Rechnungen und Zahlungen", partner: "Kooperationen, Influencer und Presse", privacy: "Datenschutz und Auskunft", note: "Bitte keine Gesundheitsdaten per E-Mail senden." },
       title: "Kontakt",
       intro: "Fragen, Feedback oder ein Funktionswunsch? Schreib uns über das Formular. Bitte keine Gesundheitsdaten senden.",
       name: "Name", email: "E-Mail-Adresse", topic: "Anliegen", message: "Nachricht",
@@ -3359,6 +3366,7 @@ export const de = {
       breadcrumb: "Brotkrumen-Navigation",
       moreHelp: "Keine Antwort gefunden?",
       contactUs: "Kontakt aufnehmen",
+      orMail: "Support per E-Mail:",
     },
     changelog: { title: "Neuerungen", intro: "Was sich in der Plattform geändert hat (neueste zuerst)." },
     status: {
@@ -3502,6 +3510,7 @@ export const de = {
       forecast: { title: "Ziel-Prognose", text: "„Wenn du so weitermachst, erreichst du dein Ziel am 14. März“: Prognose aus den Messwerten deiner Kunden mit Kurve, Im-Plan-Ampel und Was-wäre-wenn-Regler fürs Wochentempo." },
       socialPost: { title: "Erfolgsgeschichten für Instagram", text: "Mit Einwilligung deines Kunden entsteht aus Vorher/Nachher, Gewichtsverlauf und Bestwerten ein fertiger Beitrag, eine Story oder ein Reel in deinem Branding. Der Kunde bestimmt, was gezeigt wird." },
       aiPlan: { title: "KI-Planentwurf aus der Anamnese", text: "Ein Klick, und die KI entwirft aus Fragebogen, Zielen und Verletzungen einen kompletten Trainings- und Ernährungsplan. Du prüfst, passt an und gibst frei." },
+      substitution: { title: "Urlaubsvertretung ohne Lücke", text: "Ein Kollege aus deinem Team übernimmt Chat und Check-ins deiner Kunden, solange du weg bist. Mit begrenztem Zugriff, der automatisch endet. Im Business-Tarif." },
       appBranding: { title: "Deine eigene Kunden-App", text: "Dein Logo, deine Farbe, dein App-Name und dein Icon auf dem Startbildschirm deiner Kunden. Auf Wunsch unter deiner eigenen Domain. Im Business-Tarif." },
       churnRadar: { title: "Abbruch-Radar", text: "Erkennt früh, welche Kunden abspringen könnten: weniger Logins, ausgelassene Check-ins, sinkende Stimmung. Mit Gründen und einem fertigen Nachrichtenvorschlag." },
       chatReply: { title: "KI-Antworten in deinem Stil", text: "Die KI lernt deinen Ton aus deinen bisherigen Nachrichten und schlägt im Chat drei passende Antworten vor. Du wählst, passt an und sendest selbst – nichts geht automatisch raus." },
@@ -3552,6 +3561,7 @@ export const de = {
   pageTitles: {
     revenueCockpit: "Umsatz-Cockpit",
     appBranding: "Kunden-App-Branding",
+    substitution: "Urlaubsvertretung",
     formCheck: "KI-Formcheck",
     aiPlan: "KI-Planentwurf",
     intervalTimer: "Intervall-Timer",

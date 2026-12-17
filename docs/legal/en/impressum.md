@@ -12,6 +12,9 @@
 ## Contact
 Phone: {{phone}}
 Email: {{email}}
+Support: {{supportEmail}}
+Invoices and payments: {{billingEmail}}
+Partnerships and press: {{partnerEmail}}
 
 ## Register entry
 {{register}}

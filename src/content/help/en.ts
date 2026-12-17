@@ -922,7 +922,7 @@ export const helpEn: HelpTexts = {
         "To cancel, tap “Cancel contracts here” and confirm with “Cancel now”. You get a confirmation by email. Alternatively you can pause for 1 to 3 months.",
         "Enter a promo code in the “Promo code” field before you pay.",
       ],
-      tips: ["Menu items with a lock are not in your plan. Tap one to see which plan includes it."],
+      tips: ["Menu items with a lock are not in your plan. Tap one to see which plan includes it.", "Questions about an invoice or payment? Write to rechnung@a-i-1.de."],
     },
     "einstellungen-coach": {
       title: "Settings in the coach portal",
@@ -960,6 +960,24 @@ export const helpEn: HelpTexts = {
         "Coaches only see the clients assigned to them.",
       ],
       tips: ["How many team members you can have depends on your plan."],
+    },
+    urlaubsvertretung: {
+      title: "Holiday cover",
+      summary: "A colleague from your team takes over chat and check-ins for your clients while you are away.",
+      steps: [
+        "Open “Holiday cover” under “Admin”.",
+        "Under “Who covers?” choose a team member and enter the period, at most 92 days.",
+        "Choose what the cover takes over: chat, check-ins or both.",
+        "Leave “Let clients know in the chat” on. Your clients immediately get a short note in their app language saying who looks after them during this time.",
+        "Add notes for your cover if needed, for example specifics about individual clients, and save.",
+        "From the first day, your cover sees your clients on their “Holiday cover” page with unread messages and open check-ins and replies directly in the chat.",
+        "At the end, access ends automatically. You get a notification and see how many messages and check-ins were handled, plus your cover's handover note.",
+      ],
+      tips: [
+        "Your cover only sees name, chat and check-ins of your clients. Training and nutrition plans, measurements, photos, notes and payments stay locked.",
+        "You can cancel planned cover or end active cover early. If you cancel, the advance note in the chat is withdrawn.",
+        "Team admins can also plan cover for other coaches. The feature is included in the Business plan.",
+      ],
     },
     "kunde-anlegen": {
       title: "Add and invite clients",

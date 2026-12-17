@@ -927,7 +927,7 @@ export const helpDe: HelpTexts = {
         "Kündigen: Tippe auf „Verträge hier kündigen“ und bestätige mit „Jetzt kündigen“. Die Bestätigung kommt per E-Mail. Alternativ kannst du 1 bis 3 Monate pausieren.",
         "Einen Gutscheincode gibst du vor dem Bezahlen im Feld „Gutscheincode“ ein.",
       ],
-      tips: ["Menüpunkte mit Schloss sind in deinem Tarif nicht enthalten. Ein Tipp darauf zeigt dir, ab welchem Tarif sie dabei sind."],
+      tips: ["Menüpunkte mit Schloss sind in deinem Tarif nicht enthalten. Ein Tipp darauf zeigt dir, ab welchem Tarif sie dabei sind.", "Fragen zu einer Rechnung oder Zahlung? Schreib an rechnung@a-i-1.de."],
     },
     "einstellungen-coach": {
       title: "Einstellungen im Coach-Portal",
@@ -965,6 +965,24 @@ export const helpDe: HelpTexts = {
         "Coaches sehen nur die Kunden, die ihnen zugeordnet sind.",
       ],
       tips: ["Wie viele Teammitglieder du haben kannst, hängt von deinem Tarif ab."],
+    },
+    urlaubsvertretung: {
+      title: "Urlaubsvertretung",
+      summary: "Ein Kollege aus deinem Team übernimmt Chat und Check-ins deiner Kunden, solange du weg bist.",
+      steps: [
+        "Öffne „Urlaubsvertretung“ unter „Verwaltung“.",
+        "Wähle unter „Wer vertritt?“ ein Teammitglied und trage den Zeitraum ein, höchstens 92 Tage.",
+        "Lege fest, was die Vertretung übernimmt: Chat, Check-ins oder beides.",
+        "Lass „Kunden im Chat informieren“ an. Deine Kunden bekommen dann sofort einen kurzen Hinweis, wer sie in dieser Zeit betreut, in ihrer App-Sprache.",
+        "Schreib bei Bedarf Hinweise für die Vertretung, zum Beispiel Besonderheiten einzelner Kunden, und speichere.",
+        "Ab dem ersten Tag sieht die Vertretung deine Kunden auf ihrer Seite „Urlaubsvertretung“ mit ungelesenen Nachrichten und offenen Check-ins und antwortet direkt im Chat.",
+        "Am Ende endet der Zugriff automatisch. Du bekommst einen Hinweis und siehst, wie viele Nachrichten und Check-ins erledigt wurden, dazu die Übergabe-Notiz der Vertretung.",
+      ],
+      tips: [
+        "Die Vertretung sieht nur Name, Chat und Check-ins deiner Kunden. Trainings- und Ernährungspläne, Messwerte, Fotos, Notizen und Zahlungen bleiben gesperrt.",
+        "Du kannst eine geplante Vertretung stornieren oder eine laufende vorzeitig beenden. Bei einer Stornierung wird die Vorankündigung im Chat zurückgezogen.",
+        "Die Teamleitung kann Vertretungen auch für andere Coaches planen. Die Funktion ist im Tarif Business enthalten.",
+      ],
     },
     "kunde-anlegen": {
       title: "Kunden anlegen und einladen",

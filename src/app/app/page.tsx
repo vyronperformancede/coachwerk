@@ -17,6 +17,7 @@ import { loadEntitlements } from "@/server/billing";
 import { reasonParams } from "@/lib/churn-radar";
 import type { MessageKey } from "@/i18n/translate";
 import { ButtonLink } from "@/components/ui/button";
+import { dayInTz } from "@/lib/calendar";
 import { ClientStatusBadge } from "@/components/clients/status-badge";
 import { requestTime } from "@/lib/time";
 import { SetupProgress } from "./setup-progress";
@@ -55,6 +56,10 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
     loadEntitlements(membership.organizationId),
   ]);
   const denied = sp.denied === "1";
+  // Laufende Urlaubsvertretung der angemeldeten Person (RLS: nur beteiligte Personen/Teamleitung)
+  const { data: myCover } = await supabase.from("coach_substitutions").select("ends_at, organization_members!coach_substitutions_absent_member_id_fkey(profiles(full_name))")
+    .eq("substitute_member_id", membership.memberId).is("cancelled_at", null).lte("starts_at", new Date(now).toISOString()).gt("ends_at", new Date(now).toISOString())
+    .order("ends_at").limit(1).maybeSingle();
   const firstName = (profile?.full_name || "").split(" ")[0];
 
   // Widgets: nur, was die Person nutzen darf; Anordnung pro Profil
@@ -96,6 +101,15 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
   return (
     <div className="space-y-6">
       {denied && <Alert tone="warning">{t("errors.forbidden")}</Alert>}
+      {myCover && (
+        <Alert tone="info">
+          {t("substitution.dashboardBanner", {
+            coach: myCover.organization_members?.profiles?.full_name || "–",
+            to: formatDate(`${dayInTz(new Date(new Date(myCover.ends_at).getTime() - 1000), tz)}T12:00:00Z`, locale, "UTC"),
+          })}{" "}
+          <Link href="/app/vertretung" className="font-medium text-gold hover:underline">{t("substitution.dashboardLink")} →</Link>
+        </Alert>
+      )}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">{t("dashboard.greeting", { name: firstName })}</h1>
