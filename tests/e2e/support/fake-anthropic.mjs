@@ -2,6 +2,7 @@
 // Anfrage, damit der Test prüfen kann, was übertragen worden wäre. Start: node tests/e2e/support/fake-anthropic.mjs 4010
 import { createServer } from "node:http";
 import { menuAiResponse } from "./menu-demo.mjs";
+import { fridgeAiResponse } from "./fridge-demo.mjs";
 import { planAiResponse } from "./plan-demo.mjs";
 
 let last = null;
@@ -24,6 +25,16 @@ createServer((req, res) => {
       res.end(JSON.stringify({
         id: "msg_fake_plan", type: "message", role: "assistant", model: last.body.model, stop_reason: "end_turn", stop_sequence: null,
         content: [{ type: "text", text: JSON.stringify(planAiResponse(locale, mode)) }], usage: { input_tokens: 12400, output_tokens: 4200 },
+      }));
+      return;
+    }
+    // Kühlschrank-Rezept: fester, fiktiver Kühlschrank; Sprache aus dem Systemprompt
+    if (system.includes("Kühlschrank")) {
+      const locale = system.includes("auf English") ? "en" : system.includes("auf Türkçe") ? "tr" : "de";
+      res.writeHead(200, { "content-type": "application/json", "request-id": "req_fake_fridge" });
+      res.end(JSON.stringify({
+        id: "msg_fake_fridge", type: "message", role: "assistant", model: last.body.model, stop_reason: "end_turn", stop_sequence: null,
+        content: [{ type: "text", text: JSON.stringify(fridgeAiResponse(locale)) }], usage: { input_tokens: 5200, output_tokens: 2600 },
       }));
       return;
     }

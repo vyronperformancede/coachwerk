@@ -19,6 +19,7 @@ import { describePromo } from "@/lib/promo";
 import { PromoCodeBox } from "@/components/billing/promo-code";
 import { CurrentPlanMarker } from "@/components/billing/current-plan-marker";
 import { pageMetadata } from "@/lib/page-meta";
+import { contactEmails } from "@/config/legal";
 
 export const generateMetadata = () => pageMetadata("subscription");
 
@@ -251,6 +252,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
               ))}
             </ul>
           )}
+          <p className="mt-4 text-xs text-fg-3">{t("billing.billingQuestions")} <a href={`mailto:${contactEmails.billing}`} className="text-gold hover:underline">{contactEmails.billing}</a></p>
         </CardBody>
       </Card>
     </div>

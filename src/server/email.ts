@@ -7,6 +7,7 @@ import { toLocale } from "@/i18n/config";
 import { publicEnv } from "@/lib/env";
 import { brand } from "@/config/brand";
 import { renderEmail, textToEmailHtml } from "@/lib/email-layout";
+import { contactEmails } from "@/config/legal";
 
 /** SMTP-Konfiguration aus Umgebungsvariablen. Ohne SMTP_HOST ist der Versand deaktiviert (keine vorgetäuschte Zustellung). */
 export function smtpConfigured() {
@@ -50,6 +51,8 @@ export async function sendOutbox(limit = 20) {
       await tx.sendMail({
         from: process.env.MAIL_FROM || "no-reply@localhost",
         to: m.email,
+        // Antworten auf Plattform-Mails landen beim Support; Coach-Mails bleiben ohne Reply-To (kein Mitlesen durch die Plattform)
+        ...(platformMail ? { replyTo: contactEmails.support } : {}),
         // Betreff generisch, ohne Gesundheits-/Coachinginhalte
         subject,
         text: `${m.body}\n\n—\n${footer}\n${site}`,
