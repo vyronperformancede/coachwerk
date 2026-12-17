@@ -82,8 +82,8 @@ export async function GET(request: NextRequest) {
     return (data ?? []).map((p) => ({ group: "programs", id: p.id, title: p.name, badge: p.is_template ? "template" : p.client_id ? "clientPlan" : null, href: `/app/training/${p.id}` }));
   })());
   tasks.push((async () => {
-    let q = supabase.from("exercises").select("id, name_de, name_en, organization_id").or(`organization_id.is.null,organization_id.eq.${org}`).is("archived_at", null);
-    for (const term of terms) q = q.or(like(["name_de", "name_en"], term));
+    let q = supabase.from("exercises").select("id, name_de, name_en, name_tr, organization_id").or(`organization_id.is.null,organization_id.eq.${org}`).is("archived_at", null);
+    for (const term of terms) q = q.or(like(["name_de", "name_en", "name_tr"], term));
     const { data } = await q.order("name_de").limit(PER_GROUP);
     return (data ?? []).map((e) => ({ group: "exercises", id: e.id, title: exerciseName(e, locale), href: `/app/training/uebungen/${e.id}` }));
   })());

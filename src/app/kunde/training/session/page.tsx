@@ -57,7 +57,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       const results = parseCircuitResults(s.circuit_results);
       // Zirkel aus dem Plan; frei gebildete Zirkel sind nur lokal bekannt (Ergebnis bleibt erhalten)
       const circuits = toTracker(parseCircuits(dayRow?.circuits)).map((c) => ({ ...c, result: results.find((r) => r.key === c.key) ?? null }));
-      const { data: exInfo } = await supabase.from("exercises").select("id, name_de, name_en, measure, slug, organization_id").in("id", [...new Set((sets ?? []).map((x) => x.exercise_id).filter((x): x is string => !!x))]);
+      const { data: exInfo } = await supabase.from("exercises").select("id, name_de, name_en, name_tr, measure, slug, organization_id").in("id", [...new Set((sets ?? []).map((x) => x.exercise_id).filter((x): x is string => !!x))]);
       const exercises: TrackerExercise[] = [];
       for (const row of sets ?? []) {
         let ex = exercises[row.exercise_order];
@@ -96,7 +96,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   } else if (dayId.success) {
     const { data: day } = await supabase
       .from("workout_days")
-      .select("id, name, day_index, circuits, workout_exercises(*, exercises(name_de, name_en, measure, slug, organization_id))")
+      .select("id, name, day_index, circuits, workout_exercises(*, exercises(name_de, name_en, name_tr, measure, slug, organization_id))")
       .eq("id", dayId.data)
       .maybeSingle();
     if (!day) notFound();
@@ -131,7 +131,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
     };
   } else if (preset) {
     // Zirkel-Vorlage als freies Training (z. B. für Selbst-Tracker ohne Plan)
-    const { data: lib } = await supabase.from("exercises").select("id, slug, name_de, name_en, measure, organization_id")
+    const { data: lib } = await supabase.from("exercises").select("id, slug, name_de, name_en, name_tr, measure, organization_id")
       .is("organization_id", null).in("slug", preset.day.exercises.map((e) => e.slug));
     const exercises: TrackerExercise[] = preset.day.exercises.flatMap((e, i) => {
       const x = lib?.find((l) => l.slug === e.slug);
@@ -159,7 +159,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
     const config = parseCircuits([own?.config])[0];
     if (!own || !config) notFound();
     const list = parseOwnExercises(own.exercises);
-    const { data: lib } = await supabase.from("exercises").select("id, slug, name_de, name_en, measure, organization_id").in("id", list.map((e) => e.exercise_id));
+    const { data: lib } = await supabase.from("exercises").select("id, slug, name_de, name_en, name_tr, measure, organization_id").in("id", list.map((e) => e.exercise_id));
     const exercises: TrackerExercise[] = list.flatMap((e, i) => {
       const x = lib?.find((l) => l.id === e.exercise_id);
       if (!x) return [];

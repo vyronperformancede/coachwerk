@@ -15,6 +15,7 @@ export interface ExerciseFormValues {
   id?: string;
   name_de: string;
   name_en: string | null;
+  name_tr?: string | null;
   primary_muscle: string;
   secondary_muscles: string[];
   equipment: string;
@@ -44,6 +45,9 @@ export function ExerciseForm({ values }: { values?: ExerciseFormValues }) {
           </Field>
           <Field label={t("training.nameEn")} optionalLabel={t("common.optional")} error={fe("name_en")}>
             {(p) => <Input {...p} name="name_en" maxLength={120} defaultValue={values?.name_en ?? ""} />}
+          </Field>
+          <Field label={t("training.nameTr")} optionalLabel={t("common.optional")} error={fe("name_tr")}>
+            {(p) => <Input {...p} name="name_tr" maxLength={120} defaultValue={values?.name_tr ?? ""} />}
           </Field>
           <Field label={t("training.muscle")} error={fe("primary_muscle")}>
             {(p) => (

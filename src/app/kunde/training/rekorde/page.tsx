@@ -18,7 +18,7 @@ export default async function RecordsPage() {
   const supabase = await createClient();
   const { data: prs } = await supabase
     .from("personal_records")
-    .select("exercise_id, kind, value, weight_kg, reps, achieved_at, exercises(name_de, name_en)")
+    .select("exercise_id, kind, value, weight_kg, reps, achieved_at, exercises(name_de, name_en, name_tr)")
     .eq("client_id", clientId)
     .order("achieved_at", { ascending: false })
     .limit(400);

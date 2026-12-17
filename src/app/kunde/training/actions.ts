@@ -57,13 +57,13 @@ export async function searchExercisesForClientAction(query: string, muscle: stri
   const [supabase, locale] = await Promise.all([createClient(), getLocale()]);
   let req = supabase
     .from("exercises")
-    .select("id, name_de, name_en, slug, primary_muscle, equipment, measure, organization_id")
+    .select("id, name_de, name_en, name_tr, slug, primary_muscle, equipment, measure, organization_id")
     .is("archived_at", null)
     .or(`organization_id.is.null,organization_id.eq.${membership.organizationId}`);
   const q = query.replace(/[,()*%\\:"']/g, " ").trim().slice(0, 60);
-  if (q) req = req.or(`name_de.ilike.%${q}%,name_en.ilike.%${q}%`);
+  if (q) req = req.or(`name_de.ilike.%${q}%,name_en.ilike.%${q}%,name_tr.ilike.%${q}%`);
   if (muscle && /^[a-z_]{2,20}$/.test(muscle)) req = req.eq("primary_muscle", muscle as "chest");
-  const { data } = await req.order(locale === "de" ? "name_de" : "name_en").limit(40);
+  const { data } = await req.order(locale === "de" ? "name_de" : locale === "tr" ? "name_tr" : "name_en").limit(40);
   return (data ?? []).map((e) => ({ id: e.id, name: exerciseName(e, locale), measure: e.measure, primary_muscle: e.primary_muscle, equipment: e.equipment, custom: e.organization_id !== null, slug: librarySlug(e) }));
 }
 
@@ -84,7 +84,7 @@ export async function exerciseSwapSuggestionsAction(exerciseId: string): Promise
   const { data: pairs } = await supabase.from("exercise_alternatives").select("exercise_id, alternative_id")
     .or(`exercise_id.eq.${exerciseId},alternative_id.eq.${exerciseId}`).or(orgFilter).limit(40);
   const coachIds = [...new Set((pairs ?? []).map((p) => (p.exercise_id === exerciseId ? p.alternative_id : p.exercise_id)))].filter((id) => id !== exerciseId);
-  const cols = "id, name_de, name_en, slug, primary_muscle, equipment, measure, organization_id";
+  const cols = "id, name_de, name_en, name_tr, slug, primary_muscle, equipment, measure, organization_id";
   const [{ data: coachRows }, { data: similarRows }] = await Promise.all([
     coachIds.length ? supabase.from("exercises").select(cols).in("id", coachIds).is("archived_at", null).or(orgFilter) : Promise.resolve({ data: [] as never[] }),
     supabase.from("exercises").select(cols).eq("primary_muscle", base.primary_muscle).eq("measure", base.measure).is("archived_at", null)

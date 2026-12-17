@@ -24,7 +24,7 @@ export async function ClientTrainingPanel({ clientId, canManage }: { clientId: s
       : Promise.resolve({ data: [] as { id: string; name: string; is_template: boolean; client_id: string | null }[] }),
     supabase.from("workout_sessions").select("id, title, status, started_at, finished_at, circuit_results").eq("client_id", clientId)
       .in("status", ["completed", "in_progress", "paused"]).order("started_at", { ascending: false }).limit(5),
-    supabase.from("personal_records").select("kind, value, weight_kg, reps, achieved_at, exercises(name_de, name_en)").eq("client_id", clientId)
+    supabase.from("personal_records").select("kind, value, weight_kg, reps, achieved_at, exercises(name_de, name_en, name_tr)").eq("client_id", clientId)
       .eq("kind", "e1rm").order("value", { ascending: false }).limit(6),
   ]);
   const today = new Date().toISOString().slice(0, 10);

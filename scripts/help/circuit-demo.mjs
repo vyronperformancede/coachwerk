@@ -59,7 +59,10 @@ export async function seedCircuitProgram(admin, { org, coachUserId }) {
 export async function seedCircuitSessions(admin, { org, clientId }) {
   const have = must(await admin.from("workout_sessions").select("id").eq("client_id", clientId).neq("circuit_results", "[]").limit(1), "check");
   if (have.length) return;
-  const ex = await ids(admin, ["kettlebell-swing", "goblet-squat", "push-up", "sit-up", "leg-press", "machine-chest-press", "lat-pulldown", "burpee"]);
+  const slugs = ["kettlebell-swing", "goblet-squat", "push-up", "sit-up", "leg-press", "machine-chest-press", "lat-pulldown", "burpee"];
+  const ex = await ids(admin, slugs);
+  // Satz-Schnappschuss wie in der App: Name der Übung (wird in der Ansicht in die Oberflächensprache übersetzt)
+  const names = Object.fromEntries(must(await admin.from("exercises").select("slug, name_de").is("organization_id", null).in("slug", slugs), "names").map((r) => [r.slug, r.name_de]));
   const day = (n) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(18, 0, 0, 0); return d; };
   const sessions = [
     { title: NAMES.amrap.de, start: day(1), secs: 15 * 60 + 240, result: { key: "A", mode: "amrap", rounds_completed: 6, extra_exercises: 2, total_seconds: 900, round_seconds: [128, 141, 146, 150, 155, 162] },
@@ -77,7 +80,7 @@ export async function seedCircuitSessions(admin, { org, clientId }) {
       finished_at: finished.toISOString(), circuit_results: [s.result], perceived_exertion: 8,
     }), "session");
     const sets = s.list.flatMap(([slug, reps, kg, rounds], order) => Array.from({ length: rounds }, (_, i) => ({
-      id: randomUUID(), session_id: id, organization_id: org, client_id: clientId, exercise_id: ex[slug], exercise_name: slug,
+      id: randomUUID(), session_id: id, organization_id: org, client_id: clientId, exercise_id: ex[slug], exercise_name: names[slug] ?? slug,
       exercise_order: order, set_index: i, set_type: "work", reps, weight_kg: kg, completed: true,
       completed_at: new Date(s.start.getTime() + (i + 1) * 60_000).toISOString(),
     })));

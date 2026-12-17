@@ -25,7 +25,7 @@ export async function ProgressReport({ clientId, orgId, name, range: rangeParam 
   const series = await Promise.all(defs.map(async (d) => ({ def: d, ...(await loadSeries(supabase, clientId, d.key, from)) })));
   const [goals, { data: records }] = await Promise.all([
     loadGoals(supabase, clientId),
-    supabase.from("personal_records").select("kind, value, achieved_at, exercises(name_de, name_en)").eq("client_id", clientId).eq("kind", "e1rm").order("value", { ascending: false }).limit(10),
+    supabase.from("personal_records").select("kind, value, achieved_at, exercises(name_de, name_en, name_tr)").eq("client_id", clientId).eq("kind", "e1rm").order("value", { ascending: false }).limit(10),
   ]);
   const withData = series.filter((s) => s.points.length > 0);
 
@@ -76,7 +76,7 @@ export async function ProgressReport({ clientId, orgId, name, range: rangeParam 
           <h2 className="mb-2 text-lg font-semibold">{t("progress.records")}</h2>
           <ul className="space-y-1 text-sm">
             {records.map((r, i) => {
-              const ex = r.exercises as { name_de: string; name_en: string | null } | null;
+              const ex = r.exercises as { name_de: string; name_en: string | null; name_tr: string | null } | null;
               return <li key={i}>{exerciseName(ex, locale)}: e1RM {new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(Number(r.value))} kg ({formatDate(r.achieved_at, locale)})</li>;
             })}
           </ul>

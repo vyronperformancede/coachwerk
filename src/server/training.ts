@@ -14,7 +14,7 @@ export async function loadVersionStructure(versionId: string): Promise<EditorWee
   const { data } = await supabase
     .from("workout_weeks")
     .select(
-      "id, week_index, label, phase, is_deload, workout_days(id, day_index, name, is_rest, notes, circuits, workout_exercises(id, exercise_id, sort_order, group_key, set_type, warmup_sets, sets, reps_min, reps_max, weight_kg, rest_seconds, tempo, rpe, rir, duration_seconds, distance_m, notes, exercises(name_de, name_en, measure)))",
+      "id, week_index, label, phase, is_deload, workout_days(id, day_index, name, is_rest, notes, circuits, workout_exercises(id, exercise_id, sort_order, group_key, set_type, warmup_sets, sets, reps_min, reps_max, weight_kg, rest_seconds, tempo, rpe, rir, duration_seconds, distance_m, notes, exercises(name_de, name_en, name_tr, measure)))",
     )
     .eq("version_id", versionId)
     .order("week_index");

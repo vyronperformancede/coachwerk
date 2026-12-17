@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Türkische Übungsnamen (2026-12-17)
+
+### Geändert
+- Neue Spalte `exercises.name_tr` (Migration `20261217010000_exercise_names_tr.sql`): 260 türkische Namen der Bibliothek aus `scripts/muscle-images/names-tr.json` (dieselben wie auf den Muskelbildern), Volltext-Index um `name_tr` erweitert
+- `exerciseName()` zeigt auf Türkisch `name_tr`, sonst `name_en`, sonst `name_de`; neuer Helfer `exerciseSecondaryName()` (Zweitname unter dem Titel); Schnappschüsse in Sätzen werden auch aus türkischen Namen übersetzt
+- Übungssuche (Bibliothek, Planeditor, Kunden-Tracker, globale Suche) findet auch türkische Namen; Sortierung auf Türkisch nach `name_tr`; eigene Übungen mit optionalem Feld „Türkischer Name“
+- Vorlagen-Vorschau nutzt `exerciseName()` (zeigte auf Türkisch Deutsch)
+- Jahresrückblick (Lieblingsübung) und Kundenbericht (Top-Übungen, Rekorde) übersetzen gespeicherte Übungsnamen über `translateSnapshotNames()` (`src/server/exercise-names.ts`); vorher immer Deutsch
+- Funktionsvideos: `scripts/videos/record.mjs` setzt Trainings-Demotexte (Planname, Woche, Tage, Einheiten) in die Sprache des Clips; 13 Clips mit Übungen in en und tr neu aufgenommen (vorher deutsche Übungsnamen)
+
 ## [Unreleased] – Check-in per Sprache (2026-12-17)
 
 ### Neu

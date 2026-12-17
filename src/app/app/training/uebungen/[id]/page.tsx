@@ -15,7 +15,7 @@ import { addExerciseAlternativeAction, archiveExerciseAction, deleteExerciseVide
 import { ExerciseVideoManager } from "@/components/training/exercise-video-manager";
 import { ExerciseAlternatives } from "@/components/training/exercise-alternatives";
 import { pageMetadata } from "@/lib/page-meta";
-import { exerciseName } from "@/lib/exercise-name";
+import { exerciseName, exerciseSecondaryName } from "@/lib/exercise-name";
 
 export const generateMetadata = () => pageMetadata("exercise");
 
@@ -41,7 +41,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
   const { data: altPairs } = await supabase.from("exercise_alternatives").select("id, exercise_id, alternative_id")
     .eq("organization_id", membership.organizationId).or(`exercise_id.eq.${e.id},alternative_id.eq.${e.id}`).limit(40);
   const altIds = [...new Set((altPairs ?? []).map((p) => (p.exercise_id === e.id ? p.alternative_id : p.exercise_id)))];
-  const { data: altEx } = altIds.length ? await supabase.from("exercises").select("id, name_de, name_en").in("id", altIds) : { data: [] as { id: string; name_de: string; name_en: string | null }[] };
+  const { data: altEx } = altIds.length ? await supabase.from("exercises").select("id, name_de, name_en, name_tr").in("id", altIds) : { data: [] as { id: string; name_de: string; name_en: string | null; name_tr: string | null }[] };
   const alternatives = (altPairs ?? []).map((p) => {
     const other = p.exercise_id === e.id ? p.alternative_id : p.exercise_id;
     return { id: p.id, exerciseId: other, name: exerciseName(altEx?.find((x) => x.id === other), locale) };
@@ -50,7 +50,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
 
   const { data: similar } = await supabase
     .from("exercises")
-    .select("id, name_de, name_en")
+    .select("id, name_de, name_en, name_tr")
     .eq("primary_muscle", e.primary_muscle)
     .neq("id", e.id)
     .is("archived_at", null)
@@ -70,7 +70,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
       {sp.saved && <Alert tone="success">{t("training.exerciseSaved")}</Alert>}
       <PageHeader
         title={exerciseName(e, locale)}
-        description={(locale === "de" ? e.name_en : e.name_en ? e.name_de : null) ?? undefined}
+        description={exerciseSecondaryName(e, locale) ?? undefined}
         actions={isCustom && permissions.has("exercises.manage") && (
           <>
             <Link href={`/app/training/uebungen/${e.id}?edit=1`} className="inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-sm hover:border-gold">{t("common.edit")}</Link>

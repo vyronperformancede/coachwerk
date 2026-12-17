@@ -13,7 +13,7 @@ import { weightChange } from "@/lib/progress/share-card";
 import type { SocialAvailability, SocialConsent } from "@/lib/social-post";
 
 export interface SocialPhoto { id: string; file_id: string; view: string; date: string }
-export interface SocialPr { exerciseId: string; name_de: string; name_en: string | null; weight: number; reps: number | null; date: string }
+export interface SocialPr { exerciseId: string; name_de: string; name_en: string | null; name_tr: string | null; weight: number; reps: number | null; date: string }
 
 export interface SocialData {
   consent: (SocialConsent & { consent_at: string | null; requested_at: string | null; name_mode: string | null }) | null;
@@ -71,7 +71,7 @@ export async function loadSocialData(clientId: string, opts: { from?: string; or
       ? supabase.from("body_measurements").select("measured_on, value").eq("client_id", clientId).eq("metric_key", "weight").gt("measured_on", from).lte("measured_on", to).order("measured_on").limit(2000)
       : Promise.resolve({ data: [] as { measured_on: string; value: number }[] }),
     granted && consent!.allow_strength
-      ? supabase.from("personal_records").select("exercise_id, weight_kg, reps, value, achieved_at, exercises(name_de, name_en)").eq("client_id", clientId)
+      ? supabase.from("personal_records").select("exercise_id, weight_kg, reps, value, achieved_at, exercises(name_de, name_en, name_tr)").eq("client_id", clientId)
         .eq("kind", "max_weight").gte("achieved_at", `${from}T00:00:00Z`).order("value", { ascending: false }).limit(3)
       : Promise.resolve({ data: [] }),
     granted && consent!.allow_training
@@ -83,10 +83,10 @@ export async function loadSocialData(clientId: string, opts: { from?: string; or
   const raw = [...(wBefore ?? []), ...(wIn ?? [])].map((w) => ({ date: w.measured_on, value: Number(w.value) }));
   const points = raw.map((p) => ({ date: p.date, value: Math.round(toDisplay(p.value, "mass", unitSystem) * 10) / 10 }));
   const change = weightChange(points, from, to);
-  const prs: SocialPr[] = ((prRows ?? []) as unknown as { exercise_id: string; weight_kg: number | null; reps: number | null; value: number; achieved_at: string; exercises: { name_de: string; name_en: string | null } | null }[])
+  const prs: SocialPr[] = ((prRows ?? []) as unknown as { exercise_id: string; weight_kg: number | null; reps: number | null; value: number; achieved_at: string; exercises: { name_de: string; name_en: string | null; name_tr: string | null } | null }[])
     .filter((r) => r.exercises)
     .map((r) => ({
-      exerciseId: r.exercise_id, name_de: r.exercises!.name_de, name_en: r.exercises!.name_en,
+      exerciseId: r.exercise_id, name_de: r.exercises!.name_de, name_en: r.exercises!.name_en, name_tr: r.exercises!.name_tr,
       weight: Math.round(toDisplay(Number(r.weight_kg ?? r.value), "mass", unitSystem) * 10) / 10, reps: r.reps, date: r.achieved_at.slice(0, 10),
     }));
   const workouts = workoutCount ?? 0;

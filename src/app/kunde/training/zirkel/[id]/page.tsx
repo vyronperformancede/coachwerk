@@ -25,7 +25,7 @@ export default async function EditOwnCircuitPage({ params }: PageProps<"/kunde/t
   const config = parseCircuits([row?.config])[0];
   if (!row || !config) notFound();
   const list = parseOwnExercises(row.exercises);
-  const { data: ex } = await supabase.from("exercises").select("id, name_de, name_en").in("id", list.map((e) => e.exercise_id));
+  const { data: ex } = await supabase.from("exercises").select("id, name_de, name_en, name_tr").in("id", list.map((e) => e.exercise_id));
   const exercises = list.flatMap((e) => {
     const x = ex?.find((y) => y.id === e.exercise_id);
     return x ? [{ ...e, name: exerciseName(x, locale) }] : [];
