@@ -14,6 +14,7 @@ import { seedLeadQuiz } from "../help/lead-quiz-demo.mjs";
 import { prepareAiPlan } from "../help/ai-plan-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "../help/challenge-demo.mjs";
 import { localizeCycle, seedCycle, seedCyclePlan } from "../help/cycle-demo.mjs";
+import { seedRecovery } from "../help/recovery-demo.mjs";
 import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
 import { seedSocialPost } from "../help/social-post-demo.mjs";
 import { seedWeekRecap } from "../help/week-recap-demo.mjs";
@@ -150,6 +151,21 @@ async function prepareCycle(locale) {
   await sb.from("workout_sessions").delete().eq("client_id", self.id).in("status", ["in_progress", "paused"]);
   await seedCycle(sb, { org: lena.organization_id, clientId: lena.id, shareWithMember: owner.id });
   await localizeCycle(sb, locale);
+}
+
+/** Erholungsampel: 3 Wochen Werte, heute rot, für Jana (mit Plan) und Lena (Freigabe an den Demo-Coach), lokal. Zyklus-Karten aus. */
+async function prepareRecovery(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const uid = (await sb.auth.admin.listUsers({ perPage: 1000 })).data.users.find((u) => u.email === cfg.self.email)?.id;
+  const self = (await sb.from("clients").select("id, organization_id").eq("user_id", uid).single()).data;
+  const lena = (await sb.from("clients").select("id, organization_id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single()).data;
+  const owner = (await sb.from("organization_members").select("id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single()).data;
+  await sb.from("feature_flags").update({ enabled: false }).eq("key", "module.cycle_tracking");
+  await seedRecovery(sb, { org: self.organization_id, clientId: self.id });
+  await seedCyclePlan(sb, { org: self.organization_id, clientId: self.id, userId: uid, locale });
+  await sb.from("workout_sessions").delete().eq("client_id", self.id).in("status", ["in_progress", "paused"]);
+  await seedRecovery(sb, { org: lena.organization_id, clientId: lena.id, shareWithMember: owner.id });
 }
 
 /** Passkeys des Selbst-Trackers entfernen, damit jede Sprache mit leerer Liste beginnt (nur lokal). */
@@ -801,6 +817,13 @@ export const CLIPS = [
     { scrollTo: '[data-testid="cycle-phase-bar"]', ms: 1600 }, { wait: 3600 },
     { scroll: 420, ms: 2000 }, { wait: 1600 },
   ] },
+  // Kundenakte → freigegebene Gesundheitsdaten: Erholungsampel mit Einzelwerten, 14-Tage-Verlauf und Tabelle
+  { id: "coach-recovery", feature: "recovery", as: "coach", device: "desktop", start: async (l) => { await prepareRecovery(l); return "/app/kunden/{client}"; }, steps: [
+    { wait: 900 },
+    { tap: true, nav: true, from: "/app/kunden/{client}", target: 'main a[href$="/gesundheit"]' }, { wait: 1400 },
+    { scrollTo: '[data-testid="recovery-card"]', ms: 1600 }, { wait: 3600 },
+    { scroll: 480, ms: 2200 }, { wait: 2000 },
+  ] },
   // KI-Formcheck (Kundin Lena, Kamera frontal): Kniebeugen zählen, Knie-Hinweis, Auswertung
   { id: "coach-formCheck", feature: "formCheck", as: "client", device: "desktop", camera: "formcheck-squat-front", start: "/kunde/training/formcheck", steps: [
     { eval: "localStorage.setItem('cw-form-check', JSON.stringify({ voice: false, skeletonOnly: false }))" },
@@ -817,6 +840,15 @@ export const CLIPS = [
     { go: "/kunde/training" }, { wait: 1600 }, { scrollTo: '[data-testid="cycle-lighter"]', ms: 1200 }, { wait: 800 },
     { tap: true, nav: true, from: "/kunde/training", target: '[data-testid="cycle-lighter"] a' }, { wait: 3200 },
     { go: "/kunde/ernaehrung" }, { wait: 600 }, { scrollTo: '[data-testid="cycle-kcal"]', ms: 1000 }, { wait: 2800 },
+  ] },
+  // Erholung: rote Ampel mit Werten → Eingabe und Apple Health → Training startet automatisch leichter
+  { id: "self-recovery", feature: "recovery", as: "self", device: "mobile", start: async (l) => { await prepareRecovery(l); return "/kunde/erholung"; }, steps: [
+    { wait: 600 }, { scrollTo: '[data-testid="recovery-signals"]', ms: 1400 }, { wait: 3000 },
+    { scrollTo: '[data-testid="recovery-history"]', ms: 1000 }, { wait: 1400 },
+    { scrollTo: '[data-testid="recovery-log-list"]', ms: 1600 }, { wait: 1400 },
+    { scrollTo: '[data-testid="recovery-apple"]', ms: 1400 }, { wait: 1800 },
+    { go: "/kunde/training" }, { wait: 1400 }, { scrollTo: '[data-testid="recovery-auto"]', ms: 1400 }, { wait: 1600 },
+    { tap: true, nav: true, from: "/kunde/training", target: '[data-testid="recovery-auto"] a' }, { wait: 3600 },
   ] },
   // Zirkel-Vorlage starten → geführter Ablauf: Übung, Erledigt, Pause mit Countdown, nächste Übung → Sätze abgehakt
   { id: "self-circuits", feature: "circuits", as: "self", device: "mobile", start: async (l) => { await prepareCircuits(l, "self"); return "/kunde/training"; }, steps: [

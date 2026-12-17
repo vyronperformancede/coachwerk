@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Erholungsampel aus Wearable-Daten", items: [
+    "Schlaf, Ruhepuls und HRV ergeben jeden Morgen eine Ampel: Die App vergleicht die Werte der letzten Nacht mit deinem eigenen Durchschnitt.",
+    "An roten Tagen startet dein Training automatisch leichter (−20 % Gewicht, ein Satz weniger), an gelben Tagen gibt es einen Vorschlag mit −10 %. „Normal trainieren“ geht immer.",
+    "Werte von Hand eintragen oder automatisch per Kurzbefehl aus Apple Health senden – auch von Garmin, Oura, Polar oder Whoop, wenn sie dorthin synchronisieren.",
+    "Freiwillig und privat: Coaches sehen die Werte nur mit deiner Freigabe. Abschalten und Löschen geht jederzeit.",
+  ] },
   { date: "2026-12-17", title: "Kühlschrank-Rezept", items: [
     "Kühlschrank oder Vorrat fotografieren: Die KI erkennt, was da ist, und schlägt drei Rezepte für eine Portion vor.",
     "Die Rezepte passen zu deinen restlichen Werten von heute, mit Zutaten, Zubereitung und geschätzten Makros. Das passendste steht oben.",
@@ -201,6 +207,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Recovery light from wearable data", items: [
+    "Sleep, resting heart rate and HRV turn into a traffic light every morning: the app compares last night's values with your own average.",
+    "On red days your workout starts lighter automatically (−20% weight, one set fewer); on yellow days you get a suggestion with −10%. “Train normally” is always possible.",
+    "Enter values manually or send them automatically from Apple Health via a shortcut – also from Garmin, Oura, Polar or Whoop if they sync there.",
+    "Voluntary and private: coaches only see the values if you share them. You can switch it off and delete it at any time.",
+  ] },
   { date: "2026-12-17", title: "Fridge recipe", items: [
     "Photograph your fridge or pantry: the AI recognises what you have and suggests three single-serving recipes.",
     "The recipes fit what you have left for today, with ingredients, method and estimated macros. The best fit is at the top.",
@@ -388,6 +400,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Giyilebilir cihaz verilerinden toparlanma lambası", items: [
+    "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür: Uygulama dün geceki değerleri kendi ortalamanla karşılaştırır.",
+    "Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar (−%20 ağırlık, bir set eksik); sarı günlerde −%10 ile bir öneri alırsın. „Normal antrenman“ her zaman mümkün.",
+    "Değerleri elle gir veya bir kestirmeyle Apple Health'ten otomatik gönder – oraya senkronize ediyorsa Garmin, Oura, Polar veya Whoop'tan da.",
+    "Gönüllü ve gizli: Koçlar değerleri yalnızca sen paylaşırsan görür. İstediğin zaman kapatıp silebilirsin.",
+  ] },
   { date: "2026-12-17", title: "Buzdolabı tarifi", items: [
     "Buzdolabının veya kilerin fotoğrafını çek: Yapay zekâ elindekileri tanır ve tek porsiyonluk üç tarif önerir.",
     "Tarifler bugün kalan değerlerine uyar; malzemeler, hazırlanışı ve tahmini makrolarla. En uygun olanı en üsttedir.",

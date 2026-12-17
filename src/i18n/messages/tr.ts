@@ -9,6 +9,7 @@ import { trNavMenu } from "./nav-menu/tr";
 import { trTrainingTools } from "./training-tools/tr";
 import { trCircuit } from "./circuit/tr";
 import { trCycleSync } from "./cycle-sync/tr";
+import { trRecovery } from "./recovery/tr";
 import { trShopping } from "./shopping/tr";
 import { trMenuScan } from "./menu-scan/tr";
 import { trFridge } from "./fridge/tr";
@@ -41,6 +42,7 @@ export const tr: Messages = {
   trainingTools: trTrainingTools,
   circuit: trCircuit,
   cycleSync: trCycleSync,
+  recovery: trRecovery,
   shopping: trShopping,
   menuScan: trMenuScan,
   fridge: trFridge,
@@ -202,7 +204,7 @@ export const tr: Messages = {
     checkins: "Check-in'ler", habits: "Alışkanlıklar", activities: "Kardiyo", running: "Koşu", progress: "İlerleme", messages: "Mesajlar", calendar: "Takvim", tasks: "Görevler",
     documents: "Belgeler",
     library: "Kütüphane", exercises: "Egzersizler", workout: "Antrenman", payments: "Ödemeler", automations: "Otomasyonlar", reports: "Raporlar", privacyRequests: "Gizlilik", support: "Destek", mainNav: "Ana gezinme", team: "Ekip",
-    live: "Canlı antrenman", website: "Web sitesi", courses: "Kurslar ve programlar", studio: "Stüdyo ve giriş", labValues: "Laboratuvar değerleri", cycle: "Döngü",
+    live: "Canlı antrenman", website: "Web sitesi", courses: "Kurslar ve programlar", studio: "Stüdyo ve giriş", labValues: "Laboratuvar değerleri", cycle: "Döngü", recovery: "Toparlanma",
     appBranding: "Uygulama markası",
     integrations: "API ve webhook'lar",
     settings: "Ayarlar", more: "Daha fazla", home: "Ana sayfa", admin: "Süper yönetici", adminPlans: "Paketler", backToApp: "Uygulamaya dön",
@@ -1805,10 +1807,10 @@ export const tr: Messages = {
     notConfiguredInfo: "Online ödeme henüz ayarlanmadı (Stripe test modu bekliyor). Paketler şu anda satın alınamaz.",
     testMode: "Test modu – gerçek ödeme yapılmaz.",
     features: {
-      self_tracking: "Antrenman, kamerayla yapay zekâ form kontrolü, devre antrenmanı (AMRAP, EMOM), GPX içe aktarmalı koşu planları, ölçümler, alışkanlıklar ve kardiyo",
+      self_tracking: "Antrenman, kamerayla yapay zekâ form kontrolü, devre antrenmanı (AMRAP, EMOM), GPX içe aktarmalı koşu planları, giyilebilir cihaz verilerinden toparlanma lambası, ölçümler, alışkanlıklar ve kardiyo",
       progress_photos: "Karşılaştırmalı gelişim fotoğrafları",
       coach_finder: "Koç bul ve iletişime geç",
-      core: "Danışanlar, antrenman, antrenman takibi, yapay zekâ form kontrolü, devre antrenmanı, koşu antrenmanı, check-in'ler, ilerleme, başarılar, takım meydan okumaları, mesajlar, bırakma radarı",
+      core: "Danışanlar, antrenman, antrenman takibi, yapay zekâ form kontrolü, toparlanma lambası, devre antrenmanı, koşu antrenmanı, check-in'ler, ilerleme, başarılar, takım meydan okumaları, mesajlar, bırakma radarı",
       nutrition: "Beslenme planları, besin günlüğü, meal prep ile alışveriş listesi, oruç zamanlayıcısı ve takviye planı",
       templates: "Hazır planlarla şablon kütüphanesi",
       automations: "Otomasyonlar",
@@ -2662,7 +2664,7 @@ export const tr: Messages = {
       groups: {
         clients: { title: "Danışanlar ve CRM", items: "Profil fotoğrafı, durum, hedefler, etiketler ve özel alanlarla danışan profilleri|Danışanın görebildiği notlardan ayrı dahili koç notları|Gruplar, filtreler, toplu işlemler, CSV içe ve dışa aktarma|Görevler ve takipler|Danışanlar, planlar, egzersizler, tarifler ve mesajlar genelinde arama (Ctrl + K)|İlk girişte kısa tanıtım turu|Bırakma radarı: etkinlik, check-in, antrenman, ruh hali ve ödemelerden bırakma riski olan danışanları fark eder ve uygun bir mesaj önerir" },
         training: { title: "Antrenman planlama", items: "Haftalar, günler, bloklar ve deload haftalarıyla programlar|Setler, tekrarlar, RPE/RIR, tempo, dinlenme, süpersetler ve daha fazlası|Şablonlar, sürümleme, belirli bir tarihten itibaren plan yayını|Şablon kütüphanesi: hemen başlamak için 12 hazır antrenman planı (başlangıçtan ileri seviyeye, spor salonu ve ev)|250'den fazla egzersiz ve kendi egzersizlerinle egzersiz kütüphanesi|Her egzersize, kütüphane egzersizleri dahil, kendi teknik videonu yükle|Danışanların değiştirirken ilk gördüğü alternatifleri egzersiz başına belirle|Devreler: klasik devre, AMRAP (mümkün olduğunca çok tur) ve EMOM (her dakika bir egzersiz); tur, dinlenme ve süre hedefleriyle|Anamnezden yapay zekâ plan taslağı: yapay zekâ anket, hedefler ve sakatlıklardan eksiksiz bir antrenman ve beslenme planı taslağı hazırlar, sen kontrol eder ve taslak olarak aktarırsın (isteğe bağlı, tarife göre)" },
-        tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Devam eden antrenmana egzersiz ekle veya çıkar|Sonradan senkronizasyonla çevrimdışı kayıt – başlatılan antrenmana her zaman devam edilebilir|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok|Koç önerileri ve benzer egzersizlerle egzersiz değiştirme|Koçun teknik videosu doğrudan egzersizin yanında|Sesli sinyalli interval zamanlayıcı (EMOM, AMRAP, Tabata, özel aralıklar)|Plaka hesaplayıcı: barın her iki tarafına hangi plakalar|Koşu: 5 km'den maratona planlar, tempo, kişisel rekorlar, yarış tahmini ve haritalı GPX içe aktarma|Yönlendirmeli devre akışı: 3 turdan 1. tur büyük gösterilir, sıradaki egzersize otomatik geçiş, sesli sinyal ve titreşimli dinlenmeler, tur süreleriyle sonuç|Kamerayla yapay zekâ form kontrolü: squat, şınav, lunge, omuz press, biceps curl ve kalça kaldırmada tekrarları sayar ve teknik ipuçları verir (ör. derinlik, dizler, kalça) – kamera görüntüsü cihazda kalır" },
+        tracker: { title: "Antrenman takibi", items: "Dinlenme sayacıyla telefonda antrenman|Son performans ve kişisel rekorlar bir bakışta|Devam eden antrenmana egzersiz ekle veya çıkar|Sonradan senkronizasyonla çevrimdışı kayıt – başlatılan antrenmana her zaman devam edilebilir|Hacim, setler ve tahmini 1RM (Epley) – uydurma ölçüt yok|Koç önerileri ve benzer egzersizlerle egzersiz değiştirme|Koçun teknik videosu doğrudan egzersizin yanında|Sesli sinyalli interval zamanlayıcı (EMOM, AMRAP, Tabata, özel aralıklar)|Plaka hesaplayıcı: barın her iki tarafına hangi plakalar|Koşu: 5 km'den maratona planlar, tempo, kişisel rekorlar, yarış tahmini ve haritalı GPX içe aktarma|Yönlendirmeli devre akışı: 3 turdan 1. tur büyük gösterilir, sıradaki egzersize otomatik geçiş, sesli sinyal ve titreşimli dinlenmeler, tur süreleriyle sonuç|Kamerayla yapay zekâ form kontrolü: squat, şınav, lunge, omuz press, biceps curl ve kalça kaldırmada tekrarları sayar ve teknik ipuçları verir (ör. derinlik, dizler, kalça) – kamera görüntüsü cihazda kalır|Uyku, dinlenme nabzı ve HRV'den toparlanma lambası (kestirmeyle Apple Health veya elle giriş): kırmızı günlerde antrenman otomatik olarak daha hafif başlar, koç değerleri yalnızca paylaşıldığında görür" },
         nutrition: { title: "Beslenme", items: "Makro hedefleri, antrenman ve dinlenme günleriyle beslenme planları|Şablon kütüphanesinden 4 hazır beslenme planı (ör. yağ kaybı, kas gelişimi, vejetaryen)|Hafta şeridi, kalori halkası, tek dokunuşla ekleme ve „1 yemek kaşığı“ ya da „1 dilim“ gibi porsiyonlarla besin günlüğü|Yazarken temel besin veritabanı (Alman BLS 4.0) ve Almanya ile Türkiye’den yaklaşık 240.000 markalı ürün|iPhone’da da çalışan barkod tarayıcı|Ortalama, makro dağılımı, lif, şeker, tuz ve su içeren haftalık değerlendirme|Besin değeri hesaplamalı kendi besinlerin ve tariflerin|Kalori ve kilo gösterimi danışanlar için kapatılabilir|Besin günlüğü ve su|Plandan alışveriş listesi: market reyonlarına göre sıralı, dönem ve kişi sayısı seçilebilir, markette işaretle, çevrimdışı da|Meal prep miktarları: kap başına ve toplamda ne hazırlanacağı|Öğün fotoğrafları: Danışanlar tabaklarını fotoğraflar, sen doğrudan fotoğrafa yorum yaparsın|Beslenme planı olmadan da antrenman ve dinlenme günleri için ayrı hedefler (karbonhidrat döngüsü)|Uyarlanabilir kalori hedefi: alım ve kilo eğiliminden haftalık öneri – bir şey değişmeden önce sen onaylarsın|Geçmişli aralıklı oruç zamanlayıcısı ve işaretlenebilir takviye planı, alım düzeni koç tarafından görülebilir|Yapay zekâ destekli menü tarayıcı: Danışanlar restoranda menünün fotoğrafını çeker ve hangi yemeğin kalan makrolarına uyduğunu görür|Yapay zekâ destekli buzdolabı tarifi: Danışanlar buzdolabının fotoğrafını çeker ve kalan makrolarına uyan tarifler alır" },
         checkins: { title: "Check-in'ler", items: "Ölçekler, sorular, fotoğraflar ve eklerle özel formlar|Sabit aralıklar, hatırlatmalar ve gecikme bildirimleri|Önceki check-in'lerle karşılaştırma|Yazılı, sesli ve video geri bildirim|Yapay zekâ asistanı geri bildirim taslağı yazar, sen kontrol edip gönderirsin (Business, yalnızca danışanın onayıyla)|Geri bildirimi yazmak yerine sesle gir – kapatılabilir, istenirse yalnızca cihazda" },
         progress: { title: "İlerleme ve alışkanlıklar", items: "Ölçümler, hedefler ve eğilim grafikleri|Karşılaştırmalı, gizli saklanan ilerleme fotoğrafları|Poz yardımı: son fotoğraf kameranın üzerinde yarı saydam durur, zamanlayıcıyla|Baskı olmadan, koç yorumlarıyla alışkanlıklar|Kardiyo ve aktiviteleri planla ve kaydet|Danışanlar ilerlemelerini görsel olarak paylaşır (hikâye veya gönderi) – yalnızca kendi seçtikleri|Antrenmanlar, seriler, kişisel rekorlar ve alışkanlıklar için rozetler – sıralama tablosu yok|Danışanlar ve kendi takibini yapanlar için paylaşılabilir hikâye kartı olarak yıllık özet|Ruh hâli, enerji ve uyku için tek dokunuşla günlük sorgu, 14 günlük gidişat ve art arda kötü günlerde uyarı|Haftalık video: her pazartesi geçen haftanın antrenmanlar, kişisel rekorlar ve önceki haftayla karşılaştırmayı içeren kısa, kişisel videosu; kaydet ve paylaş" },
@@ -2984,6 +2986,7 @@ export const tr: Messages = {
       running: { title: "Maratona kadar koşu", text: "5 km, 10 km, yarı maraton ve maraton için hedef tempolu koşu planları. Tempo ve nabızlı koşuları, haftalık kilometreyi, kişisel rekorları ve haritada GPX rotalarını gör." },
       formCheck: { title: "Kamerayla yapay zekâ form kontrolü", text: "Danışanların telefonu yerleştirir, uygulama tekrarları sayar ve içe düşen dizler gibi tipik teknik hatalarda uyarır. Doğrudan tarayıcıda, yükleme olmadan ve ek maliyetsiz çalışır." },
       circuits: { title: "Devre, AMRAP ve EMOM", text: "Plandaki egzersizleri devrede topla. Danışanlar tur tur yönlendirilir, turları ve tur sürelerini görürsün." },
+      recovery: { title: "Giyilebilir cihaz verilerinden toparlanma lambası", text: "Apple Health'ten veya elle girilen uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür. Kırmızı günlerde danışanlarının antrenmanı otomatik olarak daha hafif başlar. Değerleri, seninle paylaşıldığında görürsün." },
       cycleSync: { title: "Döngüye göre antrenman", text: "Danışanlar antrenmanı ve kaloriyi isteğe bağlı olarak döngü evrelerine göre uyarlatabilir. Evreyi yalnızca verilerini seninle paylaşırsa görürsün." },
       clients: { title: "Danışan yönetimi", text: "Fotoğraflı profiller, durum, hedefler, notlar ve görevler. Tek bir arama danışanları, planları ve mesajları anında bulur." },
       training: { title: "Antrenman planları", text: "Haftalar, günler ve egzersizlerle programlar, sürümleme ve hemen başlamak için hazır planlar içeren şablon kütüphanesi." },
@@ -3022,6 +3025,7 @@ export const tr: Messages = {
       running: { title: "Maratona kadar koşu", text: "5 km'den maratona koşu planı, tempo ve nabızlı koşular, Strava, Garmin veya saatinden harita, yükseklik profili ve kilometre splitleri ile GPX içe aktarma." },
       formCheck: { title: "Kamerayla yapay zekâ form kontrolü", text: "Telefonu yerleştir ve antrenman yap: Uygulama tekrarlarını sayar, sesli söyler ve teknik ipuçları verir; örneğin dizlerin içe düştüğünde veya kalçan düştüğünde. Kamera görüntüsü cihazında kalır." },
       circuits: { title: "Devre antrenmanı", text: "Klasik devre, AMRAP veya EMOM: Uygulama seni tur tur yönlendirir, sıradaki egzersize otomatik geçer ve dinlenmeleri sesli sinyal ve titreşimle bildirir. Kendi devrelerini tekrar kullanmak için kaydedersin." },
+      recovery: { title: "Toparlanma lambası", text: "Saatinden gelen uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür. Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar: %20 daha az ağırlık, bir set eksik. Apple Health üzerinden otomatik veya elle giriş." },
       cycleSync: { title: "Döngüye göre antrenman", text: "Uygulama döngü evreni tahmin eder, uygun antrenman yoğunluğu ve daha hafif günler önerir, istersen luteal evrede kalori hedefini artırır. Gönüllü, gizli, istediğin zaman silinebilir." },
       progress: { title: "Ölçümler ve ilerleme", text: "Kilo, çevre ölçüleri ve hedefleri kaydet, gelişimi grafiklerde gör." },
       habits: { title: "Alışkanlıklar ve kardiyo", text: "Günlük alışkanlıkları işaretle, kardiyo ve aktiviteleri kaydet – baskı olmadan." },
@@ -3098,6 +3102,7 @@ export const tr: Messages = {
     exercises: "Egzersizler",
     exercise: "Egzersiz",
     cycle: "Döngü",
+    recovery: "Toparlanma",
     paymentSettings: "Ödeme ayarları",
     invoiceExport: "Fatura dışa aktarımı (DATEV/CSV)",
     payment: "Ödeme",
