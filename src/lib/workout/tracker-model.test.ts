@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeSeconds, applyRecords, estimate1rm, formatDuration, recordsBroken, sessionStats, toSyncPayload, type TrackerSet, type TrackerState } from "./tracker-model";
+import { activeSeconds, applyRecords, estimate1rm, formatDuration, hasActivity, recordsBroken, sessionStats, startClock, toSyncPayload, type TrackerSet, type TrackerState } from "./tracker-model";
 import { workoutSyncSchema } from "@/lib/validation/training";
 
 const set = (p: Partial<TrackerSet>): TrackerSet => ({
@@ -57,5 +57,29 @@ describe("Session", () => {
   it("akzeptiert Zeitstempel aus der Datenbank (+00:00) nach Fortsetzen auf einem anderen Gerät", () => {
     const p = toSyncPayload({ ...state, started_at: "2026-12-10T10:00:00.123456+00:00", finished_at: "2026-12-10T11:00:00+00:00", status: "completed" });
     expect(workoutSyncSchema.safeParse(p).success).toBe(true);
+  });
+});
+
+describe("Freies Training: Zeit startet erst mit Start oder erstem Satz", () => {
+  const open = { ...state, not_started: true, paused_seconds: 0, exercises: state.exercises.map((e) => ({ ...e, sets: e.sets.map((x) => ({ ...x, completed: false, completed_at: null })) })) };
+  it("zeigt vor dem Start 00:00", () => {
+    expect(activeSeconds(open, Date.parse("2026-12-10T10:30:00Z"))).toBe(0);
+  });
+  it("erkennt Aktivität erst bei abgehaktem Satz oder laufendem Zirkel", () => {
+    expect(hasActivity(open)).toBe(false);
+    expect(hasActivity(state)).toBe(true);
+    expect(hasActivity({ ...open, circuits: [{ key: "A", mode: "rounds", rounds: 3, rest_seconds: 60, cap_seconds: null, run: { started_at: 1 } as never, result: null } as never] })).toBe(true);
+  });
+  it("setzt beim Start den Startzeitpunkt neu", () => {
+    const now = Date.parse("2026-12-10T10:30:00Z");
+    const s = startClock(open, now);
+    expect(s.not_started).toBe(false);
+    expect(s.started_at).toBe("2026-12-10T10:30:00.000Z");
+    expect(activeSeconds(s, now + 65_000)).toBe(65);
+    // bereits gestartete Sessions bleiben unverändert
+    expect(startClock(state, now)).toBe(state);
+  });
+  it("überträgt das lokale Merkmal nicht an den Server", () => {
+    expect("not_started" in toSyncPayload(startClock(open)).session).toBe(false);
   });
 });

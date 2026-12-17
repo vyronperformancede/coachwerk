@@ -11,10 +11,10 @@ import { Alert } from "@/components/ui/feedback";
 import { Select, Textarea } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { ExercisePicker, type PickerHit } from "@/components/training/exercise-picker";
-import { getLocalSession, putLocalSession } from "@/lib/offline/workout-store";
+import { deleteEmptyUnstartedSessions, deleteLocalSession, getLocalSession, putLocalSession } from "@/lib/offline/workout-store";
 import { muscleImageUrl } from "@/lib/training/muscle-images";
 import {
-  activeSeconds, applyRecords, formatDuration, recordsBroken, sessionStats,
+  activeSeconds, applyRecords, formatDuration, hasActivity, recordsBroken, sessionStats, startClock,
   type KnownRecords, type TrackerCircuit, type TrackerExercise, type TrackerSet, type TrackerState,
 } from "@/lib/workout/tracker-model";
 import { circuitSummary, circuitTitle, nextCircuitKey, resultText, type CircuitConfig, type CircuitResult, type CircuitRun } from "@/lib/workout/circuit";
@@ -93,6 +93,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
       const id = crypto.randomUUID();
       const ts = Date.now();
       const fresh: TrackerState = { ...template, id, started_at: new Date(ts).toISOString(), updatedAt: ts };
+      if (fresh.not_started) await deleteEmptyUnstartedSessions();
       await putLocalSession(fresh);
       if (cancelled) return;
       window.history.replaceState(null, "", `/kunde/training/session?id=${id}`);
@@ -130,7 +131,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
 
   // Bei Wiederverbindung ausstehende Änderungen übertragen
   useEffect(() => {
-    if (online && state && (state.syncedAt === null || state.updatedAt > state.syncedAt)) scheduleSync(state, true);
+    if (online && state && !state.not_started && (state.syncedAt === null || state.updatedAt > state.syncedAt)) scheduleSync(state, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online]);
 
@@ -146,7 +147,16 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
 
   const mutate = useCallback((fn: (s: TrackerState) => TrackerState, opts?: { immediate?: boolean }) => {
     if (opts?.immediate) immediateRef.current = true;
-    setState((prev) => (prev ? { ...fn(prev), updatedAt: Date.now() } : prev));
+    setState((prev) => {
+      if (!prev) return prev;
+      let next = fn(prev);
+      // Freies Training: erster abgehakter Satz bzw. gestarteter Zirkel startet die Zeit
+      if (next.not_started && hasActivity(next)) {
+        next = startClock(next);
+        immediateRef.current = true;
+      }
+      return { ...next, updatedAt: Date.now() };
+    });
   }, []);
 
   // Jede lokale Änderung sofort in IndexedDB sichern und (verzögert) synchronisieren
@@ -155,6 +165,8 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
     lastPersisted.current = state.updatedAt;
     if (state.syncedAt !== null && state.updatedAt <= state.syncedAt) return;
     putLocalSession(state);
+    // Noch nicht gestartetes freies Training bleibt bis zum Start nur auf dem Gerät
+    if (state.not_started) return;
     scheduleSync(state, immediateRef.current);
     immediateRef.current = false;
   }, [state, scheduleSync]);
@@ -299,6 +311,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   }
 
   const paused = state.status === "paused";
+  const notStarted = !!state.not_started;
   // Scheiben-Rechner: Gewicht in den ersten offenen Arbeitssatz der Übung übernehmen
   const plateEx = tool !== null && tool !== "timer" ? state.exercises.find((e) => e.key === tool.plates) : undefined;
   const plateSet = plateEx?.sets.find((x) => !x.completed && x.set_type !== "warmup") ?? plateEx?.sets.find((x) => !x.completed);
@@ -318,29 +331,36 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   return (
     <div className="mx-auto max-w-2xl pb-40">
       <div className="sticky top-0 z-20 -mx-4 mb-4 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur lg:top-0">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="min-w-0 flex-1 basis-40">
             <h1 className="truncate text-lg font-semibold">{state.title}</h1>
             <p className="text-sm tabular-nums text-fg-3" aria-live="off">
               {formatDuration(duration)} · {stats.sets} {t("workout.totalSets")} · {stats.volume} kg
             </p>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex shrink-0 items-center gap-1">
             {!online && <WifiOff className="size-4 text-warning" aria-label={t("workout.offline")} />}
             <span className="sr-only" role="status">{syncing ? t("workout.syncing") : pendingSync ? "" : t("workout.synced")}</span>
+            {notStarted ? (
+              <Button size="sm" data-testid="tracker-start" onClick={() => mutate((s) => startClock(s), { immediate: true })}>
+                <Play className="size-4" aria-hidden />{t("workout.startClock")}
+              </Button>
+            ) : (
             <Button size="sm" variant="secondary" aria-label={paused ? t("workout.resume") : t("workout.pause")}
               onClick={() => mutate((s) => paused
                 ? { ...s, status: "in_progress", paused_seconds: s.paused_seconds + Math.floor((Date.now() - Date.parse(s.paused_at ?? new Date().toISOString())) / 1000), paused_at: null }
                 : { ...s, status: "paused", paused_at: new Date().toISOString() }, { immediate: true })}>
               {paused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
             </Button>
+            )}
             <Button size="sm" variant="ghost" data-testid="tracker-timer" aria-label={t("trainingTools.timer.open")} onClick={() => setTool("timer")}><TimerReset className="size-4" aria-hidden /></Button>
-            <Button size="sm" onClick={() => setConfirm("finish")}>{t("workout.finish")}</Button>
+            <Button size="sm" variant={notStarted ? "secondary" : "primary"} onClick={() => setConfirm("finish")}>{t("workout.finish")}</Button>
           </div>
         </div>
         {!online && <p className="mt-2 text-xs text-warning">{t("workout.offline")}</p>}
       </div>
 
+      {notStarted && <Alert tone="info" className="mb-4" data-testid="tracker-not-started">{t("workout.clockHint")}</Alert>}
       {notice && !sessionId && <Alert tone="info" className="mb-4" data-testid="tracker-notice">{notice}</Alert>}
       {paused && <Alert tone="info" className="mb-4">{t("workout.pause")} – <button type="button" className="underline" onClick={() => mutate((s) => ({ ...s, status: "in_progress", paused_seconds: s.paused_seconds + Math.floor((Date.now() - Date.parse(s.paused_at ?? new Date().toISOString())) / 1000), paused_at: null }), { immediate: true })}>{t("workout.resume")}</button></Alert>}
 
@@ -366,9 +386,15 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
             {confirm === "finish" && <Button variant="ghost" onClick={() => setConfirm("abandon")}>{t("workout.abandon")}</Button>}
             <Button variant="secondary" onClick={() => setConfirm(null)}>{t("common.cancel")}</Button>
             <Button variant={confirm === "abandon" ? "danger" : "primary"} onClick={() => {
+              // Noch nicht gestartetes freies Training verwerfen: existiert nur lokal, nichts zu übertragen
+              if (confirm === "abandon" && state.not_started) {
+                deleteLocalSession(state.id).finally(() => router.push("/kunde/training"));
+                setConfirm(null);
+                return;
+              }
               const finishedAt = new Date().toISOString();
               mutate((s) => ({
-                ...s,
+                ...startClock(s),
                 status: confirm === "finish" ? "completed" : "abandoned",
                 finished_at: finishedAt,
                 paused_seconds: s.paused_at ? s.paused_seconds + Math.floor((Date.now() - Date.parse(s.paused_at)) / 1000) : s.paused_seconds,

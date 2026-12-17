@@ -107,7 +107,7 @@ export const helpDe: HelpTexts = {
       summary: "So hältst du dein Training Satz für Satz fest.",
       steps: [
         "Tippe unten auf „Training“.",
-        "Tippe auf „Freies Training“ oder auf „Training starten“, wenn du einen Plan hast.",
+        "Tippe auf „Freies Training“ oder auf „Training starten“, wenn du einen Plan hast. Beim freien Training läuft die Zeit erst, wenn du auf „Start“ tippst oder deinen ersten Satz abhakst.",
         "Füge mit „Übung hinzufügen“ deine Übungen hinzu. Tippe auf eine Übung, dann schließt sich das Fenster. „Im Training“ zeigt, was schon drin ist.",
         "Trage Gewicht und Wiederholungen ein und hake den Satz ab. Danach startet der Pausen-Timer.",
         "Unter „Zuletzt“ siehst du, was du beim letzten Mal geschafft hast.",

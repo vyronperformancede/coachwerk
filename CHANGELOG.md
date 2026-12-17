@@ -6,6 +6,13 @@
 - Info-Knopf („i“) an jeder Übung im Trainings-Tracker (Kunden und Selbst-Tracker): Dialog mit Beschreibung, Ausführung und häufigen Fehlern in der Oberflächensprache, geladen per `exerciseInfoAction()` (`src/components/training/exercise-info-dialog.tsx`); Hinweis bei Reha-/Mobilitätsübungen, Fehlermeldung offline
 - Hilfe-Center „Training aufzeichnen“ und Funktionsseite (de/en/tr) erwähnen die Übungsinfo; türkische Hilfe-Screenshots mit türkischen Übungs- und Plannamen neu aufgenommen (`scripts/help/training-demo.mjs` lokalisiert die Trainings-Demotexte, `help:shots --locales=`)
 
+## [Unreleased] – Freies Training: Zeit startet erst beim Loslegen (2026-12-17)
+
+### Geändert
+- Freies Training (`/kunde/training/session?free=1`): `TrackerState.not_started` (nur lokal); Anzeige 00:00, „Start“-Knopf statt Pause, Hinweis. Zeit startet mit „Start“ oder automatisch beim ersten abgehakten Satz/gestarteten Zirkel (`startClock`, `hasActivity`), `started_at` wird dabei auf jetzt gesetzt
+- Bis zum Start bleibt die Session nur in IndexedDB (kein Sync, `pendingSessions` überspringt sie); Verwerfen vor dem Start löscht sie lokal, leere nie gestartete Sessions werden beim nächsten freien Training aufgeräumt
+- Tracker-Kopfzeile bricht auf schmalen Bildschirmen um (Titel nicht mehr abgeschnitten)
+
 ## [Unreleased] – Übungsbeschreibungen auf Englisch und Türkisch (2026-12-17)
 
 ### Geändert

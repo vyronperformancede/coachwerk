@@ -46,6 +46,8 @@ export interface TrackerState {
   title: string;
   status: SessionStatus;
   started_at: string;
+  /** Freies Training: Zeit läuft erst ab „Start“ oder dem ersten abgehakten Satz; bis dahin nur lokal, ohne Sync. */
+  not_started?: boolean;
   finished_at: string | null;
   paused_seconds: number;
   paused_at: string | null;
@@ -111,8 +113,20 @@ export function sessionStats(state: Pick<TrackerState, "exercises">) {
   return { sets, reps, volume: Math.round(volume) };
 }
 
+/** Zeit starten (freies Training): Startzeitpunkt auf jetzt, keine Pausen. */
+export function startClock<T extends Pick<TrackerState, "started_at" | "not_started" | "paused_seconds" | "paused_at" | "status">>(state: T, now = Date.now()): T {
+  if (!state.not_started) return state;
+  return { ...state, not_started: false, started_at: new Date(now).toISOString(), paused_seconds: 0, paused_at: null, status: "in_progress" };
+}
+
+/** Ist im Training schon etwas passiert, das die Zeit starten soll (abgehakter Satz oder laufender Zirkel)? */
+export function hasActivity(state: Pick<TrackerState, "exercises" | "circuits">) {
+  return state.exercises.some((e) => e.sets.some((x) => x.completed)) || (state.circuits ?? []).some((c) => c.run !== null || c.result !== null);
+}
+
 /** Aktive Trainingsdauer in Sekunden (ohne Pausen). */
-export function activeSeconds(state: Pick<TrackerState, "started_at" | "finished_at" | "paused_seconds" | "paused_at">, now = Date.now()) {
+export function activeSeconds(state: Pick<TrackerState, "started_at" | "finished_at" | "paused_seconds" | "paused_at"> & { not_started?: boolean }, now = Date.now()) {
+  if (state.not_started) return 0;
   const end = state.finished_at ? Date.parse(state.finished_at) : state.paused_at ? Date.parse(state.paused_at) : now;
   return Math.max(0, Math.floor((end - Date.parse(state.started_at)) / 1000) - state.paused_seconds);
 }

@@ -181,6 +181,8 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   } else {
     template = {
       assignment_id: null, workout_day_id: null, title: t("workout.freeWorkout"), status: "in_progress", finished_at: null,
+      // Zeit läuft erst ab „Start“ oder dem ersten abgehakten Satz
+      not_started: true,
       paused_seconds: 0, paused_at: null, perceived_exertion: null, notes: "", exercises: [], deletedSetIds: [], syncedAt: null,
     };
   }

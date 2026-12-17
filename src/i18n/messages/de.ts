@@ -818,6 +818,8 @@ export const de = {
     start: "Training starten",
     continue: "Training fortsetzen",
     freeWorkout: "Freies Training",
+    startClock: "Start",
+    clockHint: "Die Trainingszeit läuft erst, wenn du auf „Start“ tippst oder deinen ersten Satz abhakst.",
     finish: "Training abschließen",
     finishConfirm: "Training abschließen? Nicht abgehakte Sätze werden nicht gewertet.",
     pause: "Pausieren",
