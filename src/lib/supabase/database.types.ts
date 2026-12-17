@@ -1469,6 +1469,38 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"coach_substitutions": {
+                  Row: {
+                    "absent_member_id": string,"briefing": string | null,"cancelled_at": string | null,"chats_joined_at": string | null,"closed_at": string | null,"cover_chat": boolean,"cover_checkins": boolean,"created_at": string,"created_by": string | null,"ends_at": string,"handover_note": string | null,"id": string,"notify_clients": boolean,"organization_id": string,"starts_at": string,"substitute_member_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "absent_member_id": string,"briefing"?: string | null,"cancelled_at"?: string | null,"chats_joined_at"?: string | null,"closed_at"?: string | null,"cover_chat"?: boolean,"cover_checkins"?: boolean,"created_at"?: string,"created_by"?: string | null,"ends_at": string,"handover_note"?: string | null,"id"?: string,"notify_clients"?: boolean,"organization_id": string,"starts_at": string,"substitute_member_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "absent_member_id"?: string,"briefing"?: string | null,"cancelled_at"?: string | null,"chats_joined_at"?: string | null,"closed_at"?: string | null,"cover_chat"?: boolean,"cover_checkins"?: boolean,"created_at"?: string,"created_by"?: string | null,"ends_at"?: string,"handover_note"?: string | null,"id"?: string,"notify_clients"?: boolean,"organization_id"?: string,"starts_at"?: string,"substitute_member_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "coach_substitutions_absent_member_id_fkey"
+      columns: ["absent_member_id"]
+isOneToOne: false
+      referencedRelation: "organization_members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coach_substitutions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "coach_substitutions_substitute_member_id_fkey"
+      columns: ["substitute_member_id"]
+isOneToOne: false
+      referencedRelation: "organization_members"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"coaching_contracts": {
                   Row: {
                     "accepted_at": string | null,"accepted_by": string | null,"auto_renew": boolean,"billing": Database["public"]['Enums']["billing_interval"],"body": string | null,"body_sha256": string | null,"cancel_effective_date": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"client_id": string,"created_at": string,"created_by": string | null,"currency": string,"end_date": string | null,"ended_at": string | null,"id": string,"individual_terms": string | null,"lead_id": string | null,"min_term_end": string | null,"notice_days": number,"organization_id": string,"package_id": string | null,"price_cents": number | null,"renewal_months": number | null,"sent_at": string | null,"services": (string)[],"start_date": string,"status": Database["public"]['Enums']["contract_status"],"stripe_subscription_id": string | null,"template_id": string | null,"template_version": number | null,"title": string,"trial_days": number,"updated_at": string
@@ -5656,6 +5688,9 @@ isOneToOne: false
               "metric": string,"value": number
             }[]
                            },
+"activate_my_substitutions":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "add_conversation_members":
 { Args: { "p_client_ids": (string)[],"p_conv": string,"p_staff_ids": (string)[] }; Returns: undefined
                            },
@@ -5854,6 +5889,9 @@ isOneToOne: false
               "class_id": string,"taken": number
             }[]
                            },
+"client_access_mode":
+{ Args: { "p_client": string }; Returns: string
+                           },
 "client_ai_consent":
 { Args: { "p_client": string }; Returns: boolean
                            },
@@ -5944,6 +5982,9 @@ isOneToOne: false
 "create_program_draft":
 { Args: { "p_program": string }; Returns: string
                            },
+"create_substitution":
+{ Args: { "p_absent_member": string,"p_briefing": string,"p_cover_chat": boolean,"p_cover_checkins": boolean,"p_ends_at": string,"p_notice": Json,"p_notify_clients": boolean,"p_org": string,"p_starts_at": string,"p_substitute_member": string }; Returns: string
+                           },
 "create_support_ticket":
 { Args: { "p_body": string,"p_category": string,"p_message"?: string,"p_org": string,"p_priority": string,"p_subject": string }; Returns: string
                            },
@@ -5996,6 +6037,9 @@ isOneToOne: false
                            },
 "end_contract":
 { Args: { "p_contract": string }; Returns: undefined
+                           },
+"end_substitution":
+{ Args: { "p_id": string }; Returns: undefined
                            },
 "enqueue_automation_runs":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -6197,6 +6241,9 @@ isOneToOne: false
 "process_due_broadcasts":
 { Args: { "p_limit"?: number }; Returns: number
                            },
+"process_substitutions":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "program_version_on":
 { Args: { "p_date": string,"p_program": string }; Returns: string
                            },
@@ -6331,6 +6378,9 @@ isOneToOne: false
 "save_program_structure":
 { Args: { "p_structure": Json,"p_version": string }; Returns: undefined
                            },
+"save_substitution_handover":
+{ Args: { "p_id": string,"p_note": string }; Returns: undefined
+                           },
 "search_base_foods":
 { Args: { "p_lang"?: string,"p_limit"?: number,"p_q": string }; Returns: {
               "carbs_g": number,"curated": boolean,"fat_g": number,"fiber_g": number,"id": string,"kcal": number,"micros": Json,"name": string,"portions": Json,"protein_g": number,"source_code": string,"unit": Database["public"]['Enums']["food_unit"]
@@ -6408,6 +6458,16 @@ isOneToOne: false
                            },
 "submit_testimonial":
 { Args: { "p_body": string,"p_client": string,"p_consent": boolean,"p_name_mode": string }; Returns: undefined
+                           },
+"substitution_clients":
+{ Args: { "p_id": string }; Returns: {
+              "client_id": string,"conversation_id": string,"first_name": string,"last_name": string,"open_checkins": number,"unread": number
+            }[]
+                           },
+"substitution_summary":
+{ Args: { "p_id": string }; Returns: {
+              "checkins_reviewed": number,"feedback_given": number,"messages_sent": number
+            }[]
                            },
 "sync_achievements":
 { Args: { "p_client": string }; Returns: number

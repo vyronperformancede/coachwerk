@@ -96,6 +96,7 @@ export const helpArticles = [
   { slug: "einstellungen-coach", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen"), appPaths: ["/app/einstellungen", "/app/benachrichtigungen"] },
   { slug: "face-id-anmeldung-coach", area: "coach", group: "coach-start", shot: desktop("guest", "/login") },
   { slug: "team-und-rechte", area: "coach", group: "coach-start", shot: desktop("coach", "/app/team"), appPaths: ["/app/team"] },
+  { slug: "urlaubsvertretung", area: "coach", group: "coach-start", shot: desktop("coach", "/app/vertretung"), appPaths: ["/app/vertretung"] },
   { slug: "kunde-anlegen", area: "coach", group: "coach-clients", shot: desktop("coach", "/app/kunden/neu"), appPaths: ["/app/kunden/neu"] },
   { slug: "kundenakte", area: "coach", group: "coach-clients", shot: desktop("coach", "/app/kunden/{client}"), appPaths: ["/app/kunden", "/app/kunden/felder"] },
   { slug: "gruppen-und-sammelaktionen", area: "coach", group: "coach-clients", shot: desktop("coach", "/app/kunden/gruppen"), appPaths: ["/app/kunden/gruppen", "/app/gruppen"] },

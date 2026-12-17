@@ -6,7 +6,7 @@
 export const FEATURE_VIDEOS = new Set([
   "coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits", "coach-formCheck", "coach-checkins", "coach-progress",
   "coach-nutrition", "coach-mealPhotos", "coach-menuScan", "coach-fridge", "coach-nutritionGoals", "coach-shopping", "coach-booking", "coach-leadQuiz", "coach-invoiceExport", "coach-dictation",
-  "coach-privacy", "coach-communication", "coach-chatReply", "coach-challenges", "coach-loyalty", "coach-socialPost", "coach-churnRadar", "coach-appBranding", "coach-menu", "coach-cycleSync", "coach-aiPlan", "coach-revenue", "coach-recovery",
+  "coach-privacy", "coach-communication", "coach-chatReply", "coach-challenges", "coach-loyalty", "coach-socialPost", "coach-churnRadar", "coach-appBranding", "coach-substitution", "coach-menu", "coach-cycleSync", "coach-aiPlan", "coach-revenue", "coach-recovery",
   "self-training", "self-trainingTools", "self-running", "self-circuits", "self-formCheck", "self-photos", "self-progress", "self-habits", "self-achievements", "self-weekRecap", "self-yearReview",
   "self-dailyCheck", "self-nutrition", "self-mealPhotos", "self-menuScan", "self-fridge", "self-nutritionGoals", "self-shopping", "self-coachFinder", "self-passkey", "self-cycleSync", "self-recovery",
 ]);
@@ -21,7 +21,7 @@ export const FEATURE_GROUP_VIDEOS: Record<string, readonly string[]> = {
   progress: ["coach-progress", "self-photos", "self-achievements", "self-weekRecap", "self-yearReview"],
   communication: ["coach-communication", "coach-chatReply", "coach-challenges", "coach-loyalty"],
   business: ["coach-revenue", "coach-booking", "coach-leadQuiz", "coach-invoiceExport", "coach-socialPost"],
-  team: ["coach-appBranding"],
+  team: ["coach-appBranding", "coach-substitution"],
   privacy: ["coach-privacy", "self-passkey"],
 };
 
