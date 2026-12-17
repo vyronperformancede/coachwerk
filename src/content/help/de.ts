@@ -909,7 +909,7 @@ export const helpDe: HelpTexts = {
         "Kündigen: Tippe auf „Verträge hier kündigen“ und bestätige mit „Jetzt kündigen“. Die Bestätigung kommt per E-Mail. Alternativ kannst du 1 bis 3 Monate pausieren.",
         "Einen Gutscheincode gibst du vor dem Bezahlen im Feld „Gutscheincode“ ein.",
       ],
-      tips: ["Menüpunkte mit Schloss sind in deinem Tarif nicht enthalten. Ein Tipp darauf zeigt dir, ab welchem Tarif sie dabei sind."],
+      tips: ["Menüpunkte mit Schloss sind in deinem Tarif nicht enthalten. Ein Tipp darauf zeigt dir, ab welchem Tarif sie dabei sind.", "Fragen zu einer Rechnung oder Zahlung? Schreib an rechnung@a-i-1.de."],
     },
     "einstellungen-coach": {
       title: "Einstellungen im Coach-Portal",

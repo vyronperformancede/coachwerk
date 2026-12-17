@@ -2241,6 +2241,7 @@ export const de = {
     portalHint: "Tarifwechsel, Kündigung, Zahlungsmethode und Rechnungsadresse verwaltest du im sicheren Stripe-Kundenportal.",
     invoices: "Rechnungen",
     noInvoices: "Noch keine Rechnungen.",
+    billingQuestions: "Fragen zu einer Rechnung oder Zahlung?",
     invoiceStatus: { draft: "Entwurf", open: "Offen", paid: "Bezahlt", uncollectible: "Uneinbringlich", void: "Storniert" },
     viewInvoice: "Ansehen",
     downloadPdf: "PDF",
@@ -3257,6 +3258,7 @@ export const de = {
       p3: "Die Plattform befindet sich im Aufbau. Neuerungen veröffentlichen wir transparent auf der Seite „Neuerungen“.",
     },
     contact: {
+      direct: { title: "Direkt per E-Mail", support: "Hilfe zu App und Konto", billing: "Rechnungen und Zahlungen", partner: "Kooperationen, Influencer und Presse", privacy: "Datenschutz und Auskunft", note: "Bitte keine Gesundheitsdaten per E-Mail senden." },
       title: "Kontakt",
       intro: "Fragen, Feedback oder ein Funktionswunsch? Schreib uns über das Formular. Bitte keine Gesundheitsdaten senden.",
       name: "Name", email: "E-Mail-Adresse", topic: "Anliegen", message: "Nachricht",
@@ -3312,6 +3314,7 @@ export const de = {
       breadcrumb: "Brotkrumen-Navigation",
       moreHelp: "Keine Antwort gefunden?",
       contactUs: "Kontakt aufnehmen",
+      orMail: "Support per E-Mail:",
     },
     changelog: { title: "Neuerungen", intro: "Was sich in der Plattform geändert hat (neueste zuerst)." },
     status: {

@@ -904,7 +904,7 @@ export const helpTr: HelpTexts = {
         "İptal etmek için „Sözleşmeleri burada iptal et“e dokun ve „Şimdi iptal et“ ile onayla. Onay e-posta ile gelir. Alternatif olarak 1 ila 3 ay duraklatabilirsin.",
         "Kupon kodunu ödemeden önce „Kupon kodu“ alanına gir.",
       ],
-      tips: ["Kilit simgeli menü öğeleri paketine dahil değildir. Birine dokununca hangi pakette olduğunu görürsün."],
+      tips: ["Kilit simgeli menü öğeleri paketine dahil değildir. Birine dokununca hangi pakette olduğunu görürsün.", "Bir fatura veya ödemeyle ilgili sorun mu var? rechnung@a-i-1.de adresine yaz."],
     },
     "einstellungen-coach": {
       title: "Koç portalındaki ayarlar",
