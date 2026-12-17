@@ -58,7 +58,7 @@ export const contactEmails = {
 } as const;
 
 /** Stand der aktivierten Rechtstexte (wird in den Texten angezeigt) */
-export const legalEffectiveDate = "16.12.2026";
+export const legalEffectiveDate = "17.12.2026";
 
 const required = ["name", "street", "postalCode", "city", "email", "phone", "contentResponsible", "supervisoryAuthority"] as const;
 const optional = ["representative", "register", "vatId", "dataProtectionOfficer", "supportEmail", "billingEmail", "partnerEmail"] as const;

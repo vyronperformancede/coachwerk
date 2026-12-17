@@ -7,6 +7,25 @@
 - Kontaktseite: Kasten „Direkt per E-Mail“ (Support, Rechnungen, Kooperationen, Datenschutz); Hilfe-Center: Support-Adresse; Abo-Seiten (Coach und Selbst-Tracker) und Hilfe-Artikel „Tarif wählen und Abo verwalten“: rechnung@ für Fragen zu Rechnungen; Impressum de/en/tr mit den drei Adressen
 - Plattform-Mails (Testphase, Empfehlungen, Bestellung) mit Reply-To support@a-i-1.de; Coach-Mails weiterhin ohne Reply-To
 - `.env.example`: Absender `no-reply@a-i-1.de` (Umstellung von SMTP in Vercel und Supabase Auth erfolgt in den Einstellungen, nicht im Code)
+## [Unreleased] – Erholungsampel aus Wearable-Daten (2026-12-17)
+
+### Neu
+- Seite `/kunde/erholung` (Menü „Erholung“, Kunden und Selbst-Tracker, kein Tarif-Gate, globaler Schalter `module.recovery`): Einwilligung (Art. 9 DSGVO), Werte je Nacht (Schlaf, Ruhepuls, HRV) von Hand, Ampel mit Einzelwerten und 14-Tage-Verlauf, Einstellung „an roten Tagen automatisch leichter“, Freigabe an Coaches, „Alle Erholungsdaten löschen“
+- Ampel regelbasiert (`src/lib/recovery/score.ts`): Vergleich mit eigenem Median der letzten 28 Tage (ab 4 Tagen), HRV ≥ 93/85 %, Ruhepuls ≤ +3/+7, Schlaf ≥ 7/6 h, Tagesform (Energie/Schlaf ≤ 2) zählt mit; gelb = Vorschlag −10 %, rot = Start-Knopf mit −20 % Gewicht und einem Arbeitssatz weniger (`?leichter=20&weniger=1&grund=erholung`), „Normal trainieren“ bleibt
+- Apple Health per iOS-Kurzbefehl: persönlicher Schlüssel (`rcv_…`, nur SHA-256-Hash gespeichert), `POST /api/erholung/apple` (Bearer, Rate-Limit, tolerante Werte: Listen, Einheiten, Dauern; heute bis 7 Tage zurück; fehlende Felder lassen vorhandene Werte stehen)
+- Karten im Training und auf der Startseite, Coach-Ansicht in „Freigegebene Gesundheitsdaten“ (nur mit Freigabe, Modul `recovery` in `health_shares`)
+- Migration `20261217001100_recovery`: `recovery_settings`, `recovery_logs`, `recovery_ingest_tokens` (keine Rechte für angemeldete Nutzer), RPCs `set_recovery_token`, `revoke_recovery_token`, `recovery_token_status`, `recovery_ingest` (nur Service-Rolle), `delete_recovery_data`, `recovery_module_enabled`; Datenexport enthält Werte und Einstellungen; RLS- und Unit-Tests
+- Datenschutzerklärung Abschnitt 6g (de/en/tr), Startseite, /funktionen (Workout-Tracker + Videos), /preise (Funktionsbeschreibung), Hilfe-Center (3 Artikel), Neuerungen, Funktionsvideos coach-recovery und self-recovery de/en/tr
+
+## [Unreleased] – Kühlschrank-Rezept mit KI (2026-12-17)
+
+### Neu
+- `/kunde/ernaehrung/kuehlschrank` (Kunden und Selbst-Tracker): 1–3 Fotos von Kühlschrank/Vorrat und optional eingetippte Zutaten, Wünsche (vegetarisch, vegan, wenig Kohlenhydrate, viel Eiweiß), Zeit (15/30/60 Min.) und „letzte Mahlzeit / später noch etwas“ → Claude erkennt die Zutaten und schlägt 3 Rezepte für eine Portion vor (Zutaten mit Menge und Herkunft Foto/eingetippt/Grundzutat/fehlt, Schritte, geschätzte Makros); die Passung zu den Restwerten berechnet die App selbst (gleiche Formel wie Speisekarten-Scanner, Abzug für fehlende Zutaten und überschrittene Zeit, `src/lib/ai/fridge-prompt.ts`)
+- Erkannte Zutaten prüfen (abwählen, ergänzen) und „neu vorschlagen“ ohne Foto (nur Text, günstiger); Eintragen als Schnelleintrag
+- Einstieg als Karte im Tagebuch (nur heute, nur wenn freigeschaltet); Fotos im Browser verkleinert, serverseitig ohne Metadaten neu kodiert, weder gespeichert noch geloggt
+- Schranken: `ANTHROPIC_API_KEY`, Schalter `module.fridge_ai` (standardmäßig AUS), Tariffunktion `fridge_ai` (Coach- und Nutzer-Tarife, zusammen mit `nutrition`), kein Testzeitraum, eigene Einwilligung (`ai_fridge_recipe`), Monatslimit je Person (`system_settings` `ai.fridge_recipe`, Standard 20), 5 Vorschläge je 10 Minuten; Modell `claude-sonnet-5-5` (`AI_FRIDGE_MODEL` änderbar)
+- Migration `20261217000100_fridge_recipe`: Schalter, Einstellung, Tabelle `fridge_recipe_usage` (nur Zeitpunkt), Einwilligungstext, `my_fridge_recipe_status`, `fridge_recipe_consume` (nur Systemprozesse); RLS-, Unit- und E2E-Tests (gegen lokalen KI-Ersatz)
+- Datenschutzerklärung Abschnitt 6h + Anthropic in der Empfängerliste (de/en/tr); Startseite, /funktionen, Hilfe-Center (2 Anleitungen), Neuerungen, Funktionsvideos de/en/tr
 
 ## [Unreleased] – Wochen-Video für Kunden und Selbst-Tracker (2026-12-17)
 
