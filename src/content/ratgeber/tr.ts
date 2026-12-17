@@ -1,5 +1,6 @@
 import type { GuideTexts } from "./types";
 import { guideTrMore } from "./more-tr";
+import { guideTrMore2 } from "./more2-tr";
 
 export const guideTr: GuideTexts = {
   "online-coaching-starten": {
@@ -211,4 +212,5 @@ export const guideTr: GuideTexts = {
     ],
   },
   ...guideTrMore,
+  ...guideTrMore2,
 };

@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Acht weitere Ratgeber (2026-12-17)
+
+### Neu
+- Ratgeber (de/en/tr): Personal Trainer und Online-Coaching, Ernährungscoaching online, Abnehmen ohne Muskelverlust, Muskelaufbau für Anfänger, Fortschritt messen, Kunden motivieren, Datenschutz im Fitness-Coaching (DSGVO-Checkliste, keine Rechtsberatung), Gewohnheiten aufbauen; untereinander und mit Rechnern verlinkt
+
 ## [Unreleased] – Fünf neue Ratgeber (2026-12-17)
 
 ### Neu

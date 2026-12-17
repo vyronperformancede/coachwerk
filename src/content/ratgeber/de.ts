@@ -1,5 +1,6 @@
 import type { GuideTexts } from "./types";
 import { guideDeMore } from "./more-de";
+import { guideDeMore2 } from "./more2-de";
 
 /** Ratgeber-Artikel auf Deutsch (Quelle). Keine Heilversprechen, keine erfundenen Zahlen. */
 export const guideDe: GuideTexts = {
@@ -284,4 +285,5 @@ export const guideDe: GuideTexts = {
     ],
   },
   ...guideDeMore,
+  ...guideDeMore2,
 };

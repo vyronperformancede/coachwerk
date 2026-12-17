@@ -14,7 +14,8 @@ export interface Release {
 }
 
 const de: Release[] = [
-  { date: "2026-12-17", title: "Fünf neue Ratgeber", items: [
+  { date: "2026-12-17", title: "13 neue Ratgeber", items: [
+    "Acht weitere Ratgeber: hybrides Coaching für Personal Trainer, Ernährungscoaching online, Abnehmen ohne Muskelverlust, Muskelaufbau für Anfänger, Fortschritt messen, Kunden motivieren, Datenschutz im Coaching und Gewohnheiten aufbauen.",
     "Neue Ratgeber zu Coaching-Plattformen, Kundengewinnung, Preisen im Online-Coaching, Makros und Trainingsplänen, auf Deutsch, Englisch und Türkisch.",
     "Auf der Startseite findest du jetzt eine Auswahl der Ratgeber.",
   ] },
@@ -227,7 +228,8 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
-  { date: "2026-12-17", title: "Five new guides", items: [
+  { date: "2026-12-17", title: "13 new guides", items: [
+    "Eight more guides: hybrid coaching for personal trainers, nutrition coaching online, losing weight without losing muscle, building muscle for beginners, measuring progress, motivating clients, data protection in coaching and building habits.",
     "New guides on coaching platforms, getting clients, pricing online coaching, macros and training plans, in German, English and Turkish.",
     "The home page now shows a selection of guides.",
   ] },
@@ -440,7 +442,8 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
-  { date: "2026-12-17", title: "Beş yeni rehber", items: [
+  { date: "2026-12-17", title: "13 yeni rehber", items: [
+    "Sekiz rehber daha: kişisel antrenörler için hibrit koçluk, online beslenme koçluğu, kas kaybetmeden kilo vermek, yeni başlayanlar için kas gelişimi, ilerlemeyi ölçmek, danışanları motive etmek, koçlukta veri koruma ve alışkanlık edinmek.",
     "Koçluk platformları, danışan kazanma, online koçlukta fiyatlandırma, makrolar ve antrenman planları hakkında Almanca, İngilizce ve Türkçe yeni rehberler.",
     "Ana sayfada artık rehberlerden bir seçki bulunuyor.",
   ] },

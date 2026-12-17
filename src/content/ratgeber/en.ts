@@ -1,5 +1,6 @@
 import type { GuideTexts } from "./types";
 import { guideEnMore } from "./more-en";
+import { guideEnMore2 } from "./more2-en";
 
 export const guideEn: GuideTexts = {
   "online-coaching-starten": {
@@ -215,4 +216,5 @@ export const guideEn: GuideTexts = {
     ],
   },
   ...guideEnMore,
+  ...guideEnMore2,
 };
