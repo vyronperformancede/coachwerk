@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Disc3, ExternalLink, Pause, PersonStanding, Play, Plus, Repeat, ScanEye, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff, Workflow } from "lucide-react";
+import { Check, Disc3, ExternalLink, Info, Pause, PersonStanding, Play, Plus, Repeat, ScanEye, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff, Workflow } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -26,7 +26,8 @@ import { FormCheck } from "@/components/training/form-check";
 import { movementForSlug } from "@/lib/formcheck/movements";
 import { SwapSheet, type SwapVideo } from "@/components/training/swap-sheet";
 import { ToolDialog } from "@/components/training/tool-dialog";
-import { exerciseSwapSuggestionsAction, searchExercisesForClientAction } from "../actions";
+import { exerciseInfoAction, exerciseSwapSuggestionsAction, searchExercisesForClientAction } from "../actions";
+import { ExerciseInfoDialog } from "@/components/training/exercise-info-dialog";
 import { syncSession } from "../sync";
 
 export type PreviousPerformance = Record<string, { session: string; sets: { set_index: number; weight_kg: number | null; reps: number | null; duration_seconds: number | null; distance_m: number | null }[] }>;
@@ -68,6 +69,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   const [videos, setVideos] = useState<Record<string, SwapVideo>>(initialVideos);
   const [videoOpen, setVideoOpen] = useState<string | null>(null);
   const [swapKey, setSwapKey] = useState<string | null>(null);
+  const [infoKey, setInfoKey] = useState<string | null>(null);
   const [tool, setTool] = useState<"timer" | { plates: string } | null>(null);
   const [formKey, setFormKey] = useState<string | null>(null);
   const [circuitOpen, setCircuitOpen] = useState<string | null>(null);
@@ -420,6 +422,10 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                     {ex.notes && <p className="text-xs text-fg-3">{t("workout.exerciseNote")}: {ex.notes}</p>}
                   </div>
                   <div className="flex shrink-0 flex-wrap justify-end">
+                    {ex.exercise_id && (
+                      <Button size="sm" variant="ghost" data-testid="exercise-info-open" aria-label={t("workout.exerciseInfo")}
+                        onClick={() => setInfoKey(ex.key)}><Info className="size-4" aria-hidden /></Button>
+                    )}
                     {muscleImageUrl(ex.slug, locale) && (
                       <Button size="sm" variant="ghost" aria-label={t("training.muscleImageShow")} aria-expanded={musclesOpen === ex.key}
                         onClick={() => setMusclesOpen((k) => (k === ex.key ? null : ex.key))}><PersonStanding className="size-4" aria-hidden /></Button>
@@ -572,6 +578,11 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
         </div>
       )}
 
+      <ExerciseInfoDialog
+        exercise={(() => { const e = infoKey ? state.exercises.find((x) => x.key === infoKey) : null; return e?.exercise_id ? { id: e.exercise_id, name: e.name } : null; })()}
+        onClose={() => setInfoKey(null)}
+        load={exerciseInfoAction}
+      />
       <SwapSheet
         exercise={(() => { const e = swapKey ? state.exercises.find((x) => x.key === swapKey) : null; return e ? { id: e.exercise_id, name: e.original_name ?? e.name } : null; })()}
         onClose={() => setSwapKey(null)}

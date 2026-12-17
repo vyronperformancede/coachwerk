@@ -16,6 +16,7 @@ export interface Release {
 const de: Release[] = [
   { date: "2026-12-17", title: "Übungsbeschreibungen auf Englisch und Türkisch", items: [
     "Beschreibung, Ausführungsschritte und häufige Fehler aller 260 Übungen der Bibliothek gibt es jetzt auch auf Englisch und Türkisch. Die App zeigt automatisch die Fassung in deiner Sprache.",
+    "Neu: Beim Training zeigt das „i“ an jeder Übung Beschreibung, Ausführung und häufige Fehler, für Kunden und Selbst-Tracker.",
   ] },
   { date: "2026-12-17", title: "Übungsnamen auf Türkisch", items: [
     "Auf Türkisch zeigt die App jetzt türkische Übungsnamen (z. B. „Barfiks“, „Şınav“, „Halter ile Squat“), wie auf den Muskelbildern. Gängige Studiobegriffe bleiben, wie sie sind.",
@@ -238,6 +239,7 @@ const de: Release[] = [
 const en: Release[] = [
   { date: "2026-12-17", title: "Exercise descriptions in English and Turkish", items: [
     "Description, steps and common mistakes for all 260 library exercises are now also available in English and Turkish. The app automatically shows the version in your language.",
+    "New: during a workout, the “i” on each exercise shows its description, steps and common mistakes, for clients and self-trackers.",
   ] },
   { date: "2026-12-17", title: "Exercise names in Turkish", items: [
     "In Turkish, the app now shows Turkish exercise names (e.g. “Barfiks”, “Şınav”, “Halter ile Squat”), just like the muscle images. Common gym terms stay as they are.",
@@ -460,6 +462,7 @@ const en: Release[] = [
 const tr: Release[] = [
   { date: "2026-12-17", title: "Egzersiz açıklamaları İngilizce ve Türkçe", items: [
     "Kütüphanedeki 260 egzersizin tamamının açıklaması, uygulama adımları ve sık yapılan hataları artık İngilizce ve Türkçe de mevcut. Uygulama senin dilindeki sürümü otomatik olarak gösterir.",
+    "Yeni: Antrenman sırasında her egzersizdeki „i“ simgesi açıklamayı, uygulama adımlarını ve sık yapılan hataları gösterir; danışanlar ve kendi takibini yapanlar için.",
   ] },
   { date: "2026-12-17", title: "Türkçe egzersiz adları", items: [
     "Uygulama Türkçede artık kas görsellerindeki gibi Türkçe egzersiz adlarını gösteriyor (ör. „Barfiks“, „Şınav“, „Halter ile Squat“). Salonlarda yaygın terimler olduğu gibi kalıyor.",

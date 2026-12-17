@@ -111,6 +111,7 @@ export const helpTr: HelpTexts = {
       ],
       tips: [
         "Her egzersizde hangi kasların çalıştığını gösteren bir görsel vardır.",
+        "Bir egzersizde „i“ simgesine dokun; açıklamayı, uygulama adımlarını ve sık yapılan hataları kendi dilinde görürsün.",
         "Antrenmanı duraklatıp sonra devam edebilirsin.",
         "Yanlışlıkla egzersiz mi ekledin? Egzersizin sağ üstündeki çöp kutusuna dokun.",
         "Devam eden antrenmandan çıkarsan „Antrenman“ altında „Antrenmana devam et“ ile geri dönersin.",

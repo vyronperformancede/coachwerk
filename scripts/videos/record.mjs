@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import { chromium } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 import { CLIPS } from "./clips.mjs";
+import { localizeDemoTraining } from "../help/training-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const BASE = process.env.HELP_BASE_URL ?? "http://localhost:3000";
@@ -28,27 +29,6 @@ const lena = (await admin.from("clients").select("id").eq("organization_id", cfg
 const space = (await admin.from("community_spaces").select("id").eq("organization_id", cfg.demoOrg).eq("name", "Alle Kunden").maybeSingle()).data;
 const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.id).eq("status", "submitted").limit(1).maybeSingle()).data;
 const fill = (p) => p.replaceAll("{client}", lena.id).replace("{space}", space?.id ?? "").replace("{checkin}", checkin?.id ?? "");
-
-// Trainings-Demotexte (Planname, Woche, Tage, Einheiten) in der Sprache des Clips, damit z. B. türkische Videos
-// keine deutschen Plannamen zeigen. Übungsnamen kommen ohnehin aus der Bibliothek (name_de/name_en/name_tr).
-const DEMO_TRAINING_TEXTS = [
-  { table: "workout_programs", col: "name", t: { de: "Ganzkörper 3× pro Woche", en: "Full body 3× per week", tr: "Haftada 3× tüm vücut" } },
-  { table: "workout_programs", col: "description", t: { de: "Demo-Plan mit Grundübungen.", en: "Demo plan with compound lifts.", tr: "Temel egzersizlerle demo plan." } },
-  { table: "workout_programs", col: "goal", t: { de: "Kraft", en: "Strength", tr: "Güç" } },
-  { table: "workout_weeks", col: "label", t: { de: "Grundwoche", en: "Base week", tr: "Temel hafta" } },
-  ...["A", "B", "C"].map((x) => ({ table: "workout_days", col: "name", t: { de: `Tag ${x}`, en: `Day ${x}`, tr: `${x} Günü` } })),
-  ...["A", "B", "C"].map((x) => ({ table: "workout_sessions", col: "title", t: { de: `Tag ${x}`, en: `Day ${x}`, tr: `${x} Günü` } })),
-  { table: "workout_sessions", col: "title", t: { de: "Ziehen & Drücken", en: "Pull & Push", tr: "Çekiş & İtiş" } },
-  { table: "workout_sessions", col: "title", t: { de: "Oberkörper & Beine", en: "Upper body & legs", tr: "Üst vücut & bacak" } },
-];
-const selfOrg = (await admin.from("clients").select("organization_id").eq("email", cfg.self.email).maybeSingle()).data?.organization_id;
-async function localizeDemoTraining(locale) {
-  for (const { table, col, t } of DEMO_TRAINING_TEXTS) {
-    const { error } = await admin.from(table).update({ [col]: t[locale] ?? t.de }).in(col, Object.values(t))
-      .in("organization_id", [cfg.demoOrg, ...(selfOrg ? [selfOrg] : [])]);
-    if (error) console.warn(`Demotext ${table}.${col}: ${error.message}`);
-  }
-}
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },
@@ -209,7 +189,7 @@ for (const [k, list] of groups) {
   await ctx.addCookies([{ name: "cw_locale", value: "de", domain: host, path: "/" }, { name: "cw_theme", value: "dark", domain: host, path: "/" }]);
   await login(ctx, as);
   for (const locale of LOCALES) {
-    await localizeDemoTraining(locale);
+    await localizeDemoTraining(admin, { demoOrg: cfg.demoOrg, selfEmail: cfg.self.email }, locale);
     await ctx.addCookies([{ name: "cw_locale", value: locale, domain: host, path: "/" }]);
     mkdirSync(`.tmp/videos/rec/${locale}`, { recursive: true });
     for (const clip of list) {

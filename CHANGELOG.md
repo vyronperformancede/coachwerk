@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Übungsinfo im Training (2026-12-17)
+
+### Neu
+- Info-Knopf („i“) an jeder Übung im Trainings-Tracker (Kunden und Selbst-Tracker): Dialog mit Beschreibung, Ausführung und häufigen Fehlern in der Oberflächensprache, geladen per `exerciseInfoAction()` (`src/components/training/exercise-info-dialog.tsx`); Hinweis bei Reha-/Mobilitätsübungen, Fehlermeldung offline
+- Hilfe-Center „Training aufzeichnen“ und Funktionsseite (de/en/tr) erwähnen die Übungsinfo; türkische Hilfe-Screenshots mit türkischen Übungs- und Plannamen neu aufgenommen (`scripts/help/training-demo.mjs` lokalisiert die Trainings-Demotexte, `help:shots --locales=`)
+
 ## [Unreleased] – Übungsbeschreibungen auf Englisch und Türkisch (2026-12-17)
 
 ### Geändert
