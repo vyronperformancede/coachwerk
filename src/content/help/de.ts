@@ -1295,6 +1295,23 @@ export const helpDe: HelpTexts = {
         "Der Kunde wird erinnert, wenn ein Check-in fällig ist.",
       ],
     },
+    "sprach-check-in": {
+      title: "Check-in per Sprache",
+      summary: "Deine Kunden sprechen ihren Check-in ein. Die KI füllt die Fragen aus und fasst die Woche für dich zusammen.",
+      steps: [
+        "Öffne „Einstellungen“ und schalte unter „Check-in per Sprache“ die Funktion ein (Inhaber oder Admin). Die Karte erscheint nur, wenn dein Tarif die Funktion enthält.",
+        "Dein Kunde sieht beim nächsten Check-in oben die Karte „Check-in per Sprache“ und willigt einmal ein. Ohne Einwilligung füllt er wie gewohnt aus.",
+        "Der Kunde tippt auf „Jetzt einsprechen“ und erzählt etwa 30 Sekunden von seiner Woche, zum Beispiel Gewicht, Schlaf, Training und wie es ihm geht. Tippen geht auch.",
+        "Mit „Antworten ausfüllen lassen“ trägt die KI die Werte in die passenden Fragen ein. Vorausgefüllte Fragen sind mit „von KI ausgefüllt“ markiert.",
+        "Der Kunde prüft und ändert die Antworten und sendet den Check-in selbst ab. Fotos lädt er wie gewohnt hoch.",
+        "Du siehst im Check-in oben die Karte „Per Sprache eingereicht“ mit Zusammenfassung, den wichtigsten Punkten und dem vollständigen Text.",
+      ],
+      tips: [
+        "Die Spracherkennung macht der Browser des Kunden. Wir speichern keine Tonaufnahme, nur den geprüften Text und die Zusammenfassung.",
+        "Sätze zu Medikamenten, Diagnosen oder Behandlungen gehen nie an die KI. Du siehst sie aber im Text des Kunden.",
+        "Die Zusammenfassung siehst du erst nach dem Absenden. Jedes Ausfüllen zählt einmal zum KI-Kontingent deines Tarifs.",
+      ],
+    },
     "check-ins-pruefen": {
       title: "Check-ins prüfen und beantworten",
       summary: "So gibst du schnell und gut Feedback.",

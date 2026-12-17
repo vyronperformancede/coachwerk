@@ -14,6 +14,7 @@ import { deleteFile, uploadFile } from "@/lib/files/upload-client";
 import { missingRequired, type AnswerValue, type Answers, type CheckinStatus, type Question } from "@/lib/checkins/questions";
 import type { AttachmentRef } from "@/components/checkins/answers";
 import { saveCheckinAction } from "../actions";
+import { AiFilledBadge, VoiceCheckinPanel, type VoiceApplied, type VoiceOffer } from "@/components/checkins/voice-checkin";
 
 interface Props {
   id: string;
@@ -23,6 +24,10 @@ interface Props {
   initialAttachments: AttachmentRef[];
   initialNote: string;
   initialCall: boolean;
+  /** Check-in per Sprache (null = nicht angeboten) */
+  voice?: VoiceOffer;
+  /** Fragen, die zuletzt per Sprache vorausgefüllt wurden */
+  initialAiKeys?: string[];
 }
 
 export function CheckinForm(props: Props) {
@@ -36,8 +41,21 @@ export function CheckinForm(props: Props) {
   const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
   const [uploading, setUploading] = useState(0);
+  const [aiKeys, setAiKeys] = useState<Set<string>>(() => new Set(props.initialAiKeys ?? []));
 
-  const set = (key: string, v: AnswerValue) => { setSaved(false); setAnswers((a) => ({ ...a, [key]: v })); };
+  const applyVoice = (v: VoiceApplied) => {
+    setSaved(false);
+    setError(null);
+    setAnswers((a) => ({ ...a, ...v.answers }));
+    setAiKeys(new Set(v.filledKeys));
+    if (v.note) setNote((n) => (n.trim() ? (n.includes(v.note) ? n : `${n.trim()}\n${v.note}`) : v.note).slice(0, 4000));
+  };
+
+  const set = (key: string, v: AnswerValue) => {
+    setSaved(false);
+    setAnswers((a) => ({ ...a, [key]: v }));
+    setAiKeys((k) => { if (!k.has(key)) return k; const next = new Set(k); next.delete(key); return next; });
+  };
 
   const send = (final: boolean) => {
     setError(null);
@@ -78,10 +96,11 @@ export function CheckinForm(props: Props) {
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); send(true); }} className="space-y-4" noValidate>
+      {props.voice && <VoiceCheckinPanel checkinId={props.id} offer={props.voice} onApply={applyVoice} />}
       <p className="text-sm text-fg-3">{t("checkinClient.voluntary")}</p>
       {props.questions.map((q, i) => (
         <Card key={q.key} id={`q-${q.key}`} className={cn("p-4", error?.field === q.key && "border-danger")} data-testid={`answer-${q.key}`}>
-          <QuestionInput q={q} index={i} value={answers[q.key]} onChange={(v) => set(q.key, v)} mimes={mimes}
+          <QuestionInput q={q} index={i} aiFilled={aiKeys.has(q.key)} value={answers[q.key]} onChange={(v) => set(q.key, v)} mimes={mimes}
             onAddFile={(f) => addFile(q, f)} onRemoveFile={(id) => removeFile(q, id)} invalid={error?.field === q.key} />
           {error?.field === q.key && <p role="alert" className="mt-2 text-sm text-danger">{t(error.message as MessageKey)}</p>}
         </Card>
@@ -104,8 +123,8 @@ export function CheckinForm(props: Props) {
   );
 }
 
-function QuestionInput({ q, index, value, onChange, mimes, onAddFile, onRemoveFile, invalid }: {
-  q: Question; index: number; value: AnswerValue | undefined; onChange: (v: AnswerValue) => void; mimes: Record<string, string>;
+function QuestionInput({ q, index, aiFilled, value, onChange, mimes, onAddFile, onRemoveFile, invalid }: {
+  q: Question; index: number; aiFilled?: boolean; value: AnswerValue | undefined; onChange: (v: AnswerValue) => void; mimes: Record<string, string>;
   onAddFile: (f: File) => Promise<void>; onRemoveFile: (id: string) => void; invalid: boolean;
 }) {
   const { t } = useT();
@@ -116,6 +135,7 @@ function QuestionInput({ q, index, value, onChange, mimes, onAddFile, onRemoveFi
     <span className="block text-sm font-medium">
       {index + 1}. {q.label}{q.required && <span className="ml-1 text-gold" aria-hidden>*</span>}
       {q.required && <span className="sr-only"> ({t("common.required")})</span>}
+      {aiFilled && <AiFilledBadge />}
     </span>
   );
   const help = q.help ? <span id={`${id}-help`} className="mt-0.5 block text-xs text-fg-3">{q.help}</span> : null;

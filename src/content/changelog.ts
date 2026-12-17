@@ -10,10 +10,15 @@ import type { Locale } from "@/i18n/config";
 export interface Release {
   date: string; title: string; items: string[];
   /** Nur zeigen, wenn das Modul global freigeschaltet ist (z. B. Zyklus nach Rechtsprüfung). */
-  requires?: "cycle" | "chatReply";
+  requires?: "cycle" | "chatReply" | "voiceCheckin";
 }
 
 const de: Release[] = [
+  { date: "2026-12-17", title: "Check-in per Sprache", requires: "voiceCheckin", items: [
+    "Deine Kunden sprechen ihren Check-in einfach ins Handy, zum Beispiel: „82,4 Kilo, vier Trainings, Schlaf eher mittel, das Knie zwickt.“",
+    "Die KI trägt Gewicht, Skalen, Ja/Nein-Fragen und Texte in die passenden Fragen ein. Der Kunde prüft alles und sendet selbst ab.",
+    "Du bekommst zum Check-in eine kurze Zusammenfassung mit den Punkten, die du nicht übersehen solltest, und den vollständigen Text. Jeder Kunde willigt vorher selbst ein.",
+  ] },
   { date: "2026-12-17", title: "Erholungsampel aus Wearable-Daten", items: [
     "Schlaf, Ruhepuls und HRV ergeben jeden Morgen eine Ampel: Die App vergleicht die Werte der letzten Nacht mit deinem eigenen Durchschnitt.",
     "An roten Tagen startet dein Training automatisch leichter (−20 % Gewicht, ein Satz weniger), an gelben Tagen gibt es einen Vorschlag mit −10 %. „Normal trainieren“ geht immer.",
@@ -212,6 +217,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-17", title: "Check-in by voice", requires: "voiceCheckin", items: [
+    "Your clients simply speak their check-in into their phone, for example: “82.4 kilos, four workouts, sleep so-so, knee twinges.”",
+    "The AI puts weight, scales, yes/no answers and texts into the matching questions. The client checks everything and submits it themselves.",
+    "With each check-in you get a short summary of the points you shouldn't miss, plus the full text. Every client consents beforehand.",
+  ] },
   { date: "2026-12-17", title: "Recovery light from wearable data", items: [
     "Sleep, resting heart rate and HRV turn into a traffic light every morning: the app compares last night's values with your own average.",
     "On red days your workout starts lighter automatically (−20% weight, one set fewer); on yellow days you get a suggestion with −10%. “Train normally” is always possible.",
@@ -410,6 +420,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-17", title: "Sesli check-in", requires: "voiceCheckin", items: [
+    "Danışanların check-in'lerini telefona söylemesi yeterli, örneğin: „82,4 kilo, dört antrenman, uyku orta, diz sızlıyor.“",
+    "Yapay zekâ kilo, ölçek, evet/hayır cevaplarını ve metinleri uygun sorulara yerleştirir. Danışan her şeyi kontrol eder ve kendisi gönderir.",
+    "Her check-in'de gözden kaçırmaman gereken noktaları içeren kısa bir özet ve metnin tamamını alırsın. Her danışan önceden kendisi onay verir.",
+  ] },
   { date: "2026-12-17", title: "Giyilebilir cihaz verilerinden toparlanma lambası", items: [
     "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür: Uygulama dün geceki değerleri kendi ortalamanla karşılaştırır.",
     "Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar (−%20 ağırlık, bir set eksik); sarı günlerde −%10 ile bir öneri alırsın. „Normal antrenman“ her zaman mümkün.",

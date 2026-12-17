@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/calculators/calculator-page";
-import { Palmtree, ChefHat, ArrowRight, CalendarHeart, HeartPulse, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Trophy, Users, CircleHelp, Radar, Palette, Sparkles, GalleryHorizontalEnd, ListChecks, TrendingUp } from "lucide-react";
+import { AudioLines, Palmtree, ChefHat, ArrowRight, CalendarHeart, HeartPulse, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Trophy, Users, CircleHelp, Radar, Palette, Sparkles, GalleryHorizontalEnd, ListChecks, TrendingUp } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -18,7 +18,7 @@ import { activeReferral, ReferralNotice } from "@/components/growth/referral-not
 import { FeatureVideo } from "@/components/marketing/feature-video";
 import { FEATURE_VIDEOS } from "@/content/feature-videos";
 import { SELF_FEATURES, withCycleFeature } from "@/components/marketing/self-features";
-import { chatReplyAdvertised, cycleModuleEnabled } from "@/server/billing";
+import { chatReplyAdvertised, cycleModuleEnabled, voiceCheckinAdvertised } from "@/server/billing";
 import { loadMarketplaceOpen } from "@/server/marketplace";
 
 export const generateMetadata = () => siteMetadata("home", "/");
@@ -34,6 +34,7 @@ const FEATURES = [
   { key: "formCheck", Icon: ScanEye },
   { key: "recovery", Icon: HeartPulse },
   { key: "checkins", Icon: CalendarCheck },
+  { key: "voiceCheckin", Icon: AudioLines },
   { key: "progress", Icon: LineChart },
   { key: "nutrition", Icon: Salad },
   { key: "mealPhotos", Icon: Camera },
@@ -74,8 +75,8 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const [{ t, locale }, visitor, supabase, sp] = await Promise.all([getT(), getSiteVisitor(), createClient(), searchParams]);
   // Zwei Registrierungswege erst, wenn die Selbst-Tracker-Registrierung freigeschaltet ist
   const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
-  const [cycleOn, chatOn] = await Promise.all([cycleModuleEnabled(), chatReplyAdvertised()]);
-  const coachFeatures = withCycleFeature(FEATURES, cycleOn).filter((f) => chatOn || f.key !== "chatReply");
+  const [cycleOn, chatOn, voiceOn] = await Promise.all([cycleModuleEnabled(), chatReplyAdvertised(), voiceCheckinAdvertised()]);
+  const coachFeatures = withCycleFeature(FEATURES, cycleOn).filter((f) => (chatOn || f.key !== "chatReply") && (voiceOn || f.key !== "voiceCheckin"));
   const [fromPrice, finderOpen] = selfTracking ? await Promise.all([lowestConsumerPrice(locale), loadMarketplaceOpen()]) : [null, false];
   const fuer = typeof sp.fuer === "string" ? sp.fuer : null;
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";

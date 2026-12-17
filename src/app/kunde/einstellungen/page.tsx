@@ -17,6 +17,8 @@ import { AiPlanConsentForm } from "@/components/ai/plan-draft";
 import { aiPlanOfferedToMe } from "@/server/ai-plan";
 import { ChatReplyConsentForm } from "@/components/messages/chat-reply-forms";
 import { chatReplyConsentOffer } from "@/server/chat-reply";
+import { VoiceCheckinConsentForm } from "@/components/checkins/voice-checkin";
+import { voiceCheckinOffer } from "@/server/voice-checkin";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
@@ -45,6 +47,7 @@ export default async function ClientSettingsPage() {
   const aiPlanConsented = aiPlanOffered && profile ? Boolean((await supabase.from("consent_records").select("id, consent_documents!inner(kind)")
     .eq("user_id", profile.id).eq("consent_documents.kind", "ai_plan_draft").eq("granted", true).is("withdrawn_at", null).limit(1)).data?.length) : false;
   const chatAi = personal ? { offered: false, consent: false } : await chatReplyConsentOffer(membership.organizationId);
+  const voiceAi = personal ? { offered: false, consent: false } : await voiceCheckinOffer(membership.organizationId);
   const avatarSrc = await signAvatar(avatarFileId);
   const birthDate = personal ? null : (await supabase.from("clients").select("birth_date").eq("id", clientId).maybeSingle()).data?.birth_date ?? null;
   const referralUrl = code && orgSlug ? `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/bewerbung/${orgSlug}?ref=${code}` : null;
@@ -84,6 +87,11 @@ export default async function ClientSettingsPage() {
       {aiPlanOffered && (
         <Card id="ki-planentwurf"><CardHeader title={t("aiPlan.consent.title")} description={t("aiPlan.consent.text")} /><CardBody>
           {aiPlanConsented ? <p className="text-sm text-fg-2">{t("aiPlan.consent.granted")}</p> : <AiPlanConsentForm />}
+        </CardBody></Card>
+      )}
+      {voiceAi.offered && (
+        <Card id="sprach-check-in"><CardHeader title={t("voiceCheckin.consent.title")} description={t("voiceCheckin.consent.text")} /><CardBody>
+          {voiceAi.consent ? <p className="text-sm text-fg-2">{t("voiceCheckin.consent.granted")}</p> : <VoiceCheckinConsentForm />}
         </CardBody></Card>
       )}
       {chatAi.offered && (
