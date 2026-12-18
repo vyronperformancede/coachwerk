@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CalendarOff, Eye, PiggyBank } from "lucide-react";
 import { useT } from "@/i18n/client";
@@ -13,14 +14,15 @@ import { Input } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import {
   EYEBALL_KEY, EYEBALL_LOG_KEY, EYEBALL_LOG_MAX, eyeballStats, PAUSE_MAX_DAYS, PAUSE_MODES,
-  type EyeballEntry, type PauseMode, type TrackingPause, type WeekBank,
+  type EyeballEntry, type PauseMode, type TrackingPause, type WeekBank, weekdayOf,
 } from "@/lib/nutrition/smart";
 import { endTrackingPauseAction, saveTrackingPauseAction } from "./actions";
 
-const WEEKDAY_KEYS = [0, 1, 2, 3, 4, 5, 6] as const;
-
 /** N4: Wochen-Kalorienkonto unter dem Tagebuch. */
-export function WeekBankCard({ bank, goal, weekDone, hasPause }: { bank: WeekBank; goal: number; weekDone: boolean; hasPause: boolean }) {
+export function WeekBankCard({ bank, goal, weekDone, hasPause, dates, today, todayMacros, boosted }: {
+  bank: WeekBank; goal: number; weekDone: boolean; hasPause: boolean; dates: string[]; today: string;
+  todayMacros: { protein_g: number | null; carbs_g: number | null; fat_g: number | null } | null; boosted: boolean;
+}) {
   const { t, locale } = useT();
   const nf = (n: number) => formatNumber(n, locale);
   const tone = bank.balance > 0 ? "text-success" : bank.balance < 0 ? "text-warning" : "text-fg";
@@ -39,30 +41,39 @@ export function WeekBankCard({ bank, goal, weekDone, hasPause }: { bank: WeekBan
       </div>
       {/* Abweichung je Wochentag: Balken nach oben = gespart, nach unten = darüber */}
       <div className="grid grid-cols-7 gap-1" aria-hidden>
-        {WEEKDAY_KEYS.map((i) => {
+        {dates.map((date, i) => {
           const v = bank.perDayBalance[i];
+          const target = bank.targets[i];
           const h = v == null ? 0 : Math.max(4, Math.round((Math.abs(v) / max) * 24));
           return (
-            <div key={i} className="flex flex-col items-center gap-1">
+            <div key={date} className="flex flex-col items-center gap-1">
               <div className="flex h-12 w-full flex-col justify-center">
                 <div className="flex h-6 items-end justify-center">{v != null && v > 0 && <span className="w-3 rounded-t bg-success/70" style={{ height: h }} />}</div>
                 <div className="h-px w-full bg-line" />
                 <div className="flex h-6 items-start justify-center">{v != null && v < 0 && <span className="w-3 rounded-b bg-warning/70" style={{ height: h }} />}</div>
               </div>
-              <span className="text-[10px] text-fg-3">{t(`training.weekdaysShort.${i}` as MessageKey)}</span>
+              <span className={cn("text-[10px]", date === today ? "font-semibold text-gold" : "text-fg-3")}>{t(`training.weekdaysShort.${weekdayOf(date)}` as MessageKey)}</span>
+              {/* Ziel der offenen Tage (Vorschlag); abgeschlossene Tage zeigen nur ihren Balken */}
+              <span className="text-[10px] tabular-nums text-fg-2" data-testid="week-bank-target">{date >= today && target != null && !weekDone ? nf(target) : "\u00a0"}</span>
             </div>
           );
         })}
       </div>
       {weekDone ? <p className="text-sm text-fg-2">{t("smart.nutrition.bank.done")}</p> : bank.perDay != null && (
         <p className="text-sm font-medium" data-testid="week-bank-per-day">
-          {bank.daysLeft === 1 ? t("smart.nutrition.bank.perDayOne", { kcal: nf(bank.perDay) }) : t("smart.nutrition.bank.perDay", { n: bank.daysLeft, kcal: nf(bank.perDay) })}
+          {todayMacros && todayMacros.protein_g != null && todayMacros.carbs_g != null && todayMacros.fat_g != null
+            ? t("smart.nutrition.bank.todayMacros", { kcal: nf(bank.perDay), p: nf(todayMacros.protein_g), c: nf(todayMacros.carbs_g), f: nf(todayMacros.fat_g) })
+            : !bank.even ? t("smart.nutrition.bank.today", { kcal: nf(bank.perDay) })
+            : bank.daysLeft === 1 ? t("smart.nutrition.bank.perDayOne", { kcal: nf(bank.perDay) }) : t("smart.nutrition.bank.perDay", { n: bank.daysLeft, kcal: nf(bank.perDay) })}
           {bank.perDay !== goal && <span className="font-normal text-fg-3"> ({bank.perDay > goal ? "+" : "−"}{nf(Math.abs(bank.perDay - goal))})</span>}
         </p>
       )}
       <p className="text-xs text-fg-3">
-        {[t("smart.nutrition.bank.lead"), bank.capped ? t("smart.nutrition.bank.capped") : "", bank.missing ? t("smart.nutrition.bank.missing", { n: bank.missing }) : "", hasPause ? t("smart.nutrition.bank.paused") : ""].filter(Boolean).join(" ")}
+        {[t("smart.nutrition.bank.lead"), boosted ? t("smart.nutrition.bank.leadBoost") : "", bank.capped ? t("smart.nutrition.bank.capped") : "", bank.missing ? t("smart.nutrition.bank.missing", { n: bank.missing }) : "", hasPause ? t("smart.nutrition.bank.paused") : ""].filter(Boolean).join(" ")}
       </p>
+      <Link href="/kunde/ernaehrung/einstellungen#wochenkonto" className="inline-flex min-h-11 items-center text-sm text-gold underline-offset-2 hover:underline" data-testid="week-bank-settings-link">
+        {t("smart.nutrition.bank.settingsLink")}
+      </Link>
     </Card>
   );
 }

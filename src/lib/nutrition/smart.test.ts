@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { eyeballStats, inPause, parsePause, pauseDays, weekBank } from "./smart";
+import { bankWeekStart, eyeballStats, flexMacros, inPause, parsePause, pauseDays, weekBank, weekdayOf } from "./smart";
 
 const week = (kcals: (number | null)[]) => kcals.map((k, i) => ({ date: `2026-12-${14 + i}`, kcal: k ?? 0, count: k == null ? 0 : 3 }));
 
@@ -18,6 +18,32 @@ describe("weekBank", () => {
   it("nicht erfasste und Pausentage zählen nicht", () => {
     const b = weekBank(2000, week([null, 1500, 2000, 2000, null, null, null]), "2026-12-18", (d) => d === "2026-12-16");
     expect(b).toMatchObject({ balance: 500, missing: 1, budget: 12000 });
+  });
+  it("Extra-kcal am Samstag werden von den übrigen Tagen eingespart", () => {
+    const b = weekBank(2000, week([null, null, null, null, null, null, null]), "2026-12-14", () => false, { boost: [0, 0, 0, 0, 0, 600, 0] });
+    expect(b.targets).toEqual([1900, 1900, 1900, 1900, 1900, 2600, 1900]);
+    expect(b.budget).toBe(14000);
+    expect(b.even).toBe(false);
+  });
+  it("verteilt im Trainings-Modus nur auf geplante Trainingstage", () => {
+    // Mo–Do je 200 gespart, offen Fr/Sa/So, Training Fr + So
+    const b = weekBank(2000, week([1800, 1800, 1800, 1800, null, null, null]), "2026-12-18", () => false, { mode: "training", trainingDays: [4, 6] });
+    expect(b.targets.slice(4)).toEqual([2400, 2000, 2400]);
+    expect(b.perDay).toBe(2400);
+  });
+  it("Trainings-Modus ohne offene Trainingstage verteilt gleichmäßig", () => {
+    const b = weekBank(2000, week([1800, 1800, 1800, 1800, null, null, null]), "2026-12-18", () => false, { mode: "training", trainingDays: [0] });
+    expect(b.targets.slice(4)).toEqual([2270, 2270, 2270]);
+    expect(b.even).toBe(true);
+  });
+  it("was auf Trainingstagen über 125 % ginge, bekommen die anderen Tage", () => {
+    // 2000 gespart, offen Fr/Sa/So, nur Fr Training: Fr max 2500, Rest 1500 auf Sa/So
+    const b = weekBank(2000, week([1500, 1500, 1500, 1500, null, null, null]), "2026-12-18", () => false, { mode: "training", trainingDays: [4] });
+    expect(b.targets.slice(4)).toEqual([2500, 2500, 2500]);
+    expect(b.capped).toBe(true);
+  });
+  it("zählt Gegessenes der ganzen Woche", () => {
+    expect(weekBank(2000, week([1800, 2100, null, null, null, null, null]), "2026-12-16").eaten).toBe(3900);
   });
 });
 
@@ -39,5 +65,23 @@ describe("Tracking-Pause", () => {
     expect(inPause(p, "2026-12-28")).toBe(false);
     expect(parsePause({ pause_from: "2026-12-20", pause_until: "2026-12-27", pause_mode: "x" })).toBeNull();
     expect(pauseDays("2026-12-20", "2026-12-27")).toBe(8);
+  });
+});
+
+describe("Wochenstart und Makros", () => {
+  it("Wochentag und Wochenstart", () => {
+    expect(weekdayOf("2026-12-18")).toBe(4);
+    expect(bankWeekStart("2026-12-18")).toBe("2026-12-14");
+    expect(bankWeekStart("2026-12-18", 4)).toBe("2026-12-18");
+    expect(bankWeekStart("2026-12-17", 4)).toBe("2026-12-11");
+  });
+  it("Protein bleibt fix, KH und Fett gleichen aus", () => {
+    const m = flexMacros({ kcal: 2000, protein_g: 150, carbs_g: 200, fat_g: 67 }, 2400);
+    expect(m.protein_g).toBe(150);
+    expect(m.carbs_g! * 4 + m.fat_g! * 9 + 600).toBeGreaterThan(2390);
+    expect(m.carbs_g).toBeGreaterThan(200);
+  });
+  it("ohne fixes Protein wird alles skaliert", () => {
+    expect(flexMacros({ kcal: 2000, protein_g: 150, carbs_g: 200, fat_g: 60 }, 1000, false)).toEqual({ protein_g: 75, carbs_g: 100, fat_g: 30 });
   });
 });

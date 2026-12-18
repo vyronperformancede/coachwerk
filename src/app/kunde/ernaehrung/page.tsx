@@ -29,7 +29,7 @@ import { applyCycleKcal } from "@/lib/cycle/phase";
 import { loadOwnCycleSync } from "@/server/cycle-sync";
 import { menuScanStatus } from "@/server/menu-scan";
 import { fridgeRecipeStatus } from "@/server/fridge-recipe";
-import { inPause, parsePause, weekBank } from "@/lib/nutrition/smart";
+import { bankWeekStart, flexMacros, inPause, parsePause, weekBank, type BankMode } from "@/lib/nutrition/smart";
 import { EyeballCard, PauseCard, WeekBankCard } from "./smart-cards";
 
 export const generateMetadata = () => pageMetadata("nutrition");
@@ -50,12 +50,10 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   const parsedDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).catch(today).parse((await searchParams).date);
   const date = parsedDate > shift(today, 366) ? today : parsedDate;
   const supabase = await createClient();
-  const weekStart = shift(date, -weekdayIndex(date));
-  const weekEnd = shift(weekStart, 6);
   const yesterday = shift(date, -1);
 
   const [{ data: settings }, { data: assignment }, { data: logs }, { data: water }, { data: feedback }, { data: saved }, { data: favs }, { data: week }, { data: yest }, { data: photoRows }] = await Promise.all([
-    supabase.from("client_nutrition_settings").select(`hide_calories, pause_from, pause_until, pause_mode, ${GOAL_COLS}`).eq("client_id", clientId).maybeSingle(),
+    supabase.from("client_nutrition_settings").select(`hide_calories, pause_from, pause_until, pause_mode, week_start, bank_mode, bank_boost, bank_protein_fixed, ${GOAL_COLS}`).eq("client_id", clientId).maybeSingle(),
     supabase.from("nutrition_assignments").select("plan_id, nutrition_plans(name)").eq("client_id", clientId).in("status", ["active", "scheduled"])
       .lte("start_date", date).or(`end_date.is.null,end_date.gte.${date}`).order("start_date", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("nutrition_logs").select("id, slot, name, amount, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, food_id, recipe_id, portion_label").eq("client_id", clientId).eq("log_date", date).order("created_at"),
@@ -63,7 +61,8 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
     supabase.from("nutrition_feedback").select("id, body, created_at").eq("client_id", clientId).eq("log_date", date).order("created_at"),
     supabase.from("saved_meals").select("id, name").eq("client_id", clientId).order("created_at", { ascending: false }).limit(20),
     supabase.from("food_favorites").select("food_id").eq("user_id", user.id),
-    supabase.from("nutrition_logs").select("log_date, kcal, protein_g").eq("client_id", clientId).gte("log_date", weekStart).lte("log_date", weekEnd),
+    // ±6 Tage: deckt jede Ernährungswoche ab, egal an welchem Tag sie beginnt
+    supabase.from("nutrition_logs").select("log_date, kcal, protein_g, carbs_g, fat_g").eq("client_id", clientId).gte("log_date", shift(date, -6)).lte("log_date", shift(date, 6)),
     supabase.from("nutrition_logs").select("slot").eq("client_id", clientId).eq("log_date", yesterday).limit(200),
     supabase.from("meal_photos").select("id, file_id, slot, note, created_at, meal_photo_comments(id, body, is_staff, author_id, created_at)")
       .eq("client_id", clientId).eq("log_date", date).order("created_at").limit(60),
@@ -120,9 +119,12 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   const fastingCard = isToday && (activeFast || lastFast)
     ? <FastingTimer compact active={activeFast} last={lastFast} defaultHours={(activeFast ?? lastFast)?.target_hours ?? 16} />
     : null;
+  const weekStart = bankWeekStart(date, settings?.week_start ?? 0);
+  const weekEnd = shift(weekStart, 6);
+  const sum = (rows: NonNullable<typeof week>, k: "kcal" | "protein_g" | "carbs_g" | "fat_g") => rows.reduce((s, r) => s + Number(r[k] ?? 0), 0);
   const weekDays = Array.from({ length: 7 }, (_, i) => shift(weekStart, i)).map((d) => {
     const rows = (week ?? []).filter((r) => r.log_date === d);
-    return { date: d, kcal: rows.reduce((s, r) => s + Number(r.kcal ?? 0), 0), protein: rows.reduce((s, r) => s + Number(r.protein_g ?? 0), 0), count: rows.length };
+    return { date: d, kcal: sum(rows, "kcal"), protein: sum(rows, "protein_g"), carbs: sum(rows, "carbs_g"), fat: sum(rows, "fat_g"), count: rows.length };
   });
 
   // Tracking-Pause (N12) und Wochen-Kalorienkonto (N4)
@@ -130,8 +132,24 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   const showPause = !!pause && pause.until >= today;
   const weekDone = weekEnd < today;
   const bank = goals.kcal && !settings?.hide_calories && weekStart <= today
-    ? weekBank(goals.kcal, weekDays, weekDone ? shift(weekEnd, 1) : today, (d) => inPause(pause, d))
+    ? weekBank(goals.kcal, weekDays, weekDone ? shift(weekEnd, 1) : today, (d) => inPause(pause, d), {
+      boost: settings?.bank_boost ?? undefined, mode: (settings?.bank_mode ?? "even") as BankMode, trainingDays: settings?.training_weekdays ?? [],
+    })
     : null;
+  const proteinFixed = settings?.bank_protein_fixed ?? true;
+  // Makros für den heutigen Vorschlag (Protein fix, KH/Fett gleichen aus)
+  const todayMacros = bank?.perDay != null && !weekDone ? flexMacros(goals, bank.perDay, proteinFixed) : null;
+  // Wochenansicht im Tageskopf: Wochenziel − bisher = übrig (gezählte Tage, ohne Pause)
+  const countedDays = weekDays.filter((d) => !inPause(pause, d.date));
+  const weekView = bank ? {
+    goal: bank.budget, eaten: bank.eaten, daysLeft: bank.daysLeft, today: weekDone ? null : bank.perDay,
+    macros: { protein_g: countedDays.reduce((s, d) => s + d.protein, 0), carbs_g: countedDays.reduce((s, d) => s + d.carbs, 0), fat_g: countedDays.reduce((s, d) => s + d.fat, 0) },
+    macroGoals: {
+      protein_g: goals.protein_g != null ? goals.protein_g * countedDays.length : null,
+      carbs_g: goals.carbs_g != null ? goals.carbs_g * countedDays.length : null,
+      fat_g: goals.fat_g != null ? goals.fat_g * countedDays.length : null,
+    },
+  } : null;
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 pb-20 lg:pb-0">
@@ -173,8 +191,10 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
         favoriteIds={(favs ?? []).map((f) => f.food_id)}
         photos={photos}
         canChat={membership.kind !== "personal"}
+        week={weekView}
       />
-      {bank && goals.kcal && <WeekBankCard bank={bank} goal={goals.kcal} weekDone={weekDone} hasPause={weekDays.some((d) => inPause(pause, d.date))} />}
+      {bank && goals.kcal && <WeekBankCard bank={bank} goal={goals.kcal} weekDone={weekDone} hasPause={weekDays.some((d) => inPause(pause, d.date))}
+        dates={weekDays.map((d) => d.date)} today={today} todayMacros={todayMacros} boosted={(settings?.bank_boost ?? []).some((b) => b > 0)} />}
       {menuScan && menuScan.state !== "off" && menuScan.state !== "trial" && (
         <Link href="/kunde/ernaehrung/speisekarte" data-testid="menu-scan-link"
           className="flex min-h-11 items-center gap-3 rounded-xl border border-gold/40 bg-surface px-4 py-3 hover:border-gold">
