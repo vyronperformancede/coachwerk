@@ -78,6 +78,7 @@ export const deNavMenu = {
     habits: "Tägliche Gewohnheiten wie Wasser, Schritte oder Schlaf abhaken und Serien sammeln.",
     running: "Laufpläne, Pace, Bestzeiten und GPX-Import mit Karte.",
     activities: "Schritte und Alltagsaktivitäten wie Radfahren oder Schwimmen eintragen.",
+    everyday: "Schlaf-Coach, Atemübungen gegen Stress, Bewegungs-Snacks für lange Sitztage, Selbstversuche und die große Ansicht.",
     trainingCompass: "Muskel-Balance, Muskelkater-Karte, deine beste Trainingszeit, Reha-Modus bei Beschwerden, Mobility-Routinen und Rennen-Rechner.",
     insights: "Deine persönlichen Zusammenhänge, Plateau-Detektiv, Kleidungs-Ziel und Zeitkapsel an dein zukünftiges Ich.",
     recovery: "Erholungsampel aus Schlaf, Ruhepuls und HRV. An roten Tagen wird das Training leichter.",

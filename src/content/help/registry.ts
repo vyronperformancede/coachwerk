@@ -72,6 +72,8 @@ export const helpArticles = [
   { slug: "supplements", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/supplements"), appPaths: ["/kunde/ernaehrung/supplements"] },
   { slug: "messwerte", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt"), appPaths: ["/kunde/fortschritt"] },
   { slug: "ziel-prognose", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt?metric=weight", "#prognose") },
+  { slug: "alltag", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/alltag", "[data-testid=everyday-sleep]"), appPaths: ["/kunde/alltag"] },
+  { slug: "selbstversuch", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/alltag/selbstversuch", "[data-testid=experiment-list]"), appPaths: ["/kunde/alltag/selbstversuch"] },
   { slug: "einblicke", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/einblicke", "[data-testid=insight-patterns]"), appPaths: ["/kunde/einblicke"] },
   { slug: "fortschrittsfotos", area: "selbst-tracker", group: "self-progress" },
   { slug: "fortschritt-teilen", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt/teilen"), appPaths: ["/kunde/fortschritt/teilen"] },

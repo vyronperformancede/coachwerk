@@ -6,6 +6,7 @@ import { berlinDay, localizeNutrition, resetTodayBreakfast, seedNutrition, selfC
 import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
 import { seedInsights } from "../help/insights-demo.mjs";
 import { seedCompass } from "../help/compass-demo.mjs";
+import { seedEveryday } from "../help/everyday-demo.mjs";
 import { seedHabitPlans } from "../help/habit-plans-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
@@ -428,6 +429,14 @@ async function prepareCompass(locale) {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const me = await selfClient(sb, cfg.self.email);
   await seedCompass(sb, { org: me.organization_id, clientId: me.id, locale });
+}
+
+/** Alltag-Beispieldaten der Selbst-Trackerin neu anlegen (nur lokal). */
+async function prepareEveryday(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  await seedEveryday(sb, { org: me.organization_id, clientId: me.id, locale });
 }
 
 /** Offene Trainings der Kundin Lena löschen (nur lokal), damit die Startoptionen frisch beginnen. */
@@ -1157,6 +1166,16 @@ export const CLIPS = [
     { go: "/kunde/training/rekorde" }, { wait: 2600 },
     { go: "/kunde/training/mobility" }, { wait: 900 },
     { tap: true, target: '[data-testid="mobility-start-desk"]' }, { wait: 3200 },
+  ] },
+  { id: "self-everyday", feature: "everyday", as: "self", device: "mobile", start: "/kunde/alltag", prepare: prepareEveryday, steps: [
+    { wait: 1800 },
+    { scrollTo: '[data-testid="everyday-breathing"]', ms: 1200 }, { wait: 300 },
+    { tap: true, target: '[data-testid="breath-start"]' }, { wait: 4200 },
+    { scrollTo: '[data-testid="everyday-snacks"]', ms: 1200 }, { wait: 300 },
+    { tap: true, target: '[data-testid="snack-now"]' }, { wait: 2600 },
+    { scrollTo: '[data-testid="everyday-large"]', ms: 1200 }, { wait: 1200 },
+    { tap: true, nav: true, from: "/kunde/alltag", target: '[data-testid="experiment-link"]' }, { wait: 1500 },
+    { scrollTo: '[data-testid="experiment-list"]', ms: 1400 }, { wait: 2600 },
   ] },
   { id: "self-insights", feature: "insights", as: "self", device: "mobile", start: "/kunde", prepare: prepareInsights, steps: [
     { wait: 1200 },

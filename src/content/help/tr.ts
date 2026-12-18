@@ -288,6 +288,35 @@ export const helpTr: HelpTexts = {
         "„Kalorileri gizle“ ya da „Vücut ağırlığını gizle“ açıksa uygulama bunlarla ilgili içgörü göstermez.",
       ],
     },
+    "alltag": {
+      title: "Günlük yaşam: uyku koçu, nefes, hareket atıştırmalıkları ve büyük görünüm",
+      summary: "Kendi verilerinden günlük yaşam desteği: ipuçlarıyla uyku değerlendirmesi, rehberli nefes egzersizleri, kısa hareket molası hatırlatmaları ve daha yüksek kontrastlı büyük görünüm.",
+      steps: [
+        "Menüde „Sağlık“ altında „Günlük yaşam“ı aç.",
+        "Uyku koçu: Uygulama günlük form ve toparlanma ışığından son 14 gecene bakar. Ortalama, kalite ve dalgalanmayı görür, örneğin antrenman günlerinden sonra daha iyi uyuyorsan buna uygun ipuçları alırsın.",
+        "Strese karşı nefes: Kutu nefesi, uykuya dalma (4-7-8) veya hızlı sakinleşmeyi seç ve „Başlat“a dokun. Daire nefes alırken büyür, verirken küçülür.",
+        "Hareket atıştırmalıkları: „Şimdi bir hareket“ ile hemen 2 egzersizle 2 dakikalık hareket başlar. „Hatırlatmalar açık“ altında saat aralığını, sıklığı (45 ile 120 dakika) ve istersen yalnızca pazartesi-cuma seçeneğini ayarla.",
+        "Büyük görünüm: Anahtar tüm uygulamada yazıları ve düğmeleri büyütür, ikincil metinlerin kontrastını artırır. Ayar bu cihaz için geçerlidir.",
+      ],
+      tips: [
+        "Hatırlatma bildirim olarak gelir, push izni verdiysen telefonda push olarak da gelir.",
+        "Genel bilgilerdir, tıbbi tavsiye değildir. Uyku sorunların sürerse doktoruna danış.",
+      ],
+    },
+    "selbstversuch": {
+      title: "Kendi deneyin: Bir değişiklik gerçekten işe yarıyor mu?",
+      summary: "Bir değişikliği 7 ile 28 gün dene. Uygulama deney günlerini öncesindeki aynı sayıda günle karşılaştırır.",
+      steps: [
+        "„Günlük yaşam“ı aç ve „Deneylerine git“e dokun.",
+        "Neyi denediğini (ör. „Daha erken yatmak“) ve isteğe bağlı olarak tam olarak neyi değiştirdiğini yaz.",
+        "Neyle ölçeceğini seç: ruh hâli, enerji, uyku kalitesi, uyku süresi, kalori, protein, antrenman hacmi, su veya kilo. Ardından başlangıç tarihi ve süre (7, 14, 21 veya 28 gün).",
+        "Her zamanki gibi kayıt gir. Kart „Önce“ ve „Deney sırasında“ değerlerini ortalama ve değer sayısıyla gösterir, sonunda da bir şeyin belirgin şekilde iyileşip iyileşmediğini.",
+      ],
+      tips: [
+        "Karşılaştırma için uygulamanın önce en az 4 ve deney sırasında en az 4 değere ihtiyacı var.",
+        "Aynı anda yalnızca bir şeyi değiştir. Kendi deneyin bir bağlantı gösterir, kanıt değil.",
+      ],
+    },
     "erholungsampel": {
       title: "Giyilebilir cihaz verilerinden toparlanma lambası",
       summary: "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür. Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar.",

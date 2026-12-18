@@ -14,6 +14,13 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Alltag: Schlaf-Coach, Atmen, Bewegungs-Snacks und Selbstversuch", items: [
+    "Schlaf-Coach: Auswertung deiner letzten 14 Nächte mit passenden Tipps, zum Beispiel ob du nach Trainingstagen besser schläfst.",
+    "Atmen gegen Stress: drei geführte Übungen mit Atemkreis.",
+    "Bewegungs-Snacks: 2 Minuten Bewegung zwischendurch, mit Erinnerung im Takt deiner Wahl.",
+    "Selbstversuch: eine Änderung 7 bis 28 Tage testen und mit den Tagen davor vergleichen.",
+    "Große Ansicht: größere Schrift und Knöpfe und mehr Kontrast in der ganzen App.",
+  ] },
   { date: "2026-12-18", title: "Trainings-Kompass und Tagesform-Autopilot", items: [
     "Tagesform-Autopilot: Nach dem ersten Satz vergleicht die App mit dem letzten Mal und passt auf Wunsch die restlichen Gewichte an.",
     "Muskel-Balance: Welche Muskelgruppen in den letzten 4 Wochen zu kurz kamen, mit passenden Übungen zum Ausgleich.",
@@ -302,6 +309,13 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Everyday: sleep coach, breathing, movement snacks and self-experiment", items: [
+    "Sleep coach: review of your last 14 nights with matching tips, for example whether you sleep better after training days.",
+    "Breathing against stress: three guided exercises with a breathing circle.",
+    "Movement snacks: 2 minutes of movement in between, with reminders at the interval you choose.",
+    "Self-experiment: test a change for 7 to 28 days and compare it with the days before.",
+    "Large view: bigger text and buttons and more contrast across the whole app.",
+  ] },
   { date: "2026-12-18", title: "Training compass and daily form autopilot", items: [
     "Daily form autopilot: after the first set the app compares with last time and, if you want, adjusts the remaining weights.",
     "Muscle balance: which muscle groups fell short over the last 4 weeks, with matching exercises to even it out.",
@@ -590,6 +604,13 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Günlük yaşam: uyku koçu, nefes, hareket atıştırmalıkları ve kendi deneyin", items: [
+    "Uyku koçu: Son 14 gecenin uygun ipuçlarıyla değerlendirmesi, örneğin antrenman günlerinden sonra daha iyi uyuyup uyumadığın.",
+    "Strese karşı nefes: Nefes dairesiyle üç rehberli egzersiz.",
+    "Hareket atıştırmalıkları: Seçtiğin sıklıkta hatırlatmayla arada 2 dakika hareket.",
+    "Kendi deneyin: Bir değişikliği 7 ile 28 gün test et ve önceki günlerle karşılaştır.",
+    "Büyük görünüm: Tüm uygulamada daha büyük yazı ve düğmeler, daha fazla kontrast.",
+  ] },
   { date: "2026-12-18", title: "Antrenman pusulası ve günlük form otopilotu", items: [
     "Günlük form otopilotu: İlk setten sonra uygulama geçen seferle karşılaştırır ve istersen kalan ağırlıkları uyarlar.",
     "Kas dengesi: Son 4 haftada hangi kas gruplarının eksik kaldığı ve dengelemek için uygun egzersizler.",

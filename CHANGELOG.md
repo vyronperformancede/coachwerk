@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Alltag: Schlaf-Coach, Atmen, Bewegungs-Snacks, Selbstversuch, große Ansicht (2026-12-18)
+
+### Neu
+- `/kunde/alltag` (Kunden und Selbst-Tracker, Menügruppe Gesundheit): Schlaf-Coach aus Tagesform und Erholung (14 Nächte, regelbasierte Tipps), Atemübungen (Box, 4-7-8, Doppel-Einatmen), Bewegungs-Snacks (8 Übungen, Erinnerung per Job-Schritt `moveSnacks`, Einstellungen in `move_snack_settings`), große Ansicht (Cookie `cw_size`, `data-size="large"`)
+- `/kunde/alltag/selbstversuch` (M1): Selbstversuch 7–28 Tage mit Vorher-/Versuch-Vergleich, 9 Messgrößen; Logik in `src/lib/everyday/everyday.ts`
+- Migration `20261218001000_everyday.sql` (`move_snack_settings`, `self_experiments` max. 20), RLS-Tests `tests/rls/everyday.test.ts`, Unit-Tests `src/lib/everyday/everyday.test.ts`, Hilfe-Artikel `alltag` und `selbstversuch`
+
 ## [Unreleased] – Trainings-Kompass, Tagesform-Autopilot, Mobility, Rennen-Rechner (2026-12-18)
 
 ### Neu

@@ -288,6 +288,35 @@ export const helpEn: HelpTexts = {
         "If “Hide calories” or “Hide body weight” is on, the app shows no insights on those.",
       ],
     },
+    "alltag": {
+      title: "Everyday: sleep coach, breathing, movement snacks and large view",
+      summary: "Help for everyday life from your own data: sleep review with tips, guided breathing, reminders for short movement breaks and a large view with more contrast.",
+      steps: [
+        "Open \"Everyday\" under \"Health\" in the menu.",
+        "Sleep coach: the app reviews your last 14 nights from daily check and recovery light. You see average, quality and variation and get matching tips, for example if you sleep better after training days.",
+        "Breathing against stress: pick box breathing, falling asleep (4-7-8) or calm down fast and tap \"Start\". The circle grows as you breathe in and shrinks as you breathe out.",
+        "Movement snacks: \"Snack now\" starts 2 minutes of movement with 2 exercises right away. Under \"Reminders on\" set the time window, the interval (45 to 120 minutes) and, if you like, Monday to Friday only.",
+        "Large view: the switch makes text and buttons bigger across the whole app and secondary text higher in contrast. The setting applies to this device.",
+      ],
+      tips: [
+        "The reminder arrives as a notification, and as a push on your phone if you allowed push.",
+        "General guidance, not medical advice. If sleep problems persist, talk to your doctor.",
+      ],
+    },
+    "selbstversuch": {
+      title: "Self-experiment: does a change really help?",
+      summary: "Try a change for 7 to 28 days. The app compares the experiment days with the same number of days before.",
+      steps: [
+        "Open \"Everyday\" and tap \"To your self-experiments\".",
+        "Enter what you are trying (e.g. \"Earlier to bed\") and, optionally, what exactly you change.",
+        "Choose how you measure it: mood, energy, sleep quality, sleep duration, calories, protein, training volume, water or weight. Then start date and duration (7, 14, 21 or 28 days).",
+        "Log as usual. The card shows \"Before\" and \"During\" with average and number of values, and at the end whether something clearly improved or got worse.",
+      ],
+      tips: [
+        "For a comparison the app needs at least 4 values before and 4 during the experiment.",
+        "Change only one thing at a time. A self-experiment shows a link, not proof.",
+      ],
+    },
     "erholungsampel": {
       title: "Recovery light from wearable data",
       summary: "Sleep, resting heart rate and HRV turn into a traffic light every morning. On red days your workout starts lighter automatically.",

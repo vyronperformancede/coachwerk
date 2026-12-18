@@ -5469,6 +5469,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"move_snack_settings": {
+                  Row: {
+                    "client_id": string,"created_at": string,"enabled": boolean,"every_min": number,"from_hour": number,"organization_id": string,"to_hour": number,"updated_at": string,"weekdays_only": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"enabled"?: boolean,"every_min"?: number,"from_hour"?: number,"organization_id": string,"to_hour"?: number,"updated_at"?: string,"weekdays_only"?: boolean
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"enabled"?: boolean,"every_min"?: number,"from_hour"?: number,"organization_id"?: string,"to_hour"?: number,"updated_at"?: string,"weekdays_only"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "move_snack_settings_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "move_snack_settings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"self_experiments": {
+                  Row: {
+                    "change_text": string | null,"client_id": string,"created_at": string,"days": number,"id": string,"metric": string,"organization_id": string,"start_date": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "change_text"?: string | null,"client_id": string,"created_at"?: string,"days": number,"id": string,"metric": string,"organization_id": string,"start_date": string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "change_text"?: string | null,"client_id"?: string,"created_at"?: string,"days"?: number,"id"?: string,"metric"?: string,"organization_id"?: string,"start_date"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "self_experiments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "self_experiments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"time_capsules": {
                   Row: {
                     "client_id": string,"created_at": string,"id": string,"message": string,"open_on": string,"opened_at": string | null,"organization_id": string,"snapshot": NonNullable<Json>

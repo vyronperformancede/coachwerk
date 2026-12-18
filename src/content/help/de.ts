@@ -292,6 +292,35 @@ export const helpDe: HelpTexts = {
         "Ist „Kalorien ausblenden“ oder „Körpergewicht ausblenden“ an, zeigt die App keine Einblicke dazu.",
       ],
     },
+    "alltag": {
+      title: "Alltag: Schlaf-Coach, Atmen, Bewegungs-Snacks und große Ansicht",
+      summary: "Hilfe für den Alltag aus deinen eigenen Daten: Schlafauswertung mit Tipps, geführte Atemübungen, Erinnerungen an kurze Bewegungspausen und eine große Ansicht mit mehr Kontrast.",
+      steps: [
+        "Öffne im Menü unter „Gesundheit“ den Punkt „Alltag“.",
+        "Schlaf-Coach: Die App wertet deine letzten 14 Nächte aus Tagesform und Erholungsampel aus. Du siehst Durchschnitt, Qualität und Schwankung und bekommst passende Tipps, zum Beispiel wenn du nach Trainingstagen besser schläfst.",
+        "Atmen gegen Stress: Wähle Box-Atmung, Einschlafen (4-7-8) oder Schnell runterkommen und tippe auf „Starten“. Der Kreis wird beim Einatmen größer und beim Ausatmen kleiner.",
+        "Bewegungs-Snacks: Mit „Jetzt einen Snack“ startest du sofort 2 Minuten Bewegung mit 2 Übungen. Unter „Erinnerungen an“ legst du Uhrzeit von/bis, den Takt (45 bis 120 Minuten) und auf Wunsch nur Montag bis Freitag fest.",
+        "Große Ansicht: Mit dem Schalter werden Schrift und Knöpfe in der ganzen App größer und Nebentexte kontrastreicher. Die Einstellung gilt auf diesem Gerät.",
+      ],
+      tips: [
+        "Die Erinnerung kommt als Benachrichtigung, auf dem Handy als Push, wenn du Push erlaubt hast.",
+        "Allgemeine Hinweise, kein medizinischer Rat. Bei anhaltenden Schlafproblemen sprich mit deiner Ärztin oder deinem Arzt.",
+      ],
+    },
+    "selbstversuch": {
+      title: "Selbstversuch: Was bringt eine Änderung wirklich?",
+      summary: "Probier eine Änderung für 7 bis 28 Tage aus. Die App vergleicht die Versuchstage mit gleich vielen Tagen davor.",
+      steps: [
+        "Öffne „Alltag“ und tippe auf „Zu deinen Selbstversuchen“.",
+        "Gib ein, was du probierst (z. B. „Früher ins Bett“), und optional, was genau du änderst.",
+        "Wähle, woran du es misst: Stimmung, Energie, Schlafqualität, Schlafdauer, Kalorien, Protein, Trainingsvolumen, Wasser oder Gewicht. Dazu Startdatum und Dauer (7, 14, 21 oder 28 Tage).",
+        "Trag wie gewohnt ein. Die Karte zeigt „Vorher“ und „Im Versuch“ mit Durchschnitt und Anzahl der Werte, und am Ende, ob sich etwas deutlich verbessert oder verschlechtert hat.",
+      ],
+      tips: [
+        "Für einen Vergleich braucht die App mindestens 4 Werte vorher und 4 im Versuch.",
+        "Ändere am besten nur eine Sache gleichzeitig. Ein Selbstversuch zeigt einen Zusammenhang, keinen Beweis.",
+      ],
+    },
     "erholungsampel": {
       title: "Erholungsampel aus Wearable-Daten",
       summary: "Schlaf, Ruhepuls und HRV ergeben jeden Morgen eine Ampel. An roten Tagen startet dein Training automatisch leichter.",
