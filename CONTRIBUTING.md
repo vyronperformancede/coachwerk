@@ -19,6 +19,13 @@ Alles in Deutsch (Quelle), Englisch und Türkisch.
 7. **Funktionsvideo** (`scripts/videos/README.md`): kurzer, stummer Clip im bestehenden Stil –
    16:9 für die Startseite (`public/videos/funktionen/`) und 9:16-Reels in de/en/tr für Instagram.
    Nur lokal mit fiktiven Daten aufnehmen, nie gegen Produktion.
-8. `IMPLEMENTATION_STATUS.md` ehrlich aktualisieren.
+8. **Beim Livegang sofort** (nicht erst später):
+   - Funktionsseite `/funktionen` und Funktionsvideos auf der Website (`src/content/feature-videos.ts`) auf Stand bringen;
+     die Reels müssen im Abspann `a-i-1.de` zeigen.
+   - Funktionsliste je Nutzergruppe (Coach, Klient, Selbst-Tracker) ergänzen.
+   - Deutsches Instagram-Reel mit der abgestimmten Hip-Hop-/Action-Musik (per Code erzeugt, lizenzfrei) und eigenem
+     Titelbild erzeugen und direkt in Metricool (Marke A-I-1) einplanen. Werkzeuge liegen in den Projektdateien unter
+     `instagram/funktions-reels/quellcode/` (Ablauf in der Projekt-Notiz „Go-live routine“).
+9. `IMPLEMENTATION_STATUS.md` ehrlich aktualisieren.
 
 Funktionen hinter einem ausgeschalteten Schalter (z. B. Google-/Apple-Anmeldung) erst bewerben, wenn sie live sind.
