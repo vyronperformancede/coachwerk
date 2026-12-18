@@ -203,6 +203,23 @@ export const helpTr: HelpTexts = {
         "Karşılaştırma yalnızca kendi tamamlanmış antrenmanlarını kullanır. O dönemde bu egzersizle antrenman yoksa sütun boş kalır.",
       ],
     },
+    "ernaehrung-wochenkonto-augenmass-pause": {
+      title: "Haftalık kalori hesabı, göz kararı antrenmanı ve takip arası",
+      summary: "Günleri hafta boyunca dengele, kalori hissini geliştir ve öylece bırakmak yerine net bir kuralla ara planla.",
+      steps: [
+        "Haftalık kalori hesabı: günlüğünün altında haftalık bütçeni (günlük hedef × 7) ve bakiyeni görürsün. Kaydı olan her tamamlanmış gün sayılır: tasarruf edilen kaloriler yeşil, fazlası turuncu görünür.",
+        "Altında, haftanın tutması için kalan günlerde ne kadar yiyebileceğin yazar. Öneri günlük hedefinin %80 ile %125'i arasında kalır.",
+        "Göz kararı antrenmanı: “Göz kararı antrenmanı” kartında modu aç. Bir sonraki girişte kaloriler gizlenir. Tahminini gir ve “Göster”e dokun, ne kadar saptığını görürsün.",
+        "Kart kaç tahmin yaptığını, ortalama ne kadar saptığını ve 20 tahminden sonra gelişip gelişmediğini gösterir.",
+        "Takip arası: “Takip arası”nı aç, başlangıç ve bitişi (en fazla 6 hafta) ve kuralını seç: kiloyu koru, sadece tartıl ya da tam ara. “Ara planla”ya dokun.",
+        "Ara sırasında kuralın günlüğün üstünde görünür. Ara günleri haftalık hesaba katılmaz. “Arayı bitir” ile hemen normale dönersin.",
+      ],
+      tips: [
+        "Göz kararı modu ve tahminlerin bu cihazda saklanır.",
+        "Koçun planlanan arayı beslenme hedeflerinde görür, böylece haberi olur.",
+        "Ayarlarda “Kalorileri gizle” açıksa haftalık hesap ve göz kararı antrenmanı olmaz.",
+      ],
+    },
     "erholungsampel": {
       title: "Giyilebilir cihaz verilerinden toparlanma lambası",
       summary: "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür. Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar.",

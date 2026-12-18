@@ -29,6 +29,8 @@ import { applyCycleKcal } from "@/lib/cycle/phase";
 import { loadOwnCycleSync } from "@/server/cycle-sync";
 import { menuScanStatus } from "@/server/menu-scan";
 import { fridgeRecipeStatus } from "@/server/fridge-recipe";
+import { inPause, parsePause, weekBank } from "@/lib/nutrition/smart";
+import { EyeballCard, PauseCard, WeekBankCard } from "./smart-cards";
 
 export const generateMetadata = () => pageMetadata("nutrition");
 
@@ -53,7 +55,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   const yesterday = shift(date, -1);
 
   const [{ data: settings }, { data: assignment }, { data: logs }, { data: water }, { data: feedback }, { data: saved }, { data: favs }, { data: week }, { data: yest }, { data: photoRows }] = await Promise.all([
-    supabase.from("client_nutrition_settings").select(`hide_calories, ${GOAL_COLS}`).eq("client_id", clientId).maybeSingle(),
+    supabase.from("client_nutrition_settings").select(`hide_calories, pause_from, pause_until, pause_mode, ${GOAL_COLS}`).eq("client_id", clientId).maybeSingle(),
     supabase.from("nutrition_assignments").select("plan_id, nutrition_plans(name)").eq("client_id", clientId).in("status", ["active", "scheduled"])
       .lte("start_date", date).or(`end_date.is.null,end_date.gte.${date}`).order("start_date", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("nutrition_logs").select("id, slot, name, amount, unit, kcal, protein_g, carbs_g, fat_g, fiber_g, food_id, recipe_id, portion_label").eq("client_id", clientId).eq("log_date", date).order("created_at"),
@@ -123,6 +125,14 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
     return { date: d, kcal: rows.reduce((s, r) => s + Number(r.kcal ?? 0), 0), protein: rows.reduce((s, r) => s + Number(r.protein_g ?? 0), 0), count: rows.length };
   });
 
+  // Tracking-Pause (N12) und Wochen-Kalorienkonto (N4)
+  const pause = parsePause(settings);
+  const showPause = !!pause && pause.until >= today;
+  const weekDone = weekEnd < today;
+  const bank = goals.kcal && !settings?.hide_calories && weekStart <= today
+    ? weekBank(goals.kcal, weekDays, weekDone ? shift(weekEnd, 1) : today, (d) => inPause(pause, d))
+    : null;
+
   return (
     <div className="mx-auto max-w-2xl space-y-4 pb-20 lg:pb-0">
       <div className="flex items-center justify-between gap-2">
@@ -137,6 +147,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
       </div>
       <WeekStrip date={date} today={today} weekStart={weekStart} filled={weekDays.filter((d) => d.count > 0).map((d) => d.date)} />
       {date > today && <Alert tone="info" data-testid="future-day">{t("diary3.futureDay")}</Alert>}
+      {showPause && <PauseCard pause={pause} today={today} date={date} />}
       {dayType && (
         <div data-testid="day-type">
           <Badge tone={dayType === "training" ? "gold" : "neutral"}>
@@ -163,6 +174,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
         photos={photos}
         canChat={membership.kind !== "personal"}
       />
+      {bank && goals.kcal && <WeekBankCard bank={bank} goal={goals.kcal} weekDone={weekDone} hasPause={weekDays.some((d) => inPause(pause, d.date))} />}
       {menuScan && menuScan.state !== "off" && menuScan.state !== "trial" && (
         <Link href="/kunde/ernaehrung/speisekarte" data-testid="menu-scan-link"
           className="flex min-h-11 items-center gap-3 rounded-xl border border-gold/40 bg-surface px-4 py-3 hover:border-gold">
@@ -197,6 +209,8 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
         </div>
       )}
       {fastingCard}
+      {!settings?.hide_calories && <EyeballCard />}
+      {!showPause && <PauseCard pause={null} today={today} date={date} />}
       {supplements.hasAny && <SupplementChecklist compact date={date} due={supplements.due} taken={supplements.taken} />}
       {microList.length > 0 && <MicroTable items={microList} title={t("nutritionExt.micros.today")} />}
       <p className="text-xs text-fg-3">{t("nutrition.disclaimer")} {t("nutrition.offAttribution")}</p>

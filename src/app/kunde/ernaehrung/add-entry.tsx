@@ -18,6 +18,8 @@ import type { OffFood } from "@/lib/nutrition/open-food-facts";
 import { createBarcodeReader, pickProductCode } from "@/lib/barcode/detector";
 import { createOwnFoodAction, loadLogItemAction, loadQuickListsAction, lookupBarcodeAction, resolveBaseFoodClientAction, searchClientItemsAction, searchOffClientAction, type QuickItem } from "./actions";
 import type { DiaryLog } from "./diary";
+import { addEyeballEntry, useEyeballMode } from "./smart-cards";
+import { eyeballError } from "@/lib/nutrition/smart";
 
 type View = "list" | "portion" | "scan" | "own" | "quick";
 type Tab = "all" | "recent" | "favorites" | "own" | "meals";
@@ -338,6 +340,18 @@ function PortionView({ item, choice, setChoice, mealSlot, setMealSlot, hideCalor
   const source = item.kind === "recipe" ? t("diary2.sourceRecipe") : item.source === "bls" ? t("diary2.sourceBls") : item.source === "open_food_facts" ? t("diary2.sourceOff") : t("diary2.sourceOwn");
   const after = kcalLeft !== null && n?.kcal != null ? Math.round(kcalLeft - n.kcal) : null;
   const macroKcal = n ? [(n.protein_g ?? 0) * 4, (n.carbs_g ?? 0) * 4, (n.fat_g ?? 0) * 9] : [0, 0, 0];
+  // Augenmaß-Training (N10): Kalorien erst nach der eigenen Schätzung zeigen
+  const [eyeball] = useEyeballMode();
+  const [guess, setGuess] = useState("");
+  const [shown, setShown] = useState<{ guess: number; actual: number } | null>(null);
+  const hideKcal = eyeball && !hideCalories && !shown && n?.kcal != null;
+  const reveal = () => {
+    const g = num(guess);
+    if (!n?.kcal || !(g > 0)) return;
+    const e = { at: new Date().toISOString(), guess: Math.round(g), actual: Math.round(n.kcal) };
+    setShown(e);
+    addEyeballEntry(e);
+  };
   const sum = macroKcal.reduce((a, b) => a + b, 0);
 
   return (
@@ -409,12 +423,29 @@ function PortionView({ item, choice, setChoice, mealSlot, setMealSlot, hideCalor
             })}
           </svg>
           <dl className="min-w-0 flex-1 space-y-0.5 text-sm" data-testid="portion-nutrients">
-            {!hideCalories && <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.kcal")}</dt><dd className="font-semibold tabular-nums">{n.kcal ?? t("nutrition.unknown")} kcal</dd></div>}
+            {hideKcal ? (
+              <div className="space-y-1.5 pb-1" data-testid="eyeball-guess">
+                <dt className="text-xs text-gold">{t("smart.nutrition.eyeball.hidden")}</dt>
+                <dd className="flex gap-2">
+                  <input inputMode="numeric" aria-label={t("smart.nutrition.eyeball.guess")} placeholder="kcal" value={guess}
+                    onChange={(e) => setGuess(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); reveal(); } }}
+                    className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-bg px-3 tabular-nums outline-none focus:border-gold" />
+                  <Button type="button" size="sm" variant="secondary" className="h-11" disabled={!(num(guess) > 0)} onClick={reveal}>{t("smart.nutrition.eyeball.reveal")}</Button>
+                </dd>
+              </div>
+            ) : !hideCalories && <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.kcal")}</dt><dd className="font-semibold tabular-nums">{n.kcal ?? t("nutrition.unknown")} kcal</dd></div>}
+            {shown && (() => {
+              const pct = Math.round(eyeballError(shown));
+              const diff = shown.guess - shown.actual;
+              return <dd className="pb-1 text-xs text-gold" data-testid="eyeball-result">{pct <= 10
+                ? t("smart.nutrition.eyeball.hit", { actual: shown.actual, pct })
+                : t("smart.nutrition.eyeball.result", { actual: shown.actual, pct, diff: `${diff > 0 ? "+" : "−"}${Math.abs(diff)} kcal` })}</dd>;
+            })()}
             <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.protein")}</dt><dd className="tabular-nums">{n.protein_g ?? "?"} g</dd></div>
             <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.carbs")}</dt><dd className="tabular-nums">{n.carbs_g ?? "?"} g</dd></div>
             <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.fat")}</dt><dd className="tabular-nums">{n.fat_g ?? "?"} g</dd></div>
             {n.fiber_g != null && <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.fiber")}</dt><dd className="tabular-nums">{n.fiber_g} g</dd></div>}
-            {!hideCalories && after !== null && <dd className="pt-1 text-xs text-fg-3">{after >= 0 ? t("diary2.leftAfter", { kcal: after }) : t("diary2.overAfter", { kcal: -after })}</dd>}
+            {!hideCalories && !hideKcal && after !== null && <dd className="pt-1 text-xs text-fg-3">{after >= 0 ? t("diary2.leftAfter", { kcal: after }) : t("diary2.overAfter", { kcal: -after })}</dd>}
           </dl>
         </div>
       )}
@@ -423,7 +454,7 @@ function PortionView({ item, choice, setChoice, mealSlot, setMealSlot, hideCalor
         <details className="text-sm">
           <summary className="cursor-pointer text-fg-3">{t("diary2.per100", { unit: item.unit })}</summary>
           <dl className="mt-2 space-y-0.5">
-            {!hideCalories && <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.kcal")}</dt><dd className="tabular-nums">{item.per100.kcal ?? "?"}</dd></div>}
+            {!hideCalories && !hideKcal && <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.kcal")}</dt><dd className="tabular-nums">{item.per100.kcal ?? "?"}</dd></div>}
             <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.protein")}</dt><dd className="tabular-nums">{item.per100.protein_g ?? "?"} g</dd></div>
             <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.carbs")}</dt><dd className="tabular-nums">{item.per100.carbs_g ?? "?"} g</dd></div>
             <div className="flex justify-between"><dt className="text-fg-3">{t("nutrition.fat")}</dt><dd className="tabular-nums">{item.per100.fat_g ?? "?"} g</dd></div>

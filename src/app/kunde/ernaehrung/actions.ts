@@ -14,6 +14,7 @@ import { nutrientsFor } from "@/lib/nutrition/calc";
 import { rateLimit } from "@/lib/rate-limit";
 import { foodFormSchema, logEntrySchema, MEAL_SLOTS } from "@/lib/validation/nutrition";
 import type { ActionState } from "@/lib/action-state";
+import { PAUSE_MAX_DAYS, PAUSE_MODES, pauseDays } from "@/lib/nutrition/smart";
 
 const uuid = z.string().uuid();
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -346,5 +347,31 @@ export async function copyDayMealAction(fromDate: string, toDate: string, fromSl
   const { error } = await supabase.from("nutrition_logs").insert(rows.map((r) => ({
     ...r, id: crypto.randomUUID(), organization_id: membership.organizationId, client_id: clientId, log_date: p.data.toDate, slot: p.data.toSlot,
   })));
+  return error ? { ok: false, error: "errors.generic" } : done();
+}
+
+const pauseSchema = z.object({
+  from: isoDate, until: isoDate, mode: z.enum(PAUSE_MODES),
+}).refine((p) => p.until >= p.from && pauseDays(p.from, p.until) <= PAUSE_MAX_DAYS);
+
+/** Tracking-Pause mit Plan setzen (z. B. Urlaub) – höchstens 6 Wochen. */
+export async function saveTrackingPauseAction(payload: unknown): Promise<Result> {
+  const { membership, clientId } = await requireClient();
+  const parsed = pauseSchema.safeParse(payload);
+  if (!parsed.success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("client_nutrition_settings").upsert({
+    client_id: clientId, organization_id: membership.organizationId,
+    pause_from: parsed.data.from, pause_until: parsed.data.until, pause_mode: parsed.data.mode, updated_at: new Date().toISOString(),
+  });
+  return error ? { ok: false, error: "errors.generic" } : done();
+}
+
+/** Tracking-Pause beenden bzw. löschen. */
+export async function endTrackingPauseAction(): Promise<Result> {
+  const { clientId } = await requireClient();
+  const supabase = await createClient();
+  const { error } = await supabase.from("client_nutrition_settings")
+    .update({ pause_from: null, pause_until: null, pause_mode: null, updated_at: new Date().toISOString() }).eq("client_id", clientId);
   return error ? { ok: false, error: "errors.generic" } : done();
 }

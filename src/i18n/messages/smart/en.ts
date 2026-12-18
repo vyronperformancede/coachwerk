@@ -1,6 +1,56 @@
 import type { deSmart } from "./de";
 
 export const enSmart: typeof deSmart = {
+  nutrition: {
+    bank: {
+      title: "Weekly calorie account",
+      lead: "Your daily goal × 7 is your weekly budget. What you save or eat extra on one day evens out over the week.",
+      budget: "Weekly budget {kcal} kcal",
+      plus: "+{kcal} kcal saved",
+      minus: "{kcal} kcal over the goal",
+      zero: "Right on plan",
+      perDay: "For the remaining {n} days: {kcal} kcal each",
+      perDayOne: "For today: {kcal} kcal",
+      capped: "Limited to 80–125% of your daily goal so no day gets extreme.",
+      missing: "{n} days without entries don't count.",
+      done: "Week completed.",
+      paused: "Break days don't count.",
+    },
+    pause: {
+      title: "Tracking break",
+      lead: "Holiday, festive days or a stressful week? Plan a break with a clear rule instead of just stopping. Break days don't count for the weekly account.",
+      from: "From",
+      until: "Until",
+      mode: "Your rule for the break",
+      modes: {
+        maintain: { title: "Maintain weight", text: "Eat intuitively, keep an eye on portions, no counting." },
+        weigh: { title: "Weigh only", text: "Weigh yourself 1–2× a week, log nothing else." },
+        free: { title: "Full break", text: "Track nothing at all, just enjoy." },
+      },
+      start: "Plan break",
+      active: "Tracking break until {date}",
+      planned: "Tracking break planned: {from} to {until}",
+      end: "End break",
+      remove: "Delete break",
+      maxDays: "6 weeks at most.",
+      welcome: "Afterwards you simply carry on: log again from day one and the weekly account starts fresh.",
+      coach: "Tracking break: {from} to {until} · Rule: {mode}",
+    },
+    eyeball: {
+      title: "Eyeball training",
+      lead: "Estimate the calories before you see them. This trains your feel for portions, for restaurants, holidays and days without the app.",
+      toggle: "Eyeball mode",
+      guess: "Your estimate (kcal)",
+      reveal: "Reveal",
+      hidden: "Calories hidden, estimate first",
+      result: "{actual} kcal, you were {pct}% off ({diff}).",
+      hit: "Spot on! {actual} kcal, only {pct}% off.",
+      stats: "Estimates: {count} · {pct}% off on average · hits (10% off at most): {hits}",
+      trend: "At first {early}% off, lately {recent}%.",
+      empty: "No estimates yet. Turn the mode on and estimate with your next entry.",
+      reset: "Clear history",
+    },
+  },
   training: {
     moreOptions: "More start options",
     short: {

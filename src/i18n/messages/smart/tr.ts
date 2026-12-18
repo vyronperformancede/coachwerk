@@ -1,6 +1,56 @@
 import type { deSmart } from "./de";
 
 export const trSmart: typeof deSmart = {
+  nutrition: {
+    bank: {
+      title: "Haftalık kalori hesabı",
+      lead: "Günlük hedefin × 7 haftalık bütçendir. Bir gün tasarruf ettiğin ya da fazla yediğin hafta içinde dengelenir.",
+      budget: "Haftalık bütçe {kcal} kcal",
+      plus: "+{kcal} kcal tasarruf",
+      minus: "Hedefin {kcal} kcal üstünde",
+      zero: "Tam planda",
+      perDay: "Kalan {n} gün için: her biri {kcal} kcal",
+      perDayOne: "Bugün için: {kcal} kcal",
+      capped: "Hiçbir gün aşırıya kaçmasın diye günlük hedefinin %80–125'i ile sınırlı.",
+      missing: "Kaydı olmayan {n} gün hesaba katılmaz.",
+      done: "Hafta tamamlandı.",
+      paused: "Ara günleri hesaba katılmaz.",
+    },
+    pause: {
+      title: "Takip arası",
+      lead: "Tatil, bayram ya da yoğun bir hafta mı? Öylece bırakmak yerine net bir kuralla ara planla. Ara günleri haftalık hesaba katılmaz.",
+      from: "Başlangıç",
+      until: "Bitiş",
+      mode: "Ara için kuralın",
+      modes: {
+        maintain: { title: "Kiloyu koru", text: "Sezgisel ye, porsiyonlara dikkat et, sayma." },
+        weigh: { title: "Sadece tartıl", text: "Haftada 1–2 kez tartıl, başka bir şey girme." },
+        free: { title: "Tam ara", text: "Hiçbir şey takip etme, sadece keyfini çıkar." },
+      },
+      start: "Ara planla",
+      active: "Takip arası {date} tarihine kadar",
+      planned: "Takip arası planlandı: {from} – {until}",
+      end: "Arayı bitir",
+      remove: "Arayı sil",
+      maxDays: "En fazla 6 hafta.",
+      welcome: "Sonrasında kaldığın yerden devam et: ilk günden itibaren tekrar gir, haftalık hesap yeniden başlar.",
+      coach: "Takip arası: {from} – {until} · Kural: {mode}",
+    },
+    eyeball: {
+      title: "Göz kararı antrenmanı",
+      lead: "Kalorileri görmeden önce tahmin et. Böylece restoran, tatil ve uygulamasız günler için porsiyon hissini geliştirirsin.",
+      toggle: "Göz kararı modu",
+      guess: "Tahminin (kcal)",
+      reveal: "Göster",
+      hidden: "Kaloriler gizli, önce tahmin et",
+      result: "{actual} kcal, %{pct} saptın ({diff}).",
+      hit: "Tam isabet! {actual} kcal, sadece %{pct} sapma.",
+      stats: "Tahmin: {count} · ortalama %{pct} sapma · isabet (en fazla %10 sapma): {hits}",
+      trend: "Başta %{early} sapma, son zamanlarda %{recent}.",
+      empty: "Henüz tahmin yok. Modu aç ve bir sonraki girişte tahmin et.",
+      reset: "Geçmişi sil",
+    },
+  },
   training: {
     moreOptions: "Diğer başlatma seçenekleri",
     short: {

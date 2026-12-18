@@ -386,6 +386,14 @@ async function resetNutrition(locale) {
   await localizeNutrition(sb, me.id, locale);
 }
 
+/** Tracking-Pause von Jana entfernen (nur lokal), damit das Formular gezeigt wird. */
+async function clearPause() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  await sb.from("client_nutrition_settings").update({ pause_from: null, pause_until: null, pause_mode: null }).eq("client_id", me.id);
+}
+
 /** Offene Trainings der Kundin Lena löschen (nur lokal), damit die Startoptionen frisch beginnen. */
 async function clearOpenSessions() {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
@@ -1068,6 +1076,26 @@ export const CLIPS = [
       const d = new Date(Date.now() + 86_400_000).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
       await page.locator(`[data-testid="day-${d}"]`).click(); await page.waitForURL(/date=/);
     } }, { wait: 2800 },
+  ] },
+  // Wochenkonto, Augenmaß-Training (schätzen → auflösen), Tracking-Pause planen
+  { id: "self-nutritionSmart", feature: "nutritionSmart", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: async (l) => { await resetNutrition(l); await clearPause(); await localizeSupplements(createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } }), l); }, steps: [
+    { eval: () => { localStorage.removeItem("cw-eyeball"); localStorage.removeItem("cw-eyeball-log"); } }, { go: "/kunde/ernaehrung" }, { wait: 700 },
+    { scrollTo: '[data-testid="week-bank"]', ms: 1600 }, { wait: 2600 },
+    { scrollTo: '[data-testid="eyeball-card"]', ms: 1400 }, { wait: 500 },
+    { tap: true, target: '[data-testid="eyeball-toggle"]' }, { wait: 700 },
+    { eval: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, { wait: 800 },
+    { tap: true, target: '[data-testid="add-breakfast"]' }, { wait: 700 },
+    { type: { de: "Banane", en: "banana", tr: "muz" }, target: "#diary-q" }, { wait: 1300 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button' }, { wait: 1000 },
+    { type: "130", target: '[data-testid="eyeball-guess"] input' }, { wait: 500 },
+    { tap: true, target: '[data-testid="eyeball-guess"] button' }, { wait: 2600 },
+    { run: async (page) => { await page.keyboard.press("Escape"); } }, { wait: 600 },
+    { scrollTo: '[data-testid="tracking-pause-form"]', ms: 1400 }, { wait: 400 },
+    { tap: true, target: '[data-testid="tracking-pause-form"] summary' }, { wait: 900 },
+    { scroll: 320, ms: 1400 }, { wait: 400 },
+    { tap: true, target: '[data-testid="tracking-pause-form"] label:has(input[value="weigh"])' }, { wait: 600 },
+    { tap: true, target: '[data-testid="pause-save"]' }, { wait: 1500 },
+    { eval: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, { wait: 2600 },
   ] },
   // Aufgeräumtes Menü: Gruppen aufklappen, „?“-Erklärung, Reihenfolge in den Einstellungen
   { id: "self-appMenu", feature: "appMenu", as: "self", device: "mobile", start: "/kunde", steps: [
