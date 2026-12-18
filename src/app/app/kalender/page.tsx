@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CalendarFeedCard } from "@/components/coach-tools/calendar-feed-card";
+import { createClient } from "@/lib/supabase/server";
 import { CalendarPlus, ChevronLeft, ChevronRight, Download, Settings2 } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
@@ -33,6 +35,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/app/kal
   const short = (iso: string) => new Intl.DateTimeFormat(tag, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
   const qs = (w: string) => `/app/kalender?w=${w}${showAll ? "&alle=1" : ""}${showCancelled ? "&abgesagt=1" : ""}`;
 
+  const { data: feed } = await (await createClient()).from("calendar_feeds").select("created_at").maybeSingle();
   return (
     <>
       <PageHeader title={t("calendar.title")} description={t("calendar.subtitle")}
@@ -74,6 +77,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/app/kal
         })}
       </div>
       <p className="mt-3 text-xs text-fg-3">{t("calendar.timezoneNote", { tz })}</p>
+      <div className="mt-6 max-w-2xl"><CalendarFeedCard activeSince={feed?.created_at ?? null} /></div>
     </>
   );
 }

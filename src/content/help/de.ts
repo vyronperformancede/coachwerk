@@ -1042,6 +1042,127 @@ export const helpDe: HelpTexts = {
         "Zahlen zeigen Zusammenhänge, keine Beweise. Ab etwa 3 Kunden je Vorlage werden sie aussagekräftig.",
       ],
     },
+    "fragen-an-den-coach": {
+      title: "Fragen an den Coach und Plan-Änderungen",
+      summary: "Sammle Fragen für das nächste Gespräch, sieh, was sich an deinem Plan geändert hat und wie schnell dein Coach antwortet.",
+      steps: [
+        "Öffne im Menü unter „Mein Coaching“ den Punkt „Fragen an den Coach“.",
+        "Schreib deine Frage, wähle ein Thema und tippe auf „Frage hinzufügen“. Dein Coach bekommt einen Hinweis.",
+        "Offene Fragen kannst du noch ändern oder löschen. Sobald dein Coach antwortet, steht die Antwort direkt unter der Frage.",
+        "Ändert dein Coach deinen Trainingsplan, zeigt die Trainingsseite den Hinweis „Dein Plan wurde aktualisiert“. Tippe auf „Was ist neu?“.",
+        "Dort siehst du pro Tag, welche Übungen neu sind, welche wegfallen und was sich an Sätzen, Wiederholungen oder Gewicht ändert, dazu die Begründung deines Coaches.",
+        "Im Chat mit deinem Coach steht oben, innerhalb welcher Zeit er in der Regel antwortet, wenn er das festgelegt hat.",
+      ],
+      tips: [
+        "Bis zu 30 offene Fragen sind möglich.",
+        "Für dringende Dinge nutze lieber den Chat.",
+      ],
+    },
+    "heute-liste": {
+      title: "Heute-Liste",
+      summary: "Alles, was heute ansteht, in einer Liste mit geschätzter Zeit.",
+      steps: [
+        "Die Heute-Liste steht auf dem Dashboard über den Kacheln.",
+        "Sie sammelt Check-ins zum Prüfen, überfällige Check-ins, Kunden mit hohem Abbruch-Risiko, offene Fragen, Geburtstage und gemerkte Dinge mit Datum heute.",
+        "Neben jedem Eintrag steht eine grobe Zeit, oben die Summe. So siehst du, wie viel Zeit du heute einplanen solltest.",
+        "Ein Klick öffnet direkt die passende Stelle, zum Beispiel den Check-in oder die Kundenakte.",
+        "Über „Dashboard anpassen“ kannst du die Liste wie jede Kachel aus- oder einblenden.",
+      ],
+      tips: [
+        "Die Zeiten sind Erfahrungswerte, keine Messung.",
+        "Du siehst nur Kunden, auf die du Zugriff hast.",
+      ],
+    },
+    "fragen-kiste-und-gedaechtnis": {
+      title: "Fragen-Kiste und Klienten-Gedächtnis",
+      summary: "Fragen deiner Kunden als Agenda mit passenden Daten und persönliche Notizen, die du nicht vergisst.",
+      steps: [
+        "Öffne die Kundenakte. Rechts steht die „Fragen-Kiste“ mit allen offenen Fragen deines Kunden.",
+        "Unter den Fragen siehst du die passenden Daten: Trainings der letzten 14 Tage, Gewichtsverlauf, Kalorien-Schnitt und den letzten Check-in.",
+        "Tippe auf „Als beantwortet markieren“, schreib optional eine Antwort und speichere. Dein Kunde sieht sie sofort.",
+        "Darunter steht das „Klienten-Gedächtnis“. Notiere Persönliches, zum Beispiel eine Hochzeit oder den Namen des Hundes, optional mit Datum.",
+        "Gemerkte Dinge erscheinen auch oben im Chat mit dem Kunden. Am Datum landet der Eintrag in deiner Heute-Liste.",
+      ],
+      tips: [
+        "Das Klienten-Gedächtnis sieht nur dein Team, nie der Kunde.",
+        "Höchstens 50 Einträge pro Kunde.",
+      ],
+    },
+    "antwortzeit-versprechen": {
+      title: "Antwortzeit-Versprechen",
+      summary: "Sag deinen Kunden, wie schnell du antwortest, und behalte offene Nachrichten mit einer Ampel im Blick.",
+      steps: [
+        "Öffne „Nachrichten“ und dann „Einstellungen & Bausteine“.",
+        "Wähle unter „Antwortzeit-Versprechen“ zum Beispiel „Antwort innerhalb von 12 Stunden“ und speichere.",
+        "Deine Kunden sehen im Chat oben: „Dein Coach antwortet in der Regel innerhalb von 12 Stunden.“",
+        "In der Nachrichtenliste steht bei jeder Unterhaltung, in der der Kunde zuletzt geschrieben hat, wie lange er schon wartet.",
+        "Grün heißt im Plan, Gelb heißt bald fällig, Rot heißt überschritten.",
+      ],
+      tips: [
+        "Ohne Versprechen rechnet die Ampel mit 24 Stunden, Kunden sehen dann keinen Hinweis.",
+        "Nur Inhaber können das Versprechen ändern.",
+      ],
+    },
+    "plan-warnungen-und-aenderungen": {
+      title: "Plan-Warnungen und Plan-Änderungen",
+      summary: "Der Plan-Editor warnt bei Übungen, die Beschwerden belasten oder Studio-Geräte brauchen. Änderungen erklärst du mit einer Notiz.",
+      steps: [
+        "Öffne einen Trainingsplan, der einem Kunden zugewiesen ist. Rechts steht die Karte „Plan-Warnungen“.",
+        "Sie gleicht die Übungen mit den Beschwerden ab, die dein Kunde im Trainings-Kompass eingetragen hat, zum Beispiel Schulter oder Knie.",
+        "Hat dein Kunde in der Anamnese nur Zuhause oder Draußen als Trainingsort angegeben, warnt sie bei Langhantel, Kabelzug, Maschinen und Multipresse.",
+        "Tausche betroffene Übungen und lade die Seite neu, um die Warnungen zu aktualisieren.",
+        "Beim Veröffentlichen einer neuen Version schreibst du eine kurze Begründung. Dein Kunde sieht unter „Was ist neu?“ die Unterschiede und deine Notiz.",
+      ],
+      tips: [
+        "Die Warnungen sind Hinweise, keine Diagnose.",
+        "Bei mehreren zugewiesenen Kunden prüft die Karte den ersten.",
+      ],
+    },
+    "abschluss-bericht": {
+      title: "Abschluss-Bericht",
+      summary: "Zum Ende der Betreuung: Ergebnisse und ein Erhaltungsplan zum Ausdrucken oder als PDF.",
+      steps: [
+        "Öffne die Kundenakte und tippe oben auf „Abschluss-Bericht“.",
+        "Der Bericht fasst die gesamte Betreuung zusammen: Gewicht vorher und nachher, Trainings pro Woche, Check-ins, Ernährung, Bestleistungen und Gewohnheiten.",
+        "Der Erhaltungsplan nennt Kalorien, Eiweiß, Trainings pro Woche und einen Wiege-Korridor, berechnet aus den Daten der Betreuung.",
+        "Schreib unten persönliche Worte für deinen Kunden.",
+        "Tippe auf „Drucken oder als PDF speichern“ und schick die PDF deinem Kunden.",
+      ],
+      tips: [
+        "Der Zeitraum geht vom Coaching-Start bis heute oder bis zum Coaching-Ende.",
+        "Deine persönlichen Worte werden nicht gespeichert, nur gedruckt.",
+      ],
+    },
+    "kalender-abo": {
+      title: "Kalender-Abo",
+      summary: "Deine Termine automatisch in Google, Apple oder Outlook Kalender.",
+      steps: [
+        "Öffne „Kalender“ und scrolle zu „Kalender-Abo“. Kunden finden die Karte unter „Kalender“ in ihrer App.",
+        "Tippe auf „Abo-Link erstellen“ und kopiere den Link. Er wird nur einmal angezeigt.",
+        "Füge ihn in deinem Kalender ein: in Google Kalender unter „Weitere Kalender“ und „Per URL“, auf dem iPhone unter „Kalender“, „Kalender hinzufügen“ und „Kalenderabo hinzufügen“.",
+        "Neue, verschobene und abgesagte Termine erscheinen dort automatisch. Kalender-Apps aktualisieren meist stündlich.",
+        "Mit „Neuen Link erstellen“ wird der alte Link sofort ungültig, mit „Abo beenden“ schaltest du es ab.",
+      ],
+      tips: [
+        "Der Link enthält nur Titel, Zeit und Ort, keine Beschreibungen oder Notizen.",
+        "Gib den Link nicht weiter.",
+      ],
+    },
+    "paketpreis-rechner": {
+      title: "Paketpreis-Rechner",
+      summary: "Was ein Kunde im Monat kosten muss, damit dein Wunsch-Einkommen bei deiner echten Zeit herauskommt.",
+      steps: [
+        "Öffne „Coach-Einblicke“ und dann „Paketpreis-Rechner öffnen“.",
+        "Gib dein Wunsch-Einkommen, deine Coaching-Stunden pro Woche, feste Kosten, eine Rücklage für Steuern und Versicherung sowie Zahlungsgebühren ein.",
+        "Die Zeit pro Kunde misst die App aus deinen letzten 30 Tagen: Nachrichten, geprüfte Check-ins, Planversionen und Termine. Mit „Echten Wert übernehmen“ setzt du ihn ein.",
+        "Rechts siehst du den Preis pro Kunde und Monat, deine Kapazität und einen Paketvorschlag für 1, 3 und 6 Monate mit Rabatt.",
+        "Den Preis legst du anschließend unter „Verträge“ bei deinen Paketen fest.",
+      ],
+      tips: [
+        "Gerechnet wird mit 80 % Auslastung, damit Puffer bleibt.",
+        "Richtwerte, keine Steuer- oder Rechtsberatung.",
+      ],
+    },
     "zielvertrag-und-siegel": {
       title: "Zielvertrag und Ergebnis-Siegel",
       summary: "Vereinbare mit deinem Kunden ein Ziel mit Meilensteinen, die sich automatisch abhaken, und zeig auf deiner Website echte, anonyme Ergebnisse.",

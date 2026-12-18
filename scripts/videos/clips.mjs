@@ -29,6 +29,7 @@ import { localizeShopping, seedShoppingPlan } from "../help/shopping-demo.mjs";
 import { seedSocialPost } from "../help/social-post-demo.mjs";
 import { seedWeekRecap } from "../help/week-recap-demo.mjs";
 import { prepareChatReply } from "../help/chat-reply-demo.mjs";
+import { seedCoachTools } from "../help/coach-tools-demo.mjs";
 import { prepareVoiceCheckin, VOICE_IDS } from "../help/voice-checkin-demo.mjs";
 import { clearAppBranding, resetAppBrandingFields, seedAppBranding } from "../help/app-branding-demo.mjs";
 
@@ -105,6 +106,17 @@ async function prepareCoachInsights(locale) {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const { data: owner } = await sb.from("organization_members").select("user_id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single();
   await seedCoachInsights(sb, { demoOrg: cfg.demoOrg, coachUserId: owner.user_id, locale });
+}
+
+/** Coach-Werkzeuge: Fragen, Gedächtnis, Antwortzeit und Planversion 2 für Lena in Aufnahmesprache. */
+let lenaProgramId = null;
+async function prepareCoachTools(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: owner } = await sb.from("organization_members").select("user_id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single();
+  const { data: lena } = await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single();
+  await seedCoachTools(sb, { org: cfg.demoOrg, clientId: lena.id, coachUserId: owner.user_id, today: new Date().toISOString().slice(0, 10), locale });
+  lenaProgramId = (await sb.from("program_assignments").select("program_id").eq("client_id", lena.id).in("status", ["active", "scheduled"]).limit(1).maybeSingle()).data?.program_id ?? null;
 }
 
 /** Umsatz-Cockpit: Abbruch-Radar-Kunden plus Pakete, Verträge und 12 Monate Zahlungen (nur lokal). */
@@ -1267,6 +1279,27 @@ export const CLIPS = [
     { scrollTo: 'input[name="show_results_seal"]', ms: 1800 }, { wait: 2200 },
     { go: "/coach/demo-coaching" }, { wait: 800 },
     { scrollTo: '[data-testid="results-seal"]', ms: 1800 }, { wait: 2600 },
+  ] },
+  // Coach-Werkzeuge: Heute-Liste, Fragen-Kiste, Klienten-Gedächtnis, Antwortzeit-Ampel
+  { id: "coach-coachDay", feature: "coachDay", as: "coach", device: "desktop", start: "/app", prepare: prepareCoachTools, steps: [
+    { wait: 800 },
+    { scrollTo: '[data-testid="today-list"]', ms: 1600 }, { wait: 2400 },
+    { go: "/app/kunden/{client}" }, { wait: 900 },
+    { scrollTo: '[data-testid="coach-questions"]', ms: 1400 }, { wait: 2600 },
+    { scrollTo: '[data-testid="client-memory"]', ms: 1400 }, { wait: 2200 },
+    { go: "/app/nachrichten" }, { wait: 800 },
+    { hover: true, target: '[data-testid="reply-light"]' }, { wait: 2200 },
+  ] },
+  // Plan-Warnungen im Editor, Abschluss-Bericht, Paketpreis-Rechner, Kalender-Abo
+  { id: "coach-coachPlans", feature: "coachPlans", as: "coach", device: "desktop", start: "/app/training", prepare: prepareCoachTools, steps: [
+    { run: async (page) => { if (lenaProgramId) await page.goto(page.url().split("/app/")[0] + "/app/training/" + lenaProgramId); } }, { wait: 1200 },
+    { hover: true, target: '[data-testid="plan-warnings"]' }, { wait: 2400 },
+    { go: "/app/kunden/{client}/abschluss" }, { wait: 900 },
+    { scrollTo: '[data-testid="maintenance-plan"]', ms: 1600 }, { wait: 2400 },
+    { go: "/app/coach-einblicke/paketrechner" }, { wait: 900 },
+    { run: async (page) => { await page.locator('[data-testid="price-hoursPerWeek"]').fill("15"); } }, { wait: 2000 },
+    { go: "/app/kalender" }, { wait: 600 },
+    { scrollTo: '[data-testid="calendar-feed"]', ms: 1400 }, { wait: 1800 },
   ] },
   { id: "self-habitPlans", feature: "habitPlans", as: "self", device: "mobile", start: "/kunde/gewohnheiten", prepare: prepareHabitPlans, steps: [
     { wait: 1500 },

@@ -12,8 +12,8 @@ import { ConversationAdmin, ConversationPersonalControls } from "./conversation-
 type Conversation = NonNullable<Awaited<ReturnType<typeof loadConversation>>>;
 
 /** Gemeinsame Chat-Seite für Coach- und Kundenbereich. */
-export async function ChatPage({ conversation, userId, area, before, tz, canModerate, staff }: {
-  conversation: Conversation; userId: string; area: "app" | "kunde"; before?: string; tz: string; canModerate: boolean;
+export async function ChatPage({ conversation, userId, area, before, tz, canModerate, staff, banner }: {
+  conversation: Conversation; userId: string; area: "app" | "kunde"; before?: string; tz: string; canModerate: boolean; banner?: React.ReactNode;
   staff?: { candidates: { clients: { id: string; name: string }[]; staff: { id: string; name: string }[] } };
 }) {
   const { t } = await getT();
@@ -47,6 +47,7 @@ export async function ChatPage({ conversation, userId, area, before, tz, canMode
           <Link href={`/app/kunden/${conversation.clientId}`} className="hidden text-sm text-gold hover:underline sm:inline">{t("clients.profile")}</Link>
         )}
       </header>
+      {banner}
 
       <details className="shrink-0 border-b border-line px-3 sm:px-5">
         <summary className="flex min-h-10 cursor-pointer items-center text-sm text-fg-2 hover:text-fg">{t("messages.group.manage")}</summary>

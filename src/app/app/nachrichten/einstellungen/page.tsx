@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/page-meta";
 import { Badge } from "@/components/ui/feedback";
 import { chatReplyOrgState, loadMyReplyStyle } from "@/server/chat-reply";
 import { OrgChatReplyForm, ReplyStyleForm } from "@/components/messages/chat-reply-forms";
+import { ReplyPromiseForm } from "@/components/coach-tools/reply-promise-form";
 
 export const generateMetadata = () => pageMetadata("messageSettings");
 
@@ -31,6 +32,10 @@ export default async function MessagingSettingsPage() {
           </ul>
         )}
         <CardBody><SnippetForm canShare={canManage} /></CardBody>
+      </Card>
+      <Card id="antwortzeit" data-testid="reply-promise-settings">
+        <CardHeader title={t("coachTools.reply.settingTitle")} description={t("coachTools.reply.settingText")} />
+        <CardBody><ReplyPromiseForm hours={settings?.reply_promise_hours ?? null} editable={canManage} /></CardBody>
       </Card>
       {aiState !== "off" && (
         <Card id="ki-antworten" data-testid="chat-reply-settings">

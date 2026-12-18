@@ -1038,6 +1038,127 @@ export const helpTr: HelpTexts = {
         "Rakamlar bağlantı gösterir, kanıt değil. Şablon başına yaklaşık 3 danışandan itibaren anlamlı olur.",
       ],
     },
+    "fragen-an-den-coach": {
+      title: "Koçuna sorular ve plan değişiklikleri",
+      summary: "Bir sonraki görüşme için sorularını topla, planında neyin değiştiğini ve koçunun ne kadar hızlı yanıt verdiğini gör.",
+      steps: [
+        "Menüde \"Koçluğum\" altında \"Koça sorular\"ı aç.",
+        "Sorunu yaz, bir konu seç ve \"Soru ekle\"ye dokun. Koçun bir bildirim alır.",
+        "Açık soruları hâlâ değiştirebilir veya silebilirsin. Koçun yanıtlar yanıtlamaz yanıt sorunun hemen altında görünür.",
+        "Koçun antrenman planını değiştirdiğinde antrenman sayfasında \"Planın güncellendi\" yazar. \"Yeni ne var?\"a dokun.",
+        "Orada gün gün hangi egzersizlerin yeni olduğunu, hangilerinin çıktığını, set, tekrar veya ağırlıkta neyin değiştiğini ve koçunun gerekçesini görürsün.",
+        "Koçunla sohbette, belirlediyse genelde ne kadar sürede yanıt verdiği en üstte yazar.",
+      ],
+      tips: [
+        "En fazla 30 açık soru olabilir.",
+        "Acil şeyler için sohbeti kullan.",
+      ],
+    },
+    "heute-liste": {
+      title: "Bugünün listesi",
+      summary: "Bugün yapılacak her şey tahmini süreyle tek listede.",
+      steps: [
+        "Bugünün listesi panoda kutucukların üstündedir.",
+        "İncelenecek check-in'leri, gecikmiş check-in'leri, bırakma riski yüksek danışanları, açık soruları, doğum günlerini ve bugüne not edilenleri toplar.",
+        "Her kaydın yanında kaba bir süre, en üstte toplam vardır. Böylece bugün ne kadar zaman ayırman gerektiğini görürsün.",
+        "Bir tıklama doğru yeri açar, örneğin check-in'i veya danışan dosyasını.",
+        "\"Paneli özelleştir\" ile listeyi her kutucuk gibi gizleyebilir veya gösterebilirsin.",
+      ],
+      tips: [
+        "Süreler deneyim değerleridir, ölçüm değildir.",
+        "Yalnızca erişimin olan danışanları görürsün.",
+      ],
+    },
+    "fragen-kiste-und-gedaechtnis": {
+      title: "Soru kutusu ve danışan hafızası",
+      summary: "Danışanlarının soruları ilgili verilerle gündem olarak ve unutmayacağın kişisel notlar.",
+      steps: [
+        "Danışan dosyasını aç. Sağda danışanının tüm açık sorularıyla \"Soru kutusu\" bulunur.",
+        "Soruların altında ilgili verileri görürsün: son 14 gündeki antrenmanlar, kilo seyri, ortalama kalori ve son check-in.",
+        "\"Yanıtlandı olarak işaretle\"ye dokun, istersen bir yanıt yaz ve kaydet. Danışanın hemen görür.",
+        "Altında \"Danışan hafızası\" vardır. Düğün veya köpeğin adı gibi kişisel şeyleri, istersen tarihle not et.",
+        "Not edilenler danışanla sohbetin üstünde de görünür. Tarihinde kayıt bugünün listene düşer.",
+      ],
+      tips: [
+        "Danışan hafızasını yalnızca ekibin görür, danışan asla görmez.",
+        "Danışan başına en fazla 50 kayıt.",
+      ],
+    },
+    "antwortzeit-versprechen": {
+      title: "Yanıt süresi sözü",
+      summary: "Danışanlarına ne kadar hızlı yanıt verdiğini söyle ve açık mesajları bir trafik ışığıyla takip et.",
+      steps: [
+        "\"Mesajlar\"ı, ardından \"Ayarlar ve hazır metinler\"i aç.",
+        "\"Yanıt süresi sözü\" altında örneğin \"12 saat içinde yanıt\" seç ve kaydet.",
+        "Danışanların sohbetin üstünde şunu görür: \"Koçun genelde 12 saat içinde yanıt verir.\"",
+        "Mesaj listesinde son yazanın danışan olduğu her sohbette ne kadar süredir beklediği yazar.",
+        "Yeşil zamanında, sarı yakında gerekli, kırmızı aşıldı demektir.",
+      ],
+      tips: [
+        "Söz yoksa ışık 24 saatle hesaplar ve danışanlar not görmez.",
+        "Sözü yalnızca sahipler değiştirebilir.",
+      ],
+    },
+    "plan-warnungen-und-aenderungen": {
+      title: "Plan uyarıları ve plan değişiklikleri",
+      summary: "Plan düzenleyici şikayetleri zorlayan veya spor salonu ekipmanı gerektiren egzersizlerde uyarır. Değişiklikleri bir notla açıklarsın.",
+      steps: [
+        "Bir danışana atanmış antrenman planını aç. Sağda \"Plan uyarıları\" kartı vardır.",
+        "Egzersizleri danışanının antrenman pusulasına girdiği şikayetlerle, örneğin omuz veya dizle karşılaştırır.",
+        "Danışanın ön görüşme formunda antrenman yeri olarak yalnızca ev veya açık hava verdiyse halter, kablo, makineler ve Smith makinesi için uyarır.",
+        "Etkilenen egzersizleri değiştir ve uyarıları güncellemek için sayfayı yenile.",
+        "Yeni sürüm yayınlarken kısa bir gerekçe yazarsın. Danışanın \"Yeni ne var?\" altında farkları ve notunu görür.",
+      ],
+      tips: [
+        "Uyarılar ipucudur, teşhis değildir.",
+        "Birden fazla atanmış danışanda kart ilkini kontrol eder.",
+      ],
+    },
+    "abschluss-bericht": {
+      title: "Kapanış raporu",
+      summary: "Koçluğun sonunda: sonuçlar ve yazdırmak veya PDF olarak kaydetmek için bir koruma planı.",
+      steps: [
+        "Danışan dosyasını aç ve üstte \"Kapanış raporu\"na dokun.",
+        "Rapor tüm koçluğu özetler: önceki ve sonraki kilo, haftalık antrenman, check-in'ler, beslenme, kişisel rekorlar ve alışkanlıklar.",
+        "Koruma planı koçluk verilerinden hesaplanan kalori, protein, haftalık antrenman ve bir tartı aralığı verir.",
+        "En alta danışanın için kişisel sözler yaz.",
+        "\"Yazdır veya PDF olarak kaydet\"e dokun ve PDF'i danışanına gönder.",
+      ],
+      tips: [
+        "Süre koçluk başlangıcından bugüne veya koçluk bitişine kadardır.",
+        "Kişisel sözlerin kaydedilmez, yalnızca yazdırılır.",
+      ],
+    },
+    "kalender-abo": {
+      title: "Takvim aboneliği",
+      summary: "Randevuların otomatik olarak Google, Apple veya Outlook takviminde.",
+      steps: [
+        "\"Takvim\"i aç ve \"Takvim aboneliği\"ne kaydır. Danışanlar kartı uygulamalarında \"Takvim\" altında bulur.",
+        "\"Abonelik bağlantısı oluştur\"a dokun ve bağlantıyı kopyala. Yalnızca bir kez gösterilir.",
+        "Takvimine ekle: Google Takvim'de \"Diğer takvimler\" ve \"URL ile\", iPhone'da \"Takvim\", \"Takvim ekle\" ve \"Abonelik takvimi ekle\" altında.",
+        "Yeni, taşınan ve iptal edilen randevular orada otomatik görünür. Takvim uygulamaları genelde saatte bir yenilenir.",
+        "\"Yeni bağlantı oluştur\" eski bağlantıyı hemen geçersiz kılar, \"Aboneliği bitir\" kapatır.",
+      ],
+      tips: [
+        "Bağlantı yalnızca başlık, saat ve yeri içerir, açıklama veya not içermez.",
+        "Bağlantıyı paylaşma.",
+      ],
+    },
+    "paketpreis-rechner": {
+      title: "Paket fiyat hesaplayıcı",
+      summary: "Gerçek zamanınla hedef gelirine ulaşmak için bir danışanın aylık ne ödemesi gerektiği.",
+      steps: [
+        "\"Koç içgörüleri\"ni, ardından \"Paket fiyat hesaplayıcıyı aç\"ı aç.",
+        "Hedef gelirini, haftalık koçluk saatini, sabit giderleri, vergi ve sigorta için payı ve ödeme ücretlerini gir.",
+        "Uygulama danışan başına süreyi son 30 gününden ölçer: mesajlar, incelenen check-in'ler, plan sürümleri ve randevular. \"Gerçek değeri kullan\" ile eklersin.",
+        "Sağda danışan başına aylık fiyatı, kapasiteni ve 1, 3 ve 6 ay için indirimli bir paket önerisi görürsün.",
+        "Ardından fiyatı \"Sözleşmeler\" altında paketlerinde belirle.",
+      ],
+      tips: [
+        "Tampon kalsın diye %80 dolulukla hesaplanır.",
+        "Yol gösterici değerler, vergi veya hukuk danışmanlığı değildir.",
+      ],
+    },
     "zielvertrag-und-siegel": {
       title: "Hedef sözleşmesi ve sonuç mührü",
       summary: "Danışanınla otomatik işaretlenen kilometre taşlarıyla bir hedef üzerinde anlaş ve web sitende gerçek, anonim sonuçlar göster.",

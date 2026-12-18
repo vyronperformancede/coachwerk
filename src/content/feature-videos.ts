@@ -6,15 +6,15 @@
 export const FEATURE_VIDEOS = new Set([
   "coach-clients", "coach-training", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits", "coach-formCheck", "coach-checkins", "coach-voiceCheckin", "coach-progress",
   "coach-nutrition", "coach-mealPhotos", "coach-menuScan", "coach-fridge", "coach-nutritionGoals", "coach-shopping", "coach-booking", "coach-leadQuiz", "coach-invoiceExport", "coach-dictation",
-  "coach-privacy", "coach-communication", "coach-chatReply", "coach-challenges", "coach-loyalty", "coach-socialPost", "coach-churnRadar", "coach-appBranding", "coach-substitution", "coach-menu", "coach-cycleSync", "coach-aiPlan", "coach-revenue", "coach-forecast", "coach-recovery", "coach-coachInsights", "coach-goalContract",
+  "coach-privacy", "coach-communication", "coach-chatReply", "coach-challenges", "coach-loyalty", "coach-socialPost", "coach-churnRadar", "coach-appBranding", "coach-substitution", "coach-menu", "coach-cycleSync", "coach-aiPlan", "coach-revenue", "coach-forecast", "coach-recovery", "coach-coachInsights", "coach-goalContract", "coach-coachDay", "coach-coachPlans",
   "self-forecast", "self-training", "self-trainingTools", "self-running", "self-circuits", "self-formCheck", "self-photos", "self-progress", "self-habits", "self-achievements", "self-weekRecap", "self-yearReview",
   "self-dailyCheck", "self-nutrition", "self-mealPhotos", "self-menuScan", "self-fridge", "self-nutritionGoals", "self-shopping", "self-coachFinder", "self-passkey", "self-cycleSync", "self-recovery", "self-trainingModes", "self-appMenu", "self-nutritionSmart", "self-nutriTools", "self-insights", "self-trainingCompass", "self-everyday", "self-postureTimelapse", "self-together", "self-habitPlans",
 ]);
 
 /** Zuordnung der Videos zu den Coach-Bereichen der Seite /funktionen (site.features.groups.<bereich>); Selbst-Tracker-Videos zeigt der Weg „Für Selbst-Tracker“ je Funktion. */
 export const FEATURE_GROUP_VIDEOS: Record<string, readonly string[]> = {
-  clients: ["coach-clients", "coach-churnRadar", "coach-coachInsights", "coach-goalContract", "coach-menu", "self-appMenu"],
-  training: ["coach-training", "coach-aiPlan", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits", "coach-formCheck", "coach-recovery", "coach-cycleSync"],
+  clients: ["coach-clients", "coach-coachDay", "coach-churnRadar", "coach-coachInsights", "coach-goalContract", "coach-menu", "self-appMenu"],
+  training: ["coach-training", "coach-coachPlans", "coach-aiPlan", "coach-templates", "coach-exerciseVideos", "coach-running", "coach-circuits", "coach-formCheck", "coach-recovery", "coach-cycleSync"],
   tracker: ["self-training", "self-trainingTools", "self-formCheck", "self-circuits", "self-running", "self-recovery", "self-trainingModes", "self-cycleSync"],
   nutrition: ["coach-nutrition", "coach-mealPhotos", "coach-menuScan", "coach-fridge", "coach-nutritionGoals", "coach-shopping"],
   checkins: ["coach-checkins", "coach-voiceCheckin", "coach-dictation"],

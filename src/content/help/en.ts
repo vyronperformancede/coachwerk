@@ -1038,6 +1038,127 @@ export const helpEn: HelpTexts = {
         "Numbers show correlations, not proof. From about 3 clients per template they become meaningful.",
       ],
     },
+    "fragen-an-den-coach": {
+      title: "Questions for your coach and plan changes",
+      summary: "Collect questions for your next talk, see what changed in your plan and how fast your coach replies.",
+      steps: [
+        "Open \"Questions for coach\" in the menu under \"My coaching\".",
+        "Write your question, pick a topic and tap \"Add question\". Your coach gets a notification.",
+        "You can still change or delete open questions. As soon as your coach answers, the answer appears right below the question.",
+        "When your coach changes your training plan, the training page shows \"Your plan was updated\". Tap \"What's new?\".",
+        "There you see per day which exercises are new, which are gone and what changes in sets, reps or weight, plus your coach's reason.",
+        "In the chat with your coach you see at the top how fast they usually reply, if they have set it.",
+      ],
+      tips: [
+        "Up to 30 open questions are possible.",
+        "For urgent things use the chat instead.",
+      ],
+    },
+    "heute-liste": {
+      title: "Today list",
+      summary: "Everything due today in one list with estimated time.",
+      steps: [
+        "The today list is on the dashboard above the tiles.",
+        "It collects check-ins to review, overdue check-ins, clients with high churn risk, open questions, birthdays and things remembered for today.",
+        "Each entry shows a rough time, the total is at the top. So you see how much time to plan for today.",
+        "A click opens the right place, for example the check-in or the client file.",
+        "Via \"Customise dashboard\" you can hide or show the list like any tile.",
+      ],
+      tips: [
+        "The times are guide values, not measurements.",
+        "You only see clients you have access to.",
+      ],
+    },
+    "fragen-kiste-und-gedaechtnis": {
+      title: "Question box and client memory",
+      summary: "Your clients' questions as an agenda with matching data, and personal notes you won't forget.",
+      steps: [
+        "Open the client file. On the right is the \"Question box\" with all open questions of your client.",
+        "Below the questions you see matching data: workouts in the last 14 days, weight trend, average calories and the last check-in.",
+        "Tap \"Mark as answered\", optionally write an answer and save. Your client sees it immediately.",
+        "Below is the \"Client memory\". Note personal things like a wedding or the dog's name, optionally with a date.",
+        "Remembered items also show at the top of the chat with the client. On the date the entry lands in your today list.",
+      ],
+      tips: [
+        "Only your team sees the client memory, never the client.",
+        "At most 50 entries per client.",
+      ],
+    },
+    "antwortzeit-versprechen": {
+      title: "Reply time promise",
+      summary: "Tell your clients how fast you reply and keep an eye on open messages with a traffic light.",
+      steps: [
+        "Open \"Messages\" and then \"Settings & snippets\".",
+        "Under \"Reply time promise\" choose for example \"Reply within 12 hours\" and save.",
+        "Your clients see at the top of the chat: \"Your coach usually replies within 12 hours.\"",
+        "In the message list, every conversation where the client wrote last shows how long they have been waiting.",
+        "Green means on time, yellow means due soon, red means exceeded.",
+      ],
+      tips: [
+        "Without a promise the light uses 24 hours and clients see no note.",
+        "Only owners can change the promise.",
+      ],
+    },
+    "plan-warnungen-und-aenderungen": {
+      title: "Plan warnings and plan changes",
+      summary: "The plan editor warns about exercises that strain complaints or need gym equipment. You explain changes with a note.",
+      steps: [
+        "Open a training plan assigned to a client. On the right is the \"Plan warnings\" card.",
+        "It checks the exercises against the complaints your client entered in the training compass, for example shoulder or knee.",
+        "If your client only gave home or outdoors as training place in the intake form, it warns about barbell, cable, machines and Smith machine.",
+        "Swap affected exercises and reload the page to update the warnings.",
+        "When publishing a new version you write a short reason. Your client sees the differences and your note under \"What's new?\".",
+      ],
+      tips: [
+        "The warnings are hints, not a diagnosis.",
+        "With several assigned clients the card checks the first one.",
+      ],
+    },
+    "abschluss-bericht": {
+      title: "Closing report",
+      summary: "At the end of the coaching: results and a maintenance plan to print or save as PDF.",
+      steps: [
+        "Open the client file and tap \"Closing report\" at the top.",
+        "The report sums up the whole coaching: weight before and after, workouts per week, check-ins, nutrition, personal records and habits.",
+        "The maintenance plan names calories, protein, workouts per week and a weighing corridor, calculated from the coaching data.",
+        "Write personal words for your client at the bottom.",
+        "Tap \"Print or save as PDF\" and send the PDF to your client.",
+      ],
+      tips: [
+        "The period runs from coaching start to today or to the coaching end.",
+        "Your personal words are not stored, only printed.",
+      ],
+    },
+    "kalender-abo": {
+      title: "Calendar subscription",
+      summary: "Your appointments in Google, Apple or Outlook calendar automatically.",
+      steps: [
+        "Open \"Calendar\" and scroll to \"Calendar subscription\". Clients find the card under \"Calendar\" in their app.",
+        "Tap \"Create subscription link\" and copy the link. It is shown only once.",
+        "Add it in your calendar: in Google Calendar under \"Other calendars\" and \"From URL\", on iPhone under \"Calendar\", \"Add calendar\" and \"Add subscription calendar\".",
+        "New, moved and cancelled appointments appear there automatically. Calendar apps usually refresh hourly.",
+        "\"Create new link\" invalidates the old link immediately, \"End subscription\" switches it off.",
+      ],
+      tips: [
+        "The link only contains title, time and place, no descriptions or notes.",
+        "Don't share the link.",
+      ],
+    },
+    "paketpreis-rechner": {
+      title: "Package price calculator",
+      summary: "What one client has to pay per month so your desired income works out with your real time.",
+      steps: [
+        "Open \"Coach insights\" and then \"Open package price calculator\".",
+        "Enter your desired income, coaching hours per week, fixed costs, a reserve for taxes and insurance and payment fees.",
+        "The app measures time per client from your last 30 days: messages, reviewed check-ins, plan versions and appointments. \"Use real value\" puts it in.",
+        "On the right you see the price per client and month, your capacity and a package suggestion for 1, 3 and 6 months with discount.",
+        "Then set the price for your packages under \"Contracts\".",
+      ],
+      tips: [
+        "It calculates with 80% utilisation so you keep a buffer.",
+        "Guide values, no tax or legal advice.",
+      ],
+    },
     "zielvertrag-und-siegel": {
       title: "Goal contract and results seal",
       summary: "Agree on a goal with milestones that tick off automatically, and show real, anonymous results on your website.",

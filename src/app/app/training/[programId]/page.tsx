@@ -16,6 +16,7 @@ import { ProgramView } from "./program-view";
 import { ProgramMetaForm } from "./meta-form";
 import { PublishForm } from "./publish-form";
 import { pageMetadata } from "@/lib/page-meta";
+import { PlanWarningsCard } from "@/components/coach-tools/plan-warnings-card";
 
 export const generateMetadata = () => pageMetadata("trainingProgram");
 
@@ -47,6 +48,8 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
   const structure = current ? await loadVersionStructure(current.id) : [];
   const latestPublished = all.find((v) => v.status !== "draft");
   const today = new Date().toISOString().slice(0, 10);
+  // Plan-Warnungen für den Kunden des Plans bzw. den ersten zugewiesenen Kunden
+  const warnClient = program.client_id ?? assignments?.find((a) => a.clients)?.clients?.id ?? null;
 
   return (
     <>
@@ -110,6 +113,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
 
         <aside className="space-y-4">
           {editable && current && <PublishForm versionId={current.id} programId={program.id} defaultDate={today} />}
+          {warnClient && <PlanWarningsCard clientId={warnClient} exerciseIds={structure.flatMap((w) => w.days.flatMap((d) => d.exercises.map((e) => e.exercise_id)))} />}
 
           <Card>
             <CardHeader title={t("training.editor.versions")} />

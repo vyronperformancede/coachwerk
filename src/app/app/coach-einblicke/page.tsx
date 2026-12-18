@@ -1,4 +1,5 @@
-import { FlaskConical } from "lucide-react";
+import { Calculator, FlaskConical } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
 import { getT } from "@/i18n/server";
 import { formatNumber } from "@/i18n/format";
 import { requirePermission } from "@/server/auth";
@@ -22,7 +23,8 @@ export default async function CoachInsightsPage() {
   const pct = (x: number | null) => (x == null ? "–" : `${nf(x * 100)} %`);
   return (
     <div className="mx-auto max-w-4xl space-y-5">
-      <PageHeader title={t("smart.coach.title")} description={t("smart.coach.lead")} />
+      <PageHeader title={t("smart.coach.title")} description={t("smart.coach.lead")}
+        actions={<ButtonLink href="/app/coach-einblicke/paketrechner" variant="secondary"><Calculator className="size-4" aria-hidden />{t("coachTools.price.link")}</ButtonLink>} />
       <CapacityPlanner stats={stats} />
       <Card data-testid="plan-effects">
         <CardHeader title={<span className="flex items-center gap-2"><FlaskConical className="size-4 text-gold" aria-hidden />{t("smart.coach.effects.title")}</span>} description={t("smart.coach.effects.lead")} />

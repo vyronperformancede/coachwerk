@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased] – Coach-Werkzeuge: Heute-Liste, Fragen-Kiste, Klienten-Gedächtnis, Antwortzeit, Plan-Änderungen, Plan-Warnungen, Abschluss-Bericht, Paketpreis-Rechner, Kalender-Abo (2026-12-18)
+
+### Neu
+- Dashboard-Kachel „Heute-Liste“ (`todayList`, `src/server/today-list.ts`): Check-ins prüfen/überfällig, hohes Abbruch-Risiko, offene Fragen, Geburtstage, Gedächtnis-Erinnerungen mit Zeitschätzung
+- `/kunde/fragen` + Panel „Fragen-Kiste“ in der Kundenakte (`client_questions`, max. 30 offen, Benachrichtigung `questions.new` ohne Fragetext), Agenda-Daten (Trainings 14 Tage, Gewicht, kcal, letzter Check-in)
+- „Klienten-Gedächtnis“ (`client_memories`, nur Team, max. 50, Erinnerungsdatum), Anzeige im Coach-Chat
+- Antwortzeit-Versprechen (`messaging_settings.reply_promise_hours`, RPC `reply_promise`), Hinweis im Kunden-Chat, Ampel in `/app/nachrichten`
+- `/kunde/training/aenderungen`: Vergleich der letzten zwei veröffentlichten Planversionen mit Notiz, Hinweis auf der Trainingsseite
+- Plan-Warnungen im Plan-Editor (Beschwerden aus `body_limits`, Trainingsort aus der Anamnese)
+- `/app/kunden/[id]/abschluss`: Abschluss-Bericht mit Erhaltungsplan (Druck/PDF, keine Speicherung)
+- `/app/coach-einblicke/paketrechner`: Paketpreis-Rechner mit echter Betreuungszeit der letzten 30 Tage
+- Kalender-Abo: `/api/kalender-abo/<token>.ics` (Migration `20261218001400_calendar_feed.sql`, nur Hash gespeichert, Karte in `/app/kalender` und `/kunde/kalender`)
+- Migrationen `20261218001300_coach_tools.sql`, `20261218001400_calendar_feed.sql`, RLS-Tests `tests/rls/coach-tools.test.ts`, Unit-Tests `src/lib/coach-tools/*.test.ts`, Hilfe-Artikel `heute-liste`, `fragen-kiste-und-gedaechtnis`, `antwortzeit-versprechen`, `plan-warnungen-und-aenderungen`, `abschluss-bericht`, `kalender-abo`, `paketpreis-rechner`, `fragen-an-den-coach`
+
 ## [Unreleased] – Gemeinsam: Wochen-Liga, Trainingspartner, Coach-Matching-Quiz (2026-12-18)
 
 ### Neu

@@ -43,6 +43,8 @@ import { AvatarEditor } from "@/components/clients/avatar-editor";
 import { signAvatar } from "@/server/avatars";
 import { aiPlanStatus } from "@/server/ai-plan";
 import { Sparkles } from "lucide-react";
+import { ClientQuestionsPanel } from "@/components/coach-tools/client-questions-panel";
+import { ClientMemoryPanel } from "@/components/coach-tools/client-memory-panel";
 
 export const generateMetadata = () => pageMetadata("client");
 
@@ -121,6 +123,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         {permissions.has("calendar.manage") && <ButtonLink href={`/app/kalender/neu?kunde=${client.id}`} variant="secondary">{t("calendar.newAppointment")}</ButtonLink>}
         {permissions.has("progress.view") && <ButtonLink href={`/app/kunden/${client.id}/fortschritt`} variant="secondary">{t("progress.open")}</ButtonLink>}
         {permissions.has("progress.view") && features.has("reports") && <ButtonLink href={`/app/kunden/${client.id}/bericht`} variant="secondary">{t("reports.client.link")}</ButtonLink>}
+        {permissions.has("progress.view") && <ButtonLink href={`/app/kunden/${client.id}/abschluss`} variant="secondary">{t("coachTools.closing.link")}</ButtonLink>}
         <ButtonLink href={`/app/kunden/${client.id}/roadmap`} variant="secondary">{t("nav.roadmap")}</ButtonLink>
         {permissions.has("progress.view") && <ButtonLink href={`/app/kunden/${client.id}/laufen`} variant="secondary">{t("running.open")}</ButtonLink>}
         {permissions.has("progress.view") && <ButtonLink href={`/app/berichte/neu?kunde=${client.id}`} variant="secondary">{t("weeklyReports.new")}</ButtonLink>}
@@ -207,6 +210,8 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         </div>
 
         <div className="min-w-0 space-y-6">
+          {client.user_id && <ClientQuestionsPanel clientId={client.id} today={isoDateInTz(new Date(requestTime()), orgTz)} />}
+          <ClientMemoryPanel clientId={client.id} today={isoDateInTz(new Date(requestTime()), orgTz)} />
           {permissions.has("progress.view") && (
             <GoalForecastSummary clientId={client.id} orgId={membership.organizationId} today={isoDateInTz(new Date(requestTime()), orgTz)} basePath={`/app/kunden/${client.id}/fortschritt`} mode="coach" />
           )}

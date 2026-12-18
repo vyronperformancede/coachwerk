@@ -148,6 +148,7 @@ export const clientNav: NavItem[] = [
   // Mein Coaching
   { href: "/kunde/check-ins", label: "nav.checkins", icon: "ClipboardCheck", group: "myCoaching" },
   { href: "/kunde/zielvertrag", label: "nav.goalContract", icon: "FileSignature", group: "myCoaching" },
+  { href: "/kunde/fragen", label: "nav.myQuestions", icon: "MessageCircleQuestion", group: "myCoaching" },
   { href: "/kunde/roadmap", label: "nav.roadmap", icon: "Route", group: "myCoaching" },
   { href: "/kunde/berichte", label: "nav.weeklyReports", icon: "FileText", group: "myCoaching" },
   { href: "/kunde/tests", label: "nav.assessments", icon: "Gauge", group: "myCoaching" },

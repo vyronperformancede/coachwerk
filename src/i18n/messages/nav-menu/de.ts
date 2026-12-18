@@ -62,6 +62,7 @@ export const deNavMenu = {
   },
   clientHelp: {
     goalContract: "Eure Zielvereinbarung mit Meilensteinen, die sich aus deinen Messwerten automatisch abhaken.",
+    myQuestions: "Fragen fürs nächste Gespräch sammeln. Dein Coach sieht sie mit deinen Daten und antwortet hier.",
     home: "Dein Tag auf einen Blick: heutiges Training, Kalorien, Gewohnheiten und Neuigkeiten.",
     workout: "Dein Trainingsplan. Einheit starten, Sätze abhaken und Gewichte eintragen.",
     nutrition: "Ernährungstagebuch mit Lebensmittelsuche, Barcode-Scanner und deinen Zielen.",
