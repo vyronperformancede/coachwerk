@@ -73,6 +73,5 @@ export const enSTraining: typeof deSTraining = {
     limit: "You have already used both jokers this month.",
     used: "Joker used, your streak continues.",
     hint: "A joker saves your streak when you missed a day. 2 per month, for the last 3 days.",
-    marker: "Joker",
   },
 };

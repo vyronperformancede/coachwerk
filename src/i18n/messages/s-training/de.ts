@@ -72,6 +72,5 @@ export const deSTraining = {
     limit: "Diesen Monat hast du schon beide Joker eingesetzt.",
     used: "Joker eingesetzt, deine Serie läuft weiter.",
     hint: "Ein Joker rettet deine Serie, wenn du einen Tag verpasst hast. 2 pro Monat, für die letzten 3 Tage.",
-    marker: "Joker",
   },
 };

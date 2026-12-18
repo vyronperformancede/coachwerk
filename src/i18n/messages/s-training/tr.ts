@@ -73,6 +73,5 @@ export const trSTraining: typeof deSTraining = {
     limit: "Bu ay iki jokeri de kullandın.",
     used: "Joker kullanıldı, serin devam ediyor.",
     hint: "Bir günü kaçırdığında joker serini kurtarır. Ayda 2 tane, son 3 gün için.",
-    marker: "Joker",
   },
 };
