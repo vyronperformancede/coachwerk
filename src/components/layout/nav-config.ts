@@ -159,6 +159,7 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/gewohnheiten", label: "nav.habits", icon: "ListTodo", personal: true, group: "health" },
   { href: "/kunde/laufen", label: "nav.running", icon: "Timer", personal: true, group: "health" },
   { href: "/kunde/aktivitaeten", label: "nav.activities", icon: "Footprints", personal: true, group: "health" },
+  { href: "/kunde/training/kompass", label: "nav.trainingCompass", icon: "Compass", personal: true, group: "health" },
   { href: "/kunde/einblicke", label: "nav.insights", icon: "Lightbulb", personal: true, group: "health" },
   { href: "/kunde/erholung", label: "nav.recovery", icon: "HeartPulse", personal: true, flag: "module.recovery", group: "health" },
   { href: "/kunde/zyklus", label: "nav.cycle", icon: "CalendarHeart", feature: "cycle_tracking", personal: true, group: "health" },

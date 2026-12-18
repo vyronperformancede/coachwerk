@@ -14,6 +14,13 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Trainings-Kompass und Tagesform-Autopilot", items: [
+    "Tagesform-Autopilot: Nach dem ersten Satz vergleicht die App mit dem letzten Mal und passt auf Wunsch die restlichen Gewichte an.",
+    "Muskel-Balance: Welche Muskelgruppen in den letzten 4 Wochen zu kurz kamen, mit passenden Übungen zum Ausgleich.",
+    "Muskelkater-Karte: Die App lernt, welche Übungen dir Muskelkater machen, und warnt, wenn dein Plan heute genau diese Muskeln trifft.",
+    "Kraft-Prognose: Zielgewicht festlegen und sehen, wann du es voraussichtlich schaffst. Dazu deine beste Trainingszeit.",
+    "Reha-Modus, Mobility-Routinen mit Timer und ein Rechner für Fitness-Rennen.",
+  ] },
   { date: "2026-12-18", title: "Funktions-Entdecker", items: [
     "Auf deiner Startseite zeigt dir die App eine Funktion deines Tarifs, die du noch nie genutzt hast, mit einem Satz, was sie dir bringt. „Kenne ich schon“ blendet sie aus und zeigt die nächste.",
   ] },
@@ -295,6 +302,13 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Training compass and daily form autopilot", items: [
+    "Daily form autopilot: after the first set the app compares with last time and, if you want, adjusts the remaining weights.",
+    "Muscle balance: which muscle groups fell short over the last 4 weeks, with matching exercises to even it out.",
+    "Soreness map: the app learns which exercises make you sore and warns you when today's plan hits exactly those muscles.",
+    "Strength forecast: set a target weight and see when you will probably reach it. Plus your best training time.",
+    "Rehab mode, mobility routines with a timer and a fitness race calculator.",
+  ] },
   { date: "2026-12-18", title: "Feature discovery", items: [
     "Your home page shows you a feature of your plan you have never used, with one sentence on what it does for you. “I know it” hides it and shows the next one.",
   ] },
@@ -576,6 +590,13 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Antrenman pusulası ve günlük form otopilotu", items: [
+    "Günlük form otopilotu: İlk setten sonra uygulama geçen seferle karşılaştırır ve istersen kalan ağırlıkları uyarlar.",
+    "Kas dengesi: Son 4 haftada hangi kas gruplarının eksik kaldığı ve dengelemek için uygun egzersizler.",
+    "Kas ağrısı haritası: Uygulama hangi egzersizlerin sende ağrı yaptığını öğrenir ve bugünkü plan tam bu kaslara denk gelirse uyarır.",
+    "Güç tahmini: Hedef ağırlık belirle ve ne zaman ulaşacağını gör. Ayrıca en iyi antrenman saatin.",
+    "Rehabilitasyon modu, zamanlayıcılı mobilite rutinleri ve fitness yarışı hesaplayıcı.",
+  ] },
   { date: "2026-12-18", title: "Özellik keşfi", items: [
     "Ana sayfan, paketinde olup hiç kullanmadığın bir özelliği sana ne kazandırdığını anlatan tek bir cümleyle gösterir. “Zaten biliyorum” onu gizler ve bir sonrakini gösterir.",
   ] },

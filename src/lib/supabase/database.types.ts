@@ -5385,6 +5385,90 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"body_limits": {
+                  Row: {
+                    "areas": string[],"client_id": string,"note": string | null,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "areas"?: string[],"client_id": string,"note"?: string | null,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "areas"?: string[],"client_id"?: string,"note"?: string | null,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "body_limits_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "body_limits_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"soreness_logs": {
+                  Row: {
+                    "client_id": string,"levels": NonNullable<Json>,"log_date": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"levels"?: NonNullable<Json>,"log_date": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"levels"?: NonNullable<Json>,"log_date"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "soreness_logs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "soreness_logs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"strength_targets": {
+                  Row: {
+                    "client_id": string,"created_at": string,"exercise_id": string,"organization_id": string,"target_kg": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"exercise_id": string,"organization_id": string,"target_kg": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"exercise_id"?: string,"organization_id"?: string,"target_kg"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "strength_targets_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "strength_targets_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "strength_targets_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"time_capsules": {
                   Row: {
                     "client_id": string,"created_at": string,"id": string,"message": string,"open_on": string,"opened_at": string | null,"organization_id": string,"snapshot": NonNullable<Json>

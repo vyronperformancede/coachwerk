@@ -48,6 +48,8 @@ export const helpArticles = [
   { slug: "ki-formcheck", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/formcheck", "click:[data-testid=form-check-start]", 9000), appPaths: ["/kunde/training/formcheck"] },
   { slug: "zirkeltraining", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training", "[data-testid=circuit-presets]") },
   { slug: "eigene-zirkel", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training", "[data-testid=own-circuits]"), appPaths: ["/kunde/training/zirkel/neu", "/kunde/training/zirkel/[id]"] },
+  { slug: "trainings-kompass", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/kompass", "[data-testid=compass-balance]"), appPaths: ["/kunde/training/kompass"] },
+  { slug: "mobility-und-rennen", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/mobility"), appPaths: ["/kunde/training/mobility", "/kunde/training/rennen"] },
   { slug: "trainings-modi", area: "selbst-tracker", group: "self-training", shot: mobile("client", "/kunde/training", "click:[data-testid=start-options] summary") },
   { slug: "erholungsampel", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/erholung", "[data-testid=recovery-card]"), appPaths: ["/kunde/erholung"] },
   { slug: "erholung-apple-health", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/erholung", "click:[data-testid=recovery-token-form] button") },

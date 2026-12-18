@@ -5,6 +5,7 @@ import type { MessageKey } from "@/i18n/translate";
 import { formatDate, formatDateTime, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission } from "@/server/auth";
+import { LIMIT_AREAS } from "@/lib/compass/training";
 import { periodFor } from "@/server/reporting";
 import { loadCurrentPlan, loadProgressionRule, loadTrainingData } from "@/server/training-analytics";
 import { compareBlocks, computeStats, exerciseHistory, plannedVsActual, suggestProgression } from "@/lib/training/analytics";
@@ -53,12 +54,21 @@ export default async function TrainingAnalysisPage({ params, searchParams }: Pag
       ))}
     </nav>
   );
+  // Reha-Modus: vom Kunden eingetragene Beschwerde-Bereiche
+  const { data: limits } = await supabase.from("body_limits").select("areas, note, updated_at").eq("client_id", id).maybeSingle();
+  const limitAreas = ((limits?.areas ?? []) as string[]).filter((a) => (LIMIT_AREAS as readonly string[]).includes(a));
   const header = (
     <>
       <Link href={`/app/kunden/${id}`} className="mb-2 inline-block text-sm text-fg-2 hover:text-fg print:hidden">← {name}</Link>
       <PrintLogo className="mb-4 hidden print:inline-flex" />
       <PageHeader title={`${t("trainingStats.title")} · ${name}`} description={t("trainingStats.subtitle")} />
       {nav}
+      {(limitAreas.length > 0 || limits?.note) && (
+        <Alert tone="warning" className="mb-4" title={t("compass.limits.coachTitle")} data-testid="coach-limits">
+          {limitAreas.map((a) => t(`compass.limits.areas.${a}` as MessageKey)).join(", ")}{limits?.note ? ` · ${limits.note}` : ""}
+          <span className="ml-1 text-xs text-fg-3">({formatDate(limits!.updated_at, locale)})</span>
+        </Alert>
+      )}
     </>
   );
 

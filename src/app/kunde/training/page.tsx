@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronDown, History, Pencil, Play, Plus } from "lucide-react";
+import { ChevronDown, Compass, History, Pencil, Play, Plus } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
@@ -24,6 +24,7 @@ import { loadRecoveryState } from "@/server/recovery";
 import { RecoveryCard } from "@/components/recovery/recovery-card";
 import { comebackState } from "@/lib/workout/modes";
 import { StartOptions } from "./start-options";
+import { soreMuscles, type SorenessLevels } from "@/lib/compass/training";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -59,6 +60,21 @@ export default async function ClientTrainingPage() {
   const ownIds = [...new Set((ownRows ?? []).flatMap((o) => parseOwnExercises(o.exercises).map((e) => e.exercise_id)))];
   const { data: ownEx } = ownIds.length ? await supabase.from("exercises").select("id, name_de, name_en, name_tr").in("id", ownIds) : { data: [] as { id: string; name_de: string; name_en: string | null; name_tr: string | null }[] };
   const { assignment, todayIdx, todayDay } = today_;
+  // Muskelkater-Karte: Warnung, wenn der heutige Plan schmerzende Muskeln trifft
+  let soreWarning: string | null = null;
+  const todayIds = todayDay && !todayDay.is_rest ? [...new Set(todayDay.exercises.map((e) => e.exercise_id).filter(Boolean))] as string[] : [];
+  if (todayIds.length) {
+    const { data: sore } = await supabase.from("soreness_logs").select("levels").eq("client_id", clientId).eq("log_date", today).maybeSingle();
+    const soreList = soreMuscles((sore?.levels ?? {}) as SorenessLevels);
+    if (soreList.length) {
+      const { data: mus } = await supabase.from("exercises").select("id, primary_muscle").in("id", todayIds);
+      const hit = todayDay!.exercises.filter((e) => soreList.includes(mus?.find((m) => m.id === e.exercise_id)?.primary_muscle as never));
+      if (hit.length) {
+        const ms = [...new Set(hit.map((e) => mus!.find((m) => m.id === e.exercise_id)!.primary_muscle))];
+        soreWarning = t("compass.soreness.warning", { muscles: ms.map((m) => t(`training.muscles.${m}` as MessageKey)).join(", "), exercises: hit.map((e) => e.name).join(", ") });
+      }
+    }
+  }
   const plan = today_.plan ? { ...today_.plan, weekLabel: today_.plan.weekLabel ?? t("training.editor.week", { n: today_.plan.weekIndex + 1 }) } : null;
 
   const line = (c: CircuitConfig, secs: number | null, fallbackMin: number | null, count: number) => {
@@ -95,9 +111,12 @@ export default async function ClientTrainingPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <h1 className="text-2xl font-semibold tracking-tight">{t("workout.title")}</h1>
-        <Link href="/kunde/training/verlauf" className={buttonClasses("ghost", "sm")}><History className="size-4" aria-hidden />{t("workout.history")}</Link>
+        <div className="flex flex-wrap gap-1">
+          <Link href="/kunde/training/kompass" className={buttonClasses("ghost", "sm")} data-testid="open-compass"><Compass className="size-4" aria-hidden />{t("compass.open")}</Link>
+          <Link href="/kunde/training/verlauf" className={buttonClasses("ghost", "sm")}><History className="size-4" aria-hidden />{t("workout.history")}</Link>
+        </div>
       </div>
 
       <PendingSync />
@@ -112,6 +131,8 @@ export default async function ClientTrainingPage() {
           </div>
         </Alert>
       )}
+
+      {soreWarning && <Alert tone="warning" data-testid="sore-warning"><Link href="/kunde/training/kompass" className="hover:underline">{soreWarning}</Link></Alert>}
 
       {recovery && <RecoveryCard state={recovery} date={today} variant="compact" />}
 

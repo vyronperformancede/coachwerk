@@ -17,6 +17,8 @@ import { parseOwnExercises } from "@/lib/workout/own-circuit";
 import type { TrackerCircuit } from "@/lib/workout/tracker-model";
 import { lighterWeight } from "@/lib/cycle/phase";
 import { adjustedSets, LIGHTER_STEPS } from "@/lib/recovery/score";
+import { limitHits, soreMuscles, type SorenessLevels } from "@/lib/compass/training";
+import { isoDateInTz } from "@/server/training";
 import { comebackState, GHOST_WEEKS, parseTravelEquipment, pickTravelSwap, shortWorkout, type GhostWeeks } from "@/lib/workout/modes";
 
 export const generateMetadata = () => pageMetadata("training");
@@ -279,6 +281,25 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
 
   const videos = await loadExerciseVideos(supabase, exerciseIds);
 
+  // Reha-Modus und Muskelkater-Karte: Hinweis bei Übungen, die eingetragene Bereiche oder heute schmerzende Muskeln belasten
+  const warnings: Record<string, string> = {};
+  if (exerciseIds.length && !(serverState && serverState.status === "completed")) {
+    const [{ data: lim }, { data: sore }, { data: muscles }] = await Promise.all([
+      supabase.from("body_limits").select("areas").eq("client_id", clientId).maybeSingle(),
+      supabase.from("soreness_logs").select("levels").eq("client_id", clientId).eq("log_date", isoDateInTz(new Date())).maybeSingle(),
+      supabase.from("exercises").select("id, primary_muscle, secondary_muscles").in("id", exerciseIds),
+    ]);
+    const areas = (lim?.areas ?? []) as string[];
+    const soreList = soreMuscles((sore?.levels ?? {}) as SorenessLevels);
+    for (const x of muscles ?? []) {
+      const hits = limitHits(areas, x.primary_muscle, x.secondary_muscles ?? []);
+      const parts: string[] = [];
+      if (hits.length) parts.push(t("compass.limits.warning", { areas: hits.map((a) => t(`compass.limits.areas.${a}` as MessageKey)).join(", ") }));
+      if (soreList.includes(x.primary_muscle as never)) parts.push(t("compass.soreness.exerciseWarning", { muscle: t(`training.muscles.${x.primary_muscle}` as MessageKey) }));
+      if (parts.length) warnings[x.id] = parts.join(" · ");
+    }
+  }
+
   return (
     <WorkoutTracker
       videos={videos}
@@ -288,6 +309,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       previous={previous}
       records={records}
       ghosts={ghosts}
+      warnings={warnings}
       notice={[!lighter ? "" : byRecovery ? t(dropSets ? "recovery.training.activeNoticeSets" : "recovery.training.activeNotice", { pct: lighter }) : t("cycleSync.lighterActive", { pct: lighter }), ...notices].filter(Boolean).join(" ") || undefined}
     />
   );

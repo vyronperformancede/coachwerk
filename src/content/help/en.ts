@@ -188,6 +188,37 @@ export const helpEn: HelpTexts = {
         "General guidance, not medical advice and not a method of contraception.",
       ],
     },
+    "trainings-kompass": {
+      title: "Training compass: balance, soreness, best time, rehab mode and daily form",
+      summary: "What your own sets reveal, no AI: which muscles fall short, which exercises make you sore, when you are strongest, when you will reach your target and how strong you are today.",
+      steps: [
+        "Open “Training” and tap “Compass” at the top (or in the menu under “Health”).",
+        "Muscle balance: bars show your working sets per muscle group over the last 4 weeks. From 20 sets the app reports imbalances, for example much more pushing than pulling, and suggests matching exercises.",
+        "Soreness map: tap the muscles that hurt today (once light, twice clear, three times strong) and save. The app learns which exercises make you sore 1–2 days later. If today's plan hits a sore muscle, the training page shows a note.",
+        "Best training time: the app compares your performance in the morning, at midday, in the afternoon and in the evening with your own average (last 6 months, from 3 workouts each).",
+        "Rehab mode: mark areas that are bothering you (e.g. knee or shoulder). During training, exercises that load these areas show a note. Your coach sees the areas in your training analysis.",
+        "Strength forecast: under “History and records” pick an exercise and a target weight (1RM). From your last 12 weeks the app calculates when you will probably reach it.",
+        "Daily form autopilot: once you tick off the first working set, the app compares it with the first set last time. If you are 3 % or more stronger or weaker, it offers to adjust the remaining sets (at most ±10 %, in 1.25 kg steps).",
+      ],
+      tips: [
+        "Everything is calculated from your own data only; none of it is a medical diagnosis.",
+        "Areas are matched to exercises roughly via muscle groups. If something hurts, only train pain-free or swap the exercise.",
+      ],
+    },
+    "mobility-und-rennen": {
+      title: "Mobility routines and fitness race calculator",
+      summary: "Guided stretching and mobility routines with a timer, plus split times for fitness races with 8 × 1 km running and 8 stations.",
+      steps: [
+        "Open the training compass and tap “Mobility routines” or “Fitness race calculator” at the bottom.",
+        "Mobility: pick one of 5 routines (desk break, open the hips, free shoulders, morning routine, after running) and tap “Start”. The timer counts down each exercise; one-sided exercises come left and right.",
+        "Use “Pause”, “Next” and “Stop” to control the flow. A short tone plays on each change, and phones vibrate.",
+        "Race calculator: set your target time (40 to 180 minutes). You see your running pace per kilometre, the time per station and the total after each section.",
+      ],
+      tips: [
+        "The race calculator times are guide values from typical races. Your strengths can shift the split.",
+        "Train the stations with the interval timer under “Training tools”.",
+      ],
+    },
     "trainings-modi": {
       title: "15 minutes, travel mode, comeback and your past self",
       summary: "Short on time, no gym or a long break: start your plan day to fit the situation and compare yourself with your own numbers from 4, 8 or 12 weeks ago.",
