@@ -1,5 +1,6 @@
 "use client";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { cn } from "@/components/ui/cn";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,69 @@ export function WeekdayChips({ name, selected, disabled }: { name: string; selec
   );
 }
 
+type MacroUnit = "g" | "pct";
+const UNIT_KEY = "cw-macro-unit";
+const KCAL_PER_G = { p: 4, c: 4, f: 9 } as const;
+type MacroK = keyof typeof KCAL_PER_G;
+
+/**
+ * Makrofeld, umschaltbar zwischen Gramm und Prozent der Kalorien. Gespeichert wird immer in Gramm
+ * (verstecktes Feld im Prozent-Modus); darunter steht jeweils die andere Einheit.
+ */
+function MacroField({ name, macro, label, grams, kcal, unit, readOnly, onGrams }: {
+  name: string; macro: MacroK; label: string; grams: number | null; kcal: number | null; unit: MacroUnit; readOnly: boolean;
+  onGrams: (g: number | null) => void;
+}) {
+  const { t, locale } = useT();
+  const pctOf = (g: number | null) => (g == null || !kcal ? null : Math.round(((g * KCAL_PER_G[macro]) / kcal) * 1000) / 10);
+  // Während der Eingabe zählt der getippte Text, sonst der aus den Gramm berechnete Prozentwert
+  const [editing, setEditing] = useState<string | null>(null);
+  const pctMode = unit === "pct" && !!kcal;
+  const nf1 = (n: number) => new Intl.NumberFormat(locale === "en" ? "en-GB" : locale, { maximumFractionDigits: 1 }).format(n);
+  const pct = pctOf(grams);
+  return (
+    <Field label={pctMode ? `${label.replace(/\s*\(g\)/, "")} (%)` : label} optionalLabel={t("common.optional")}>
+      {(p) => (
+        <div>
+          {pctMode ? (
+            <>
+              <Input {...p} type="number" inputMode="decimal" min={0} max={100} step={0.1} disabled={readOnly} value={editing ?? String(pctOf(grams) ?? "")} data-testid={`macro-pct-${macro}`}
+                onBlur={() => setEditing(null)}
+                onChange={(e) => {
+                  setEditing(e.target.value);
+                  const v = e.target.value === "" ? null : Number(e.target.value);
+                  onGrams(v == null || !Number.isFinite(v) ? null : Math.round((kcal * v) / 100 / KCAL_PER_G[macro]));
+                }} />
+              <input type="hidden" name={name} value={grams ?? ""} />
+            </>
+          ) : (
+            <Input {...p} name={name} type="number" inputMode="numeric" min={0} max={macro === "c" ? 2000 : 1000} step={1} disabled={readOnly} value={grams ?? ""}
+              data-testid={`macro-g-${macro}`} onChange={(e) => onGrams(e.target.value === "" ? null : Number(e.target.value))} />
+          )}
+          <p className="mt-1 text-xs tabular-nums text-fg-3" data-testid={`macro-other-${macro}`}>
+            {pctMode ? (grams != null ? `${grams} g` : "\u00a0") : pct != null ? `${nf1(pct)} %` : "\u00a0"}
+          </p>
+        </div>
+      )}
+    </Field>
+  );
+}
+
+/** Schalter Gramm/Prozent für die Makroziele (Auswahl bleibt im Browser). */
+function MacroUnitToggle({ unit, onChange }: { unit: MacroUnit; onChange: (u: MacroUnit) => void }) {
+  const { t } = useT();
+  return (
+    <div role="group" aria-label={t("smart.nutrition.macroUnit.label")} className="inline-flex rounded-lg bg-surface-2 p-0.5 text-sm" data-testid="macro-unit">
+      {(["pct", "g"] as const).map((u) => (
+        <button key={u} type="button" aria-pressed={unit === u} onClick={() => onChange(u)} data-testid={`macro-unit-${u}`}
+          className={cn("min-h-10 min-w-24 rounded-md px-3 font-medium", unit === u ? "bg-gold text-black" : "text-fg-2 hover:text-fg")}>
+          {t(u === "g" ? "smart.nutrition.macroUnit.grams" : "smart.nutrition.macroUnit.percent")}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /**
  * Tagesziele für Trainings- und Ruhetage plus adaptives Kalorienziel.
  * Wird im Kundenbereich (eigene Ziele) und in der Kundenakte (Team) verwendet.
@@ -51,7 +115,15 @@ export function GoalsEditor({
 }) {
   const { t } = useT();
   const [state, formAction, pending] = useActionState(action, initialState);
-  const [macro, setMacro] = useState({ p: values.protein_goal_g, c: values.carbs_goal_g, f: values.fat_goal_g });
+  const n = (v: unknown) => (v === "" || v == null ? null : Number(v));
+  const init = (k: keyof GoalValues) => n(state.data?.[k] ?? values[k]);
+  const [macro, setMacro] = useState({ p: init("protein_goal_g"), c: init("carbs_goal_g"), f: init("fat_goal_g") });
+  const [restMacro, setRestMacro] = useState({ p: init("rest_protein_goal_g"), c: init("rest_carbs_goal_g"), f: init("rest_fat_goal_g") });
+  const [kcal, setKcal] = useState({ training: init("kcal_goal"), rest: init("rest_kcal_goal") });
+  const [unit, setUnit] = useState<MacroUnit>("g");
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- einmaliges Laden aus localStorage nach dem Mounten
+  useEffect(() => { if (localStorage.getItem(UNIT_KEY) === "pct") setUnit("pct"); }, []);
+  const pickUnit = (u: MacroUnit) => { setUnit(u); localStorage.setItem(UNIT_KEY, u); };
   const [restOpen, setRestOpen] = useState([values.rest_kcal_goal, values.rest_protein_goal_g, values.rest_carbs_goal_g, values.rest_fat_goal_g].some((v) => v !== null));
   const num = (k: keyof GoalValues, label: string, max: number, min = 0, onValue?: (v: number | null) => void) => (
     <Field label={label} optionalLabel={t("common.optional")}>
@@ -73,14 +145,18 @@ export function GoalsEditor({
         {note && <p className="text-sm text-fg-3">{note}</p>}
 
         <fieldset className="space-y-3">
-          <legend className="font-semibold">{t("nutriGoals.goals.trainingTitle")}</legend>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <legend className="font-semibold">{t("nutriGoals.goals.trainingTitle")}</legend>
+            {!readOnly && <MacroUnitToggle unit={unit} onChange={pickUnit} />}
+          </div>
           <p className="text-sm text-fg-3">{t("nutriGoals.goals.trainingHint")}</p>
           <div className="grid grid-cols-2 gap-3">
-            {num("kcal_goal", t("diary2.kcalGoal"), 10000, 500)}
-            {num("protein_goal_g", t("diary2.proteinGoal"), 1000, 0, (v) => setMacro((m) => ({ ...m, p: v })))}
-            {num("carbs_goal_g", t("diary2.carbsGoal"), 2000, 0, (v) => setMacro((m) => ({ ...m, c: v })))}
-            {num("fat_goal_g", t("diary2.fatGoal"), 1000, 0, (v) => setMacro((m) => ({ ...m, f: v })))}
+            {num("kcal_goal", t("diary2.kcalGoal"), 10000, 500, (v) => setKcal((k) => ({ ...k, training: v })))}
+            <MacroField name="protein_goal_g" macro="p" label={t("diary2.proteinGoal")} grams={macro.p} kcal={kcal.training} unit={unit} readOnly={readOnly} onGrams={(v) => setMacro((m) => ({ ...m, p: v }))} />
+            <MacroField name="carbs_goal_g" macro="c" label={t("diary2.carbsGoal")} grams={macro.c} kcal={kcal.training} unit={unit} readOnly={readOnly} onGrams={(v) => setMacro((m) => ({ ...m, c: v }))} />
+            <MacroField name="fat_goal_g" macro="f" label={t("diary2.fatGoal")} grams={macro.f} kcal={kcal.training} unit={unit} readOnly={readOnly} onGrams={(v) => setMacro((m) => ({ ...m, f: v }))} />
           </div>
+          {unit === "pct" && !kcal.training && <p className="text-xs text-fg-3">{t("smart.nutrition.macroUnit.needKcal")}</p>}
           {fromMacros !== null && <p className="text-xs text-fg-3" data-testid="kcal-from-macros">{t("nutriGoals.goals.fromMacros", { kcal: fromMacros })}</p>}
         </fieldset>
 
@@ -99,10 +175,10 @@ export function GoalsEditor({
           <div hidden={!restOpen} className="space-y-3">
             <p className="text-sm text-fg-3">{t("nutriGoals.goals.restHint")}</p>
             <div className="grid grid-cols-2 gap-3">
-              {num("rest_kcal_goal", t("diary2.kcalGoal"), 10000, 500)}
-              {num("rest_protein_goal_g", t("diary2.proteinGoal"), 1000)}
-              {num("rest_carbs_goal_g", t("diary2.carbsGoal"), 2000)}
-              {num("rest_fat_goal_g", t("diary2.fatGoal"), 1000)}
+              {num("rest_kcal_goal", t("diary2.kcalGoal"), 10000, 500, (v) => setKcal((k) => ({ ...k, rest: v })))}
+              <MacroField name="rest_protein_goal_g" macro="p" label={t("diary2.proteinGoal")} grams={restMacro.p} kcal={kcal.rest} unit={unit} readOnly={readOnly} onGrams={(v) => setRestMacro((m) => ({ ...m, p: v }))} />
+              <MacroField name="rest_carbs_goal_g" macro="c" label={t("diary2.carbsGoal")} grams={restMacro.c} kcal={kcal.rest} unit={unit} readOnly={readOnly} onGrams={(v) => setRestMacro((m) => ({ ...m, c: v }))} />
+              <MacroField name="rest_fat_goal_g" macro="f" label={t("diary2.fatGoal")} grams={restMacro.f} kcal={kcal.rest} unit={unit} readOnly={readOnly} onGrams={(v) => setRestMacro((m) => ({ ...m, f: v }))} />
             </div>
           </div>
         </fieldset>

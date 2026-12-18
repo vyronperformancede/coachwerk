@@ -1097,7 +1097,9 @@ export const CLIPS = [
   ] },
   // Wochenkonto, Augenmaß-Training (schätzen → auflösen), Tracking-Pause planen
   { id: "self-nutritionSmart", feature: "nutritionSmart", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: async (l) => { await resetNutrition(l); await clearPause(); await localizeSupplements(createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } }), l); }, steps: [
-    { eval: () => { localStorage.removeItem("cw-eyeball"); localStorage.removeItem("cw-eyeball-log"); } }, { go: "/kunde/ernaehrung" }, { wait: 700 },
+    { eval: () => { localStorage.removeItem("cw-eyeball"); localStorage.removeItem("cw-eyeball-log"); localStorage.removeItem("cw-diary-scope"); } }, { go: "/kunde/ernaehrung" }, { wait: 700 },
+    { tap: true, target: '[data-testid="diary-scope-week"]' }, { wait: 2400 },
+    { tap: true, target: '[data-testid="diary-scope-day"]' }, { wait: 600 },
     { scrollTo: '[data-testid="week-bank"]', ms: 1600 }, { wait: 2600 },
     { scrollTo: '[data-testid="eyeball-card"]', ms: 1400 }, { wait: 500 },
     { tap: true, target: '[data-testid="eyeball-toggle"]' }, { wait: 700 },
