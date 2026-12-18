@@ -131,7 +131,7 @@ export function WeekVideoBuilder({ week, weeks, stats, initial, max, firstName, 
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
-      <figure className="space-y-3 lg:order-2">
+      <figure className="space-y-3 lg:sticky lg:top-6 lg:order-2 lg:self-start" data-testid="generator-preview">
         <div className="mx-auto max-w-[230px] sm:max-w-[300px]">
           <canvas ref={canvasRef} width={VIDEO_W} height={VIDEO_H} role="img" aria-label={t("weekRecap.previewLabel")}
             className="h-auto w-full rounded-xl border border-line bg-black" data-testid="week-video-canvas" />
