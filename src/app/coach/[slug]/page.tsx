@@ -7,13 +7,14 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Input, Textarea } from "@/components/ui/form";
 import { buttonClasses } from "@/components/ui/button";
-import { loadSite, loadSiteQuiz, loadSiteTestimonials, loadResultsSeal } from "@/server/site";
+import { loadSite, loadSiteQuiz, loadSiteTestimonials, loadResultsSeal, loadSiteExtras } from "@/server/site";
+import { SuccessGallery } from "@/components/website/success-gallery";
 import { ResultsSealView } from "@/components/website/results-seal";
 import { ListChecks } from "lucide-react";
 import { siteAssetUrl } from "@/lib/site";
 import type { MessageKey } from "@/i18n/translate";
 import { connectConfig } from "@/lib/stripe";
-import { submitSiteContactAction } from "./actions";
+import { submitSiteContactAction, submitSiteWaitlistAction } from "./actions";
 
 export async function generateMetadata({ params }: PageProps<"/coach/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -30,11 +31,14 @@ export async function generateMetadata({ params }: PageProps<"/coach/[slug]">): 
 }
 
 /** Öffentliche Coach-Website: Profil, Angebote, Bewerbung und Kontakt. */
-export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]">) {
+export default async function CoachSitePage({ params, searchParams }: PageProps<"/coach/[slug]">) {
   const { slug } = await params;
+  const rawRef = (await searchParams).ref;
+  const ref = typeof rawRef === "string" && /^[A-Za-z0-9-]{3,24}$/.test(rawRef) ? rawRef.toUpperCase() : "";
   const site = await loadSite(slug);
   if (!site) notFound();
-  const [stories, quiz, seal] = await Promise.all([loadSiteTestimonials(slug), loadSiteQuiz(slug, site), loadResultsSeal(slug)]);
+  const [stories, quiz, seal, extras] = await Promise.all([loadSiteTestimonials(slug), loadSiteQuiz(slug, site), loadResultsSeal(slug), loadSiteExtras(slug)]);
+  const gallery = extras?.gallery ?? [];
   const { t, locale } = await getT();
   const photo = siteAssetUrl(site.photo_path);
   const canBook = connectConfig().enabled && !site.draft;
@@ -128,6 +132,31 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
         </section>
       )}
 
+      {gallery.length > 0 && <SuccessGallery entries={gallery} org={site.name} />}
+
+      {extras?.waitlist && (
+        <section id="warteliste" aria-labelledby="waitlist" className="space-y-3" data-testid="site-waitlist">
+          <h2 id="waitlist" className="text-xl font-semibold">{t("coachGrowth.public.waitlistTitle")}</h2>
+          <p className="text-sm text-fg-2">{extras.waitlist_note || t("coachGrowth.public.waitlistText")}</p>
+          {extras.waitlist_count != null && extras.waitlist_count > 0 && <p className="text-xs text-fg-3">{t("coachGrowth.public.waitlistCount", { n: extras.waitlist_count })}</p>}
+          <Card>
+            <CardBody>
+              <ActionForm action={submitSiteWaitlistAction} submitLabel={t("coachGrowth.public.waitlistSubmit")} hidden={{ slug, ref }} resetOnSuccess>
+                <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Field label={t("coachSite.firstName")}>{(p) => <Input {...p} name="firstName" required maxLength={80} autoComplete="given-name" />}</Field>
+                  <Field label={t("coachSite.email")}>{(p) => <Input {...p} name="email" type="email" required maxLength={200} autoComplete="email" />}</Field>
+                </div>
+                <Field label={t("coachGrowth.public.goal")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="goal" maxLength={500} />}</Field>
+                <Checkbox name="consent" required label={<>{t("coachGrowth.public.waitlistConsent")} <Link href={`/coach/${slug}/datenschutz`} className="text-gold underline">{t("leads.public.privacyLink")}</Link></>} />
+              </ActionForm>
+            </CardBody>
+          </Card>
+        </section>
+      )}
+
       {site.forms.length > 1 && (
         <section aria-labelledby="forms" className="space-y-3">
           <h2 id="forms" className="text-xl font-semibold">{t("coachSite.applyTitle")}</h2>
@@ -143,7 +172,7 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
           <Card>
             <CardBody>
               {site.draft ? <p className="text-sm text-fg-3">{t("coachSite.contactDraft")}</p> : (
-                <ActionForm action={submitSiteContactAction} submitLabel={t("coachSite.send")} hidden={{ slug }} resetOnSuccess>
+                <ActionForm action={submitSiteContactAction} submitLabel={t("coachSite.send")} hidden={{ slug, ref }} resetOnSuccess>
                   <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                     <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
                   </div>

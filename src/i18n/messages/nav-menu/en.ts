@@ -54,6 +54,8 @@ export const enNavMenu: Messages["navMenu"] = {
     revenueCockpit: "Monthly revenue, a 3-month forecast and hints such as expiring contracts or upgrade candidates.",
     retention: "Churn radar: shows which clients might drop out, with reasons and a suggested message. Plus hints and surveys.",
     tipCards: "Create fitness tips, myths and lists as Instagram images in your branding.",
+    waitlist: "Everyone who signed up on your website for a free spot, in order.",
+    clientReferrals: "Your clients recommend you via a link; you set the reward.",
     coachInsights: "Capacity planner (how many more clients fit) and how well your templates work across all clients.",
     automations: "Let recurring tasks run automatically, such as welcome messages or reminders.",
     team: "Invite staff and decide what they may see and edit.",

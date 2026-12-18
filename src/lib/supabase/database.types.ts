@@ -1337,6 +1337,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_referral_programs": {
+                  Row: {
+                    "enabled": boolean,"organization_id": string,"reward": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "enabled"?: boolean,"organization_id": string,"reward"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "enabled"?: boolean,"organization_id"?: string,"reward"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_referral_programs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_reports": {
                   Row: {
                     "approved_at": string | null,"approved_by": string | null,"client_id": string,"coach_comment": string | null,"created_at": string,"created_by": string | null,"data": Json | null,"data_generated_at": string | null,"id": string,"intro": string | null,"organization_id": string,"period_from": string,"period_to": string,"read_at": string | null,"sections": (string)[],"sent_at": string | null,"status": string,"template_id": string | null,"title": string,"updated_at": string
@@ -1423,14 +1443,14 @@ isOneToOne: false
                   ]
                 },"client_social_consents": {
                   Row: {
-                    "allow_photos": boolean,"allow_strength": boolean,"allow_training": boolean,"allow_weight": boolean,"client_id": string,"consent_at": string | null,"created_at": string,"display_name": string | null,"id": string,"name_mode": string | null,"organization_id": string,"quote": string | null,"requested_at": string | null,"requested_by": string | null,"status": string,"updated_at": string
+                    "allow_photos": boolean,"allow_strength": boolean,"allow_training": boolean,"allow_website": boolean,"allow_weight": boolean,"client_id": string,"consent_at": string | null,"created_at": string,"display_name": string | null,"id": string,"name_mode": string | null,"organization_id": string,"quote": string | null,"requested_at": string | null,"requested_by": string | null,"status": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "allow_photos"?: boolean,"allow_strength"?: boolean,"allow_training"?: boolean,"allow_weight"?: boolean,"client_id": string,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"name_mode"?: string | null,"organization_id": string,"quote"?: string | null,"requested_at"?: string | null,"requested_by"?: string | null,"status"?: string,"updated_at"?: string
+                    "allow_photos"?: boolean,"allow_strength"?: boolean,"allow_training"?: boolean,"allow_website"?: boolean,"allow_weight"?: boolean,"client_id": string,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"name_mode"?: string | null,"organization_id": string,"quote"?: string | null,"requested_at"?: string | null,"requested_by"?: string | null,"status"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "allow_photos"?: boolean,"allow_strength"?: boolean,"allow_training"?: boolean,"allow_weight"?: boolean,"client_id"?: string,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"name_mode"?: string | null,"organization_id"?: string,"quote"?: string | null,"requested_at"?: string | null,"requested_by"?: string | null,"status"?: string,"updated_at"?: string
+                    "allow_photos"?: boolean,"allow_strength"?: boolean,"allow_training"?: boolean,"allow_website"?: boolean,"allow_weight"?: boolean,"client_id"?: string,"consent_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"id"?: string,"name_mode"?: string | null,"organization_id"?: string,"quote"?: string | null,"requested_at"?: string | null,"requested_by"?: string | null,"status"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1707,14 +1727,14 @@ isOneToOne: true
                   ]
                 },"coach_sites": {
                   Row: {
-                    "about": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"imprint": string | null,"languages": (string)[],"location_text": string | null,"noindex": boolean,"organization_id": string,"package_ids": (string)[],"photo_path": string | null,"privacy": string | null,"published": boolean,"published_at": string | null,"qualifications": (string)[],"qualifications_confirmed_at": string | null,"seo_description": string | null,"seo_title": string | null,"show_application": boolean,"show_contact": boolean,"show_prices": boolean,"show_results_seal": boolean,"updated_at": string
+                    "about": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"imprint": string | null,"languages": (string)[],"location_text": string | null,"noindex": boolean,"organization_id": string,"package_ids": (string)[],"photo_path": string | null,"privacy": string | null,"published": boolean,"published_at": string | null,"qualifications": (string)[],"qualifications_confirmed_at": string | null,"seo_description": string | null,"seo_title": string | null,"show_application": boolean,"show_contact": boolean,"show_prices": boolean,"show_results_seal": boolean,"show_success_gallery": boolean,"updated_at": string,"waitlist_enabled": boolean,"waitlist_note": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "about"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"imprint"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"noindex"?: boolean,"organization_id": string,"package_ids"?: (string)[],"photo_path"?: string | null,"privacy"?: string | null,"published"?: boolean,"published_at"?: string | null,"qualifications"?: (string)[],"qualifications_confirmed_at"?: string | null,"seo_description"?: string | null,"seo_title"?: string | null,"show_application"?: boolean,"show_contact"?: boolean,"show_prices"?: boolean,"show_results_seal"?: boolean,"updated_at"?: string
+                    "about"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"imprint"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"noindex"?: boolean,"organization_id": string,"package_ids"?: (string)[],"photo_path"?: string | null,"privacy"?: string | null,"published"?: boolean,"published_at"?: string | null,"qualifications"?: (string)[],"qualifications_confirmed_at"?: string | null,"seo_description"?: string | null,"seo_title"?: string | null,"show_application"?: boolean,"show_contact"?: boolean,"show_prices"?: boolean,"show_results_seal"?: boolean,"show_success_gallery"?: boolean,"updated_at"?: string,"waitlist_enabled"?: boolean,"waitlist_note"?: string | null
                   }
                   Update: {
-                    "about"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"imprint"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"noindex"?: boolean,"organization_id"?: string,"package_ids"?: (string)[],"photo_path"?: string | null,"privacy"?: string | null,"published"?: boolean,"published_at"?: string | null,"qualifications"?: (string)[],"qualifications_confirmed_at"?: string | null,"seo_description"?: string | null,"seo_title"?: string | null,"show_application"?: boolean,"show_contact"?: boolean,"show_prices"?: boolean,"show_results_seal"?: boolean,"updated_at"?: string
+                    "about"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"imprint"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"noindex"?: boolean,"organization_id"?: string,"package_ids"?: (string)[],"photo_path"?: string | null,"privacy"?: string | null,"published"?: boolean,"published_at"?: string | null,"qualifications"?: (string)[],"qualifications_confirmed_at"?: string | null,"seo_description"?: string | null,"seo_title"?: string | null,"show_application"?: boolean,"show_contact"?: boolean,"show_prices"?: boolean,"show_results_seal"?: boolean,"show_success_gallery"?: boolean,"updated_at"?: string,"waitlist_enabled"?: boolean,"waitlist_note"?: string | null
                   }
                   Relationships: [
                     {
@@ -3429,14 +3449,14 @@ isOneToOne: true
                   ]
                 },"leads": {
                   Row: {
-                    "answers": NonNullable<Json>,"assigned_user_id": string | null,"booking_token_expires_at": string | null,"booking_token_hash": string | null,"converted_client_id": string | null,"created_at": string,"created_by": string | null,"email": string | null,"first_name": string,"follow_up_at": string | null,"form_id": string | null,"id": string,"last_name": string,"organization_id": string,"package_id": string | null,"phone": string | null,"privacy_consent_at": string | null,"referral_code_id": string | null,"source": string,"status": Database["public"]['Enums']["lead_status"],"status_changed_at": string,"updated_at": string
+                    "answers": NonNullable<Json>,"assigned_user_id": string | null,"booking_token_expires_at": string | null,"booking_token_hash": string | null,"converted_client_id": string | null,"created_at": string,"created_by": string | null,"email": string | null,"first_name": string,"follow_up_at": string | null,"form_id": string | null,"id": string,"last_name": string,"organization_id": string,"package_id": string | null,"phone": string | null,"privacy_consent_at": string | null,"referral_code_id": string | null,"reward_given_at": string | null,"source": string,"status": Database["public"]['Enums']["lead_status"],"status_changed_at": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "answers"?: NonNullable<Json>,"assigned_user_id"?: string | null,"booking_token_expires_at"?: string | null,"booking_token_hash"?: string | null,"converted_client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"email"?: string | null,"first_name": string,"follow_up_at"?: string | null,"form_id"?: string | null,"id"?: string,"last_name"?: string,"organization_id": string,"package_id"?: string | null,"phone"?: string | null,"privacy_consent_at"?: string | null,"referral_code_id"?: string | null,"source"?: string,"status"?: Database["public"]['Enums']["lead_status"],"status_changed_at"?: string,"updated_at"?: string
+                    "answers"?: NonNullable<Json>,"assigned_user_id"?: string | null,"booking_token_expires_at"?: string | null,"booking_token_hash"?: string | null,"converted_client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"email"?: string | null,"first_name": string,"follow_up_at"?: string | null,"form_id"?: string | null,"id"?: string,"last_name"?: string,"organization_id": string,"package_id"?: string | null,"phone"?: string | null,"privacy_consent_at"?: string | null,"referral_code_id"?: string | null,"reward_given_at"?: string | null,"source"?: string,"status"?: Database["public"]['Enums']["lead_status"],"status_changed_at"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "answers"?: NonNullable<Json>,"assigned_user_id"?: string | null,"booking_token_expires_at"?: string | null,"booking_token_hash"?: string | null,"converted_client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"email"?: string | null,"first_name"?: string,"follow_up_at"?: string | null,"form_id"?: string | null,"id"?: string,"last_name"?: string,"organization_id"?: string,"package_id"?: string | null,"phone"?: string | null,"privacy_consent_at"?: string | null,"referral_code_id"?: string | null,"source"?: string,"status"?: Database["public"]['Enums']["lead_status"],"status_changed_at"?: string,"updated_at"?: string
+                    "answers"?: NonNullable<Json>,"assigned_user_id"?: string | null,"booking_token_expires_at"?: string | null,"booking_token_hash"?: string | null,"converted_client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"email"?: string | null,"first_name"?: string,"follow_up_at"?: string | null,"form_id"?: string | null,"id"?: string,"last_name"?: string,"organization_id"?: string,"package_id"?: string | null,"phone"?: string | null,"privacy_consent_at"?: string | null,"referral_code_id"?: string | null,"reward_given_at"?: string | null,"source"?: string,"status"?: Database["public"]['Enums']["lead_status"],"status_changed_at"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -6957,7 +6977,7 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: number
                            },
 "grant_social_consent":
-{ Args: { "p_client": string,"p_consent": boolean,"p_name_mode": string,"p_photos": boolean,"p_quote": string,"p_strength": boolean,"p_training": boolean,"p_weight": boolean }; Returns: undefined
+{ Args: { "p_client": string,"p_consent": boolean,"p_name_mode": string,"p_photos": boolean,"p_quote": string,"p_strength": boolean,"p_training": boolean,"p_website"?: boolean,"p_weight": boolean }; Returns: undefined
                            },
 "group_member_count":
 { Args: { "p_group": string }; Returns: number
@@ -7040,6 +7060,9 @@ isOneToOne: false
                            },
 "my_chat_reply_consent_offer":
 { Args: { "p_org": string }; Returns: Json
+                           },
+"my_client_referral":
+{ Args: { "p_create"?: boolean }; Returns: Json
                            },
 "my_coach_request":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -7194,6 +7217,9 @@ isOneToOne: false
 { Args: { "p_slug": string }; Returns: Json
                            },
 "public_results_seal":
+{ Args: { "p_slug": string }; Returns: Json
+                           },
+"public_site_extras":
 { Args: { "p_slug": string }; Returns: Json
                            },
 "public_status_history":
@@ -7390,7 +7416,10 @@ isOneToOne: false
 { Args: { "p_answers": Json,"p_email": string,"p_first_name": string,"p_last_name": string,"p_message": string,"p_phone": string,"p_privacy_consent": boolean,"p_slug": string }; Returns: undefined
                            },
 "submit_site_contact":
-{ Args: { "p_email": string,"p_first_name": string,"p_last_name": string,"p_message": string,"p_phone": string,"p_privacy_consent": boolean,"p_slug": string }; Returns: undefined
+{ Args: { "p_email": string,"p_first_name": string,"p_last_name": string,"p_message": string,"p_phone": string,"p_privacy_consent": boolean,"p_ref"?: string,"p_slug": string }; Returns: undefined
+                           },
+"submit_site_waitlist":
+{ Args: { "p_email": string,"p_first_name": string,"p_goal": string,"p_privacy_consent": boolean,"p_ref"?: string,"p_slug": string }; Returns: number
                            },
 "submit_testimonial":
 { Args: { "p_body": string,"p_client": string,"p_consent": boolean,"p_name_mode": string }; Returns: undefined
@@ -7404,6 +7433,9 @@ isOneToOne: false
 { Args: { "p_id": string }; Returns: {
               "checkins_reviewed": number,"feedback_given": number,"messages_sent": number
             }[]
+                           },
+"success_gallery_preview":
+{ Args: { "p_org": string }; Returns: Json
                            },
 "sync_achievements":
 { Args: { "p_client": string }; Returns: number

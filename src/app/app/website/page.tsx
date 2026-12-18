@@ -38,6 +38,8 @@ export default async function WebsiteSettingsPage() {
   ]);
   const { data: sealRaw } = await supabase.rpc("results_seal_preview", { p_org: org });
   const seal = sealRaw as unknown as ResultsSeal | null;
+  const { data: galleryRaw } = await supabase.rpc("success_gallery_preview", { p_org: org });
+  const galleryCount = Array.isArray(galleryRaw) ? galleryRaw.length : 0;
   const sealReady = !!seal && (seal.avg_kg_12w != null || seal.checkin_rate != null);
   const quizAllowed = !!ent?.features.includes("crm");
   const url = `${publicEnv.NEXT_PUBLIC_SITE_URL}/coach/${o!.slug}`;
@@ -107,6 +109,16 @@ export default async function WebsiteSettingsPage() {
               <Checkbox name="show_results_seal" defaultChecked={site?.show_results_seal ?? false} label={t("smart.seal.toggle")} />
               {sealReady ? <div className="space-y-1"><p className="text-xs text-fg-3">{t("smart.seal.preview")}</p><ResultsSealView seal={seal!} /></div>
                 : <p className="text-xs text-fg-3">{t("smart.seal.notEnough")}</p>}
+            </div>
+            <div className="space-y-1" data-testid="gallery-setting">
+              <Checkbox name="show_success_gallery" defaultChecked={site?.show_success_gallery ?? false} label={t("coachGrowth.site.galleryToggle")} />
+              <p className="text-xs text-fg-3">{t("coachGrowth.site.galleryHint", { n: galleryCount })}</p>
+            </div>
+            <div className="space-y-2 rounded-lg border border-line p-3" data-testid="waitlist-setting">
+              <Checkbox name="waitlist_enabled" defaultChecked={site?.waitlist_enabled ?? false} label={t("coachGrowth.site.waitlistToggle")} />
+              <Field label={t("coachGrowth.site.waitlistNote")} optionalLabel={t("common.optional")} hint={t("coachGrowth.site.waitlistNoteHint")}>
+                {(p) => <Input {...p} name="waitlist_note" maxLength={300} defaultValue={site?.waitlist_note ?? ""} />}
+              </Field>
             </div>
             <h3 className="pt-2 text-sm font-semibold">{t("website.seo")}</h3>
             <div className="grid gap-3 sm:grid-cols-2">

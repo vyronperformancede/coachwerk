@@ -114,6 +114,8 @@ export const coachNav: NavItem[] = [
   { href: "/app/vertraege", label: "nav.contracts", icon: "FileSignature", permission: "contracts.manage", feature: "crm", group: "sales" },
   { href: "/app/zahlungen", label: "nav.payments", icon: "Wallet", permission: "payments.view", feature: "payments", group: "sales" },
   { href: "/app/website", label: "nav.website", icon: "Globe", permission: "organization.manage", group: "sales" },
+  { href: "/app/warteliste", label: "nav.waitlist", icon: "ListOrdered", permission: "leads.manage", group: "sales" },
+  { href: "/app/kunden-werben", label: "nav.clientReferrals", icon: "HeartHandshake", permission: "leads.manage", feature: "crm", group: "sales" },
   { href: "/app/branding", label: "nav.appBranding", icon: "Palette", permission: "organization.manage", feature: "branding", group: "sales" },
   { href: "/app/steckbrief", label: "nav.listing", icon: "IdCard", permission: "organization.manage", feature: "marketplace", group: "sales" },
   { href: "/app/empfehlen", label: "nav.referral", icon: "Gift", ownerOnly: true, flag: "referral.program", group: "sales" },

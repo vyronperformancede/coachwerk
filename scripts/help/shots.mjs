@@ -25,6 +25,7 @@ import { localizeChurnRadar, seedChurnRadar } from "./churn-radar-demo.mjs";
 import { seedRevenue } from "./revenue-demo.mjs";
 import { seedForecast } from "./forecast-demo.mjs";
 import { seedLeadQuiz } from "./lead-quiz-demo.mjs";
+import { seedCoachGrowth } from "./coach-growth-demo.mjs";
 import { clearSubstitutions, seedSubstitution } from "./substitution-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
@@ -180,6 +181,7 @@ if (!pdfOnly) {
       await localizeDemoTraining(admin, { demoOrg, selfEmail: cfg.self.email }, locale);
       await localizeShopping(admin, { org: demoOrg, clientId: lena.id, locale });
       await localizeSocialPost(admin, { org: demoOrg, locale });
+      await seedCoachGrowth(admin, { org: demoOrg, locale });
       // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
       if (list.some((a) => a.shot.focus === "scan:menu")) await prepareMenuScan(admin, { email: cfg.self.email, demoOrg, locale });
       // Kühlschrank-Rezept: wie oben (Foto: node scripts/help/fridge-demo-image.mjs)

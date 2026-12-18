@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Warteliste, Kunden werben Kunden und Erfolgs-Galerie", items: [
+    "Warteliste auf der Coach-Website: Interessenten tragen sich ein und sehen ihren Platz, Coaches bieten freie Plätze der Reihe nach an.",
+    "Kunden werben Kunden: Kunden teilen ihren persönlichen Link, der Coach legt die Belohnung fest und hakt sie ab.",
+    "Erfolgs-Galerie auf der Coach-Website: Ergebnisse von Kunden mit ausdrücklicher Website-Freigabe, ohne Fotos.",
+  ] },
   { date: "2026-12-18", title: "Check-in-Schnellmodus, Kunden-Vergleich und Tipp-Karten", items: [
     "Check-in-Schnellmodus: offene Check-ins nacheinander per Tastatur prüfen, Textbausteine mit 1 bis 9 einfügen, mit Strg + Enter senden und weiter.",
     "Kunden-Vergleich: bis zu 4 Kunden nebeneinander mit Training, Ernährung, Check-ins, Stimmung, Gewicht und Abbruch-Risiko.",
@@ -359,6 +364,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Waitlist, clients refer clients and success gallery", items: [
+    "Waitlist on the coach website: people sign up and see their spot, coaches offer free spots in order.",
+    "Clients refer clients: clients share their personal link, the coach sets the reward and ticks it off.",
+    "Success gallery on the coach website: results of clients who explicitly approved the website display, without photos.",
+  ] },
   { date: "2026-12-18", title: "Check-in quick mode, client comparison and tip cards", items: [
     "Check-in quick mode: review open check-ins one after another by keyboard, insert snippets with 1 to 9, send with Ctrl + Enter and move on.",
     "Client comparison: up to 4 clients side by side with training, nutrition, check-ins, mood, weight and churn risk.",
@@ -704,6 +714,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Bekleme listesi, tavsiye programı ve başarı galerisi", items: [
+    "Koç web sitesinde bekleme listesi: ilgilenenler yazılır ve sıralarını görür, koçlar boş yerleri sırayla teklif eder.",
+    "Danışanlar danışan getirir: danışanlar kişisel bağlantılarını paylaşır, koç ödülü belirler ve işaretler.",
+    "Koç web sitesinde başarı galerisi: web sitesi gösterimine açıkça izin veren danışanların sonuçları, fotoğrafsız.",
+  ] },
   { date: "2026-12-18", title: "Check-in hızlı modu, danışan karşılaştırma ve ipucu kartları", items: [
     "Check-in hızlı modu: açık check-in'leri klavyeyle art arda incele, 1-9 ile hazır metin ekle, Ctrl + Enter ile gönder ve devam et.",
     "Danışan karşılaştırma: antrenman, beslenme, check-in'ler, ruh hali, kilo ve bırakma riskiyle en fazla 4 danışan yan yana.",
