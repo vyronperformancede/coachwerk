@@ -5469,6 +5469,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"craving_logs": {
+                  Row: {
+                    "after_intensity": number | null,"client_id": string,"id": string,"intensity": number,"kind": string,"logged_at": string,"organization_id": string,"outcome": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "after_intensity"?: number | null,"client_id": string,"id": string,"intensity": number,"kind": string,"logged_at"?: string,"organization_id": string,"outcome"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "after_intensity"?: number | null,"client_id"?: string,"id"?: string,"intensity"?: number,"kind"?: string,"logged_at"?: string,"organization_id"?: string,"outcome"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "craving_logs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "craving_logs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"pantry_items": {
+                  Row: {
+                    "best_before": string | null,"client_id": string,"created_at": string,"id": string,"name": string,"organization_id": string,"quantity": number | null,"unit": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "best_before"?: string | null,"client_id": string,"created_at"?: string,"id": string,"name": string,"organization_id": string,"quantity"?: number | null,"unit"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "best_before"?: string | null,"client_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"organization_id"?: string,"quantity"?: number | null,"unit"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pantry_items_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pantry_items_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"time_capsules": {
                   Row: {
                     "client_id": string,"created_at": string,"id": string,"message": string,"open_on": string,"opened_at": string | null,"organization_id": string,"snapshot": NonNullable<Json>
