@@ -12,6 +12,7 @@ import { seedTogether } from "../help/together-demo.mjs";
 import { seedGymTools } from "../help/gym-tools-demo.mjs";
 import { prepareSelfWishes } from "../help/admin-growth-demo.mjs";
 import { seedNutriTools } from "../help/nutri-tools-demo.mjs";
+import { DUEL_CODES, seedNutriExtra } from "../help/nutri-extra-demo.mjs";
 import { seedHabitPlans } from "../help/habit-plans-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
@@ -491,6 +492,16 @@ async function prepareNutriTools(locale) {
   const me = await selfClient(sb, cfg.self.email);
   await localizeNutrition(sb, me.id, locale);
   await seedNutriTools(sb, { org: me.organization_id, clientId: me.id, locale });
+}
+
+/** Produkt-Duell, Koffein-Uhr, Protein-Verteilung: Produkte und Koffein-Einträge der Selbst-Trackerin neu anlegen (nur lokal). */
+async function startNutriExtra(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  await localizeNutrition(sb, me.id, locale);
+  await seedNutriExtra(sb, { org: me.organization_id, clientId: me.id, locale });
+  return `/kunde/ernaehrung/duell?a=${DUEL_CODES.a}&b=${DUEL_CODES.b}`;
 }
 
 /** Offene Trainings der Kundin Lena löschen (nur lokal), damit die Startoptionen frisch beginnen. */
@@ -1289,6 +1300,14 @@ export const CLIPS = [
     { go: "/kunde/ernaehrung/heisshunger" }, { wait: 1200 },
     { tap: true, target: '[data-testid="sos-start"]' }, { wait: 2600 },
     { scrollTo: '[data-testid="sos-pattern"]', ms: 1200 }, { wait: 2000 },
+  ] },
+  { id: "self-nutriExtra", feature: "nutriExtra", as: "self", device: "mobile", start: startNutriExtra, steps: [
+    { wait: 1200 },
+    { scrollTo: '[data-testid="duel-result"]', ms: 1400 }, { wait: 2600 },
+    { go: "/kunde/ernaehrung/protein" }, { wait: 1200 },
+    { scrollTo: '[data-testid="protein-boosts"]', ms: 1200 }, { wait: 2200 },
+    { go: "/kunde/ernaehrung/koffein" }, { wait: 1800 },
+    { scrollTo: '[data-testid="caffeine-chart"]', ms: 1200 }, { wait: 2400 },
   ] },
   { id: "self-insights", feature: "insights", as: "self", device: "mobile", start: "/kunde", prepare: prepareInsights, steps: [
     { wait: 1200 },

@@ -72,6 +72,8 @@ export const helpArticles = [
   { slug: "ernaehrung-wochenkonto-augenmass-pause", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung", "[data-testid=week-bank]") },
   { slug: "ernaehrungs-werkzeuge", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/werkzeuge", "[data-testid=macro-puzzle]"), appPaths: ["/kunde/ernaehrung/werkzeuge", "/kunde/ernaehrung/vorrat"] },
   { slug: "kochmodus-und-heisshunger", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/heisshunger"), appPaths: ["/kunde/ernaehrung/heisshunger", "/kunde/ernaehrung/rezept"] },
+  { slug: "produkt-duell", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/duell?a=2000000000015&b=2000000000022", "[data-testid=duel-result]"), appPaths: ["/kunde/ernaehrung/duell"] },
+  { slug: "koffein-und-protein", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/koffein", "[data-testid=caffeine-chart]"), appPaths: ["/kunde/ernaehrung/koffein", "/kunde/ernaehrung/protein"] },
   { slug: "einkaufsliste", area: "selbst-tracker", group: "self-nutrition", shot: mobile("client", "/kunde/ernaehrung/einkaufsliste"), appPaths: ["/kunde/ernaehrung/einkaufsliste"] },
   { slug: "meal-prep", area: "selbst-tracker", group: "self-nutrition", shot: mobile("client", "/kunde/ernaehrung/einkaufsliste", "click:[data-testid=tab-prep]") },
   { slug: "supplements", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/supplements"), appPaths: ["/kunde/ernaehrung/supplements"] },

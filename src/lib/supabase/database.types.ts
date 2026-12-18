@@ -647,6 +647,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"caffeine_logs": {
+                  Row: {
+                    "client_id": string,"created_at": string,"id": string,"kind": string,"mg": number,"organization_id": string,"taken_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"id": string,"kind"?: string,"mg": number,"organization_id": string,"taken_at": string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"id"?: string,"kind"?: string,"mg"?: number,"organization_id"?: string,"taken_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "caffeine_logs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "caffeine_logs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"calendar_feeds": {
                   Row: {
                     "created_at": string,"last_used_at": string | null,"token_hash": string,"user_id": string

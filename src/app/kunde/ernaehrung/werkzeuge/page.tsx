@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, ChevronRight, Package, Siren } from "lucide-react";
+import { ArrowLeft, Beef, ChevronRight, Coffee, Package, Siren, Swords } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
 import { loadOrgFeatures } from "@/server/billing";
@@ -20,6 +20,9 @@ export default async function NutritionToolsPage() {
   const [foods, remaining] = await Promise.all([loadFrequentFoods(clientId, user.id, today), loadRemaining(clientId, today)]);
   const results = remaining ? macroPuzzle(remaining, foods) : [];
   const links = [
+    { href: "/kunde/ernaehrung/duell", icon: Swords, title: t("nutriExtra.links.duel"), text: t("nutriExtra.links.duelText"), id: "link-duel" },
+    { href: "/kunde/ernaehrung/protein", icon: Beef, title: t("nutriExtra.links.protein"), text: t("nutriExtra.links.proteinText"), id: "link-protein" },
+    { href: "/kunde/ernaehrung/koffein", icon: Coffee, title: t("nutriExtra.links.caffeine"), text: t("nutriExtra.links.caffeineText"), id: "link-caffeine" },
     { href: "/kunde/ernaehrung/heisshunger", icon: Siren, title: t("nutriTools.sos.title"), text: t("nutriTools.sos.lead"), id: "link-sos" },
     { href: "/kunde/ernaehrung/vorrat", icon: Package, title: t("nutriTools.pantry.title"), text: t("nutriTools.pantry.lead"), id: "link-pantry" },
   ];

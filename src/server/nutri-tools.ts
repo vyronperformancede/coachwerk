@@ -41,3 +41,24 @@ export async function loadRemaining(clientId: string, date: string): Promise<Mac
   const rest = (g: number | null, e: number) => (g == null ? 0 : Math.max(0, Math.round(g - e)));
   return { kcal: rest(goals.kcal, eaten.kcal), protein: rest(goals.protein_g, eaten.protein_g), carbs: rest(goals.carbs_g, eaten.carbs_g), fat: rest(goals.fat_g, eaten.fat_g) };
 }
+
+/** Protein-Verteilung: Einträge der letzten 7 Tage (inkl. heute) und das letzte Körpergewicht. */
+export async function loadProteinData(clientId: string, today: string): Promise<{ logs: { day: string; slot: string; protein: number }[]; weightKg: number | null }> {
+  const supabase = await createClient();
+  const [{ data: logs }, { data: weight }] = await Promise.all([
+    supabase.from("nutrition_logs").select("log_date, slot, protein_g").eq("client_id", clientId).gte("log_date", shift(today, -6)).lte("log_date", today).limit(3000),
+    supabase.from("body_measurements").select("value").eq("client_id", clientId).eq("metric_key", "weight").order("measured_on", { ascending: false }).limit(1).maybeSingle(),
+  ]);
+  return {
+    logs: (logs ?? []).map((l) => ({ day: l.log_date, slot: l.slot, protein: Number(l.protein_g ?? 0) })),
+    weightKg: weight?.value != null ? Number(weight.value) : null,
+  };
+}
+
+/** Koffein-Uhr: Einträge der letzten 36 Stunden (gestern Abend wirkt heute noch nach). */
+export async function loadCaffeineLogs(clientId: string): Promise<{ id: string; takenAt: string; mg: number; kind: string }[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("caffeine_logs").select("id, taken_at, mg, kind").eq("client_id", clientId)
+    .gte("taken_at", new Date(Date.now() - 36 * 3_600_000).toISOString()).order("taken_at").limit(100);
+  return (data ?? []).map((l) => ({ id: l.id, takenAt: l.taken_at, mg: l.mg, kind: l.kind }));
+}

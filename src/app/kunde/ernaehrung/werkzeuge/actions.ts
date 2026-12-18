@@ -68,3 +68,39 @@ export async function saveCravingAction(payload: unknown): Promise<Result> {
   revalidatePath("/kunde/ernaehrung/heisshunger");
   return { ok: true };
 }
+
+const caffeineSchema = z.object({
+  kind: z.enum(["espresso", "coffee", "coldBrew", "blackTea", "greenTea", "cola", "energy", "preworkout", "custom"]),
+  mg: z.number().int().min(1).max(1000),
+  takenAt: z.string().datetime({ offset: true }),
+});
+
+/** Koffein-Uhr: Dosis eintragen (höchstens 30 in 24 Stunden, Trigger in der Datenbank). */
+export async function addCaffeineAction(payload: unknown): Promise<Result> {
+  const { membership, clientId, user } = await requireClient();
+  if (!rateLimit(`caffeine:${user.id}`, 30, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const p = caffeineSchema.safeParse(payload);
+  if (!p.success) return { ok: false, error: "errors.validation" };
+  const at = new Date(p.data.takenAt).getTime();
+  // Nicht weiter als 2 Tage zurück und nicht in der Zukunft (5 Minuten Spielraum für Uhren)
+  if (at > Date.now() + 5 * 60_000 || at < Date.now() - 2 * 86_400_000) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("caffeine_logs").insert({
+    id: crypto.randomUUID(), organization_id: membership.organizationId, client_id: clientId, taken_at: new Date(at).toISOString(), mg: p.data.mg, kind: p.data.kind,
+  });
+  if (error) return { ok: false, error: error.message.includes("caffeine_limit") ? "errors.limitReached" : "errors.generic" };
+  revalidatePath("/kunde/ernaehrung/koffein");
+  return { ok: true };
+}
+
+/** Koffein-Uhr: Eintrag entfernen. */
+export async function removeCaffeineAction(id: unknown): Promise<Result> {
+  const { clientId } = await requireClient();
+  const p = z.string().uuid().safeParse(id);
+  if (!p.success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("caffeine_logs").delete().eq("id", p.data).eq("client_id", clientId);
+  if (error) return { ok: false, error: "errors.generic" };
+  revalidatePath("/kunde/ernaehrung/koffein");
+  return { ok: true };
+}

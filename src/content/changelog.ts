@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Produkt-Duell, Koffein-Uhr und Protein-Verteilung", items: [
+    "Produkt-Duell: zwei Produkte scannen und sofort sehen, welches besser in deine restlichen Makros von heute passt.",
+    "Koffein-Uhr: Koffeinspiegel über den Tag, Wert zur Schlafenszeit und bis wann der letzte Kaffee geht.",
+    "Protein-Verteilung: Eiweiß je Mahlzeit statt nur am Tag, mit Mengen-Tipps aus deinen Lebensmitteln für die schwächste Mahlzeit.",
+  ] },
   { date: "2026-12-18", title: "Aufwärm-Rechner, Geräte-Gedächtnis, Belohnungen und Gym-Karte", items: [
     "Aufwärm-Rechner im Training: aus deinem Arbeitsgewicht entstehen passende Aufwärmsätze, mit einem Tipp übernommen.",
     "Geräte-Gedächtnis: Sitzhöhe, Pin und Griff je Übung und Studio merken. Beim nächsten Mal steht es direkt bei der Übung.",
@@ -349,6 +354,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Product duel, caffeine clock and protein distribution", items: [
+    "Product duel: scan two products and instantly see which one fits your remaining macros for today better.",
+    "Caffeine clock: your caffeine level through the day, the value at bedtime and until when your last coffee is fine.",
+    "Protein distribution: protein per meal instead of only per day, with amount tips from your own foods for the weakest meal.",
+  ] },
   { date: "2026-12-18", title: "Warm-up calculator, machine memory, rewards and gym card", items: [
     "Warm-up calculator in your workout: your working weight turns into matching warm-up sets, added with one tap.",
     "Machine memory: save seat height, pin and grip per exercise and gym. Next time it shows right at the exercise.",
@@ -684,6 +694,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Ürün düellosu, kafein saati ve protein dağılımı", items: [
+    "Ürün düellosu: İki ürünü tara ve bugünkü kalan makrolarına hangisinin daha iyi uyduğunu hemen gör.",
+    "Kafein saati: Gün boyu kafein seviyen, yatma saatindeki değer ve son kahvenin ne zamana kadar içilebileceği.",
+    "Protein dağılımı: Sadece günlük değil öğün başına protein; en zayıf öğün için kendi besinlerinden miktar ipuçlarıyla.",
+  ] },
   { date: "2026-12-18", title: "Isınma hesaplayıcı, alet hafızası, ödüller ve spor kartı", items: [
     "Antrenmanda ısınma hesaplayıcı: Çalışma ağırlığından uygun ısınma setleri çıkar, tek dokunuşla eklenir.",
     "Alet hafızası: Koltuk yüksekliği, pim ve tutuşu egzersiz ve salon bazında kaydet. Bir dahaki sefere doğrudan egzersizde görünür.",

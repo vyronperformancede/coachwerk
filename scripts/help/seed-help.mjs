@@ -23,6 +23,7 @@ import { seedAdminOps } from "./admin-ops-demo.mjs";
 import { seedAdminGrowth } from "./admin-growth-demo.mjs";
 import { seedCoachTools } from "./coach-tools-demo.mjs";
 import { seedNutriTools } from "./nutri-tools-demo.mjs";
+import { seedNutriExtra } from "./nutri-extra-demo.mjs";
 import { seedHabitPlans } from "./habit-plans-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -240,6 +241,7 @@ await seedAdminOps(admin, { url: URL_, anon: ANON, password, domain: DOMAIN });
 await seedAdminGrowth(admin, { domain: DOMAIN, selfUserId: jana.id });
 await seedNutriTools(admin, { org, clientId: me.id });
 await seedGymTools(admin, { org, clientId: me.id });
+await seedNutriExtra(admin, { org, clientId: me.id });
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "lunch", "Bowl aus der Kantine", ["#c58b4a", "#3f8f3a", "#efe3c2"]);
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "breakfast", null, ["#e8c77a", "#b23a48", "#f3ead2"]);
 

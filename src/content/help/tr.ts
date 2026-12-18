@@ -294,6 +294,39 @@ export const helpTr: HelpTexts = {
         "„Yine de yedim“ başarısızlık değildir: Gözlemlediğin her dalga örüntüyü netleştirir.",
       ],
     },
+    "produkt-duell": {
+      title: "Ürün düellosu: iki ürünü karşılaştır",
+      summary: "Markette iki ürün arasında mı kaldın? İkisini de tara ve bugünkü kalan makrolarına hangisinin daha iyi uyduğunu hemen gör.",
+      steps: [
+        "“Beslenme”yi, ardından “Beslenme araçları”nı aç ve “Ürün düellosu”na dokun.",
+        "“Ürün A” altında “Barkod tara”ya dokun ve kamerayı barkoda tut. Ya da adıyla ara veya barkodu yaz.",
+        "Aynısını “Ürün B” için yap. Miktar bir porsiyon veya 100 g olarak gelir; örneğin bütün bir kaba değiştirebilirsin.",
+        "Altta karşılaştırmayı görürsün: kalori, protein, karbonhidrat, yağ ve 100 kcal başına protein. Daha iyi değer altın renkle işaretlenir, kazanan kısa bir gerekçeyle taç alır.",
+        "“… günlüğe ekle” kazananı doğrudan mevcut öğüne ekler.",
+      ],
+      tips: [
+        "Bugünkü kalan kalori ve makrolarına yalnızca bir ürün uyuyorsa o kazanır. İkisi de uyuyorsa 100 kcal başına belirgin şekilde daha fazla protein içeren, aksi halde daha az kalorili olan kazanır.",
+        "Kalori hedefi olmadan düello yalnızca 100 kcal başına proteini karşılaştırır. Hedefleri Beslenme › Ayarlar altında belirlersin.",
+        "Taranan ürünler, günlük tarayıcısında olduğu gibi kendi besinlerine kaydedilir.",
+      ],
+    },
+    "koffein-und-protein": {
+      title: "Kafein saati ve protein dağılımı",
+      summary: "Ne kadar kafein hâlâ etkili ve son kahve ne zamana kadar? Proteinin öğünlerine ne kadar iyi dağılıyor?",
+      steps: [
+        "“Beslenme”yi, ardından “Beslenme araçları”nı aç ve “Kafein saati”ne dokun.",
+        "Bir içeceğe dokun, örneğin “Espresso” veya “Enerji içeceği”. Saat şimdiye ayarlıdır; daha önce içtiklerin için değiştir. Diğer içecekler için miligramı kendin gir.",
+        "Üstte şu an kanında ne kadar kafein olduğunu, yatma saatinde ne kadar kalacağını ve bugünkü toplamı görürsün. Altında uykunu bozmadan bir kahvenin daha ne zamana kadar içilebileceği ve bugünün eğrisi yer alır.",
+        "“Ayarlar” altında yatma saatini ve yarı ömrü (genellikle 4 ila 6 saat) belirlersin. Cihazın bunu hatırlar.",
+        "Protein dağılımı: Beslenme araçlarında “Protein dağılımı”na dokun. Bugün öğün başına proteini ve son 7 günün ortalamasını görürsün. Çizgi öğün başına yön gösterici değeri işaretler.",
+        "Bir ana öğünde protein azsa uygulama sık yediğin besinlerden uygun miktarlar önerir.",
+      ],
+      tips: [
+        "Kafein saati ortalama değerlerle hesaplar. Yatma saatinde 50 mg'nin altında kafein çoğu kişiyi pek rahatsız etmez. Günde 400 mg'den veya tek seferde 200 mg'den fazlası işaretlenir.",
+        "Protein yön gösterici değeri öğün başına kilogram başına 0,4 g'dır (20 ila 50 g). Kayıtlı kilo yoksa 25 g geçerlidir.",
+        "Koçun kafein kayıtlarını görebilir ama değiştiremez.",
+      ],
+    },
     "trainings-modi": {
       title: "15 dakika, seyahat modu, geri dönüş ve geçmişteki sen",
       summary: "Vaktin az, salon yok ya da uzun bir ara mı verdin: plan gününü duruma göre başlat ve antrenmanda kendini 4, 8 veya 12 hafta önceki halinle karşılaştır.",
