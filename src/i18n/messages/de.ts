@@ -3204,6 +3204,7 @@ export const de = {
     maintenanceAdmin: "Wartungsmodus ist aktiv – nur Plattform-Admins sehen die App.",
   },
   push: {
+    nativeDenied: "Mitteilungen sind für A-I-1 ausgeschaltet. Du kannst sie in den iPhone-Einstellungen unter Mitteilungen › A-I-1 erlauben.",
     title: "Push-Benachrichtigungen auf diesem Gerät",
     intro: "Push-Nachrichten zeigen nur einen allgemeinen Hinweis (z. B. „Du hast eine neue Nachricht.“) – keine Inhalte.",
     enable: "Auf diesem Gerät aktivieren", disable: "Auf diesem Gerät deaktivieren", enabled: "Push ist auf diesem Gerät aktiv.",

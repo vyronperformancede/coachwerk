@@ -17,11 +17,11 @@ workflows:
         XCODE_PROJECT: mobile/ios/App/App.xcodeproj
         XCODE_SCHEME: App
     scripts:
-      - name: Bundle-ID-Funktionen (HealthKit, Associated Domains)
+      - name: Bundle-ID-Funktionen (HealthKit, Associated Domains, Push)
         script: |
           RID=$(app-store-connect bundle-ids list --bundle-id-identifier "$BUNDLE_ID" --strict-match-identifier --platform IOS --json | jq -r '.[0].id')
           echo "Bundle-ID-Ressource: $RID"
-          app-store-connect bundle-ids enable-capabilities "$RID" --capability HealthKit "Associated Domains" || echo "Funktionen bereits aktiv"
+          app-store-connect bundle-ids enable-capabilities "$RID" --capability HealthKit "Associated Domains" "Push Notifications" || echo "Funktionen bereits aktiv"
       - name: Signierung
         script: |
           keychain initialize

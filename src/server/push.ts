@@ -4,6 +4,8 @@ import { createServiceClient } from "@/lib/supabase/server";
 import { createTranslator, type MessageKey } from "@/i18n/translate";
 import { messagesFor } from "@/i18n/dictionaries";
 import { brand } from "@/config/brand";
+import { apnsSender } from "@/server/apns";
+import { apnsToken, isApnsEndpoint } from "@/lib/push/native";
 
 /**
  * Web-Push (VAPID). Ohne VAPID-Schlüssel ist Push deaktiviert – es wird nichts vorgetäuscht.
@@ -41,26 +43,44 @@ export function pushPayload(category: string, link: string | null, locale: strin
 }
 
 export async function sendPushOutbox(limit = 100) {
-  if (!init()) return { sent: 0, failed: 0, skipped: true };
+  const web = init();
+  const apns = apnsSender();
+  if (!web && !apns) return { sent: 0, failed: 0, skipped: true };
   const db = createServiceClient();
   const { data, error } = await db.rpc("claim_push_outbox", { p_limit: limit });
-  if (error || !data) return { sent: 0, failed: 0, skipped: false };
+  if (error || !data) { apns?.close(); return { sent: 0, failed: 0, skipped: false }; }
   let sent = 0, failed = 0;
-  for (const item of data as unknown as ClaimedPush[]) {
-    const payload = pushPayload(item.category, item.link, item.locale);
-    const gone: string[] = [], delivered: string[] = [];
-    for (const s of item.subscriptions) {
-      try {
-        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 60 * 60 * 24, urgency: "normal" });
-        delivered.push(s.id);
-      } catch (e) {
-        const status = (e as { statusCode?: number }).statusCode;
-        if (status === 404 || status === 410) gone.push(s.id);
+  try {
+    for (const item of data as unknown as ClaimedPush[]) {
+      const payload = pushPayload(item.category, item.link, item.locale);
+      const gone: string[] = [], delivered: string[] = [];
+      let attempted = 0;
+      for (const s of item.subscriptions) {
+        if (isApnsEndpoint(s.endpoint)) {
+          // iOS-App: ohne APNs-Schlüssel nicht zustellbar, aber auch nicht löschen
+          if (!apns) continue;
+          attempted++;
+          const r = await apns.send(apnsToken(s.endpoint), JSON.parse(payload) as { title: string; body: string; url: string; tag: string });
+          if (r === "ok") delivered.push(s.id); else if (r === "gone") gone.push(s.id);
+          continue;
+        }
+        if (!web) continue;
+        attempted++;
+        try {
+          await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 60 * 60 * 24, urgency: "normal" });
+          delivered.push(s.id);
+        } catch (e) {
+          const status = (e as { statusCode?: number }).statusCode;
+          if (status === 404 || status === 410) gone.push(s.id);
+        }
       }
+      // Nicht versuchte Geräte (Kanal ohne Schlüssel) zählen nicht als Fehler
+      const ok = delivered.length > 0 || attempted === 0 || gone.length === attempted;
+      await db.rpc("complete_push", { p_id: item.id, p_ok: ok, p_gone: gone, p_delivered: delivered });
+      if (ok) sent++; else failed++;
     }
-    const ok = delivered.length > 0 || item.subscriptions.length === 0 || gone.length === item.subscriptions.length;
-    await db.rpc("complete_push", { p_id: item.id, p_ok: ok, p_gone: gone, p_delivered: delivered });
-    if (ok) sent++; else failed++;
+  } finally {
+    apns?.close();
   }
   return { sent, failed, skipped: false };
 }

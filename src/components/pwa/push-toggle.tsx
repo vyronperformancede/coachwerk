@@ -7,8 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/feedback";
 import { registerPushSubscriptionAction, removePushSubscriptionAction } from "@/server/notification-actions";
 import { isIos } from "./install-hint";
+import { NativePushToggle } from "./native-push-toggle";
+import { isNativeIos } from "@/lib/native/bridge";
+import { NATIVE_PUSH_TOKEN_KEY } from "@/lib/native/push";
+import { removeNativePushAction } from "@/server/notification-actions";
 
-type State = "loading" | "unsupported" | "ios" | "denied" | "off" | "on";
+type State = "loading" | "native" | "unsupported" | "ios" | "denied" | "off" | "on";
 
 function urlBase64ToUint8Array(base64: string) {
   const padded = (base64 + "=".repeat((4 - (base64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/");
@@ -32,6 +36,7 @@ export function PushToggle({ publicKey }: { publicKey: string | null }) {
 
   useEffect(() => {
     (async () => {
+      if (isNativeIos()) return setState("native");
       const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
       const standalone = window.matchMedia("(display-mode: standalone)").matches;
       if (!supported) return setState(isIos() && !standalone ? "ios" : "unsupported");
@@ -42,8 +47,9 @@ export function PushToggle({ publicKey }: { publicKey: string | null }) {
     })().catch(() => setState("unsupported"));
   }, []);
 
-  if (!publicKey) return <p className="text-sm text-fg-3">{t("push.notConfigured")}</p>;
   if (state === "loading") return null;
+  if (state === "native") return <NativePushToggle />;
+  if (!publicKey) return <p className="text-sm text-fg-3">{t("push.notConfigured")}</p>;
   if (state === "unsupported") return <p className="text-sm text-fg-3">{t("push.unsupported")}</p>;
   if (state === "ios") return <p className="text-sm text-fg-3">{t("push.iosHint")}</p>;
   if (state === "denied") return <p className="text-sm text-fg-3">{t("push.denied")}</p>;
@@ -82,6 +88,12 @@ export function PushToggle({ publicKey }: { publicKey: string | null }) {
 /** Vor dem Abmelden: Push-Abo dieses Geräts entfernen (der Browser-Speicher wird anschließend ohnehin geleert). */
 export async function unsubscribePushBeforeLogout() {
   try {
+    const native = isNativeIos() ? localStorage.getItem(NATIVE_PUSH_TOKEN_KEY) : null;
+    if (native) {
+      await Promise.race([removeNativePushAction(native), new Promise((r) => setTimeout(r, 2000))]);
+      localStorage.removeItem(NATIVE_PUSH_TOKEN_KEY);
+      return;
+    }
     if (!("serviceWorker" in navigator)) return;
     const reg = await navigator.serviceWorker.getRegistration();
     const sub = await reg?.pushManager?.getSubscription();

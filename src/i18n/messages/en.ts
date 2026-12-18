@@ -2750,6 +2750,7 @@ export const en: Messages = {
     maintenanceAdmin: "Maintenance mode is active – only platform admins can see the app.",
   },
   push: {
+    nativeDenied: "Notifications are turned off for A-I-1. You can allow them in the iPhone Settings under Notifications › A-I-1.",
     title: "Push notifications on this device",
     intro: "Push notifications only show a general notice (e.g. “You have a new message.”) – no content.",
     enable: "Enable on this device", disable: "Disable on this device", enabled: "Push is active on this device.",
