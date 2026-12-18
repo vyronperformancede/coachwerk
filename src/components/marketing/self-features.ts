@@ -1,4 +1,4 @@
-import { CalendarHeart, ChefHat, HeartPulse, Camera, Clapperboard, ShoppingBasket, ScanText, Footprints, Repeat, ScanEye, Dumbbell, LineChart, ListTodo, Medal, Salad, Smile, Sparkles, Timer, TimerReset, UserSearch, CalendarClock } from "lucide-react";
+import { CalendarHeart, ChefHat, HeartPulse, Camera, Clapperboard, ShoppingBasket, ScanText, Footprints, Repeat, ScanEye, Dumbbell, LineChart, ListTodo, Medal, Salad, Smile, Sparkles, Timer, TimerReset, UserSearch, CalendarClock, Luggage, PanelsTopLeft } from "lucide-react";
 
 /** Funktionen für Selbst-Tracker, jeweils mit dem kleinsten Nutzer-Abo, das sie enthält (siehe Preisseite). */
 export const SELF_FEATURES = [
@@ -8,6 +8,7 @@ export const SELF_FEATURES = [
   { key: "circuits", Icon: Repeat, from: "basic" },
   { key: "formCheck", Icon: ScanEye, from: "basic" },
   { key: "recovery", Icon: HeartPulse, from: "basic" },
+  { key: "trainingModes", Icon: Luggage, from: "basic" },
   { key: "progress", Icon: LineChart, from: "basic" },
   { key: "forecast", Icon: CalendarClock, from: "basic" },
   { key: "habits", Icon: ListTodo, from: "basic" },
@@ -15,6 +16,7 @@ export const SELF_FEATURES = [
   { key: "weekRecap", Icon: Clapperboard, from: "basic" },
   { key: "yearReview", Icon: Sparkles, from: "basic" },
   { key: "dailyCheck", Icon: Smile, from: "basic" },
+  { key: "appMenu", Icon: PanelsTopLeft, from: "basic" },
   { key: "cycleSync", Icon: CalendarHeart, from: "basic" },
   { key: "nutrition", Icon: Salad, from: "plus" },
   { key: "mealPhotos", Icon: Camera, from: "plus" },

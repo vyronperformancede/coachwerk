@@ -386,6 +386,13 @@ async function resetNutrition(locale) {
   await localizeNutrition(sb, me.id, locale);
 }
 
+/** Offene Trainings der Kundin Lena löschen (nur lokal), damit die Startoptionen frisch beginnen. */
+async function clearOpenSessions() {
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const lena = await selfClient(sb, "kundin1@demo.coachwerk.invalid");
+  await sb.from("workout_sessions").delete().eq("client_id", lena.id).in("status", ["in_progress", "paused"]);
+}
+
 /** Kundin Lena (Plan vom Coach): einmalig eine Woche Tagebuch anlegen, Frühstück/Snack von heute leeren (nur lokal). */
 async function resetClientNutrition(locale) {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
@@ -1043,17 +1050,47 @@ export const CLIPS = [
     { scroll: 1250, ms: 2600 }, { wait: 2400 },
   ] },
   // Neues Tagebuch: Plus am Frühstück, Suche beim Tippen (Grunddatenbank), Ein-Tipp-Plus, dann Wochenauswertung
+  // Tagebuch im Tagebuch-Stil: Plus → Lebensmittel → Mahlzeit wählen → Suche; Wasser; morgen vorplanen
   { id: "self-nutrition", feature: "nutrition", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: resetNutrition, steps: [
-    { wait: 700 },
-    { tap: true, target: '[data-testid="slot-breakfast"] button:has(.lucide-plus)' }, { wait: 700 },
+    { wait: 900 },
+    { tap: true, target: '[data-testid="diary-fab"]' }, { wait: 900 },
+    { tap: true, target: '[data-testid="sheet-food"]' }, { wait: 1100 },
+    { tap: true, target: '[data-testid="sheet-meal-breakfast"]' }, { wait: 700 },
     { type: { de: "Haferfl", en: "oat fl", tr: "yulaf" }, target: "#diary-q" }, { wait: 1300 },
     { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
-    { tap: true, target: '[data-testid="slot-breakfast"] button:has(.lucide-plus)' }, { wait: 700 },
+    { tap: true, target: '[data-testid="add-breakfast"]' }, { wait: 700 },
     { type: { de: "Banane", en: "banana", tr: "yumurta" }, target: "#diary-q" }, { wait: 1300 },
-    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1300 },
-    { scroll: 360, ms: 1600 }, { wait: 700 },
-    { tap: true, nav: true, from: "/kunde/ernaehrung", target: 'main a[href^="/kunde/ernaehrung/woche"]' }, { wait: 900 },
-    { scroll: 560, ms: 2400 }, { wait: 500 }, { scroll: 420, ms: 1800 },
+    { tap: true, target: 'dialog[open] ul > li:first-child button[aria-label]' }, { wait: 1500 },
+    { scrollTo: '[data-testid="water-row"]', ms: 1400 }, { wait: 400 },
+    { tap: true, target: '[data-testid="water-row"] button:has(.lucide-plus)' }, { wait: 1200 },
+    { eval: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, { wait: 900 },
+    { run: async (page) => {
+      const d = new Date(Date.now() + 86_400_000).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+      await page.locator(`[data-testid="day-${d}"]`).click(); await page.waitForURL(/date=/);
+    } }, { wait: 2800 },
+  ] },
+  // Aufgeräumtes Menü: Gruppen aufklappen, „?“-Erklärung, Reihenfolge in den Einstellungen
+  { id: "self-appMenu", feature: "appMenu", as: "self", device: "mobile", start: "/kunde", steps: [
+    { eval: () => localStorage.removeItem("cw-nav-groups") }, { go: "/kunde" }, { wait: 900 },
+    { tap: true, target: 'button[aria-controls="mobile-nav"]' }, { wait: 900 },
+    { tap: true, target: '#mobile-nav [data-nav-group="health"] > button' }, { wait: 900 },
+    { tap: true, target: '#mobile-nav [aria-controls^="nav-help--kunde-"]' }, { wait: 2600 },
+    { tap: true, target: '#mobile-nav [data-nav-group="motivation"] > button' }, { wait: 1600 },
+    { go: "/kunde/einstellungen#menue" }, { wait: 500 },
+    { scrollTo: '[data-testid="nav-order"]', ms: 1800 }, { wait: 2200 },
+  ] },
+  // Training für jede Lage: Startoptionen, Reise-Modus, 15 Minuten mit „Gegen mein früheres Ich“
+  { id: "self-trainingModes", feature: "trainingModes", as: "client", device: "mobile", start: "/kunde/training", prepare: clearOpenSessions, steps: [
+    { eval: () => { localStorage.removeItem("cw-ghost-weeks"); localStorage.removeItem("cw-travel-equipment"); } }, { go: "/kunde/training" }, { wait: 800 },
+    { tap: true, target: '[data-testid="start-options"] summary' }, { wait: 900 },
+    { scrollTo: '[data-testid="travel-mode"]', ms: 1400 }, { wait: 500 },
+    { tap: true, target: '[data-testid="travel-band"]' }, { wait: 700 },
+    { tap: true, nav: true, from: "/kunde/training", target: '[data-testid="start-travel"]' }, { wait: 3000 },
+    { run: async (page) => { await page.goto(page.url().split("/kunde/")[0] + "/kunde/training"); } }, { wait: 500 },
+    { tap: true, target: '[data-testid="start-options"] summary' }, { wait: 700 },
+    { tap: true, nav: true, from: "/kunde/training", target: '[data-testid="start-short"]' }, { wait: 1800 },
+    { tap: true, target: '[data-testid="ghost-4"]' }, { wait: 900 },
+    { tap: true, target: 'main ol > li ul button[aria-pressed="false"]' }, { wait: 2600 },
   ] },
   { id: "self-mealPhotos", feature: "mealPhotos", as: "self", device: "mobile", start: "/kunde/ernaehrung", steps: [
     { scroll: 360, ms: 1600 }, { wait: 500 },
