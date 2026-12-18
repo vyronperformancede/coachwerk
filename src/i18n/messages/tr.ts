@@ -41,6 +41,7 @@ import { trAdminGrowth } from "./admin-growth/tr";
 import { trNutriTools } from "./nutri-tools/tr";
 import { trNutriExtra } from "./nutri-extra/tr";
 import { trCoachExtra } from "./coach-extra/tr";
+import { trCoachGrowth } from "./coach-growth/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -90,6 +91,7 @@ export const tr: Messages = {
   nutriTools: trNutriTools,
   nutriExtra: trNutriExtra,
   coachExtra: trCoachExtra,
+  coachGrowth: trCoachGrowth,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -237,6 +239,8 @@ export const tr: Messages = {
     revenueCockpit: "Gelir kokpiti",
     retention: "Bağlılık",
     tipCards: "İpucu kartları",
+    waitlist: "Bekleme listesi",
+    clientReferrals: "Danışanlar danışan getirir",
     coachInsights: "Koç içgörüleri",
     goalContract: "Hedef sözleşmesi",
     myQuestions: "Koça sorular",
@@ -3183,6 +3187,7 @@ export const tr: Messages = {
       coachDay: { title: "Bugünün listesi ve soru kutusu", text: "Tahmini süreyle bugün için her şey, gündem olarak danışan soruları, danışan hafızası ve yanıt süresi ışığı." },
       coachPlans: { title: "Plan uyarıları ve kapanış raporu", text: "Şikayet uyarıları, gerekçeli plan değişiklikleri, koruma planı, paket fiyat hesaplayıcı ve takvim aboneliği." },
       coachSpeed: { title: "Hızlı mod, danışan karşılaştırma ve ipucu kartları", text: "Check-in'leri hazır metinlerle klavyeden art arda tamamla, en fazla 4 danışanı yan yana karşılaştır ve fitness ipuçlarını kendi markanla Instagram görseline dönüştür." },
+      siteGrowth: { title: "Bekleme listesi ve tavsiye", text: "Web sitende bekleme listesi, danışan tavsiyesi ve onaylı başarı galerisi." },
       forecast: { title: "Hedef tahmini", text: "„Böyle devam edersen hedefine 14 Mart'ta ulaşırsın“: danışanlarının ölçümlerinden grafik, planda durumu ve haftalık tempo için ya şöyle olsaydı kaydırıcısıyla tahmin." },
       socialPost: { title: "Instagram için başarı hikâyeleri", text: "Danışanının onayıyla önce/sonra fotoğrafları, kilo eğrisi ve kişisel rekorlar kendi markanla hazır bir gönderi, hikâye veya reel olur. Neyin gösterileceğine danışan karar verir." },
       aiPlan: { title: "Anamnezden yapay zekâ plan taslağı", text: "Tek tıkla yapay zekâ anket, hedefler ve sakatlıklardan eksiksiz bir antrenman ve beslenme planı taslağı hazırlar. Sen kontrol eder, uyarlar ve yayınlarsın." },
@@ -3263,6 +3268,9 @@ export const tr: Messages = {
     checkinQuick: "Check-in hızlı modu",
     clientCompare: "Danışan karşılaştırması",
     tipCards: "İpucu kartları",
+    waitlist: "Bekleme listesi",
+    clientReferrals: "Danışanlar danışan getirir",
+    recommendCoach: "Tavsiye et",
     productDuel: "Ürün düellosu",
     caffeine: "Kafein saati",
     proteinSplit: "Protein dağılımı",

@@ -71,3 +71,13 @@ export const loadResultsSeal = cache(async (slug: string): Promise<ResultsSeal |
   const s = data as unknown as ResultsSeal | null;
   return s && (s.avg_kg_12w != null || s.checkin_rate != null) ? s : null;
 });
+
+export interface GalleryEntry { name?: string; quote?: string; kg?: number; weeks?: number; workouts?: number }
+export interface SiteExtras { waitlist: boolean; waitlist_note: string | null; waitlist_count: number | null; gallery: GalleryEntry[] }
+
+/** R3b: Warteliste und Erfolgs-Galerie der veröffentlichten Website (Galerie nur mit Website-Freigabe der Kunden). */
+export const loadSiteExtras = cache(async (slug: string): Promise<SiteExtras | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("public_site_extras", { p_slug: slug });
+  return (data as unknown as SiteExtras | null) ?? null;
+});

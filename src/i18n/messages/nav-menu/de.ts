@@ -53,6 +53,8 @@ export const deNavMenu = {
     revenueCockpit: "Monatsumsatz, Prognose für 3 Monate und Hinweise wie auslaufende Verträge oder Upgrade-Kandidaten.",
     retention: "Abbruch-Radar: zeigt, welche Kunden abspringen könnten, mit Gründen und Nachrichtenvorschlag. Dazu Hinweise und Befragungen.",
     tipCards: "Fitness-Tipps, Mythen und Listen als Instagram-Bild in deinem Branding erstellen.",
+    waitlist: "Wer sich auf deiner Website für einen freien Platz eingetragen hat, in Reihenfolge.",
+    clientReferrals: "Deine Kunden empfehlen dich per Link weiter, du legst die Belohnung fest.",
     coachInsights: "Kapazitäts-Planer (wie viele Kunden noch passen) und Plan-Wirksamkeit deiner Vorlagen über alle Kunden.",
     automations: "Wiederkehrende Abläufe automatisch erledigen lassen, etwa Begrüßungsnachrichten oder Erinnerungen.",
     team: "Mitarbeitende einladen und festlegen, was sie sehen und bearbeiten dürfen.",

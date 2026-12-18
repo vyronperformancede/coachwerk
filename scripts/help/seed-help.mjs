@@ -22,6 +22,7 @@ import { seedGymTools } from "./gym-tools-demo.mjs";
 import { seedAdminOps } from "./admin-ops-demo.mjs";
 import { seedAdminGrowth } from "./admin-growth-demo.mjs";
 import { seedCoachTools } from "./coach-tools-demo.mjs";
+import { seedCoachGrowth } from "./coach-growth-demo.mjs";
 import { seedNutriTools } from "./nutri-tools-demo.mjs";
 import { seedNutriExtra } from "./nutri-extra-demo.mjs";
 import { seedHabitPlans } from "./habit-plans-demo.mjs";
@@ -260,6 +261,7 @@ if (process.env.DEMO_PASSWORD) {
   const coachUser = must(await coachC.auth.getUser(), "Coach").user;
   await seedNutritionGoals(admin, { org: demo.id, clientId: lena.id, userId: coachUser.id, byStaff: true, activeFast: false, kcal: 1900, suggested: 1800 });
   await seedCoachTools(admin, { org: demo.id, clientId: lena.id, coachUserId: coachUser.id, today: localDay(0) });
+  await seedCoachGrowth(admin, { org: demo.id });
 }
 
 writeFileSync(".help-shots.json", JSON.stringify({ password, admin: { email: sa.email, secret: factor.totp.secret }, self: { email: jana.email }, demoOrg: demo.id }, null, 2));

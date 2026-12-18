@@ -1116,6 +1116,20 @@ export const helpEn: HelpTexts = {
         "Numbers show correlations, not proof. From about 3 clients per template they become meaningful.",
       ],
     },
+    "weiterempfehlen": {
+      title: "Recommend your coach",
+      summary: "Share your personal link and get your coach's reward when someone becomes a client through it.",
+      steps: [
+        "If your coach has switched on the referral program, your home screen shows “Recommend your coach”. Tap it.",
+        "At the top you see the reward per new client.",
+        "Tap “Copy link” or “Share” and send the link to friends.",
+        "Below you see how many enquired, how many became clients and what you've already been rewarded for.",
+      ],
+      tips: [
+        "The person you recommend doesn't see your name. Your coach sees whose link they came through.",
+        "Your coach gives you the reward directly.",
+      ],
+    },
     "fragen-an-den-coach": {
       title: "Questions for your coach and plan changes",
       summary: "Collect questions for your next talk, see what changed in your plan and how fast your coach replies.",
@@ -1175,6 +1189,50 @@ export const helpEn: HelpTexts = {
       tips: [
         "Set your logo and color under Website or Branding.",
         "Cards are not saved. Download them before you leave the page.",
+      ],
+    },
+    "warteliste": {
+      title: "Waitlist on your website",
+      summary: "Fully booked? People sign up on your website and you offer spots in the right order.",
+      steps: [
+        "Open “Website” and tick “Offer a waitlist on the website”. Optionally add your own text. Save.",
+        "Your website shows a “Waitlist” section with first name, email, goal and consent. After signing up, the person sees their spot.",
+        "Under “Sales & finance” → “Waitlist” you see all entries, oldest first, with goal and email.",
+        "When a spot opens, tap “Offer a spot”. The entry moves to your leads with status “Contacted”. Then email the person.",
+        "“Remove” takes someone off the list.",
+      ],
+      tips: [
+        "If someone comes through a client's referral link, the entry shows “Referred”.",
+        "Publicly only the number of people waiting is shown, never names.",
+      ],
+    },
+    "kunden-werben-kunden": {
+      title: "Clients refer clients",
+      summary: "Your clients recommend you with a personal link; you set the reward and tick it off.",
+      steps: [
+        "Open “Sales & finance” → “Clients refer clients”.",
+        "Tick “Switch on the referral program for my clients”, enter the reward, for example “1 month free”, and save.",
+        "Your clients see a hint on their home screen and, under “Recommend”, their personal link to copy or share.",
+        "Anyone who opens your website or application through the link and enquires appears here with the referrer's name.",
+        "When the person becomes a client, tap “Reward handed out” once you've given the reward.",
+      ],
+      tips: [
+        "The link leads to your website if it is published, otherwise to your application.",
+        "The referred person doesn't see the referrer's name.",
+      ],
+    },
+    "erfolgs-galerie": {
+      title: "Success gallery on your website",
+      summary: "Show your clients' results on your website, only with their explicit approval and without photos.",
+      steps: [
+        "Ask your clients for their approval as with the success post. In their approval they can also tick “Also show in the success gallery on the website”.",
+        "Open “Website” and tick “Show success gallery on the website”. Below you see how many clients allowed the website display.",
+        "Your website shows up to 12 cards with name as approved, quote, weight change (if allowed), weeks in coaching and workouts.",
+        "If a client withdraws their approval, their card disappears immediately.",
+      ],
+      tips: [
+        "Photos are never shown in the gallery.",
+        "A note that results vary is shown automatically below the gallery.",
       ],
     },
     "heute-liste": {

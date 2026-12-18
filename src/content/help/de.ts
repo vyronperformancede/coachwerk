@@ -1120,6 +1120,20 @@ export const helpDe: HelpTexts = {
         "Zahlen zeigen Zusammenhänge, keine Beweise. Ab etwa 3 Kunden je Vorlage werden sie aussagekräftig.",
       ],
     },
+    "weiterempfehlen": {
+      title: "Deinen Coach weiterempfehlen",
+      summary: "Teile deinen persönlichen Link und erhalte die Belohnung deines Coaches, wenn jemand darüber Kunde wird.",
+      steps: [
+        "Hat dein Coach das Empfehlungsprogramm eingeschaltet, siehst du auf der Startseite den Hinweis „Empfiehl deinen Coach weiter“. Tippe darauf.",
+        "Oben steht die Belohnung pro neuem Kunden.",
+        "Tippe auf „Link kopieren“ oder „Teilen“ und schick den Link an Freunde.",
+        "Unten siehst du, wie viele angefragt haben, wie viele Kunde geworden sind und wofür du schon belohnt wurdest.",
+      ],
+      tips: [
+        "Die Person, die du empfiehlst, sieht deinen Namen nicht. Dein Coach sieht, über wessen Link sie kam.",
+        "Die Belohnung gibt dir dein Coach direkt.",
+      ],
+    },
     "fragen-an-den-coach": {
       title: "Fragen an den Coach und Plan-Änderungen",
       summary: "Sammle Fragen für das nächste Gespräch, sieh, was sich an deinem Plan geändert hat und wie schnell dein Coach antwortet.",
@@ -1179,6 +1193,50 @@ export const helpDe: HelpTexts = {
       tips: [
         "Logo und Farbe stellst du unter Website bzw. Branding ein.",
         "Die Karten werden nicht gespeichert. Lade sie herunter, bevor du die Seite verlässt.",
+      ],
+    },
+    "warteliste": {
+      title: "Warteliste auf deiner Website",
+      summary: "Ausgebucht? Interessenten tragen sich auf deiner Website ein und du bietest Plätze in der richtigen Reihenfolge an.",
+      steps: [
+        "Öffne „Website“ und hake „Warteliste auf der Website anbieten“ an. Optional schreibst du einen eigenen Text dazu. Speichern.",
+        "Auf deiner Website erscheint der Bereich „Warteliste“ mit Vorname, E-Mail, Ziel und Einwilligung. Nach dem Eintragen sieht die Person ihren Platz.",
+        "Unter „Vertrieb & Finanzen“ → „Warteliste“ siehst du alle Einträge, die ältesten zuerst, mit Ziel und E-Mail.",
+        "Wird ein Platz frei, tippe auf „Platz anbieten“. Der Eintrag wandert zu den Interessenten mit Status „Kontaktiert“. Schreib der Person dann per E-Mail.",
+        "Mit „Entfernen“ nimmst du jemanden von der Liste.",
+      ],
+      tips: [
+        "Kommt jemand über den Empfehlungslink eines Kunden, steht „Empfohlen“ am Eintrag.",
+        "Öffentlich steht nur die Anzahl der Wartenden, nie Namen.",
+      ],
+    },
+    "kunden-werben-kunden": {
+      title: "Kunden werben Kunden",
+      summary: "Deine Kunden empfehlen dich mit einem persönlichen Link weiter, du legst die Belohnung fest und hakst sie ab.",
+      steps: [
+        "Öffne „Vertrieb & Finanzen“ → „Kunden werben Kunden“.",
+        "Hake „Empfehlungsprogramm für meine Kunden einschalten“ an, trag die Belohnung ein, zum Beispiel „1 Monat gratis“, und speichere.",
+        "Deine Kunden sehen auf ihrer Startseite einen Hinweis und unter „Weiterempfehlen“ ihren persönlichen Link zum Kopieren oder Teilen.",
+        "Wer über den Link deine Website oder Bewerbung öffnet und anfragt, erscheint hier mit dem Namen des Werbenden.",
+        "Wird die Person Kunde, tippe auf „Belohnung ausgegeben“, sobald du die Belohnung übergeben hast.",
+      ],
+      tips: [
+        "Der Link führt auf deine Website, wenn sie veröffentlicht ist, sonst auf deine Bewerbung.",
+        "Die geworbene Person sieht den Namen des Werbenden nicht.",
+      ],
+    },
+    "erfolgs-galerie": {
+      title: "Erfolgs-Galerie auf deiner Website",
+      summary: "Zeig Ergebnisse deiner Kunden auf deiner Website, nur mit ihrer ausdrücklichen Freigabe und ohne Fotos.",
+      steps: [
+        "Bitte deine Kunden wie beim Erfolgspost um ihre Freigabe. In ihrer Freigabe können sie zusätzlich „Auch in der Erfolgs-Galerie auf der Website zeigen“ anhaken.",
+        "Öffne „Website“ und hake „Erfolgs-Galerie auf der Website zeigen“ an. Darunter siehst du, wie viele Kunden die Website-Anzeige erlaubt haben.",
+        "Auf deiner Website erscheinen bis zu 12 Karten mit Name wie freigegeben, Zitat, Gewichtsveränderung (wenn erlaubt), Wochen im Coaching und Trainings.",
+        "Zieht ein Kunde seine Freigabe zurück, verschwindet seine Karte sofort.",
+      ],
+      tips: [
+        "Fotos werden nie in der Galerie gezeigt.",
+        "Unter der Galerie steht automatisch ein Hinweis, dass Ergebnisse individuell sind.",
       ],
     },
     "heute-liste": {

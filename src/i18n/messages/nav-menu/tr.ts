@@ -54,6 +54,8 @@ export const trNavMenu: Messages["navMenu"] = {
     revenueCockpit: "Aylık gelir, 3 aylık tahmin ve sona eren sözleşmeler ya da yükseltme adayları gibi ipuçları.",
     retention: "Bırakma radarı: hangi danışanların bırakabileceğini nedenleri ve mesaj önerisiyle gösterir. Ayrıca ipuçları ve anketler.",
     tipCards: "Fitness ipuçlarını, mitleri ve listeleri kendi markanla Instagram görseli olarak oluştur.",
+    waitlist: "Web sitende boş yer için listeye yazılanlar, sırasıyla.",
+    clientReferrals: "Danışanların seni bir bağlantıyla tavsiye eder, ödülü sen belirlersin.",
     coachInsights: "Kapasite planlayıcı (kaç danışan daha sığar) ve şablonlarının tüm danışanlardaki etkisi.",
     automations: "Karşılama mesajları veya hatırlatmalar gibi tekrarlayan işleri otomatik yaptır.",
     team: "Çalışanlarını davet et ve neleri görüp düzenleyebileceklerini belirle.",

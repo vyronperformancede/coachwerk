@@ -1116,6 +1116,20 @@ export const helpTr: HelpTexts = {
         "Rakamlar bağlantı gösterir, kanıt değil. Şablon başına yaklaşık 3 danışandan itibaren anlamlı olur.",
       ],
     },
+    "weiterempfehlen": {
+      title: "Koçunu tavsiye et",
+      summary: "Kişisel bağlantını paylaş, biri bu bağlantıyla danışan olursa koçunun ödülünü al.",
+      steps: [
+        "Koçun tavsiye programını açtıysa ana sayfanda \"Koçunu tavsiye et\" ipucu görünür. Ona dokun.",
+        "Üstte her yeni danışan için ödül yazar.",
+        "\"Bağlantıyı kopyala\" veya \"Paylaş\"a dokun ve bağlantıyı arkadaşlarına gönder.",
+        "Aşağıda kaç kişinin başvurduğunu, kaçının danışan olduğunu ve neler için ödül aldığını görürsün.",
+      ],
+      tips: [
+        "Tavsiye ettiğin kişi adını görmez. Koçun, kişinin kimin bağlantısıyla geldiğini görür.",
+        "Ödülü koçun sana doğrudan verir.",
+      ],
+    },
     "fragen-an-den-coach": {
       title: "Koçuna sorular ve plan değişiklikleri",
       summary: "Bir sonraki görüşme için sorularını topla, planında neyin değiştiğini ve koçunun ne kadar hızlı yanıt verdiğini gör.",
@@ -1175,6 +1189,50 @@ export const helpTr: HelpTexts = {
       tips: [
         "Logo ve rengi Web sitesi veya Marka bölümünde ayarlarsın.",
         "Kartlar kaydedilmez. Sayfadan çıkmadan önce indir.",
+      ],
+    },
+    "warteliste": {
+      title: "Web sitende bekleme listesi",
+      summary: "Doldun mu? İlgilenenler web sitende listeye yazılır, sen de yerleri doğru sırayla teklif edersin.",
+      steps: [
+        "\"Web sitesi\" bölümünü aç ve \"Web sitesinde bekleme listesi sun\" seçeneğini işaretle. İstersen kendi metnini ekle. Kaydet.",
+        "Web siten ad, e-posta, hedef ve onay içeren bir \"Bekleme listesi\" bölümü gösterir. Kayıttan sonra kişi sırasını görür.",
+        "\"Satış ve finans\" → \"Bekleme listesi\" altında tüm kayıtları, en eskisi önce, hedef ve e-postayla görürsün.",
+        "Bir yer açılınca \"Yer teklif et\"e dokun. Kayıt \"İletişime geçildi\" durumuyla adaylara taşınır. Ardından kişiye e-posta yaz.",
+        "\"Kaldır\" birini listeden çıkarır.",
+      ],
+      tips: [
+        "Biri bir danışanın tavsiye bağlantısıyla gelirse kayıtta \"Tavsiyeyle\" yazar.",
+        "Herkese açık olarak yalnızca bekleyenlerin sayısı görünür, isimler asla.",
+      ],
+    },
+    "kunden-werben-kunden": {
+      title: "Danışanlar danışan getirir",
+      summary: "Danışanların seni kişisel bir bağlantıyla tavsiye eder; ödülü sen belirler ve işaretlersin.",
+      steps: [
+        "\"Satış ve finans\" → \"Danışanlar danışan getirir\" bölümünü aç.",
+        "\"Danışanlarım için tavsiye programını aç\" seçeneğini işaretle, ödülü gir, örneğin \"1 ay ücretsiz\", ve kaydet.",
+        "Danışanların ana sayfalarında bir ipucu ve \"Tavsiye et\" altında kopyalayıp paylaşabilecekleri kişisel bağlantılarını görür.",
+        "Bağlantıyla web siteni veya başvurunu açıp başvuran herkes burada tavsiye edenin adıyla görünür.",
+        "Kişi danışan olunca, ödülü verdikten sonra \"Ödül verildi\"ye dokun.",
+      ],
+      tips: [
+        "Bağlantı, yayındaysa web sitene, değilse başvuru sayfana gider.",
+        "Tavsiye edilen kişi tavsiye edenin adını görmez.",
+      ],
+    },
+    "erfolgs-galerie": {
+      title: "Web sitende başarı galerisi",
+      summary: "Danışanlarının sonuçlarını web sitende göster, yalnızca açık izinleriyle ve fotoğrafsız.",
+      steps: [
+        "Başarı paylaşımında olduğu gibi danışanlarından izin iste. İzinlerinde ayrıca \"Web sitesindeki başarı galerisinde de göster\" seçeneğini işaretleyebilirler.",
+        "\"Web sitesi\" bölümünü aç ve \"Web sitesinde başarı galerisini göster\" seçeneğini işaretle. Altında kaç danışanın web sitesi gösterimine izin verdiğini görürsün.",
+        "Web siten onaylanan adla, alıntı, kilo değişimi (izin varsa), koçluktaki hafta ve antrenman sayısıyla en fazla 12 kart gösterir.",
+        "Bir danışan iznini geri çekerse kartı hemen kaybolur.",
+      ],
+      tips: [
+        "Galeride fotoğraflar asla gösterilmez.",
+        "Galerinin altında sonuçların kişiden kişiye değiştiğine dair bir not otomatik görünür.",
       ],
     },
     "heute-liste": {

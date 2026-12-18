@@ -33,6 +33,7 @@ import { seedSocialPost } from "../help/social-post-demo.mjs";
 import { seedWeekRecap } from "../help/week-recap-demo.mjs";
 import { prepareChatReply } from "../help/chat-reply-demo.mjs";
 import { seedCoachTools } from "../help/coach-tools-demo.mjs";
+import { seedCoachGrowth } from "../help/coach-growth-demo.mjs";
 import { prepareVoiceCheckin, VOICE_IDS } from "../help/voice-checkin-demo.mjs";
 import { clearAppBranding, resetAppBrandingFields, seedAppBranding } from "../help/app-branding-demo.mjs";
 
@@ -130,6 +131,13 @@ async function prepareCoachSpeed() {
   const { data: lena } = await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single();
   const { data: others } = await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("status", "active").neq("id", lena.id).order("created_at").limit(3);
   compareQuery = [lena.id, ...(others ?? []).map((c) => c.id)].map((id) => `ids=${id}`).join("&");
+}
+
+/** Warteliste, Kunden werben Kunden, Erfolgs-Galerie: Beispieldaten in der Aufnahmesprache. */
+async function prepareCoachGrowth(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await seedCoachGrowth(sb, { org: cfg.demoOrg, locale });
 }
 
 /** Umsatz-Cockpit: Abbruch-Radar-Kunden plus Pakete, Verträge und 12 Monate Zahlungen (nur lokal). */
@@ -1378,6 +1386,16 @@ export const CLIPS = [
     { go: "/app/tipp-karten" }, { wait: 900 },
     { tap: true, target: 'main button.rounded-full >> nth=1' }, { wait: 1800 },
     { tap: true, target: 'main [role="radio"] >> nth=1' }, { wait: 2600 },
+  ] },
+  // Warteliste, Kunden werben Kunden, Erfolgs-Galerie und Warteliste auf der Coach-Website
+  { id: "coach-siteGrowth", feature: "siteGrowth", as: "coach", device: "desktop", start: "/app/warteliste", prepare: prepareCoachGrowth, steps: [
+    { wait: 1200 },
+    { hover: true, target: '[data-testid="waitlist-list"] li:first-child [data-testid="waitlist-offer"]' }, { wait: 2000 },
+    { go: "/app/kunden-werben" }, { wait: 900 },
+    { scrollTo: '[data-testid="referral-list"]', ms: 1400 }, { wait: 2200 },
+    { go: "/coach/demo-coaching" }, { wait: 900 },
+    { scrollTo: '[data-testid="site-gallery"]', ms: 1800 }, { wait: 2400 },
+    { scrollTo: '[data-testid="site-waitlist"]', ms: 1400 }, { wait: 2400 },
   ] },
   { id: "self-habitPlans", feature: "habitPlans", as: "self", device: "mobile", start: "/kunde/gewohnheiten", prepare: prepareHabitPlans, steps: [
     { wait: 1500 },

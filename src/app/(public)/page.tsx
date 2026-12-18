@@ -66,6 +66,7 @@ const FEATURES = [
   { key: "coachDay", Icon: ListTodo },
   { key: "coachPlans", Icon: ShieldAlert },
   { key: "coachSpeed", Icon: Zap },
+  { key: "siteGrowth", Icon: HeartHandshake },
   { key: "chatReply", Icon: Sparkles },
   { key: "appBranding", Icon: Palette },
   { key: "substitution", Icon: Palmtree },

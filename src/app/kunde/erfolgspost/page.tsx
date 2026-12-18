@@ -25,7 +25,7 @@ export default async function SocialConsentPage() {
   const { t, locale } = await getT();
   const supabase = await createClient();
   const [{ data: row }, { count: photoCount }, { data: settings }] = await Promise.all([
-    supabase.from("client_social_consents").select("status, allow_photos, allow_weight, allow_strength, allow_training, quote, name_mode, consent_at").eq("client_id", clientId).maybeSingle(),
+    supabase.from("client_social_consents").select("status, allow_photos, allow_weight, allow_strength, allow_training, allow_website, quote, name_mode, consent_at").eq("client_id", clientId).maybeSingle(),
     supabase.from("progress_photos").select("id", { count: "exact", head: true }).eq("client_id", clientId).not("publication_consent_at", "is", null),
     supabase.from("client_nutrition_settings").select("hide_body_weight").eq("client_id", clientId).maybeSingle(),
   ]);
@@ -79,6 +79,10 @@ export default async function SocialConsentPage() {
                 </label>
               ))}
             </fieldset>
+            <div data-testid="social-consent-website">
+              <Checkbox name="website" label={t("coachGrowth.client.website", { org })} defaultChecked={Boolean(row?.allow_website)} />
+              <p className="ml-7 text-xs text-fg-3">{t("coachGrowth.client.websiteHint")}</p>
+            </div>
             <Checkbox name="consent" required label={t("socialPost.client.consent", { org })} data-testid="social-consent-checkbox" />
           </ActionForm>
           {granted && <div className="mt-4 border-t border-line pt-3"><WithdrawSocialConsentButton /></div>}

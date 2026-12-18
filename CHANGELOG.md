@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Warteliste, Kunden werben Kunden, Erfolgs-Galerie (2026-12-18)
+
+### Neu
+- Migration `20261218001900_coach_growth.sql`: `coach_sites.waitlist_enabled/waitlist_note/show_success_gallery`, Tabelle `client_referral_programs`, `leads.reward_given_at`, `client_social_consents.allow_website`; RPCs `submit_site_waitlist` (Status `waitlist`), `submit_site_contact` mit `p_ref`, `my_client_referral`, `public_site_extras`, `success_gallery_preview`; `grant_social_consent` mit `p_website`
+- `/app/warteliste`, `/app/kunden-werben` (crm), `/kunde/weiterempfehlen` + Hinweis auf der Startseite, Warteliste und Erfolgs-Galerie auf `/coach/<slug>` (`?ref=` wird an Formulare übergeben)
+- RLS-Tests `tests/rls/coach-growth.test.ts`, Hilfe-Artikel `warteliste`, `kunden-werben-kunden`, `erfolgs-galerie`, `weiterempfehlen`, Video `coach-siteGrowth`, Demo-Daten `scripts/help/coach-growth-demo.mjs`
+
 ## [Unreleased] – Check-in-Schnellmodus, Kunden-Vergleich, Tipp-Karten (2026-12-18)
 
 ### Neu
