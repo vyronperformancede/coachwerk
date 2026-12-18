@@ -16,6 +16,7 @@ import { seedNutritionGoals } from "./nutrition-goals-demo.mjs";
 import { seedInsights } from "./insights-demo.mjs";
 import { seedCompass } from "./compass-demo.mjs";
 import { seedEveryday } from "./everyday-demo.mjs";
+import { seedEverydayMore } from "./everyday-more-demo.mjs";
 import { seedNutriTools } from "./nutri-tools-demo.mjs";
 import { seedHabitPlans } from "./habit-plans-demo.mjs";
 
@@ -228,6 +229,7 @@ await seedNutritionGoals(admin, { org, clientId: me.id, userId: jana.id });
 await seedInsights(admin, { org, clientId: me.id, plateau: true });
 await seedCompass(admin, { org, clientId: me.id });
 await seedEveryday(admin, { org, clientId: me.id });
+await seedEverydayMore(admin, { org, clientId: me.id, userId: jana.id });
 await seedNutriTools(admin, { org, clientId: me.id });
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "lunch", "Bowl aus der Kantine", ["#c58b4a", "#3f8f3a", "#efe3c2"]);
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "breakfast", null, ["#e8c77a", "#b23a48", "#f3ead2"]);

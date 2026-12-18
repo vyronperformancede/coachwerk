@@ -1,4 +1,4 @@
-import { Medal, Share2, Sparkles, Clapperboard } from "lucide-react";
+import { Medal, Share2, Sparkles, Clapperboard, Images } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
 import { PageHeader } from "@/components/ui/feedback";
@@ -26,6 +26,7 @@ export default async function MyProgressPage({ searchParams }: PageProps<"/kunde
           <div className="flex flex-wrap gap-2">
             <ButtonLink href="/kunde/fortschritt/teilen"><Share2 className="size-4" aria-hidden /> {t("progress.share.action")}</ButtonLink>
             <ButtonLink href="/kunde/wochenvideo" variant="secondary"><Clapperboard className="size-4" aria-hidden /> {t("weekRecap.action")}</ButtonLink>
+            {!(membership.kind === "personal" && !features.has("progress_photos")) && <ButtonLink href="/kunde/fortschritt/zeitraffer" variant="secondary"><Images className="size-4" aria-hidden /> {t("everyday.timelapse.open")}</ButtonLink>}
             <ButtonLink href="/kunde/jahresrueckblick" variant="secondary"><Sparkles className="size-4" aria-hidden /> {t("loyalty.yearReview.action")}</ButtonLink>
             <ButtonLink href="/kunde/erfolge" variant="secondary"><Medal className="size-4" aria-hidden /> {t("achievements.title")}</ButtonLink>
             {features.has("reports") && <ButtonLink href="/kunde/bericht" variant="secondary">{t("reports.client.ownTitle")}</ButtonLink>}

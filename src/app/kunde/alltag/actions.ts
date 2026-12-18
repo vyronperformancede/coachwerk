@@ -7,6 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 import { requireClient, requireUser } from "@/server/auth";
 import { rateLimit } from "@/lib/rate-limit";
 import { EXPERIMENT_METRICS } from "@/lib/everyday/everyday";
+import { dueDateValid } from "@/lib/everyday/pregnancy";
+import { loadEnabledFlags } from "@/server/flags";
+import { isoDateInTz } from "@/server/training";
 
 type Result = { ok: true } | { ok: false; error: string };
 
@@ -75,5 +78,62 @@ export async function deleteExperimentAction(id: unknown): Promise<Result> {
   const { error } = await supabase.from("self_experiments").delete().eq("id", p.data).eq("client_id", clientId);
   if (error) return { ok: false, error: "errors.generic" };
   revalidatePath("/kunde/alltag/selbstversuch");
+  return { ok: true };
+}
+
+const n1 = (min: number, max: number) => z.number().finite().min(min).max(max).transform((x) => Math.round(x * 10) / 10).nullable();
+const postureSchema = z.object({
+  view: z.enum(["front", "side"]),
+  shoulder_tilt: n1(-45, 45), hip_tilt: n1(-45, 45), head_shift: n1(-100, 100),
+  head_forward: n1(-100, 100), shoulder_forward: n1(-100, 100),
+  score: z.number().int().min(0).max(100),
+});
+
+/** Haltungs-Check: nur Messwerte speichern, nie ein Bild. */
+export async function savePostureAction(payload: unknown): Promise<Result> {
+  const { membership, clientId, user } = await requireClient();
+  if (!rateLimit(`posture:${user.id}`, 20, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  const p = postureSchema.safeParse(payload);
+  if (!p.success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("posture_checks").insert({ id: crypto.randomUUID(), organization_id: membership.organizationId, client_id: clientId, ...p.data });
+  if (error) return { ok: false, error: error.message.includes("posture_limit") ? "everyday.posture.failed" : "errors.generic" };
+  revalidatePath("/kunde/alltag/haltung");
+  return { ok: true };
+}
+
+export async function deletePostureAction(id: unknown): Promise<Result> {
+  const { clientId } = await requireClient();
+  const p = z.string().uuid().safeParse(id);
+  if (!p.success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("posture_checks").delete().eq("id", p.data).eq("client_id", clientId);
+  if (error) return { ok: false, error: "errors.generic" };
+  revalidatePath("/kunde/alltag/haltung");
+  return { ok: true };
+}
+
+/** Schwangerschafts-Modus: Termin speichern (nur bei eingeschaltetem Schalter, RLS prüft zusätzlich). */
+export async function savePregnancyAction(due: unknown): Promise<Result> {
+  const { membership, clientId, user } = await requireClient();
+  if (!rateLimit(`pregnancy:${user.id}`, 20, 60_000)) return { ok: false, error: "errors.rateLimited" };
+  if (!(await loadEnabledFlags()).has("module.pregnancy")) return { ok: false, error: "errors.forbidden" };
+  const p = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).safeParse(due);
+  if (!p.success || !dueDateValid(p.data, isoDateInTz(new Date()))) return { ok: false, error: "everyday.pregnancy.invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("pregnancy_profiles").upsert({ client_id: clientId, organization_id: membership.organizationId, due_date: p.data }, { onConflict: "client_id" });
+  if (error) return { ok: false, error: "errors.generic" };
+  revalidatePath("/kunde/schwangerschaft");
+  revalidatePath("/kunde/training");
+  return { ok: true };
+}
+
+export async function endPregnancyAction(): Promise<Result> {
+  const { clientId } = await requireClient();
+  const supabase = await createClient();
+  const { error } = await supabase.from("pregnancy_profiles").delete().eq("client_id", clientId);
+  if (error) return { ok: false, error: "errors.generic" };
+  revalidatePath("/kunde/schwangerschaft");
+  revalidatePath("/kunde/training");
   return { ok: true };
 }

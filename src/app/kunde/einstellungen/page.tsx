@@ -22,6 +22,7 @@ import { voiceCheckinOffer } from "@/server/voice-checkin";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { AppLockSettings } from "@/components/security/app-lock-settings";
 import { loadHostBranding } from "@/server/app-branding";
 import { AvatarEditor } from "@/components/clients/avatar-editor";
 import { signAvatar } from "@/server/avatars";
@@ -33,7 +34,7 @@ import { BirthdayForm } from "@/components/loyalty/birthday-form";
 export const generateMetadata = () => pageMetadata("settings");
 
 export default async function ClientSettingsPage() {
-  const [profile, { clientId, membership, firstName, lastName, avatarFileId }] = await Promise.all([getProfile(), requireClient()]);
+  const [profile, { clientId, membership, firstName, lastName, avatarFileId, user }] = await Promise.all([getProfile(), requireClient()]);
   const { t } = await getT();
   const [code, orgSlug] = await Promise.all([loadMyReferral(clientId), loadOrgSlug(membership.organizationId)]);
   const personal = membership.kind === "personal";
@@ -107,6 +108,7 @@ export default async function ClientSettingsPage() {
         <CardBody><NavOrderForm scope="client" items={nav.map(toEntry)} defaults={navDefaults.map(toEntry)} /></CardBody></Card>
       <Card><CardHeader title={t("workspace.tour.restartTitle")} description={t("workspace.tour.restartText")} action={<TourRestartButton home="/kunde" />} /></Card>
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><NotInDemo><MfaPanel /></NotInDemo></CardBody></Card>
+      {passkeyEnabled && <Card id="app-sperre"><CardHeader title={t("everyday.lock.title")} /><CardBody><AppLockSettings userId={user.id} /></CardBody></Card>}
       {passkeyEnabled && <Card id="passkeys"><CardHeader title={t("auth.passkey.title")} /><CardBody><NotInDemo><PasskeyPanel /></NotInDemo></CardBody></Card>}
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
       {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}

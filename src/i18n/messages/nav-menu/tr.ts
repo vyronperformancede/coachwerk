@@ -80,6 +80,7 @@ export const trNavMenu: Messages["navMenu"] = {
     running: "Koşu planları, tempo, kişisel rekorlar ve haritalı GPX içe aktarma.",
     activities: "Adımları ve bisiklet ya da yüzme gibi günlük aktiviteleri gir.",
     everyday: "Uyku koçu, strese karşı nefes egzersizleri, uzun oturma günleri için hareket atıştırmalıkları, kendi deneylerin ve büyük görünüm.",
+    pregnancy: "Hamilelik haftana uygun antrenman ve beslenme, uyarı işaretleriyle. Bilgileri yalnızca sen görürsün.",
     trainingCompass: "Kas dengesi, kas ağrısı haritası, en iyi antrenman saatin, şikâyetler için rehabilitasyon modu, mobilite rutinleri ve yarış hesaplayıcı.",
     insights: "Kişisel bağlantıların, plato dedektifi, kıyafet hedefi ve gelecekteki kendine zaman kapsülü.",
     recovery: "Uyku, dinlenik nabız ve HRV'den toparlanma lambası. Kırmızı günlerde antrenman hafifler.",

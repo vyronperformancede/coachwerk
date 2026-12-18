@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { ChevronRight, FlaskConical, Moon } from "lucide-react";
+import { ChevronRight, FlaskConical, Moon, PersonStanding } from "lucide-react";
 import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
@@ -61,6 +61,15 @@ export default async function EverydayPage({ searchParams }: PageProps<"/kunde/a
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold">{t("everyday.experiment.title")}</span>
           <span className="line-clamp-2 block text-xs text-fg-3">{t("everyday.experiment.lead")}</span>
+        </span>
+        <ChevronRight className="size-4 shrink-0 text-fg-3" aria-hidden />
+      </Link>
+      <Link href="/kunde/alltag/haltung" data-testid="posture-link"
+        className="flex min-h-11 items-center gap-3 rounded-xl border border-gold/40 bg-surface px-4 py-3 hover:border-gold">
+        <PersonStanding className="size-5 shrink-0 text-gold" aria-hidden />
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-semibold">{t("everyday.posture.title")}</span>
+          <span className="line-clamp-2 block text-xs text-fg-3">{t("everyday.posture.lead")}</span>
         </span>
         <ChevronRight className="size-4 shrink-0 text-fg-3" aria-hidden />
       </Link>

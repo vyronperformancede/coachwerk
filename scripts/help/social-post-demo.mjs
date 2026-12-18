@@ -15,7 +15,7 @@ const QUOTES = {
 };
 
 /** Stilisierte Figur (Silhouette) vor Studio-Hintergrund; `w` = Breite des Rumpfs (vorher breiter). */
-function figure(w, tone) {
+export function figure(w, tone) {
   const cx = 450, waist = w * 0.78;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
     <defs><radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="${tone}"/><stop offset="100%" stop-color="#1b1c20"/></radialGradient>

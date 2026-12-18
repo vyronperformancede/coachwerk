@@ -347,6 +347,48 @@ export const helpTr: HelpTexts = {
         "Aynı anda yalnızca bir şeyi değiştir. Kendi deneyin bir bağlantı gösterir, kanıt değil.",
       ],
     },
+    "haltungs-check": {
+      title: "Kamerayla duruş kontrolü",
+      summary: "Kamera önden omuz ve pelvis seviyesini, yandan baş ve omuz duruşunu ölçer. Görüntü cihazında kalır, yalnızca ölçüm değerleri kaydedilir.",
+      steps: [
+        "„Günlük yaşam“ı aç ve „Duruş kontrolü“ne dokun.",
+        "„Önden“ veya „Yandan“ı seç, telefonunu kalça hizasına koy ve 2-3 metre geri git.",
+        "„Kamerayı başlat“a, ardından „Ölç“e dokun. 5 saniyelik geri sayımdan sonra uygulama yaklaşık 2 saniye ölçer, kıpırdama.",
+        "0 ile 100 arasında bir duruş puanı, değerlendirmeli tek tek değerler ve uygun egzersizler alırsın. „Sonucu kaydet“ ile ölçüm geçmişe eklenir.",
+      ],
+      tips: [
+        "Günlük hayattaki gibi rahat dur, özellikle dikleşme. Böylece gerçek değişiklikleri görürsün.",
+        "Koçun kaydedilen ölçümleri görür, ama asla bir görüntü görmez.",
+        "Kaba bir yönlendirmedir, teşhis değildir. Ağrın varsa doktora veya fizyoterapiste danış.",
+      ],
+    },
+    "fortschritts-zeitraffer": {
+      title: "Fotoğraflarından ilerleme hızlandırılmış videosu",
+      summary: "Bir görünümdeki tüm ilerleme fotoğrafların tarihe göre sıralı, geçişli ve tarihli kısa bir video olarak.",
+      steps: [
+        "„İlerleme“yi aç ve üstte „Hızlandırılmış video“ya dokun.",
+        "Görünümü (ön, yan veya arka) ve hızı seç. Önizleme hemen başlar.",
+        "„Paylaş“ veya „Kaydet“e dokun. Video birkaç saniyede cihazında oluşturulur.",
+      ],
+      tips: [
+        "Bir görünümde en az 2 fotoğraf gerekir. Fotoğraf çekerken poz yardımı, resimlerin üst üste iyi oturmasını sağlar.",
+        "Video yüklenmez. Yalnızca paylaşırsan cihazından çıkar.",
+      ],
+    },
+    "app-sperre": {
+      title: "Face ID veya parmak iziyle uygulama kilidi",
+      summary: "Bir süre kullanmadığında uygulamayı cihazında kilitler. Yalnızca passkey'in kilidi açar.",
+      steps: [
+        "Önce „Ayarlar“ altında bir passkey ekle (Face ID, parmak izi veya cihaz PIN'i).",
+        "Onun üstünde „Uygulama kilidi“ altında „Uygulama kilidi açık“ anahtarını aç.",
+        "Uygulamanın ne zaman kilitleneceğini seç: hemen, 1, 5 veya 15 dakika kullanılmadıktan sonra.",
+        "Uygulama kilitliyse „Kilidi aç“a dokun ve passkey'inle onayla. Ya da çıkış yap.",
+      ],
+      tips: [
+        "Kilit yalnızca açtığın cihazda geçerlidir.",
+        "Meraklı bakışlara karşı korur, örneğin telefonunu birine verdiğinde. Çıkış yapmanın yerini tutmaz.",
+      ],
+    },
     "erholungsampel": {
       title: "Giyilebilir cihaz verilerinden toparlanma lambası",
       summary: "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür. Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar.",

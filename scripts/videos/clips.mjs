@@ -7,6 +7,7 @@ import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals
 import { seedInsights } from "../help/insights-demo.mjs";
 import { seedCompass } from "../help/compass-demo.mjs";
 import { seedEveryday } from "../help/everyday-demo.mjs";
+import { seedEverydayMore } from "../help/everyday-more-demo.mjs";
 import { seedNutriTools } from "../help/nutri-tools-demo.mjs";
 import { seedHabitPlans } from "../help/habit-plans-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
@@ -438,6 +439,15 @@ async function prepareEveryday(locale) {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const me = await selfClient(sb, cfg.self.email);
   await seedEveryday(sb, { org: me.organization_id, clientId: me.id, locale });
+}
+
+/** Haltungs-Checks und Fortschrittsfotos der Selbst-Trackerin neu anlegen (nur lokal). */
+async function prepareEverydayMore() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  const { data: row } = await sb.from("clients").select("user_id").eq("id", me.id).single();
+  await seedEverydayMore(sb, { org: me.organization_id, clientId: me.id, userId: row.user_id });
 }
 
 /** Ernährungs-Werkzeuge: Vorrat, Heißhunger-Einträge und Rezept der Selbst-Trackerin neu anlegen (nur lokal). */
@@ -1186,6 +1196,15 @@ export const CLIPS = [
     { scrollTo: '[data-testid="everyday-large"]', ms: 1200 }, { wait: 1200 },
     { tap: true, nav: true, from: "/kunde/alltag", target: '[data-testid="experiment-link"]' }, { wait: 1500 },
     { scrollTo: '[data-testid="experiment-list"]', ms: 1400 }, { wait: 2600 },
+  ] },
+  { id: "self-postureTimelapse", feature: "postureTimelapse", as: "self", device: "mobile", start: "/kunde/alltag", prepare: prepareEverydayMore, steps: [
+    { wait: 1000 },
+    { scrollTo: '[data-testid="posture-link"]', ms: 1200 }, { wait: 400 },
+    { tap: true, nav: true, from: "/kunde/alltag", target: '[data-testid="posture-link"]' }, { wait: 1500 },
+    { scrollTo: '[data-testid="posture-history"]', ms: 1400 }, { wait: 2200 },
+    { go: "/kunde/fortschritt/zeitraffer" }, { wait: 6500 },
+    { go: "/kunde/einstellungen#app-sperre" }, { wait: 800 },
+    { scrollTo: '[data-testid="app-lock-settings"]', ms: 1200 }, { wait: 2200 },
   ] },
   { id: "self-nutriTools", feature: "nutriTools", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: prepareNutriTools, steps: [
     { wait: 1000 },

@@ -76,6 +76,8 @@ export const helpArticles = [
   { slug: "ziel-prognose", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt?metric=weight", "#prognose") },
   { slug: "alltag", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/alltag", "[data-testid=everyday-sleep]"), appPaths: ["/kunde/alltag"] },
   { slug: "selbstversuch", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/alltag/selbstversuch", "[data-testid=experiment-list]"), appPaths: ["/kunde/alltag/selbstversuch"] },
+  { slug: "haltungs-check", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/alltag/haltung", "[data-testid=posture-history]"), appPaths: ["/kunde/alltag/haltung"] },
+  { slug: "fortschritts-zeitraffer", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt/zeitraffer", "[data-testid=generator-preview]"), appPaths: ["/kunde/fortschritt/zeitraffer"] },
   { slug: "einblicke", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/einblicke", "[data-testid=insight-patterns]"), appPaths: ["/kunde/einblicke"] },
   { slug: "fortschrittsfotos", area: "selbst-tracker", group: "self-progress" },
   { slug: "fortschritt-teilen", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt/teilen"), appPaths: ["/kunde/fortschritt/teilen"] },
@@ -98,6 +100,7 @@ export const helpArticles = [
   { slug: "freunde-empfehlen", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/empfehlen"), appPaths: ["/kunde/empfehlen"] },
   { slug: "einstellungen-kunde", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen"), appPaths: ["/kunde/einstellungen", "/kunde/benachrichtigungen"] },
   { slug: "face-id-anmeldung", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#passkeys") },
+  { slug: "app-sperre", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#app-sperre", "[data-testid=app-lock-settings]") },
   { slug: "daten-und-datenschutz", area: "selbst-tracker", group: "self-account" },
 
   // ── Coaches ────────────────────────────────────────────────────

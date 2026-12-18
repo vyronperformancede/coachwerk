@@ -351,6 +351,48 @@ export const helpDe: HelpTexts = {
         "Ändere am besten nur eine Sache gleichzeitig. Ein Selbstversuch zeigt einen Zusammenhang, keinen Beweis.",
       ],
     },
+    "haltungs-check": {
+      title: "Haltungs-Check mit der Kamera",
+      summary: "Die Kamera misst Schulter- und Beckenstand von vorne oder Kopf- und Schulterhaltung von der Seite. Das Bild bleibt auf deinem Gerät, gespeichert werden nur die Messwerte.",
+      steps: [
+        "Öffne „Alltag“ und tippe auf „Haltungs-Check“.",
+        "Wähle „Von vorne“ oder „Von der Seite“, stell dein Handy auf Hüfthöhe und geh 2 bis 3 Meter zurück.",
+        "Tippe auf „Kamera starten“ und dann auf „Messen“. Nach 5 Sekunden Countdown misst die App knapp 2 Sekunden lang, bleib dabei ruhig stehen.",
+        "Du bekommst einen Haltungswert von 0 bis 100, die einzelnen Werte mit Einordnung und passende Übungen. Mit „Ergebnis speichern“ landet die Messung im Verlauf.",
+      ],
+      tips: [
+        "Locker hinstellen wie im Alltag, nicht extra gerade machen. So siehst du echte Veränderungen.",
+        "Dein Coach sieht die gespeicherten Messwerte, aber nie ein Bild.",
+        "Grobe Orientierung, keine Diagnose. Bei Schmerzen lass dich ärztlich oder physiotherapeutisch beraten.",
+      ],
+    },
+    "fortschritts-zeitraffer": {
+      title: "Fortschritts-Zeitraffer aus deinen Fotos",
+      summary: "Alle Fortschrittsfotos einer Ansicht als kurzes Video, nach Datum sortiert, mit Überblendung und Datum.",
+      steps: [
+        "Öffne „Fortschritt“ und tippe oben auf „Zeitraffer“.",
+        "Wähle die Ansicht (vorne, seitlich oder hinten) und das Tempo. Die Vorschau läuft sofort.",
+        "Tippe auf „Teilen“ oder „Speichern“. Das Video entsteht in wenigen Sekunden auf deinem Gerät.",
+      ],
+      tips: [
+        "Du brauchst mindestens 2 Fotos in einer Ansicht. Die Posen-Hilfe beim Fotografieren sorgt dafür, dass die Bilder gut übereinander passen.",
+        "Das Video wird nicht hochgeladen. Nur wenn du es teilst, verlässt es dein Gerät.",
+      ],
+    },
+    "app-sperre": {
+      title: "App-Sperre mit Face ID oder Fingerabdruck",
+      summary: "Sperrt die App auf deinem Gerät, wenn du sie eine Weile nicht benutzt hast. Entsperren geht nur mit deinem Passkey.",
+      steps: [
+        "Lege unter „Einstellungen“ zuerst einen Passkey an (Face ID, Fingerabdruck oder Geräte-PIN).",
+        "Schalte darüber unter „App-Sperre“ den Schalter „App-Sperre an“ ein.",
+        "Wähle, wann die App sperren soll: sofort, nach 1, 5 oder 15 Minuten ohne Nutzung.",
+        "Ist die App gesperrt, tippe auf „Entsperren“ und bestätige mit deinem Passkey. Alternativ kannst du dich abmelden.",
+      ],
+      tips: [
+        "Die Sperre gilt nur auf dem Gerät, auf dem du sie eingeschaltet hast.",
+        "Sie schützt vor neugierigen Blicken, zum Beispiel wenn du dein Handy weitergibst. Abmelden ersetzt sie nicht.",
+      ],
+    },
     "erholungsampel": {
       title: "Erholungsampel aus Wearable-Daten",
       summary: "Schlaf, Ruhepuls und HRV ergeben jeden Morgen eine Ampel. An roten Tagen startet dein Training automatisch leichter.",

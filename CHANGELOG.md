@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Haltungs-Check, Fortschritts-Zeitraffer, App-Sperre, Schwangerschafts-Modus (2026-12-18)
+
+### Neu
+- `/kunde/alltag/haltung`: Haltungs-Check per Kamera (MediaPipe im Browser, vorne: Schulter-/Beckenstand, Kopf seitlich; seitlich: Kopf und Schulter vor dem Lot), Haltungswert, Übungen, Verlauf; nur Messwerte in `posture_checks` (max. 200, Coach liest mit); Logik `src/lib/everyday/posture.ts`
+- `/kunde/fortschritt/zeitraffer`: Zeitraffer-Video aus Fortschrittsfotos (Canvas + MediaRecorder, nichts wird hochgeladen), ab Plus bei Selbst-Trackern
+- App-Sperre (`src/components/security/app-lock.tsx`): Sichtschutz je Gerät nach 0/1/5/15 Minuten, Entsperren per Passkey desselben Kontos; Einstellung unter `/kunde/einstellungen#app-sperre`
+- `/kunde/schwangerschaft` hinter Schalter `module.pregnancy` (Standard aus, Datenschutzprüfung nötig): SSW, Trimester, Trainingshinweise, Warnzeichen, Kalorien-Mehrbedarf (DGE); Hinweis auf der Trainingsseite; nur die Person selbst (`pregnancy_profiles`)
+- Migration `20261218001100_everyday_more.sql`, RLS-Tests `tests/rls/everyday-more.test.ts`, Unit-Tests für Haltung, Schwangerschaft, Zeitraffer, App-Sperre; Hilfe-Artikel `haltungs-check`, `fortschritts-zeitraffer`, `app-sperre`
+
 ## [Unreleased] – Alltag: Schlaf-Coach, Atmen, Bewegungs-Snacks, Selbstversuch, große Ansicht (2026-12-18)
 
 ### Neu

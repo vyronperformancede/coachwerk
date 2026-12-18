@@ -25,6 +25,8 @@ import { RecoveryCard } from "@/components/recovery/recovery-card";
 import { comebackState } from "@/lib/workout/modes";
 import { StartOptions } from "./start-options";
 import { soreMuscles, type SorenessLevels } from "@/lib/compass/training";
+import { loadEnabledFlags } from "@/server/flags";
+import { pregnancyStatus } from "@/lib/everyday/pregnancy";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -45,6 +47,11 @@ export default async function ClientTrainingPage() {
     supabase.from("workout_sessions").select("finished_at").eq("client_id", clientId).eq("status", "completed")
       .not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(20),
   ]);
+  // Schwangerschafts-Modus (nur bei eingeschaltetem Schalter, Daten nur für die Person selbst)
+  const pregnancy = (await loadEnabledFlags()).has("module.pregnancy")
+    ? (await supabase.from("pregnancy_profiles").select("due_date").eq("client_id", clientId).maybeSingle()).data
+    : null;
+  const preg = pregnancy ? pregnancyStatus(pregnancy.due_date, today) : null;
   // Comeback-Plan nach mind. 14 Tagen Pause (N5)
   const comeback = comebackState((finished ?? []).map((f) => f.finished_at!));
   // Zyklusbasiertes Training: nur mit eingeschalteter Anpassung und Einwilligung
@@ -131,6 +138,8 @@ export default async function ClientTrainingPage() {
           </div>
         </Alert>
       )}
+
+      {preg && !preg.over && <Alert tone="info" data-testid="pregnancy-banner"><Link href="/kunde/schwangerschaft" className="hover:underline">{t("everyday.pregnancy.banner", { w: preg.weeks + 1 })}</Link></Alert>}
 
       {soreWarning && <Alert tone="warning" data-testid="sore-warning"><Link href="/kunde/training/kompass" className="hover:underline">{soreWarning}</Link></Alert>}
 
