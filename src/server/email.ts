@@ -39,10 +39,12 @@ export async function sendOutbox(limit = 20) {
     try {
       if (!m.email) throw new Error("no_recipient");
       // Plattform-Mails (Testphase, Empfehlungen, Bestellung) stammen nicht vom Coaching-Team
-      const platformMail = /^emails\.(trial|referral|order|reminder|report|watch|deadline|winback)\./.test(m.subject_key);
+      const platformMail = /^emails\.(trial|referral|order|reminder|report|watch|deadline|winback|newsletter)\./.test(m.subject_key);
       const footer = t(platformMail ? "emails.automation.platformFooter" : "emails.automation.footer");
       const subject = t(m.subject_key as MessageKey, m.subject_params as Record<string, string>);
       const site = publicEnv.NEXT_PUBLIC_SITE_URL;
+      const rawUnsub = (m.subject_params as Record<string, unknown> | null)?.unsub;
+      const unsub = m.subject_key.startsWith("emails.newsletter.") && typeof rawUnsub === "string" && rawUnsub.startsWith(site) ? rawUnsub : null;
       // HTML im Schwarz-Gold-Design (darkmode-fest), Klartext bleibt als Alternative erhalten
       const html = renderEmail({
         lang: toLocale(m.locale), title: subject, bodyHtml: textToEmailHtml(m.body, t("emails.openLink")),
@@ -53,6 +55,8 @@ export async function sendOutbox(limit = 20) {
         to: m.email,
         // Antworten auf Plattform-Mails landen beim Support; Coach-Mails bleiben ohne Reply-To (kein Mitlesen durch die Plattform)
         ...(platformMail ? { replyTo: contactEmails.support } : {}),
+        // Newsletter: Ein-Klick-Abmeldung im Mailprogramm (RFC 8058)
+        ...(unsub ? { headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : {}),
         // Betreff generisch, ohne Gesundheits-/Coachinginhalte
         subject,
         text: `${m.body}\n\n—\n${footer}\n${site}`,

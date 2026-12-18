@@ -112,6 +112,8 @@ export const helpArticles = [
   { slug: "partner-bereich-app", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/partner"), appPaths: ["/kunde/partner"] },
   { slug: "einstellungen-kunde", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen"), appPaths: ["/kunde/einstellungen", "/kunde/benachrichtigungen"] },
   { slug: "face-id-anmeldung", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#passkeys") },
+  { slug: "geraet-wechseln", area: "selbst-tracker", group: "self-account", shot: mobile("guest", "/login/qr", "[data-testid=qr-login-code]"), appPaths: ["/login/qr", "/verbinden"] },
+  { slug: "monats-newsletter-app", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#newsletter", "[data-testid=newsletter-toggle]"), appPaths: ["/newsletter/abmelden"] },
   { slug: "app-sperre", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#app-sperre", "[data-testid=app-lock-settings]") },
   { slug: "daten-und-datenschutz", area: "selbst-tracker", group: "self-account" },
 
@@ -121,6 +123,8 @@ export const helpArticles = [
   { slug: "coach-menue", area: "coach", group: "coach-start", shot: desktop("coach", "/app/vorlagen", "click:[aria-controls='nav-help--app-vorlagen']") },
   { slug: "tarif-und-abo", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen/abo"), appPaths: ["/app/einstellungen/abo"] },
   { slug: "einstellungen-coach", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen"), appPaths: ["/app/einstellungen", "/app/benachrichtigungen"] },
+  { slug: "geraet-wechseln-coach", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen#neues-geraet", "[data-testid=device-code-input]") },
+  { slug: "monats-newsletter", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen#newsletter", "[data-testid=newsletter-toggle]") },
   { slug: "face-id-anmeldung-coach", area: "coach", group: "coach-start", shot: desktop("guest", "/login") },
   { slug: "team-und-rechte", area: "coach", group: "coach-start", shot: desktop("coach", "/app/team"), appPaths: ["/app/team"] },
   { slug: "urlaubsvertretung", area: "coach", group: "coach-start", shot: desktop("coach", "/app/vertretung"), appPaths: ["/app/vertretung"] },
@@ -221,6 +225,7 @@ export const helpArticles = [
   { slug: "gezielte-banner", area: "admin", group: "admin-operations", shot: desktop("admin", "/admin/system", "[data-testid=banner-admin]") },
   { slug: "wuensche-pruefen", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/wuensche?filter=alle"), appPaths: ["/admin/wuensche"] },
   { slug: "rueckgewinnung", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/rueckgewinnung"), appPaths: ["/admin/rueckgewinnung"] },
+  { slug: "newsletter-verwalten", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/newsletter"), appPaths: ["/admin/newsletter"] },
   { slug: "partner-verwalten", area: "admin", group: "admin-money", shot: desktop("admin", "/admin/partner"), appPaths: ["/admin/partner"] },
   { slug: "ab-tests", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/ab-tests"), appPaths: ["/admin/ab-tests"] },
 ] as const satisfies readonly HelpArticleMeta[];

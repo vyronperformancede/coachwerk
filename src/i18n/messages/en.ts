@@ -42,6 +42,7 @@ import { enNutriTools } from "./nutri-tools/en";
 import { enNutriExtra } from "./nutri-extra/en";
 import { enCoachExtra } from "./coach-extra/en";
 import { enCoachGrowth } from "./coach-growth/en";
+import { enAccountExtra } from "./account-extra/en";
 
 export const en: Messages = {
   ...enExt,
@@ -88,6 +89,7 @@ export const en: Messages = {
   nutriExtra: enNutriExtra,
   coachExtra: enCoachExtra,
   coachGrowth: enCoachGrowth,
+  accountExtra: enAccountExtra,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -2458,6 +2460,7 @@ export const en: Messages = {
       detail: { minutes: "minutes since last run", failed: "failed in 1 hour", stuck: "waiting emails", count: "errors in 1 hour" },
       outro: "Details in the system status: {link}",
     },
+    newsletter: { subject: "New in {product} in {month}" },
     winback: {
       subject: "We miss you",
       body: "Hi {name},\n\na while ago you ended your subscription with {product}. We have built a lot since then, and it may fit you better now.\n\nSee what is new:\n{link}",
@@ -3217,6 +3220,7 @@ export const en: Messages = {
       together: { title: "Together: league & training partner", text: "Weekly league with nicknames, promotion up to Diamond and points for training, nutrition and habits. Plus training partners: you see each other's sets live and cheer each other on. And a quiz that shows you the right coach." },
       gymTools: { title: "Warm-up, machine memory & rewards", text: "Warm-up sets calculated from your working weight, seat height and grip saved per machine and gym, your own rewards with a progress bar and your plan as a gym card to print or as a lock screen." },
       wishes: { title: "Wishlist", text: "Missing a feature? Suggest it and vote for other people's ideas. What most people want gets built first, and you can see what is planned and already done." },
+      deviceSwitch: { title: "Switch devices with a QR code", text: "New phone? Scan a QR code, confirm on your old device, and you are signed in. Plus all updates by email once a month, unsubscribe with one click." },
       everyday: { title: "Everyday: sleep, stress & movement snacks", text: "Sleep coach from your last 14 nights, guided breathing against stress, reminders for 2-minute movement at the office, your own self-experiments with a before-after comparison and a large view with more contrast. No AI." },
       nutriTools: { title: "Macro puzzle, pantry & craving SOS", text: "What still fits into your day? Combinations of foods you eat often, with matching amounts. Plus a swap list, a pantry with best-before dates, a cooking mode that reads steps aloud and scales for your family, and a 5-minute SOS for cravings. No AI." },
       nutriExtra: { title: "Product duel, caffeine clock & protein distribution", text: "Scan two products at the supermarket and see which one fits your remaining macros better. Plus the caffeine clock with your level at bedtime and your last cup, and your protein per meal with tips for the weakest meal. No AI." },
@@ -3267,6 +3271,10 @@ export const en: Messages = {
     waitlist: "Waitlist",
     clientReferrals: "Clients refer clients",
     recommendCoach: "Recommend",
+    qrLogin: "Sign in with QR code",
+    deviceConnect: "Sign in a new device",
+    newsletterUnsubscribe: "Unsubscribe newsletter",
+    adminNewsletter: "Monthly newsletter",
     productDuel: "Product duel",
     caffeine: "Caffeine clock",
     proteinSplit: "Protein distribution",

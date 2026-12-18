@@ -453,6 +453,34 @@ export const helpEn: HelpTexts = {
         "The video is not uploaded. It only leaves your device if you share it.",
       ],
     },
+    "geraet-wechseln": {
+      title: "Sign in on a new device with a QR code",
+      summary: "New phone or laptop: sign in without a password by scanning a QR code with your old device.",
+      steps: [
+        "On the new device open the sign-in page and tap \"Sign in with QR code\". A QR code and a code to type in appear.",
+        "Scan the QR code with the camera of the device where you are already signed in. If it can't scan (e.g. a laptop), open \"Settings\" there and enter the code under \"Sign in on a new device\".",
+        "Check the device description (e.g. \"Safari · iPhone\") and tap \"Yes, sign in\".",
+        "The new device signs in automatically within a few seconds.",
+      ],
+      tips: [
+        "The code is valid for 3 minutes and only once. Just show a new one afterwards.",
+        "Only confirm codes you just showed on your own device yourself. If someone sends you a QR code, decline.",
+        "With two-factor sign-in set up, the new device also asks for your code.",
+      ],
+    },
+    "monats-newsletter-app": {
+      title: "Monthly newsletter with all updates",
+      summary: "Once a month a short email with everything new in the app. Unsubscribe with one click.",
+      steps: [
+        "The newsletter arrives on the 1st of each month with the previous month's updates.",
+        "Turn it off: \"Settings\" → \"Monthly newsletter\" → untick. Or tap the unsubscribe link at the bottom of the email and confirm.",
+        "You can turn it back on any time in the same place.",
+      ],
+      tips: [
+        "Self-trackers get the newsletter. People coached by a coach don't.",
+        "Nothing is sent in a month without updates.",
+      ],
+    },
     "app-sperre": {
       title: "App lock with Face ID or fingerprint",
       summary: "Locks the app on your device when you have not used it for a while. Only your passkey unlocks it.",
@@ -1531,6 +1559,35 @@ export const helpEn: HelpTexts = {
         "Under “Introductory tour” you can restart the tour at any time.",
       ],
     },
+    "geraet-wechseln-coach": {
+      title: "Sign in on a new device with a QR code",
+      summary: "New laptop or phone: sign in without a password, confirmed on a device where you are already signed in.",
+      steps: [
+        "On the new device open the sign-in page and click \"Sign in with QR code\".",
+        "Scan the QR code with your signed-in phone. Or open \"Settings\" → \"Sign in on a new device\" there and type the eight-character code.",
+        "Check the device description and confirm with \"Yes, sign in\". The new device is signed in within seconds.",
+        "Your clients can switch phones the same way, in the settings of their app.",
+      ],
+      tips: [
+        "The code is valid for 3 minutes and only once.",
+        "Only confirm codes you showed yourself. Always decline other people's QR codes.",
+        "Your two-factor sign-in stays active: the new device also asks for the code.",
+      ],
+    },
+    "monats-newsletter": {
+      title: "Monthly newsletter with all updates",
+      summary: "Once a month a short email with everything new. Unsubscribe any time with one click.",
+      steps: [
+        "The newsletter arrives on the 1st of each month and lists the previous month's updates with a link to the \"What's new\" page.",
+        "You get it automatically as a coach. Your clients don't get it, they hear news from you.",
+        "Turn it off: \"Settings\" → \"Monthly newsletter\" → untick. Or click the unsubscribe link at the bottom of the email and confirm.",
+        "You can turn it back on any time in the same place.",
+      ],
+      tips: [
+        "Nothing is sent in a month without updates.",
+        "The unsubscribe link works without signing in and only unsubscribes after you click \"Yes, unsubscribe\".",
+      ],
+    },
     "face-id-anmeldung-coach": {
       title: "Sign in with Face ID or fingerprint",
       summary: "Passkeys replace the password, for you and for your clients.",
@@ -2528,6 +2585,20 @@ export const helpEn: HelpTexts = {
         "When you plan or finish a wish, set \"Planned\" or \"Done\".",
       ],
       tips: ["Coach wishes and user wishes are separate lists. Under \"All\" you also see the votes."],
+    },
+    "newsletter-verwalten": {
+      title: "Manage the monthly newsletter",
+      summary: "Preview of the next issue, recipients, unsubscribes and past issues.",
+      steps: [
+        "Open \"Monthly newsletter\" in the admin area.",
+        "At the top you see the number of recipients, unsubscribes and the next send date.",
+        "The preview shows the email with the current month's updates. \"Send preview to me\" sends it to your address.",
+        "Sending runs automatically on the 1st from 9 am. Each issue is sent only once and logged below.",
+      ],
+      tips: [
+        "The content is the \"What's new\" page: what is listed there for the month is in the newsletter.",
+        "Recipients are coaches and self-trackers with a confirmed address. Clients of a coach, demo accounts and locked accounts don't get it.",
+      ],
     },
     "rueckgewinnung": {
       title: "Win-back",

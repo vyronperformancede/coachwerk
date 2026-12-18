@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { QrCode } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { LoginForm } from "./login-form";
 import { Alert } from "@/components/ui/feedback";
@@ -39,6 +40,10 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <OAuthButtons providers={providers} next={next} className={passkey === true ? "mt-3" : ""} />
       {passkey === true && providers.length === 0 && <AuthDivider />}
       <LoginForm next={next} passkeyAutofill={passkey === true} />
+      <Link href={next ? `/login/qr?next=${encodeURIComponent(next)}` : "/login/qr"} data-testid="qr-login-link"
+        className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line text-sm text-fg-2 hover:border-gold hover:text-fg">
+        <QrCode className="size-4 text-gold" aria-hidden />{t("accountExtra.device.loginButton")}
+      </Link>
       {!hostBrand && (
         <p className="mt-6 text-center text-sm text-fg-2">
           {t("auth.login.noAccount")}{" "}

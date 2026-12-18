@@ -1,6 +1,7 @@
 import { NotInDemo } from "@/components/demo/not-in-demo";
 import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
+import { AccountExtraCards } from "@/components/account-extra/account-cards";
 import { getProfile, requireClient } from "@/server/auth";
 import { loadMyReferral, loadOrgSlug } from "@/server/leads";
 import { publicEnv } from "@/lib/env";
@@ -104,6 +105,7 @@ export default async function ClientSettingsPage() {
         </CardBody></Card>
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
+      <AccountExtraCards />
       <Card id="menue"><CardHeader title={t("settings.navOrder.title")} description={t("settings.navOrder.description")} />
         <CardBody><NavOrderForm scope="client" items={nav.map(toEntry)} defaults={navDefaults.map(toEntry)} /></CardBody></Card>
       <Card><CardHeader title={t("workspace.tour.restartTitle")} description={t("workspace.tour.restartText")} action={<TourRestartButton home="/kunde" />} /></Card>

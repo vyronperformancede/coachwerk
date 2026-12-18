@@ -457,6 +457,34 @@ export const helpDe: HelpTexts = {
         "Das Video wird nicht hochgeladen. Nur wenn du es teilst, verlässt es dein Gerät.",
       ],
     },
+    "geraet-wechseln": {
+      title: "Auf neuem Gerät anmelden per QR-Code",
+      summary: "Neues Handy oder Laptop: ohne Passwort anmelden, indem du einen QR-Code mit deinem alten Gerät scannst.",
+      steps: [
+        "Öffne auf dem neuen Gerät die Anmeldeseite und tippe auf „Mit QR-Code anmelden“. Es erscheinen ein QR-Code und ein Code zum Eintippen.",
+        "Scanne den QR-Code mit der Kamera deines Geräts, auf dem du schon angemeldet bist. Kann es nicht scannen (z. B. Laptop), öffne dort „Einstellungen“ und gib unter „Auf neuem Gerät anmelden“ den Code ein.",
+        "Prüfe die Gerätebeschreibung (z. B. „Safari · iPhone“) und tippe auf „Ja, anmelden“.",
+        "Das neue Gerät meldet sich nach wenigen Sekunden automatisch an.",
+      ],
+      tips: [
+        "Der Code gilt 3 Minuten und nur einmal. Danach einfach einen neuen anzeigen lassen.",
+        "Bestätige nur Codes, die du selbst gerade auf deinem eigenen Gerät angezeigt hast. Schickt dir jemand einen QR-Code, lehne ab.",
+        "Mit eingerichteter Zwei-Faktor-Anmeldung fragt das neue Gerät zusätzlich deinen Code ab.",
+      ],
+    },
+    "monats-newsletter-app": {
+      title: "Monats-Newsletter mit allen Neuerungen",
+      summary: "Einmal im Monat eine kurze E-Mail mit allem, was in der App neu ist. Abmelden mit einem Klick.",
+      steps: [
+        "Der Newsletter kommt am 1. jedes Monats mit den Neuerungen des Vormonats.",
+        "Abschalten: „Einstellungen“ → „Monats-Newsletter“ → Haken entfernen. Oder in der Mail unten auf den Abmeldelink tippen und bestätigen.",
+        "Wieder einschalten geht jederzeit an derselben Stelle.",
+      ],
+      tips: [
+        "Den Newsletter bekommen Selbst-Tracker. Wer von einem Coach betreut wird, bekommt ihn nicht.",
+        "Ohne Neuerungen in einem Monat wird nichts verschickt.",
+      ],
+    },
     "app-sperre": {
       title: "App-Sperre mit Face ID oder Fingerabdruck",
       summary: "Sperrt die App auf deinem Gerät, wenn du sie eine Weile nicht benutzt hast. Entsperren geht nur mit deinem Passkey.",
@@ -1536,6 +1564,35 @@ export const helpDe: HelpTexts = {
         "Unter „Einführungstour“ startest du die Tour jederzeit erneut.",
       ],
     },
+    "geraet-wechseln-coach": {
+      title: "Auf neuem Gerät anmelden per QR-Code",
+      summary: "Neuer Laptop oder Handy: Anmeldung ohne Passwort, bestätigt auf einem Gerät, auf dem du schon angemeldet bist.",
+      steps: [
+        "Öffne auf dem neuen Gerät die Anmeldeseite und klicke auf „Mit QR-Code anmelden“.",
+        "Scanne den QR-Code mit deinem Handy, auf dem du angemeldet bist. Oder öffne dort „Einstellungen“ → „Auf neuem Gerät anmelden“ und tippe den achtstelligen Code ein.",
+        "Prüfe die Gerätebeschreibung und bestätige mit „Ja, anmelden“. Das neue Gerät ist in wenigen Sekunden angemeldet.",
+        "Deine Kunden können ihr Handy genauso wechseln, in den Einstellungen ihrer App.",
+      ],
+      tips: [
+        "Der Code gilt 3 Minuten und nur einmal.",
+        "Bestätige nur Codes, die du selbst angezeigt hast. Fremde QR-Codes immer ablehnen.",
+        "Deine Zwei-Faktor-Anmeldung bleibt aktiv: Das neue Gerät fragt zusätzlich den Code ab.",
+      ],
+    },
+    "monats-newsletter": {
+      title: "Monats-Newsletter mit allen Neuerungen",
+      summary: "Einmal im Monat eine kurze E-Mail mit allem, was neu ist. Abmelden geht jederzeit mit einem Klick.",
+      steps: [
+        "Der Newsletter kommt am 1. jedes Monats und listet die Neuerungen des Vormonats mit einem Link zur Seite „Neuerungen“.",
+        "Du bekommst ihn automatisch als Coach. Deine Kunden bekommen ihn nicht, sie hören Neuigkeiten von dir.",
+        "Abschalten: „Einstellungen“ → „Monats-Newsletter“ → Haken entfernen. Oder unten in der Mail auf den Abmeldelink klicken und bestätigen.",
+        "Wieder einschalten kannst du ihn jederzeit an derselben Stelle.",
+      ],
+      tips: [
+        "Ohne Neuerungen in einem Monat wird nichts verschickt.",
+        "Der Abmeldelink funktioniert ohne Anmeldung und meldet erst nach deinem Klick auf „Ja, abmelden“ ab.",
+      ],
+    },
     "face-id-anmeldung-coach": {
       title: "Mit Face ID oder Fingerabdruck anmelden",
       summary: "Passkeys ersetzen das Passwort, für dich und für deine Kunden.",
@@ -2534,6 +2591,20 @@ export const helpDe: HelpTexts = {
         "Wenn du einen Wunsch einplanst oder fertig hast, setze „Geplant“ bzw. „Umgesetzt“.",
       ],
       tips: ["Coach-Wünsche und Nutzer-Wünsche sind getrennte Listen. Unter „Alle“ siehst du auch die Stimmen."],
+    },
+    "newsletter-verwalten": {
+      title: "Monats-Newsletter verwalten",
+      summary: "Vorschau der nächsten Ausgabe, Empfänger, Abmeldungen und bisherige Ausgaben.",
+      steps: [
+        "Öffne im Admin-Bereich „Monats-Newsletter“.",
+        "Oben siehst du die Zahl der Empfänger, die Abmeldungen und den nächsten Versandtermin.",
+        "Die Vorschau zeigt die Mail mit den Neuerungen des laufenden Monats. „Vorschau an mich senden“ schickt sie an deine Adresse.",
+        "Der Versand läuft automatisch am 1. ab 9 Uhr. Jede Ausgabe wird nur einmal verschickt und unten protokolliert.",
+      ],
+      tips: [
+        "Inhalt ist die Seite „Neuerungen“: Was dort im Monat steht, steht im Newsletter.",
+        "Empfänger sind Coaches und Selbst-Tracker mit bestätigter Adresse. Kunden eines Coaches, Demo-Konten und gesperrte Konten bekommen ihn nicht.",
+      ],
     },
     "rueckgewinnung": {
       title: "Rückgewinnung",

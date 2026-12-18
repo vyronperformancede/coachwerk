@@ -44,6 +44,7 @@ import { deNutriTools } from "./nutri-tools/de";
 import { deNutriExtra } from "./nutri-extra/de";
 import { deCoachExtra } from "./coach-extra/de";
 import { deCoachGrowth } from "./coach-growth/de";
+import { deAccountExtra } from "./account-extra/de";
 
 export const de = {
   ...deExt,
@@ -90,6 +91,7 @@ export const de = {
   nutriExtra: deNutriExtra,
   coachExtra: deCoachExtra,
   coachGrowth: deCoachGrowth,
+  accountExtra: deAccountExtra,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -2912,6 +2914,7 @@ export const de = {
       detail: { minutes: "Minuten seit dem letzten Lauf", failed: "fehlgeschlagen in 1 Stunde", stuck: "wartende E-Mails", count: "Fehler in 1 Stunde" },
       outro: "Details im Systemstatus: {link}",
     },
+    newsletter: { subject: "Neu bei {product} im {month}" },
     winback: {
       subject: "Wir vermissen dich",
       body: "Hallo {name},\n\nvor einiger Zeit hast du dein Abo bei {product} beendet. Seitdem haben wir viel Neues gebaut, und vielleicht passt es jetzt besser zu dir.\n\nSchau dir an, was dazugekommen ist:\n{link}",
@@ -3672,6 +3675,7 @@ export const de = {
       together: { title: "Gemeinsam: Liga & Trainingspartner", text: "Wöchentliche Liga mit Spitznamen, Aufstieg bis Diamant und Punkten für Training, Ernährung und Gewohnheiten. Dazu Trainingspartner: Ihr seht die Sätze des anderen live und feuert euch an. Und ein Quiz, das dir den passenden Coach zeigt." },
       gymTools: { title: "Aufwärmen, Geräte-Gedächtnis & Belohnungen", text: "Aufwärmsätze automatisch aus deinem Arbeitsgewicht, Sitzhöhe und Griff je Gerät und Studio gemerkt, eigene Belohnungen mit Fortschrittsbalken und dein Plan als Gym-Karte zum Drucken oder als Sperrbildschirm." },
       wishes: { title: "Wunschliste", text: "Dir fehlt eine Funktion? Schlag sie vor und stimme für Ideen anderer. Was die meisten wollen, bauen wir zuerst, und du siehst, was geplant und schon umgesetzt ist." },
+      deviceSwitch: { title: "Gerät wechseln per QR-Code", text: "Neues Handy? QR-Code scannen, auf dem alten Gerät bestätigen, fertig angemeldet. Dazu einmal im Monat alle Neuerungen per E-Mail, abbestellbar mit einem Klick." },
       everyday: { title: "Alltag: Schlaf, Stress & Bewegungs-Snacks", text: "Schlaf-Coach aus deinen letzten 14 Nächten, geführte Atemübungen gegen Stress, Erinnerungen an 2-Minuten-Bewegung im Büro, eigene Selbstversuche mit Vorher-Nachher-Vergleich und eine große Ansicht mit mehr Kontrast. Ohne KI." },
       nutriTools: { title: "Restmakro-Puzzle, Vorrat & Heißhunger-SOS", text: "Was passt noch in deinen Tag? Kombinationen aus Lebensmitteln, die du oft isst, mit passenden Mengen. Dazu Tauschliste, Vorrat mit Haltbarkeit, Kochmodus mit Vorlesen und Familien-Portionen und ein 5-Minuten-SOS bei Heißhunger. Ohne KI." },
       nutriExtra: { title: "Produkt-Duell, Koffein-Uhr & Protein-Verteilung", text: "Zwei Produkte im Supermarkt scannen und sehen, welches besser in deine restlichen Makros passt. Dazu die Koffein-Uhr mit Spiegel zur Schlafenszeit und letzter Tasse, und dein Eiweiß je Mahlzeit mit Tipps für die schwächste Mahlzeit. Ohne KI." },
@@ -3725,6 +3729,10 @@ export const de = {
     waitlist: "Warteliste",
     clientReferrals: "Kunden werben Kunden",
     recommendCoach: "Weiterempfehlen",
+    qrLogin: "Mit QR-Code anmelden",
+    deviceConnect: "Neues Gerät anmelden",
+    newsletterUnsubscribe: "Newsletter abmelden",
+    adminNewsletter: "Monats-Newsletter",
     productDuel: "Produkt-Duell",
     caffeine: "Koffein-Uhr",
     proteinSplit: "Protein-Verteilung",

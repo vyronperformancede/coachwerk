@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Abläufe der Funktionsvideos. Ziele werden über href/Attribute gewählt, damit dieselben Schritte in jeder Sprache laufen.
 // id = <weg>-<funktion>; die Funktion entspricht den Karten der Startseite (marketing.features / marketing.featuresSelf).
 import { existsSync, readFileSync } from "node:fs";
@@ -485,6 +486,14 @@ async function prepareEverydayMore() {
 }
 
 /** Wunschliste der Selbst-Trackerin in der Aufnahmesprache (nur lokal). */
+/** Offene Geräte-Anmeldung mit festem Code für das Video (nur lokal). */
+async function prepareDeviceSwitch() {
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  await sb.from("device_login_requests").delete().eq("code", "HANDY234");
+  const secret = createHash("sha256").update(`video-${Date.now()}`).digest("hex");
+  await sb.rpc("device_login_start", { p_code: "HANDY234", p_secret_hash: secret, p_agent: "Safari · iPhone" });
+}
+
 async function prepareWishes(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
@@ -1289,6 +1298,16 @@ export const CLIPS = [
     { tap: true, target: '[data-testid="quiz-opt-online"]' }, { wait: 300 }, { tap: true, target: '[data-testid="quiz-next"]' }, { wait: 500 },
     { tap: true, target: '[data-testid="quiz-opt-de"]' }, { wait: 300 }, { tap: true, target: '[data-testid="quiz-next"]' }, { wait: 500 },
     { tap: true, target: '[data-testid="quiz-opt-100"]' }, { wait: 300 }, { tap: true, target: '[data-testid="quiz-next"]' }, { wait: 3200 },
+  ] },
+  { id: "self-deviceSwitch", feature: "deviceSwitch", as: "self", device: "mobile", start: "/login/qr", prepare: prepareDeviceSwitch, steps: [
+    { wait: 2600 },
+    { go: "/kunde/einstellungen" }, { wait: 700 },
+    { scrollTo: '#neues-geraet', ms: 1400 }, { wait: 500 },
+    { type: { de: "HANDY234", en: "HANDY234", tr: "HANDY234" }, target: '[data-testid="device-code-input"]' }, { wait: 400 },
+    { tap: true, target: '#neues-geraet button[type="submit"]' }, { wait: 1800 },
+    { tap: true, target: '[data-testid="device-approve"]' }, { wait: 2200 },
+    { go: "/kunde/einstellungen" }, { wait: 700 },
+    { scrollTo: '#newsletter', ms: 1400 }, { wait: 2600 },
   ] },
   { id: "self-wishes", feature: "wishes", as: "self", device: "mobile", start: "/kunde/wuensche", prepare: prepareWishes, steps: [
     { wait: 1000 },
