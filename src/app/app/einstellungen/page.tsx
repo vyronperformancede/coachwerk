@@ -1,6 +1,7 @@
 import { NotInDemo } from "@/components/demo/not-in-demo";
 import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
+import { AccountExtraCards } from "@/components/account-extra/account-cards";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile, requireStaff } from "@/server/auth";
 import { ConsentList } from "@/components/privacy/consent-list";
@@ -96,6 +97,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
         </Card>
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
+      <AccountExtraCards />
       {aiIncluded ? (
         <Card id="ki-assistent">
           <CardHeader title={t("settings.ai.title")} description={t("ai.settings.description")}

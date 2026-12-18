@@ -42,6 +42,7 @@ import { trNutriTools } from "./nutri-tools/tr";
 import { trNutriExtra } from "./nutri-extra/tr";
 import { trCoachExtra } from "./coach-extra/tr";
 import { trCoachGrowth } from "./coach-growth/tr";
+import { trAccountExtra } from "./account-extra/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -92,6 +93,7 @@ export const tr: Messages = {
   nutriExtra: trNutriExtra,
   coachExtra: trCoachExtra,
   coachGrowth: trCoachGrowth,
+  accountExtra: trAccountExtra,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -2462,6 +2464,7 @@ export const tr: Messages = {
       detail: { minutes: "son çalışmadan bu yana dakika", failed: "1 saatte başarısız", stuck: "bekleyen e-postalar", count: "1 saatteki hatalar" },
       outro: "Sistem durumunda ayrıntılar: {link}",
     },
+    newsletter: { subject: "{month} ayında {product} yenilikleri" },
     winback: {
       subject: "Seni özledik",
       body: "Merhaba {name},\n\nbir süre önce {product} aboneliğini sonlandırdın. O zamandan beri çok yeni şey geliştirdik; belki şimdi sana daha uygun.\n\nYenilikleri gör:\n{link}",
@@ -3221,6 +3224,7 @@ export const tr: Messages = {
       together: { title: "Birlikte: lig ve antrenman partneri", text: "Takma adlarla haftalık lig, Elmas'a kadar yükselme ve antrenman, beslenme ve alışkanlıklar için puanlar. Ayrıca antrenman partneri: Birbirinizin setlerini canlı görür ve tezahürat yaparsınız. Bir de sana uygun koçu gösteren bir test." },
       gymTools: { title: "Isınma, alet hafızası ve ödüller", text: "Çalışma ağırlığından otomatik ısınma setleri, alet ve salon bazında kaydedilen koltuk yüksekliği ve tutuş, ilerleme çubuklu kendi ödüllerin ve planın yazdırılabilir spor kartı ya da kilit ekranı olarak." },
       wishes: { title: "İstek listesi", text: "Bir özellik mi eksik? Öner ve başkalarının fikirlerine oy ver. En çok isteneni önce geliştiriyoruz; neyin planlandığını ve neyin tamamlandığını görürsün." },
+      deviceSwitch: { title: "QR kod ile cihaz değiştir", text: "Yeni telefon mu? QR kodu tara, eski cihazında onayla, giriş tamam. Ayrıca ayda bir tüm yenilikler e-postayla, tek tıkla abonelikten çık." },
       everyday: { title: "Günlük yaşam: uyku, stres ve hareket atıştırmalıkları", text: "Son 14 gecenden uyku koçu, strese karşı rehberli nefes egzersizleri, ofiste 2 dakikalık hareket hatırlatmaları, önce-sonra karşılaştırmalı kendi deneylerin ve daha yüksek kontrastlı büyük görünüm. Yapay zekâ yok." },
       nutriTools: { title: "Kalan makro bulmacası, kiler ve aşırı istek SOS", text: "Gününe daha ne sığar? Sık yediğin besinlerden uygun miktarlarla kombinasyonlar. Ayrıca takas listesi, son kullanma tarihli kiler, adımları sesli okuyan ve aile için porsiyonlayan pişirme modu ve aşırı istek için 5 dakikalık SOS. Yapay zekâ yok." },
       nutriExtra: { title: "Ürün düellosu, kafein saati ve protein dağılımı", text: "Markette iki ürünü tara ve hangisinin kalan makrolarına daha iyi uyduğunu gör. Ayrıca yatma saatindeki seviyeyi ve son fincanı gösteren kafein saati ve en zayıf öğün için ipuçlarıyla öğün başına proteinin. Yapay zekâ yok." },
@@ -3271,6 +3275,10 @@ export const tr: Messages = {
     waitlist: "Bekleme listesi",
     clientReferrals: "Danışanlar danışan getirir",
     recommendCoach: "Tavsiye et",
+    qrLogin: "QR kod ile giriş",
+    deviceConnect: "Yeni cihazda giriş",
+    newsletterUnsubscribe: "Bülten aboneliğinden çık",
+    adminNewsletter: "Aylık bülten",
     productDuel: "Ürün düellosu",
     caffeine: "Kafein saati",
     proteinSplit: "Protein dağılımı",

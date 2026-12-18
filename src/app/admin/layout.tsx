@@ -22,6 +22,7 @@ const adminNav: NavItem[] = [
   { href: "/admin/gutscheine", label: "promo.admin.nav", icon: "TicketPercent" },
   { href: "/admin/partner", label: "adminGrowth.nav.partner", icon: "Handshake" },
   { href: "/admin/rueckgewinnung", label: "adminGrowth.nav.winback", icon: "Undo2" },
+  { href: "/admin/newsletter", label: "accountExtra.newsletter.admin.title", icon: "Newspaper" },
   { href: "/admin/ab-tests", label: "adminGrowth.nav.ab", icon: "FlaskConical" },
   { href: "/admin/wuensche", label: "adminGrowth.nav.wishes", icon: "Sparkles" },
   { href: "/admin/steckbriefe", label: "admin.nav.listings", icon: "IdCard" },

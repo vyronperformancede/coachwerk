@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Monats-Newsletter, Geräte-Wechsel per QR-Code (2026-12-18)
+
+### Neu
+- Migration `20261218002000_newsletter_device_switch.sql`: `newsletter_settings` (Opt-out + Abmelde-Token, nur über RPCs), `newsletter_issues` (ein Versand je Monat), `device_login_requests` (Code, Hash des Geheimnisses, 3 Minuten, einmalig); RPCs `my_newsletter`, `set_my_newsletter`, `newsletter_unsubscribe/resubscribe` (anon), `claim_newsletter_issue` (Service-Rolle), `admin_newsletter_stats`, `device_login_start/claim` (Service-Rolle), `device_login_peek/decide`
+- Job-Schritt `newsletter`: am 1. ab 9 Uhr (Berlin, Nachholfenster bis zum 7.) Neuerungen des Vormonats aus `src/content/changelog.ts` an Coaches und Selbst-Tracker, gestaffelt im E-Mail-Ausgang, `List-Unsubscribe` + One-Click-POST `/api/newsletter/abmelden`; erste Ausgabe Dezember 2026
+- `/login/qr` (neues Gerät zeigt QR + Code, Geheimnis im httpOnly-Cookie), `/verbinden?c=` (angemeldetes Gerät bestätigt), Anmeldung danach über `/auth/passkey` (Sperre/2FA-Prüfung), Einstellungskarten „Auf neuem Gerät anmelden“ und „Monats-Newsletter“, `/newsletter/abmelden`, `/admin/newsletter`
+- RLS-Tests `tests/rls/newsletter-device.test.ts`, Hilfe-Artikel `geraet-wechseln`, `geraet-wechseln-coach`, `monats-newsletter`, `monats-newsletter-app`, `newsletter-verwalten`, Video `self-deviceSwitch`
+
 ## [Unreleased] – Warteliste, Kunden werben Kunden, Erfolgs-Galerie (2026-12-18)
 
 ### Neu

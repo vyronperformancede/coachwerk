@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Geräte-Wechsel per QR-Code und Monats-Newsletter", items: [
+    "Auf neuem Gerät anmelden: Das neue Handy zeigt einen QR-Code, du scannst ihn mit dem alten und bestätigst. Ohne Passwort, der Code gilt 3 Minuten.",
+    "Kein Scanner zur Hand: den achtstelligen Code in den Einstellungen unter „Auf neuem Gerät anmelden“ eintippen.",
+    "Monats-Newsletter: Am 1. jedes Monats kommen alle Neuerungen kurz per E-Mail. Abmelden mit einem Klick in der Mail oder in den Einstellungen.",
+  ] },
   { date: "2026-12-18", title: "Warteliste, Kunden werben Kunden und Erfolgs-Galerie", items: [
     "Warteliste auf der Coach-Website: Interessenten tragen sich ein und sehen ihren Platz, Coaches bieten freie Plätze der Reihe nach an.",
     "Kunden werben Kunden: Kunden teilen ihren persönlichen Link, der Coach legt die Belohnung fest und hakt sie ab.",
@@ -364,6 +369,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Switch devices with a QR code and monthly newsletter", items: [
+    "Sign in on a new device: the new phone shows a QR code, you scan it with the old one and confirm. No password, the code is valid for 3 minutes.",
+    "No scanner at hand: type the eight-character code in settings under \"Sign in on a new device\".",
+    "Monthly newsletter: on the 1st of each month all updates arrive briefly by email. Unsubscribe with one click in the email or in settings.",
+  ] },
   { date: "2026-12-18", title: "Waitlist, clients refer clients and success gallery", items: [
     "Waitlist on the coach website: people sign up and see their spot, coaches offer free spots in order.",
     "Clients refer clients: clients share their personal link, the coach sets the reward and ticks it off.",
@@ -714,6 +724,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "QR kod ile cihaz değiştirme ve aylık bülten", items: [
+    "Yeni cihazda giriş: Yeni telefon bir QR kod gösterir, eskisiyle tarar ve onaylarsın. Şifresiz, kod 3 dakika geçerli.",
+    "Tarayıcı yok mu: sekiz karakterli kodu ayarlarda \"Yeni cihazda giriş yap\" altına yaz.",
+    "Aylık bülten: Her ayın 1'inde tüm yenilikler kısaca e-postayla gelir. E-postada veya ayarlarda tek tıkla abonelikten çık.",
+  ] },
   { date: "2026-12-18", title: "Bekleme listesi, tavsiye programı ve başarı galerisi", items: [
     "Koç web sitesinde bekleme listesi: ilgilenenler yazılır ve sıralarını görür, koçlar boş yerleri sırayla teklif eder.",
     "Danışanlar danışan getirir: danışanlar kişisel bağlantılarını paylaşır, koç ödülü belirler ve işaretler.",

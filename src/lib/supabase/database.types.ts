@@ -2679,6 +2679,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"device_login_requests": {
+                  Row: {
+                    "agent": string,"approved_at": string | null,"code": string,"consumed_at": string | null,"created_at": string,"expires_at": string,"id": string,"secret_hash": string,"status": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "agent"?: string,"approved_at"?: string | null,"code": string,"consumed_at"?: string | null,"created_at"?: string,"expires_at"?: string,"id"?: string,"secret_hash": string,"status"?: string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "agent"?: string,"approved_at"?: string | null,"code"?: string,"consumed_at"?: string | null,"created_at"?: string,"expires_at"?: string,"id"?: string,"secret_hash"?: string,"status"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"email_outbox": {
                   Row: {
                     "attempts": number,"body": string,"created_at": string,"id": string,"last_error": string | null,"locale": string | null,"next_attempt_at": string,"organization_id": string | null,"run_id": string | null,"sent_at": string | null,"status": string,"subject_key": string,"subject_params": NonNullable<Json>,"to_email": string | null,"to_user_id": string | null
@@ -4136,6 +4150,34 @@ isOneToOne: false
       referencedRelation: "organizations"
       referencedColumns: ["id"]
     }
+                  ]
+                },"newsletter_issues": {
+                  Row: {
+                    "month": string,"queued_at": string,"recipients": number,"releases": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "month": string,"queued_at"?: string,"recipients"?: number,"releases"?: number
+                  }
+                  Update: {
+                    "month"?: string,"queued_at"?: string,"recipients"?: number,"releases"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"newsletter_settings": {
+                  Row: {
+                    "opt_out": boolean,"token": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "opt_out"?: boolean,"token"?: string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "opt_out"?: boolean,"token"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"notification_preferences": {
                   Row: {
@@ -6578,6 +6620,9 @@ isOneToOne: false
 "admin_moderate_review":
 { Args: { "p_action": string,"p_note": string,"p_review": string }; Returns: undefined
                            },
+"admin_newsletter_stats":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "admin_open_contact_requests":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -6749,6 +6794,11 @@ isOneToOne: false
 "claim_email_outbox":
 { Args: { "p_limit"?: number }; Returns: {
               "attempts": number,"body": string,"email": string,"id": string,"locale": string,"subject_key": string,"subject_params": Json
+            }[]
+                           },
+"claim_newsletter_issue":
+{ Args: { "p_month": string,"p_releases": number }; Returns: {
+              "locale": string,"token": string,"user_id": string
             }[]
                            },
 "claim_privacy_deadline_notices":
@@ -6928,6 +6978,18 @@ isOneToOne: false
 "delete_recovery_data":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"device_login_claim":
+{ Args: { "p_id": string,"p_secret_hash": string }; Returns: Json
+                           },
+"device_login_decide":
+{ Args: { "p_approve": boolean,"p_code": string }; Returns: string
+                           },
+"device_login_peek":
+{ Args: { "p_code": string }; Returns: Json
+                           },
+"device_login_start":
+{ Args: { "p_agent": string,"p_code": string,"p_secret_hash": string }; Returns: string
+                           },
 "duplicate_nutrition_plan":
 { Args: { "p_client"?: string,"p_is_template"?: boolean,"p_name": string,"p_plan": string }; Returns: string
                            },
@@ -7082,6 +7144,9 @@ isOneToOne: false
 "my_menu_scan_status":
 { Args: { "p_org": string }; Returns: Json
                            },
+"my_newsletter":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "my_onboarding":
 { Args: { "p_org": string }; Returns: Json
                            },
@@ -7115,6 +7180,12 @@ isOneToOne: false
                            },
 "my_voice_checkin_offer":
 { Args: { "p_org": string }; Returns: Json
+                           },
+"newsletter_resubscribe":
+{ Args: { "p_token": string }; Returns: boolean
+                           },
+"newsletter_unsubscribe":
+{ Args: { "p_token": string }; Returns: boolean
                            },
 "notify_payment_failed":
 { Args: { "p_contract": string }; Returns: undefined
@@ -7370,6 +7441,9 @@ isOneToOne: false
                            },
 "set_daily_check":
 { Args: { "p_client": string,"p_day"?: string,"p_kind": string,"p_value": number }; Returns: undefined
+                           },
+"set_my_newsletter":
+{ Args: { "p_opt_out": boolean }; Returns: undefined
                            },
 "set_own_birth_date":
 { Args: { "p_client": string,"p_date": string }; Returns: undefined

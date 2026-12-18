@@ -453,6 +453,34 @@ export const helpTr: HelpTexts = {
         "Video yüklenmez. Yalnızca paylaşırsan cihazından çıkar.",
       ],
     },
+    "geraet-wechseln": {
+      title: "QR kod ile yeni cihazda giriş",
+      summary: "Yeni telefon veya dizüstü: eski cihazınla bir QR kod tarayarak şifresiz giriş yap.",
+      steps: [
+        "Yeni cihazda giriş sayfasını aç ve \"QR kod ile giriş yap\"a dokun. Bir QR kod ve elle girilecek bir kod görünür.",
+        "QR kodu zaten giriş yaptığın cihazın kamerasıyla tara. Tarayamıyorsa (ör. dizüstü), orada \"Ayarlar\"ı aç ve \"Yeni cihazda giriş yap\" altında kodu gir.",
+        "Cihaz açıklamasını kontrol et (ör. \"Safari · iPhone\") ve \"Evet, giriş yap\"a dokun.",
+        "Yeni cihaz birkaç saniye içinde otomatik olarak giriş yapar.",
+      ],
+      tips: [
+        "Kod 3 dakika ve yalnızca bir kez geçerlidir. Sonra yeni bir kod göster.",
+        "Yalnızca kendi cihazında az önce gösterdiğin kodları onayla. Biri sana QR kod gönderirse reddet.",
+        "İki adımlı giriş kuruluysa yeni cihaz ayrıca kodunu sorar.",
+      ],
+    },
+    "monats-newsletter-app": {
+      title: "Tüm yeniliklerle aylık bülten",
+      summary: "Ayda bir kez uygulamadaki tüm yeniliklerle kısa bir e-posta. Tek tıkla abonelikten çık.",
+      steps: [
+        "Bülten her ayın 1'inde önceki ayın yenilikleriyle gelir.",
+        "Kapatmak için: \"Ayarlar\" → \"Aylık bülten\" → işareti kaldır. Veya e-postanın altındaki bağlantıya dokun ve onayla.",
+        "Aynı yerden istediğin zaman yeniden açabilirsin.",
+      ],
+      tips: [
+        "Bülteni kendi takibini yapanlar alır. Bir koçla çalışanlar almaz.",
+        "Yenilik olmayan ayda hiçbir şey gönderilmez.",
+      ],
+    },
     "app-sperre": {
       title: "Face ID veya parmak iziyle uygulama kilidi",
       summary: "Bir süre kullanmadığında uygulamayı cihazında kilitler. Yalnızca passkey'in kilidi açar.",
@@ -1531,6 +1559,35 @@ export const helpTr: HelpTexts = {
         "„Tanıtım turu“ altında turu istediğin zaman yeniden başlatırsın.",
       ],
     },
+    "geraet-wechseln-coach": {
+      title: "QR kod ile yeni cihazda giriş",
+      summary: "Yeni dizüstü veya telefon: zaten giriş yaptığın bir cihazda onaylanan şifresiz giriş.",
+      steps: [
+        "Yeni cihazda giriş sayfasını aç ve \"QR kod ile giriş yap\"a tıkla.",
+        "QR kodu giriş yaptığın telefonla tara. Veya orada \"Ayarlar\" → \"Yeni cihazda giriş yap\"ı aç ve sekiz karakterli kodu yaz.",
+        "Cihaz açıklamasını kontrol et ve \"Evet, giriş yap\" ile onayla. Yeni cihaz saniyeler içinde giriş yapar.",
+        "Danışanların da telefonlarını aynı şekilde, uygulamalarının ayarlarından değiştirebilir.",
+      ],
+      tips: [
+        "Kod 3 dakika ve yalnızca bir kez geçerlidir.",
+        "Yalnızca kendin gösterdiğin kodları onayla. Yabancı QR kodları her zaman reddet.",
+        "İki adımlı girişin etkin kalır: yeni cihaz ayrıca kodu sorar.",
+      ],
+    },
+    "monats-newsletter": {
+      title: "Tüm yeniliklerle aylık bülten",
+      summary: "Ayda bir kez tüm yeniliklerle kısa bir e-posta. İstediğin zaman tek tıkla abonelikten çık.",
+      steps: [
+        "Bülten her ayın 1'inde gelir ve önceki ayın yeniliklerini \"Yenilikler\" sayfasına bağlantıyla listeler.",
+        "Koç olarak otomatik alırsın. Danışanların almaz, haberleri senden duyarlar.",
+        "Kapatmak için: \"Ayarlar\" → \"Aylık bülten\" → işareti kaldır. Veya e-postanın altındaki bağlantıya tıkla ve onayla.",
+        "Aynı yerden istediğin zaman yeniden açabilirsin.",
+      ],
+      tips: [
+        "Yenilik olmayan ayda hiçbir şey gönderilmez.",
+        "Abonelikten çıkma bağlantısı giriş yapmadan çalışır ve yalnızca \"Evet, abonelikten çık\"a tıkladıktan sonra çıkarır.",
+      ],
+    },
     "face-id-anmeldung-coach": {
       title: "Face ID veya parmak izi ile oturum açma",
       summary: "Passkey'ler şifrenin yerini alır, hem senin hem de danışanların için.",
@@ -2528,6 +2585,20 @@ export const helpTr: HelpTexts = {
         "Bir isteği planladığında veya bitirdiğinde \"Planlandı\" ya da \"Tamamlandı\" seç.",
       ],
       tips: ["Koç istekleri ve kullanıcı istekleri ayrı listelerdir. \"Tümü\" altında oyları da görürsün."],
+    },
+    "newsletter-verwalten": {
+      title: "Aylık bülteni yönet",
+      summary: "Sonraki sayının önizlemesi, alıcılar, abonelikten çıkanlar ve önceki sayılar.",
+      steps: [
+        "Yönetim alanında \"Aylık bülten\"i aç.",
+        "Üstte alıcı sayısını, abonelikten çıkanları ve sonraki gönderim tarihini görürsün.",
+        "Önizleme, içinde bulunulan ayın yenilikleriyle e-postayı gösterir. \"Önizlemeyi bana gönder\" onu adresine yollar.",
+        "Gönderim her ayın 1'inde saat 9'dan itibaren otomatik çalışır. Her sayı yalnızca bir kez gönderilir ve aşağıda kaydedilir.",
+      ],
+      tips: [
+        "İçerik \"Yenilikler\" sayfasıdır: orada o ay ne varsa bültende de vardır.",
+        "Alıcılar, onaylı adresi olan koçlar ve kendi takibini yapanlardır. Bir koçun danışanları, demo hesaplar ve kilitli hesaplar almaz.",
+      ],
     },
     "rueckgewinnung": {
       title: "Geri kazanım",
