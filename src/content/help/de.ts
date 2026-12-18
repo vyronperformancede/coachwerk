@@ -810,6 +810,52 @@ export const helpDe: HelpTexts = {
         "Mit „Aktivität planen“ legst du eine Einheit für später an. Ist sie erledigt, tippe auf „Erledigt eintragen“.",
       ],
     },
+    "wochen-liga": {
+      title: "Wochen-Liga: Punkte sammeln und aufsteigen",
+      summary: "In der Wochen-Liga trittst du jede Woche gegen bis zu 30 andere an. Die besten 3 steigen am Montag auf, die letzten 3 ab. Andere sehen nur deinen Spitznamen und deine Punkte.",
+      steps: [
+        "Öffne im Menü unter „Motivation & Community“ die „Wochen-Liga“.",
+        "Wähle einen Spitznamen und tippe auf „Liga beitreten“. Du startest in Bronze.",
+        "Sammle Punkte: abgeschlossenes Training 20, Aktivität 10, ein Tag mit Ernährung 5, abgehakte Gewohnheit 2, Check-in 15.",
+        "Die Tabelle zeigt deine Gruppe. Grün ist die Aufstiegszone, rot die Abstiegszone.",
+        "Montag früh wird gewertet. Du bekommst eine Benachrichtigung, ob du auf- oder abgestiegen bist.",
+      ],
+      tips: [
+        "Kunden eines Coaches spielen unter sich, Selbst-Tracker in einer offenen Liga.",
+        "Training und Aktivitäten zählen höchstens zweimal pro Tag, Gewohnheiten höchstens 35-mal pro Woche. So bleibt es fair.",
+        "Mit 0 Punkten steigst du ab Silber ab. Über „Liga verlassen“ kannst du jederzeit austreten.",
+      ],
+    },
+    "trainingspartner": {
+      title: "Trainingspartner: zusammen trainieren",
+      summary: "Verbinde dich mit bis zu 3 Freunden, die A-I-1 auch als Selbst-Tracker nutzen. Ihr seht die laufende Einheit und die Sätze des anderen live und könnt euch anfeuern.",
+      steps: [
+        "Öffne im Menü unter „Motivation & Community“ den „Trainingspartner“.",
+        "Tippe auf „Code erstellen“ und schick den Code an deine Trainingspartnerin oder deinen Trainingspartner.",
+        "Die andere Person gibt den Code bei „Code eingeben“ ein und tippt auf „Verbinden“. Der Code gilt nur einmal.",
+        "Trainiert jemand gerade, siehst du „Trainiert gerade“ mit den letzten Sätzen. Die Seite aktualisiert sich alle 15 Sekunden.",
+        "Mit „Anfeuern“ bekommt dein Partner eine Benachrichtigung.",
+      ],
+      tips: [
+        "Dein Partner sieht nur deinen Kurznamen, deine Trainingseinheiten und Sätze. Kein Körpergewicht, keine Maße und keine Ernährungsdaten.",
+        "Über „Verbindung beenden“ trennt ihr euch, das kann jeder von euch.",
+        "Mit „Neuen Code erstellen“ wird dein alter Code ungültig.",
+      ],
+    },
+    "coach-matching-quiz": {
+      title: "Coach-Matching-Quiz",
+      summary: "Ein paar Fragen zu Ziel, Betreuungsform, Sprache und Budget, dann zeigt dir das Quiz die Coaches aus „Coach finden“, die am besten passen, mit Begründung.",
+      steps: [
+        "Öffne „Coach finden“ und tippe auf „Passenden Coach per Quiz finden“.",
+        "Beantworte die Fragen. Bei „Vor Ort“ fragt das Quiz zusätzlich nach deiner Stadt.",
+        "Du siehst bis zu 5 Coaches mit Prozentwert und Gründen wie „Schwerpunkt passt“ oder „Im Budget“.",
+        "Über „Steckbrief ansehen“ kommst du zum Coach und kannst ihn anfragen.",
+      ],
+      tips: [
+        "Deine Antworten bleiben auf deinem Gerät und werden nicht gespeichert.",
+        "Das Quiz gibt es mit Premium, wie „Coach finden“.",
+      ],
+    },
     "coach-finden": {
       title: "Einen Coach finden",
       summary: "Mit Premium kannst du geprüfte Coaches ansehen und einen anfragen.",
@@ -1898,6 +1944,7 @@ export const helpDe: HelpTexts = {
         "Wähle Schwerpunkte, Sprachen, Betreuungsform und freie Plätze. Tippe auf „Veröffentlichen“.",
         "Wir prüfen deinen Steckbrief. Danach ist er sichtbar.",
         "Neue Anfragen findest du unter „Anfragen“. Schlage einen Termin vor und übernimm die Person nach dem Gespräch.",
+        "Optional: Trag unter „Preis ab“ deinen monatlichen Einstiegspreis ein. Das Coach-Matching-Quiz zeigt dich dann Menschen mit passendem Budget.",
       ],
     },
     "empfehlen-coach": {

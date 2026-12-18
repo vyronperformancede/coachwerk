@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Gemeinsam: Wochen-Liga, Trainingspartner, Coach-Matching-Quiz (2026-12-18)
+
+### Neu
+- `/kunde/liga` (Kunden und Selbst-Tracker): Wochen-Liga mit 5 Stufen (Bronze bis Diamant), Gruppen bis 30, Spitzname statt Name; Punkte aus Training, Aktivitäten, Ernährungstagen, Gewohnheiten und Check-ins (`private.league_points`); montags Wertung per Job-Schritt `leagues` (`process_leagues`, idempotent über `league_weeks`), Benachrichtigung; Kunden eines Coaches spielen unter sich, Selbst-Tracker in einer offenen Liga
+- `/kunde/trainingspartner` (nur Selbst-Tracker): Verbindung per Einmal-Code (max. 3 Partner), Partner sieht Kurzname, Einheiten, laufende Einheit mit letzten Sätzen (`partner_overview`), Anfeuern als Benachrichtigung (max. 1 je 10 Min.), jeder kann beenden
+- `/kunde/coach-finden/quiz`: Coach-Matching-Quiz im Browser (`src/lib/together/coach-match.ts`), neues optionales Feld „Preis ab“ im Steckbrief (`coach_listings.price_from`)
+- Migration `20261218001200_together.sql`, RLS-Tests `tests/rls/together.test.ts`, Unit-Tests `src/lib/together/*.test.ts`, Hilfe-Artikel `wochen-liga`, `trainingspartner`, `coach-matching-quiz`
+
 ## [Unreleased] – Haltungs-Check, Fortschritts-Zeitraffer, App-Sperre, Schwangerschafts-Modus (2026-12-18)
 
 ### Neu

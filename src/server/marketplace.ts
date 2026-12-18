@@ -7,6 +7,8 @@ export interface CoachListingCard {
   organizationId: string; name: string; city: string | null; headline: string | null; bio: string | null;
   focusAreas: string[]; languages: string[]; formats: string[]; locationText: string | null; openSlots: number;
   photoPath: string | null; videoPath: string | null;
+  /** Optional: „ab … € pro Monat“ aus dem Steckbrief. */
+  priceFrom?: number | null;
   /** Durchschnitt und Anzahl veröffentlichter Bewertungen (einfacher Mittelwert). */
   ratingAvg?: number | null; ratingCount?: number;
 }

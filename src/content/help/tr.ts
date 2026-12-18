@@ -806,6 +806,52 @@ export const helpTr: HelpTexts = {
         "„Aktivite planla“ ile sonrası için bir seans planla. Yapınca „Tamamlandı olarak kaydet“e dokun.",
       ],
     },
+    "wochen-liga": {
+      title: "Haftalık lig: puan topla ve yüksel",
+      summary: "Haftalık ligde her hafta 30 kişiye kadar diğer kişilerle yarışırsın. Pazartesi ilk 3 yükselir, son 3 düşer. Diğerleri yalnızca takma adını ve puanlarını görür.",
+      steps: [
+        "Menüde „Motivasyon ve topluluk“ altında „Haftalık lig“i aç.",
+        "Bir takma ad seç ve „Lige katıl“a dokun. Bronz'dan başlarsın.",
+        "Puan topla: tamamlanan antrenman 20, aktivite 10, beslenme kaydı olan bir gün 5, işaretlenen alışkanlık 2, check-in 15.",
+        "Tablo grubunu gösterir. Yeşil yükselme bölgesi, kırmızı düşme bölgesidir.",
+        "Sonuçlar pazartesi sabahı hesaplanır. Yükselip düştüğünü bir bildirimle öğrenirsin.",
+      ],
+      tips: [
+        "Bir koçun danışanları kendi aralarında, kendi takipçileri açık bir ligde oynar.",
+        "Antrenman ve aktiviteler günde en fazla iki kez, alışkanlıklar haftada en fazla 35 kez sayılır. Böylece adil kalır.",
+        "Gümüş ve üzerinde 0 puanla düşersin. „Ligden ayrıl“ ile istediğin zaman ayrılabilirsin.",
+      ],
+    },
+    "trainingspartner": {
+      title: "Antrenman partneri: birlikte antrenman",
+      summary: "A-I-1'i kendi takipçisi olarak kullanan en fazla 3 arkadaşınla bağlan. Birbirinizin süren antrenmanını ve setlerini canlı görür, tezahürat yaparsınız.",
+      steps: [
+        "Menüde „Motivasyon ve topluluk“ altında „Antrenman partneri“ni aç.",
+        "„Kod oluştur“a dokun ve kodu antrenman partnerine gönder.",
+        "Diğer kişi kodu „Kod gir“ alanına yazar ve „Bağlan“a dokunur. Kod yalnızca bir kez geçerlidir.",
+        "Biri şu an antrenmandaysa son setlerle birlikte „Şu an antrenmanda“ görürsün. Sayfa 15 saniyede bir yenilenir.",
+        "„Tezahürat yap“ ile partnerin bir bildirim alır.",
+      ],
+      tips: [
+        "Partnerin yalnızca kısa adını, antrenmanlarını ve setlerini görür. Vücut ağırlığı, ölçüler veya beslenme verisi yok.",
+        "„Bağlantıyı sonlandır“ ile ayrılırsınız; bunu ikiniz de yapabilirsiniz.",
+        "„Yeni kod oluştur“ eski kodunu geçersiz kılar.",
+      ],
+    },
+    "coach-matching-quiz": {
+      title: "Koç eşleştirme testi",
+      summary: "Hedef, koçluk şekli, dil ve bütçe hakkında birkaç soru; ardından test sana „Koç bul“daki en uygun koçları gerekçeleriyle gösterir.",
+      steps: [
+        "„Koç bul“u aç ve „Testle uygun koçu bul“a dokun.",
+        "Soruları cevapla. „Yüz yüze“ seçersen test ayrıca şehrini sorar.",
+        "Yüzde değeri ve „Uzmanlık uyuyor“ ya da „Bütçene uygun“ gibi gerekçelerle en fazla 5 koç görürsün.",
+        "„Profili gör“ ile koça gidip talep gönderebilirsin.",
+      ],
+      tips: [
+        "Cevapların cihazında kalır ve kaydedilmez.",
+        "Test, „Koç bul“ gibi Premium ile gelir.",
+      ],
+    },
     "coach-finden": {
       title: "Koç bul",
       summary: "Premium ile onaylı koçlara bakabilir ve birine talep gönderebilirsin.",
@@ -1893,6 +1939,7 @@ export const helpTr: HelpTexts = {
         "Uzmanlık alanlarını, dilleri, çalışma şeklini ve boş yerleri seç. „Yayınla“ya dokun.",
         "Profil kartını kontrol ederiz. Ardından görünür olur.",
         "Yeni talepleri „Talepler“ altında bulursun. Bir tarih öner ve görüşmeden sonra kişiyi danışan olarak al.",
+        "İsteğe bağlı: „Başlangıç fiyatı“ alanına aylık giriş fiyatını yaz. Koç eşleştirme testi seni uygun bütçeli kişilere gösterir.",
       ],
     },
     "empfehlen-coach": {

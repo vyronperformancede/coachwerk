@@ -806,6 +806,52 @@ export const helpEn: HelpTexts = {
         "Use “Plan activity” to plan a session for later. When it's done, tap “Log as done”.",
       ],
     },
+    "wochen-liga": {
+      title: "Weekly league: collect points and move up",
+      summary: "In the weekly league you compete against up to 30 others every week. The top 3 move up on Monday, the bottom 3 move down. Others only see your nickname and your points.",
+      steps: [
+        "Open “Weekly league” in the menu under “Motivation & community”.",
+        "Choose a nickname and tap “Join the league”. You start in Bronze.",
+        "Collect points: finished workout 20, activity 10, a day with nutrition logged 5, habit ticked 2, check-in 15.",
+        "The table shows your group. Green is the promotion zone, red the relegation zone.",
+        "Results are calculated early on Monday. You get a notification whether you moved up or down.",
+      ],
+      tips: [
+        "Clients of a coach play among themselves, self-trackers in an open league.",
+        "Workouts and activities count at most twice per day, habits at most 35 times per week. That keeps it fair.",
+        "With 0 points you move down from Silver upwards. You can leave at any time via “Leave the league”.",
+      ],
+    },
+    "trainingspartner": {
+      title: "Training partner: train together",
+      summary: "Connect with up to 3 friends who also use A-I-1 as self-trackers. You see each other's current workout and sets live and can cheer each other on.",
+      steps: [
+        "Open “Training partner” in the menu under “Motivation & community”.",
+        "Tap “Create code” and send the code to your training partner.",
+        "The other person enters the code under “Enter a code” and taps “Connect”. The code works only once.",
+        "If someone is training right now, you see “Training now” with the latest sets. The page refreshes every 15 seconds.",
+        "With “Cheer on” your partner gets a notification.",
+      ],
+      tips: [
+        "Your partner only sees your short name, your workouts and sets. No body weight, measurements or nutrition data.",
+        "“End connection” separates you; either of you can do that.",
+        "“Create new code” makes your old code invalid.",
+      ],
+    },
+    "coach-matching-quiz": {
+      title: "Coach matching quiz",
+      summary: "A few questions on goal, coaching format, language and budget, then the quiz shows you the coaches from “Find a coach” that fit best, with reasons.",
+      steps: [
+        "Open “Find a coach” and tap “Find a matching coach with the quiz”.",
+        "Answer the questions. For “In person” the quiz also asks for your city.",
+        "You see up to 5 coaches with a percentage and reasons such as “Focus fits” or “Within budget”.",
+        "“View profile” takes you to the coach, where you can send a request.",
+      ],
+      tips: [
+        "Your answers stay on your device and are not saved.",
+        "The quiz comes with Premium, like “Find a coach”.",
+      ],
+    },
     "coach-finden": {
       title: "Find a coach",
       summary: "With Premium you can look at verified coaches and contact one.",
@@ -1893,6 +1939,7 @@ export const helpEn: HelpTexts = {
         "Choose focus areas, languages, type of coaching and free spots. Tap “Publish”.",
         "We check your listing. After that it is visible.",
         "New requests are under “Requests”. Suggest a date and take the person on after the call.",
+        "Optional: enter your monthly starting price under “Price from”. The coach matching quiz then shows you to people with a matching budget.",
       ],
     },
     "empfehlen-coach": {

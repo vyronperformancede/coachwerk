@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Sparkles } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
@@ -49,6 +50,11 @@ export default async function CoachFinderPage() {
         </Alert>
       )}
       <p className="text-sm text-fg-3">{t("marketplace.finder.privacy")}</p>
+      {list.length > 0 && (
+        <Link href="/kunde/coach-finden/quiz" className={buttonClasses("primary")} data-testid="coach-quiz-link">
+          <Sparkles className="size-4" aria-hidden />{t("together.quiz.entry")}
+        </Link>
+      )}
       {list.length === 0 ? <EmptyState title={t("marketplace.finder.empty")} /> : (
         <ul className="space-y-3">
           {list.map((l) => (
