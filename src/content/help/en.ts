@@ -347,6 +347,48 @@ export const helpEn: HelpTexts = {
         "Change only one thing at a time. A self-experiment shows a link, not proof.",
       ],
     },
+    "haltungs-check": {
+      title: "Posture check with the camera",
+      summary: "The camera measures shoulder and pelvis level from the front or head and shoulder position from the side. The image stays on your device, only the measurements are saved.",
+      steps: [
+        "Open \"Everyday\" and tap \"Posture check\".",
+        "Choose \"From the front\" or \"From the side\", put your phone at hip height and step back 2 to 3 metres.",
+        "Tap \"Start camera\" and then \"Measure\". After a 5-second countdown the app measures for about 2 seconds, stand still.",
+        "You get a posture score from 0 to 100, the individual values with a rating and matching exercises. \"Save result\" adds the measurement to your history.",
+      ],
+      tips: [
+        "Stand relaxed like in everyday life, do not straighten up on purpose. That way you see real changes.",
+        "Your coach sees the saved measurements, but never an image.",
+        "Rough guidance, not a diagnosis. If you are in pain, get advice from a doctor or physiotherapist.",
+      ],
+    },
+    "fortschritts-zeitraffer": {
+      title: "Progress timelapse from your photos",
+      summary: "All progress photos of one view as a short video, sorted by date, with crossfades and dates.",
+      steps: [
+        "Open \"Progress\" and tap \"Timelapse\" at the top.",
+        "Choose the view (front, side or back) and the speed. The preview starts right away.",
+        "Tap \"Share\" or \"Save\". The video is created on your device in a few seconds.",
+      ],
+      tips: [
+        "You need at least 2 photos in one view. The pose guide when taking photos makes sure the pictures line up well.",
+        "The video is not uploaded. It only leaves your device if you share it.",
+      ],
+    },
+    "app-sperre": {
+      title: "App lock with Face ID or fingerprint",
+      summary: "Locks the app on your device when you have not used it for a while. Only your passkey unlocks it.",
+      steps: [
+        "First add a passkey under \"Settings\" (Face ID, fingerprint or device PIN).",
+        "Above it, under \"App lock\", turn on \"App lock on\".",
+        "Choose when the app should lock: immediately, after 1, 5 or 15 minutes without use.",
+        "When the app is locked, tap \"Unlock\" and confirm with your passkey. Or sign out.",
+      ],
+      tips: [
+        "The lock only applies on the device where you turned it on.",
+        "It protects against prying eyes, for example when you hand over your phone. It does not replace signing out.",
+      ],
+    },
     "erholungsampel": {
       title: "Recovery light from wearable data",
       summary: "Sleep, resting heart rate and HRV turn into a traffic light every morning. On red days your workout starts lighter automatically.",

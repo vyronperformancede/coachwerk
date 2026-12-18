@@ -5573,6 +5573,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"posture_checks": {
+                  Row: {
+                    "client_id": string,"created_at": string,"head_forward": number | null,"head_shift": number | null,"hip_tilt": number | null,"id": string,"organization_id": string,"score": number,"shoulder_forward": number | null,"shoulder_tilt": number | null,"view": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"head_forward"?: number | null,"head_shift"?: number | null,"hip_tilt"?: number | null,"id": string,"organization_id": string,"score": number,"shoulder_forward"?: number | null,"shoulder_tilt"?: number | null,"view": string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"head_forward"?: number | null,"head_shift"?: number | null,"hip_tilt"?: number | null,"id"?: string,"organization_id"?: string,"score"?: number,"shoulder_forward"?: number | null,"shoulder_tilt"?: number | null,"view"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "posture_checks_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "posture_checks_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"pregnancy_profiles": {
+                  Row: {
+                    "client_id": string,"created_at": string,"due_date": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"due_date": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"due_date"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pregnancy_profiles_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pregnancy_profiles_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"time_capsules": {
                   Row: {
                     "client_id": string,"created_at": string,"id": string,"message": string,"open_on": string,"opened_at": string | null,"organization_id": string,"snapshot": NonNullable<Json>

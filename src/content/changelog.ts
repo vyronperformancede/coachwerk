@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Haltungs-Check, Fortschritts-Zeitraffer und App-Sperre", items: [
+    "Haltungs-Check: Die Kamera misst deine Haltung von vorne oder der Seite und zeigt einen Haltungswert mit passenden Übungen. Das Bild bleibt auf deinem Gerät.",
+    "Fortschritts-Zeitraffer: deine Fortschrittsfotos als kurzes Video zum Speichern und Teilen.",
+    "App-Sperre: Die App sperrt sich nach einer Weile ohne Nutzung und öffnet sich mit Face ID oder Fingerabdruck.",
+  ] },
   { date: "2026-12-18", title: "Alltag: Schlaf-Coach, Atmen, Bewegungs-Snacks und Selbstversuch", items: [
     "Schlaf-Coach: Auswertung deiner letzten 14 Nächte mit passenden Tipps, zum Beispiel ob du nach Trainingstagen besser schläfst.",
     "Atmen gegen Stress: drei geführte Übungen mit Atemkreis.",
@@ -316,6 +321,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Posture check, progress timelapse and app lock", items: [
+    "Posture check: the camera measures your posture from the front or side and shows a posture score with matching exercises. The image stays on your device.",
+    "Progress timelapse: your progress photos as a short video to save and share.",
+    "App lock: the app locks after a while without use and opens with Face ID or fingerprint.",
+  ] },
   { date: "2026-12-18", title: "Everyday: sleep coach, breathing, movement snacks and self-experiment", items: [
     "Sleep coach: review of your last 14 nights with matching tips, for example whether you sleep better after training days.",
     "Breathing against stress: three guided exercises with a breathing circle.",
@@ -618,6 +628,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Duruş kontrolü, ilerleme hızlandırılmış videosu ve uygulama kilidi", items: [
+    "Duruş kontrolü: Kamera duruşunu önden veya yandan ölçer ve uygun egzersizlerle bir duruş puanı gösterir. Görüntü cihazında kalır.",
+    "İlerleme hızlandırılmış videosu: İlerleme fotoğrafların kaydedip paylaşabileceğin kısa bir video olarak.",
+    "Uygulama kilidi: Uygulama bir süre kullanılmadığında kilitlenir ve Face ID veya parmak iziyle açılır.",
+  ] },
   { date: "2026-12-18", title: "Günlük yaşam: uyku koçu, nefes, hareket atıştırmalıkları ve kendi deneyin", items: [
     "Uyku koçu: Son 14 gecenin uygun ipuçlarıyla değerlendirmesi, örneğin antrenman günlerinden sonra daha iyi uyuyup uyumadığın.",
     "Strese karşı nefes: Nefes dairesiyle üç rehberli egzersiz.",

@@ -16,6 +16,7 @@ import { signAvatar } from "@/server/avatars";
 import { createClient } from "@/lib/supabase/server";
 import { loadMyCoachRequest } from "@/server/marketplace";
 import { brandedMetadata, loadAppBranding } from "@/server/app-branding";
+import { AppLock } from "@/components/security/app-lock";
 import type { Metadata } from "next";
 
 /** Kunden eines Coaches mit Business-Branding: Tab-Titel, Startbildschirm-Name und -Icon des Coaches. */
@@ -58,6 +59,7 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
   return (
     <>
       <BrandStyle accent={membership?.accentColor ?? null} />
+      {membership && <AppLock userId={user.id} />}
       <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={personal ? brand.productName : (membership?.organizationName ?? brand.productName)} poweredBy
         customBrand={branding ? { name: branding.appName, logoSrc: branding.logoUrl } : undefined} notifications={membership ? { href: "/kunde/benachrichtigungen", count: notes } : undefined}
         avatarSrc={avatarSrc} search={membership ? "client" : undefined}
