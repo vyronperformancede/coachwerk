@@ -9,6 +9,8 @@ import { processReferralRewards, sendTrialReminders } from "@/server/growth";
 import { notifyWeekRecaps } from "@/server/week-recap-notify";
 import { notifyMoveSnacks } from "@/server/move-snacks";
 import { sendAdminWeeklyReport } from "@/server/admin-insights";
+import { runSystemWatch } from "@/server/system-watch";
+import { sendPrivacyDeadlineNotices } from "@/server/privacy-deadlines";
 
 /**
  * Zentraler Systemjob (alle 5–15 Minuten per Cron aufrufen):
@@ -46,6 +48,8 @@ export async function runScheduledJobs() {
   await step("moveSnacks", () => notifyMoveSnacks());
   // Wochenbericht für Super-Admins (montags ab 7 Uhr deutscher Zeit, Kennzahlen ohne Kundennamen)
   await step("adminWeeklyReport", () => sendAdminWeeklyReport());
+  await step("privacyDeadlines", () => sendPrivacyDeadlineNotices());
+  await step("systemWatch", () => runSystemWatch());
   await step("emails", () => sendOutbox(50));
   await step("push", () => sendPushOutbox(200));
   await step("retention", async () => { const r = await db.rpc("run_retention"); return r.error ? "error" : r.data; });

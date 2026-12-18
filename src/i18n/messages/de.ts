@@ -37,6 +37,7 @@ import { deCompass, deMobility, deRace } from "./compass/de";
 import { deEveryday } from "./everyday/de";
 import { deTogether } from "./together/de";
 import { deCoachTools } from "./coach-tools/de";
+import { deAdminOps } from "./admin-ops/de";
 import { deNutriTools } from "./nutri-tools/de";
 
 export const de = {
@@ -75,6 +76,7 @@ export const de = {
   everyday: deEveryday,
   together: deTogether,
   coachTools: deCoachTools,
+  adminOps: deAdminOps,
   mobility: deMobility,
   race: deRace,
   nutriTools: deNutriTools,
@@ -2887,6 +2889,18 @@ export const de = {
     },
   },
   emails: {
+    watch: {
+      down: { subject: "Störung im System", intro: "Hallo,\n\nder Systemwächter von {product} hat eine Störung erkannt:" },
+      up: { subject: "Störung behoben", intro: "Hallo,\n\ndiese Störung bei {product} ist behoben:" },
+      checks: { database: "Datenbank", auth: "Anmeldung", jobs: "Systemjob", emails: "E-Mail-Versand", automations: "Automatisierungen", errors: "Fehlerrate" },
+      detail: { minutes: "Minuten seit dem letzten Lauf", failed: "fehlgeschlagen in 1 Stunde", stuck: "wartende E-Mails", count: "Fehler in 1 Stunde" },
+      outro: "Details im Systemstatus: {link}",
+    },
+    deadline: {
+      soon: { subject: "Datenschutzanfrage: Frist bis {date}", body: "Hallo,\n\neine Datenschutzanfrage ({kind}) bei {product} ist bis {date} zu beantworten." },
+      late: { subject: "Datenschutzanfrage: Frist überschritten", body: "Hallo,\n\ndie Frist für eine Datenschutzanfrage ({kind}) bei {product} ist am {date} abgelaufen. Bitte beantworte sie so schnell wie möglich." },
+      outro: "Zur Übersicht: {link}",
+    },
     reminder: {
       trial: { subject: "Deine Testphase endet bald", body: "Hallo {name},\n\ndeine Testphase bei {product} endet am {date}. Damit du ohne Unterbrechung weitermachen kannst, wähle jetzt deinen Tarif:\n{link}\n\nHast du Fragen oder brauchst du Hilfe beim Einrichten? Antworte einfach auf diese E-Mail.\n\nViele Grüße\nDein {product}-Team" },
       payment: { subject: "Bitte prüfe deine Zahlung", body: "Hallo {name},\n\nleider konnte die letzte Zahlung für dein Abo bei {product} nicht eingezogen werden. Bitte prüfe deine Zahlungsdaten, damit dein Zugang ohne Unterbrechung weiterläuft:\n{link}\n\nBei Fragen antworte einfach auf diese E-Mail.\n\nViele Grüße\nDein {product}-Team" },
@@ -3467,7 +3481,7 @@ export const de = {
       components: { app: "Web-App", database: "Datenbank", auth: "Anmeldung" },
       maintenance: "Wartungsmodus ist aktiv. Einige Funktionen sind vorübergehend nicht verfügbar.",
       checkedAt: "Geprüft am {time}",
-      note: "Diese Seite zeigt den aktuellen Zustand ohne Verlauf. Bei Problemen erreichst du uns über das Kontaktformular.",
+      note: "Diese Seite zeigt den aktuellen Zustand und Störungen der letzten 90 Tage. Bei Problemen erreichst du uns über das Kontaktformular.",
     },
     cancel: {
       title: "Verträge kündigen",
@@ -3810,6 +3824,9 @@ export const de = {
     adminCosts: "Kosten & Marge",
     adminActions: "Handlungsbedarf",
     adminUsage: "Funktionsnutzung",
+    adminCoachHealth: "Coach-Gesundheit",
+    adminFeaturePaths: "Funktions-Pfade",
+    adminPlanView: "Tarif-Ansicht",
     promoCodes: "Gutscheine",
     groupClass: "Gruppenstunde",
     groups: "Gruppen",

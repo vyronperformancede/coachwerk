@@ -197,6 +197,11 @@ export const helpArticles = [
   { slug: "protokolle", area: "admin", group: "admin-operations", shot: desktop("admin", "/admin/protokoll"), appPaths: ["/admin/protokoll"] },
   { slug: "support-und-kontakt", area: "admin", group: "admin-operations", shot: desktop("admin", "/admin/support"), appPaths: ["/admin/support", "/admin/kontakt"] },
   { slug: "datenschutzanfragen", area: "admin", group: "admin-operations", shot: desktop("admin", "/admin/datenschutz"), appPaths: ["/admin/datenschutz"] },
+  { slug: "systemwaechter", area: "admin", group: "admin-operations", shot: desktop("admin", "/admin/system", "[data-testid=system-watch]") },
+  { slug: "steuer-export", area: "admin", group: "admin-money", shot: desktop("admin", "/admin/umsatz", "[data-testid=tax-export]") },
+  { slug: "coach-gesundheit", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/coach-gesundheit"), appPaths: ["/admin/coach-gesundheit"] },
+  { slug: "funktions-pfade", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/funktions-pfade"), appPaths: ["/admin/funktions-pfade"] },
+  { slug: "tarif-ansicht", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/tarif-ansicht"), appPaths: ["/admin/tarif-ansicht"] },
 ] as const satisfies readonly HelpArticleMeta[];
 
 export type HelpSlug = (typeof helpArticles)[number]["slug"];

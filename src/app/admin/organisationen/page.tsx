@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { requireSuperAdmin } from "@/server/auth";
 import { formatDate, formatNumber } from "@/i18n/format";
@@ -61,7 +62,7 @@ export default async function AdminOrgsPage({ searchParams }: PageProps<"/admin/
                     <div><dt className="text-fg-3">{t("admin.orgs.storage")}</dt><dd className="tabular-nums">{formatBytes(o.storageBytes)}</dd></div>
                     <div><dt className="text-fg-3">{t("admin.orgs.plan")}</dt><dd>{o.trialEnd && o.subscriptionStatus === "trialing" ? t("admin.orgs.trialEnd", { date: formatDate(o.trialEnd, locale) }) : (o.plan ?? "–")}</dd></div>
                   </dl>
-                  <div className="flex flex-wrap gap-2"><OrgStatusForm orgId={o.id} status={o.status} /></div>
+                  <div className="flex flex-wrap items-center gap-3"><OrgStatusForm orgId={o.id} status={o.status} /><Link href={`/admin/tarif-ansicht?org=${o.id}`} className="text-sm text-gold hover:underline">{t("adminOps.view.open")}</Link></div>
                   <details className="rounded-lg border border-line p-3" data-section="grant">
                     <summary className="cursor-pointer text-sm font-medium text-fg">
                       {t("admin.grants.section")}

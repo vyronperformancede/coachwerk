@@ -7,6 +7,7 @@ import { requirePermission } from "@/server/auth";
 import { Alert, Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Card, CardBody } from "@/components/ui/card";
 import { OrgPrivacyStatusForm } from "./status-form";
+import { DeadlineBadge } from "@/components/admin-ops/deadline-badge";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const generateMetadata = () => pageMetadata("privacyRequests");
@@ -26,7 +27,7 @@ export default async function OrgPrivacyPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <PageHeader title={t("privacyOrg.title")} description={t("privacyOrg.subtitle")} />
-      <Alert tone="info">{t("privacyOrg.howTo")}</Alert>
+      <Alert tone="info">{t("privacyOrg.howTo")} {t("adminOps.deadline.hint")}</Alert>
       {rows.length === 0 ? <EmptyState title={t("privacyOrg.empty")} /> : (
         <ul className="space-y-2">
           {rows.map((r) => {
@@ -43,6 +44,7 @@ export default async function OrgPrivacyPage() {
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
+                      <DeadlineBadge createdAt={r.created_at} status={r.status} />
                       <Badge tone={r.status === "completed" ? "success" : r.status === "rejected" ? "neutral" : "warning"}>{t(`admin.privacy.statuses.${r.status}` as MessageKey)}</Badge>
                       <OrgPrivacyStatusForm id={r.id} status={r.status} />
                     </div>

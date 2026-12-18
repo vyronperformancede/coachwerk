@@ -7,16 +7,19 @@ import { FeatureFlagForm, SystemNoticeForm } from "@/components/admin/admin-form
 import { createClient } from "@/lib/supabase/server";
 import { stripeConfig } from "@/lib/stripe";
 import { loadSystemStatus } from "@/server/admin";
+import { loadIncidents } from "@/server/admin-ops";
+import { SystemWatchCard } from "@/components/admin-ops/system-watch-card";
 import pkg from "../../../../package.json";
 
 export default async function AdminSystemPage() {
   await requireSuperAdmin(); // Layout und Seite rendern parallel – Prüfung auch hier
   const { t, locale } = await getT();
   const supabase = await createClient();
-  const [status, settings, flags] = await Promise.all([
+  const [status, settings, flags, incidents] = await Promise.all([
     loadSystemStatus(),
     supabase.from("system_settings").select("key, value").in("key", ["system.maintenance", "system.announcement", "billing.promotion_codes"]),
     supabase.from("feature_flags").select("key, description, enabled").order("key"),
+    loadIncidents(),
   ]);
   const setting = (k: string) => (settings.data?.find((s) => s.key === k)?.value ?? {}) as Record<string, unknown>;
   const maintenance = setting("system.maintenance");
@@ -67,6 +70,7 @@ export default async function AdminSystemPage() {
           </CardBody>
         </Card>
       </div>
+      <SystemWatchCard incidents={incidents} />
       <Card>
         <CardHeader title={t("admin.system.noticeTitle")} />
         <CardBody>

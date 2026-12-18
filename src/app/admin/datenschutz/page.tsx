@@ -6,6 +6,7 @@ import { Alert, Badge, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Card, CardBody } from "@/components/ui/card";
 import { PrivacyStatusForm } from "@/components/admin/admin-forms";
 import { createClient } from "@/lib/supabase/server";
+import { DeadlineBadge } from "@/components/admin-ops/deadline-badge";
 
 export default async function AdminPrivacyPage() {
   await requireSuperAdmin(); // Layout und Seite rendern parallel – Prüfung auch hier
@@ -18,7 +19,7 @@ export default async function AdminPrivacyPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <PageHeader title={t("admin.privacy.title")} />
-      <Alert tone="info">{t("admin.privacy.hint")}</Alert>
+      <Alert tone="info">{t("admin.privacy.hint")} {t("adminOps.deadline.hint")}</Alert>
       {rows.length === 0 ? <EmptyState title={t("admin.privacy.empty")} /> : (
         <ul className="space-y-2">
           {rows.map((r) => (
@@ -30,12 +31,13 @@ export default async function AdminPrivacyPage() {
                     <p className="text-xs text-fg-3">{t("admin.privacy.created")} {formatDateTime(r.created_at, locale)}</p>
                   </div>
                   {r.organization_id ? (
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <DeadlineBadge createdAt={r.created_at} status={r.status} />
                       <Badge>{t("admin.privacy.org")}</Badge>
                       <Badge tone={r.status === "completed" ? "success" : "warning"}>{t(`admin.privacy.statuses.${r.status}` as MessageKey)}</Badge>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-2"><Badge tone="gold">{t("admin.privacy.platform")}</Badge><PrivacyStatusForm id={r.id} status={r.status} /></div>
+                    <div className="flex flex-wrap items-center gap-2"><DeadlineBadge createdAt={r.created_at} status={r.status} /><Badge tone="gold">{t("admin.privacy.platform")}</Badge><PrivacyStatusForm id={r.id} status={r.status} /></div>
                   )}
                 </CardBody>
               </Card>

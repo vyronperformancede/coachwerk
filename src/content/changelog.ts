@@ -14,6 +14,10 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Statusseite mit Verlauf und Fristen für Datenschutzanfragen", items: [
+    "Die Statusseite zeigt jetzt die Verfügbarkeit der letzten 90 Tage als Tagesbalken und eine Liste vergangener Störungen.",
+    "Datenschutzanfragen zeigen ihre Antwortfrist (ein Monat). 7 und 2 Tage vorher und bei Überschreitung kommt eine Erinnerung per E-Mail.",
+  ] },
   { date: "2026-12-18", title: "Coach-Werkzeuge: Heute-Liste, Fragen-Kiste, Plan-Warnungen und mehr", items: [
     "Heute-Liste auf dem Dashboard: Check-ins, Abbruch-Risiko, offene Fragen, Geburtstage und gemerkte Dinge mit geschätzter Zeit.",
     "Fragen-Kiste: Kunden sammeln Fragen für das nächste Gespräch, Coaches sehen sie als Agenda mit passenden Daten und antworten direkt.",
@@ -334,6 +338,10 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Status page with history and deadlines for privacy requests", items: [
+    "The status page now shows availability for the last 90 days as daily bars and a list of past incidents.",
+    "Privacy requests show their answer deadline (one month). You get an email reminder 7 and 2 days before and when it has passed.",
+  ] },
   { date: "2026-12-18", title: "Coach tools: today list, question box, plan warnings and more", items: [
     "Today list on the dashboard: check-ins, churn risk, open questions, birthdays and remembered items with estimated time.",
     "Question box: clients collect questions for the next talk, coaches see them as an agenda with matching data and answer directly.",
@@ -654,6 +662,10 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Geçmişli durum sayfası ve veri koruma talepleri için süreler", items: [
+    "Durum sayfası artık son 90 günün erişilebilirliğini günlük çubuklar ve geçmiş arızaların listesiyle gösteriyor.",
+    "Veri koruma talepleri yanıt süresini (bir ay) gösteriyor. 7 ve 2 gün önce ve süre aşıldığında e-posta ile hatırlatma gelir.",
+  ] },
   { date: "2026-12-18", title: "Koç araçları: bugünün listesi, soru kutusu, plan uyarıları ve daha fazlası", items: [
     "Panoda bugünün listesi: check-in'ler, bırakma riski, açık sorular, doğum günleri ve not edilenler tahmini süreyle.",
     "Soru kutusu: danışanlar bir sonraki görüşme için soru toplar, koçlar bunları ilgili verilerle gündem olarak görür ve doğrudan yanıtlar.",
