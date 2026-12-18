@@ -294,6 +294,39 @@ export const helpEn: HelpTexts = {
         "“Ate it anyway” is not a failure: every wave you observe makes the pattern clearer.",
       ],
     },
+    "produkt-duell": {
+      title: "Product duel: compare two products",
+      summary: "Torn between two products at the supermarket? Scan both and instantly see which one fits your remaining macros for today.",
+      steps: [
+        "Open “Nutrition”, then “Nutrition tools”, and tap “Product duel”.",
+        "Under “Product A” tap “Scan barcode” and point the camera at the barcode. Or search by name or type the barcode.",
+        "Do the same for “Product B”. The amount is set to one serving or 100 g; you can change it, for example to a whole tub.",
+        "Below you see the comparison: calories, protein, carbs, fat and protein per 100 kcal. The better value is marked in gold and the winner gets a crown, with a short reason.",
+        "“Add … to diary” logs the winner straight into the current meal.",
+      ],
+      tips: [
+        "If only one product fits your remaining calories and macros for today, it wins. If both fit, the one with clearly more protein per 100 kcal wins, otherwise the one with fewer calories.",
+        "Without a calorie goal the duel only compares protein per 100 kcal. Set goals under Nutrition › Settings.",
+        "Scanned products are saved to your own foods, just like with the diary scanner.",
+      ],
+    },
+    "koffein-und-protein": {
+      title: "Caffeine clock and protein distribution",
+      summary: "How much caffeine is still active, and when is your last coffee? And how well is your protein spread across your meals?",
+      steps: [
+        "Open “Nutrition”, then “Nutrition tools”, and tap “Caffeine clock”.",
+        "Tap a drink, for example “Espresso” or “Energy drink”. The time is set to now; change it for drinks you had earlier. For other drinks enter the milligrams yourself.",
+        "At the top you see how much caffeine is in your blood now, how much is left at bedtime and your total today. Below that it says until when another coffee is fine without hurting your sleep, plus today's curve.",
+        "Under “Settings” you set your bedtime and the half-life (usually 4 to 6 hours). Your device remembers it.",
+        "Protein distribution: tap “Protein distribution” in the nutrition tools. You see the protein per meal today and the average of the last 7 days. The line marks the guide value per meal.",
+        "If a main meal is low in protein, the app suggests matching amounts of foods you eat often.",
+      ],
+      tips: [
+        "The caffeine clock uses averages. Below 50 mg at bedtime caffeine hardly disturbs most people. More than 400 mg per day or 200 mg at once is flagged.",
+        "The protein guide is 0.4 g per kg body weight per meal (20 to 50 g). Without a logged weight it is 25 g.",
+        "Your coach can see your caffeine entries but cannot change them.",
+      ],
+    },
     "trainings-modi": {
       title: "15 minutes, travel mode, comeback and your past self",
       summary: "Short on time, no gym or a long break: start your plan day to fit the situation and compare yourself with your own numbers from 4, 8 or 12 weeks ago.",

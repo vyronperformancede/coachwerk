@@ -298,6 +298,39 @@ export const helpDe: HelpTexts = {
         "„Doch gegessen“ ist kein Scheitern: Jede beobachtete Welle macht das Muster klarer.",
       ],
     },
+    "produkt-duell": {
+      title: "Produkt-Duell: zwei Produkte vergleichen",
+      summary: "Im Supermarkt zwischen zwei Produkten schwanken? Scanne beide und sieh sofort, welches besser zu deinen restlichen Makros von heute passt.",
+      steps: [
+        "Öffne „Ernährung“, dann „Ernährungs-Werkzeuge“ und tippe auf „Produkt-Duell“.",
+        "Bei „Produkt A“ tippst du auf „Barcode scannen“ und hältst die Kamera auf den Strichcode. Alternativ suchst du nach dem Namen oder tippst den Barcode ein.",
+        "Mach dasselbe bei „Produkt B“. Die Menge steht auf einer Portion oder 100 g, du kannst sie ändern, zum Beispiel auf einen ganzen Becher.",
+        "Darunter siehst du den Vergleich: Kalorien, Eiweiß, Kohlenhydrate, Fett und Eiweiß je 100 kcal. Der bessere Wert ist golden markiert, der Gewinner bekommt eine Krone, mit kurzer Begründung.",
+        "Mit „… ins Tagebuch“ trägst du den Gewinner direkt in die aktuelle Mahlzeit ein.",
+      ],
+      tips: [
+        "Passt nur ein Produkt in deine restlichen Kalorien und Makros von heute, gewinnt es. Passen beide, gewinnt das mit deutlich mehr Eiweiß je 100 kcal, sonst das mit weniger Kalorien.",
+        "Ohne Kalorienziel vergleicht das Duell nur das Eiweiß je 100 kcal. Ziele setzt du unter Ernährung › Einstellungen.",
+        "Gescannte Produkte landen wie beim Tagebuch-Scanner in deinen eigenen Lebensmitteln.",
+      ],
+    },
+    "koffein-und-protein": {
+      title: "Koffein-Uhr und Protein-Verteilung",
+      summary: "Wie viel Koffein wirkt noch, und bis wann geht der letzte Kaffee? Und wie gut verteilt sich dein Eiweiß auf die Mahlzeiten?",
+      steps: [
+        "Öffne „Ernährung“, dann „Ernährungs-Werkzeuge“ und tippe auf „Koffein-Uhr“.",
+        "Tippe auf ein Getränk, zum Beispiel „Espresso“ oder „Energy-Drink“. Die Uhrzeit ist auf jetzt gesetzt, du kannst sie für Getränke von vorhin ändern. Für andere Getränke trägst du die Milligramm selbst ein.",
+        "Oben siehst du, wie viel Koffein jetzt noch im Blut ist, wie viel zur Schlafenszeit übrig ist und wie viel du heute insgesamt hattest. Darunter steht, bis wann ein weiterer Kaffee geht, ohne den Schlaf zu stören, und die Kurve für heute.",
+        "Unter „Einstellungen“ stellst du deine Schlafenszeit und die Halbwertszeit ein (meist 4 bis 6 Stunden). Das merkt sich dein Gerät.",
+        "Protein-Verteilung: In den Ernährungs-Werkzeugen auf „Protein-Verteilung“ tippen. Du siehst das Eiweiß je Mahlzeit von heute und den Schnitt der letzten 7 Tage. Die Linie zeigt den Richtwert je Mahlzeit.",
+        "Hat eine Hauptmahlzeit zu wenig Eiweiß, schlägt die App passende Mengen aus Lebensmitteln vor, die du oft isst.",
+      ],
+      tips: [
+        "Die Koffein-Uhr rechnet mit Durchschnittswerten. Unter 50 mg zur Schlafenszeit stört Koffein die meisten kaum noch. Mehr als 400 mg am Tag oder 200 mg auf einmal werden markiert.",
+        "Der Eiweiß-Richtwert ist 0,4 g je kg Körpergewicht pro Mahlzeit (20 bis 50 g). Ohne eingetragenes Gewicht gelten 25 g.",
+        "Dein Coach kann deine Koffein-Einträge sehen, aber nicht ändern.",
+      ],
+    },
     "trainings-modi": {
       title: "15 Minuten, Reise-Modus, Comeback und dein früheres Ich",
       summary: "Wenig Zeit, kein Studio oder lange Pause: Starte deinen Plantag passend zur Lage und vergleiche dich im Training mit dir selbst von vor 4, 8 oder 12 Wochen.",

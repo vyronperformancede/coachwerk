@@ -39,6 +39,7 @@ import { trCoachTools } from "./coach-tools/tr";
 import { trAdminOps } from "./admin-ops/tr";
 import { trAdminGrowth } from "./admin-growth/tr";
 import { trNutriTools } from "./nutri-tools/tr";
+import { trNutriExtra } from "./nutri-extra/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -86,6 +87,7 @@ export const tr: Messages = {
   mobility: trMobility,
   race: trRace,
   nutriTools: trNutriTools,
+  nutriExtra: trNutriExtra,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -3212,6 +3214,7 @@ export const tr: Messages = {
       wishes: { title: "İstek listesi", text: "Bir özellik mi eksik? Öner ve başkalarının fikirlerine oy ver. En çok isteneni önce geliştiriyoruz; neyin planlandığını ve neyin tamamlandığını görürsün." },
       everyday: { title: "Günlük yaşam: uyku, stres ve hareket atıştırmalıkları", text: "Son 14 gecenden uyku koçu, strese karşı rehberli nefes egzersizleri, ofiste 2 dakikalık hareket hatırlatmaları, önce-sonra karşılaştırmalı kendi deneylerin ve daha yüksek kontrastlı büyük görünüm. Yapay zekâ yok." },
       nutriTools: { title: "Kalan makro bulmacası, kiler ve aşırı istek SOS", text: "Gününe daha ne sığar? Sık yediğin besinlerden uygun miktarlarla kombinasyonlar. Ayrıca takas listesi, son kullanma tarihli kiler, adımları sesli okuyan ve aile için porsiyonlayan pişirme modu ve aşırı istek için 5 dakikalık SOS. Yapay zekâ yok." },
+      nutriExtra: { title: "Ürün düellosu, kafein saati ve protein dağılımı", text: "Markette iki ürünü tara ve hangisinin kalan makrolarına daha iyi uyduğunu gör. Ayrıca yatma saatindeki seviyeyi ve son fincanı gösteren kafein saati ve en zayıf öğün için ipuçlarıyla öğün başına proteinin. Yapay zekâ yok." },
       trainingCompass: { title: "Antrenman pusulası ve günlük form otopilotu", text: "Kas dengesi, kas ağrısı haritası, en iyi antrenman saatin, hedef tarihli güç tahmini, şikâyetler için rehabilitasyon modu ve ilk setten sonra ağırlıkları günlük formuna göre uyarlayan bir otopilot. Ayrıca mobilite rutinleri ve yarış hesaplayıcı. Yapay zekâ yok." },
       insights: { title: "Verilerinden içgörüler", text: "Uyku, antrenman ve beslenmeden kişisel bağlantılar, olası nedenleriyle bir plato dedektifi, hedef olarak en sevdiğin kot ve gelecekteki kendin için bir zaman kapsülü. Yapay zekâ yok." },
       habitPlans: { title: "Eğer-o zaman planları ve zincirler", text: "Alışkanlıkları sabit anlara bağla („Kalktığımda …“) ya da birbirine ekle. Zincir sıradakini gösterir." },
@@ -3253,6 +3256,9 @@ export const tr: Messages = {
     everyday: "Günlük yaşam",
     selfExperiment: "Kendi deneyin",
     nutriTools: "Beslenme araçları",
+    productDuel: "Ürün düellosu",
+    caffeine: "Kafein saati",
+    proteinSplit: "Protein dağılımı",
     pantry: "Kiler",
     cookMode: "Pişirme modu",
     cravingSos: "Aşırı istek SOS",

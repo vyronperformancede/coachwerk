@@ -494,7 +494,7 @@ function QuickForm({ slot, onBack, onSubmit }: { slot: MealSlot; onBack: () => v
 
 type CameraState = "starting" | "on" | "denied" | "unsupported";
 
-function Scanner({ onCode, pending }: { onCode: (code: string) => void; pending: boolean }) {
+export function Scanner({ onCode, pending }: { onCode: (code: string) => void; pending: boolean }) {
   const { t } = useT();
   const video = useRef<HTMLVideoElement>(null);
   const [camera, setCamera] = useState<CameraState>("starting");

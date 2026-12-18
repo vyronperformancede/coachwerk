@@ -41,6 +41,7 @@ import { deCoachTools } from "./coach-tools/de";
 import { deAdminOps } from "./admin-ops/de";
 import { deAdminGrowth } from "./admin-growth/de";
 import { deNutriTools } from "./nutri-tools/de";
+import { deNutriExtra } from "./nutri-extra/de";
 
 export const de = {
   ...deExt,
@@ -84,6 +85,7 @@ export const de = {
   mobility: deMobility,
   race: deRace,
   nutriTools: deNutriTools,
+  nutriExtra: deNutriExtra,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -3663,6 +3665,7 @@ export const de = {
       wishes: { title: "Wunschliste", text: "Dir fehlt eine Funktion? Schlag sie vor und stimme für Ideen anderer. Was die meisten wollen, bauen wir zuerst, und du siehst, was geplant und schon umgesetzt ist." },
       everyday: { title: "Alltag: Schlaf, Stress & Bewegungs-Snacks", text: "Schlaf-Coach aus deinen letzten 14 Nächten, geführte Atemübungen gegen Stress, Erinnerungen an 2-Minuten-Bewegung im Büro, eigene Selbstversuche mit Vorher-Nachher-Vergleich und eine große Ansicht mit mehr Kontrast. Ohne KI." },
       nutriTools: { title: "Restmakro-Puzzle, Vorrat & Heißhunger-SOS", text: "Was passt noch in deinen Tag? Kombinationen aus Lebensmitteln, die du oft isst, mit passenden Mengen. Dazu Tauschliste, Vorrat mit Haltbarkeit, Kochmodus mit Vorlesen und Familien-Portionen und ein 5-Minuten-SOS bei Heißhunger. Ohne KI." },
+      nutriExtra: { title: "Produkt-Duell, Koffein-Uhr & Protein-Verteilung", text: "Zwei Produkte im Supermarkt scannen und sehen, welches besser in deine restlichen Makros passt. Dazu die Koffein-Uhr mit Spiegel zur Schlafenszeit und letzter Tasse, und dein Eiweiß je Mahlzeit mit Tipps für die schwächste Mahlzeit. Ohne KI." },
       trainingCompass: { title: "Trainings-Kompass & Tagesform-Autopilot", text: "Muskel-Balance, Muskelkater-Karte, deine beste Trainingszeit, Kraft-Prognose mit Zieldatum, Reha-Modus bei Beschwerden und ein Autopilot, der deine Gewichte nach dem ersten Satz an die Tagesform anpasst. Dazu Mobility-Routinen und ein Rennen-Rechner. Ohne KI." },
       insights: { title: "Einblicke aus deinen Daten", text: "Persönliche Zusammenhänge aus Schlaf, Training und Ernährung, ein Plateau-Detektiv mit möglichen Gründen, die Lieblingsjeans als Ziel und eine Zeitkapsel für dein zukünftiges Ich. Ohne KI." },
       habitPlans: { title: "Wenn-Dann-Pläne & Ketten", text: "Verknüpfe Gewohnheiten mit festen Momenten („Wenn ich aufstehe, dann …“) oder hänge sie aneinander. Die Kette zeigt, was als Nächstes dran ist." },
@@ -3707,6 +3710,9 @@ export const de = {
     everyday: "Alltag",
     selfExperiment: "Selbstversuch",
     nutriTools: "Ernährungs-Werkzeuge",
+    productDuel: "Produkt-Duell",
+    caffeine: "Koffein-Uhr",
+    proteinSplit: "Protein-Verteilung",
     pantry: "Vorrat",
     cookMode: "Kochmodus",
     cravingSos: "Heißhunger-SOS",

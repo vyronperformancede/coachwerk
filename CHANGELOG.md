@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Produkt-Duell, Koffein-Uhr, Protein-Verteilung (2026-12-18)
+
+### Neu
+- Produkt-Duell `/kunde/ernaehrung/duell`: zwei Produkte per Barcode-Scanner, Suche oder Link (`?a=&b=` ID oder Barcode) gegen die Restmakros des Tages, Gewinner ins Tagebuch (`productDuel` in `src/lib/nutrition/r2.ts`)
+- Koffein-Uhr `/kunde/ernaehrung/koffein` (`caffeine_logs`, max. 30 in 24 h): Spiegel jetzt und zur Schlafenszeit, späteste Tasse, Tageskurve, EFSA-Grenzen 400/200 mg; Schlafenszeit und Halbwertszeit im Gerät (localStorage `cw-caffeine`)
+- Protein-Verteilung `/kunde/ernaehrung/protein`: Eiweiß je Mahlzeit heute und 7-Tage-Schnitt gegen 0,4 g/kg je Mahlzeit, Mengen-Tipps aus häufigen Lebensmitteln
+- Links in den Ernährungs-Werkzeugen, Migration `20261218001800_caffeine.sql`, RLS-Tests `tests/rls/caffeine.test.ts`, Unit-Tests `src/lib/nutrition/r2.test.ts`, Hilfe-Artikel `produkt-duell`, `koffein-und-protein`
+
 ## [Unreleased] – Aufwärm-Rechner, Geräte-Gedächtnis, Belohnungen, Gym-Karte (2026-12-18)
 
 ### Neu
