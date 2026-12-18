@@ -373,7 +373,7 @@ export function AppShell({
       </a>
       <aside className="hidden print:!hidden border-r border-line bg-bg-2 lg:sticky lg:top-0 lg:block lg:h-dvh">{sidebar}</aside>
 
-      <header className="print:!hidden sticky top-0 z-30 box-content flex h-14 items-center justify-between border-b border-line bg-bg/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
+      <header data-shell-header className="print:!hidden sticky top-0 z-30 box-content flex h-14 items-center justify-between border-b border-line bg-bg/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
         <ShellLogo custom={customBrand} compact />
         <span className="flex items-center gap-1">
         {search && <SearchButton variant="icon" />}
