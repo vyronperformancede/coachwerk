@@ -10,6 +10,7 @@ import { enTrainingTools } from "./training-tools/en";
 import { enCircuit } from "./circuit/en";
 import { enCycleSync } from "./cycle-sync/en";
 import { enRecovery } from "./recovery/en";
+import { enNativeApp } from "./native-app/en";
 import { enShopping } from "./shopping/en";
 import { enMenuScan } from "./menu-scan/en";
 import { enFridge } from "./fridge/en";
@@ -55,6 +56,7 @@ export const en: Messages = {
   circuit: enCircuit,
   cycleSync: enCycleSync,
   recovery: enRecovery,
+  nativeApp: enNativeApp,
   shopping: enShopping,
   menuScan: enMenuScan,
   fridge: enFridge,

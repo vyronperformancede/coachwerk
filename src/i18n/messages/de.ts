@@ -12,6 +12,7 @@ import { deTrainingTools } from "./training-tools/de";
 import { deCircuit } from "./circuit/de";
 import { deCycleSync } from "./cycle-sync/de";
 import { deRecovery } from "./recovery/de";
+import { deNativeApp } from "./native-app/de";
 import { deShopping } from "./shopping/de";
 import { deMenuScan } from "./menu-scan/de";
 import { deFridge } from "./fridge/de";
@@ -57,6 +58,7 @@ export const de = {
   circuit: deCircuit,
   cycleSync: deCycleSync,
   recovery: deRecovery,
+  nativeApp: deNativeApp,
   shopping: deShopping,
   menuScan: deMenuScan,
   fridge: deFridge,
