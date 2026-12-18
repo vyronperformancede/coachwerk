@@ -3146,6 +3146,7 @@ export const en: Messages = {
       trainingModes: { title: "Training for every situation", text: "A 15-minute version when time is short, travel mode with your equipment, a gentle comeback plan after a break and a comparison with yourself from 4, 8 or 12 weeks ago." },
       nutritionSmart: { title: "Weekly account, eyeballing & breaks", text: "A weekly calorie account instead of a rigid daily limit, eyeball training (estimate first, then reveal) and tracking breaks with a clear rule for holidays." },
       insights: { title: "Insights from your data", text: "Personal patterns from sleep, training and nutrition, a plateau detective with possible reasons, your favourite jeans as a goal and a time capsule for your future self. No AI." },
+      habitPlans: { title: "If-then plans & chains", text: "Link habits to fixed moments (“If I get up, then …”) or string them together. The chain shows what is up next." },
       appMenu: { title: "Tidy menu", text: "Everything in collapsible groups, a “?” explains every item, and you decide the order of items and groups yourself." },
       photos: { title: "Progress photos and reports", text: "Shoot with the pose guide – your last photo lies over the camera as a template –, store privately, compare and sum up in a report." },
       mealPhotos: { title: "Meal photos", text: "Photograph your plate right in the food diary. Stored privately, without location data." },

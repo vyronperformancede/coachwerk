@@ -224,6 +224,22 @@ export const helpDe: HelpTexts = {
         "Ist „Kalorien ausblenden“ in den Einstellungen an, gibt es kein Wochenkonto und kein Augenmaß-Training.",
       ],
     },
+    "wenn-dann-plaene": {
+      title: "Wenn-Dann-Pläne und Gewohnheits-Ketten",
+      summary: "Verknüpfe jede Gewohnheit mit einem festen Moment oder hänge sie an eine andere Gewohnheit an. So wird sie zum Automatismus.",
+      steps: [
+        "Öffne „Gewohnheiten“ und tippe bei einer Gewohnheit auf „Wenn-Dann-Plan festlegen“.",
+        "Schreib unter „Wenn …“ den Moment, zum Beispiel „ich morgens aufstehe“. Daraus wird: „Wenn ich morgens aufstehe, dann 2 Liter Wasser trinken.“",
+        "Für eine Kette wählst du unter „Oder als Kette“ die Gewohnheit, nach der diese folgen soll, zum Beispiel Mobility nach dem Wasser.",
+        "Tippe auf „Plan speichern“. Oben erscheint „Deine Gewohnheits-Ketten“ mit allen Gliedern.",
+        "Hakst du eine Gewohnheit ab, zeigt die Kette „Als Nächstes“ bei der folgenden. Sind alle erledigt, steht dort „Kette heute geschafft!“.",
+      ],
+      tips: [
+        "Auch bei Gewohnheiten von deinem Coach legst du den Plan selbst fest. Dein Coach sieht ihn.",
+        "Eine Kette kann keinen Kreis bilden, die App verhindert das.",
+        "Gewohnheiten, die heute nicht dran sind, überspringt die Kette.",
+      ],
+    },
     "einblicke": {
       title: "Einblicke: Zusammenhänge, Plateau-Detektiv, Kleidungs-Ziel und Zeitkapsel",
       summary: "Was deine eigenen Daten über dich verraten, ohne KI: Muster in deinem Alltag, Gründe für ein Plateau, ein Kleidungsstück als Ziel und eine Nachricht an dein zukünftiges Ich.",

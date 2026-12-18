@@ -14,6 +14,7 @@ import sharp from "sharp";
 import { seedNutrition } from "./nutrition-demo.mjs";
 import { seedNutritionGoals } from "./nutrition-goals-demo.mjs";
 import { seedInsights } from "./insights-demo.mjs";
+import { seedHabitPlans } from "./habit-plans-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL, ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -213,6 +214,7 @@ must(await admin.from("habits").insert(habits.map((h) => ({ ...h, organization_i
 const logs = [];
 for (let i = 20; i >= 1; i--) for (const [k, h] of habits.entries()) if ((i + k) % 4 !== 0) logs.push({ habit_id: h.id, log_date: day(-i), organization_id: org, client_id: me.id, value: h.kind === "count" ? 7000 + ((i * 37) % 4000) : 1 });
 must(await admin.from("habit_logs").insert(logs), "Gewohnheitseinträge");
+await seedHabitPlans(admin, { org, clientId: me.id });
 
 const acts = [["running", 32, 5.2], ["cycling", 55, 18.4], ["walking", 45, 4.1], ["running", 28, 4.8], ["swimming", 35, 1.2]];
 must(await admin.from("activities").insert(acts.map(([type, min, km], i) => ({ id: randomUUID(), organization_id: org, client_id: me.id, activity_type: type, status: "completed", performed_on: day(-2 - i * 3), duration_min: min, distance_km: km, rpe: 6, created_by: jana.id }))), "Cardio");

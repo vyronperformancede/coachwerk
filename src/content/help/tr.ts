@@ -220,6 +220,22 @@ export const helpTr: HelpTexts = {
         "Ayarlarda “Kalorileri gizle” açıksa haftalık hesap ve göz kararı antrenmanı olmaz.",
       ],
     },
+    "wenn-dann-plaene": {
+      title: "Eğer-o zaman planları ve alışkanlık zincirleri",
+      summary: "Her alışkanlığı sabit bir ana bağla ya da başka bir alışkanlığa ekle. Böylece otomatik hâle gelir.",
+      steps: [
+        "„Alışkanlıklar“ı aç ve bir alışkanlıkta „Eğer-o zaman planı belirle“ye dokun.",
+        "„Eğer …“ altına anı yaz, örneğin „sabah kalktığımda“. Ortaya şu çıkar: „Eğer sabah kalktığımda, o zaman 2 litre su iç.“",
+        "Zincir için „Ya da zincir olarak“ altında bu alışkanlığın hangisinden sonra geleceğini seç, örneğin sudan sonra mobilite.",
+        "„Planı kaydet“e dokun. Üstte tüm halkalarıyla „Alışkanlık zincirlerin“ görünür.",
+        "Bir alışkanlığı işaretlediğinde zincir bir sonrakinde „Sıradaki“ gösterir. Hepsi bitince „Zincir bugün tamam!“ yazar.",
+      ],
+      tips: [
+        "Koçundan gelen alışkanlıklarda da planı kendin belirlersin. Koçun planı görür.",
+        "Bir zincir döngü oluşturamaz, uygulama bunu engeller.",
+        "Bugün sırası olmayan alışkanlıklar zincirde atlanır.",
+      ],
+    },
     "einblicke": {
       title: "İçgörüler: bağlantılar, plato dedektifi, kıyafet hedefi ve zaman kapsülü",
       summary: "Kendi verilerinin sana anlattıkları, yapay zekâ olmadan: günlük hayatındaki örüntüler, bir platonun nedenleri, hedef olarak bir kıyafet ve gelecekteki kendine bir mesaj.",

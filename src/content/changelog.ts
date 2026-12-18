@@ -14,6 +14,10 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Wenn-Dann-Pläne und Gewohnheits-Ketten", items: [
+    "Wenn-Dann-Plan: Verknüpfe jede Gewohnheit mit einem festen Moment, zum Beispiel „Wenn ich morgens aufstehe, dann 2 Liter Wasser trinken“.",
+    "Gewohnheits-Ketten: Hänge Gewohnheiten aneinander. Die Kette zeigt, was als Nächstes dran ist, und meldet, wenn sie heute geschafft ist.",
+  ] },
   { date: "2026-12-18", title: "Einblicke aus deinen eigenen Daten", items: [
     "Persönliche Zusammenhänge: Die App findet Muster in deinen letzten 60 Tagen, zum Beispiel wie dein Schlaf dein Training beeinflusst.",
     "Plateau-Detektiv: Steht dein Gewicht still, zeigt die App mögliche Gründe aus deinen Daten.",
@@ -274,6 +278,10 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "If-then plans and habit chains", items: [
+    "If-then plan: link each habit to a fixed moment, for example “If I get up in the morning, then drink 2 litres of water”.",
+    "Habit chains: string habits together. The chain shows what is up next and tells you when it is done for today.",
+  ] },
   { date: "2026-12-18", title: "Insights from your own data", items: [
     "Personal patterns: the app finds patterns in your last 60 days, for example how your sleep affects your training.",
     "Plateau detective: if your weight stands still, the app shows possible reasons from your data.",
@@ -534,6 +542,10 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Eğer-o zaman planları ve alışkanlık zincirleri", items: [
+    "Eğer-o zaman planı: Her alışkanlığı sabit bir ana bağla, örneğin „Eğer sabah kalktığımda, o zaman 2 litre su iç“.",
+    "Alışkanlık zincirleri: Alışkanlıkları birbirine ekle. Zincir sıradakini gösterir ve bugün tamamlandığında haber verir.",
+  ] },
   { date: "2026-12-18", title: "Kendi verilerinden içgörüler", items: [
     "Kişisel bağlantılar: Uygulama son 60 gününde örüntüler bulur, örneğin uykunun antrenmanını nasıl etkilediğini.",
     "Plato dedektifi: Kilon yerinde sayıyorsa uygulama verilerinden olası nedenleri gösterir.",

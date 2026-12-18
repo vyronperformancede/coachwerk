@@ -1,6 +1,27 @@
 import type { deSmart } from "./de";
 
 export const trSmart: typeof deSmart = {
+  habits: {
+    planTitle: "Eğer-o zaman planı",
+    planLead: "Alışkanlığı sabit bir ana bağla. Net bir planla çok daha sık başarırsın.",
+    cue: "Eğer …",
+    cuePlaceholder: "ör. sabah kahvemi doldurduğumda",
+    after: "Ya da zincir olarak: bu alışkanlıktan sonra",
+    afterNone: "Yok (kendi tetikleyicisi)",
+    save: "Planı kaydet",
+    remove: "Planı kaldır",
+    plan: "Eğer {cue}, o zaman {habit}.",
+    afterPlan: "„{prev}“ sonrasında {habit}.",
+    add: "Eğer-o zaman planı belirle",
+    edit: "Planı değiştir",
+    cycle: "Bu bir döngü oluşturur. Başka bir alışkanlık seç.",
+    chainsTitle: "Alışkanlık zincirlerin",
+    chainsLead: "Bir alışkanlık diğerini peşinden getirir. İşaretle, sıradaki gelsin.",
+    next: "Sıradaki",
+    chainDone: "Zincir bugün tamam!",
+    chainEmpty: "Henüz zincir yok. Bir alışkanlığın eğer-o zaman planını aç ve hangisinden sonra geldiğini seç.",
+    notToday: "bugün serbest",
+  },
   insights: {
     title: "İçgörüler",
     lead: "Kendi verilerinin senin hakkında söyledikleri. Her şey yalnızca girişlerinden, yapay zekâ olmadan ve başkalarıyla karşılaştırmadan hesaplanır.",

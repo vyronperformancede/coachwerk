@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Gewohnheiten: Wenn-Dann-Pläne und Ketten (2026-12-18)
+
+### Neu
+- `/kunde/gewohnheiten`: Wenn-Dann-Plan je Gewohnheit (Auslöser-Text) und Ketten („nach Gewohnheit X“) mit Karte „Deine Gewohnheits-Ketten“ und „Als Nächstes“ (`src/lib/habit-chains.ts` mit Unit-Tests)
+- Migration `20261218000500_habit_plans.sql`: `habit_plans` (Kunde schreibt, Coach liest), Trigger gegen Kreise und fremde Gewohnheiten; RLS-Tests `tests/rls/habit-plans.test.ts`; Datenexport ergänzt
+- Hilfe-Artikel `wenn-dann-plaene`
+
 ## [Unreleased] – Einblicke: Zusammenhänge, Plateau-Detektiv, Kleidungs-Ziel, Zeitkapsel (2026-12-18)
 
 ### Neu

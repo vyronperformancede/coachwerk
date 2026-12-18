@@ -3150,6 +3150,7 @@ export const tr: Messages = {
       trainingModes: { title: "Her duruma uygun antrenman", text: "Vaktin azsa 15 dakikalık sürüm, ekipmanınla seyahat modu, aradan sonra yumuşak geri dönüş planı ve 4, 8 veya 12 hafta önceki halinle karşılaştırma." },
       nutritionSmart: { title: "Haftalık hesap, göz kararı ve aralar", text: "Katı günlük sınır yerine haftalık kalori hesabı, göz kararı antrenmanı (önce tahmin et, sonra göster) ve tatiller için net kurallı takip araları." },
       insights: { title: "Verilerinden içgörüler", text: "Uyku, antrenman ve beslenmeden kişisel bağlantılar, olası nedenleriyle bir plato dedektifi, hedef olarak en sevdiğin kot ve gelecekteki kendin için bir zaman kapsülü. Yapay zekâ yok." },
+      habitPlans: { title: "Eğer-o zaman planları ve zincirler", text: "Alışkanlıkları sabit anlara bağla („Kalktığımda …“) ya da birbirine ekle. Zincir sıradakini gösterir." },
       appMenu: { title: "Düzenli menü", text: "Her şey açılır gruplarda, her öğeyi bir “?” açıklar ve öğelerin ile grupların sırasını kendin belirlersin." },
       photos: { title: "İlerleme fotoğrafları ve raporlar", text: "Poz yardımıyla çek – son fotoğrafın kameranın üzerinde şablon olarak durur –, gizli sakla, karşılaştır ve raporda özetle." },
       mealPhotos: { title: "Öğün fotoğrafları", text: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Gizli saklanır, konum bilgisi olmadan." },
