@@ -77,6 +77,7 @@ export const trNavMenu: Messages["navMenu"] = {
     habits: "Su, adım veya uyku gibi günlük alışkanlıkları işaretle ve seriler topla.",
     running: "Koşu planları, tempo, kişisel rekorlar ve haritalı GPX içe aktarma.",
     activities: "Adımları ve bisiklet ya da yüzme gibi günlük aktiviteleri gir.",
+    insights: "Kişisel bağlantıların, plato dedektifi, kıyafet hedefi ve gelecekteki kendine zaman kapsülü.",
     recovery: "Uyku, dinlenik nabız ve HRV'den toparlanma lambası. Kırmızı günlerde antrenman hafifler.",
     cycle: "Döngünü gir, antrenman döngü evresine uyum sağlar.",
     labValues: "Kan değerlerini gir ve gelişimini gör.",

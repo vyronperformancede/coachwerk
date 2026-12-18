@@ -1359,6 +1359,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"clothing_goals": {
+                  Row: {
+                    "achieved_at": string | null,"client_id": string,"created_at": string,"fit_log": NonNullable<Json>,"id": string,"label": string,"metric_key": string,"organization_id": string,"start_value": number,"target_value": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "achieved_at"?: string | null,"client_id": string,"created_at"?: string,"fit_log"?: NonNullable<Json>,"id": string,"label": string,"metric_key": string,"organization_id": string,"start_value": number,"target_value": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "achieved_at"?: string | null,"client_id"?: string,"created_at"?: string,"fit_log"?: NonNullable<Json>,"id"?: string,"label"?: string,"metric_key"?: string,"organization_id"?: string,"start_value"?: number,"target_value"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "clothing_goals_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "clothing_goals_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"coach_client_assignments": {
                   Row: {
                     "client_id": string,"created_at": string,"id": string,"is_primary": boolean,"member_id": string,"organization_id": string
@@ -5289,6 +5315,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "tasks_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"time_capsules": {
+                  Row: {
+                    "client_id": string,"created_at": string,"id": string,"message": string,"open_on": string,"opened_at": string | null,"organization_id": string,"snapshot": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"id": string,"message": string,"open_on": string,"opened_at"?: string | null,"organization_id": string,"snapshot"?: NonNullable<Json>
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"id"?: string,"message"?: string,"open_on"?: string,"opened_at"?: string | null,"organization_id"?: string,"snapshot"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "time_capsules_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "time_capsules_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"

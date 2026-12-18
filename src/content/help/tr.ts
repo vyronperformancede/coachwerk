@@ -220,6 +220,23 @@ export const helpTr: HelpTexts = {
         "Ayarlarda “Kalorileri gizle” açıksa haftalık hesap ve göz kararı antrenmanı olmaz.",
       ],
     },
+    "einblicke": {
+      title: "İçgörüler: bağlantılar, plato dedektifi, kıyafet hedefi ve zaman kapsülü",
+      summary: "Kendi verilerinin sana anlattıkları, yapay zekâ olmadan: günlük hayatındaki örüntüler, bir platonun nedenleri, hedef olarak bir kıyafet ve gelecekteki kendine bir mesaj.",
+      steps: [
+        "Menüde „Sağlık“ altında „İçgörüler“i aç.",
+        "Kişisel bağlantılar: Uygulama son 60 gününü karşılaştırır, örneğin antrenman günlerini dinlenme günleriyle ya da iyi geceleri kötü gecelerle. Yalnızca her iki tarafta en az 4 gün olan belirgin farkları gösterir.",
+        "Plato dedektifi: Kilon en az 2 hafta boyunca haftada 0,15 kg'dan az değişirse uygulama olası nedenleri arar: günlükteki boşluklar, hafta sonu daha fazla kalori, hedefe yakın beslenme, az protein, daha az antrenman ya da daha kötü uyku.",
+        "Kıyafet hedefi: Bir kıyafet gir (ör. en sevdiğin kot), uygun ölçüyü seç (bel, kalça, göğüs, uyluk, üst kol), şu anki değerini ve hedef değerini yaz. İlerleme çubuğu „İlerleme“ altındaki ölçümlerini kullanır.",
+        "Kıyafeti denediğinde „Henüz değil“, „Az kaldı“ ya da „Oldu!“ seçeneğine dokun. „Oldu!“ ile hedefe ulaşılmış olur.",
+        "Zaman kapsülü: Gelecekteki kendine bir mesaj yaz, 4, 8, 12, 26 ya da 52 hafta seç ve „Mühürle“ye dokun. Gün geldiğinde ana sayfada bir bildirim çıkar ve kapsülü açabilirsin.",
+      ],
+      tips: [
+        "Bağlantı, neden demek değildir. İçgörüleri bir ipucu olarak kullan.",
+        "Zaman kapsülleri özeldir: Koçun bile okuyamaz. Kıyafet hedeflerini koçun görür.",
+        "„Kalorileri gizle“ ya da „Vücut ağırlığını gizle“ açıksa uygulama bunlarla ilgili içgörü göstermez.",
+      ],
+    },
     "erholungsampel": {
       title: "Giyilebilir cihaz verilerinden toparlanma lambası",
       summary: "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür. Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar.",

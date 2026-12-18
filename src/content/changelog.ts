@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Einblicke aus deinen eigenen Daten", items: [
+    "Persönliche Zusammenhänge: Die App findet Muster in deinen letzten 60 Tagen, zum Beispiel wie dein Schlaf dein Training beeinflusst.",
+    "Plateau-Detektiv: Steht dein Gewicht still, zeigt die App mögliche Gründe aus deinen Daten.",
+    "Kleidungs-Ziel: Nimm ein Kleidungsstück als Ziel und verfolge den passenden Umfang und deine Anproben.",
+    "Zeitkapsel: Schreib deinem zukünftigen Ich. Die Nachricht bleibt versiegelt bis zum gewählten Tag.",
+  ] },
   { date: "2026-12-18", title: "Ernährung: Wochenkonto, Augenmaß und Pausen", items: [
     "Wochen-Kalorienkonto: Dein Tagesziel × 7 als Wochenbudget. Die App zeigt, was du gespart hast, und wie viel du an den restlichen Tagen essen kannst.",
     "Augenmaß-Training: Kalorien erst schätzen, dann auflösen. So trainierst du dein Gefühl für Portionen und siehst, ob du besser wirst.",
@@ -268,6 +274,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Insights from your own data", items: [
+    "Personal patterns: the app finds patterns in your last 60 days, for example how your sleep affects your training.",
+    "Plateau detective: if your weight stands still, the app shows possible reasons from your data.",
+    "Clothing goal: take a piece of clothing as your goal and track the matching measurement and your try-ons.",
+    "Time capsule: write to your future self. The message stays sealed until the day you choose.",
+  ] },
   { date: "2026-12-18", title: "Nutrition: weekly account, eyeball training and breaks", items: [
     "Weekly calorie account: your daily goal × 7 as a weekly budget. The app shows what you saved and how much you can eat on the remaining days.",
     "Eyeball training: estimate the calories first, then reveal them. This trains your feel for portions and shows whether you are improving.",
@@ -522,6 +534,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Kendi verilerinden içgörüler", items: [
+    "Kişisel bağlantılar: Uygulama son 60 gününde örüntüler bulur, örneğin uykunun antrenmanını nasıl etkilediğini.",
+    "Plato dedektifi: Kilon yerinde sayıyorsa uygulama verilerinden olası nedenleri gösterir.",
+    "Kıyafet hedefi: Bir kıyafeti hedef al, uygun ölçüyü ve denemelerini takip et.",
+    "Zaman kapsülü: Gelecekteki kendine yaz. Mesaj seçtiğin güne kadar mühürlü kalır.",
+  ] },
   { date: "2026-12-18", title: "Beslenme: haftalık hesap, göz kararı ve aralar", items: [
     "Haftalık kalori hesabı: günlük hedefin × 7 haftalık bütçe olarak. Uygulama ne kadar tasarruf ettiğini ve kalan günlerde ne kadar yiyebileceğini gösterir.",
     "Göz kararı antrenmanı: kalorileri önce tahmin et, sonra göster. Böylece porsiyon hissini geliştirir ve ilerleyip ilerlemediğini görürsün.",

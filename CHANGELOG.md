@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Einblicke: Zusammenhänge, Plateau-Detektiv, Kleidungs-Ziel, Zeitkapsel (2026-12-18)
+
+### Neu
+- `/kunde/einblicke` (Menügruppe Gesundheit, Kunden und Selbst-Tracker): persönliche Zusammenhänge aus 60 Tagen (`findPatterns`, je Gruppe ≥ 4 Tage) und Plateau-Detektiv (`detectPlateau`: ≥ 4 Wiegungen über ≥ 14 Tage, |Steigung| < 0,15 kg/Woche; `plateauCauses` vergleicht mit den 4 Wochen davor) in `src/lib/insights/patterns.ts`, Daten aus `src/server/insights.ts`
+- Kleidungs-Ziel und Zeitkapsel (Migration `20261218000400_time_capsule_clothing_goal.sql`: `clothing_goals` – Kunde schreibt, Coach liest; `time_capsules` – nur der Kunde selbst, Öffnen erst ab `open_on`, 7–366 Tage); Startseiten-Hinweis bei fälliger Kapsel; Datenexport ergänzt
+- RLS-Tests `tests/rls/insights.test.ts`, Hilfe-Artikel `einblicke`
+
 ## [Unreleased] – Ernährung: Wochenkonto, Augenmaß, Tracking-Pause (2026-12-18)
 
 ### Neu

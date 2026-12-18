@@ -11,7 +11,7 @@ const CLIENT_TABLES = [
   "nutrition_assignments", "nutrition_logs", "water_logs", "nutrition_feedback", "client_nutrition_settings", "saved_meals", "foods", "meal_photos", "meal_photo_comments",
   "checkin_schedules", "checkins", "checkin_answers", "checkin_attachments", "checkin_feedback",
   "body_measurements", "goals", "progress_photos", "habits", "habit_logs", "habit_comments", "activities", "activity_tracks", "running_plans", "client_achievements", "client_testimonials", "client_social_consents", "daily_checks",
-  "appointments", "coaching_contracts", "coaching_payments", "library_reads", "course_enrollments", "course_progress", "class_bookings", "studio_visits", "lab_results", "cycle_entries", "cycle_settings", "recovery_logs", "recovery_settings", "health_shares", "onboarding_responses",
+  "appointments", "coaching_contracts", "coaching_payments", "library_reads", "course_enrollments", "course_progress", "class_bookings", "studio_visits", "lab_results", "cycle_entries", "cycle_settings", "recovery_logs", "recovery_settings", "health_shares", "onboarding_responses", "time_capsules", "clothing_goals",
 ] as const;
 
 const FILE_COLUMNS = "id, purpose, mime_type, size_bytes, status, created_at";

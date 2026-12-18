@@ -1,4 +1,4 @@
-import { CalendarHeart, ChefHat, HeartPulse, Camera, Clapperboard, ShoppingBasket, ScanText, Footprints, Repeat, ScanEye, Dumbbell, LineChart, ListTodo, Medal, Salad, Smile, Sparkles, Timer, TimerReset, UserSearch, CalendarClock, Luggage, PanelsTopLeft, PiggyBank } from "lucide-react";
+import { CalendarHeart, ChefHat, HeartPulse, Camera, Clapperboard, ShoppingBasket, ScanText, Footprints, Repeat, ScanEye, Dumbbell, LineChart, ListTodo, Medal, Salad, Smile, Sparkles, Timer, TimerReset, UserSearch, CalendarClock, Luggage, PanelsTopLeft, PiggyBank, Lightbulb } from "lucide-react";
 
 /** Funktionen für Selbst-Tracker, jeweils mit dem kleinsten Nutzer-Abo, das sie enthält (siehe Preisseite). */
 export const SELF_FEATURES = [
@@ -17,6 +17,7 @@ export const SELF_FEATURES = [
   { key: "yearReview", Icon: Sparkles, from: "basic" },
   { key: "dailyCheck", Icon: Smile, from: "basic" },
   { key: "appMenu", Icon: PanelsTopLeft, from: "basic" },
+  { key: "insights", Icon: Lightbulb, from: "basic" },
   { key: "cycleSync", Icon: CalendarHeart, from: "basic" },
   { key: "nutrition", Icon: Salad, from: "plus" },
   { key: "mealPhotos", Icon: Camera, from: "plus" },
