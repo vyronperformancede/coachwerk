@@ -57,7 +57,7 @@ describe("Sprachen", () => {
       "Protein", "Push", "RIR", "RPE", "Set", "Spam", "TRX", "Tempo", "Test", "Türkçe", "Vegan", "Video", "Webhook",
       "RIR {}", "RPE {}", "{} kcal", "GPX", "Plan", "1 km", "{} /km", "{} bpm", "{} m", "cm", "g", "g/kg", "kcal", "kg", "km", "lb", "m", "ml", "%", "+{} ml", "{} kg", "{} km",
       "Squat", "Lunge", "Biceps curl", "{}×", "≈ {} × {}", "Meal prep", "HRV", "HRV (ms)", "{} ms", "Apple Health",
-      "Instagram", "TikTok", "Facebook", "YouTube",
+      "Instagram", "TikTok", "Facebook", "YouTube", "Espresso", "Cold brew", "{} mg", "50 mg",
     ]);
     const normalize = (s: string) => s.replace(/\{[a-z_]+\}/gi, "{}");
     const onlySymbols = (s: string) => normalize(s).replace(/[{}\s\d%+–→()·,.:\-/]/g, "") === "";

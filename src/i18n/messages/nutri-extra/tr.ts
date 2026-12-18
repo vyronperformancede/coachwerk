@@ -103,7 +103,7 @@ export const trNutriExtra: typeof deNutriExtra = {
     weekEmpty: "Son 7 günde kayıt yok.",
     weakest: "En az protein {slot} öğününde. {target} g'a böyle ulaşırsın:",
     allGood: "Tüm ana öğünlerde yeterli protein var. Harika!",
-    boost: "{amount} {unit} {name}: +{p} g protein, {kcal} kcal",
+    boost: "{amount} {unit} {name}: +{p} g protein ({kcal} kcal)",
     noBoosts: "İpucu: Skyr, lor, yumurta, tavuk, mercimek veya tofu az kaloriyle çok protein sağlar.",
     open: "Protein dağılımını gör",
     card: "{meals} öğünden {hits} tanesinde yeterli protein",
