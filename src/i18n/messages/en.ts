@@ -40,6 +40,7 @@ import { enAdminOps } from "./admin-ops/en";
 import { enAdminGrowth } from "./admin-growth/en";
 import { enNutriTools } from "./nutri-tools/en";
 import { enNutriExtra } from "./nutri-extra/en";
+import { enCoachExtra } from "./coach-extra/en";
 
 export const en: Messages = {
   ...enExt,
@@ -84,6 +85,7 @@ export const en: Messages = {
   race: enRace,
   nutriTools: enNutriTools,
   nutriExtra: enNutriExtra,
+  coachExtra: enCoachExtra,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -230,6 +232,7 @@ export const en: Messages = {
     weeklyReports: "Weekly reports",
     revenueCockpit: "Revenue cockpit",
     retention: "Retention",
+    tipCards: "Tip cards",
     coachInsights: "Coach insights",
     goalContract: "Goal contract",
     myQuestions: "Questions for coach",
@@ -3252,6 +3255,9 @@ export const en: Messages = {
     everyday: "Everyday",
     selfExperiment: "Self-experiment",
     nutriTools: "Nutrition tools",
+    checkinQuick: "Check-in quick mode",
+    clientCompare: "Client comparison",
+    tipCards: "Tip cards",
     productDuel: "Product duel",
     caffeine: "Caffeine clock",
     proteinSplit: "Protein distribution",

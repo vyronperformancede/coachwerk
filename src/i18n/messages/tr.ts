@@ -40,6 +40,7 @@ import { trAdminOps } from "./admin-ops/tr";
 import { trAdminGrowth } from "./admin-growth/tr";
 import { trNutriTools } from "./nutri-tools/tr";
 import { trNutriExtra } from "./nutri-extra/tr";
+import { trCoachExtra } from "./coach-extra/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -88,6 +89,7 @@ export const tr: Messages = {
   race: trRace,
   nutriTools: trNutriTools,
   nutriExtra: trNutriExtra,
+  coachExtra: trCoachExtra,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -234,6 +236,7 @@ export const tr: Messages = {
     weeklyReports: "Haftalık raporlar",
     revenueCockpit: "Gelir kokpiti",
     retention: "Bağlılık",
+    tipCards: "İpucu kartları",
     coachInsights: "Koç içgörüleri",
     goalContract: "Hedef sözleşmesi",
     myQuestions: "Koça sorular",
@@ -3256,6 +3259,9 @@ export const tr: Messages = {
     everyday: "Günlük yaşam",
     selfExperiment: "Kendi deneyin",
     nutriTools: "Beslenme araçları",
+    checkinQuick: "Check-in hızlı modu",
+    clientCompare: "Danışan karşılaştırması",
+    tipCards: "İpucu kartları",
     productDuel: "Ürün düellosu",
     caffeine: "Kafein saati",
     proteinSplit: "Protein dağılımı",

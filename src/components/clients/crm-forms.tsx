@@ -1,6 +1,7 @@
 "use client";
 import { useKeepForm } from "@/components/ui/use-keep-form";
 import { useActionState, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -55,6 +56,7 @@ export function BulkBar({ groups }: { groups: { id: string; name: string }[] }) 
   const [state, action, pending] = useActionState(bulkClientsAction, initialState);
   const keep = useKeepForm(action, state);
   const [choice, setChoice] = useState("");
+  const router = useRouter();
   return (
     <form id="bulk" {...keep} className="mb-3 space-y-2">
       <Result state={state} />
@@ -72,6 +74,11 @@ export function BulkBar({ groups }: { groups: { id: string; name: string }[] }) 
         )}</Field></div>
         {choice === "tag_add" && <div className="w-48"><Field label={t("clients.tags")}>{(p) => <Input {...p} name="tag" required maxLength={40} />}</Field></div>}
         <Button type="submit" variant="secondary" loading={pending}>{t("clients.bulk.apply")}</Button>
+        <Button type="button" variant="ghost" data-testid="compare-selected" onClick={() => {
+          // Kundenvergleich mit den angehakten Kunden (2–4) öffnen
+          const ids = [...document.querySelectorAll<HTMLInputElement>('input[form="bulk"][name="ids"]:checked')].map((i) => i.value).slice(0, 4);
+          router.push(`/app/kunden/vergleich${ids.length ? `?ids=${ids.join(",")}` : ""}`);
+        }}>{t("coachExtra.compare.selected")}</Button>
       </div>
     </form>
   );

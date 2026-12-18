@@ -42,6 +42,7 @@ import { deAdminOps } from "./admin-ops/de";
 import { deAdminGrowth } from "./admin-growth/de";
 import { deNutriTools } from "./nutri-tools/de";
 import { deNutriExtra } from "./nutri-extra/de";
+import { deCoachExtra } from "./coach-extra/de";
 
 export const de = {
   ...deExt,
@@ -86,6 +87,7 @@ export const de = {
   race: deRace,
   nutriTools: deNutriTools,
   nutriExtra: deNutriExtra,
+  coachExtra: deCoachExtra,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -299,6 +301,7 @@ export const de = {
     weeklyReports: "Wochenberichte",
     revenueCockpit: "Umsatz-Cockpit",
     retention: "Kundenbindung",
+    tipCards: "Tipp-Karten",
     coachInsights: "Coach-Einblicke",
     goalContract: "Zielvertrag",
     myQuestions: "Fragen an den Coach",
@@ -3710,6 +3713,9 @@ export const de = {
     everyday: "Alltag",
     selfExperiment: "Selbstversuch",
     nutriTools: "Ernährungs-Werkzeuge",
+    checkinQuick: "Check-in-Schnellmodus",
+    clientCompare: "Kundenvergleich",
+    tipCards: "Tipp-Karten",
     productDuel: "Produkt-Duell",
     caffeine: "Koffein-Uhr",
     proteinSplit: "Protein-Verteilung",

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ClipboardCheck, FilePlus2, Phone, Flag } from "lucide-react";
+import { ClipboardCheck, FilePlus2, Phone, Flag, Zap } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -99,7 +99,8 @@ export default async function CheckinsPage({ searchParams }: PageProps<"/app/che
 
   return (
     <>
-      <PageHeader title={t("checkins.title")} description={t("checkins.subtitle")} />
+      <PageHeader title={t("checkins.title")} description={t("checkins.subtitle")}
+        actions={<ButtonLink href="/app/check-ins/schnell" variant="secondary" data-testid="quick-mode-link"><Zap className="size-4" aria-hidden />{t("coachExtra.quick.open")}</ButtonLink>} />
       {tabs}
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t("checkins.tabInbox")}>
         {FILTERS.map((f) => (

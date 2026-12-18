@@ -74,6 +74,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/kund
               <a href="/app/kunden/export" download className={buttonClasses("secondary")}><Download className="size-4" aria-hidden />{t("clients.exportCsv")}</a>
             )}
             <ButtonLink href="/app/kunden/gruppen" variant="secondary">{t("clients.groups.title")}</ButtonLink>
+            <ButtonLink href="/app/kunden/vergleich" variant="secondary" data-testid="compare-link">{t("coachExtra.compare.open")}</ButtonLink>
             {permissions.has("organization.manage") && <ButtonLink href="/app/kunden/felder" variant="secondary">{t("clients.fields.short")}</ButtonLink>}
             {canManage && <ButtonLink href="/app/kunden/import" variant="secondary"><Upload className="size-4" aria-hidden />{t("clients.importCsv")}</ButtonLink>}
             {canManage && <ButtonLink href="/app/kunden/neu"><Plus className="size-4" aria-hidden />{t("clients.new")}</ButtonLink>}

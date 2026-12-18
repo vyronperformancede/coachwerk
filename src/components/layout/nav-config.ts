@@ -107,6 +107,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/kunden/gruppen", label: "nav.groups", icon: "Group", group: "content" },
   { href: "/app/community", label: "nav.community", icon: "MessagesSquare", group: "content" },
   { href: "/app/challenges", label: "nav.challenges", icon: "Trophy", group: "content" },
+  { href: "/app/tipp-karten", label: "nav.tipCards", icon: "Megaphone", group: "content" },
   // Vertrieb & Finanzen
   { href: "/app/interessenten", label: "nav.leads", icon: "UserPlus", permission: "leads.manage", feature: "crm", group: "sales" },
   { href: "/app/anfragen", label: "nav.coachRequests", icon: "Inbox", permission: "leads.manage", feature: "marketplace", group: "sales" },
