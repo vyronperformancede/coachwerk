@@ -3148,7 +3148,7 @@ export const tr: Messages = {
       habits: { title: "Alışkanlıklar ve kardiyo", text: "Günlük alışkanlıkları işaretle, kardiyo ve aktiviteleri kaydet – baskı olmadan." },
       nutrition: { title: "Beslenme günlüğü", text: "Üstte günün hesabı hedef − yenen = kalan, altında saatleriyle kahvaltı, üç ara öğün, öğle ve akşam yemeği. Besin, su, aktivite ve kilo için tek bir artı, barkod tarayıcı, porsiyonlar ve yarını önceden planlama." },
       trainingModes: { title: "Her duruma uygun antrenman", text: "Vaktin azsa 15 dakikalık sürüm, ekipmanınla seyahat modu, aradan sonra yumuşak geri dönüş planı ve 4, 8 veya 12 hafta önceki halinle karşılaştırma." },
-      nutritionSmart: { title: "Haftalık hesap, göz kararı ve aralar", text: "Katı günlük sınır yerine haftalık kalori hesabı, göz kararı antrenmanı (önce tahmin et, sonra göster) ve tatiller için net kurallı takip araları." },
+      nutritionSmart: { title: "Haftalık hesap, göz kararı ve aralar", text: "Katı günlük sınır yerine hafta sonu için ekstra kalorili ve gün/hafta görünümlü haftalık kalori hesabı, göz kararı antrenmanı (önce tahmin et, sonra göster) ve tatiller için net kurallı takip araları." },
       insights: { title: "Verilerinden içgörüler", text: "Uyku, antrenman ve beslenmeden kişisel bağlantılar, olası nedenleriyle bir plato dedektifi, hedef olarak en sevdiğin kot ve gelecekteki kendin için bir zaman kapsülü. Yapay zekâ yok." },
       appMenu: { title: "Düzenli menü", text: "Her şey açılır gruplarda, her öğeyi bir “?” açıklar ve öğelerin ile grupların sırasını kendin belirlersin." },
       photos: { title: "İlerleme fotoğrafları ve raporlar", text: "Poz yardımıyla çek – son fotoğrafın kameranın üzerinde şablon olarak durur –, gizli sakla, karşılaştır ve raporda özetle." },

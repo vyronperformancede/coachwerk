@@ -209,12 +209,16 @@ export const helpTr: HelpTexts = {
       steps: [
         "Haftalık kalori hesabı: günlüğünün altında haftalık bütçeni (günlük hedef × 7) ve bakiyeni görürsün. Kaydı olan her tamamlanmış gün sayılır: tasarruf edilen kaloriler yeşil, fazlası turuncu görünür.",
         "Altında, haftanın tutması için kalan günlerde ne kadar yiyebileceğin yazar. Öneri günlük hedefinin %80 ile %125'i arasında kalır.",
+        "Haftalık hesabı ayarla: Hesabın altındaki “Haftalık hesabı ayarla”ya dokun. Haftanın hangi gün başlayacağını, tasarrufun eşit mi yoksa öncelikle planlı antrenman günlerine mi dağıtılacağını ve proteinin sabit kalıp kalmayacağını seç (o zaman sadece karbonhidrat ve yağ uyum sağlar).",
+        "Gün başına ekstra kalori: Örneğin cumartesiye 500 gir. Diğer günler bunu otomatik olarak telafi eder, önizleme tüm haftanı gösterir.",
+        "Gün veya hafta: Günlüğün üstünde hesaplamayı gün ve hafta arasında değiştirirsin. Hafta görünümü haftalık hedef − yenen = kalan, haftanın makrolarını ve kaç gün kaldığını gösterir.",
         "Göz kararı antrenmanı: “Göz kararı antrenmanı” kartında modu aç. Bir sonraki girişte kaloriler gizlenir. Tahminini gir ve “Göster”e dokun, ne kadar saptığını görürsün.",
         "Kart kaç tahmin yaptığını, ortalama ne kadar saptığını ve 20 tahminden sonra gelişip gelişmediğini gösterir.",
         "Takip arası: “Takip arası”nı aç, başlangıç ve bitişi (en fazla 6 hafta) ve kuralını seç: kiloyu koru, sadece tartıl ya da tam ara. “Ara planla”ya dokun.",
         "Ara sırasında kuralın günlüğün üstünde görünür. Ara günleri haftalık hesaba katılmaz. “Arayı bitir” ile hemen normale dönersin.",
       ],
       tips: [
+        "Günlük hedeflerde makroları gram ve yüzde arasında değiştirebilirsin. Her zaman gram olarak kaydedilir, her alanın altında diğer birim görünür.",
         "Göz kararı modu ve tahminlerin bu cihazda saklanır.",
         "Koçun planlanan arayı beslenme hedeflerinde görür, böylece haberi olur.",
         "Ayarlarda “Kalorileri gizle” açıksa haftalık hesap ve göz kararı antrenmanı olmaz.",

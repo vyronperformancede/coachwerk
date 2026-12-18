@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Wochenkonto 2.0 und Makros in Prozent", items: [
+    "Wochenkonto einstellen: Starttag der Woche wählen, Gespartes bevorzugt auf Trainingstage verteilen und Protein fix halten, sodass sich nur Kohlenhydrate und Fett anpassen.",
+    "Extra-Kalorien für einzelne Tage, zum Beispiel Samstag +500. Die übrigen Tage sparen das automatisch ein.",
+    "Schalter Tag/Woche im Tagebuch: Wochenziel − bisher = übrig auf einen Blick.",
+    "Makroziele wahlweise in Gramm oder Prozent eingeben.",
+  ] },
   { date: "2026-12-18", title: "Einblicke aus deinen eigenen Daten", items: [
     "Persönliche Zusammenhänge: Die App findet Muster in deinen letzten 60 Tagen, zum Beispiel wie dein Schlaf dein Training beeinflusst.",
     "Plateau-Detektiv: Steht dein Gewicht still, zeigt die App mögliche Gründe aus deinen Daten.",
@@ -274,6 +280,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Weekly budget 2.0 and macros in percent", items: [
+    "Set up the weekly budget: choose the start day, spread savings mainly on training days and keep protein fixed so only carbs and fat adjust.",
+    "Extra calories for single days, for example Saturday +500. The other days save it automatically.",
+    "Day/week switch in the diary: weekly goal − eaten = left at a glance.",
+    "Enter macro goals in grams or percent.",
+  ] },
   { date: "2026-12-18", title: "Insights from your own data", items: [
     "Personal patterns: the app finds patterns in your last 60 days, for example how your sleep affects your training.",
     "Plateau detective: if your weight stands still, the app shows possible reasons from your data.",
@@ -534,6 +546,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Haftalık hesap 2.0 ve yüzde olarak makrolar", items: [
+    "Haftalık hesabı ayarla: başlangıç gününü seç, tasarrufu öncelikle antrenman günlerine dağıt ve proteini sabit tut, böylece sadece karbonhidrat ve yağ uyum sağlar.",
+    "Tek günler için ekstra kalori, örneğin cumartesi +500. Diğer günler bunu otomatik olarak telafi eder.",
+    "Günlükte gün/hafta düğmesi: haftalık hedef − yenen = kalan tek bakışta.",
+    "Makro hedeflerini gram veya yüzde olarak gir.",
+  ] },
   { date: "2026-12-18", title: "Kendi verilerinden içgörüler", items: [
     "Kişisel bağlantılar: Uygulama son 60 gününde örüntüler bulur, örneğin uykunun antrenmanını nasıl etkilediğini.",
     "Plato dedektifi: Kilon yerinde sayıyorsa uygulama verilerinden olası nedenleri gösterir.",
