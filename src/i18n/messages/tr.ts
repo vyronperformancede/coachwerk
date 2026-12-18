@@ -30,6 +30,7 @@ import { trAppBranding } from "./app-branding/tr";
 import { trWeekRecap } from "./week-recap/tr";
 import { trSubstitution } from "./substitution/tr";
 import { trAdminInsights } from "./admin-insights/tr";
+import { trSmart } from "./smart/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -66,6 +67,7 @@ export const tr: Messages = {
   weekRecap: trWeekRecap,
   substitution: trSubstitution,
   adminInsights: trAdminInsights,
+  smart: trSmart,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",

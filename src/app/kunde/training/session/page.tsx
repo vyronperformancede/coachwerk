@@ -17,6 +17,7 @@ import { parseOwnExercises } from "@/lib/workout/own-circuit";
 import type { TrackerCircuit } from "@/lib/workout/tracker-model";
 import { lighterWeight } from "@/lib/cycle/phase";
 import { adjustedSets, LIGHTER_STEPS } from "@/lib/recovery/score";
+import { comebackState, GHOST_WEEKS, parseTravelEquipment, pickTravelSwap, shortWorkout, type GhostWeeks } from "@/lib/workout/modes";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -39,6 +40,17 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   const lighter = dayId.success ? (LIGHTER_STEPS.find((p) => sp.leichter === String(p)) ?? 0) : 0;
   const dropSets = lighter && sp.weniger === "1" ? 1 : 0;
   const byRecovery = lighter > 0 && sp.grund === "erholung";
+  // Trainings-Modi (nur beim Start eines Plantags): 15 Minuten, Comeback nach Pause, Reise-Modus
+  const short = dayId.success && sp.kurz === "1";
+  const travel = dayId.success ? parseTravelEquipment(sp.geraete) : null;
+  let comeback: ReturnType<typeof comebackState> = null;
+  if (dayId.success && !lighter && sp.comeback === "1") {
+    const { data: done } = await supabase.from("workout_sessions").select("finished_at").eq("client_id", clientId).eq("status", "completed")
+      .not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(20);
+    comeback = comebackState((done ?? []).map((d) => d.finished_at!));
+  }
+  const weightCut = lighter || comeback?.pct || 0;
+  const notices: string[] = [];
 
   let serverState: TrackerState | null = null;
   let template: Omit<TrackerState, "id" | "started_at" | "updatedAt"> | null = null;
@@ -96,7 +108,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   } else if (dayId.success) {
     const { data: day } = await supabase
       .from("workout_days")
-      .select("id, name, day_index, circuits, workout_exercises(*, exercises(name_de, name_en, name_tr, measure, slug, organization_id))")
+      .select("id, name, day_index, circuits, workout_exercises(*, exercises(id, name_de, name_en, name_tr, measure, slug, organization_id, equipment, primary_muscle, difficulty))")
       .eq("id", dayId.data)
       .maybeSingle();
     if (!day) notFound();
@@ -107,7 +119,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
         const circuit = p.group_key ? circuits.find((c) => c.key === p.group_key) : undefined;
         const presc = { ...p, weight_kg: n(p.weight_kg), rpe: n(p.rpe), tempo: p.tempo ?? "" };
         const mk = (set_type: TrackerExercise["sets"][number]["set_type"]) => ({
-          id: crypto.randomUUID(), set_type, weight_kg: set_type === "warmup" ? null : lighterWeight(presc.weight_kg, lighter),
+          id: crypto.randomUUID(), set_type, weight_kg: set_type === "warmup" ? null : lighterWeight(presc.weight_kg, weightCut),
           reps: set_type === "warmup" ? null : (p.reps_max ?? p.reps_min), rpe: null, rir: null,
           duration_seconds: p.duration_seconds, distance_m: p.distance_m, completed: false, completed_at: null,
         });
@@ -123,11 +135,44 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
             : [...Array.from({ length: p.warmup_sets }, () => mk("warmup")), ...Array.from({ length: adjustedSets(p.sets, dropSets) }, () => mk(p.set_type))],
         };
       });
+    let dayExercises = exercises;
+    let dayCircuits = toTracker(circuits);
+    if (travel) {
+      // Reise-Modus: Übungen mit fehlendem Gerät durch Bibliotheksübungen für denselben Muskel ersetzen
+      const planned = [...(day.workout_exercises ?? [])];
+      const infoOf = (e: TrackerExercise) => planned.find((p) => p.id === e.planned_exercise_id)?.exercises ?? null;
+      const muscles = [...new Set(dayExercises.map(infoOf).filter((x) => x && !travel.includes(x.equipment as never)).map((x) => x!.primary_muscle))];
+      const { data: pool } = muscles.length
+        ? await supabase.from("exercises").select("id, slug, name_de, name_en, name_tr, measure, organization_id, equipment, primary_muscle, difficulty")
+          .is("organization_id", null).is("archived_at", null).in("equipment", travel).in("primary_muscle", muscles).limit(400)
+        : { data: [] as never[] };
+      const candidates = (pool ?? []).map((x) => ({ ...x, name: exerciseName(x, locale) }));
+      let swapped = 0;
+      dayExercises = dayExercises.map((e) => {
+        const info = infoOf(e);
+        const hit = info ? pickTravelSwap(info, travel, candidates) : null;
+        if (!hit) return e;
+        swapped++;
+        const row = candidates.find((c) => c.id === hit.id)!;
+        return {
+          ...e, exercise_id: row.id, name: row.name, measure: row.measure, slug: librarySlug(row), original_name: e.name,
+          sets: e.sets.map((s) => ({ ...s, weight_kg: null })),
+        };
+      });
+      notices.push(swapped ? t("smart.training.travel.notice", { n: swapped }) : t("smart.training.travel.noticeNone"));
+    }
+    if (short) {
+      const r = shortWorkout(dayExercises, dayCircuits);
+      dayExercises = r.exercises;
+      dayCircuits = r.circuits;
+      notices.push(t("smart.training.short.notice", { n: dayExercises.length }));
+    }
+    if (comeback) notices.push(t("smart.training.comeback.notice", { n: comeback.done + 1, total: comeback.total, pct: comeback.pct }));
     template = {
       assignment_id: assignmentId.success ? assignmentId.data : null, workout_day_id: day.id,
       title: (day.name || t(`training.weekdays.${day.day_index}` as MessageKey)).slice(0, 120),
       status: "in_progress", finished_at: null, paused_seconds: 0, paused_at: null, perceived_exertion: null, notes: "",
-      exercises, circuits: toTracker(circuits), deletedSetIds: [], syncedAt: null,
+      exercises: dayExercises, circuits: dayCircuits, deletedSetIds: [], syncedAt: null,
     };
   } else if (preset) {
     // Zirkel-Vorlage als freies Training (z. B. für Selbst-Tracker ohne Plan)
@@ -190,6 +235,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   const exerciseIds = [...new Set((serverState ?? template)?.exercises.map((e) => e.exercise_id).filter((x): x is string => !!x) ?? [])];
   const previous: PreviousPerformance = {};
   const records: KnownRecords = {};
+  const ghosts: Partial<Record<GhostWeeks, PreviousPerformance>> = {};
   if (exerciseIds.length) {
     const [{ data: prevSets }, { data: prs }] = await Promise.all([
       supabase.from("workout_sets").select("exercise_id, session_id, set_index, weight_kg, reps, duration_seconds, distance_m, set_type, completed_at")
@@ -206,6 +252,25 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       entry.sets.push({ set_index: s.set_index, weight_kg: n(s.weight_kg), reps: s.reps, duration_seconds: s.duration_seconds, distance_m: s.distance_m });
     }
     for (const p of Object.values(previous)) p.sets.sort((a, b) => a.set_index - b.set_index);
+    // „Gegen mein früheres Ich“: letztes Training je Übung vor 4, 8 und 12 Wochen
+    const nowMs = new Date().getTime();
+    const ghostRows = await Promise.all(GHOST_WEEKS.map((w) =>
+      supabase.from("workout_sets").select("exercise_id, session_id, set_index, weight_kg, reps, duration_seconds, distance_m")
+        .eq("client_id", clientId).in("exercise_id", exerciseIds).eq("completed", true).neq("set_type", "warmup")
+        .lte("completed_at", new Date(nowMs - w * 7 * 86_400_000).toISOString())
+        .order("completed_at", { ascending: false }).limit(300)));
+    GHOST_WEEKS.forEach((w, i) => {
+      const map: PreviousPerformance = {};
+      for (const s of ghostRows[i].data ?? []) {
+        if (!s.exercise_id) continue;
+        const cur = map[s.exercise_id];
+        if (cur && cur.session !== s.session_id) continue;
+        (cur ?? (map[s.exercise_id] = { session: s.session_id, sets: [] })).sets
+          .push({ set_index: s.set_index, weight_kg: n(s.weight_kg), reps: s.reps, duration_seconds: s.duration_seconds, distance_m: s.distance_m });
+      }
+      for (const p of Object.values(map)) p.sets.sort((a, b) => a.set_index - b.set_index);
+      ghosts[w] = map;
+    });
     for (const r of prs ?? []) {
       const k = r.kind as "e1rm" | "max_weight" | "max_reps";
       if (k === "e1rm" || k === "max_weight" || k === "max_reps") (records[r.exercise_id] ??= {})[k] = Number(r.value);
@@ -222,7 +287,8 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       template={template}
       previous={previous}
       records={records}
-      notice={!lighter ? undefined : byRecovery ? t(dropSets ? "recovery.training.activeNoticeSets" : "recovery.training.activeNotice", { pct: lighter }) : t("cycleSync.lighterActive", { pct: lighter })}
+      ghosts={ghosts}
+      notice={[!lighter ? "" : byRecovery ? t(dropSets ? "recovery.training.activeNoticeSets" : "recovery.training.activeNotice", { pct: lighter }) : t("cycleSync.lighterActive", { pct: lighter }), ...notices].filter(Boolean).join(" ") || undefined}
     />
   );
 }

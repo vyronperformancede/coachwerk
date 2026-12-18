@@ -32,6 +32,7 @@ import { deAppBranding } from "./app-branding/de";
 import { deWeekRecap } from "./week-recap/de";
 import { deSubstitution } from "./substitution/de";
 import { deAdminInsights } from "./admin-insights/de";
+import { deSmart } from "./smart/de";
 
 export const de = {
   ...deExt,
@@ -64,6 +65,7 @@ export const de = {
   weekRecap: deWeekRecap,
   substitution: deSubstitution,
   adminInsights: deAdminInsights,
+  smart: deSmart,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",

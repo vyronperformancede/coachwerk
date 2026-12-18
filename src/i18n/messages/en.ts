@@ -30,6 +30,7 @@ import { enAppBranding } from "./app-branding/en";
 import { enWeekRecap } from "./week-recap/en";
 import { enSubstitution } from "./substitution/en";
 import { enAdminInsights } from "./admin-insights/en";
+import { enSmart } from "./smart/en";
 
 export const en: Messages = {
   ...enExt,
@@ -62,6 +63,7 @@ export const en: Messages = {
   weekRecap: enWeekRecap,
   substitution: enSubstitution,
   adminInsights: enAdminInsights,
+  smart: enSmart,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",

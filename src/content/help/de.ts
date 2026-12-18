@@ -192,6 +192,21 @@ export const helpDe: HelpTexts = {
         "Allgemeine Orientierung, kein medizinischer Rat und keine Verhütungsmethode.",
       ],
     },
+    "trainings-modi": {
+      title: "15 Minuten, Reise-Modus, Comeback und dein früheres Ich",
+      summary: "Wenig Zeit, kein Studio oder lange Pause: Starte deinen Plantag passend zur Lage und vergleiche dich im Training mit dir selbst von vor 4, 8 oder 12 Wochen.",
+      steps: [
+        "Öffne „Training“. Unter dem Start-Knopf des heutigen Trainings tippst du auf „Weitere Startoptionen“.",
+        "„15-Minuten-Version starten“: Die ersten 3 Übungen, je 2 Arbeitssätze, ohne Aufwärmsätze und mit höchstens 60 Sekunden Pause.",
+        "Reise-Modus: Wähle die Geräte, die du hast (Körpergewicht ist immer dabei), und tippe auf „Mit diesen Geräten starten“. Übungen mit fehlendem Gerät werden durch eine Übung aus der Bibliothek für denselben Muskel ersetzt. Deine Auswahl bleibt auf dem Gerät gespeichert.",
+        "Comeback-Plan: Hast du 14 Tage oder länger nicht trainiert, erscheint eine Karte „Comeback-Plan“. Damit starten die nächsten 5 Trainings mit weniger Gewicht (−30 %, −20 %, −20 %, −10 %, −10 %), danach geht es wie geplant weiter.",
+        "Im Training wählst du bei „Gegen mein früheres Ich“ vor 4, 8 oder 12 Wochen. Die Spalte neben den Sätzen zeigt dann deine Werte von damals, und oben siehst du, wie viele Sätze besser, gleich oder schwächer sind.",
+      ],
+      tips: [
+        "Bei getauschten Übungen steht „Ursprünglich geplant: …“ unter dem Namen. Das Gewicht trägst du selbst ein, weil sich das Gerät geändert hat.",
+        "Der Vergleich nutzt nur deine eigenen abgeschlossenen Trainings. Gab es damals noch kein Training mit dieser Übung, bleibt die Spalte leer.",
+      ],
+    },
     "erholungsampel": {
       title: "Erholungsampel aus Wearable-Daten",
       summary: "Schlaf, Ruhepuls und HRV ergeben jeden Morgen eine Ampel. An roten Tagen startet dein Training automatisch leichter.",

@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Trainings-Modi (2026-12-18)
+
+### Neu
+- `/kunde/training`: „Weitere Startoptionen“ mit 15-Minuten-Version (`kurz=1`: 3 Übungen, 2 Arbeitssätze, ohne Aufwärmen, Pause ≤ 60 s) und Reise-Modus (`geraete=…`: fehlende Geräte → Bibliotheksübung gleicher Hauptmuskel, `pickTravelSwap`)
+- Comeback-Plan nach ≥ 14 Tagen Pause (`comeback=1`, Stufen −30/−20/−20/−10/−10 %, serverseitig aus der Trainingshistorie berechnet)
+- Tracker: „Gegen mein früheres Ich“ – Vergleich mit dem letzten Training je Übung vor 4/8/12 Wochen, Zähler besser/gleich/schwächer + Volumen (`src/lib/workout/modes.ts`)
+- Hilfe-Artikel `trainings-modi`; keine Migration
+
 ## [Unreleased] – Ernährungstagebuch im Tagebuch-Stil (2026-12-18)
 
 ### Geändert

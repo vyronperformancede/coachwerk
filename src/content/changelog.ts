@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Training passt sich deiner Lage an", items: [
+    "15-Minuten-Version: Bei wenig Zeit startest du deinen Plantag mit 3 Übungen, je 2 Sätzen und kurzen Pausen.",
+    "Reise-Modus: Wähle die Geräte, die du dabei hast. Fehlende Geräte werden durch passende Übungen für denselben Muskel ersetzt.",
+    "Comeback-Plan: Nach 14 Tagen Pause starten die nächsten 5 Trainings mit weniger Gewicht und steigern sich von selbst.",
+    "Gegen mein früheres Ich: Vergleiche jeden Satz mit deinen Werten von vor 4, 8 oder 12 Wochen.",
+  ] },
   { date: "2026-12-18", title: "Ernährungstagebuch neu aufgebaut", items: [
     "Oben steht jetzt die Tagesrechnung „Ziel − Bisher = Übrig“, darunter die Mahlzeiten in Tagesreihenfolge: Frühstück, Snack 1, Mittagessen, Snack 2, Abendessen und Snack 3, jeweils mit üblicher Uhrzeit.",
     "Neues goldenes Plus unten rechts: Lebensmittel, Aktivität, Wasser oder Gewicht eintragen. Bei Lebensmitteln wählst du danach die Mahlzeit, die zur Uhrzeit passende ist markiert.",
@@ -257,6 +263,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Training adapts to your situation", items: [
+    "15-minute version: when time is short, start your plan day with 3 exercises, 2 sets each and short rests.",
+    "Travel mode: pick the equipment you have with you. Missing equipment is replaced with matching exercises for the same muscle.",
+    "Comeback plan: after a 14-day break, your next 5 workouts start with less weight and build up on their own.",
+    "Me vs. my past self: compare every set with your numbers from 4, 8 or 12 weeks ago.",
+  ] },
   { date: "2026-12-18", title: "Food diary rebuilt", items: [
     "At the top you now see the daily sum “goal − so far = left”, followed by the meals in daily order: breakfast, snack 1, lunch, snack 2, dinner and snack 3, each with its usual time.",
     "New gold plus at the bottom right: log food, activity, water or weight. For food you then pick the meal; the one matching the time is highlighted.",
@@ -500,6 +512,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Antrenman durumuna uyum sağlıyor", items: [
+    "15 dakikalık sürüm: vaktin az olduğunda plan gününü 3 egzersiz, her biri 2 set ve kısa molalarla başlat.",
+    "Seyahat modu: yanındaki ekipmanı seç. Eksik ekipman, aynı kas için uygun egzersizlerle değiştirilir.",
+    "Geri dönüş planı: 14 günlük aradan sonra sonraki 5 antrenman daha az ağırlıkla başlar ve kendiliğinden artar.",
+    "Geçmişteki ben ile yarış: her seti 4, 8 veya 12 hafta önceki değerlerinle karşılaştır.",
+  ] },
   { date: "2026-12-18", title: "Beslenme günlüğü yenilendi", items: [
     "En üstte artık günlük hesap „hedef − şu ana kadar = kalan“ yer alıyor, altında öğünler gün sırasıyla: kahvaltı, ara öğün 1, öğle yemeği, ara öğün 2, akşam yemeği ve ara öğün 3, her biri olağan saatiyle.",
     "Sağ altta yeni altın artı: besin, aktivite, su veya kilo gir. Besinde ardından öğünü seçersin, saate uyan öğün işaretlidir.",
