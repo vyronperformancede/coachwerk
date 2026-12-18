@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Admin-Betrieb: Systemwächter, Status-Verlauf, Datenschutz-Fristen, Steuer-Export, Coach-Gesundheit, Funktions-Pfade, Tarif-Ansicht (2026-12-18)
+
+### Neu
+- Systemwächter (`src/server/system-watch.ts`, Jobschritt `systemWatch`): prüft Datenbank, Anmeldung, Systemjob, E-Mail-Versand, Automatisierungen, Fehlerrate; Störungen in `system_incidents`, E-Mail an Super-Admins bei Beginn/Ende; Karte in `/admin/system`
+- `/status`: Verlauf der letzten 90 Tage (öffentliche RPC `public_status_history`, nur Datenbank/Anmeldung, ohne Details)
+- Datenschutz-Fristen: Frist-Badge in `/admin/datenschutz` und `/app/datenschutz`, Erinnerungen 7/2 Tage vorher und bei Überschreitung (`privacy_deadline_notices`, Jobschritt `privacyDeadlines`)
+- Steuer-Export `/admin/umsatz/steuer-export?zeitraum=YYYY-MM|YYYY` (CSV, Semikolon, BOM, Formel-Schutz; RPC `admin_tax_export`)
+- `/admin/coach-gesundheit` (RPC `admin_coach_health`, Bewertung in `src/lib/admin-ops/coach-health.ts`), `/admin/funktions-pfade` (RPC `admin_feature_paths`), `/admin/tarif-ansicht` (Menü je Tarif oder Organisation, RPC `admin_org_view`, keine Anmeldung als anderer Nutzer)
+- Migration `20261218001500_admin_ops.sql`, Unit-Tests `src/lib/admin-ops/admin-ops.test.ts`, RLS-Tests `tests/rls/admin-ops.test.ts`, Hilfe-Artikel `systemwaechter`, `steuer-export`, `coach-gesundheit`, `funktions-pfade`, `tarif-ansicht`
+
 ## [Unreleased] – Coach-Werkzeuge: Heute-Liste, Fragen-Kiste, Klienten-Gedächtnis, Antwortzeit, Plan-Änderungen, Plan-Warnungen, Abschluss-Bericht, Paketpreis-Rechner, Kalender-Abo (2026-12-18)
 
 ### Neu

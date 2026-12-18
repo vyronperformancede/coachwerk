@@ -5345,6 +5345,40 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"system_incidents": {
+                  Row: {
+                    "check_key": string,"detail": Json,"id": string,"is_public": boolean,"last_seen_at": string,"resolved_at": string | null,"severity": string,"started_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "check_key": string,"detail"?: Json,"id"?: string,"is_public"?: boolean,"last_seen_at"?: string,"resolved_at"?: string | null,"severity": string,"started_at"?: string
+                  }
+                  Update: {
+                    "check_key"?: string,"detail"?: Json,"id"?: string,"is_public"?: boolean,"last_seen_at"?: string,"resolved_at"?: string | null,"severity"?: string,"started_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"privacy_deadline_notices": {
+                  Row: {
+                    "created_at": string,"request_id": string,"stage": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"request_id": string,"stage": string
+                  }
+                  Update: {
+                    "created_at"?: string,"request_id"?: string,"stage"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "privacy_deadline_notices_request_id_fkey"
+      columns: ["request_id"]
+isOneToOne: false
+      referencedRelation: "privacy_requests"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"system_settings": {
                   Row: {
                     "key": string,"updated_at": string,"value": NonNullable<Json>
@@ -6344,6 +6378,27 @@ isOneToOne: false
                            },
 "admin_weekly_snapshot":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_coach_health":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_feature_paths":
+{ Args: { "p_days"?: number; "p_kind"?: string | null }; Returns: Json
+                           },
+"admin_tax_export":
+{ Args: { "p_period": string }; Returns: Json
+                           },
+"claim_privacy_deadline_notices":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"public_status_history":
+{ Args: { "p_days"?: number }; Returns: Json
+                           },
+"system_watch_metrics":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_org_view":
+{ Args: { "p_org": string }; Returns: Json
                            },
 "agree_coach_request":
 { Args: { "p_request": string }; Returns: string

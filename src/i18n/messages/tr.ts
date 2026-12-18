@@ -35,6 +35,7 @@ import { trCompass, trMobility, trRace } from "./compass/tr";
 import { trEveryday } from "./everyday/tr";
 import { trTogether } from "./together/tr";
 import { trCoachTools } from "./coach-tools/tr";
+import { trAdminOps } from "./admin-ops/tr";
 import { trNutriTools } from "./nutri-tools/tr";
 
 /**
@@ -77,6 +78,7 @@ export const tr: Messages = {
   everyday: trEveryday,
   together: trTogether,
   coachTools: trCoachTools,
+  adminOps: trAdminOps,
   mobility: trMobility,
   race: trRace,
   nutriTools: trNutriTools,
@@ -2437,6 +2439,18 @@ export const tr: Messages = {
     },
   },
   emails: {
+    watch: {
+      down: { subject: "Sistemde arıza", intro: "Merhaba,\n\n{product} sistem bekçisi bir arıza tespit etti:" },
+      up: { subject: "Arıza giderildi", intro: "Merhaba,\n\n{product} üzerindeki bu arıza giderildi:" },
+      checks: { database: "Veritabanı", auth: "Giriş", jobs: "Sistem işi", emails: "E-posta gönderimi", automations: "Otomasyonlar", errors: "Hata oranı" },
+      detail: { minutes: "son çalışmadan bu yana dakika", failed: "1 saatte başarısız", stuck: "bekleyen e-postalar", count: "1 saatteki hatalar" },
+      outro: "Sistem durumunda ayrıntılar: {link}",
+    },
+    deadline: {
+      soon: { subject: "Veri koruma talebi: son tarih {date}", body: "Merhaba,\n\n{product} üzerindeki bir veri koruma talebi ({kind}) {date} tarihine kadar yanıtlanmalı." },
+      late: { subject: "Veri koruma talebi: süre aşıldı", body: "Merhaba,\n\n{product} üzerindeki bir veri koruma talebinin ({kind}) süresi {date} tarihinde doldu. Lütfen en kısa sürede yanıtla." },
+      outro: "Genel bakışa git: {link}",
+    },
     reminder: {
       trial: { subject: "Deneme süren yakında bitiyor", body: "Merhaba {name},\n\n{product} deneme süren {date} tarihinde bitiyor. Kesintisiz devam etmek için şimdi tarifeni seç:\n{link}\n\nSorun mu var veya kurulumda yardıma mı ihtiyacın var? Bu e-postayı yanıtlaman yeterli.\n\nSevgiler\n{product} ekibin" },
       payment: { subject: "Lütfen ödemeni kontrol et", body: "Merhaba {name},\n\n{product} aboneliğinin son ödemesi maalesef tahsil edilemedi. Erişimin kesintisiz devam etsin diye lütfen ödeme bilgilerini kontrol et:\n{link}\n\nSorun olursa bu e-postayı yanıtlaman yeterli.\n\nSevgiler\n{product} ekibin" },
@@ -3017,7 +3031,7 @@ export const tr: Messages = {
       components: { app: "Web uygulaması", database: "Veritabanı", auth: "Giriş" },
       maintenance: "Bakım modu aktif. Bazı özellikler geçici olarak kullanılamıyor.",
       checkedAt: "Kontrol zamanı: {time}",
-      note: "Bu sayfa geçmiş olmadan güncel durumu gösterir. Sorun yaşarsan iletişim formu üzerinden bize ulaş.",
+      note: "Bu sayfa güncel durumu ve son 90 günün arızalarını gösterir. Sorun yaşarsan iletişim formu üzerinden bize ulaş.",
     },
     cancel: {
       title: "Sözleşmeleri feshet",
@@ -3356,6 +3370,9 @@ export const tr: Messages = {
     adminCosts: "Maliyet ve marj",
     adminActions: "Yapılacaklar",
     adminUsage: "Özellik kullanımı",
+    adminCoachHealth: "Koç sağlığı",
+    adminFeaturePaths: "Özellik yolları",
+    adminPlanView: "Paket görünümü",
     promoCodes: "İndirim kodları",
     groupClass: "Grup dersi",
     groups: "Gruplar",

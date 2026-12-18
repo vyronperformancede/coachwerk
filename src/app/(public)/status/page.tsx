@@ -4,6 +4,8 @@ import { PageIntro } from "@/components/marketing/sections";
 import { siteMetadata } from "@/lib/site-meta";
 import { checkHealth, type CheckState } from "@/server/health";
 import { intlTag } from "@/i18n/config";
+import { loadPublicHistory } from "@/server/admin-ops";
+import { StatusHistory } from "@/components/admin-ops/status-history";
 
 export const dynamic = "force-dynamic";
 export const generateMetadata = () => siteMetadata("status", "/status");
@@ -14,7 +16,7 @@ const COLOR = { ok: "text-success", degraded: "text-warning", down: "text-danger
 export default async function StatusPage() {
   const { t } = await getT();
   const locale = await getLocale();
-  const report = await checkHealth();
+  const [report, history] = await Promise.all([checkHealth(), loadPublicHistory()]);
   const Overall = ICON[report.status];
   const rows: [string, CheckState][] = [
     [t("site.status.components.app"), report.checks.app],
@@ -47,6 +49,7 @@ export default async function StatusPage() {
         <p className="text-sm text-fg-2">
           {t("site.status.checkedAt", { time: new Date(report.checkedAt).toLocaleString(intlTag(locale), { timeZone: "Europe/Berlin" }) })}
         </p>
+        <StatusHistory incidents={history} now={new Date(report.checkedAt)} />
         <p className="text-sm text-fg-2">{t("site.status.note")}</p>
       </section>
     </>

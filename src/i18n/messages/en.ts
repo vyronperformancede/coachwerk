@@ -35,6 +35,7 @@ import { enCompass, enMobility, enRace } from "./compass/en";
 import { enEveryday } from "./everyday/en";
 import { enTogether } from "./together/en";
 import { enCoachTools } from "./coach-tools/en";
+import { enAdminOps } from "./admin-ops/en";
 import { enNutriTools } from "./nutri-tools/en";
 
 export const en: Messages = {
@@ -73,6 +74,7 @@ export const en: Messages = {
   everyday: enEveryday,
   together: enTogether,
   coachTools: enCoachTools,
+  adminOps: enAdminOps,
   mobility: enMobility,
   race: enRace,
   nutriTools: enNutriTools,
@@ -2433,6 +2435,18 @@ export const en: Messages = {
     },
   },
   emails: {
+    watch: {
+      down: { subject: "System incident", intro: "Hello,\n\nthe {product} system watcher has detected an incident:" },
+      up: { subject: "Incident resolved", intro: "Hello,\n\nthis {product} incident has been resolved:" },
+      checks: { database: "Database", auth: "Sign-in", jobs: "System job", emails: "Email delivery", automations: "Automations", errors: "Error rate" },
+      detail: { minutes: "minutes since last run", failed: "failed in 1 hour", stuck: "waiting emails", count: "errors in 1 hour" },
+      outro: "Details in the system status: {link}",
+    },
+    deadline: {
+      soon: { subject: "Privacy request: due by {date}", body: "Hello,\n\na privacy request ({kind}) at {product} must be answered by {date}." },
+      late: { subject: "Privacy request: deadline passed", body: "Hello,\n\nthe deadline for a privacy request ({kind}) at {product} passed on {date}. Please answer it as soon as possible." },
+      outro: "Open the overview: {link}",
+    },
     reminder: {
       trial: { subject: "Your trial ends soon", body: "Hi {name},\n\nyour {product} trial ends on {date}. To continue without interruption, choose your plan now:\n{link}\n\nDo you have questions or need help setting up? Just reply to this email.\n\nBest regards\nYour {product} team" },
       payment: { subject: "Please check your payment", body: "Hi {name},\n\nunfortunately the last payment for your {product} subscription could not be collected. Please check your payment details so your access continues without interruption:\n{link}\n\nIf you have questions, just reply to this email.\n\nBest regards\nYour {product} team" },
@@ -3013,7 +3027,7 @@ export const en: Messages = {
       components: { app: "Web app", database: "Database", auth: "Sign-in" },
       maintenance: "Maintenance mode is active. Some features are temporarily unavailable.",
       checkedAt: "Checked at {time}",
-      note: "This page shows the current state without history. If you have problems, contact us via the contact form.",
+      note: "This page shows the current state and incidents of the last 90 days. If you have problems, contact us via the contact form.",
     },
     cancel: {
       title: "Cancel contracts",
@@ -3352,6 +3366,9 @@ export const en: Messages = {
     adminCosts: "Costs & margin",
     adminActions: "Action needed",
     adminUsage: "Feature usage",
+    adminCoachHealth: "Coach health",
+    adminFeaturePaths: "Feature paths",
+    adminPlanView: "Plan view",
     promoCodes: "Promo codes",
     groupClass: "Group class",
     groups: "Groups",

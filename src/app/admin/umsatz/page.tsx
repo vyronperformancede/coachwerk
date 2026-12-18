@@ -12,6 +12,7 @@ import { BarChart } from "@/components/reports/bar-chart";
 import { ForecastTool } from "@/components/admin/forecast-tool";
 import { SmallBusinessWatch } from "@/components/admin/small-business";
 import { pageMetadata } from "@/lib/page-meta";
+import { TaxExportCard } from "@/components/admin-ops/tax-export-card";
 
 export const generateMetadata = () => pageMetadata("adminRevenue");
 
@@ -119,6 +120,8 @@ export default async function AdminRevenuePage() {
           </details>
         </CardBody>
       </Card>
+
+      <TaxExportCard />
 
       <Card id="wochenbericht">
         <CardHeader title={t("adminInsights.report.title")} description={t("adminInsights.report.subtitle")} />
