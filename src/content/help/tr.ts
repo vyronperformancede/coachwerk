@@ -188,6 +188,21 @@ export const helpTr: HelpTexts = {
         "Genel bir yönlendirmedir; tıbbi tavsiye ve doğum kontrol yöntemi değildir.",
       ],
     },
+    "trainings-modi": {
+      title: "15 dakika, seyahat modu, geri dönüş ve geçmişteki sen",
+      summary: "Vaktin az, salon yok ya da uzun bir ara mı verdin: plan gününü duruma göre başlat ve antrenmanda kendini 4, 8 veya 12 hafta önceki halinle karşılaştır.",
+      steps: [
+        "“Antrenman”ı aç. Bugünkü antrenmanın başlat düğmesinin altında “Diğer başlatma seçenekleri”ne dokun.",
+        "“15 dakikalık sürümü başlat”: ilk 3 egzersiz, her biri 2 çalışma seti, ısınma seti yok ve en fazla 60 saniye mola.",
+        "Seyahat modu: elindeki ekipmanı seç (vücut ağırlığı her zaman dahil) ve “Bu ekipmanla başlat”a dokun. Eksik ekipman gerektiren egzersizler aynı kas için kütüphaneden bir egzersizle değiştirilir. Seçimin cihazda kalır.",
+        "Geri dönüş planı: 14 gün veya daha uzun süre antrenman yapmadıysan “Geri dönüş planı” kartı görünür. Sonraki 5 antrenman daha az ağırlıkla başlar (−%30, −%20, −%20, −%10, −%10), sonra plana göre devam edilir.",
+        "Antrenman sırasında “Geçmişteki ben ile yarış” bölümünde 4, 8 veya 12 hafta önceyi seç. Setlerin yanındaki sütun o zamanki değerlerini gösterir, üstte ise kaç setin daha iyi, eşit veya daha zayıf olduğunu görürsün.",
+      ],
+      tips: [
+        "Değiştirilen egzersizlerde adın altında “Orijinal plan: …” yazar. Ekipman değiştiği için ağırlığı kendin gir.",
+        "Karşılaştırma yalnızca kendi tamamlanmış antrenmanlarını kullanır. O dönemde bu egzersizle antrenman yoksa sütun boş kalır.",
+      ],
+    },
     "erholungsampel": {
       title: "Giyilebilir cihaz verilerinden toparlanma lambası",
       summary: "Uyku, dinlenme nabzı ve HRV her sabah bir trafik lambasına dönüşür. Kırmızı günlerde antrenmanın otomatik olarak daha hafif başlar.",

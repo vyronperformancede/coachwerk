@@ -30,6 +30,7 @@ import { enAppBranding } from "./app-branding/en";
 import { enWeekRecap } from "./week-recap/en";
 import { enSubstitution } from "./substitution/en";
 import { enAdminInsights } from "./admin-insights/en";
+import { enSmart } from "./smart/en";
 
 export const en: Messages = {
   ...enExt,
@@ -62,6 +63,7 @@ export const en: Messages = {
   weekRecap: enWeekRecap,
   substitution: enSubstitution,
   adminInsights: enAdminInsights,
+  smart: enSmart,
   common: {
     pagination: "Pagination",
     save: "Save", saving: "Saving …", cancel: "Cancel", delete: "Delete", edit: "Edit", create: "Create",
@@ -3139,7 +3141,9 @@ export const en: Messages = {
       progress: { title: "Measurements and progress", text: "Log weight, circumferences and goals and see the trend in charts." },
       forecast: { title: "Goal forecast", text: "See when you will reach your goal at your current pace, with a chart and a slider: what if you managed a little more or less per week?" },
       habits: { title: "Habits and cardio", text: "Tick off daily habits and log cardio and activities – without pressure." },
-      nutrition: { title: "Nutrition", text: "Diary with search as you type, one-tap plus, barcode scanner, portions, macros, water, weekly report and photos of your plates." },
+      nutrition: { title: "Food diary", text: "At the top the day's sum goal − eaten = left, below breakfast, three snacks, lunch and dinner with times. One plus for food, water, activity and weight, barcode scanner, portions and planning tomorrow ahead." },
+      trainingModes: { title: "Training for every situation", text: "A 15-minute version when time is short, travel mode with your equipment, a gentle comeback plan after a break and a comparison with yourself from 4, 8 or 12 weeks ago." },
+      appMenu: { title: "Tidy menu", text: "Everything in collapsible groups, a “?” explains every item, and you decide the order of items and groups yourself." },
       photos: { title: "Progress photos and reports", text: "Shoot with the pose guide – your last photo lies over the camera as a template –, store privately, compare and sum up in a report." },
       mealPhotos: { title: "Meal photos", text: "Photograph your plate right in the food diary. Stored privately, without location data." },
       shopping: { title: "Shopping list & meal prep", text: "Your shopping list from your nutrition plan or your diary: sorted by store section, for 3 to 14 days, tick items off in the store, even without signal. With meal prep amounts per box." },

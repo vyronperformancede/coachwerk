@@ -188,6 +188,21 @@ export const helpEn: HelpTexts = {
         "General guidance, not medical advice and not a method of contraception.",
       ],
     },
+    "trainings-modi": {
+      title: "15 minutes, travel mode, comeback and your past self",
+      summary: "Short on time, no gym or a long break: start your plan day to fit the situation and compare yourself with your own numbers from 4, 8 or 12 weeks ago.",
+      steps: [
+        "Open “Training”. Below the start button of today's workout, tap “More start options”.",
+        "“Start 15-minute version”: the first 3 exercises, 2 work sets each, no warm-up sets and rests of 60 seconds at most.",
+        "Travel mode: pick the equipment you have (bodyweight is always included) and tap “Start with this equipment”. Exercises that need missing equipment are replaced with a library exercise for the same muscle. Your choice is saved on the device.",
+        "Comeback plan: if you haven't trained for 14 days or more, a “Comeback plan” card appears. Your next 5 workouts then start with less weight (−30%, −20%, −20%, −10%, −10%), after that it's back to the plan.",
+        "During the workout, choose 4, 8 or 12 weeks ago under “Me vs. my past self”. The column next to the sets then shows your numbers from back then, and at the top you see how many sets are better, equal or weaker.",
+      ],
+      tips: [
+        "Swapped exercises show “Originally planned: …” below the name. Enter the weight yourself, since the equipment changed.",
+        "The comparison only uses your own completed workouts. If there was no workout with that exercise back then, the column stays empty.",
+      ],
+    },
     "erholungsampel": {
       title: "Recovery light from wearable data",
       summary: "Sleep, resting heart rate and HRV turn into a traffic light every morning. On red days your workout starts lighter automatically.",

@@ -30,6 +30,7 @@ import { trAppBranding } from "./app-branding/tr";
 import { trWeekRecap } from "./week-recap/tr";
 import { trSubstitution } from "./substitution/tr";
 import { trAdminInsights } from "./admin-insights/tr";
+import { trSmart } from "./smart/tr";
 
 /**
  * Türkische Texte (Türkçe). Anrede: informell („sen“), passend zum deutschen „du“.
@@ -66,6 +67,7 @@ export const tr: Messages = {
   weekRecap: trWeekRecap,
   substitution: trSubstitution,
   adminInsights: trAdminInsights,
+  smart: trSmart,
   common: {
     pagination: "Sayfalama",
     save: "Kaydet", saving: "Kaydediliyor …", cancel: "İptal", delete: "Sil", edit: "Düzenle", create: "Oluştur",
@@ -3143,7 +3145,9 @@ export const tr: Messages = {
       progress: { title: "Ölçümler ve ilerleme", text: "Kilo, çevre ölçüleri ve hedefleri kaydet, gelişimi grafiklerde gör." },
       forecast: { title: "Hedef tahmini", text: "Mevcut temponla hedefine ne zaman ulaşacağını grafik ve kaydırıcıyla gör: haftada biraz daha fazla ya da az başarsan ne olur?" },
       habits: { title: "Alışkanlıklar ve kardiyo", text: "Günlük alışkanlıkları işaretle, kardiyo ve aktiviteleri kaydet – baskı olmadan." },
-      nutrition: { title: "Beslenme", text: "Yazarken arama, tek dokunuşla ekleme, barkod tarayıcı, porsiyonlar, makrolar, su, haftalık değerlendirme ve tabak fotoğraflarınla günlük." },
+      nutrition: { title: "Beslenme günlüğü", text: "Üstte günün hesabı hedef − yenen = kalan, altında saatleriyle kahvaltı, üç ara öğün, öğle ve akşam yemeği. Besin, su, aktivite ve kilo için tek bir artı, barkod tarayıcı, porsiyonlar ve yarını önceden planlama." },
+      trainingModes: { title: "Her duruma uygun antrenman", text: "Vaktin azsa 15 dakikalık sürüm, ekipmanınla seyahat modu, aradan sonra yumuşak geri dönüş planı ve 4, 8 veya 12 hafta önceki halinle karşılaştırma." },
+      appMenu: { title: "Düzenli menü", text: "Her şey açılır gruplarda, her öğeyi bir “?” açıklar ve öğelerin ile grupların sırasını kendin belirlersin." },
       photos: { title: "İlerleme fotoğrafları ve raporlar", text: "Poz yardımıyla çek – son fotoğrafın kameranın üzerinde şablon olarak durur –, gizli sakla, karşılaştır ve raporda özetle." },
       mealPhotos: { title: "Öğün fotoğrafları", text: "Tabağını doğrudan beslenme günlüğünde fotoğrafla. Gizli saklanır, konum bilgisi olmadan." },
       shopping: { title: "Alışveriş listesi ve meal prep", text: "Beslenme planından ya da günlüğünden alışveriş listen: reyonlara göre sıralı, 3 ile 14 gün için, markette işaretle, internet olmadan da. Kap başına meal prep miktarlarıyla." },

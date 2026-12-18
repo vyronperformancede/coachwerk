@@ -22,6 +22,8 @@ import { loadOwnCycleSync } from "@/server/cycle-sync";
 import { CyclePhaseCard } from "@/components/cycle/phase-card";
 import { loadRecoveryState } from "@/server/recovery";
 import { RecoveryCard } from "@/components/recovery/recovery-card";
+import { comebackState } from "@/lib/workout/modes";
+import { StartOptions } from "./start-options";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -31,7 +33,7 @@ export default async function ClientTrainingPage() {
   const supabase = await createClient();
   const today = isoDateInTz(new Date());
 
-  const [today_, { data: open }, { data: recent }, cycle, recovery] = await Promise.all([
+  const [today_, { data: open }, { data: recent }, cycle, recovery, { data: finished }] = await Promise.all([
     loadTodayPlan(clientId, today),
     supabase.from("workout_sessions").select("id, title, started_at").eq("client_id", clientId).in("status", ["in_progress", "paused"])
       .order("started_at", { ascending: false }).limit(1).maybeSingle(),
@@ -39,7 +41,11 @@ export default async function ClientTrainingPage() {
       .order("finished_at", { ascending: false }).limit(3),
     loadOwnCycleSync(clientId, membership.organizationId, today),
     loadRecoveryState(clientId, today, { withFeel: true }),
+    supabase.from("workout_sessions").select("finished_at").eq("client_id", clientId).eq("status", "completed")
+      .not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(20),
   ]);
+  // Comeback-Plan nach mind. 14 Tagen Pause (N5)
+  const comeback = comebackState((finished ?? []).map((f) => f.finished_at!));
   // Zyklusbasiertes Training: nur mit eingeschalteter Anpassung und Einwilligung
   const cycleSync = cycle?.settings.adapt_training ? cycle : null;
   const lighterPct = cycleSync?.advice.lighterPct ?? 0;
@@ -154,6 +160,18 @@ export default async function ClientTrainingPage() {
                 <Play className="size-5" aria-hidden />{t("workout.start")}
               </ButtonLink>
               )}
+              {comeback && !rec && (
+                <div className="space-y-2 rounded-lg border border-gold/40 bg-gold/5 p-3" data-testid="comeback-plan">
+                  <p className="text-sm font-medium text-gold">{t("smart.training.comeback.title")}</p>
+                  <p className="text-sm text-fg-2">{t("smart.training.comeback.lead", { days: comeback.pauseDays })}</p>
+                  <p className="text-sm font-medium">{t("smart.training.comeback.step", { n: comeback.done + 1, total: comeback.total, pct: comeback.pct })}</p>
+                  <p className="text-xs text-fg-3">{t("smart.training.comeback.steps")}</p>
+                  <Link href={`/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}&comeback=1`} className={buttonClasses("primary", "md", "w-full")} data-testid="start-comeback">
+                    <Play className="size-4" aria-hidden />{t("smart.training.comeback.start")}
+                  </Link>
+                </div>
+              )}
+              <StartOptions base={`/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}`} />
               {!rec && lighterPct > 0 && (
                 <div className="space-y-1" data-testid="cycle-lighter">
                   <ButtonLink href={`/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}&leichter=${lighterPct}`} variant="secondary" className="w-full">

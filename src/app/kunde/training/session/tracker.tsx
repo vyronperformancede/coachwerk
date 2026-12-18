@@ -29,6 +29,9 @@ import { ToolDialog } from "@/components/training/tool-dialog";
 import { exerciseInfoAction, exerciseSwapSuggestionsAction, searchExercisesForClientAction } from "../actions";
 import { ExerciseInfoDialog } from "@/components/training/exercise-info-dialog";
 import { syncSession } from "../sync";
+import { GHOST_WEEKS, ghostScore, type GhostWeeks } from "@/lib/workout/modes";
+
+const GHOST_KEY = "cw-ghost-weeks";
 
 export type PreviousPerformance = Record<string, { session: string; sets: { set_index: number; weight_kg: number | null; reps: number | null; duration_seconds: number | null; distance_m: number | null }[] }>;
 
@@ -41,13 +44,15 @@ const emptySet = (prev?: TrackerSet): TrackerSet => ({
   duration_seconds: prev?.duration_seconds ?? null, distance_m: prev?.distance_m ?? null, completed: false, completed_at: null,
 });
 
-export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos, notice }: {
+export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos, notice, ghosts = {} }: {
   sessionId: string | null;
   /** Hinweis oben (z. B. „Gewichte um 10 % reduziert“), wird nicht mit dem Training gespeichert */
   notice?: string;
   serverState: TrackerState | null;
   template: Omit<TrackerState, "id" | "started_at" | "updatedAt"> | null;
   previous: PreviousPerformance;
+  /** „Gegen mein früheres Ich“: letzte Leistung vor 4/8/12 Wochen je Übung */
+  ghosts?: Partial<Record<GhostWeeks, PreviousPerformance>>;
   records: KnownRecords;
   /** Technik-Videos je Übung (eigenes Video der Organisation oder hinterlegter Link) */
   videos: Record<string, SwapVideo>;
@@ -68,6 +73,19 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   const [removeKey, setRemoveKey] = useState<string | null>(null);
   const [videos, setVideos] = useState<Record<string, SwapVideo>>(initialVideos);
   const [videoOpen, setVideoOpen] = useState<string | null>(null);
+  const [ghostWeeks, setGhostWeeks] = useState<GhostWeeks | null>(null);
+  useEffect(() => {
+    // Auswahl bleibt auf dem Gerät (die URL wird nach dem Start ersetzt)
+    const v = Number(window.localStorage.getItem(GHOST_KEY));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- einmalig aus localStorage lesen
+    if ((GHOST_WEEKS as readonly number[]).includes(v)) setGhostWeeks(v as GhostWeeks);
+  }, []);
+  const pickGhost = (w: GhostWeeks | null) => {
+    setGhostWeeks(w);
+    if (w) window.localStorage.setItem(GHOST_KEY, String(w));
+    else window.localStorage.removeItem(GHOST_KEY);
+  };
+  const compareTo: PreviousPerformance = ghostWeeks ? (ghosts[ghostWeeks] ?? {}) : previous;
   const [swapKey, setSwapKey] = useState<string | null>(null);
   const [infoKey, setInfoKey] = useState<string | null>(null);
   const [tool, setTool] = useState<"timer" | { plates: string } | null>(null);
@@ -362,6 +380,9 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
 
       {notStarted && <Alert tone="info" className="mb-4" data-testid="tracker-not-started">{t("workout.clockHint")}</Alert>}
       {notice && !sessionId && <Alert tone="info" className="mb-4" data-testid="tracker-notice">{notice}</Alert>}
+      {state.status !== "completed" && (Object.keys(ghosts).length > 0) && (
+        <GhostBar weeks={ghostWeeks} onPick={pickGhost} exercises={state.exercises} ghost={ghostWeeks ? (ghosts[ghostWeeks] ?? {}) : null} />
+      )}
       {paused && <Alert tone="info" className="mb-4">{t("workout.pause")} – <button type="button" className="underline" onClick={() => mutate((s) => ({ ...s, status: "in_progress", paused_seconds: s.paused_seconds + Math.floor((Date.now() - Date.parse(s.paused_at ?? new Date().toISOString())) / 1000), paused_at: null }), { immediate: true })}>{t("workout.resume")}</button></Alert>}
 
       {confirm && (
@@ -410,7 +431,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
 
       <ol className="space-y-4">
         {state.exercises.map((ex, exIndex) => {
-          const prev = ex.exercise_id ? previous[ex.exercise_id] : undefined;
+          const prev = ex.exercise_id ? compareTo[ex.exercise_id] : undefined;
           const showWeight = ex.measure === "reps_weight";
           const showReps = ex.measure.includes("reps");
           const showTime = ex.measure.includes("time");
@@ -514,7 +535,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                     <div className="mt-3 grid grid-cols-[2.5rem_1fr_repeat(var(--cols),minmax(0,5rem))_3rem] items-center gap-2 text-[11px] uppercase tracking-wide text-fg-3"
                       style={{ "--cols": [showWeight, showReps, showTime, showDist].filter(Boolean).length } as React.CSSProperties}>
                       <span>{t("workout.set")}</span>
-                      <span>{t("workout.previous")}</span>
+                      <span className={cn(ghostWeeks && "text-gold")}>{ghostWeeks ? t("smart.training.ghost.column", { n: ghostWeeks }) : t("workout.previous")}</span>
                       {showWeight && <span>{t("workout.weight")}</span>}
                       {showReps && <span>{t("workout.reps")}</span>}
                       {showTime && <span>{t("workout.time")}</span>}
@@ -707,5 +728,45 @@ function NumInput({ label, value, onChange, decimal = false }: { label: string; 
         onChange(v);
       }}
     />
+  );
+}
+
+/** N3: Vergleich mit dem eigenen Stand vor 4, 8 oder 12 Wochen (Geist-Modus) */
+function GhostBar({ weeks, onPick, exercises, ghost }: {
+  weeks: GhostWeeks | null; onPick: (w: GhostWeeks | null) => void; exercises: TrackerExercise[]; ghost: PreviousPerformance | null;
+}) {
+  const { t, locale } = useT();
+  const score = ghost ? ghostScore(exercises, ghost) : null;
+  const hasGhost = !!ghost && exercises.some((e) => e.exercise_id && ghost[e.exercise_id]);
+  const compared = score ? score.ahead + score.even + score.behind : 0;
+  const nf = new Intl.NumberFormat(locale === "en" ? "en-GB" : locale === "tr" ? "tr-TR" : "de-DE");
+  return (
+    <Card className="mb-4 space-y-2 p-3" data-testid="ghost-bar">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-medium">{t("smart.training.ghost.title")}</p>
+        <div className="flex gap-1" role="group" aria-label={t("smart.training.ghost.title")}>
+          {[null, ...GHOST_WEEKS].map((w) => (
+            <button key={w ?? 0} type="button" aria-pressed={weeks === w} data-testid={`ghost-${w ?? "off"}`} onClick={() => onPick(w)}
+              className={cn("min-h-9 rounded-full border px-3 text-xs", weeks === w ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-2 hover:border-gold")}>
+              {w ? t("smart.training.ghost.weeks", { n: w }) : t("smart.training.ghost.off")}
+            </button>
+          ))}
+        </div>
+      </div>
+      {weeks && (!hasGhost ? <p className="text-xs text-fg-3">{t("smart.training.ghost.empty")}</p>
+        : !compared ? <p className="text-xs text-fg-3">{t("smart.training.ghost.hint", { n: weeks })}</p>
+        : score && (
+          <div className="space-y-1" data-testid="ghost-score">
+            <div className="flex flex-wrap gap-2 text-xs">
+              <span className="rounded-full bg-success/15 px-2 py-0.5 text-success">{t("smart.training.ghost.ahead", { n: score.ahead })}</span>
+              <span className="rounded-full bg-surface-2 px-2 py-0.5 text-fg-2">{t("smart.training.ghost.even", { n: score.even })}</span>
+              <span className="rounded-full bg-warning/15 px-2 py-0.5 text-warning">{t("smart.training.ghost.behind", { n: score.behind })}</span>
+            </div>
+            {(score.myVolume > 0 || score.ghostVolume > 0) && (
+              <p className="text-xs text-fg-3 tabular-nums">{t("smart.training.ghost.volume", { me: nf.format(score.myVolume), then: nf.format(score.ghostVolume) })}</p>
+            )}
+          </div>
+        ))}
+    </Card>
   );
 }

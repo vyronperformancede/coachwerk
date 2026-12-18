@@ -48,6 +48,7 @@ export const helpArticles = [
   { slug: "ki-formcheck", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/formcheck", "click:[data-testid=form-check-start]", 9000), appPaths: ["/kunde/training/formcheck"] },
   { slug: "zirkeltraining", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training", "[data-testid=circuit-presets]") },
   { slug: "eigene-zirkel", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training", "[data-testid=own-circuits]"), appPaths: ["/kunde/training/zirkel/neu", "/kunde/training/zirkel/[id]"] },
+  { slug: "trainings-modi", area: "selbst-tracker", group: "self-training", shot: mobile("client", "/kunde/training", "click:[data-testid=start-options] summary") },
   { slug: "erholungsampel", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/erholung", "[data-testid=recovery-card]"), appPaths: ["/kunde/erholung"] },
   { slug: "erholung-apple-health", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/erholung", "click:[data-testid=recovery-token-form] button") },
   { slug: "zyklusbasiertes-training", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/zyklus", "[data-testid=cycle-phase-card]"), appPaths: ["/kunde/zyklus"] },
