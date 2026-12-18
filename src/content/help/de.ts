@@ -225,6 +225,66 @@ export const helpDe: HelpTexts = {
         "Dein Coach kann deine Einstellungen sehen, aber nicht ändern.",
       ],
     },
+    "training-ohne-netz": {
+      title: "Training ohne Netz",
+      summary: "Kein Empfang im Studio? Speichere deine Trainingswoche auf dem Handy. Du trainierst dann ganz normal, und die Sätze werden übertragen, sobald du wieder online bist.",
+      steps: [
+        "Öffne Training, solange du Empfang hast, und tippe unten bei „Training ohne Netz“ auf „Woche aufs Handy laden“.",
+        "Die App speichert alle Trainingstage dieser Planwoche, deine letzten Leistungen und Rekorde auf dem Handy.",
+        "Im Studio ohne Netz öffnest du die App wie gewohnt. Unter Training erscheint deine gespeicherte Woche, tippe beim Tag auf „Starten“.",
+        "Hake deine Sätze ab wie immer. Alles bleibt auf dem Handy gespeichert.",
+        "Sobald du wieder online bist, wird das Training automatisch übertragen. Dein Coach sieht es dann wie gewohnt.",
+      ],
+      tips: [
+        "Lade die Woche neu, wenn dein Plan sich geändert hat oder eine neue Woche beginnt.",
+        "Die Daten liegen nur auf diesem Handy und werden beim Abmelden gelöscht.",
+        "Videos und Übungstausch brauchen Internet. Alles andere geht offline.",
+      ],
+    },
+    "deload-woche": {
+      title: "Deload-Vorschlag: die leichtere Woche",
+      summary: "Die App erkennt, wann dir eine Entlastungswoche guttut, und erklärt warum. Mit einem Tipp trainierst du 7 Tage leichter.",
+      steps: [
+        "Wenn du mindestens 4 Wochen am Stück trainiert hast und mehrere Zeichen auf Erschöpfung deuten, erscheint unter Training die Karte „Zeit für eine leichtere Woche?“.",
+        "Die Karte zeigt die Gründe, zum Beispiel sehr anstrengende Trainings, stark gestiegenes Volumen oder rote Tage bei der Erholungsampel.",
+        "Tippe auf „Leichtere Woche starten“. 7 Tage lang starten deine Plantage 10 % leichter und mit einem Arbeitssatz weniger je Übung.",
+        "Willst du an einem Tag doch normal trainieren, tippe auf „Heute trotzdem normal trainieren“.",
+        "Mit „Vorzeitig beenden“ hörst du früher auf. Mit „Nicht jetzt“ ist der Vorschlag 14 Tage still.",
+      ],
+      tips: [
+        "Die Anstrengung (RPE) gibst du am Ende jedes Trainings an. Je öfter du sie einträgst, desto besser passt der Vorschlag.",
+        "Dein Coach sieht, wann du eine Entlastungswoche machst.",
+      ],
+    },
+    "trainingszeiten-kalender": {
+      title: "Trainingszeiten im eigenen Kalender",
+      summary: "Lege fest, an welchen Tagen und um wie viel Uhr du trainierst. Die Zeiten erscheinen über das Kalender-Abo in Google, Outlook oder Apple Kalender.",
+      steps: [
+        "Öffne Training und tippe auf „Trainingszeiten“.",
+        "Wähle deine Trainingstage. Hast du einen Plan, sind seine Trainingstage schon vorgeschlagen.",
+        "Stelle Uhrzeit und Dauer ein und tippe auf „Speichern“.",
+        "Hast du noch kein Kalender-Abo, tippe unten auf „Link erzeugen“ und füge den Link einmal in deiner Kalender-App hinzu.",
+        "Ab dann stehen deine Trainings für die nächsten 8 Wochen im Kalender und aktualisieren sich von selbst.",
+      ],
+      tips: [
+        "Im Kalender stehen nur Zeit, Dauer und der Name deines Plans.",
+        "Termine mit deinem Coach erscheinen im selben Abo.",
+        "Mit „Im Kalender-Abo anzeigen“ blendest du die Trainingszeiten aus, ohne sie zu löschen.",
+      ],
+    },
+    "serien-joker": {
+      title: "Serien-Joker",
+      summary: "Einen Tag verpasst? Mit einem Joker reißt deine Gewohnheits-Serie nicht. Du hast 2 Joker pro Monat.",
+      steps: [
+        "Öffne „Gewohnheiten“. Hast du bei einer Gewohnheit mit Serie in den letzten 3 Tagen einen Tag verpasst, erscheint „Joker für … einsetzen“.",
+        "Tippe darauf. Der verpasste Tag zählt dann für die Serie mit.",
+        "Darunter siehst du, wie viele Joker du in diesem Monat noch hast.",
+      ],
+      tips: [
+        "Joker gibt es nur für Gewohnheiten, bei denen dein Coach die Serie eingeschaltet hat, oder für deine eigenen mit Serie.",
+        "Am Monatsanfang hast du wieder 2 Joker.",
+      ],
+    },
     "gym-karte": {
       title: "Gym-Karte: dein Plan zum Drucken oder als Sperrbildschirm",
       summary: "Die Gym-Karte zeigt einen Trainingstag kompakt mit Sätzen, Wiederholungen und Pausen. Du kannst sie ausdrucken oder als Bild für den Sperrbildschirm speichern.",

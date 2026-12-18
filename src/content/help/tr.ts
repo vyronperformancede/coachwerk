@@ -221,6 +221,66 @@ export const helpTr: HelpTexts = {
         "Koçun ayarlarını görebilir ama değiştiremez.",
       ],
     },
+    "training-ohne-netz": {
+      title: "İnternetsiz antrenman",
+      summary: "Spor salonunda çekmiyor mu? Antrenman haftanı telefona kaydet. Her zamanki gibi antrenman yaparsın, setlerin tekrar çevrimiçi olunca aktarılır.",
+      steps: [
+        "Çekim varken Antrenman'ı aç ve “İnternetsiz antrenman” altında “Haftayı telefona kaydet”e dokun.",
+        "Uygulama bu plan haftasının tüm antrenman günlerini, son performanslarını ve rekorlarını telefona kaydeder.",
+        "Salonda internet yokken uygulamayı her zamanki gibi aç. Antrenman altında kayıtlı haftan görünür, günün yanındaki “Başlat”a dokun.",
+        "Setlerini her zamanki gibi işaretle. Her şey telefonda kayıtlı kalır.",
+        "Tekrar çevrimiçi olduğunda antrenman otomatik aktarılır. Koçun onu her zamanki gibi görür.",
+      ],
+      tips: [
+        "Planın değiştiğinde veya yeni hafta başladığında haftayı yeniden yükle.",
+        "Veriler yalnızca bu telefondadır ve çıkış yaptığında silinir.",
+        "Videolar ve egzersiz değiştirme internet ister. Geri kalan her şey çevrimdışı çalışır.",
+      ],
+    },
+    "deload-woche": {
+      title: "Deload önerisi: daha hafif hafta",
+      summary: "Uygulama, bir hafifletme haftasının sana ne zaman iyi geleceğini anlar ve nedenini açıklar. Tek dokunuşla 7 gün daha hafif antrenman yaparsın.",
+      steps: [
+        "En az 4 hafta aralıksız antrenman yaptıysan ve birkaç işaret yorgunluğa işaret ediyorsa, Antrenman altında “Daha hafif bir hafta zamanı mı?” kartı görünür.",
+        "Kart nedenleri gösterir, örneğin çok zor antrenmanlar, hacimde büyük artış veya toparlanma ışığında kırmızı günler.",
+        "“Hafif haftayı başlat”a dokun. 7 gün boyunca plan günlerin %10 daha hafif ve her egzersizde bir çalışma seti eksik başlar.",
+        "Bir gün yine de normal antrenman yapmak istersen “Bugün yine de normal antrenman yap”a dokun.",
+        "“Erken bitir” ile daha önce bitirirsin. “Şimdi değil” öneriyi 14 gün susturur.",
+      ],
+      tips: [
+        "Zorlanmayı (RPE) her antrenmanın sonunda girersin. Ne kadar sık girersen öneri o kadar iyi olur.",
+        "Koçun hafifletme haftası yaptığını görür.",
+      ],
+    },
+    "trainingszeiten-kalender": {
+      title: "Kendi takviminde antrenman saatleri",
+      summary: "Hangi günler ve saat kaçta antrenman yaptığını belirle. Saatler takvim aboneliğiyle Google, Outlook veya Apple Takvim'de görünür.",
+      steps: [
+        "Antrenman'ı aç ve “Antrenman saatleri”ne dokun.",
+        "Antrenman günlerini seç. Bir planın varsa, günleri zaten önerilir.",
+        "Saati ve süreyi ayarla, “Kaydet”e dokun.",
+        "Henüz takvim aboneliğin yoksa aşağıda “Bağlantı oluştur”a dokun ve bağlantıyı takvim uygulamana bir kez ekle.",
+        "Bundan sonra önümüzdeki 8 haftanın antrenmanları takviminde olur ve kendiliğinden güncellenir.",
+      ],
+      tips: [
+        "Takvimde yalnızca saat, süre ve planının adı görünür.",
+        "Koçunla randevular da aynı abonelikte görünür.",
+        "“Takvim aboneliğinde göster” ile saatleri silmeden gizlersin.",
+      ],
+    },
+    "serien-joker": {
+      title: "Seri jokeri",
+      summary: "Bir günü mü kaçırdın? Jokerle alışkanlık serin bozulmaz. Ayda 2 jokerin var.",
+      steps: [
+        "“Alışkanlıklar”ı aç. Serisi olan bir alışkanlıkta son 3 günde bir günü kaçırdıysan “… için joker kullan” görünür.",
+        "Dokun. Kaçırılan gün seriye sayılır.",
+        "Altında bu ay kaç jokerin kaldığını görürsün.",
+      ],
+      tips: [
+        "Joker yalnızca koçunun seriyi açtığı alışkanlıklarda veya serili kendi alışkanlıklarında çalışır.",
+        "Her ayın başında yine 2 jokerin olur.",
+      ],
+    },
     "gym-karte": {
       title: "Spor kartı: planın yazdırmak için veya kilit ekranı olarak",
       summary: "Spor kartı bir antrenman gününü setler, tekrarlar ve molalarla kompakt şekilde gösterir. Yazdırabilir veya kilit ekranı görseli olarak kaydedebilirsin.",

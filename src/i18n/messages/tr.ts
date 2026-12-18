@@ -40,6 +40,7 @@ import { trAdminOps } from "./admin-ops/tr";
 import { trAdminGrowth } from "./admin-growth/tr";
 import { trNutriTools } from "./nutri-tools/tr";
 import { trNutriExtra } from "./nutri-extra/tr";
+import { trSTraining } from "./s-training/tr";
 import { trCoachExtra } from "./coach-extra/tr";
 import { trCoachGrowth } from "./coach-growth/tr";
 import { trAccountExtra } from "./account-extra/tr";
@@ -91,6 +92,7 @@ export const tr: Messages = {
   race: trRace,
   nutriTools: trNutriTools,
   nutriExtra: trNutriExtra,
+  sTraining: trSTraining,
   coachExtra: trCoachExtra,
   coachGrowth: trCoachGrowth,
   accountExtra: trAccountExtra,
@@ -3289,6 +3291,8 @@ export const tr: Messages = {
     mobility: "Mobilite rutinleri",
     raceCalc: "Fitness yarışı hesaplayıcı",
     gymCard: "Spor kartı",
+    offlineTraining: "İnternetsiz antrenman",
+    trainingTimes: "Antrenman saatleri",
     machineMemory: "Alet hafızası",
     rewards: "Kendi ödüllerin",
     insights: "İçgörüler",

@@ -40,6 +40,7 @@ import { enAdminOps } from "./admin-ops/en";
 import { enAdminGrowth } from "./admin-growth/en";
 import { enNutriTools } from "./nutri-tools/en";
 import { enNutriExtra } from "./nutri-extra/en";
+import { enSTraining } from "./s-training/en";
 import { enCoachExtra } from "./coach-extra/en";
 import { enCoachGrowth } from "./coach-growth/en";
 import { enAccountExtra } from "./account-extra/en";
@@ -87,6 +88,7 @@ export const en: Messages = {
   race: enRace,
   nutriTools: enNutriTools,
   nutriExtra: enNutriExtra,
+  sTraining: enSTraining,
   coachExtra: enCoachExtra,
   coachGrowth: enCoachGrowth,
   accountExtra: enAccountExtra,
@@ -3285,6 +3287,8 @@ export const en: Messages = {
     mobility: "Mobility routines",
     raceCalc: "Fitness race calculator",
     gymCard: "Gym card",
+    offlineTraining: "Train without signal",
+    trainingTimes: "Training times",
     machineMemory: "Machine memory",
     rewards: "Own rewards",
     insights: "Insights",

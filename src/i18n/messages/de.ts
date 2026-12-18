@@ -42,6 +42,7 @@ import { deAdminOps } from "./admin-ops/de";
 import { deAdminGrowth } from "./admin-growth/de";
 import { deNutriTools } from "./nutri-tools/de";
 import { deNutriExtra } from "./nutri-extra/de";
+import { deSTraining } from "./s-training/de";
 import { deCoachExtra } from "./coach-extra/de";
 import { deCoachGrowth } from "./coach-growth/de";
 import { deAccountExtra } from "./account-extra/de";
@@ -89,6 +90,7 @@ export const de = {
   race: deRace,
   nutriTools: deNutriTools,
   nutriExtra: deNutriExtra,
+  sTraining: deSTraining,
   coachExtra: deCoachExtra,
   coachGrowth: deCoachGrowth,
   accountExtra: deAccountExtra,
@@ -3743,6 +3745,8 @@ export const de = {
     mobility: "Mobility-Routinen",
     raceCalc: "Fitness-Rennen-Rechner",
     gymCard: "Gym-Karte",
+    offlineTraining: "Training ohne Netz",
+    trainingTimes: "Trainingszeiten",
     machineMemory: "Geräte-Gedächtnis",
     rewards: "Eigene Belohnungen",
     insights: "Einblicke",

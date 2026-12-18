@@ -1,7 +1,8 @@
 /**
  * Service Worker (als Route, damit die Build-Version eingebettet wird → automatische Updates nach jedem Deployment).
- * Zwischengespeichert werden nur unveränderliche Build-Dateien, Icons und die Offline-Seite –
- * niemals HTML-Seiten, API-Antworten oder Dateien mit Nutzerdaten.
+ * Zwischengespeichert werden nur unveränderliche Build-Dateien, Icons, die Offline-Seite und – auf Wunsch
+ * („Woche aufs Handy laden“) – die Seite „Training ohne Netz“, deren HTML keine Nutzerdaten enthält
+ * (der Plan liegt in IndexedDB). Niemals andere HTML-Seiten, API-Antworten oder Dateien mit Nutzerdaten.
  */
 export const dynamic = "force-static";
 
@@ -11,6 +12,7 @@ const source = `
 const VERSION = ${JSON.stringify(VERSION)};
 const CACHE = "cw-static-ai1-" + VERSION;
 const OFFLINE_URL = "/offline";
+const TRAINER_URL = "/offline/training";
 const PRECACHE = [OFFLINE_URL, "/branding/icons/app-icon-192.png", "/branding/header-700.webp"];
 
 self.addEventListener("install", (event) => {
@@ -19,13 +21,42 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) if (key !== CACHE) await caches.delete(key);
+    // Nach einem Update: war „Training ohne Netz“ vorbereitet, mit den neuen Build-Dateien neu speichern
+    let hadTrainer = false;
+    for (const key of await caches.keys()) {
+      if (key === CACHE) continue;
+      if (await (await caches.open(key)).match(TRAINER_URL)) hadTrainer = true;
+      await caches.delete(key);
+    }
+    if (hadTrainer) await cacheTrainer().catch(() => false);
     await self.clients.claim();
   })());
 });
 
+async function cacheTrainer() {
+  const cache = await caches.open(CACHE);
+  const res = await fetch(TRAINER_URL, { credentials: "same-origin", cache: "no-store" });
+  if (!res.ok) return false;
+  const html = await res.clone().text();
+  const assets = new Set();
+  const re = new RegExp('(?:src|href)="(/_next/static/[^"]+)"', "g");
+  for (const m of html.matchAll(re)) assets.add(m[1].split("&amp;").join("&"));
+  await Promise.all([...assets].map(async (u) => {
+    if (await cache.match(u)) return;
+    const r = await fetch(u);
+    if (r.ok) await cache.put(u, r);
+  }));
+  await cache.put(TRAINER_URL, res);
+  return true;
+}
+
 self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
+  if (event.data && event.data.type === "CACHE_OFFLINE_TRAINER") {
+    const port = event.ports && event.ports[0];
+    event.waitUntil(cacheTrainer().catch(() => false).then((ok) => { if (port) port.postMessage(ok); }));
+    return;
+  }
   if (event.data === "VERSION" && event.source) event.source.postMessage({ type: "VERSION", version: VERSION });
 });
 
@@ -45,7 +76,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (req.mode === "navigate") {
-    event.respondWith(fetch(req).catch(async () => (await caches.match(OFFLINE_URL)) || Response.error()));
+    // Ohne Netz: Training-Seiten → gespeicherte „Training ohne Netz“-Seite (falls vorbereitet), sonst Offline-Hinweis
+    const trainer = url.pathname === TRAINER_URL || url.pathname.startsWith("/kunde/training");
+    event.respondWith(fetch(req).catch(async () =>
+      (trainer && (await caches.match(TRAINER_URL, { ignoreSearch: true }))) || (await caches.match(OFFLINE_URL)) || Response.error()));
   }
 });
 

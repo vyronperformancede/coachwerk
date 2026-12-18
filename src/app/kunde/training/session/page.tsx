@@ -19,6 +19,8 @@ import { LIGHTER_STEPS } from "@/lib/recovery/score";
 import { planDayExercises, type PlannedRow } from "@/lib/workout/day-template";
 import { limitHits, soreMuscles, type SorenessLevels } from "@/lib/compass/training";
 import { isoDateInTz } from "@/server/training";
+import { activeDeload } from "@/server/s-training";
+import { DELOAD_DROP_SETS, DELOAD_WEIGHT_CUT } from "@/lib/workout/deload";
 import { comebackState, GHOST_WEEKS, parseTravelEquipment, pickTravelSwap, shortWorkout, type GhostWeeks } from "@/lib/workout/modes";
 
 export const generateMetadata = () => pageMetadata("training");
@@ -40,7 +42,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   const ownId = !dayId.success && !sessionId.success && !preset ? uuid.safeParse(sp.own) : null;
   // „Leichter starten“ (Zyklus oder Erholungsampel): nur feste Stufen, nur beim Start eines Plantags
   const lighter = dayId.success ? (LIGHTER_STEPS.find((p) => sp.leichter === String(p)) ?? 0) : 0;
-  const dropSets = lighter && sp.weniger === "1" ? 1 : 0;
+  const dropSetsChosen = lighter && sp.weniger === "1" ? 1 : 0;
   const byRecovery = lighter > 0 && sp.grund === "erholung";
   // Trainings-Modi (nur beim Start eines Plantags): 15 Minuten, Comeback nach Pause, Reise-Modus
   const short = dayId.success && sp.kurz === "1";
@@ -51,7 +53,10 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       .not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(20);
     comeback = comebackState((done ?? []).map((d) => d.finished_at!));
   }
-  const weightCut = lighter || comeback?.pct || 0;
+  // Entlastungswoche (Deload): Plantage starten automatisch leichter, wenn nichts anderes gewählt ist
+  const deload = dayId.success && !lighter && !comeback && sp.normal !== "1" ? await activeDeload(clientId, isoDateInTz(new Date())) : false;
+  const weightCut = lighter || comeback?.pct || (deload ? DELOAD_WEIGHT_CUT : 0);
+  const dropSets = dropSetsChosen || (deload ? DELOAD_DROP_SETS : 0);
   const notices: string[] = [];
 
   let serverState: TrackerState | null = null;
@@ -116,6 +121,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
     if (!day) notFound();
     const circuits = parseCircuits(day.circuits);
     const exercises = planDayExercises((day.workout_exercises ?? []) as PlannedRow[], circuits, { t, locale, weightCut, dropSets });
+    if (deload) notices.push(t("sTraining.deload.trackerNotice", { pct: DELOAD_WEIGHT_CUT }));
     let dayExercises = exercises;
     let dayCircuits = toTracker(circuits);
     if (travel) {
