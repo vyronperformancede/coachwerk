@@ -1132,6 +1132,51 @@ export const helpEn: HelpTexts = {
         "For urgent things use the chat instead.",
       ],
     },
+    "check-in-schnellmodus": {
+      title: "Check-ins in quick mode",
+      summary: "Review all open check-ins one after another, almost entirely by keyboard.",
+      steps: [
+        "Open “Check-ins” and tap “Quick mode” at the top.",
+        "Your client's answers are on the left, your reply on the right. At the top you see which check-in you are on.",
+        "Keys 1 to 9 insert a snippet. Your client's first name is filled in automatically.",
+        "Ctrl + Enter sends your reply, completes the check-in and jumps to the next one. R only marks it as seen.",
+        "J and K or the arrow keys move, E jumps into the text field, F sets a follow-up, O opens the full check-in, P the client file. ? shows all shortcuts.",
+      ],
+      tips: [
+        "Edit your snippets under “Edit snippets”. They are stored on this device.",
+        "Quick mode also works on your phone, with taps instead of keys.",
+      ],
+    },
+    "kunden-vergleich": {
+      title: "Compare clients",
+      summary: "Up to 4 clients side by side: training, nutrition, check-ins, mood, weight and churn risk.",
+      steps: [
+        "Open “Clients” and tap “Compare”. Or tick 2 to 4 clients in the list and tap “Compare selected”.",
+        "Pick up to 4 clients at the top and tap “Compare”.",
+        "The table shows weeks in coaching, workouts and nutrition days of the last 14 days, submitted check-ins of the last 28 days, mood, weight change over 12 weeks and churn risk.",
+        "The best value in each row is marked gold, a high churn risk red.",
+        "Click a name to open the client file.",
+      ],
+      tips: [
+        "Only active clients appear in the comparison.",
+        "On your phone each metric is shown as its own card.",
+      ],
+    },
+    "tipp-karten": {
+      title: "Tip cards for Instagram",
+      summary: "Fitness tips, myths, lists and quotes as a ready image in your branding.",
+      steps: [
+        "Open “Content & community” and then “Tip cards”.",
+        "Pick a starter idea or write your own: tip, myth vs. fact, list or quote.",
+        "Choose the format, post (4:5) or story (9:16), and the language of the card.",
+        "The preview instantly shows your logo, your accent color and the link to your website.",
+        "Tap “Download image” and post it on Instagram.",
+      ],
+      tips: [
+        "Set your logo and color under Website or Branding.",
+        "Cards are not saved. Download them before you leave the page.",
+      ],
+    },
     "heute-liste": {
       title: "Today list",
       summary: "Everything due today in one list with estimated time.",

@@ -1136,6 +1136,51 @@ export const helpDe: HelpTexts = {
         "Für dringende Dinge nutze lieber den Chat.",
       ],
     },
+    "check-in-schnellmodus": {
+      title: "Check-ins im Schnellmodus",
+      summary: "Alle offenen Check-ins nacheinander prüfen, fast nur mit der Tastatur.",
+      steps: [
+        "Öffne „Check-ins“ und tippe oben auf „Schnellmodus“.",
+        "Links stehen die Antworten deines Kunden, rechts deine Antwort. Oben siehst du, beim wievielten Check-in du bist.",
+        "Mit den Tasten 1 bis 9 fügst du einen Textbaustein ein. Der Vorname deines Kunden wird automatisch eingesetzt.",
+        "Strg + Enter sendet deine Antwort, schließt den Check-in ab und springt zum nächsten. R markiert nur als gesehen.",
+        "J und K oder die Pfeiltasten blättern, E springt ins Textfeld, F setzt eine Rücksprache, O öffnet den Check-in komplett, P die Kundenakte. ? zeigt alle Kürzel.",
+      ],
+      tips: [
+        "Deine Textbausteine bearbeitest du unter „Bausteine bearbeiten“. Sie bleiben auf diesem Gerät gespeichert.",
+        "Auf dem Handy funktioniert der Schnellmodus auch, dann mit Tippen statt Tasten.",
+      ],
+    },
+    "kunden-vergleich": {
+      title: "Kunden vergleichen",
+      summary: "Bis zu 4 Kunden nebeneinander: Training, Ernährung, Check-ins, Stimmung, Gewicht und Abbruch-Risiko.",
+      steps: [
+        "Öffne „Kunden“ und tippe auf „Vergleichen“. Oder hake in der Liste 2 bis 4 Kunden an und tippe auf „Ausgewählte vergleichen“.",
+        "Wähle oben bis zu 4 Kunden und tippe auf „Vergleichen“.",
+        "Die Tabelle zeigt Wochen im Coaching, Trainings und Ernährungs-Tage der letzten 14 Tage, eingereichte Check-ins der letzten 28 Tage, Stimmung, Gewichtsveränderung über 12 Wochen und das Abbruch-Risiko.",
+        "Der beste Wert jeder Zeile ist golden markiert, ein hohes Abbruch-Risiko rot.",
+        "Ein Klick auf den Namen öffnet die Kundenakte.",
+      ],
+      tips: [
+        "Im Vergleich erscheinen nur aktive Kunden.",
+        "Auf dem Handy siehst du jede Kennzahl als eigene Karte untereinander.",
+      ],
+    },
+    "tipp-karten": {
+      title: "Tipp-Karten für Instagram",
+      summary: "Fitness-Tipps, Mythen, Listen und Zitate als fertiges Bild in deinem Branding.",
+      steps: [
+        "Öffne „Inhalte & Community“ und dann „Tipp-Karten“.",
+        "Wähle eine Idee zum Start oder schreib selbst: Tipp, Mythos gegen Fakt, Liste oder Zitat.",
+        "Wähle das Format: Beitrag (4:5) oder Story (9:16), und die Sprache der Karte.",
+        "Die Vorschau zeigt sofort dein Logo, deine Akzentfarbe und den Link zu deiner Website.",
+        "Tippe auf „Bild herunterladen“ und poste es auf Instagram.",
+      ],
+      tips: [
+        "Logo und Farbe stellst du unter Website bzw. Branding ein.",
+        "Die Karten werden nicht gespeichert. Lade sie herunter, bevor du die Seite verlässt.",
+      ],
+    },
     "heute-liste": {
       title: "Heute-Liste",
       summary: "Alles, was heute ansteht, in einer Liste mit geschätzter Zeit.",

@@ -42,6 +42,7 @@ import { deAdminOps } from "./admin-ops/de";
 import { deAdminGrowth } from "./admin-growth/de";
 import { deNutriTools } from "./nutri-tools/de";
 import { deNutriExtra } from "./nutri-extra/de";
+import { deCoachExtra } from "./coach-extra/de";
 
 export const de = {
   ...deExt,
@@ -86,6 +87,7 @@ export const de = {
   race: deRace,
   nutriTools: deNutriTools,
   nutriExtra: deNutriExtra,
+  coachExtra: deCoachExtra,
     common: {
     pagination: "Seitennavigation",
     save: "Speichern",
@@ -299,6 +301,7 @@ export const de = {
     weeklyReports: "Wochenberichte",
     revenueCockpit: "Umsatz-Cockpit",
     retention: "Kundenbindung",
+    tipCards: "Tipp-Karten",
     coachInsights: "Coach-Einblicke",
     goalContract: "Zielvertrag",
     myQuestions: "Fragen an den Coach",
@@ -3630,6 +3633,7 @@ export const de = {
       goalContract: { title: "Zielvertrag & Ergebnis-Siegel", text: "Zielvereinbarung mit Meilensteinen, die sich aus Messwerten automatisch abhaken, digital von beiden bestätigt. Dazu echte, anonyme Durchschnittsergebnisse als Siegel auf deiner Website." },
       coachDay: { title: "Heute-Liste und Fragen-Kiste", text: "Alles für heute mit geschätzter Zeit, Fragen deiner Kunden als Agenda, Klienten-Gedächtnis und Antwortzeit-Ampel." },
       coachPlans: { title: "Plan-Warnungen und Abschluss-Bericht", text: "Warnungen bei Beschwerden, Plan-Änderungen mit Begründung, Erhaltungsplan, Paketpreis-Rechner und Kalender-Abo." },
+      coachSpeed: { title: "Schnellmodus, Kunden-Vergleich und Tipp-Karten", text: "Check-ins nacheinander per Tastatur mit Textbausteinen abarbeiten, bis zu 4 Kunden nebeneinander vergleichen und Fitness-Tipps als Instagram-Bild in deinem Branding erstellen." },
       forecast: { title: "Ziel-Prognose", text: "„Wenn du so weitermachst, erreichst du dein Ziel am 14. März“: Prognose aus den Messwerten deiner Kunden mit Kurve, Im-Plan-Ampel und Was-wäre-wenn-Regler fürs Wochentempo." },
       socialPost: { title: "Erfolgsgeschichten für Instagram", text: "Mit Einwilligung deines Kunden entsteht aus Vorher/Nachher, Gewichtsverlauf und Bestwerten ein fertiger Beitrag, eine Story oder ein Reel in deinem Branding. Der Kunde bestimmt, was gezeigt wird." },
       aiPlan: { title: "KI-Planentwurf aus der Anamnese", text: "Ein Klick, und die KI entwirft aus Fragebogen, Zielen und Verletzungen einen kompletten Trainings- und Ernährungsplan. Du prüfst, passt an und gibst frei." },
@@ -3710,6 +3714,9 @@ export const de = {
     everyday: "Alltag",
     selfExperiment: "Selbstversuch",
     nutriTools: "Ernährungs-Werkzeuge",
+    checkinQuick: "Check-in-Schnellmodus",
+    clientCompare: "Kundenvergleich",
+    tipCards: "Tipp-Karten",
     productDuel: "Produkt-Duell",
     caffeine: "Koffein-Uhr",
     proteinSplit: "Protein-Verteilung",

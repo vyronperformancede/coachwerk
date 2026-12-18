@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Check-in-Schnellmodus, Kunden-Vergleich, Tipp-Karten (2026-12-18)
+
+### Neu
+- `/app/check-ins/schnell`: Schnellmodus mit Tastaturkürzeln (J/K, R, E, F, O, P, 1–9, Strg+Enter, ?), Textbausteine je Gerät (`cw-quick-replies`), Server Action `quickCheckinAction`
+- `/app/kunden/vergleich`: bis zu 4 Kunden nebeneinander (`src/lib/client-compare.ts`, Daten aus `client_churn_signals` + Gewicht 12 Wochen), Mehrfachauswahl „Ausgewählte vergleichen“ in der Kundenliste, auf dem Handy Karten statt Tabelle
+- `/app/tipp-karten` + `/app/tipp-karten/bild`: Tipp-Karten (Tipp, Mythos/Fakt, Liste, Zitat) als PNG 1080×1350 oder 1080×1920 mit Logo, Akzentfarbe und Website-Link, nichts gespeichert
+- i18n-Namensraum `coachExtra`, Hilfe-Artikel `check-in-schnellmodus`, `kunden-vergleich`, `tipp-karten`, Video `coach-coachSpeed`; keine Migration
+
 ## [Unreleased] – Produkt-Duell, Koffein-Uhr, Protein-Verteilung (2026-12-18)
 
 ### Neu

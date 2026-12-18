@@ -224,3 +224,35 @@ export async function createTaskFromCheckinAction(_prev: ActionState, form: Form
   revalidateCheckin(checkin.id, checkin.client_id);
   return { ok: true, message: "checkins.review.taskCreated" };
 }
+
+// ---------------------------------------------------------------------------
+// Schnellmodus (Runde 3): Feedback senden und Status setzen in einem Schritt
+// ---------------------------------------------------------------------------
+
+const quickSchema = z.object({
+  id: uuid,
+  body: z.string().trim().max(8000),
+  status: z.enum(["reviewed", "completed"]),
+  followup: z.boolean().optional(),
+});
+
+/** Schnellmodus: optional Text-Feedback, dann „gesehen“ oder „abgeschlossen“ (und Nachfassen-Markierung). */
+export async function quickCheckinAction(payload: unknown): Promise<{ ok: true } | { ok: false; error: string }> {
+  const { user } = await requirePermission("checkins.manage");
+  const p = quickSchema.safeParse(payload);
+  if (!p.success) return { ok: false, error: "errors.validation" };
+  const { supabase, checkin } = await loadCheckin(p.data.id);
+  if (!checkin) return { ok: false, error: "errors.forbidden" };
+  if (p.data.body) {
+    const { error } = await supabase.from("checkin_feedback").insert({
+      organization_id: checkin.organization_id, checkin_id: checkin.id, client_id: checkin.client_id, author_id: user.id, kind: "text", body: p.data.body,
+    });
+    if (error) return { ok: false, error: dbError(error.message) };
+  }
+  const patch: { status: "reviewed" | "completed"; needs_followup?: boolean } = { status: p.data.status };
+  if (p.data.followup !== undefined) patch.needs_followup = p.data.followup;
+  const { error } = await supabase.from("checkins").update(patch).eq("id", checkin.id);
+  if (error) return { ok: false, error: dbError(error.message) };
+  revalidateCheckin(checkin.id, checkin.client_id);
+  return { ok: true };
+}
