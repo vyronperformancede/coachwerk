@@ -151,7 +151,7 @@ export function ChatView(props: ChatViewProps) {
   const days = props.messages.map((m) => dayKey(m.createdAt));
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 py-4 sm:px-5" role="log" aria-live="polite" aria-label={t("messages.title")}>
+      <div ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-3 py-4 sm:px-5" role="log" aria-live="polite" aria-label={t("messages.title")}>
         {props.olderHref && (
           <div className="flex justify-center pb-2">
             <Link href={props.olderHref} className="text-sm text-gold hover:underline">{t("messages.olderMessages")}</Link>

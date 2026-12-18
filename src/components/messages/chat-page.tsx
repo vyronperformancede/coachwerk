@@ -6,6 +6,7 @@ import { Avatar } from "@/components/ui/feedback";
 import { loadConversation, loadLinkOptions, loadMessages, loadReadStates, loadSnippets, type LinkOption } from "@/server/messaging";
 import { chatReplyChatState } from "@/server/chat-reply";
 import { ChatView } from "./chat-view";
+import { ChatFrame } from "./chat-frame";
 import { ConversationAdmin, ConversationPersonalControls } from "./conversation-admin";
 
 type Conversation = NonNullable<Awaited<ReturnType<typeof loadConversation>>>;
@@ -28,8 +29,8 @@ export async function ChatPage({ conversation, userId, area, before, tz, canMode
   const Icon = conversation.kind === "announcement" ? Megaphone : Users;
 
   return (
-    <div className="-mx-4 -my-6 flex h-[calc(100dvh-3.5rem)] flex-col sm:-mx-6 lg:-mx-10 lg:-my-8 lg:h-dvh">
-      <header className="flex items-center gap-3 border-b border-line px-3 py-2 sm:px-5">
+    <ChatFrame>
+      <header className="flex shrink-0 items-center gap-3 border-b border-line px-3 py-2 sm:px-5">
         <Link href={base} className="flex size-11 items-center justify-center rounded-lg text-fg-2 hover:bg-surface hover:text-fg">
           <ArrowLeft className="size-5" aria-hidden /><span className="sr-only">{t("messages.back")}</span>
         </Link>
@@ -47,9 +48,9 @@ export async function ChatPage({ conversation, userId, area, before, tz, canMode
         )}
       </header>
 
-      <details className="border-b border-line px-3 sm:px-5">
+      <details className="shrink-0 border-b border-line px-3 sm:px-5">
         <summary className="flex min-h-10 cursor-pointer items-center text-sm text-fg-2 hover:text-fg">{t("messages.group.manage")}</summary>
-        <div className="space-y-4 pb-4">
+        <div className="max-h-[50dvh] space-y-4 overflow-y-auto overscroll-contain pb-4">
           <ConversationPersonalControls conversationId={conversation.id} muted={conversation.muted} me={userId} leaveHref={base}
             canLeave={conversation.kind !== "direct"} />
           {staff && conversation.isAdmin && (
@@ -71,6 +72,6 @@ export async function ChatPage({ conversation, userId, area, before, tz, canMode
         linkOptions={linkOptions} snippets={snippets.map((s) => ({ id: s.id, title: s.title, body: s.body }))} area={area} tz={tz}
         aiReply={aiReply}
       />
-    </div>
+    </ChatFrame>
   );
 }

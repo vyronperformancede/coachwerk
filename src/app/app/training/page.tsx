@@ -49,7 +49,7 @@ export default async function TrainingPage({ searchParams }: PageProps<"/app/tra
         }
       />
 
-      <nav aria-label={t("training.title")} className="mb-4 flex gap-1 overflow-x-auto border-b border-line">
+      <nav aria-label={t("training.title")} className="mb-4 flex flex-wrap gap-x-1 border-b border-line">
         {TABS.map((k) => (
           <Link key={k} href={k === "programs" ? "/app/training" : `/app/training?tab=${k}`} aria-current={tab === k ? "page" : undefined}
             className={cn("min-h-11 whitespace-nowrap border-b-2 px-4 py-3 text-sm", tab === k ? "border-gold text-fg" : "border-transparent text-fg-3 hover:text-fg")}>
