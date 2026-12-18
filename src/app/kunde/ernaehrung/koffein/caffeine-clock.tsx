@@ -45,9 +45,11 @@ export function CaffeineClock({ entries }: { entries: CaffeineEntry[] }) {
   useEffect(() => {
     // Nach dem Laden im Browser: Uhrzeit und Einstellungen (nur auf diesem Gerät gespeichert)
     const tick = () => setNow(Date.now());
+    /* eslint-disable react-hooks/set-state-in-effect -- einmaliges Laden aus localStorage und Uhrzeit nach dem Mounten */
     tick();
     setSettings(loadSettings());
     setTime(hhmm(new Date()));
+    /* eslint-enable react-hooks/set-state-in-effect */
     const id = setInterval(tick, 60_000);
     return () => clearInterval(id);
   }, []);
