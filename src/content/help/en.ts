@@ -209,12 +209,16 @@ export const helpEn: HelpTexts = {
       steps: [
         "Weekly calorie account: below your diary you see your weekly budget (daily goal × 7) and your balance. Every completed day with entries counts: saved calories show in green, too many in orange.",
         "Below that you see how much you can eat on the remaining days so the week adds up. The suggestion stays between 80 and 125% of your daily goal.",
+        "Set up the weekly budget: tap “Set up weekly budget” below the account. Choose the day your week starts, whether savings are spread evenly or mainly on your planned training days, and whether protein stays fixed (then only carbs and fat adjust).",
+        "Extra calories per day: enter 500 for Saturday, for example. The other days save it automatically, and the preview shows your whole week.",
+        "Day or week: at the top of the diary you switch the calculation between day and week. The week view shows weekly goal − eaten = left, the week's macros and how many days are left.",
         "Eyeball training: turn the mode on in the “Eyeball training” card. With your next entry the calories are hidden. Enter your estimate and tap “Reveal” to see how far off you were.",
         "The card shows how many estimates you made, how far off you are on average and, from 20 estimates on, whether you are getting better.",
         "Tracking break: open “Tracking break”, choose from and until (6 weeks at most) and your rule: maintain weight, weigh only or full break. Tap “Plan break”.",
         "During the break your rule shows at the top of the diary. Break days don't count for the weekly account. “End break” takes you straight back to normal.",
       ],
       tips: [
+        "In your daily goals you can switch macros between grams and percent. They are always saved in grams, and the other unit is shown below each field.",
         "Eyeball mode and your estimates are saved on this device.",
         "Your coach sees a planned break with your nutrition goals so they know about it.",
         "If “Hide calories” is on in the settings, there is no weekly account and no eyeball training.",

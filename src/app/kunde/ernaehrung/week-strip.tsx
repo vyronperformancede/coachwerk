@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
 import { cn } from "@/components/ui/cn";
+import { weekdayOf } from "@/lib/nutrition/smart";
 
 const shift = (iso: string, days: number) => {
   const d = new Date(`${iso}T12:00:00Z`);
@@ -10,7 +11,7 @@ const shift = (iso: string, days: number) => {
   return d.toISOString().slice(0, 10);
 };
 
-/** Wochenleiste Mo–So: Tag antippen, Punkt = an diesem Tag wurde etwas eingetragen. Zukünftige Tage lassen sich vorplanen. */
+/** Wochenleiste ab dem gewählten Starttag (Standard Mo–So): Tag antippen, Punkt = an diesem Tag wurde etwas eingetragen. Zukünftige Tage lassen sich vorplanen. */
 export async function WeekStrip({ date, today, weekStart, filled }: { date: string; today: string; weekStart: string; filled: string[] }) {
   const { t, locale } = await getT();
   const names = t("diary2.weekdaysShort").split(",");
@@ -26,12 +27,12 @@ export async function WeekStrip({ date, today, weekStart, filled }: { date: stri
         </span>
       </div>
       <ol className="grid grid-cols-7 gap-1">
-        {days.map((d, i) => {
+        {days.map((d) => {
           const active = d === date;
           const isToday = d === today;
           const inner = (
             <>
-              <span className="text-[11px] text-fg-3">{names[i]}</span>
+              <span className="text-[11px] text-fg-3">{names[weekdayOf(d)]}</span>
               <span className="text-base font-semibold tabular-nums">{Number(d.slice(8))}</span>
               <span className={cn("size-1.5 rounded-full", filled.includes(d) ? "bg-gold" : "bg-transparent")} aria-hidden />
             </>

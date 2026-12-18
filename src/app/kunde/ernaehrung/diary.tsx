@@ -16,7 +16,7 @@ import { DIARY_SLOTS, MEAL_SLOTS, SLOT_WINDOWS, slotForHour, type MealSlot } fro
 import { cn } from "@/components/ui/cn";
 import { intlTag } from "@/i18n/config";
 import { addLogAction, addQuickLogAction, applySavedMealAction, copyDayMealAction, copyPlanMealAction, deleteLogAction, saveMealTemplateAction, setWaterAction, toggleFavoriteAction } from "./actions";
-import { DaySummary, type DayGoals } from "./day-summary";
+import { DaySummary, type DayGoals, type WeekView } from "./day-summary";
 import { AddEntryDialog } from "./add-entry";
 import { MealPhotoButton, MealPhotoDialog, MealPhotoStrip, type MealPhoto } from "./meal-photos";
 
@@ -27,8 +27,8 @@ export interface DiaryLog {
 }
 
 
-export function Diary({ date, today, yesterday, hideCalories, planName, planDay, goals, logs, waterMl, feedback, savedMeals, favoriteIds, yesterdaySlots, photos, canChat }: {
-  date: string; today: string; yesterday: string; hideCalories: boolean; planName: string | null; planDay: EditorDay | null; goals: DayGoals; logs: DiaryLog[]; waterMl: number;
+export function Diary({ date, today, yesterday, hideCalories, planName, planDay, goals, logs, waterMl, feedback, savedMeals, favoriteIds, yesterdaySlots, photos, canChat, week = null }: {
+  date: string; today: string; yesterday: string; hideCalories: boolean; planName: string | null; planDay: EditorDay | null; goals: DayGoals; logs: DiaryLog[]; waterMl: number; week?: WeekView | null;
   feedback: string[]; savedMeals: { id: string; name: string }[]; favoriteIds: string[];
   yesterdaySlots: MealSlot[];
   /** Mahlzeitenfotos des Tages; canChat = Kunde eines Coaches (Kommentare/Antworten möglich) */
@@ -73,7 +73,7 @@ export function Diary({ date, today, yesterday, hideCalories, planName, planDay,
       {error && <Alert tone="warning">{t(error as MessageKey)}</Alert>}
       {notice && <p role="status" className="text-sm text-success">{notice}</p>}
 
-      <DaySummary totals={totals} goals={goals} hideCalories={hideCalories} />
+      <DaySummary totals={totals} goals={goals} hideCalories={hideCalories} week={week} />
       {(planDay || planName) && <p className="px-1 text-xs text-fg-3">{planDay ? t("diary.planToday", { name: planDay.name }) : null}{planName ? ` · ${planName}` : ""}</p>}
 
       {feedback.length > 0 && (
