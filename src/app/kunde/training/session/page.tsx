@@ -15,8 +15,8 @@ import { parseCircuitResults, parseCircuits, type CircuitConfig } from "@/lib/wo
 import { circuitPreset } from "@/content/templates/circuits";
 import { parseOwnExercises } from "@/lib/workout/own-circuit";
 import type { TrackerCircuit } from "@/lib/workout/tracker-model";
-import { lighterWeight } from "@/lib/cycle/phase";
-import { adjustedSets, LIGHTER_STEPS } from "@/lib/recovery/score";
+import { LIGHTER_STEPS } from "@/lib/recovery/score";
+import { planDayExercises, type PlannedRow } from "@/lib/workout/day-template";
 import { limitHits, soreMuscles, type SorenessLevels } from "@/lib/compass/training";
 import { isoDateInTz } from "@/server/training";
 import { comebackState, GHOST_WEEKS, parseTravelEquipment, pickTravelSwap, shortWorkout, type GhostWeeks } from "@/lib/workout/modes";
@@ -115,28 +115,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       .maybeSingle();
     if (!day) notFound();
     const circuits = parseCircuits(day.circuits);
-    const exercises: TrackerExercise[] = [...(day.workout_exercises ?? [])]
-      .sort((a, b) => a.sort_order - b.sort_order)
-      .map((p, i) => {
-        const circuit = p.group_key ? circuits.find((c) => c.key === p.group_key) : undefined;
-        const presc = { ...p, weight_kg: n(p.weight_kg), rpe: n(p.rpe), tempo: p.tempo ?? "" };
-        const mk = (set_type: TrackerExercise["sets"][number]["set_type"]) => ({
-          id: crypto.randomUUID(), set_type, weight_kg: set_type === "warmup" ? null : lighterWeight(presc.weight_kg, weightCut),
-          reps: set_type === "warmup" ? null : (p.reps_max ?? p.reps_min), rpe: null, rir: null,
-          duration_seconds: p.duration_seconds, distance_m: p.distance_m, completed: false, completed_at: null,
-        });
-        return {
-          key: `${i}-${p.id}`, exercise_id: p.exercise_id, name: exerciseName(p.exercises, locale), measure: p.exercises?.measure ?? "reps_weight",
-          slug: p.exercises ? librarySlug(p.exercises) : null,
-          planned_exercise_id: p.id, group_key: p.group_key ?? "", rest_seconds: p.rest_seconds, target: prescription(presc, t), notes: p.notes ?? "",
-          work_seconds: circuit ? p.duration_seconds : null,
-          skipped: false,
-          // Zirkel: ein Satz je Runde (AMRAP: Runden kommen beim Training dazu), keine Aufwärmsätze
-          sets: circuit
-            ? Array.from({ length: circuit.mode === "amrap" ? 1 : circuit.rounds }, () => mk(p.set_type === "warmup" ? "work" : p.set_type))
-            : [...Array.from({ length: p.warmup_sets }, () => mk("warmup")), ...Array.from({ length: adjustedSets(p.sets, dropSets) }, () => mk(p.set_type))],
-        };
-      });
+    const exercises = planDayExercises((day.workout_exercises ?? []) as PlannedRow[], circuits, { t, locale, weightCut, dropSets });
     let dayExercises = exercises;
     let dayCircuits = toTracker(circuits);
     if (travel) {
