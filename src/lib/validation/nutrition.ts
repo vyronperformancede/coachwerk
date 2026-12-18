@@ -1,8 +1,21 @@
 import { z } from "zod";
 
-export const MEAL_SLOTS = ["breakfast", "lunch", "dinner", "snack", "pre_workout", "post_workout", "other"] as const;
+export const MEAL_SLOTS = ["breakfast", "lunch", "dinner", "snack", "snack_2", "snack_3", "pre_workout", "post_workout", "other"] as const;
 export const DAY_KINDS = ["training", "rest", "custom"] as const;
 export type MealSlot = (typeof MEAL_SLOTS)[number];
+
+/** Mahlzeiten im Tagebuch in Tagesreihenfolge (Snack 1 = "snack"). */
+export const DIARY_SLOTS = ["breakfast", "snack", "lunch", "snack_2", "dinner", "snack_3"] as const satisfies readonly MealSlot[];
+
+/** Übliche Zeitfenster je Mahlzeit (Anzeige und Vorauswahl beim Eintragen). Stunden von–bis. */
+export const SLOT_WINDOWS: Partial<Record<MealSlot, [number, number]>> = {
+  breakfast: [0, 9], snack: [9, 11], lunch: [11, 13], snack_2: [13, 16], dinner: [16, 20], snack_3: [20, 24],
+};
+
+/** Mahlzeit, deren Zeitfenster die Stunde enthält (für die Vorauswahl). */
+export function slotForHour(hour: number): MealSlot {
+  return (DIARY_SLOTS.find((s) => { const w = SLOT_WINDOWS[s]!; return hour >= w[0] && hour < w[1]; }) ?? "snack_3");
+}
 
 /** Optionales Zahlenfeld aus Formular: "" → null, Komma erlaubt. */
 const optNum = (max: number) =>

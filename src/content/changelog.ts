@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Ernährungstagebuch neu aufgebaut", items: [
+    "Oben steht jetzt die Tagesrechnung „Ziel − Bisher = Übrig“, darunter die Mahlzeiten in Tagesreihenfolge: Frühstück, Snack 1, Mittagessen, Snack 2, Abendessen und Snack 3, jeweils mit üblicher Uhrzeit.",
+    "Neues goldenes Plus unten rechts: Lebensmittel, Aktivität, Wasser oder Gewicht eintragen. Bei Lebensmitteln wählst du danach die Mahlzeit, die zur Uhrzeit passende ist markiert.",
+    "Kommende Tage lassen sich jetzt antippen, so planst du zum Beispiel morgen schon vor.",
+  ] },
   { date: "2026-12-18", title: "Aufgeräumtes Menü für Kunden und Selbst-Tracker", items: [
     "Das Menü der App ist jetzt in aufklappbare Gruppen sortiert: Mein Coaching, Gesundheit & Alltag, Motivation & Community sowie Konto & Vertrag. Oben bleiben Start, Training, Ernährung, Fortschritt und Nachrichten.",
     "Neben jedem Menüpunkt erklärt ein „?“ kurz, wofür er da ist.",
@@ -252,6 +257,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Food diary rebuilt", items: [
+    "At the top you now see the daily sum “goal − so far = left”, followed by the meals in daily order: breakfast, snack 1, lunch, snack 2, dinner and snack 3, each with its usual time.",
+    "New gold plus at the bottom right: log food, activity, water or weight. For food you then pick the meal; the one matching the time is highlighted.",
+    "Upcoming days can now be tapped, so you can plan tomorrow ahead.",
+  ] },
   { date: "2026-12-18", title: "A tidier menu for clients and self-trackers", items: [
     "The app menu is now sorted into collapsible groups: My coaching, Health & daily life, Motivation & community and Account & contract. Home, Training, Nutrition, Progress and Messages stay at the top.",
     "A “?” next to each menu item briefly explains what it is for.",
@@ -490,6 +500,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Beslenme günlüğü yenilendi", items: [
+    "En üstte artık günlük hesap „hedef − şu ana kadar = kalan“ yer alıyor, altında öğünler gün sırasıyla: kahvaltı, ara öğün 1, öğle yemeği, ara öğün 2, akşam yemeği ve ara öğün 3, her biri olağan saatiyle.",
+    "Sağ altta yeni altın artı: besin, aktivite, su veya kilo gir. Besinde ardından öğünü seçersin, saate uyan öğün işaretlidir.",
+    "Gelecek günlere artık dokunabilirsin, böylece örneğin yarını önceden planlarsın.",
+  ] },
   { date: "2026-12-18", title: "Danışanlar ve kendi takipçiler için düzenli menü", items: [
     "Uygulama menüsü artık açılır gruplara ayrıldı: Koçluğum, Sağlık ve günlük yaşam, Motivasyon ve topluluk ile Hesap ve sözleşme. Ana sayfa, Antrenman, Beslenme, İlerleme ve Mesajlar en üstte kalır.",
     "Her menü öğesinin yanındaki „?“ ne işe yaradığını kısaca açıklar.",

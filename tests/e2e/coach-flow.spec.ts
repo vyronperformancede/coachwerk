@@ -480,10 +480,10 @@ test("Ernährungsplan erstellen, zuweisen und vom Kunden protokollieren", async 
   await expect(breakfast.getByText("320 kcal").first()).toBeVisible();
 
   await page.getByRole("button", { name: "+250 ml" }).click();
-  await expect(page.getByText(/^250 ml/)).toBeVisible();
+  await expect(page.getByTestId("water-row")).toContainText("0,25 L");
 
   // Eintrag über die Suche
-  await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack hinzufügen/ }).click();
+  await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack 1 hinzufügen/ }).click();
   const add = page.getByRole("dialog");
   await add.getByLabel("Lebensmittel suchen …").fill("Testflocken");
   await add.getByRole("button", { name: /^Testflocken synthetisch(?! direkt)/ }).click();
