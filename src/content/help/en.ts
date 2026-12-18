@@ -221,6 +221,66 @@ export const helpEn: HelpTexts = {
         "Your coach can see your settings but cannot change them.",
       ],
     },
+    "training-ohne-netz": {
+      title: "Train without signal",
+      summary: "No reception at the gym? Save your training week on your phone. You train as usual and your sets are sent once you are back online.",
+      steps: [
+        "Open Training while you have signal and tap “Save week to phone” under “Train without signal”.",
+        "The app saves all training days of this plan week, your last performances and records on the phone.",
+        "At the gym without signal, open the app as usual. Under Training your saved week appears, tap “Start” for the day.",
+        "Tick off your sets as always. Everything stays saved on the phone.",
+        "Once you are online again, the workout is sent automatically. Your coach sees it as usual.",
+      ],
+      tips: [
+        "Reload the week when your plan changes or a new week starts.",
+        "The data is only on this phone and is deleted when you sign out.",
+        "Videos and exercise swaps need internet. Everything else works offline.",
+      ],
+    },
+    "deload-woche": {
+      title: "Deload suggestion: the lighter week",
+      summary: "The app recognises when a deload week will do you good and explains why. With one tap you train lighter for 7 days.",
+      steps: [
+        "When you have trained for at least 4 weeks in a row and several signs point to fatigue, the card “Time for a lighter week?” appears under Training.",
+        "The card shows the reasons, for example very hard workouts, a big jump in volume or red days on the recovery light.",
+        "Tap “Start lighter week”. For 7 days your plan days start 10% lighter and with one work set less per exercise.",
+        "If you want to train normally on a day, tap “Train normally today anyway”.",
+        "“End early” stops sooner. “Not now” keeps the suggestion quiet for 14 days.",
+      ],
+      tips: [
+        "You enter your effort (RPE) at the end of every workout. The more often you do, the better the suggestion fits.",
+        "Your coach sees when you do a deload week.",
+      ],
+    },
+    "trainingszeiten-kalender": {
+      title: "Training times in your own calendar",
+      summary: "Set the days and time you train. The times show up in Google, Outlook or Apple Calendar via the calendar subscription.",
+      steps: [
+        "Open Training and tap “Training times”.",
+        "Choose your training days. If you have a plan, its training days are already suggested.",
+        "Set time and duration and tap “Save”.",
+        "If you do not have a calendar subscription yet, tap “Create link” below and add the link once in your calendar app.",
+        "From then on your workouts for the next 8 weeks are in your calendar and update by themselves.",
+      ],
+      tips: [
+        "The calendar only shows time, duration and your plan's name.",
+        "Appointments with your coach appear in the same subscription.",
+        "“Show in calendar subscription” hides the training times without deleting them.",
+      ],
+    },
+    "serien-joker": {
+      title: "Streak joker",
+      summary: "Missed a day? With a joker your habit streak does not break. You get 2 jokers per month.",
+      steps: [
+        "Open “Habits”. If you missed a day of a habit with a streak in the last 3 days, “Use joker for …” appears.",
+        "Tap it. The missed day then counts for the streak.",
+        "Below you see how many jokers you have left this month.",
+      ],
+      tips: [
+        "Jokers only work for habits where your coach turned on the streak, or your own habits with a streak.",
+        "At the start of each month you get 2 jokers again.",
+      ],
+    },
     "gym-karte": {
       title: "Gym card: your plan to print or as a lock screen",
       summary: "The gym card shows one workout day compactly with sets, reps and rests. You can print it or save it as an image for your lock screen.",

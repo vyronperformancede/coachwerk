@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Training ohne Netz, Deload, Trainingszeiten im Kalender, Serien-Joker (2026-12-19)
+
+### Neu
+- Training ohne Netz: `packOfflinePlanAction` packt die Planwoche (Tracker-Vorlagen via `src/lib/workout/day-template.ts`, letzte Leistungen, Rekorde) in IndexedDB `cw-offline-plan`; Seite `/offline/training` (ohne Nutzerdaten im HTML) zeigt Tage und laufende Trainings, Tracker mit `paths`-Prop; Service Worker speichert die Seite samt Build-Dateien auf Anfrage (`CACHE_OFFLINE_TRAINER`), Navigations-Fallback für `/kunde/training*`, nach Updates automatisch neu
+- Deload-Vorschlag (`src/lib/workout/deload.ts`, `training_deloads`): Karte auf `/kunde/training` aus 8 Wochen Training (Wochen am Stück, RPE, RPE-Anstieg, Volumensprung), roten Tagen der Erholungsampel und Abstand zur letzten Entlastung; aktiv 7 Tage −10 % und ein Satz weniger, „Nicht jetzt“ = 14 Tage Ruhe
+- Trainingszeiten `/kunde/training/zeiten` (`training_schedules`) im Kalender-Abo (`calendar_feed_training`, 8 Wochen im Voraus, nur Zeit/Dauer/Planname)
+- Serien-Joker (`streak_jokers`, Trigger: nur Gewohnheiten mit Serie, letzte 3 Tage, max. 2 je Monat), `streak()` berücksichtigt Joker, auch in der Coach-Ansicht
+- Migration `20261218002100_training_s1.sql`, RLS-Tests `tests/rls/training-s1.test.ts`, Unit-Tests (Deload, Joker, Kalender, Service Worker parsebar), Hilfe-Artikel `training-ohne-netz`, `deload-woche`, `trainingszeiten-kalender`, `serien-joker`
+
 ## [Unreleased] – Monats-Newsletter, Geräte-Wechsel per QR-Code (2026-12-18)
 
 ### Neu

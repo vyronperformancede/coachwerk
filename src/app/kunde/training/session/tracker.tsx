@@ -48,7 +48,11 @@ const emptySet = (prev?: TrackerSet): TrackerSet => ({
   duration_seconds: prev?.duration_seconds ?? null, distance_m: prev?.distance_m ?? null, completed: false, completed_at: null,
 });
 
-export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos, notice, ghosts = {}, warnings = {}, machines = {} }: {
+const DEFAULT_PATHS = { home: "/kunde/training", session: "/kunde/training/session" };
+
+export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos, notice, ghosts = {}, warnings = {}, machines = {}, paths = DEFAULT_PATHS }: {
+  /** Ziele für Zurück/Fertig und die eigene Adresse (Offline-Trainer nutzt /offline/training) */
+  paths?: { home: string; session: string };
   sessionId: string | null;
   /** Hinweis oben (z. B. „Gewichte um 10 % reduziert“), wird nicht mit dem Training gespeichert */
   notice?: string;
@@ -125,7 +129,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
       if (fresh.not_started) await deleteEmptyUnstartedSessions();
       await putLocalSession(fresh);
       if (cancelled) return;
-      window.history.replaceState(null, "", `/kunde/training/session?id=${id}`);
+      window.history.replaceState(null, "", `${paths.session}?id=${id}`);
       immediateRef.current = true;
       setState(fresh);
     })();
@@ -302,7 +306,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
     return (
       <div className="mx-auto max-w-xl space-y-4">
         <Alert tone="warning">{t("errors.notFound")}</Alert>
-        <Link href="/kunde/training" className={buttonClasses("secondary")}>{t("common.back")}</Link>
+        <Link href={paths.home} className={buttonClasses("secondary")}>{t("common.back")}</Link>
       </div>
     );
   }
@@ -332,7 +336,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
         ))}
         {pendingSync && <Alert tone="warning">{t("workout.offline")}</Alert>}
         <div className="flex gap-2">
-          <Link href="/kunde/training" className={buttonClasses("primary")}>{t("workout.title")}</Link>
+          <Link href={paths.home} className={buttonClasses("primary")}>{t("workout.title")}</Link>
           {state.status === "completed" && !pendingSync && <Link href={`/kunde/training/verlauf/${state.id}`} className={buttonClasses("secondary")}>{t("workout.history")}</Link>}
         </div>
       </div>
@@ -437,7 +441,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
             <Button variant={confirm === "abandon" ? "danger" : "primary"} onClick={() => {
               // Noch nicht gestartetes freies Training verwerfen: existiert nur lokal, nichts zu übertragen
               if (confirm === "abandon" && state.not_started) {
-                deleteLocalSession(state.id).finally(() => router.push("/kunde/training"));
+                deleteLocalSession(state.id).finally(() => router.push(paths.home));
                 setConfirm(null);
                 return;
               }
@@ -451,7 +455,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
               }), { immediate: true });
               setConfirm(null);
               setRestEnd(null);
-              if (confirm === "abandon") router.push("/kunde/training");
+              if (confirm === "abandon") router.push(paths.home);
             }}>{t("common.confirm")}</Button>
           </div>
         </Card>

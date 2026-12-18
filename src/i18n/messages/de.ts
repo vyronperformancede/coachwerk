@@ -42,6 +42,7 @@ import { deAdminOps } from "./admin-ops/de";
 import { deAdminGrowth } from "./admin-growth/de";
 import { deNutriTools } from "./nutri-tools/de";
 import { deNutriExtra } from "./nutri-extra/de";
+import { deSTraining } from "./s-training/de";
 import { deCoachExtra } from "./coach-extra/de";
 import { deCoachGrowth } from "./coach-growth/de";
 import { deAccountExtra } from "./account-extra/de";
@@ -89,6 +90,7 @@ export const de = {
   race: deRace,
   nutriTools: deNutriTools,
   nutriExtra: deNutriExtra,
+  sTraining: deSTraining,
   coachExtra: deCoachExtra,
   coachGrowth: deCoachGrowth,
   accountExtra: deAccountExtra,
@@ -3674,6 +3676,7 @@ export const de = {
       appLock: { title: "App-Sperre mit Face ID", text: "Die App sperrt sich nach einer Weile ohne Nutzung und öffnet sich nur mit deinem Passkey: Face ID, Fingerabdruck oder Geräte-PIN." },
       together: { title: "Gemeinsam: Liga & Trainingspartner", text: "Wöchentliche Liga mit Spitznamen, Aufstieg bis Diamant und Punkten für Training, Ernährung und Gewohnheiten. Dazu Trainingspartner: Ihr seht die Sätze des anderen live und feuert euch an. Und ein Quiz, das dir den passenden Coach zeigt." },
       gymTools: { title: "Aufwärmen, Geräte-Gedächtnis & Belohnungen", text: "Aufwärmsätze automatisch aus deinem Arbeitsgewicht, Sitzhöhe und Griff je Gerät und Studio gemerkt, eigene Belohnungen mit Fortschrittsbalken und dein Plan als Gym-Karte zum Drucken oder als Sperrbildschirm." },
+      offlineTraining: { title: "Training ohne Netz, Deload & Trainingszeiten", text: "Trainingswoche aufs Handy laden und im Studio ohne Empfang trainieren, alles wird später übertragen. Dazu der Deload-Vorschlag, wenn dir eine leichtere Woche guttut, deine Trainingszeiten im eigenen Kalender und 2 Serien-Joker pro Monat." },
       wishes: { title: "Wunschliste", text: "Dir fehlt eine Funktion? Schlag sie vor und stimme für Ideen anderer. Was die meisten wollen, bauen wir zuerst, und du siehst, was geplant und schon umgesetzt ist." },
       deviceSwitch: { title: "Gerät wechseln per QR-Code", text: "Neues Handy? QR-Code scannen, auf dem alten Gerät bestätigen, fertig angemeldet. Dazu einmal im Monat alle Neuerungen per E-Mail, abbestellbar mit einem Klick." },
       everyday: { title: "Alltag: Schlaf, Stress & Bewegungs-Snacks", text: "Schlaf-Coach aus deinen letzten 14 Nächten, geführte Atemübungen gegen Stress, Erinnerungen an 2-Minuten-Bewegung im Büro, eigene Selbstversuche mit Vorher-Nachher-Vergleich und eine große Ansicht mit mehr Kontrast. Ohne KI." },
@@ -3743,6 +3746,8 @@ export const de = {
     mobility: "Mobility-Routinen",
     raceCalc: "Fitness-Rennen-Rechner",
     gymCard: "Gym-Karte",
+    offlineTraining: "Training ohne Netz",
+    trainingTimes: "Trainingszeiten",
     machineMemory: "Geräte-Gedächtnis",
     rewards: "Eigene Belohnungen",
     insights: "Einblicke",

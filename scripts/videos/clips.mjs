@@ -11,6 +11,7 @@ import { seedEveryday } from "../help/everyday-demo.mjs";
 import { seedEverydayMore } from "../help/everyday-more-demo.mjs";
 import { seedTogether } from "../help/together-demo.mjs";
 import { seedGymTools } from "../help/gym-tools-demo.mjs";
+import { seedSTraining } from "../help/s-training-demo.mjs";
 import { prepareSelfWishes } from "../help/admin-growth-demo.mjs";
 import { seedNutriTools } from "../help/nutri-tools-demo.mjs";
 import { DUEL_CODES, seedNutriExtra } from "../help/nutri-extra-demo.mjs";
@@ -532,6 +533,15 @@ async function startNutriExtra(locale) {
 }
 
 /** Offene Trainings der Kundin Lena löschen (nur lokal), damit die Startoptionen frisch beginnen. */
+/** Runde 4 Training: Deload-Vorschlag, Trainingszeiten und Joker-Gewohnheit bei Kundin Lena (nur lokal). */
+async function prepareSTraining(locale) {
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const lena = await selfClient(sb, "kundin1@demo.coachwerk.invalid");
+  await sb.from("workout_sessions").delete().eq("client_id", lena.id).in("status", ["in_progress", "paused"]);
+  await sb.from("streak_jokers").delete().eq("client_id", lena.id);
+  await seedSTraining(sb, { org: lena.organization_id, clientId: lena.id, locale });
+}
+
 async function clearOpenSessions() {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const lena = await selfClient(sb, "kundin1@demo.coachwerk.invalid");
@@ -1423,6 +1433,28 @@ export const CLIPS = [
     { eval: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, { wait: 2400 },
     { scrollTo: '[data-testid="client-habits"] > li:nth-child(2) [data-testid="habit-plan"]', ms: 1400 }, { wait: 500 },
     { tap: true, target: '[data-testid="client-habits"] > li:nth-child(2) [data-testid="habit-plan-open"]' }, { wait: 2800 },
+  ] },
+  { id: "self-offlineTraining", feature: "offlineTraining", as: "client", device: "mobile", start: "/kunde/training", prepare: prepareSTraining, steps: [
+    { eval: () => Promise.all(["cw-workouts", "cw-offline-plan"].map((n) => new Promise((r) => { const q = indexedDB.deleteDatabase(n); q.onsuccess = q.onerror = q.onblocked = () => r(null); }))) },
+    { go: "/kunde/training" }, { wait: 1500 },
+    { scrollTo: '[data-testid="deload-suggest"]', ms: 1400 }, { wait: 2600 },
+    { scrollTo: '[data-testid="offline-prepare"]', ms: 1600 }, { wait: 500 },
+    { tap: true, target: '[data-testid="offline-save"]' }, { wait: 3500 },
+    { run: async (page) => {
+      // Aufnahme: navigator.onLine folgt setOffline nicht in jedem Kontext → für diese Seiten per Init-Skript nachstellen
+      await page.context().addInitScript(() => { if (sessionStorage.getItem("cw-fake-offline")) Object.defineProperty(navigator, "onLine", { get: () => false }); });
+      await page.evaluate(() => sessionStorage.setItem("cw-fake-offline", "1"));
+      await page.context().setOffline(true);
+      await page.goto(page.url().split("/kunde/")[0] + "/kunde/training").catch(() => {});
+      await page.locator('[data-testid="offline-trainer"]').waitFor({ timeout: 15_000 });
+    } }, { wait: 2200 },
+    { tap: true, target: '[data-testid="offline-start"]' }, { wait: 2500 },
+    { tap: true, target: 'main ol > li ul button[aria-pressed="false"]' }, { wait: 2000 },
+    { run: async (page) => { await page.evaluate(() => sessionStorage.removeItem("cw-fake-offline")); await page.context().setOffline(false); } }, { wait: 1500 },
+    { go: "/kunde/training/zeiten" }, { wait: 2400 },
+    { go: "/kunde/gewohnheiten" }, { wait: 600 },
+    { scrollTo: '[data-testid="joker"]', ms: 1400 }, { wait: 800 },
+    { tap: true, target: '[data-testid="joker"] button' }, { wait: 2600 },
   ] },
   { id: "self-trainingModes", feature: "trainingModes", as: "client", device: "mobile", start: "/kunde/training", prepare: clearOpenSessions, steps: [
     { eval: () => { localStorage.removeItem("cw-ghost-weeks"); localStorage.removeItem("cw-travel-equipment"); } }, { go: "/kunde/training" }, { wait: 800 },

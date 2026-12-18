@@ -49,8 +49,10 @@ export function weekProgress(h: HabitDef, logs: LogMap, anyDayInWeek: string) {
  * Ein noch offener heutiger Termin unterbricht die Serie nicht.
  * Wöchentlich: aufeinanderfolgende Wochen mit erreichtem Wochenziel.
  */
-export function streak(h: HabitDef, logs: LogMap, today: string): number {
+export function streak(h: HabitDef, logs: LogMap, today: string, jokers?: ReadonlySet<string>): number {
   let n = 0;
+  const joker = (d: string) => jokers?.has(d) ?? false;
+  const weekJoker = (w: string) => !!jokers && Array.from({ length: 7 }, (_, i) => addDays(w, i)).some(joker);
   if (h.frequency === "weekly") {
     let w = weekStart(today);
     const cur = weekProgress(h, logs, w);
@@ -58,7 +60,7 @@ export function streak(h: HabitDef, logs: LogMap, today: string): number {
     w = addDays(w, -7);
     for (let i = 0; i < 260 && w >= weekStart(h.start_date); i++, w = addDays(w, -7)) {
       const p = weekProgress(h, logs, w);
-      if (p.done < p.target) break;
+      if (p.done < p.target && !weekJoker(w)) break;
       n++;
     }
     return n;
@@ -67,11 +69,25 @@ export function streak(h: HabitDef, logs: LogMap, today: string): number {
   if (isDueOn(h, d) && !isDone(h, logs.get(d))) d = addDays(d, -1);
   for (let i = 0; i < 2000 && d >= h.start_date; i++, d = addDays(d, -1)) {
     if (!isDueOn(h, d)) continue;
-    if (!isDone(h, logs.get(d))) break;
+    if (!isDone(h, logs.get(d)) && !joker(d)) break;
     n++;
   }
   return n;
 }
+
+/** Verpasster vorgesehener Tag in den letzten `days` Tagen (ohne heute), der die Serie reißen würde – Kandidat für einen Joker. */
+export function jokerCandidate(h: HabitDef, logs: LogMap, today: string, jokers: ReadonlySet<string>, days = 3): string | null {
+  if (h.frequency !== "daily") return null;
+  for (let i = 1; i <= days; i++) {
+    const d = addDays(today, -i);
+    if (d < h.start_date) break;
+    if (isDueOn(h, d) && !isDone(h, logs.get(d)) && !jokers.has(d)) return d;
+  }
+  return null;
+}
+
+/** Monatsgrenze für Serien-Joker. */
+export const JOKERS_PER_MONTH = 2;
 
 /** Erfüllungsquote im Zeitraum (nur vorgesehene Tage bis einschließlich `to`). */
 export function completionRate(h: HabitDef, logs: LogMap, from: string, to: string): number | null {

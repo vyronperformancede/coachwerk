@@ -28,6 +28,10 @@ import { StartOptions } from "./start-options";
 import { soreMuscles, type SorenessLevels } from "@/lib/compass/training";
 import { loadEnabledFlags } from "@/server/flags";
 import { pregnancyStatus } from "@/lib/everyday/pregnancy";
+import { loadDeloadState } from "@/server/s-training";
+import { DELOAD_WEIGHT_CUT } from "@/lib/workout/deload";
+import { DeloadCard } from "@/components/s-training/deload-card";
+import { OfflinePrepare } from "@/components/s-training/offline-prepare";
 
 export const generateMetadata = () => pageMetadata("training");
 
@@ -70,6 +74,8 @@ export default async function ClientTrainingPage() {
   const ownIds = [...new Set((ownRows ?? []).flatMap((o) => parseOwnExercises(o.exercises).map((e) => e.exercise_id)))];
   const { data: ownEx } = ownIds.length ? await supabase.from("exercises").select("id, name_de, name_en, name_tr").in("id", ownIds) : { data: [] as { id: string; name_de: string; name_en: string | null; name_tr: string | null }[] };
   const { assignment, todayIdx, todayDay } = today_;
+  // Deload-Vorschlag bzw. laufende Entlastungswoche
+  const deload = assignment ? await loadDeloadState(clientId, today, recovery?.logs ?? null) : null;
   // Muskelkater-Karte: Warnung, wenn der heutige Plan schmerzende Muskeln trifft
   let soreWarning: string | null = null;
   const todayIds = todayDay && !todayDay.is_rest ? [...new Set(todayDay.exercises.map((e) => e.exercise_id).filter(Boolean))] as string[] : [];
@@ -151,6 +157,8 @@ export default async function ClientTrainingPage() {
 
       {cycleSync && <CyclePhaseCard state={cycleSync} variant="compact" />}
 
+      {deload && <DeloadCard state={deload} pct={DELOAD_WEIGHT_CUT} />}
+
       <Card>
         <CardHeader title={t("workout.today")} description={assignment ? `${assignment.workout_programs?.name} · ${plan?.weekLabel ?? ""}` : undefined} />
         <CardBody>
@@ -193,6 +201,9 @@ export default async function ClientTrainingPage() {
               <ButtonLink href={`/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}`} size="lg" className="w-full">
                 <Play className="size-5" aria-hidden />{t("workout.start")}
               </ButtonLink>
+              )}
+              {deload?.kind === "active" && (
+                <ButtonLink href={`/kunde/training/session?day=${todayDay.key}&assignment=${assignment.id}&normal=1`} variant="secondary" className="w-full">{t("sTraining.deload.startNormal")}</ButtonLink>
               )}
               {comeback && !rec && (
                 <div className="space-y-2 rounded-lg border border-gold/40 bg-gold/5 p-3" data-testid="comeback-plan">
@@ -250,7 +261,10 @@ export default async function ClientTrainingPage() {
         <ButtonLink href="/kunde/laufen" variant="secondary">{t("running.trainingLink")}</ButtonLink>
         <ButtonLink href="/kunde/training/karte" variant="secondary">{t("gymTools.card.open")}</ButtonLink>
         <ButtonLink href="/kunde/training/geraete" variant="secondary">{t("gymTools.machines.title")}</ButtonLink>
+        <ButtonLink href="/kunde/training/zeiten" variant="secondary">{t("sTraining.schedule.open")}</ButtonLink>
       </div>
+
+      {plan && assignment && <OfflinePrepare clientId={clientId} />}
 
       <Card data-testid="own-circuits">
         <CardHeader title={t("circuit.own.title")} description={t("circuit.own.listLead")} />

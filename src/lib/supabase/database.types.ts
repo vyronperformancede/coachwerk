@@ -5595,6 +5595,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"streak_jokers": {
+                  Row: {
+                    "client_id": string,"created_at": string,"habit_id": string,"id": string,"joker_date": string,"organization_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"habit_id": string,"id": string,"joker_date": string,"organization_id": string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"habit_id"?: string,"id"?: string,"joker_date"?: string,"organization_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "streak_jokers_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "streak_jokers_habit_id_fkey"
+      columns: ["habit_id"]
+isOneToOne: false
+      referencedRelation: "habits"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "streak_jokers_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"strength_targets": {
                   Row: {
                     "client_id": string,"created_at": string,"exercise_id": string,"organization_id": string,"target_kg": number,"updated_at": string
@@ -6111,6 +6143,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"training_deloads": {
+                  Row: {
+                    "client_id": string,"created_at": string,"end_date": string,"id": string,"organization_id": string,"reasons": (string)[],"start_date": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"end_date": string,"id": string,"organization_id": string,"reasons"?: (string)[],"start_date": string,"status": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"end_date"?: string,"id"?: string,"organization_id"?: string,"reasons"?: (string)[],"start_date"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "training_deloads_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "training_deloads_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"training_partners": {
                   Row: {
                     "created_at": string,"user_a": string,"user_b": string
@@ -6124,6 +6182,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"training_schedules": {
+                  Row: {
+                    "client_id": string,"in_feed": boolean,"minutes": number,"organization_id": string,"start_time": string,"updated_at": string,"weekdays": (number)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"in_feed"?: boolean,"minutes": number,"organization_id": string,"start_time": string,"updated_at"?: string,"weekdays": (number)[]
+                  }
+                  Update: {
+                    "client_id"?: string,"in_feed"?: boolean,"minutes"?: number,"organization_id"?: string,"start_time"?: string,"updated_at"?: string,"weekdays"?: (number)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "training_schedules_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "training_schedules_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"trial_reminders": {
                   Row: {
@@ -6750,6 +6834,9 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "calendar_feed_events":
+{ Args: { "p_token": string }; Returns: Json
+                           },
+"calendar_feed_training":
 { Args: { "p_token": string }; Returns: Json
                            },
 "cancel_broadcast":

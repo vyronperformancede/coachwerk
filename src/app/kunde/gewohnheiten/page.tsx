@@ -7,7 +7,8 @@ import { setHabitStateAction } from "@/server/daily-actions";
 import { HabitForm } from "@/components/daily/daily-forms";
 import { Button } from "@/components/ui/button";
 import { loadHabits } from "@/server/daily";
-import { isDueOn, streak, weekProgress } from "@/lib/habits";
+import { addDays, isDueOn, jokerCandidate, JOKERS_PER_MONTH, streak, weekProgress } from "@/lib/habits";
+import { JokerButton } from "@/components/s-training/joker-button";
 import { isoDateInTz } from "@/lib/training-schedule";
 import { requestTime } from "@/lib/time";
 import { Card } from "@/components/ui/card";
@@ -34,6 +35,13 @@ export default async function HabitsPage() {
     ? await supabase.from("habit_plans").select("habit_id, cue, after_habit_id").eq("client_id", clientId)
     : { data: [] as HabitPlan[] };
   const plans: HabitPlan[] = planRows ?? [];
+  // Serien-Joker: eingesetzte Joker (für die Serie) und verbleibende im laufenden Monat
+  const monthStart = `${today.slice(0, 7)}-01`;
+  const { data: jokerRows } = active.some((h) => h.streaks_enabled)
+    ? await supabase.from("streak_jokers").select("habit_id, joker_date").eq("client_id", clientId).gte("joker_date", addDays(monthStart, -400))
+    : { data: [] as { habit_id: string; joker_date: string }[] };
+  const jokersOf = (id: string) => new Set((jokerRows ?? []).filter((j) => j.habit_id === id).map((j) => j.joker_date));
+  const jokersLeft = Math.max(0, JOKERS_PER_MONTH - (jokerRows ?? []).filter((j) => j.joker_date >= monthStart).length);
   const byId = new Map(active.map((h) => [h.id, h]));
   const doneToday = (id: string) => (logMaps.get(id)?.get(today) ?? 0) > 0;
   const dueToday = (id: string) => { const h = byId.get(id); return h ? isDueOn(h, today) : false; };
@@ -88,8 +96,15 @@ export default async function HabitsPage() {
                         <p className="mt-1 text-xs text-fg-3">
                           {h.kind === "count" && h.target_value !== null && <>{t("habits.target")}: {formatNumber(h.target_value, locale, 2)} {h.unit ?? ""} · </>}
                           {t("habits.thisWeek")}: {t("habits.weekProgress", { done: wp.done, target: wp.target })}
-                          {h.streaks_enabled && <> · {t("habits.streak", { count: streak(h, logs, today) })}</>}
+                          {h.streaks_enabled && <> · {t("habits.streak", { count: streak(h, logs, today, jokersOf(h.id)) })}</>}
                         </p>
+                        {h.streaks_enabled && (() => {
+                          const miss = jokerCandidate(h, logs, today, jokersOf(h.id));
+                          // Nur anbieten, wenn davor eine Serie bestand, die der Joker rettet
+                          return miss && streak(h, logs, addDays(miss, -1), jokersOf(h.id)) > 0
+                            ? <div className="mt-2"><JokerButton habitId={h.id} date={miss} left={miss >= monthStart ? jokersLeft : 0} /></div>
+                            : null;
+                        })()}
                       </div>
                       {due ? (
                         <HabitToday habitId={h.id} title={h.title} kind={h.kind} target={h.target_value} unit={h.unit} date={today} value={logs.get(today) ?? null} />

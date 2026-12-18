@@ -40,6 +40,7 @@ import { trAdminOps } from "./admin-ops/tr";
 import { trAdminGrowth } from "./admin-growth/tr";
 import { trNutriTools } from "./nutri-tools/tr";
 import { trNutriExtra } from "./nutri-extra/tr";
+import { trSTraining } from "./s-training/tr";
 import { trCoachExtra } from "./coach-extra/tr";
 import { trCoachGrowth } from "./coach-growth/tr";
 import { trAccountExtra } from "./account-extra/tr";
@@ -91,6 +92,7 @@ export const tr: Messages = {
   race: trRace,
   nutriTools: trNutriTools,
   nutriExtra: trNutriExtra,
+  sTraining: trSTraining,
   coachExtra: trCoachExtra,
   coachGrowth: trCoachGrowth,
   accountExtra: trAccountExtra,
@@ -3223,6 +3225,7 @@ export const tr: Messages = {
       appLock: { title: "Face ID ile uygulama kilidi", text: "Uygulama bir süre kullanılmadığında kilitlenir ve yalnızca passkey'inle açılır: Face ID, parmak izi veya cihaz PIN'i." },
       together: { title: "Birlikte: lig ve antrenman partneri", text: "Takma adlarla haftalık lig, Elmas'a kadar yükselme ve antrenman, beslenme ve alışkanlıklar için puanlar. Ayrıca antrenman partneri: Birbirinizin setlerini canlı görür ve tezahürat yaparsınız. Bir de sana uygun koçu gösteren bir test." },
       gymTools: { title: "Isınma, alet hafızası ve ödüller", text: "Çalışma ağırlığından otomatik ısınma setleri, alet ve salon bazında kaydedilen koltuk yüksekliği ve tutuş, ilerleme çubuklu kendi ödüllerin ve planın yazdırılabilir spor kartı ya da kilit ekranı olarak." },
+      offlineTraining: { title: "İnternetsiz antrenman, deload ve antrenman saatleri", text: "Antrenman haftanı telefona kaydet ve salonda çekim olmadan antrenman yap, her şey sonra aktarılır. Ayrıca daha hafif bir hafta iyi geleceğinde deload önerisi, kendi takviminde antrenman saatlerin ve ayda 2 seri jokeri." },
       wishes: { title: "İstek listesi", text: "Bir özellik mi eksik? Öner ve başkalarının fikirlerine oy ver. En çok isteneni önce geliştiriyoruz; neyin planlandığını ve neyin tamamlandığını görürsün." },
       deviceSwitch: { title: "QR kod ile cihaz değiştir", text: "Yeni telefon mu? QR kodu tara, eski cihazında onayla, giriş tamam. Ayrıca ayda bir tüm yenilikler e-postayla, tek tıkla abonelikten çık." },
       everyday: { title: "Günlük yaşam: uyku, stres ve hareket atıştırmalıkları", text: "Son 14 gecenden uyku koçu, strese karşı rehberli nefes egzersizleri, ofiste 2 dakikalık hareket hatırlatmaları, önce-sonra karşılaştırmalı kendi deneylerin ve daha yüksek kontrastlı büyük görünüm. Yapay zekâ yok." },
@@ -3289,6 +3292,8 @@ export const tr: Messages = {
     mobility: "Mobilite rutinleri",
     raceCalc: "Fitness yarışı hesaplayıcı",
     gymCard: "Spor kartı",
+    offlineTraining: "İnternetsiz antrenman",
+    trainingTimes: "Antrenman saatleri",
     machineMemory: "Alet hafızası",
     rewards: "Kendi ödüllerin",
     insights: "İçgörüler",

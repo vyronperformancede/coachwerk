@@ -15,10 +15,12 @@ import { parseCircuitResults, parseCircuits, type CircuitConfig } from "@/lib/wo
 import { circuitPreset } from "@/content/templates/circuits";
 import { parseOwnExercises } from "@/lib/workout/own-circuit";
 import type { TrackerCircuit } from "@/lib/workout/tracker-model";
-import { lighterWeight } from "@/lib/cycle/phase";
-import { adjustedSets, LIGHTER_STEPS } from "@/lib/recovery/score";
+import { LIGHTER_STEPS } from "@/lib/recovery/score";
+import { planDayExercises, type PlannedRow } from "@/lib/workout/day-template";
 import { limitHits, soreMuscles, type SorenessLevels } from "@/lib/compass/training";
 import { isoDateInTz } from "@/server/training";
+import { activeDeload } from "@/server/s-training";
+import { DELOAD_DROP_SETS, DELOAD_WEIGHT_CUT } from "@/lib/workout/deload";
 import { comebackState, GHOST_WEEKS, parseTravelEquipment, pickTravelSwap, shortWorkout, type GhostWeeks } from "@/lib/workout/modes";
 
 export const generateMetadata = () => pageMetadata("training");
@@ -40,7 +42,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
   const ownId = !dayId.success && !sessionId.success && !preset ? uuid.safeParse(sp.own) : null;
   // „Leichter starten“ (Zyklus oder Erholungsampel): nur feste Stufen, nur beim Start eines Plantags
   const lighter = dayId.success ? (LIGHTER_STEPS.find((p) => sp.leichter === String(p)) ?? 0) : 0;
-  const dropSets = lighter && sp.weniger === "1" ? 1 : 0;
+  const dropSetsChosen = lighter && sp.weniger === "1" ? 1 : 0;
   const byRecovery = lighter > 0 && sp.grund === "erholung";
   // Trainings-Modi (nur beim Start eines Plantags): 15 Minuten, Comeback nach Pause, Reise-Modus
   const short = dayId.success && sp.kurz === "1";
@@ -51,7 +53,10 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       .not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(20);
     comeback = comebackState((done ?? []).map((d) => d.finished_at!));
   }
-  const weightCut = lighter || comeback?.pct || 0;
+  // Entlastungswoche (Deload): Plantage starten automatisch leichter, wenn nichts anderes gewählt ist
+  const deload = dayId.success && !lighter && !comeback && sp.normal !== "1" ? await activeDeload(clientId, isoDateInTz(new Date())) : false;
+  const weightCut = lighter || comeback?.pct || (deload ? DELOAD_WEIGHT_CUT : 0);
+  const dropSets = dropSetsChosen || (deload ? DELOAD_DROP_SETS : 0);
   const notices: string[] = [];
 
   let serverState: TrackerState | null = null;
@@ -115,28 +120,8 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
       .maybeSingle();
     if (!day) notFound();
     const circuits = parseCircuits(day.circuits);
-    const exercises: TrackerExercise[] = [...(day.workout_exercises ?? [])]
-      .sort((a, b) => a.sort_order - b.sort_order)
-      .map((p, i) => {
-        const circuit = p.group_key ? circuits.find((c) => c.key === p.group_key) : undefined;
-        const presc = { ...p, weight_kg: n(p.weight_kg), rpe: n(p.rpe), tempo: p.tempo ?? "" };
-        const mk = (set_type: TrackerExercise["sets"][number]["set_type"]) => ({
-          id: crypto.randomUUID(), set_type, weight_kg: set_type === "warmup" ? null : lighterWeight(presc.weight_kg, weightCut),
-          reps: set_type === "warmup" ? null : (p.reps_max ?? p.reps_min), rpe: null, rir: null,
-          duration_seconds: p.duration_seconds, distance_m: p.distance_m, completed: false, completed_at: null,
-        });
-        return {
-          key: `${i}-${p.id}`, exercise_id: p.exercise_id, name: exerciseName(p.exercises, locale), measure: p.exercises?.measure ?? "reps_weight",
-          slug: p.exercises ? librarySlug(p.exercises) : null,
-          planned_exercise_id: p.id, group_key: p.group_key ?? "", rest_seconds: p.rest_seconds, target: prescription(presc, t), notes: p.notes ?? "",
-          work_seconds: circuit ? p.duration_seconds : null,
-          skipped: false,
-          // Zirkel: ein Satz je Runde (AMRAP: Runden kommen beim Training dazu), keine Aufwärmsätze
-          sets: circuit
-            ? Array.from({ length: circuit.mode === "amrap" ? 1 : circuit.rounds }, () => mk(p.set_type === "warmup" ? "work" : p.set_type))
-            : [...Array.from({ length: p.warmup_sets }, () => mk("warmup")), ...Array.from({ length: adjustedSets(p.sets, dropSets) }, () => mk(p.set_type))],
-        };
-      });
+    const exercises = planDayExercises((day.workout_exercises ?? []) as PlannedRow[], circuits, { t, locale, weightCut, dropSets });
+    if (deload) notices.push(t("sTraining.deload.trackerNotice", { pct: DELOAD_WEIGHT_CUT }));
     let dayExercises = exercises;
     let dayCircuits = toTracker(circuits);
     if (travel) {

@@ -22,6 +22,11 @@ export async function ClientDailyPanel({ clientId, canEdit }: { clientId: string
     loadHabits(supabase, clientId, today, { includePaused: true }),
     loadActivities(supabase, clientId, 5),
   ]);
+  // Serien-Joker der Person zählen für die Serie mit
+  const { data: jokerRows } = habits.some((h) => h.streaks_enabled)
+    ? await supabase.from("streak_jokers").select("habit_id, joker_date").eq("client_id", clientId).gte("joker_date", addDays(today, -400))
+    : { data: [] as { habit_id: string; joker_date: string }[] };
+  const jokersOf = (id: string) => new Set((jokerRows ?? []).filter((j) => j.habit_id === id).map((j) => j.joker_date));
 
   return (
     <>
@@ -43,7 +48,7 @@ export async function ClientDailyPanel({ clientId, canEdit }: { clientId: string
                         {h.paused_at ? <Badge tone="warning">{t("habits.paused")}</Badge> : <>
                           <span>{t("habits.weekProgress", { done: wp.done, target: wp.target })}</span>
                           {rate !== null && <span>· {t("habits.rate", { rate })}</span>}
-                          {h.streaks_enabled && <span>· {t("habits.streak", { count: streak(h, logs, today) })}</span>}
+                          {h.streaks_enabled && <span>· {t("habits.streak", { count: streak(h, logs, today, jokersOf(h.id)) })}</span>}
                         </>}
                       </span>
                     </div>

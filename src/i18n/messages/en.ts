@@ -40,6 +40,7 @@ import { enAdminOps } from "./admin-ops/en";
 import { enAdminGrowth } from "./admin-growth/en";
 import { enNutriTools } from "./nutri-tools/en";
 import { enNutriExtra } from "./nutri-extra/en";
+import { enSTraining } from "./s-training/en";
 import { enCoachExtra } from "./coach-extra/en";
 import { enCoachGrowth } from "./coach-growth/en";
 import { enAccountExtra } from "./account-extra/en";
@@ -87,6 +88,7 @@ export const en: Messages = {
   race: enRace,
   nutriTools: enNutriTools,
   nutriExtra: enNutriExtra,
+  sTraining: enSTraining,
   coachExtra: enCoachExtra,
   coachGrowth: enCoachGrowth,
   accountExtra: enAccountExtra,
@@ -3219,6 +3221,7 @@ export const en: Messages = {
       appLock: { title: "App lock with Face ID", text: "The app locks after a while without use and only opens with your passkey: Face ID, fingerprint or device PIN." },
       together: { title: "Together: league & training partner", text: "Weekly league with nicknames, promotion up to Diamond and points for training, nutrition and habits. Plus training partners: you see each other's sets live and cheer each other on. And a quiz that shows you the right coach." },
       gymTools: { title: "Warm-up, machine memory & rewards", text: "Warm-up sets calculated from your working weight, seat height and grip saved per machine and gym, your own rewards with a progress bar and your plan as a gym card to print or as a lock screen." },
+      offlineTraining: { title: "Offline training, deload & training times", text: "Save your training week to your phone and train at the gym without signal, everything is sent later. Plus a deload suggestion when a lighter week will do you good, your training times in your own calendar and 2 streak jokers per month." },
       wishes: { title: "Wishlist", text: "Missing a feature? Suggest it and vote for other people's ideas. What most people want gets built first, and you can see what is planned and already done." },
       deviceSwitch: { title: "Switch devices with a QR code", text: "New phone? Scan a QR code, confirm on your old device, and you are signed in. Plus all updates by email once a month, unsubscribe with one click." },
       everyday: { title: "Everyday: sleep, stress & movement snacks", text: "Sleep coach from your last 14 nights, guided breathing against stress, reminders for 2-minute movement at the office, your own self-experiments with a before-after comparison and a large view with more contrast. No AI." },
@@ -3285,6 +3288,8 @@ export const en: Messages = {
     mobility: "Mobility routines",
     raceCalc: "Fitness race calculator",
     gymCard: "Gym card",
+    offlineTraining: "Train without signal",
+    trainingTimes: "Training times",
     machineMemory: "Machine memory",
     rewards: "Own rewards",
     insights: "Insights",
