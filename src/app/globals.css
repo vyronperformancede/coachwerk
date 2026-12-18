@@ -56,6 +56,10 @@
   color-scheme: light;
 }
 
+/* Große Ansicht (Alltag > Große Ansicht): alles in rem wächst mit, blasse Texte werden kräftiger */
+:root[data-size="large"] { font-size: 112.5%; --cw-text-3: var(--cw-text-2); }
+:root[data-size="large"][data-theme="light"] { --cw-text-2: #3a3a3a; }
+
 @theme inline {
   --color-bg: var(--cw-bg);
   --color-bg-2: var(--cw-bg-2);

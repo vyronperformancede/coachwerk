@@ -79,6 +79,7 @@ export const enNavMenu: Messages["navMenu"] = {
     habits: "Tick off daily habits like water, steps or sleep and build streaks.",
     running: "Running plans, pace, personal bests and GPX import with map.",
     activities: "Log steps and everyday activities like cycling or swimming.",
+    everyday: "Sleep coach, breathing exercises against stress, movement snacks for long sitting days, self-experiments and the large view.",
     trainingCompass: "Muscle balance, soreness map, your best training time, rehab mode for aches, mobility routines and race calculator.",
     insights: "Your personal patterns, plateau detective, clothing goal and a time capsule for your future self.",
     recovery: "Recovery light from sleep, resting heart rate and HRV. On red days training gets lighter.",

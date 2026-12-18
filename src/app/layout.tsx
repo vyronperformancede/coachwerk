@@ -44,9 +44,11 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
   const messages = await getMessages(locale);
-  const theme = (await cookies()).get("cw_theme")?.value === "light" ? "light" : "dark";
+  const jar = await cookies();
+  const theme = jar.get("cw_theme")?.value === "light" ? "light" : "dark";
+  const size = jar.get("cw_size")?.value === "large" ? "large" : undefined;
   return (
-    <html lang={locale} data-theme={theme} className="h-full antialiased">
+    <html lang={locale} data-theme={theme} data-size={size} className="h-full antialiased">
       <body className="min-h-full bg-bg text-fg">
         <I18nProvider messages={messages} locale={locale}>
           {children}
