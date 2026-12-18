@@ -11,6 +11,7 @@ import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
 import { prepareFridgeRecipe } from "../help/fridge-recipe-demo.mjs";
 import { localizeCircuits, seedOwnCircuit, seedCircuitProgram, seedCircuitSessions } from "../help/circuit-demo.mjs";
 import { seedChurnRadar } from "../help/churn-radar-demo.mjs";
+import { seedCoachInsights } from "../help/coach-insights-demo.mjs";
 import { seedRevenue } from "../help/revenue-demo.mjs";
 import { seedForecast } from "../help/forecast-demo.mjs";
 import { seedLeadQuiz } from "../help/lead-quiz-demo.mjs";
@@ -91,6 +92,14 @@ async function prepareChurnRadar(locale) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   await seedChurnRadar(sb, { org: cfg.demoOrg, locale });
+}
+
+/** Coach-Einblicke, Klienten-Zwillinge, Zielvertrag und Ergebnis-Siegel (nur lokal). */
+async function prepareCoachInsights(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: owner } = await sb.from("organization_members").select("user_id").eq("organization_id", cfg.demoOrg).eq("role", "owner").limit(1).single();
+  await seedCoachInsights(sb, { demoOrg: cfg.demoOrg, coachUserId: owner.user_id, locale });
 }
 
 /** Umsatz-Cockpit: Abbruch-Radar-Kunden plus Pakete, Verträge und 12 Monate Zahlungen (nur lokal). */
@@ -1136,6 +1145,25 @@ export const CLIPS = [
     { tap: true, target: '[data-testid="fit-tight"]' }, { wait: 1600 },
     { scrollTo: '[data-testid="time-capsule"]', ms: 1400 }, { wait: 500 },
     { tap: true, target: '[data-testid="capsule-open"]' }, { wait: 3200 },
+  ] },
+  // Coach-Einblicke: Kapazitäts-Planer (Stunden ändern), Plan-Wirksamkeit, Klienten-Zwillinge in der Kundenakte
+  { id: "coach-coachInsights", feature: "coachInsights", as: "coach", device: "desktop", start: "/app/coach-einblicke", prepare: prepareCoachInsights, steps: [
+    { eval: () => localStorage.removeItem("cw-capacity") }, { go: "/app/coach-einblicke" }, { wait: 1200 },
+    { hover: true, target: '[data-testid="capacity-result"]' }, { wait: 1400 },
+    { run: async (page) => { const i = page.locator('[data-testid="capacity-planner"] input').nth(3); await i.fill("8"); } }, { wait: 1800 },
+    { scrollTo: '[data-testid="plan-effects"]', ms: 1600 }, { wait: 2200 },
+    { go: "/app/kunden/{client}" }, { wait: 900 },
+    { scrollTo: '[data-testid="client-twins"]', ms: 1800 }, { wait: 2600 },
+  ] },
+  // Zielvertrag und Ergebnis-Siegel: Vertrag in der Kundenakte, Siegel-Einstellung, Siegel auf der Coach-Website
+  { id: "coach-goalContract", feature: "goalContract", as: "coach", device: "desktop", start: "/app/kunden/{client}/zielvertrag", prepare: prepareCoachInsights, steps: [
+    { wait: 1200 },
+    { hover: true, target: '[data-testid="milestone-reached"]' }, { wait: 1600 },
+    { scroll: 300, ms: 1400 }, { wait: 1600 },
+    { go: "/app/website" }, { wait: 800 },
+    { scrollTo: 'input[name="show_results_seal"]', ms: 1800 }, { wait: 2200 },
+    { go: "/coach/demo-coaching" }, { wait: 800 },
+    { scrollTo: '[data-testid="results-seal"]', ms: 1800 }, { wait: 2600 },
   ] },
   { id: "self-habitPlans", feature: "habitPlans", as: "self", device: "mobile", start: "/kunde/gewohnheiten", prepare: prepareHabitPlans, steps: [
     { wait: 1500 },

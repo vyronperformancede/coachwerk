@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getT } from "@/i18n/server";
-import { formatDate, formatDateTime } from "@/i18n/format";
+import { formatDate, formatDateTime, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import { loadAnswers, loadCheckin, loadFeedback } from "@/server/checkins";
@@ -16,6 +16,8 @@ import { pageMetadata } from "@/lib/page-meta";
 import { loadVoiceNote, voiceCheckinOffer } from "@/server/voice-checkin";
 import { voiceQuestions } from "@/lib/ai/voice-checkin-prompt";
 import type { VoiceOffer } from "@/components/checkins/voice-checkin";
+import { loadDayData } from "@/server/insights";
+import { weekSummary } from "@/lib/insights/week-summary";
 
 export const generateMetadata = () => pageMetadata("checkin");
 
@@ -36,6 +38,27 @@ export default async function ClientCheckinPage({ params }: PageProps<"/kunde/ch
     if (offer.offered) {
       const note = offer.consent ? await loadVoiceNote(checkin.id) : null;
       voice = { state: offer.consent ? "ready" : "consent", summary: note?.summary ?? null, points: note?.points ?? [], transcript: note?.transcript ?? null };
+    }
+  }
+
+  // N14: eigene Wochenbilanz vor dem Abschicken (respektiert „Kalorien/Gewicht ausblenden“)
+  let weekLines: string[] | undefined;
+  if (editable) {
+    const [data, { data: hide }] = await Promise.all([
+      loadDayData(clientId, today, 14),
+      supabase.from("client_nutrition_settings").select("hide_calories, hide_body_weight").eq("client_id", clientId).maybeSingle(),
+    ]);
+    const s = weekSummary(data.days, data.weighIns);
+    const nf = (n: number, d = 0) => formatNumber(n, locale, d);
+    weekLines = [];
+    if (s.trainings) weekLines.push(t("smart.checkinPreview.trainings", { n: s.trainings }));
+    if (s.loggedDays) {
+      weekLines.push(t("smart.checkinPreview.logged", { n: s.loggedDays }));
+      if (!hide?.hide_calories && s.avgKcal != null) weekLines.push(t("smart.checkinPreview.kcal", { kcal: nf(s.avgKcal), protein: nf(s.avgProtein ?? 0) }));
+    }
+    if (!hide?.hide_body_weight && s.weightChange != null) weekLines.push(t("smart.checkinPreview.weight", { change: `${s.weightChange > 0 ? "+" : ""}${nf(s.weightChange, 1)}` }));
+    if (s.avgMood != null || s.avgSleep != null) {
+      weekLines.push(t("smart.checkinPreview.daily", { mood: s.avgMood != null ? nf(s.avgMood, 1) : "–", energy: s.avgEnergy != null ? nf(s.avgEnergy, 1) : "–", sleep: s.avgSleep != null ? nf(s.avgSleep, 1) : "–" }));
     }
   }
 
@@ -68,7 +91,7 @@ export default async function ClientCheckinPage({ params }: PageProps<"/kunde/ch
         <>
           {checkin.status === "submitted" && <Alert tone="info" className="mb-4">{t("checkinClient.editHint")}</Alert>}
           <CheckinForm id={checkin.id} status={checkin.status} questions={checkin.questions} initialAnswers={answers}
-            initialAttachments={attachments} initialNote={checkin.client_note ?? ""} initialCall={checkin.call_requested} voice={voice} />
+            initialAttachments={attachments} initialNote={checkin.client_note ?? ""} initialCall={checkin.call_requested} voice={voice} weekLines={weekLines} />
         </>
       ) : (
         <>

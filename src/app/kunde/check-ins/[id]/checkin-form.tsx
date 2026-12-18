@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Camera, Paperclip, X } from "lucide-react";
+import { BarChart3, Camera, Paperclip, X } from "lucide-react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,8 @@ interface Props {
   voice?: VoiceOffer;
   /** Fragen, die zuletzt per Sprache vorausgefüllt wurden */
   initialAiKeys?: string[];
+  /** N14: eigene Wochenbilanz (fertige Zeilen) vor dem Abschicken */
+  weekLines?: string[];
 }
 
 export function CheckinForm(props: Props) {
@@ -105,6 +107,23 @@ export function CheckinForm(props: Props) {
           {error?.field === q.key && <p role="alert" className="mt-2 text-sm text-danger">{t(error.message as MessageKey)}</p>}
         </Card>
       ))}
+      {props.weekLines && (
+        <Card className="space-y-3 border-gold/40 p-4" data-testid="checkin-week-preview">
+          <div>
+            <h2 className="flex items-center gap-2 font-semibold"><BarChart3 className="size-4 text-gold" aria-hidden />{t("smart.checkinPreview.title")}</h2>
+            <p className="text-sm text-fg-2">{t("smart.checkinPreview.lead")}</p>
+          </div>
+          {props.weekLines.length ? (
+            <>
+              <ul className="list-disc space-y-1 pl-5 text-sm">{props.weekLines.map((l) => <li key={l}>{l}</li>)}</ul>
+              <Button size="sm" variant="secondary" data-testid="checkin-week-add"
+                onClick={() => { const add = props.weekLines!.join("\n"); setNote((n) => (n.includes(add) ? n : (n.trim() ? `${n.trim()}\n${add}` : add)).slice(0, 4000)); }}>
+                {t("smart.checkinPreview.add")}
+              </Button>
+            </>
+          ) : <p className="text-sm text-fg-3">{t("smart.checkinPreview.empty")}</p>}
+        </Card>
+      )}
       <Card className="space-y-3 p-4">
         <label htmlFor="ci-note" className="block text-sm font-medium">{t("checkinClient.note")} <span className="font-normal text-fg-3">({t("common.optional")})</span></label>
         <Textarea id="ci-note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={4000} rows={3} />

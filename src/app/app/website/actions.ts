@@ -41,6 +41,7 @@ export async function saveSiteAction(_prev: ActionState, form: FormData): Promis
     formats: d.formats, package_ids: d.package_ids,
     qualifications_confirmed_at: qualifications.length === 0 ? null : confirmed ? new Date().toISOString() : unchanged ? current.qualifications_confirmed_at : null,
     show_prices: form.get("show_prices") === "on", show_application: form.get("show_application") === "on", show_contact: form.get("show_contact") === "on",
+    show_results_seal: form.get("show_results_seal") === "on",
     noindex: form.get("noindex") === "on", published: form.get("published") === "on",
   };
   const { error } = await supabase.from("coach_sites").upsert(row, { onConflict: "organization_id" });

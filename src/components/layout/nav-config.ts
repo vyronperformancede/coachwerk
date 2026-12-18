@@ -120,6 +120,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/statistiken", label: "nav.reports", icon: "BarChart3", permission: "reports.view", feature: "analytics", group: "insights" },
   { href: "/app/umsatz", label: "nav.revenueCockpit", icon: "TrendingUp", permission: "payments.view", feature: "finance", group: "insights" },
   { href: "/app/kundenbindung", label: "nav.retention", icon: "HeartHandshake", permission: "clients.manage", group: "insights" },
+  { href: "/app/coach-einblicke", label: "nav.coachInsights", icon: "Lightbulb", permission: "progress.view", group: "insights" },
   { href: "/app/automatisierungen", label: "nav.automations", icon: "Workflow", permission: "automations.manage", feature: "automations", group: "insights" },
   // Verwaltung
   { href: "/app/team", label: "nav.team", icon: "UsersRound", permission: "team.view", group: "admin" },
@@ -146,6 +147,7 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/nachrichten", label: "nav.messages", icon: "MessageCircle", bottom: true },
   // Mein Coaching
   { href: "/kunde/check-ins", label: "nav.checkins", icon: "ClipboardCheck", group: "myCoaching" },
+  { href: "/kunde/zielvertrag", label: "nav.goalContract", icon: "FileSignature", group: "myCoaching" },
   { href: "/kunde/roadmap", label: "nav.roadmap", icon: "Route", group: "myCoaching" },
   { href: "/kunde/berichte", label: "nav.weeklyReports", icon: "FileText", group: "myCoaching" },
   { href: "/kunde/tests", label: "nav.assessments", icon: "Gauge", group: "myCoaching" },

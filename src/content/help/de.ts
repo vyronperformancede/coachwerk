@@ -847,6 +847,39 @@ export const helpDe: HelpTexts = {
         "Auf deiner Domain gibt es keine Anmeldung per Passkey, Google oder Apple. Diese bleiben unter {product}.",
       ],
     },
+    "coach-einblicke": {
+      title: "Coach-Einblicke: Kapazitäts-Planer, Plan-Wirksamkeit, Klienten-Zwillinge und Check-in-Vorschau",
+      summary: "Wie viele Kunden noch passen, welche deiner Vorlagen am besten wirken und was bei ähnlichen Kunden funktioniert hat. Alles aus deinen eigenen Daten, ohne KI.",
+      steps: [
+        "Öffne im Menü unter „Auswertung“ den Punkt „Coach-Einblicke“.",
+        "Kapazitäts-Planer: Oben stehen deine aktiven Kunden sowie Check-ins und Nachrichten pro Woche aus den letzten 4 Wochen. Trag ein, wie viele Minuten du je Check-in, je Nachricht und je Kunde brauchst und wie viele Stunden du pro Woche coachen willst.",
+        "Der Balken zeigt deine Auslastung und wie viele Kunden noch passen (mit 10 % Puffer). Ab 85 % warnt die App, über 100 % bist du überlastet.",
+        "Plan-Wirksamkeit: Die Tabelle zeigt je Trainings-Vorlage, wie viele Kunden sie hatten, die Gewichtsveränderung je 4 Wochen, die Check-in-Quote und die Trainings pro Woche.",
+        "Klienten-Zwillinge: In der Kundenakte siehst du bis zu 3 frühere Kunden mit ähnlichem Start (Ziel, Erfahrung, Alter, Startgewicht), ihr Ergebnis in den ersten 12 Wochen, ihre Check-in-Quote und ihren Plan.",
+        "Check-in-Vorschau: Deine Kunden sehen beim Ausfüllen eines Check-ins ihre Woche in Zahlen (Trainings, Ernährung, Gewicht, Tagesform) und können sie mit einem Tipp in ihre Notiz übernehmen.",
+      ],
+      tips: [
+        "Deine Minuten-Annahmen bleiben in deinem Browser gespeichert.",
+        "Je vollständiger Ziel, Erfahrung, Geburtsdatum und Gewicht gepflegt sind, desto besser passen die Zwillinge.",
+        "Zahlen zeigen Zusammenhänge, keine Beweise. Ab etwa 3 Kunden je Vorlage werden sie aussagekräftig.",
+      ],
+    },
+    "zielvertrag-und-siegel": {
+      title: "Zielvertrag und Ergebnis-Siegel",
+      summary: "Vereinbare mit deinem Kunden ein Ziel mit Meilensteinen, die sich automatisch abhaken, und zeig auf deiner Website echte, anonyme Ergebnisse.",
+      steps: [
+        "Öffne die Kundenakte und tippe auf „Neuen Zielvertrag anlegen“.",
+        "Gib Titel und Vereinbarung ein, zum Beispiel was ihr beide zusagt. Lege bis zu 6 Meilensteine an: Messwert, Start- und Zielwert, optional ein Termin. Der Startwert ist mit der letzten Messung vorbelegt.",
+        "Tippe auf „Anlegen und unterschreiben“. Dein Kunde sieht auf seiner Startseite einen Hinweis und bestätigt den Vertrag mit seinem Namen. Danach sind Ziel und Meilensteine fest.",
+        "Sobald ein Messwert einen Meilenstein erreicht, ist er abgehakt. Unter „Als erreicht abschließen“ oder „Beenden“ schließt du den Vertrag ab.",
+        "Ergebnis-Siegel: Schalte unter „Website“ das Ergebnis-Siegel ein. Deine Website zeigt dann die durchschnittliche Gewichtsveränderung in den ersten 12 Wochen und deine Check-in-Quote der letzten 90 Tage.",
+      ],
+      tips: [
+        "Das Siegel erscheint erst ab 5 Kunden mit 12 Wochen Betreuung bzw. 20 Check-ins, damit niemand erkennbar ist.",
+        "Die Werte berechnet {product} aus den echten Daten. Du kannst sie nicht bearbeiten, das macht sie glaubwürdig.",
+        "Pro Kunde gibt es einen aktiven Zielvertrag.",
+      ],
+    },
     "abbruch-radar": {
       title: "Abbruch-Radar",
       summary: "Erkenne früh, welche Kunden abspringen könnten, und schick eine passende Nachricht.",

@@ -50,6 +50,7 @@ export const deNavMenu = {
     reports: "Kennzahlen zu Kunden, Umsatz und Aktivität über einen Zeitraum.",
     revenueCockpit: "Monatsumsatz, Prognose für 3 Monate und Hinweise wie auslaufende Verträge oder Upgrade-Kandidaten.",
     retention: "Abbruch-Radar: zeigt, welche Kunden abspringen könnten, mit Gründen und Nachrichtenvorschlag. Dazu Hinweise und Befragungen.",
+    coachInsights: "Kapazitäts-Planer (wie viele Kunden noch passen) und Plan-Wirksamkeit deiner Vorlagen über alle Kunden.",
     automations: "Wiederkehrende Abläufe automatisch erledigen lassen, etwa Begrüßungsnachrichten oder Erinnerungen.",
     team: "Mitarbeitende einladen und festlegen, was sie sehen und bearbeiten dürfen.",
     studio: "Standorte, Räume, Gruppenstunden und Anwesenheit per QR-Check-in.",
@@ -60,6 +61,7 @@ export const deNavMenu = {
     settings: "Profil, Branding, Benachrichtigungen, Abo und die Reihenfolge dieses Menüs.",
   },
   clientHelp: {
+    goalContract: "Eure Zielvereinbarung mit Meilensteinen, die sich aus deinen Messwerten automatisch abhaken.",
     home: "Dein Tag auf einen Blick: heutiges Training, Kalorien, Gewohnheiten und Neuigkeiten.",
     workout: "Dein Trainingsplan. Einheit starten, Sätze abhaken und Gewichte eintragen.",
     nutrition: "Ernährungstagebuch mit Lebensmittelsuche, Barcode-Scanner und deinen Zielen.",

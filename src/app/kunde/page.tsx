@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { OnboardingChecklist } from "@/components/growth/onboarding-checklist";
 import { InstallHint } from "@/components/pwa/install-hint";
-import { ClipboardCheck, Clapperboard, Dumbbell, Hourglass, ListTodo, Play, Salad, Scale, Sparkles } from "lucide-react";
+import { ClipboardCheck, Clapperboard, Dumbbell, FileSignature, Hourglass, ListTodo, Play, Salad, Scale, Sparkles } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -66,6 +66,7 @@ export default async function ClientHome() {
   const features = await loadOrgFeatures(membership.organizationId);
   const { data: testimonial } = membership.kind === "personal" ? { data: null } : await supabase.from("client_testimonials").select("status").eq("client_id", me.id).maybeSingle();
   const { data: socialConsent } = membership.kind === "personal" ? { data: null } : await supabase.from("client_social_consents").select("status").eq("client_id", me.id).maybeSingle();
+  const { count: unsignedContracts } = membership.kind === "personal" ? { count: 0 } : await supabase.from("goal_contracts").select("id", { count: "exact", head: true }).eq("client_id", me.id).eq("status", "active").is("client_signed_at", null);
   const { count: readyCapsules } = await supabase.from("time_capsules").select("id", { count: "exact", head: true }).eq("client_id", me.id).is("opened_at", null).lte("open_on", today);
 
   const [
@@ -162,6 +163,11 @@ export default async function ClientHome() {
       {personal && <OnboardingChecklist orgId={membership.organizationId} kind="personal" />}
       <DiscoveryCard items={discoveries} audience="client" />
 
+      {(unsignedContracts ?? 0) > 0 && (
+        <Link href="/kunde/zielvertrag" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm font-medium hover:border-gold" data-testid="contract-banner">
+          <FileSignature className="size-4 shrink-0 text-gold" aria-hidden />{t("smart.contract.homeBanner")}
+        </Link>
+      )}
       {(readyCapsules ?? 0) > 0 && (
         <Link href="/kunde/einblicke" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm font-medium hover:border-gold" data-testid="capsule-banner">
           <Hourglass className="size-4 shrink-0 text-gold" aria-hidden />{t("smart.insights.homeCapsule")}
