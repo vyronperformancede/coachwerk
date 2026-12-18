@@ -40,6 +40,17 @@ export const trRecovery: typeof deRecovery = {
   },
   saved: "Değerler kaydedildi.",
   delete: "Sil",
+  native: {
+    title: "Doğrudan Apple Sağlık'tan",
+    lead: "A-I-1 uygulamasında uyku, dinlenme nabzı ve HRV değerlerini kısayol olmadan doğrudan Apple Sağlık'tan okursun. İzin verdikten sonra uygulama bu sayfayı her açtığında son 14 günü eşitler.",
+    connect: "Apple Sağlık'a bağlan",
+    syncNow: "Şimdi eşitle",
+    syncing: "Eşitleniyor …",
+    synced: "Apple Sağlık'tan {count} gün aktarıldı.",
+    nothing: "Apple Sağlık'ta son 14 gün için değer bulunamadı. Sağlık uygulamasında Paylaşım › Uygulamalar › A-I-1 altında okumaya izin verildiğini kontrol et.",
+    failed: "Apple Sağlık okunamadı. Lütfen tekrar dene.",
+    note: "Uygulama yalnızca okur. Hangi değerleri okuyabileceğini Sağlık uygulamasında Paylaşım › Uygulamalar › A-I-1 altında istediğin zaman değiştirebilirsin.",
+  },
   apple: {
     title: "Apple Health'ten otomatik",
     lead: "iPhone'daki bir kestirme ile Apple Health değerlerini her sabah otomatik gönderir. Apple Watch ve verilerini Apple Health'e yazan her saatle çalışır (ör. Garmin, Oura, Polar, Whoop).",

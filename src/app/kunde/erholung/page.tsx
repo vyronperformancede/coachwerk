@@ -15,6 +15,7 @@ import { Checkbox, Field, Input } from "@/components/ui/form";
 import { HealthShareForm } from "@/components/health/share-form";
 import { LightDot, RecoveryCard } from "@/components/recovery/recovery-card";
 import { AppleTokenForm } from "@/components/recovery/apple-token";
+import { NativeHealthSync } from "@/components/recovery/native-health-sync";
 import {
   createRecoveryTokenAction, deleteRecoveryDataAction, deleteRecoveryLogAction, enableRecoveryAction, revokeRecoveryTokenAction,
   saveRecoveryLogAction, saveRecoverySettingsAction,
@@ -99,6 +100,8 @@ export default async function RecoveryPage({ searchParams }: PageProps<"/kunde/e
             ) : <p className="mt-4 text-sm text-fg-3">{t("recovery.historyEmpty")}</p>}
           </CardBody>
         </Card>
+
+        <NativeHealthSync />
 
         <Card data-testid="recovery-apple">
           <CardHeader title={t("recovery.apple.title")} description={t("recovery.apple.lead")} />
