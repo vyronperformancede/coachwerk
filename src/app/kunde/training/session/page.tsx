@@ -300,8 +300,17 @@ export default async function SessionPage({ searchParams }: PageProps<"/kunde/tr
     }
   }
 
+  // Geräte-Gedächtnis: gemerkte Einstellungen je Übung
+  const machines: Record<string, { id: string; gym: string; settings: string }[]> = {};
+  if (exerciseIds.length) {
+    const { data: ms } = await supabase.from("machine_settings").select("id, exercise_id, gym, settings")
+      .eq("client_id", clientId).in("exercise_id", exerciseIds).order("gym").limit(300);
+    for (const m of ms ?? []) (machines[m.exercise_id] ??= []).push({ id: m.id, gym: m.gym, settings: m.settings });
+  }
+
   return (
     <WorkoutTracker
+      machines={machines}
       videos={videos}
       sessionId={sessionId.success ? sessionId.data : null}
       serverState={serverState}

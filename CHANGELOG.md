@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Aufwärm-Rechner, Geräte-Gedächtnis, Belohnungen, Gym-Karte (2026-12-18)
+
+### Neu
+- Training: Knopf „Aufwärmen“ bei Übungen mit Gewicht (`src/lib/workout/warmup.ts`, Rampe 40–90 %, Stangenwahl), übernimmt offene Aufwärmsätze in den Tracker
+- Geräte-Gedächtnis (`machine_settings`): Einstellung je Übung und Studio direkt im Tracker, Übersicht `/kunde/training/geraete`
+- Eigene Belohnungen (`client_rewards`): `/kunde/belohnungen`, Fortschritt aus Trainings, Minuten, Lauf-km, Check-ins (`src/lib/rewards.ts`), max. 10 offene
+- Gym-Karte `/kunde/training/karte`: Trainingstag (oder letzte Trainings ohne Plan) druckbar und als Sperrbildschirm-PNG mit QR-Code (im Browser erzeugt)
+- Migration `20261218001700_gym_tools.sql`, RLS-Tests `tests/rls/gym-tools.test.ts`, Unit-Tests, Hilfe-Artikel `aufwaermen-und-geraete`, `gym-karte`, `eigene-belohnungen`
+
 ## [Unreleased] – Admin-Wachstum: gezielte Banner, Wunschliste, Rückgewinnung, Partner-Bereich, A/B-Tests (2026-12-18)
 
 ### Neu

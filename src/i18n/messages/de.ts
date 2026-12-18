@@ -34,6 +34,7 @@ import { deSubstitution } from "./substitution/de";
 import { deAdminInsights } from "./admin-insights/de";
 import { deSmart } from "./smart/de";
 import { deCompass, deMobility, deRace } from "./compass/de";
+import { deGymTools } from "./gym-tools/de";
 import { deEveryday } from "./everyday/de";
 import { deTogether } from "./together/de";
 import { deCoachTools } from "./coach-tools/de";
@@ -79,6 +80,7 @@ export const de = {
   coachTools: deCoachTools,
   adminOps: deAdminOps,
   adminGrowth: deAdminGrowth,
+  gymTools: deGymTools,
   mobility: deMobility,
   race: deRace,
   nutriTools: deNutriTools,
@@ -279,6 +281,7 @@ export const de = {
     pregnancy: "Schwangerschaft",
     league: "Wochen-Liga",
     trainingPartner: "Trainingspartner",
+    rewards: "Belohnungen",
     templateLibrary: "Vorlagen-Bibliothek",
     achievements: "Erfolge",
     referral: "Empfehlen",
@@ -3656,6 +3659,7 @@ export const de = {
       postureTimelapse: { title: "Haltungs-Check & Zeitraffer", text: "Die Kamera misst deine Haltung von vorne oder der Seite, mit Haltungswert, Verlauf und passenden Übungen. Dazu deine Fortschrittsfotos als Zeitraffer-Video (ab Plus). Bilder bleiben auf deinem Gerät." },
       appLock: { title: "App-Sperre mit Face ID", text: "Die App sperrt sich nach einer Weile ohne Nutzung und öffnet sich nur mit deinem Passkey: Face ID, Fingerabdruck oder Geräte-PIN." },
       together: { title: "Gemeinsam: Liga & Trainingspartner", text: "Wöchentliche Liga mit Spitznamen, Aufstieg bis Diamant und Punkten für Training, Ernährung und Gewohnheiten. Dazu Trainingspartner: Ihr seht die Sätze des anderen live und feuert euch an. Und ein Quiz, das dir den passenden Coach zeigt." },
+      gymTools: { title: "Aufwärmen, Geräte-Gedächtnis & Belohnungen", text: "Aufwärmsätze automatisch aus deinem Arbeitsgewicht, Sitzhöhe und Griff je Gerät und Studio gemerkt, eigene Belohnungen mit Fortschrittsbalken und dein Plan als Gym-Karte zum Drucken oder als Sperrbildschirm." },
       wishes: { title: "Wunschliste", text: "Dir fehlt eine Funktion? Schlag sie vor und stimme für Ideen anderer. Was die meisten wollen, bauen wir zuerst, und du siehst, was geplant und schon umgesetzt ist." },
       everyday: { title: "Alltag: Schlaf, Stress & Bewegungs-Snacks", text: "Schlaf-Coach aus deinen letzten 14 Nächten, geführte Atemübungen gegen Stress, Erinnerungen an 2-Minuten-Bewegung im Büro, eigene Selbstversuche mit Vorher-Nachher-Vergleich und eine große Ansicht mit mehr Kontrast. Ohne KI." },
       nutriTools: { title: "Restmakro-Puzzle, Vorrat & Heißhunger-SOS", text: "Was passt noch in deinen Tag? Kombinationen aus Lebensmitteln, die du oft isst, mit passenden Mengen. Dazu Tauschliste, Vorrat mit Haltbarkeit, Kochmodus mit Vorlesen und Familien-Portionen und ein 5-Minuten-SOS bei Heißhunger. Ohne KI." },
@@ -3709,6 +3713,9 @@ export const de = {
     trainingCompass: "Trainings-Kompass",
     mobility: "Mobility-Routinen",
     raceCalc: "Fitness-Rennen-Rechner",
+    gymCard: "Gym-Karte",
+    machineMemory: "Geräte-Gedächtnis",
+    rewards: "Eigene Belohnungen",
     insights: "Einblicke",
     revenueCockpit: "Umsatz-Cockpit",
     appBranding: "Kunden-App-Branding",

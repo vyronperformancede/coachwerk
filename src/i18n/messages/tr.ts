@@ -32,6 +32,7 @@ import { trSubstitution } from "./substitution/tr";
 import { trAdminInsights } from "./admin-insights/tr";
 import { trSmart } from "./smart/tr";
 import { trCompass, trMobility, trRace } from "./compass/tr";
+import { trGymTools } from "./gym-tools/tr";
 import { trEveryday } from "./everyday/tr";
 import { trTogether } from "./together/tr";
 import { trCoachTools } from "./coach-tools/tr";
@@ -81,6 +82,7 @@ export const tr: Messages = {
   coachTools: trCoachTools,
   adminOps: trAdminOps,
   adminGrowth: trAdminGrowth,
+  gymTools: trGymTools,
   mobility: trMobility,
   race: trRace,
   nutriTools: trNutriTools,
@@ -213,6 +215,7 @@ export const tr: Messages = {
     pregnancy: "Hamilelik",
     league: "Haftalık lig",
     trainingPartner: "Antrenman partneri",
+    rewards: "Ödüller",
     trainingCompass: "Antrenman pusulası",
     templateLibrary: "Şablon kütüphanesi",
     achievements: "Başarılar",
@@ -3205,6 +3208,7 @@ export const tr: Messages = {
       postureTimelapse: { title: "Duruş kontrolü ve hızlandırılmış video", text: "Kamera duruşunu önden veya yandan ölçer; duruş puanı, geçmiş ve uygun egzersizlerle. Ayrıca ilerleme fotoğrafların hızlandırılmış video olarak (Plus ile). Görüntüler cihazında kalır." },
       appLock: { title: "Face ID ile uygulama kilidi", text: "Uygulama bir süre kullanılmadığında kilitlenir ve yalnızca passkey'inle açılır: Face ID, parmak izi veya cihaz PIN'i." },
       together: { title: "Birlikte: lig ve antrenman partneri", text: "Takma adlarla haftalık lig, Elmas'a kadar yükselme ve antrenman, beslenme ve alışkanlıklar için puanlar. Ayrıca antrenman partneri: Birbirinizin setlerini canlı görür ve tezahürat yaparsınız. Bir de sana uygun koçu gösteren bir test." },
+      gymTools: { title: "Isınma, alet hafızası ve ödüller", text: "Çalışma ağırlığından otomatik ısınma setleri, alet ve salon bazında kaydedilen koltuk yüksekliği ve tutuş, ilerleme çubuklu kendi ödüllerin ve planın yazdırılabilir spor kartı ya da kilit ekranı olarak." },
       wishes: { title: "İstek listesi", text: "Bir özellik mi eksik? Öner ve başkalarının fikirlerine oy ver. En çok isteneni önce geliştiriyoruz; neyin planlandığını ve neyin tamamlandığını görürsün." },
       everyday: { title: "Günlük yaşam: uyku, stres ve hareket atıştırmalıkları", text: "Son 14 gecenden uyku koçu, strese karşı rehberli nefes egzersizleri, ofiste 2 dakikalık hareket hatırlatmaları, önce-sonra karşılaştırmalı kendi deneylerin ve daha yüksek kontrastlı büyük görünüm. Yapay zekâ yok." },
       nutriTools: { title: "Kalan makro bulmacası, kiler ve aşırı istek SOS", text: "Gününe daha ne sığar? Sık yediğin besinlerden uygun miktarlarla kombinasyonlar. Ayrıca takas listesi, son kullanma tarihli kiler, adımları sesli okuyan ve aile için porsiyonlayan pişirme modu ve aşırı istek için 5 dakikalık SOS. Yapay zekâ yok." },
@@ -3255,6 +3259,9 @@ export const tr: Messages = {
     trainingCompass: "Antrenman pusulası",
     mobility: "Mobilite rutinleri",
     raceCalc: "Fitness yarışı hesaplayıcı",
+    gymCard: "Spor kartı",
+    machineMemory: "Alet hafızası",
+    rewards: "Kendi ödüllerin",
     insights: "İçgörüler",
     revenueCockpit: "Gelir kokpiti",
     appBranding: "Danışan uygulaması markası",

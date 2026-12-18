@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Aufwärm-Rechner, Geräte-Gedächtnis, Belohnungen und Gym-Karte", items: [
+    "Aufwärm-Rechner im Training: aus deinem Arbeitsgewicht entstehen passende Aufwärmsätze, mit einem Tipp übernommen.",
+    "Geräte-Gedächtnis: Sitzhöhe, Pin und Griff je Übung und Studio merken. Beim nächsten Mal steht es direkt bei der Übung.",
+    "Eigene Belohnungen: selbst festlegen, womit du dich belohnst, mit automatischem Fortschrittsbalken.",
+    "Gym-Karte: dein Trainingstag als kleine Karte zum Drucken oder als Sperrbildschirm-Bild mit QR-Code.",
+  ] },
   { date: "2026-12-18", title: "Wunschliste und Partner-Bereich", items: [
     "Wunschliste: Schlag Funktionen vor, die dir fehlen, und stimme für Wünsche anderer. Du siehst, was geplant und was schon umgesetzt ist.",
     "Partner-Bereich: Wer einen eigenen Gutscheincode hat, sieht Einlösungen, zahlende Kunden und die Provision je Monat, ohne Kundendaten.",
@@ -343,6 +349,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Warm-up calculator, machine memory, rewards and gym card", items: [
+    "Warm-up calculator in your workout: your working weight turns into matching warm-up sets, added with one tap.",
+    "Machine memory: save seat height, pin and grip per exercise and gym. Next time it shows right at the exercise.",
+    "Own rewards: decide how you treat yourself, with an automatic progress bar.",
+    "Gym card: your workout day as a small card to print or as a lock screen image with a QR code.",
+  ] },
   { date: "2026-12-18", title: "Wishlist and partner area", items: [
     "Wishlist: suggest features you are missing and vote for other people's wishes. You can see what is planned and what is already done.",
     "Partner area: anyone with their own promo code sees redemptions, paying customers and commission per month, without customer data.",
@@ -672,6 +684,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Isınma hesaplayıcı, alet hafızası, ödüller ve spor kartı", items: [
+    "Antrenmanda ısınma hesaplayıcı: Çalışma ağırlığından uygun ısınma setleri çıkar, tek dokunuşla eklenir.",
+    "Alet hafızası: Koltuk yüksekliği, pim ve tutuşu egzersiz ve salon bazında kaydet. Bir dahaki sefere doğrudan egzersizde görünür.",
+    "Kendi ödüllerin: Kendini nasıl ödüllendireceğine sen karar ver, otomatik ilerleme çubuğuyla.",
+    "Spor kartı: Antrenman günün yazdırmak için küçük bir kart veya QR kodlu kilit ekranı görseli olarak.",
+  ] },
   { date: "2026-12-18", title: "İstek listesi ve ortaklık alanı", items: [
     "İstek listesi: Eksik olan özellikleri öner ve başkalarının isteklerine oy ver. Neyin planlandığını ve neyin tamamlandığını görürsün.",
     "Ortaklık alanı: Kendi kupon kodu olan herkes kullanımları, ödeme yapan müşterileri ve aylık komisyonu müşteri verisi olmadan görür.",

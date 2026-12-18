@@ -18,6 +18,7 @@ import { seedCompass } from "./compass-demo.mjs";
 import { seedEveryday } from "./everyday-demo.mjs";
 import { seedEverydayMore } from "./everyday-more-demo.mjs";
 import { seedTogether } from "./together-demo.mjs";
+import { seedGymTools } from "./gym-tools-demo.mjs";
 import { seedAdminOps } from "./admin-ops-demo.mjs";
 import { seedAdminGrowth } from "./admin-growth-demo.mjs";
 import { seedCoachTools } from "./coach-tools-demo.mjs";
@@ -238,6 +239,7 @@ await seedTogether(admin, { org, clientId: me.id, userId: jana.id, url: URL_, an
 await seedAdminOps(admin, { url: URL_, anon: ANON, password, domain: DOMAIN });
 await seedAdminGrowth(admin, { domain: DOMAIN, selfUserId: jana.id });
 await seedNutriTools(admin, { org, clientId: me.id });
+await seedGymTools(admin, { org, clientId: me.id });
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "lunch", "Bowl aus der Kantine", ["#c58b4a", "#3f8f3a", "#efe3c2"]);
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "breakfast", null, ["#e8c77a", "#b23a48", "#f3ead2"]);
 

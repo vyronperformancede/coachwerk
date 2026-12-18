@@ -32,6 +32,7 @@ import { enSubstitution } from "./substitution/en";
 import { enAdminInsights } from "./admin-insights/en";
 import { enSmart } from "./smart/en";
 import { enCompass, enMobility, enRace } from "./compass/en";
+import { enGymTools } from "./gym-tools/en";
 import { enEveryday } from "./everyday/en";
 import { enTogether } from "./together/en";
 import { enCoachTools } from "./coach-tools/en";
@@ -77,6 +78,7 @@ export const en: Messages = {
   coachTools: enCoachTools,
   adminOps: enAdminOps,
   adminGrowth: enAdminGrowth,
+  gymTools: enGymTools,
   mobility: enMobility,
   race: enRace,
   nutriTools: enNutriTools,
@@ -209,6 +211,7 @@ export const en: Messages = {
     pregnancy: "Pregnancy",
     league: "Weekly league",
     trainingPartner: "Training partner",
+    rewards: "Rewards",
     trainingCompass: "Training compass",
     templateLibrary: "Template library",
     achievements: "Achievements",
@@ -3201,6 +3204,7 @@ export const en: Messages = {
       postureTimelapse: { title: "Posture check & timelapse", text: "The camera measures your posture from the front or side, with a posture score, history and matching exercises. Plus your progress photos as a timelapse video (from Plus). Images stay on your device." },
       appLock: { title: "App lock with Face ID", text: "The app locks after a while without use and only opens with your passkey: Face ID, fingerprint or device PIN." },
       together: { title: "Together: league & training partner", text: "Weekly league with nicknames, promotion up to Diamond and points for training, nutrition and habits. Plus training partners: you see each other's sets live and cheer each other on. And a quiz that shows you the right coach." },
+      gymTools: { title: "Warm-up, machine memory & rewards", text: "Warm-up sets calculated from your working weight, seat height and grip saved per machine and gym, your own rewards with a progress bar and your plan as a gym card to print or as a lock screen." },
       wishes: { title: "Wishlist", text: "Missing a feature? Suggest it and vote for other people's ideas. What most people want gets built first, and you can see what is planned and already done." },
       everyday: { title: "Everyday: sleep, stress & movement snacks", text: "Sleep coach from your last 14 nights, guided breathing against stress, reminders for 2-minute movement at the office, your own self-experiments with a before-after comparison and a large view with more contrast. No AI." },
       nutriTools: { title: "Macro puzzle, pantry & craving SOS", text: "What still fits into your day? Combinations of foods you eat often, with matching amounts. Plus a swap list, a pantry with best-before dates, a cooking mode that reads steps aloud and scales for your family, and a 5-minute SOS for cravings. No AI." },
@@ -3251,6 +3255,9 @@ export const en: Messages = {
     trainingCompass: "Training compass",
     mobility: "Mobility routines",
     raceCalc: "Fitness race calculator",
+    gymCard: "Gym card",
+    machineMemory: "Machine memory",
+    rewards: "Own rewards",
     insights: "Insights",
     revenueCockpit: "Revenue cockpit",
     appBranding: "Client app branding",
