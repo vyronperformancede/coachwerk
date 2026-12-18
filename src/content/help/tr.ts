@@ -1821,7 +1821,8 @@ export const helpTr: HelpTexts = {
         "Giriş yapmış tüm kullanıcıların göreceği bir duyuru yaz.",
         "„Özellik bayrakları“ altında özellikleri açıp kapatırsın, örneğin kendi takibini yapanların kaydı veya tavsiye programı.",
       ],
-      tips: ["Maliyetli özellikleri (örneğin yapay zekâ) yalnızca onaylandıklarında aç.", "„auth.oauth_google“ ve „auth.oauth_apple“ Google veya Apple ile girişi gösterir. Sağlayıcı Supabase'de kurulduktan sonra aç."],
+      tips: [
+        "Özellik keşfi: Koçlar, danışanlar ve kendi takipçileri ana sayfada paketlerindeki hiç kullanmadıkları bir özellik hakkında bir ipucu görür. Herkes için kapatmak için “module.discovery” adlı bir anahtar oluştur ve kapalı bırak.","Maliyetli özellikleri (örneğin yapay zekâ) yalnızca onaylandıklarında aç.", "„auth.oauth_google“ ve „auth.oauth_apple“ Google veya Apple ile girişi gösterir. Sağlayıcı Supabase'de kurulduktan sonra aç."],
     },
     protokolle: {
       title: "Günlükler",

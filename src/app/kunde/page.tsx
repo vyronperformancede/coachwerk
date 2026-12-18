@@ -7,6 +7,8 @@ import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
 import { getActiveMembership, getProfile } from "@/server/auth";
 import { loadOrgFeatures, loadPersonalEntitlements } from "@/server/billing";
+import { loadClientDiscoveries } from "@/server/discovery";
+import { DiscoveryCard } from "@/components/discovery/discovery-card";
 import { loadOrgTz, loadUpcoming } from "@/server/calendar";
 import { loadUnreadTotal } from "@/server/messaging";
 import { loadTodayPlan } from "@/server/training";
@@ -142,6 +144,8 @@ export default async function ClientHome() {
     openCheckins?.length ? { href: `/kunde/check-ins/${openCheckins[0].id}`, label: t("client.quickCheckin"), icon: ClipboardCheck } : { href: "/kunde/gewohnheiten", label: t("client.quickHabits"), icon: ListTodo },
   ];
 
+  const discoveries = await loadClientDiscoveries(membership.organizationId, me.id, personal).catch(() => []);
+
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
@@ -155,6 +159,7 @@ export default async function ClientHome() {
         </Link>
       )}
       {personal && <OnboardingChecklist orgId={membership.organizationId} kind="personal" />}
+      <DiscoveryCard items={discoveries} audience="client" />
 
       {newAchievements.length > 0 && (
         <Link href="/kunde/erfolge" className="flex min-h-12 items-center gap-3 rounded-[var(--radius-card)] border border-gold/60 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="achievement-banner">

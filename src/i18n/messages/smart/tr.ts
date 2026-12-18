@@ -86,4 +86,9 @@ export const trSmart: typeof deSmart = {
       hint: "Setleri işaretle ve {n} hafta öncesinden daha güçlü olup olmadığını gör.",
     },
   },
+  discovery: {
+    kicker: "Keşfettin mi? Paketinde var",
+    try: "Dene",
+    known: "Zaten biliyorum",
+  },
 };
