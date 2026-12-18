@@ -1181,6 +1181,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_food_prices": {
+                  Row: {
+                    "client_id": string,"created_at": string,"id": string,"name": string,"organization_id": string,"pack_g": number,"price_cents": number,"protein_per_100": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"id": string,"name": string,"organization_id": string,"pack_g": number,"price_cents": number,"protein_per_100": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"organization_id"?: string,"pack_g"?: number,"price_cents"?: number,"protein_per_100"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_food_prices_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_food_prices_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_group_members": {
                   Row: {
                     "client_id": string,"group_id": string,"organization_id": string
@@ -1227,6 +1253,32 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "client_groups_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"client_imported_recipes": {
+                  Row: {
+                    "carbs_g": number | null,"client_id": string,"created_at": string,"fat_g": number | null,"id": string,"ingredients": (string)[],"kcal": number | null,"minutes": number | null,"name": string,"organization_id": string,"protein_g": number | null,"servings": number,"source_url": string,"steps": (string)[],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "carbs_g"?: number | null,"client_id": string,"created_at"?: string,"fat_g"?: number | null,"id": string,"ingredients"?: (string)[],"kcal"?: number | null,"minutes"?: number | null,"name": string,"organization_id": string,"protein_g"?: number | null,"servings"?: number,"source_url": string,"steps"?: (string)[],"updated_at"?: string
+                  }
+                  Update: {
+                    "carbs_g"?: number | null,"client_id"?: string,"created_at"?: string,"fat_g"?: number | null,"id"?: string,"ingredients"?: (string)[],"kcal"?: number | null,"minutes"?: number | null,"name"?: string,"organization_id"?: string,"protein_g"?: number | null,"servings"?: number,"source_url"?: string,"steps"?: (string)[],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_imported_recipes_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_imported_recipes_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
