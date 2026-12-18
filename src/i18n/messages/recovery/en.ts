@@ -40,6 +40,17 @@ export const enRecovery: typeof deRecovery = {
   },
   saved: "Values saved.",
   delete: "Delete",
+  native: {
+    title: "Directly from Apple Health",
+    lead: "In the A-I-1 app you read sleep, resting heart rate and HRV directly from Apple Health, without a shortcut. Once allowed, the app syncs the last 14 days every time you open this page.",
+    connect: "Connect Apple Health",
+    syncNow: "Sync now",
+    syncing: "Syncing …",
+    synced: "{count} days imported from Apple Health.",
+    nothing: "No values found in Apple Health for the last 14 days. In the Health app, check Sharing › Apps › A-I-1 to make sure reading is allowed.",
+    failed: "Apple Health could not be read. Please try again.",
+    note: "The app only reads. You can change which values it may read at any time in the Health app under Sharing › Apps › A-I-1.",
+  },
   apple: {
     title: "Automatically from Apple Health",
     lead: "With a shortcut on your iPhone, Apple Health sends your values automatically every morning. Works with Apple Watch and any watch that writes its data to Apple Health (e.g. Garmin, Oura, Polar, Whoop).",

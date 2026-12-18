@@ -38,6 +38,17 @@ export const deRecovery = {
   },
   saved: "Werte gespeichert.",
   delete: "Löschen",
+  native: {
+    title: "Direkt aus Apple Health",
+    lead: "In der A-I-1-App liest du Schlaf, Ruhepuls und HRV direkt aus Apple Health – ohne Kurzbefehl. Nach der Freigabe gleicht die App bei jedem Öffnen dieser Seite die letzten 14 Tage ab.",
+    connect: "Mit Apple Health verbinden",
+    syncNow: "Jetzt abgleichen",
+    syncing: "Wird abgeglichen …",
+    synced: "{count} Tage aus Apple Health übernommen.",
+    nothing: "In Apple Health wurden für die letzten 14 Tage keine Werte gefunden. Prüfe in der Health-App unter Teilen › Apps › A-I-1, ob Lesen erlaubt ist.",
+    failed: "Apple Health konnte nicht gelesen werden. Bitte versuche es noch einmal.",
+    note: "Die App liest nur. Welche Werte sie lesen darf, änderst du jederzeit in der Health-App unter Teilen › Apps › A-I-1.",
+  },
   apple: {
     title: "Automatisch aus Apple Health",
     lead: "Mit einem Kurzbefehl auf dem iPhone sendet Apple Health deine Werte jeden Morgen automatisch. Das funktioniert mit Apple Watch und mit jeder Uhr, die ihre Daten in Apple Health schreibt (z. B. Garmin, Oura, Polar, Whoop).",

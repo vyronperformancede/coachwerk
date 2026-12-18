@@ -104,3 +104,41 @@ export async function deleteRecoveryDataAction(_prev: ActionState, form: FormDat
   revalidate();
   redirect("/kunde/erholung?geloescht=1");
 }
+
+const nativeDays = z.array(z.object({
+  date: z.iso.date(),
+  sleep: z.number().int().min(0).max(1080).nullable(),
+  restingHr: z.number().int().min(25).max(140).nullable(),
+  hrv: z.number().int().min(5).max(300).nullable(),
+})).max(31);
+
+/**
+ * Werte aus Apple Health, gelesen von der nativen iOS-App (Plugin „Health“) – angemeldet, also ohne Kurzbefehl-Schlüssel.
+ * Fehlende Werte eines Tages überschreiben vorhandene nicht. Nur die letzten 30 Tage, keine Zukunft.
+ */
+export async function importAppleHealthAction(days: unknown): Promise<ActionState> {
+  const { clientId, membership } = await requireClient();
+  const parsed = nativeDays.safeParse(days);
+  if (!parsed.success) return { error: "errors.validation" };
+  const today = new Date();
+  const max = new Date(today.getTime() + 86_400_000).toISOString().slice(0, 10);
+  const min = new Date(today.getTime() - 31 * 86_400_000).toISOString().slice(0, 10);
+  const list = parsed.data.filter((d) => d.date >= min && d.date <= max && (d.sleep != null || d.restingHr != null || d.hrv != null));
+  if (!list.length) return { ok: true, message: "recovery.native.nothing", data: { count: "0" } };
+  const supabase = await createClient();
+  const { data: existing, error: readError } = await supabase.from("recovery_logs")
+    .select("log_date, sleep_minutes, resting_hr, hrv_ms").eq("client_id", clientId).in("log_date", list.map((d) => d.date));
+  if (readError) return { error: mapError(readError.message) };
+  const prev = new Map((existing ?? []).map((r) => [r.log_date, r]));
+  const rows = list.map((d) => {
+    const p = prev.get(d.date);
+    return {
+      organization_id: membership.organizationId, client_id: clientId, log_date: d.date, source: "apple_health",
+      sleep_minutes: d.sleep ?? p?.sleep_minutes ?? null, resting_hr: d.restingHr ?? p?.resting_hr ?? null, hrv_ms: d.hrv ?? p?.hrv_ms ?? null,
+    };
+  });
+  const { error } = await supabase.from("recovery_logs").upsert(rows, { onConflict: "client_id,log_date" });
+  if (error) return { error: mapError(error.message) };
+  revalidate();
+  return { ok: true, message: "recovery.native.synced", data: { count: String(rows.length) } };
+}

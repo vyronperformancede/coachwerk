@@ -1,0 +1,22 @@
+{
+  "name": "a-i-1-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native iOS-Hülle für a-i-1.de (Capacitor) mit Apple Health",
+  "scripts": {
+    "sync": "cap sync ios",
+    "assets": "node scripts/ios-assets.mjs"
+  },
+  "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "@capgo/capacitor-health": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,13 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>A-I-1 – offline</title>
+<style>html,body{margin:0;height:100%;background:#080808;color:#f2efe6;font-family:-apple-system,system-ui,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;box-sizing:border-box}
+h1{color:#CFAE5A;font-size:22px;margin:0}p{margin:0;opacity:.8;max-width:320px;line-height:1.45}
+button{margin-top:10px;background:#CFAE5A;color:#080808;border:0;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:600}</style></head>
+<body><main>
+<h1 id="t">Keine Verbindung</h1>
+<p id="d">A-I-1 braucht eine Internetverbindung. Prüfe WLAN oder mobile Daten und versuche es erneut.</p>
+<button id="b" onclick="location.replace('https://a-i-1.de/app')">Erneut versuchen</button>
+</main><script>
+var l=(navigator.language||"de").slice(0,2),T={en:["No connection","A-I-1 needs an internet connection. Check Wi-Fi or mobile data and try again.","Try again"],tr:["Bağlantı yok","A-I-1 internet bağlantısı gerektirir. Wi-Fi veya mobil veriyi kontrol edip tekrar dene.","Tekrar dene"]};
+if(T[l]){t.textContent=T[l][0];d.textContent=T[l][1];b.textContent=T[l][2];document.documentElement.lang=l}
+</script></body></html>

@@ -1,0 +1,7 @@
+"CFBundleDisplayName" = "A-I-1";
+"NSHealthShareUsageDescription" = "A-I-1, toparlanma ışığını hesaplamak için Apple Sağlık'tan uyku, dinlenme nabzı ve kalp atış hızı değişkenliği verilerini okur. Değerler yalnızca onayından sonra aktarılır.";
+"NSHealthUpdateUsageDescription" = "A-I-1, Apple Sağlık'a veri yazmaz.";
+"NSCameraUsageDescription" = "A-I-1 kamerayı ilerleme fotoğrafları, yemek fotoğrafları, barkod tarama ve form kontrolü için kullanır.";
+"NSPhotoLibraryUsageDescription" = "İlerleme ve yemek fotoğraflarını yükleyebilmen için A-I-1'in fotoğraflarına erişmesi gerekir.";
+"NSMicrophoneUsageDescription" = "A-I-1 mikrofonu sesli check-in, dikte ve sesli mesajlar için kullanır.";
+"NSLocationWhenInUseUsageDescription" = "A-I-1 konumunu yalnızca koşu sırasında mesafe ve tempoyu kaydetmek için kullanır.";
