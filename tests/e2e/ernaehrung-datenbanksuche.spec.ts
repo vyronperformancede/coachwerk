@@ -26,7 +26,7 @@ test("Grunddatenbank: Haferflocken erscheinen beim Tippen und lassen sich mit Po
   await expect(page.getByTestId("slot-breakfast").getByText("139.2 kcal").or(page.getByTestId("slot-breakfast").getByText("139 kcal")).first()).toBeVisible();
 
   // Danach ist es ein eigenes Lebensmittel (kein Duplikat bei erneuter Auswahl)
-  await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack hinzufügen/ }).click();
+  await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack 1 hinzufügen/ }).click();
   await page.getByRole("dialog").getByLabel("Lebensmittel suchen …").fill("Haferfl");
   await expect(page.getByRole("dialog").getByRole("button", { name: /^Haferflocken 348 kcal/ })).toHaveCount(1);
 
@@ -58,7 +58,7 @@ test("Leere Organisation: Markenprodukt über die Lebensmitteldatenbank finden u
   if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/3-eingetragen.png` });
 
   // Danach ist das Produkt eigenes Lebensmittel und erscheint sofort bei der normalen Suche
-  await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack hinzufügen/ }).click();
+  await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack 1 hinzufügen/ }).click();
   await page.getByRole("dialog").getByLabel("Lebensmittel suchen …").fill("Testmühle");
   await expect(page.getByRole("dialog").getByRole("button", { name: /^Haferflocken zart Testmühle/ })).toBeVisible();
 });
@@ -87,8 +87,8 @@ test("Tagebuch: Tagesziel, Ein-Tipp-Plus, Portion ändern, Schnelleintrag, Zulet
 
   // Eigenes Tagesziel
   await page.goto("/kunde/ernaehrung/einstellungen");
-  await page.getByLabel("Kalorien (kcal)").fill("2000");
-  await page.getByLabel("Protein (g)").fill("150");
+  await page.locator("input[name=kcal_goal]").fill("2000");
+  await page.locator("input[name=protein_goal_g]").fill("150");
   await page.getByRole("button", { name: "Ziele speichern" }).click();
   await expect(page.getByText("Änderungen gespeichert.")).toBeVisible();
   await page.goto("/kunde/ernaehrung");
@@ -165,7 +165,7 @@ test("Markenprodukte aus dem lokalen Auszug erscheinen beim Tippen und per Barco
   await expect(page.getByTestId("slot-breakfast").getByText("190 kcal").first()).toBeVisible();
 
   // Barcode wird zuerst im lokalen Auszug gesucht (kein Aufruf bei Open Food Facts nötig)
-  await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack hinzufügen/ }).click();
+  await page.getByTestId("slot-snack").getByRole("button", { name: /Zu Snack 1 hinzufügen/ }).click();
   await page.getByRole("dialog").getByLabel("Lebensmittel suchen …").fill("40000000801");
   await page.getByRole("dialog").getByRole("button", { name: "Barcode suchen" }).click();
   await expect(page.getByRole("dialog").getByText("Prüfmüsli Beere")).toBeVisible();

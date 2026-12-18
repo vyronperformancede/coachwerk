@@ -44,7 +44,9 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   if (membership.kind === "personal" && !(await loadOrgFeatures(membership.organizationId)).has("nutrition")) redirect("/kunde/abo?funktion=nutrition");
   const { t } = await getT();
   const today = isoDateInTz(new Date());
-  const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).catch(today).parse((await searchParams).date);
+  // Auch zukünftige Tage (Mahlzeiten vorplanen), höchstens ein Jahr voraus
+  const parsedDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).catch(today).parse((await searchParams).date);
+  const date = parsedDate > shift(today, 366) ? today : parsedDate;
   const supabase = await createClient();
   const weekStart = shift(date, -weekdayIndex(date));
   const weekEnd = shift(weekStart, 6);
@@ -122,7 +124,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   });
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <div className="mx-auto max-w-2xl space-y-4 pb-20 lg:pb-0">
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold tracking-tight">{t("diary.title")}</h1>
         <div className="flex gap-1">
@@ -134,6 +136,33 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
         </div>
       </div>
       <WeekStrip date={date} today={today} weekStart={weekStart} filled={weekDays.filter((d) => d.count > 0).map((d) => d.date)} />
+      {date > today && <Alert tone="info" data-testid="future-day">{t("diary3.futureDay")}</Alert>}
+      {dayType && (
+        <div data-testid="day-type">
+          <Badge tone={dayType === "training" ? "gold" : "neutral"}>
+            {goals.kcal && !(settings?.hide_calories)
+              ? t("nutriGoals.dayType.chip", { type: t(`nutriGoals.dayType.${dayType}`), kcal: goals.kcal })
+              : t(`nutriGoals.dayType.${dayType}`)}
+          </Badge>
+        </div>
+      )}
+      <Diary
+        date={date}
+        today={today}
+        yesterday={yesterday}
+        yesterdaySlots={[...new Set((yest ?? []).map((r) => r.slot))]}
+        goals={goals}
+        hideCalories={settings?.hide_calories ?? false}
+        planName={assignment?.nutrition_plans?.name ?? null}
+        planDay={planDay}
+        logs={(logs ?? []) as DiaryLog[]}
+        waterMl={water?.ml ?? 0}
+        feedback={(feedback ?? []).map((f) => f.body)}
+        savedMeals={saved ?? []}
+        favoriteIds={(favs ?? []).map((f) => f.food_id)}
+        photos={photos}
+        canChat={membership.kind !== "personal"}
+      />
       {menuScan && menuScan.state !== "off" && menuScan.state !== "trial" && (
         <Link href="/kunde/ernaehrung/speisekarte" data-testid="menu-scan-link"
           className="flex min-h-11 items-center gap-3 rounded-xl border border-gold/40 bg-surface px-4 py-3 hover:border-gold">
@@ -167,34 +196,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
           <p className="text-xs text-fg-3">{cycleNote === "own" ? t("cycleSync.kcalHint", { kcal: cycleKcal }) : t("cycleSync.kcalPlanHint")}</p>
         </div>
       )}
-      {dayType && (
-        <div data-testid="day-type">
-          <Badge tone={dayType === "training" ? "gold" : "neutral"}>
-            {goals.kcal && !(settings?.hide_calories)
-              ? t("nutriGoals.dayType.chip", { type: t(`nutriGoals.dayType.${dayType}`), kcal: goals.kcal })
-              : t(`nutriGoals.dayType.${dayType}`)}
-          </Badge>
-        </div>
-      )}
-      {activeFast && fastingCard}
-      <Diary
-        date={date}
-        yesterday={yesterday}
-        yesterdaySlots={[...new Set((yest ?? []).map((r) => r.slot))]}
-        goals={goals}
-        hideCalories={settings?.hide_calories ?? false}
-        planName={assignment?.nutrition_plans?.name ?? null}
-        planDay={planDay}
-        logs={(logs ?? []) as DiaryLog[]}
-        waterMl={water?.ml ?? 0}
-        feedback={(feedback ?? []).map((f) => f.body)}
-        savedMeals={saved ?? []}
-        favoriteIds={(favs ?? []).map((f) => f.food_id)}
-        week={weekDays}
-        photos={photos}
-        canChat={membership.kind !== "personal"}
-      />
-      {!activeFast && fastingCard}
+      {fastingCard}
       {supplements.hasAny && <SupplementChecklist compact date={date} due={supplements.due} taken={supplements.taken} />}
       {microList.length > 0 && <MicroTable items={microList} title={t("nutritionExt.micros.today")} />}
       <p className="text-xs text-fg-3">{t("nutrition.disclaimer")} {t("nutrition.offAttribution")}</p>

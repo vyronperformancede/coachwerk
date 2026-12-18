@@ -13,7 +13,7 @@ import { FormError } from "@/components/ui/form-message";
 import { cn } from "@/components/ui/cn";
 import { initialState } from "@/lib/action-state";
 import { isVirtualFood, itemNutrients, type ItemRef } from "@/lib/nutrition/plan";
-import type { MealSlot } from "@/lib/validation/nutrition";
+import { DIARY_SLOTS, type MealSlot } from "@/lib/validation/nutrition";
 import type { OffFood } from "@/lib/nutrition/open-food-facts";
 import { createBarcodeReader, pickProductCode } from "@/lib/barcode/detector";
 import { createOwnFoodAction, loadLogItemAction, loadQuickListsAction, lookupBarcodeAction, resolveBaseFoodClientAction, searchClientItemsAction, searchOffClientAction, type QuickItem } from "./actions";
@@ -23,7 +23,7 @@ type View = "list" | "portion" | "scan" | "own" | "quick";
 type Tab = "all" | "recent" | "favorites" | "own" | "meals";
 type Unit = "g" | "ml" | "serving";
 const TABS: Tab[] = ["all", "recent", "favorites", "own", "meals"];
-const MEAL_CHIPS: MealSlot[] = ["breakfast", "lunch", "dinner", "snack"];
+const MEAL_CHIPS: MealSlot[] = [...DIARY_SLOTS];
 
 
 const num = (v: string) => Number(v.replace(",", "."));

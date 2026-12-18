@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Ernährungstagebuch im Tagebuch-Stil (2026-12-18)
+
+### Geändert
+- `/kunde/ernaehrung`: kompakte Tagesrechnung (Ziel − Bisher = Übrig, Makro-Balken) statt Ring, Mahlzeiten in Tagesreihenfolge mit Zeitfenstern (`DIARY_SLOTS`, `SLOT_WINDOWS`), Wasser als Zeile (±0,25 L), Zeile „Aktivitäten“, Wochen-Balken entfernt (Wochenauswertung bleibt). Zusatzkarten (Vorschlag, Scanner, Fasten) stehen unter dem Tagebuch
+- Neues „+“ (FAB) mit Tagebucheintrag: Lebensmittel → Mahlzeit wählen (Vorauswahl nach Uhrzeit), Aktivität, Wasser, Gewicht
+- Zukünftige Tage (bis 1 Jahr) in der Wochenleiste anwählbar, Hinweis „Tag im Voraus planen“
+- Mahlzeiten `snack_2`, `snack_3` (Migration `20261218000200_meal_slots_snacks.sql`, Enum-Werte); `snack` heißt jetzt „Snack 1“
+
 ## [Unreleased] – Gruppiertes Menü in der Kunden-App (2026-12-18)
 
 ### Geändert
