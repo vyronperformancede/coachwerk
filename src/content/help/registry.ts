@@ -102,6 +102,8 @@ export const helpArticles = [
   { slug: "coach-bewerten", area: "selbst-tracker", group: "self-coach" },
   { slug: "abo-verwalten", area: "selbst-tracker", group: "self-account", shot: desktop("self", "/kunde/abo"), appPaths: ["/kunde/abo"] },
   { slug: "freunde-empfehlen", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/empfehlen"), appPaths: ["/kunde/empfehlen"] },
+  { slug: "wuensche-und-ideen", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/wuensche"), appPaths: ["/kunde/wuensche"] },
+  { slug: "partner-bereich-app", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/partner"), appPaths: ["/kunde/partner"] },
   { slug: "einstellungen-kunde", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen"), appPaths: ["/kunde/einstellungen", "/kunde/benachrichtigungen"] },
   { slug: "face-id-anmeldung", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#passkeys") },
   { slug: "app-sperre", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#app-sperre", "[data-testid=app-lock-settings]") },
@@ -183,6 +185,8 @@ export const helpArticles = [
   { slug: "empfehlen-coach", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/empfehlen"), appPaths: ["/app/empfehlen"] },
   { slug: "api-und-webhooks", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/integrationen"), appPaths: ["/app/integrationen"] },
   { slug: "datenschutz-coach", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/datenschutz"), appPaths: ["/app/datenschutz"] },
+  { slug: "wunschliste", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/wuensche"), appPaths: ["/app/wuensche"] },
+  { slug: "partner-bereich", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/partner"), appPaths: ["/app/partner"] },
   { slug: "support", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/support"), appPaths: ["/app/support"] },
 
   // ── Super-Admin ────────────────────────────────────────────────
@@ -202,6 +206,11 @@ export const helpArticles = [
   { slug: "coach-gesundheit", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/coach-gesundheit"), appPaths: ["/admin/coach-gesundheit"] },
   { slug: "funktions-pfade", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/funktions-pfade"), appPaths: ["/admin/funktions-pfade"] },
   { slug: "tarif-ansicht", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/tarif-ansicht"), appPaths: ["/admin/tarif-ansicht"] },
+  { slug: "gezielte-banner", area: "admin", group: "admin-operations", shot: desktop("admin", "/admin/system", "[data-testid=banner-admin]") },
+  { slug: "wuensche-pruefen", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/wuensche?filter=alle"), appPaths: ["/admin/wuensche"] },
+  { slug: "rueckgewinnung", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/rueckgewinnung"), appPaths: ["/admin/rueckgewinnung"] },
+  { slug: "partner-verwalten", area: "admin", group: "admin-money", shot: desktop("admin", "/admin/partner"), appPaths: ["/admin/partner"] },
+  { slug: "ab-tests", area: "admin", group: "admin-customers", shot: desktop("admin", "/admin/ab-tests"), appPaths: ["/admin/ab-tests"] },
 ] as const satisfies readonly HelpArticleMeta[];
 
 export type HelpSlug = (typeof helpArticles)[number]["slug"];

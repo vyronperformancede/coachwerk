@@ -8,6 +8,8 @@ import { loadEntitlements, loadPlans } from "@/server/billing";
 import { loadCoachNav } from "@/server/coach-nav";
 import type { NavItem } from "@/components/layout/nav-config";
 import { loadUnreadNotificationCount } from "@/server/notifications";
+import { isAffiliate } from "@/server/admin-growth";
+import { TargetedBanners } from "@/components/admin-growth/targeted-banners";
 
 export default async function CoachLayout({ children }: LayoutProps<"/app">) {
   const { user, membership, permissions } = await requireStaff();
@@ -28,6 +30,8 @@ export default async function CoachLayout({ children }: LayoutProps<"/app">) {
   const plan = ent?.planName
     ? { name: ent.planName, status: ent.status, upgrade: running && higher, href: permissions.has("billing.manage") && (!running || higher) ? "/app/einstellungen/abo#tarife" : undefined }
     : undefined;
+  // Partner-Bereich nur für Personen mit zugeordnetem Gutscheincode
+  if (await isAffiliate()) items.splice(Math.max(0, items.findIndex((i) => i.group === "footer")), 0, { href: "/app/partner", label: "nav.partnerArea", icon: "Handshake", group: "admin" });
   if (await isSuperAdmin()) items.push({ href: "/admin", label: "nav.admin", icon: "ShieldCheck" });
   return (
     <>
@@ -35,6 +39,7 @@ export default async function CoachLayout({ children }: LayoutProps<"/app">) {
       <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={membership.organizationName} notifications={{ href: "/app/benachrichtigungen", count: notes }} plan={plan}
         search="coach" tour={{ kind: "coach", auto: !(profile?.tours_seen ?? []).includes("coach") }}>
         <SystemNoticeGate>
+          <TargetedBanners orgId={membership.organizationId} />
           {ent && <SubscriptionBanner ent={ent} canManage={permissions.has("billing.manage")} />}
           {children}
         </SystemNoticeGate>

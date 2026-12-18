@@ -17,6 +17,8 @@ import { createClient } from "@/lib/supabase/server";
 import { loadMyCoachRequest } from "@/server/marketplace";
 import { brandedMetadata, loadAppBranding } from "@/server/app-branding";
 import { AppLock } from "@/components/security/app-lock";
+import { isAffiliate } from "@/server/admin-growth";
+import { TargetedBanners } from "@/components/admin-growth/targeted-banners";
 import type { Metadata } from "next";
 
 /** Kunden eines Coaches mit Business-Branding: Tab-Titel, Startbildschirm-Name und -Icon des Coaches. */
@@ -56,6 +58,8 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
   const { t } = importPending ? await getT() : { t: null };
   // Menü: Gruppen, Sperren und persönliche Reihenfolge aus loadClientNav; Zähler für ungelesene Nachrichten
   const items = nav.map((i) => (i.href === "/kunde/nachrichten" && !i.locked ? { ...i, badge: unread } : i));
+  // Partner-Bereich nur für Personen mit zugeordnetem Gutscheincode
+  if (membership && (await isAffiliate())) items.splice(Math.max(0, items.findIndex((i) => i.group === "footer")), 0, { href: "/kunde/partner", label: "nav.partnerArea", icon: "Handshake", group: "account", personal: true });
   return (
     <>
       <BrandStyle accent={membership?.accentColor ?? null} />
@@ -65,6 +69,7 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
         avatarSrc={avatarSrc} search={membership ? "client" : undefined}
         tour={membership ? { kind: tourKind, auto: !(profile?.tours_seen ?? []).includes(tourKind) } : undefined}>
         <SystemNoticeGate>
+          {membership && <TargetedBanners orgId={membership.organizationId} />}
           {importPending && t && request && (
             <Alert className="mb-4">
               {t("marketplace.request.importBanner", { coach: request.coachName })}{" "}

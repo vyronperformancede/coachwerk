@@ -22,6 +22,7 @@ export const SELF_FEATURES = [
   { key: "postureTimelapse", Icon: PersonStanding, from: "basic" },
   { key: "appLock", Icon: LockKeyhole, from: "basic" },
   { key: "together", Icon: Crown, from: "basic" },
+  { key: "wishes", Icon: Sparkles, from: "basic" },
   { key: "insights", Icon: Lightbulb, from: "basic" },
   { key: "habitPlans", Icon: Link2, from: "basic" },
   { key: "cycleSync", Icon: CalendarHeart, from: "basic" },

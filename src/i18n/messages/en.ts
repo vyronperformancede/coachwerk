@@ -36,6 +36,7 @@ import { enEveryday } from "./everyday/en";
 import { enTogether } from "./together/en";
 import { enCoachTools } from "./coach-tools/en";
 import { enAdminOps } from "./admin-ops/en";
+import { enAdminGrowth } from "./admin-growth/en";
 import { enNutriTools } from "./nutri-tools/en";
 
 export const en: Messages = {
@@ -75,6 +76,7 @@ export const en: Messages = {
   together: enTogether,
   coachTools: enCoachTools,
   adminOps: enAdminOps,
+  adminGrowth: enAdminGrowth,
   mobility: enMobility,
   race: enRace,
   nutriTools: enNutriTools,
@@ -201,6 +203,8 @@ export const en: Messages = {
     },
   },
   nav: {
+    wishes: "Wishlist",
+    partnerArea: "Partner area",
     everyday: "Everyday",
     pregnancy: "Pregnancy",
     league: "Weekly league",
@@ -2442,6 +2446,12 @@ export const en: Messages = {
       detail: { minutes: "minutes since last run", failed: "failed in 1 hour", stuck: "waiting emails", count: "errors in 1 hour" },
       outro: "Details in the system status: {link}",
     },
+    winback: {
+      subject: "We miss you",
+      body: "Hi {name},\n\na while ago you ended your subscription with {product}. We have built a lot since then, and it may fit you better now.\n\nSee what is new:\n{link}",
+      code: "As a thank-you for coming back: with the code {code} you get {discount} off.",
+      outro: "You can come back any time:\n{start}\n\nDon't want emails like this? Just reply briefly to this email.\n\nBest regards\nYour {product} team",
+    },
     deadline: {
       soon: { subject: "Privacy request: due by {date}", body: "Hello,\n\na privacy request ({kind}) at {product} must be answered by {date}." },
       late: { subject: "Privacy request: deadline passed", body: "Hello,\n\nthe deadline for a privacy request ({kind}) at {product} passed on {date}. Please answer it as soon as possible." },
@@ -3191,6 +3201,7 @@ export const en: Messages = {
       postureTimelapse: { title: "Posture check & timelapse", text: "The camera measures your posture from the front or side, with a posture score, history and matching exercises. Plus your progress photos as a timelapse video (from Plus). Images stay on your device." },
       appLock: { title: "App lock with Face ID", text: "The app locks after a while without use and only opens with your passkey: Face ID, fingerprint or device PIN." },
       together: { title: "Together: league & training partner", text: "Weekly league with nicknames, promotion up to Diamond and points for training, nutrition and habits. Plus training partners: you see each other's sets live and cheer each other on. And a quiz that shows you the right coach." },
+      wishes: { title: "Wishlist", text: "Missing a feature? Suggest it and vote for other people's ideas. What most people want gets built first, and you can see what is planned and already done." },
       everyday: { title: "Everyday: sleep, stress & movement snacks", text: "Sleep coach from your last 14 nights, guided breathing against stress, reminders for 2-minute movement at the office, your own self-experiments with a before-after comparison and a large view with more contrast. No AI." },
       nutriTools: { title: "Macro puzzle, pantry & craving SOS", text: "What still fits into your day? Combinations of foods you eat often, with matching amounts. Plus a swap list, a pantry with best-before dates, a cooking mode that reads steps aloud and scales for your family, and a 5-minute SOS for cravings. No AI." },
       trainingCompass: { title: "Training compass & daily form autopilot", text: "Muscle balance, soreness map, your best training time, strength forecast with a target date, rehab mode for aches and an autopilot that adjusts your weights to your daily form after the first set. Plus mobility routines and a race calculator. No AI." },
@@ -3369,6 +3380,12 @@ export const en: Messages = {
     adminCoachHealth: "Coach health",
     adminFeaturePaths: "Feature paths",
     adminPlanView: "Plan view",
+    wishes: "Wishlist",
+    partnerArea: "Partner area",
+    adminWishes: "Wishlist",
+    adminWinback: "Win-back",
+    adminPartners: "Partners",
+    adminAbTests: "A/B tests",
     promoCodes: "Promo codes",
     groupClass: "Group class",
     groups: "Groups",

@@ -38,6 +38,7 @@ import { deEveryday } from "./everyday/de";
 import { deTogether } from "./together/de";
 import { deCoachTools } from "./coach-tools/de";
 import { deAdminOps } from "./admin-ops/de";
+import { deAdminGrowth } from "./admin-growth/de";
 import { deNutriTools } from "./nutri-tools/de";
 
 export const de = {
@@ -77,6 +78,7 @@ export const de = {
   together: deTogether,
   coachTools: deCoachTools,
   adminOps: deAdminOps,
+  adminGrowth: deAdminGrowth,
   mobility: deMobility,
   race: deRace,
   nutriTools: deNutriTools,
@@ -271,6 +273,8 @@ export const de = {
     },
   },
   nav: {
+    wishes: "Wunschliste",
+    partnerArea: "Partner-Bereich",
     everyday: "Alltag",
     pregnancy: "Schwangerschaft",
     league: "Wochen-Liga",
@@ -2896,6 +2900,12 @@ export const de = {
       detail: { minutes: "Minuten seit dem letzten Lauf", failed: "fehlgeschlagen in 1 Stunde", stuck: "wartende E-Mails", count: "Fehler in 1 Stunde" },
       outro: "Details im Systemstatus: {link}",
     },
+    winback: {
+      subject: "Wir vermissen dich",
+      body: "Hallo {name},\n\nvor einiger Zeit hast du dein Abo bei {product} beendet. Seitdem haben wir viel Neues gebaut, und vielleicht passt es jetzt besser zu dir.\n\nSchau dir an, was dazugekommen ist:\n{link}",
+      code: "Als Dankeschön für deine Rückkehr: Mit dem Code {code} bekommst du {discount} Rabatt.",
+      outro: "Du kannst jederzeit wieder einsteigen:\n{start}\n\nMöchtest du keine solchen E-Mails mehr? Antworte einfach kurz auf diese Mail.\n\nViele Grüße\nDein {product}-Team",
+    },
     deadline: {
       soon: { subject: "Datenschutzanfrage: Frist bis {date}", body: "Hallo,\n\neine Datenschutzanfrage ({kind}) bei {product} ist bis {date} zu beantworten." },
       late: { subject: "Datenschutzanfrage: Frist überschritten", body: "Hallo,\n\ndie Frist für eine Datenschutzanfrage ({kind}) bei {product} ist am {date} abgelaufen. Bitte beantworte sie so schnell wie möglich." },
@@ -3646,6 +3656,7 @@ export const de = {
       postureTimelapse: { title: "Haltungs-Check & Zeitraffer", text: "Die Kamera misst deine Haltung von vorne oder der Seite, mit Haltungswert, Verlauf und passenden Übungen. Dazu deine Fortschrittsfotos als Zeitraffer-Video (ab Plus). Bilder bleiben auf deinem Gerät." },
       appLock: { title: "App-Sperre mit Face ID", text: "Die App sperrt sich nach einer Weile ohne Nutzung und öffnet sich nur mit deinem Passkey: Face ID, Fingerabdruck oder Geräte-PIN." },
       together: { title: "Gemeinsam: Liga & Trainingspartner", text: "Wöchentliche Liga mit Spitznamen, Aufstieg bis Diamant und Punkten für Training, Ernährung und Gewohnheiten. Dazu Trainingspartner: Ihr seht die Sätze des anderen live und feuert euch an. Und ein Quiz, das dir den passenden Coach zeigt." },
+      wishes: { title: "Wunschliste", text: "Dir fehlt eine Funktion? Schlag sie vor und stimme für Ideen anderer. Was die meisten wollen, bauen wir zuerst, und du siehst, was geplant und schon umgesetzt ist." },
       everyday: { title: "Alltag: Schlaf, Stress & Bewegungs-Snacks", text: "Schlaf-Coach aus deinen letzten 14 Nächten, geführte Atemübungen gegen Stress, Erinnerungen an 2-Minuten-Bewegung im Büro, eigene Selbstversuche mit Vorher-Nachher-Vergleich und eine große Ansicht mit mehr Kontrast. Ohne KI." },
       nutriTools: { title: "Restmakro-Puzzle, Vorrat & Heißhunger-SOS", text: "Was passt noch in deinen Tag? Kombinationen aus Lebensmitteln, die du oft isst, mit passenden Mengen. Dazu Tauschliste, Vorrat mit Haltbarkeit, Kochmodus mit Vorlesen und Familien-Portionen und ein 5-Minuten-SOS bei Heißhunger. Ohne KI." },
       trainingCompass: { title: "Trainings-Kompass & Tagesform-Autopilot", text: "Muskel-Balance, Muskelkater-Karte, deine beste Trainingszeit, Kraft-Prognose mit Zieldatum, Reha-Modus bei Beschwerden und ein Autopilot, der deine Gewichte nach dem ersten Satz an die Tagesform anpasst. Dazu Mobility-Routinen und ein Rennen-Rechner. Ohne KI." },
@@ -3827,6 +3838,12 @@ export const de = {
     adminCoachHealth: "Coach-Gesundheit",
     adminFeaturePaths: "Funktions-Pfade",
     adminPlanView: "Tarif-Ansicht",
+    wishes: "Wunschliste",
+    partnerArea: "Partner-Bereich",
+    adminWishes: "Wunschliste",
+    adminWinback: "Rückgewinnung",
+    adminPartners: "Partner",
+    adminAbTests: "A/B-Tests",
     promoCodes: "Gutscheine",
     groupClass: "Gruppenstunde",
     groups: "Gruppen",

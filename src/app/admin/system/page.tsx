@@ -9,6 +9,7 @@ import { stripeConfig } from "@/lib/stripe";
 import { loadSystemStatus } from "@/server/admin";
 import { loadIncidents } from "@/server/admin-ops";
 import { SystemWatchCard } from "@/components/admin-ops/system-watch-card";
+import { BannerAdminCard } from "@/components/admin-growth/banner-admin-card";
 import pkg from "../../../../package.json";
 
 export default async function AdminSystemPage() {
@@ -71,6 +72,7 @@ export default async function AdminSystemPage() {
         </Card>
       </div>
       <SystemWatchCard incidents={incidents} />
+      <BannerAdminCard />
       <Card>
         <CardHeader title={t("admin.system.noticeTitle")} />
         <CardBody>

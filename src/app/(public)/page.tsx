@@ -24,6 +24,9 @@ import { FEATURE_VIDEOS } from "@/content/feature-videos";
 import { SELF_FEATURES, withCycleFeature } from "@/components/marketing/self-features";
 import { chatReplyAdvertised, cycleModuleEnabled, voiceCheckinAdvertised } from "@/server/billing";
 import { loadMarketplaceOpen } from "@/server/marketplace";
+import { loadActiveAb } from "@/server/admin-growth";
+import { pickVariant } from "@/lib/admin-growth/ab-test";
+import { AbZone } from "@/components/admin-growth/ab-zone";
 
 export const generateMetadata = () => siteMetadata("home", "/");
 
@@ -80,6 +83,9 @@ const AUDIENCES = [
  * Startseite. Der Funktionsbereich hat – wie die Preisseite – zwei Wege (`?fuer=coach` / `?fuer=selbst`), sichtbar
  * nur, solange die Selbst-Tracker-Registrierung freigeschaltet ist.
  */
+/** Zufällige Variante je Aufruf (außerhalb des Renderns, damit die Seite rein bleibt). */
+const randomVariant = () => pickVariant(Math.random());
+
 export default async function HomePage({ searchParams }: PageProps<"/">) {
   const [{ t, locale }, visitor, supabase, sp] = await Promise.all([getT(), getSiteVisitor(), createClient(), searchParams]);
   // Zwei Registrierungswege erst, wenn die Selbst-Tracker-Registrierung freigeschaltet ist
@@ -91,10 +97,29 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const path: "coach" | "selbst" = selfTracking && (fuer === "selbst" || (fuer !== "coach" && visitor.personal)) ? "selbst" : "coach";
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
   const referral = visitor.member ? null : await activeReferral();
+  // A/B-Test der Überschrift (nur für Besucher ohne Konto): Variante zufällig je Aufruf, ohne Cookie
+  const ab = visitor.member ? null : await loadActiveAb();
+  const abVariant = ab ? randomVariant() : null;
+  const abText = ab && abVariant === "b" ? ab.variantB[locale] ?? null : null;
+  const heroTitle = abText?.title || t("marketing.heroTitle");
+  const heroSubtitle = abText?.subtitle || t("marketing.heroSubtitle");
   const video = (id: string, title: string) => FEATURE_VIDEOS.has(id) ? (
     <FeatureVideo src={`/videos/funktionen/${locale}/${id}.mp4`} poster={`/videos/funktionen/${locale}/${id}.webp`} title={title}
       playLabel={t("marketing.featureVideo.play")} closeLabel={t("common.close")} note={t("marketing.featureVideo.note")} />
   ) : null;
+  const cta = (
+    <div className="mt-8 flex flex-wrap gap-3">
+      {visitor.member
+        ? <ButtonLink href={visitor.home} size="lg">{t("marketing.nav.portal")}</ButtonLink>
+        : selfTracking ? (
+          <>
+            <ButtonLink href="/registrieren?art=coach" size="lg">{t("marketing.ctaPrimary")}</ButtonLink>
+            <ButtonLink href="/registrieren?art=selbst" size="lg" variant="secondary">{t("site.home.paths.startSelf")}</ButtonLink>
+          </>
+        ) : <ButtonLink href="/registrieren" size="lg">{t("marketing.ctaPrimary")}</ButtonLink>}
+      {!selfTracking && <ButtonLink href="/funktionen" size="lg" variant="secondary">{t("marketing.ctaSecondary")}</ButtonLink>}
+    </div>
+  );
   return (
     <>
       <JsonLd data={{
@@ -113,20 +138,10 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         {/* Die Zeile über dem Slogan ist Teil der Überschrift: Sie trägt die Suchbegriffe (Coaching-Software, Fitness-App) */}
         <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
           <span className="mb-4 block text-xs font-medium uppercase leading-normal tracking-[0.25em] text-gold">{t(selfTracking ? "site.home.paths.eyebrow" : "marketing.audiences")}</span>
-          {t("marketing.heroTitle")}
+          {heroTitle}
         </h1>
-        <p className="mt-5 max-w-2xl text-lg text-fg-2">{t("marketing.heroSubtitle")}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          {visitor.member
-            ? <ButtonLink href={visitor.home} size="lg">{t("marketing.nav.portal")}</ButtonLink>
-            : selfTracking ? (
-              <>
-                <ButtonLink href="/registrieren?art=coach" size="lg">{t("marketing.ctaPrimary")}</ButtonLink>
-                <ButtonLink href="/registrieren?art=selbst" size="lg" variant="secondary">{t("site.home.paths.startSelf")}</ButtonLink>
-              </>
-            ) : <ButtonLink href="/registrieren" size="lg">{t("marketing.ctaPrimary")}</ButtonLink>}
-          {!selfTracking && <ButtonLink href="/funktionen" size="lg" variant="secondary">{t("marketing.ctaSecondary")}</ButtonLink>}
-        </div>
+        <p className="mt-5 max-w-2xl text-lg text-fg-2">{heroSubtitle}</p>
+        {ab && abVariant ? <AbZone experiment={ab.key} variant={abVariant}>{cta}</AbZone> : cta}
         <Alert tone="info" className="mt-10 max-w-2xl">{t("marketing.statusNote")}</Alert>
         </div>
         <div className="order-first flex flex-col items-center lg:order-none">
