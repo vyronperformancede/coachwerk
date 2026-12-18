@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { berlinDay, localizeNutrition, resetTodayBreakfast, seedNutrition, selfClient } from "../help/nutrition-demo.mjs";
 import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals-demo.mjs";
+import { seedInsights } from "../help/insights-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
 import { prepareFridgeRecipe } from "../help/fridge-recipe-demo.mjs";
@@ -392,6 +393,14 @@ async function clearPause() {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const me = await selfClient(sb, cfg.self.email);
   await sb.from("client_nutrition_settings").update({ pause_from: null, pause_until: null, pause_mode: null }).eq("client_id", me.id);
+}
+
+/** Einblicke-Beispieldaten der Selbst-Trackerin (Plateau, Kleidungs-Ziel, fällige Zeitkapsel) neu anlegen (nur lokal). */
+async function prepareInsights(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  await seedInsights(sb, { org: me.organization_id, clientId: me.id, locale, plateau: true });
 }
 
 /** Offene Trainings der Kundin Lena löschen (nur lokal), damit die Startoptionen frisch beginnen. */
@@ -1110,6 +1119,15 @@ export const CLIPS = [
     { scrollTo: '[data-testid="nav-order"]', ms: 1800 }, { wait: 2200 },
   ] },
   // Training für jede Lage: Startoptionen, Reise-Modus, 15 Minuten mit „Gegen mein früheres Ich“
+  { id: "self-insights", feature: "insights", as: "self", device: "mobile", start: "/kunde", prepare: prepareInsights, steps: [
+    { wait: 1200 },
+    { tap: true, nav: true, from: "/kunde", target: '[data-testid="capsule-banner"]' }, { wait: 1500 },
+    { scrollTo: '[data-testid="insight-plateau"]', ms: 1600 }, { wait: 2600 },
+    { scrollTo: '[data-testid="clothing-goal"]', ms: 1400 }, { wait: 700 },
+    { tap: true, target: '[data-testid="fit-tight"]' }, { wait: 1600 },
+    { scrollTo: '[data-testid="time-capsule"]', ms: 1400 }, { wait: 500 },
+    { tap: true, target: '[data-testid="capsule-open"]' }, { wait: 3200 },
+  ] },
   { id: "self-trainingModes", feature: "trainingModes", as: "client", device: "mobile", start: "/kunde/training", prepare: clearOpenSessions, steps: [
     { eval: () => { localStorage.removeItem("cw-ghost-weeks"); localStorage.removeItem("cw-travel-equipment"); } }, { go: "/kunde/training" }, { wait: 800 },
     { tap: true, target: '[data-testid="start-options"] summary' }, { wait: 900 },

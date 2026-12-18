@@ -228,6 +228,23 @@ export const helpDe: HelpTexts = {
         "Ist „Kalorien ausblenden“ in den Einstellungen an, gibt es kein Wochenkonto und kein Augenmaß-Training.",
       ],
     },
+    "einblicke": {
+      title: "Einblicke: Zusammenhänge, Plateau-Detektiv, Kleidungs-Ziel und Zeitkapsel",
+      summary: "Was deine eigenen Daten über dich verraten, ohne KI: Muster in deinem Alltag, Gründe für ein Plateau, ein Kleidungsstück als Ziel und eine Nachricht an dein zukünftiges Ich.",
+      steps: [
+        "Öffne im Menü unter „Gesundheit“ den Punkt „Einblicke“.",
+        "Persönliche Zusammenhänge: Die App vergleicht deine letzten 60 Tage, zum Beispiel Trainingstage mit Ruhetagen oder gute mit schlechten Nächten. Sie zeigt nur deutliche Unterschiede, für die es auf beiden Seiten mindestens 4 Tage gibt.",
+        "Plateau-Detektiv: Bewegt sich dein Gewicht über mindestens 2 Wochen um weniger als 0,15 kg pro Woche, sucht die App mögliche Gründe: Lücken im Tagebuch, mehr Kalorien am Wochenende, Essen nahe am Ziel, wenig Protein, weniger Training oder schlechterer Schlaf.",
+        "Kleidungs-Ziel: Trag ein Kleidungsstück ein (z. B. Lieblingsjeans), wähle den passenden Umfang (Taille, Hüfte, Brust, Oberschenkel, Oberarm), deinen aktuellen Wert und den Zielwert. Der Fortschrittsbalken nutzt deine Messungen unter „Fortschritt“.",
+        "Hast du das Teil anprobiert, tippe auf „Noch nicht“, „Fast“ oder „Passt!“. Bei „Passt!“ ist das Ziel geschafft.",
+        "Zeitkapsel: Schreib eine Nachricht an dein zukünftiges Ich, wähle 4, 8, 12, 26 oder 52 Wochen und tippe auf „Versiegeln“. Ist der Tag da, erscheint auf der Startseite ein Hinweis und du kannst die Kapsel öffnen.",
+      ],
+      tips: [
+        "Zusammenhang heißt nicht Ursache. Nutze die Einblicke als Hinweis.",
+        "Zeitkapseln sind privat: Auch dein Coach kann sie nicht lesen. Kleidungs-Ziele sieht dein Coach.",
+        "Ist „Kalorien ausblenden“ oder „Körpergewicht ausblenden“ an, zeigt die App keine Einblicke dazu.",
+      ],
+    },
     "erholungsampel": {
       title: "Erholungsampel aus Wearable-Daten",
       summary: "Schlaf, Ruhepuls und HRV ergeben jeden Morgen eine Ampel. An roten Tagen startet dein Training automatisch leichter.",

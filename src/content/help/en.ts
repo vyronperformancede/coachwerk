@@ -224,6 +224,23 @@ export const helpEn: HelpTexts = {
         "If “Hide calories” is on in the settings, there is no weekly account and no eyeball training.",
       ],
     },
+    "einblicke": {
+      title: "Insights: patterns, plateau detective, clothing goal and time capsule",
+      summary: "What your own data says about you, without AI: patterns in your everyday life, reasons for a plateau, a piece of clothing as your goal and a message to your future self.",
+      steps: [
+        "Open “Insights” in the menu under “Health”.",
+        "Personal patterns: the app compares your last 60 days, for example training days with rest days or good nights with bad ones. It only shows clear differences with at least 4 days on each side.",
+        "Plateau detective: if your weight changes by less than 0.15 kg per week over at least 2 weeks, the app looks for possible reasons: gaps in your diary, more calories at the weekend, eating close to your target, little protein, less training or worse sleep.",
+        "Clothing goal: enter a piece of clothing (e.g. favourite jeans), pick the matching measurement (waist, hip, chest, thigh, upper arm), your current value and your target. The progress bar uses your measurements under “Progress”.",
+        "When you have tried it on, tap “Not yet”, “Almost” or “Fits!”. With “Fits!” the goal is reached.",
+        "Time capsule: write a message to your future self, choose 4, 8, 12, 26 or 52 weeks and tap “Seal”. When the day comes, a note appears on your home page and you can open the capsule.",
+      ],
+      tips: [
+        "Correlation is not causation. Use the insights as a hint.",
+        "Time capsules are private: not even your coach can read them. Your coach does see clothing goals.",
+        "If “Hide calories” or “Hide body weight” is on, the app shows no insights on those.",
+      ],
+    },
     "erholungsampel": {
       title: "Recovery light from wearable data",
       summary: "Sleep, resting heart rate and HRV turn into a traffic light every morning. On red days your workout starts lighter automatically.",

@@ -11,6 +11,12 @@
 - Wochenkonto-Optionen (Migration `20261218000700_week_bank_options.sql`: `client_nutrition_settings.week_start`, `bank_mode`, `bank_boost`, `bank_protein_fixed`): Starttag, Verteilung bevorzugt auf Trainingstage (Überlauf über 125 % geht an die übrigen Tage), Extra-kcal je Wochentag (übrige Tage gleichen aus), fixes Protein (`flexMacros`)
 - Tagebuch: Schalter Tag/Woche im Tageskopf (Wochenziel − bisher = übrig, Wochenmakros), Wochenleiste ab gewähltem Starttag
 - Tagesziele: Makros umschaltbar Gramm/Prozent (gespeichert in Gramm), auch in der Kundenakte
+## [Unreleased] – Einblicke: Zusammenhänge, Plateau-Detektiv, Kleidungs-Ziel, Zeitkapsel (2026-12-18)
+
+### Neu
+- `/kunde/einblicke` (Menügruppe Gesundheit, Kunden und Selbst-Tracker): persönliche Zusammenhänge aus 60 Tagen (`findPatterns`, je Gruppe ≥ 4 Tage) und Plateau-Detektiv (`detectPlateau`: ≥ 4 Wiegungen über ≥ 14 Tage, |Steigung| < 0,15 kg/Woche; `plateauCauses` vergleicht mit den 4 Wochen davor) in `src/lib/insights/patterns.ts`, Daten aus `src/server/insights.ts`
+- Kleidungs-Ziel und Zeitkapsel (Migration `20261218000400_time_capsule_clothing_goal.sql`: `clothing_goals` – Kunde schreibt, Coach liest; `time_capsules` – nur der Kunde selbst, Öffnen erst ab `open_on`, 7–366 Tage); Startseiten-Hinweis bei fälliger Kapsel; Datenexport ergänzt
+- RLS-Tests `tests/rls/insights.test.ts`, Hilfe-Artikel `einblicke`
 
 ## [Unreleased] – Ernährung: Wochenkonto, Augenmaß, Tracking-Pause (2026-12-18)
 

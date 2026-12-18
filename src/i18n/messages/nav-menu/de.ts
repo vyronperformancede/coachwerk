@@ -76,6 +76,7 @@ export const deNavMenu = {
     habits: "Tägliche Gewohnheiten wie Wasser, Schritte oder Schlaf abhaken und Serien sammeln.",
     running: "Laufpläne, Pace, Bestzeiten und GPX-Import mit Karte.",
     activities: "Schritte und Alltagsaktivitäten wie Radfahren oder Schwimmen eintragen.",
+    insights: "Deine persönlichen Zusammenhänge, Plateau-Detektiv, Kleidungs-Ziel und Zeitkapsel an dein zukünftiges Ich.",
     recovery: "Erholungsampel aus Schlaf, Ruhepuls und HRV. An roten Tagen wird das Training leichter.",
     cycle: "Zyklus eintragen, Training passt sich an die Zyklusphase an.",
     labValues: "Blutwerte eintragen und den Verlauf sehen.",

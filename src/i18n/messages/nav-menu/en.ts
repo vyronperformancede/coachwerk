@@ -77,6 +77,7 @@ export const enNavMenu: Messages["navMenu"] = {
     habits: "Tick off daily habits like water, steps or sleep and build streaks.",
     running: "Running plans, pace, personal bests and GPX import with map.",
     activities: "Log steps and everyday activities like cycling or swimming.",
+    insights: "Your personal patterns, plateau detective, clothing goal and a time capsule for your future self.",
     recovery: "Recovery light from sleep, resting heart rate and HRV. On red days training gets lighter.",
     cycle: "Log your cycle; training adapts to the cycle phase.",
     labValues: "Log blood values and see how they change.",

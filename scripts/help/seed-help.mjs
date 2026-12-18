@@ -13,6 +13,7 @@ import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 import { seedNutrition } from "./nutrition-demo.mjs";
 import { seedNutritionGoals } from "./nutrition-goals-demo.mjs";
+import { seedInsights } from "./insights-demo.mjs";
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL, ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -219,6 +220,7 @@ must(await admin.from("activities").insert({ id: randomUUID(), organization_id: 
 
 await seedNutrition(admin, { org, clientId: me.id, userId: jana.id });
 await seedNutritionGoals(admin, { org, clientId: me.id, userId: jana.id });
+await seedInsights(admin, { org, clientId: me.id, plateau: true });
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "lunch", "Bowl aus der Kantine", ["#c58b4a", "#3f8f3a", "#efe3c2"]);
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "breakfast", null, ["#e8c77a", "#b23a48", "#f3ead2"]);
 
