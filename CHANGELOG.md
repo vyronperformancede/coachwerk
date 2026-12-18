@@ -5,6 +5,13 @@
 ### Neu
 - Karte „Schon entdeckt?“ auf `/kunde` und `/app`: eine im Tarif enthaltene, noch nie genutzte Funktion mit einem Satz Nutzen (Texte aus `marketing.featuresSelf`/`marketing.features`), Rotation je Tag, „Kenne ich schon“ per localStorage (`src/lib/discovery.ts`, `src/server/discovery.ts`). Keine Migration; global abschaltbar über den Schalter `module.discovery` (anlegen und aus lassen)
 
+## [Unreleased] – Wochenkonto 2.0, Makros in Prozent (2026-12-18)
+
+### Neu
+- Wochenkonto-Optionen (Migration `20261218000700_week_bank_options.sql`: `client_nutrition_settings.week_start`, `bank_mode`, `bank_boost`, `bank_protein_fixed`): Starttag, Verteilung bevorzugt auf Trainingstage (Überlauf über 125 % geht an die übrigen Tage), Extra-kcal je Wochentag (übrige Tage gleichen aus), fixes Protein (`flexMacros`)
+- Tagebuch: Schalter Tag/Woche im Tageskopf (Wochenziel − bisher = übrig, Wochenmakros), Wochenleiste ab gewähltem Starttag
+- Tagesziele: Makros umschaltbar Gramm/Prozent (gespeichert in Gramm), auch in der Kundenakte
+
 ## [Unreleased] – Ernährung: Wochenkonto, Augenmaß, Tracking-Pause (2026-12-18)
 
 ### Neu

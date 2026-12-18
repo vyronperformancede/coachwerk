@@ -66,7 +66,13 @@ export async function seedNutrition(admin, { org, clientId, userId, day = berlin
 
 /** Selbst-Trackerin der Hilfe-Daten (aus .help-shots.json). */
 export async function selfClient(admin, email) {
-  const uid = (await admin.auth.admin.listUsers({ perPage: 1000 })).data.users.find((u) => u.email === email)?.id;
+  let uid;
+  // Lokal können durch RLS-Tests viele Konten existieren: seitenweise suchen
+  for (let page = 1; !uid && page < 50; page++) {
+    const users = (await admin.auth.admin.listUsers({ page, perPage: 1000 })).data.users;
+    uid = users.find((u) => u.email === email)?.id;
+    if (users.length < 1000) break;
+  }
   const { data } = await admin.from("clients").select("id, organization_id").eq("user_id", uid).single();
   return data;
 }

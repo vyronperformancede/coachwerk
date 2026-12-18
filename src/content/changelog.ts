@@ -17,6 +17,12 @@ const de: Release[] = [
   { date: "2026-12-18", title: "Funktions-Entdecker", items: [
     "Auf deiner Startseite zeigt dir die App eine Funktion deines Tarifs, die du noch nie genutzt hast, mit einem Satz, was sie dir bringt. „Kenne ich schon“ blendet sie aus und zeigt die nächste.",
   ] },
+  { date: "2026-12-18", title: "Wochenkonto 2.0 und Makros in Prozent", items: [
+    "Wochenkonto einstellen: Starttag der Woche wählen, Gespartes bevorzugt auf Trainingstage verteilen und Protein fix halten, sodass sich nur Kohlenhydrate und Fett anpassen.",
+    "Extra-Kalorien für einzelne Tage, zum Beispiel Samstag +500. Die übrigen Tage sparen das automatisch ein.",
+    "Schalter Tag/Woche im Tagebuch: Wochenziel − bisher = übrig auf einen Blick.",
+    "Makroziele wahlweise in Gramm oder Prozent eingeben.",
+  ] },
   { date: "2026-12-18", title: "Ernährung: Wochenkonto, Augenmaß und Pausen", items: [
     "Wochen-Kalorienkonto: Dein Tagesziel × 7 als Wochenbudget. Die App zeigt, was du gespart hast, und wie viel du an den restlichen Tagen essen kannst.",
     "Augenmaß-Training: Kalorien erst schätzen, dann auflösen. So trainierst du dein Gefühl für Portionen und siehst, ob du besser wirst.",
@@ -274,6 +280,12 @@ const en: Release[] = [
   { date: "2026-12-18", title: "Feature discovery", items: [
     "Your home page shows you a feature of your plan you have never used, with one sentence on what it does for you. “I know it” hides it and shows the next one.",
   ] },
+  { date: "2026-12-18", title: "Weekly budget 2.0 and macros in percent", items: [
+    "Set up the weekly budget: choose the start day, spread savings mainly on training days and keep protein fixed so only carbs and fat adjust.",
+    "Extra calories for single days, for example Saturday +500. The other days save it automatically.",
+    "Day/week switch in the diary: weekly goal − eaten = left at a glance.",
+    "Enter macro goals in grams or percent.",
+  ] },
   { date: "2026-12-18", title: "Nutrition: weekly account, eyeball training and breaks", items: [
     "Weekly calorie account: your daily goal × 7 as a weekly budget. The app shows what you saved and how much you can eat on the remaining days.",
     "Eyeball training: estimate the calories first, then reveal them. This trains your feel for portions and shows whether you are improving.",
@@ -530,6 +542,12 @@ const en: Release[] = [
 const tr: Release[] = [
   { date: "2026-12-18", title: "Özellik keşfi", items: [
     "Ana sayfan, paketinde olup hiç kullanmadığın bir özelliği sana ne kazandırdığını anlatan tek bir cümleyle gösterir. “Zaten biliyorum” onu gizler ve bir sonrakini gösterir.",
+  ] },
+  { date: "2026-12-18", title: "Haftalık hesap 2.0 ve yüzde olarak makrolar", items: [
+    "Haftalık hesabı ayarla: başlangıç gününü seç, tasarrufu öncelikle antrenman günlerine dağıt ve proteini sabit tut, böylece sadece karbonhidrat ve yağ uyum sağlar.",
+    "Tek günler için ekstra kalori, örneğin cumartesi +500. Diğer günler bunu otomatik olarak telafi eder.",
+    "Günlükte gün/hafta düğmesi: haftalık hedef − yenen = kalan tek bakışta.",
+    "Makro hedeflerini gram veya yüzde olarak gir.",
   ] },
   { date: "2026-12-18", title: "Beslenme: haftalık hesap, göz kararı ve aralar", items: [
     "Haftalık kalori hesabı: günlük hedefin × 7 haftalık bütçe olarak. Uygulama ne kadar tasarruf ettiğini ve kalan günlerde ne kadar yiyebileceğini gösterir.",

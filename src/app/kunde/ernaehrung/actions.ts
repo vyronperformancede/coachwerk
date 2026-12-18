@@ -14,7 +14,7 @@ import { nutrientsFor } from "@/lib/nutrition/calc";
 import { rateLimit } from "@/lib/rate-limit";
 import { foodFormSchema, logEntrySchema, MEAL_SLOTS } from "@/lib/validation/nutrition";
 import type { ActionState } from "@/lib/action-state";
-import { PAUSE_MAX_DAYS, PAUSE_MODES, pauseDays } from "@/lib/nutrition/smart";
+import { BANK_BOOST_MAX, BANK_MODES, PAUSE_MAX_DAYS, PAUSE_MODES, pauseDays } from "@/lib/nutrition/smart";
 
 const uuid = z.string().uuid();
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -373,5 +373,26 @@ export async function endTrackingPauseAction(): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.from("client_nutrition_settings")
     .update({ pause_from: null, pause_until: null, pause_mode: null, updated_at: new Date().toISOString() }).eq("client_id", clientId);
+  return error ? { ok: false, error: "errors.generic" } : done();
+}
+
+const bankSchema = z.object({
+  weekStart: z.number().int().min(0).max(6),
+  mode: z.enum(BANK_MODES),
+  boost: z.array(z.number().int().min(0).max(BANK_BOOST_MAX)).length(7),
+  proteinFixed: z.boolean(),
+}).refine((b) => b.boost.some((v) => v === 0)); // mindestens ein Tag muss ausgleichen
+
+/** Wochenkonto einstellen: Starttag, Verteilung, Extra-kcal je Wochentag, fixes Protein. */
+export async function saveWeekBankAction(payload: unknown): Promise<Result> {
+  const { membership, clientId } = await requireClient();
+  const parsed = bankSchema.safeParse(payload);
+  if (!parsed.success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("client_nutrition_settings").upsert({
+    client_id: clientId, organization_id: membership.organizationId,
+    week_start: parsed.data.weekStart, bank_mode: parsed.data.mode, bank_boost: parsed.data.boost, bank_protein_fixed: parsed.data.proteinFixed,
+    updated_at: new Date().toISOString(),
+  });
   return error ? { ok: false, error: "errors.generic" } : done();
 }
