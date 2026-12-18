@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Wunschliste und Partner-Bereich", items: [
+    "Wunschliste: Schlag Funktionen vor, die dir fehlen, und stimme für Wünsche anderer. Du siehst, was geplant und was schon umgesetzt ist.",
+    "Partner-Bereich: Wer einen eigenen Gutscheincode hat, sieht Einlösungen, zahlende Kunden und die Provision je Monat, ohne Kundendaten.",
+    "Hinweise im Portal erscheinen jetzt gezielt nur für die Gruppen und Tarife, die sie betreffen, und lassen sich wegklicken.",
+  ] },
   { date: "2026-12-18", title: "Statusseite mit Verlauf und Fristen für Datenschutzanfragen", items: [
     "Die Statusseite zeigt jetzt die Verfügbarkeit der letzten 90 Tage als Tagesbalken und eine Liste vergangener Störungen.",
     "Datenschutzanfragen zeigen ihre Antwortfrist (ein Monat). 7 und 2 Tage vorher und bei Überschreitung kommt eine Erinnerung per E-Mail.",
@@ -338,6 +343,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Wishlist and partner area", items: [
+    "Wishlist: suggest features you are missing and vote for other people's wishes. You can see what is planned and what is already done.",
+    "Partner area: anyone with their own promo code sees redemptions, paying customers and commission per month, without customer data.",
+    "Notices in the portal now appear only for the groups and plans they concern, and can be dismissed.",
+  ] },
   { date: "2026-12-18", title: "Status page with history and deadlines for privacy requests", items: [
     "The status page now shows availability for the last 90 days as daily bars and a list of past incidents.",
     "Privacy requests show their answer deadline (one month). You get an email reminder 7 and 2 days before and when it has passed.",
@@ -662,6 +672,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "İstek listesi ve ortaklık alanı", items: [
+    "İstek listesi: Eksik olan özellikleri öner ve başkalarının isteklerine oy ver. Neyin planlandığını ve neyin tamamlandığını görürsün.",
+    "Ortaklık alanı: Kendi kupon kodu olan herkes kullanımları, ödeme yapan müşterileri ve aylık komisyonu müşteri verisi olmadan görür.",
+    "Portaldaki duyurular artık yalnızca ilgili gruplara ve paketlere gösterilir ve kapatılabilir.",
+  ] },
   { date: "2026-12-18", title: "Geçmişli durum sayfası ve veri koruma talepleri için süreler", items: [
     "Durum sayfası artık son 90 günün erişilebilirliğini günlük çubuklar ve geçmiş arızaların listesiyle gösteriyor.",
     "Veri koruma talepleri yanıt süresini (bir ay) gösteriyor. 7 ve 2 gün önce ve süre aşıldığında e-posta ile hatırlatma gelir.",

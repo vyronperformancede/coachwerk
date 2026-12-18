@@ -9,6 +9,7 @@ import { seedCompass } from "../help/compass-demo.mjs";
 import { seedEveryday } from "../help/everyday-demo.mjs";
 import { seedEverydayMore } from "../help/everyday-more-demo.mjs";
 import { seedTogether } from "../help/together-demo.mjs";
+import { prepareSelfWishes } from "../help/admin-growth-demo.mjs";
 import { seedNutriTools } from "../help/nutri-tools-demo.mjs";
 import { seedHabitPlans } from "../help/habit-plans-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
@@ -461,6 +462,15 @@ async function prepareEverydayMore() {
   const me = await selfClient(sb, cfg.self.email);
   const { data: row } = await sb.from("clients").select("user_id").eq("id", me.id).single();
   await seedEverydayMore(sb, { org: me.organization_id, clientId: me.id, userId: row.user_id });
+}
+
+/** Wunschliste der Selbst-Trackerin in der Aufnahmesprache (nur lokal). */
+async function prepareWishes(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  const { data: row } = await sb.from("clients").select("user_id").eq("id", me.id).single();
+  await prepareSelfWishes(sb, { selfUserId: row.user_id, domain: "help.coachwerk.invalid", locale });
 }
 
 /** Liga, Trainingspartner und Steckbrief-Preis der Selbst-Trackerin neu anlegen (nur lokal). */
@@ -1240,6 +1250,14 @@ export const CLIPS = [
     { tap: true, target: '[data-testid="quiz-opt-online"]' }, { wait: 300 }, { tap: true, target: '[data-testid="quiz-next"]' }, { wait: 500 },
     { tap: true, target: '[data-testid="quiz-opt-de"]' }, { wait: 300 }, { tap: true, target: '[data-testid="quiz-next"]' }, { wait: 500 },
     { tap: true, target: '[data-testid="quiz-opt-100"]' }, { wait: 300 }, { tap: true, target: '[data-testid="quiz-next"]' }, { wait: 3200 },
+  ] },
+  { id: "self-wishes", feature: "wishes", as: "self", device: "mobile", start: "/kunde/wuensche", prepare: prepareWishes, steps: [
+    { wait: 1000 },
+    { type: { de: "Wasser-Zähler auf dem Startbildschirm", en: "Water counter on the home screen", tr: "Ana ekranda su sayacı" }, target: 'input[name="title"]' }, { wait: 400 },
+    { tap: true, target: '[data-testid="wish-form"] button[type="submit"]' }, { wait: 1800 },
+    { scrollTo: '[data-testid="wishes-open"]', ms: 1400 }, { wait: 600 },
+    { tap: true, target: '[data-testid="wishes-open"] li:nth-child(2) button[aria-pressed]' }, { wait: 1600 },
+    { scrollTo: '[data-testid="wishes-done"]', ms: 1400 }, { wait: 2600 },
   ] },
   { id: "self-nutriTools", feature: "nutriTools", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: prepareNutriTools, steps: [
     { wait: 1000 },

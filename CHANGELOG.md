@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Admin-Wachstum: gezielte Banner, Wunschliste, Rückgewinnung, Partner-Bereich, A/B-Tests (2026-12-18)
+
+### Neu
+- Gezielte Banner (`system_banners`, RPC `my_banners`): Zielgruppe Coach/Klient/Selbst-Tracker und Tarife, Enddatum; Verwaltung in `/admin/system`, Anzeige in `/app` und `/kunde` (wegklickbar, localStorage `cw-banners-hidden`)
+- Wunschliste `/app/wuensche` + `/kunde/wuensche` (`feature_wishes`, `feature_wish_votes`, RPC `toggle_wish_vote`, max. 5 pro Tag, sichtbar erst nach Freigabe), Prüfung in `/admin/wuensche`
+- Rückgewinnung `/admin/rueckgewinnung` (RPCs `admin_winback_list`, `admin_queue_winback`, `winback_mails`, max. eine Mail je Konto in 90 Tagen, optional mit Gutschein, Mail `emails.winback.*`)
+- Partner-Bereich `/app/partner` + `/kunde/partner` (RPC `affiliate_overview`, Menüpunkt nur mit zugeordnetem Code), Verwaltung `/admin/partner` (`promo_codes.partner_user_id/commission_pct`, `partner_payouts`, RPCs `admin_partner_overview`, `admin_set_code_partner`, `admin_record_partner_payout`)
+- A/B-Test der Startseiten-Überschrift (`ab_experiments`, `ab_stats`, RPCs `active_ab_experiment`, `ab_track`, Route `/api/ab`, ohne Cookie), Auswertung mit Zwei-Stichproben-Test in `/admin/ab-tests`
+- Migration `20261218001600_admin_growth.sql`, Unit-Tests `src/lib/admin-growth/admin-growth.test.ts`, RLS-Tests `tests/rls/admin-growth.test.ts`, Hilfe-Artikel `wunschliste`, `wuensche-und-ideen`, `partner-bereich`, `partner-bereich-app`, `gezielte-banner`, `wuensche-pruefen`, `rueckgewinnung`, `partner-verwalten`, `ab-tests`
+
 ## [Unreleased] – Admin-Betrieb: Systemwächter, Status-Verlauf, Datenschutz-Fristen, Steuer-Export, Coach-Gesundheit, Funktions-Pfade, Tarif-Ansicht (2026-12-18)
 
 ### Neu

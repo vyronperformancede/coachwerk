@@ -36,6 +36,7 @@ import { trEveryday } from "./everyday/tr";
 import { trTogether } from "./together/tr";
 import { trCoachTools } from "./coach-tools/tr";
 import { trAdminOps } from "./admin-ops/tr";
+import { trAdminGrowth } from "./admin-growth/tr";
 import { trNutriTools } from "./nutri-tools/tr";
 
 /**
@@ -79,6 +80,7 @@ export const tr: Messages = {
   together: trTogether,
   coachTools: trCoachTools,
   adminOps: trAdminOps,
+  adminGrowth: trAdminGrowth,
   mobility: trMobility,
   race: trRace,
   nutriTools: trNutriTools,
@@ -205,6 +207,8 @@ export const tr: Messages = {
     },
   },
   nav: {
+    wishes: "İstek listesi",
+    partnerArea: "Ortaklık alanı",
     everyday: "Günlük yaşam",
     pregnancy: "Hamilelik",
     league: "Haftalık lig",
@@ -2446,6 +2450,12 @@ export const tr: Messages = {
       detail: { minutes: "son çalışmadan bu yana dakika", failed: "1 saatte başarısız", stuck: "bekleyen e-postalar", count: "1 saatteki hatalar" },
       outro: "Sistem durumunda ayrıntılar: {link}",
     },
+    winback: {
+      subject: "Seni özledik",
+      body: "Merhaba {name},\n\nbir süre önce {product} aboneliğini sonlandırdın. O zamandan beri çok yeni şey geliştirdik; belki şimdi sana daha uygun.\n\nYenilikleri gör:\n{link}",
+      code: "Geri dönüşün için teşekkür olarak: {code} koduyla {discount} indirim alırsın.",
+      outro: "İstediğin zaman yeniden başlayabilirsin:\n{start}\n\nBu tür e-postaları almak istemiyor musun? Bu e-postaya kısaca yanıt vermen yeterli.\n\nSevgiler\n{product} ekibin",
+    },
     deadline: {
       soon: { subject: "Veri koruma talebi: son tarih {date}", body: "Merhaba,\n\n{product} üzerindeki bir veri koruma talebi ({kind}) {date} tarihine kadar yanıtlanmalı." },
       late: { subject: "Veri koruma talebi: süre aşıldı", body: "Merhaba,\n\n{product} üzerindeki bir veri koruma talebinin ({kind}) süresi {date} tarihinde doldu. Lütfen en kısa sürede yanıtla." },
@@ -3195,6 +3205,7 @@ export const tr: Messages = {
       postureTimelapse: { title: "Duruş kontrolü ve hızlandırılmış video", text: "Kamera duruşunu önden veya yandan ölçer; duruş puanı, geçmiş ve uygun egzersizlerle. Ayrıca ilerleme fotoğrafların hızlandırılmış video olarak (Plus ile). Görüntüler cihazında kalır." },
       appLock: { title: "Face ID ile uygulama kilidi", text: "Uygulama bir süre kullanılmadığında kilitlenir ve yalnızca passkey'inle açılır: Face ID, parmak izi veya cihaz PIN'i." },
       together: { title: "Birlikte: lig ve antrenman partneri", text: "Takma adlarla haftalık lig, Elmas'a kadar yükselme ve antrenman, beslenme ve alışkanlıklar için puanlar. Ayrıca antrenman partneri: Birbirinizin setlerini canlı görür ve tezahürat yaparsınız. Bir de sana uygun koçu gösteren bir test." },
+      wishes: { title: "İstek listesi", text: "Bir özellik mi eksik? Öner ve başkalarının fikirlerine oy ver. En çok isteneni önce geliştiriyoruz; neyin planlandığını ve neyin tamamlandığını görürsün." },
       everyday: { title: "Günlük yaşam: uyku, stres ve hareket atıştırmalıkları", text: "Son 14 gecenden uyku koçu, strese karşı rehberli nefes egzersizleri, ofiste 2 dakikalık hareket hatırlatmaları, önce-sonra karşılaştırmalı kendi deneylerin ve daha yüksek kontrastlı büyük görünüm. Yapay zekâ yok." },
       nutriTools: { title: "Kalan makro bulmacası, kiler ve aşırı istek SOS", text: "Gününe daha ne sığar? Sık yediğin besinlerden uygun miktarlarla kombinasyonlar. Ayrıca takas listesi, son kullanma tarihli kiler, adımları sesli okuyan ve aile için porsiyonlayan pişirme modu ve aşırı istek için 5 dakikalık SOS. Yapay zekâ yok." },
       trainingCompass: { title: "Antrenman pusulası ve günlük form otopilotu", text: "Kas dengesi, kas ağrısı haritası, en iyi antrenman saatin, hedef tarihli güç tahmini, şikâyetler için rehabilitasyon modu ve ilk setten sonra ağırlıkları günlük formuna göre uyarlayan bir otopilot. Ayrıca mobilite rutinleri ve yarış hesaplayıcı. Yapay zekâ yok." },
@@ -3373,6 +3384,12 @@ export const tr: Messages = {
     adminCoachHealth: "Koç sağlığı",
     adminFeaturePaths: "Özellik yolları",
     adminPlanView: "Paket görünümü",
+    wishes: "İstek listesi",
+    partnerArea: "Ortaklık alanı",
+    adminWishes: "İstek listesi",
+    adminWinback: "Geri kazanım",
+    adminPartners: "Ortaklar",
+    adminAbTests: "A/B testleri",
     promoCodes: "İndirim kodları",
     groupClass: "Grup dersi",
     groups: "Gruplar",

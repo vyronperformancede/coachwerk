@@ -129,6 +129,7 @@ export const coachNav: NavItem[] = [
   { href: "/app/import", label: "nav.dataImport", icon: "FileUp", permission: "clients.manage", group: "admin" },
   { href: "/app/integrationen", label: "nav.integrations", icon: "Webhook", permission: "organization.manage", feature: "integrations", group: "admin" },
   { href: "/app/datenschutz", label: "nav.privacyRequests", icon: "ShieldCheck", permission: "privacy.manage", group: "admin" },
+  { href: "/app/wuensche", label: "nav.wishes", icon: "Sparkles", group: "admin" },
   // Unten (immer sichtbar)
   { href: "/app/support", label: "nav.support", icon: "LifeBuoy", group: "footer" },
   { href: "/app/einstellungen", label: "nav.settings", icon: "Settings", group: "footer" },
@@ -183,6 +184,7 @@ export const clientNav: NavItem[] = [
   { href: "/kunde/coach-finden", label: "nav.coachFinder", icon: "UserSearch", personal: true, personalOnly: true, feature: "coach_finder", group: "account" },
   { href: "/kunde/abo", label: "nav.myPlan", icon: "CreditCard", personal: true, personalOnly: true, group: "account" },
   { href: "/kunde/empfehlen", label: "nav.referral", icon: "Gift", personal: true, personalOnly: true, flag: "referral.program", group: "account" },
+  { href: "/kunde/wuensche", label: "nav.wishes", icon: "Sparkles", personal: true, group: "account" },
   // Unten (immer sichtbar)
   { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings", personal: true, group: "footer" },
 ];

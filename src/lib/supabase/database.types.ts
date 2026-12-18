@@ -4594,14 +4594,14 @@ isOneToOne: false
     }
                   ]
                 },"promo_codes": {
-                  Row: {
+                  Row: {"partner_user_id": string | null,"commission_pct": number | null,
                     "active": boolean,"amount_off_cents": number | null,"audience": string,"campaign": string,"code": string,"created_at": string,"created_by": string | null,"currency": string,"deactivated_at": string | null,"duration": string,"duration_months": number | null,"expires_at": string | null,"first_time_only": boolean,"id": string,"livemode": boolean,"max_redemptions": number | null,"percent_off": number | null,"stripe_coupon_id": string,"stripe_promotion_code_id": string,"updated_at": string
                   }
                   ComputedFields: never
-                  Insert: {
+                  Insert: {"partner_user_id"?: string | null,"commission_pct"?: number | null,
                     "active"?: boolean,"amount_off_cents"?: number | null,"audience": string,"campaign": string,"code": string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"deactivated_at"?: string | null,"duration": string,"duration_months"?: number | null,"expires_at"?: string | null,"first_time_only"?: boolean,"id"?: string,"livemode": boolean,"max_redemptions"?: number | null,"percent_off"?: number | null,"stripe_coupon_id": string,"stripe_promotion_code_id": string,"updated_at"?: string
                   }
-                  Update: {
+                  Update: {"partner_user_id"?: string | null,"commission_pct"?: number | null,
                     "active"?: boolean,"amount_off_cents"?: number | null,"audience"?: string,"campaign"?: string,"code"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"deactivated_at"?: string | null,"duration"?: string,"duration_months"?: number | null,"expires_at"?: string | null,"first_time_only"?: boolean,"id"?: string,"livemode"?: boolean,"max_redemptions"?: number | null,"percent_off"?: number | null,"stripe_coupon_id"?: string,"stripe_promotion_code_id"?: string,"updated_at"?: string
                   }
                   Relationships: [
@@ -5378,6 +5378,116 @@ isOneToOne: false
       referencedRelation: "privacy_requests"
       referencedColumns: ["id"]
     }
+                  ]
+                },"system_banners": {
+                  Row: {
+                    "audiences": string[],"created_at": string,"created_by": string | null,"ends_at": string | null,"id": string,"message": string,"plans": string[],"starts_at": string,"tone": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "audiences": string[],"created_at"?: string,"created_by"?: string | null,"ends_at"?: string | null,"id"?: string,"message": string,"plans"?: string[],"starts_at"?: string,"tone"?: string
+                  }
+                  Update: {
+                    "audiences"?: string[],"created_at"?: string,"created_by"?: string | null,"ends_at"?: string | null,"id"?: string,"message"?: string,"plans"?: string[],"starts_at"?: string,"tone"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"feature_wishes": {
+                  Row: {
+                    "admin_note": string | null,"audience": string,"body": string | null,"created_at": string,"id": string,"status": string,"title": string,"updated_at": string,"user_id": string | null,"votes": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "admin_note"?: string | null,"audience": string,"body"?: string | null,"created_at"?: string,"id": string,"status"?: string,"title": string,"updated_at"?: string,"user_id"?: string | null,"votes"?: number
+                  }
+                  Update: {
+                    "admin_note"?: string | null,"audience"?: string,"body"?: string | null,"created_at"?: string,"id"?: string,"status"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string | null,"votes"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"feature_wish_votes": {
+                  Row: {
+                    "created_at": string,"user_id": string,"wish_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string,"wish_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string,"wish_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "feature_wish_votes_wish_id_fkey"
+      columns: ["wish_id"]
+isOneToOne: false
+      referencedRelation: "feature_wishes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"winback_mails": {
+                  Row: {
+                    "created_at": string,"id": string,"organization_id": string,"promo_code_id": string | null,"sent_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"organization_id": string,"promo_code_id"?: string | null,"sent_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"organization_id"?: string,"promo_code_id"?: string | null,"sent_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "winback_mails_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"partner_payouts": {
+                  Row: {
+                    "amount_cents": number,"created_by": string | null,"id": string,"month": string,"note": string | null,"paid_at": string,"partner_user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_cents": number,"created_by"?: string | null,"id"?: string,"month": string,"note"?: string | null,"paid_at"?: string,"partner_user_id": string
+                  }
+                  Update: {
+                    "amount_cents"?: number,"created_by"?: string | null,"id"?: string,"month"?: string,"note"?: string | null,"paid_at"?: string,"partner_user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"ab_experiments": {
+                  Row: {
+                    "active": boolean,"created_at": string,"ended_at": string | null,"key": string,"name": string,"started_at": string | null,"variant_b": Json
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"created_at"?: string,"ended_at"?: string | null,"key": string,"name": string,"started_at"?: string | null,"variant_b": Json
+                  }
+                  Update: {
+                    "active"?: boolean,"created_at"?: string,"ended_at"?: string | null,"key"?: string,"name"?: string,"started_at"?: string | null,"variant_b"?: Json
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"ab_stats": {
+                  Row: {
+                    "clicks": number,"day": string,"experiment_key": string,"variant": string,"views": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "clicks"?: number,"day": string,"experiment_key": string,"variant": string,"views"?: number
+                  }
+                  Update: {
+                    "clicks"?: number,"day"?: string,"experiment_key"?: string,"variant"?: string,"views"?: number
+                  }
+                  Relationships: [
+                    
                   ]
                 },"system_settings": {
                   Row: {
@@ -6399,6 +6509,39 @@ isOneToOne: false
                            },
 "admin_org_view":
 { Args: { "p_org": string }; Returns: Json
+                           },
+"my_banners":
+{ Args: { "p_org": string }; Returns: Json
+                           },
+"toggle_wish_vote":
+{ Args: { "p_wish": string }; Returns: Json
+                           },
+"admin_winback_list":
+{ Args: { "p_days"?: number }; Returns: Json
+                           },
+"admin_queue_winback":
+{ Args: { "p_org": string; "p_bodies": Json; "p_promo"?: string | null }; Returns: undefined
+                           },
+"affiliate_overview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_partner_overview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_set_code_partner":
+{ Args: { "p_code": string; "p_email": string | null; "p_pct": number | null }; Returns: undefined
+                           },
+"admin_record_partner_payout":
+{ Args: { "p_partner": string; "p_month": string }; Returns: number
+                           },
+"active_ab_experiment":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"ab_track":
+{ Args: { "p_key": string; "p_variant": string; "p_event": string }; Returns: undefined
+                           },
+"is_affiliate":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "agree_coach_request":
 { Args: { "p_request": string }; Returns: string
