@@ -18,6 +18,7 @@ import { seedCompass } from "./compass-demo.mjs";
 import { seedEveryday } from "./everyday-demo.mjs";
 import { seedEverydayMore } from "./everyday-more-demo.mjs";
 import { seedTogether } from "./together-demo.mjs";
+import { seedCoachTools } from "./coach-tools-demo.mjs";
 import { seedNutriTools } from "./nutri-tools-demo.mjs";
 import { seedHabitPlans } from "./habit-plans-demo.mjs";
 
@@ -250,6 +251,7 @@ if (process.env.DEMO_PASSWORD) {
   must(await lenaC.from("meal_photo_comments").insert({ photo_id: p1, organization_id: demo.id, client_id: lena.id, body: "Danke, mache ich!" }), "Antwort");
   const coachUser = must(await coachC.auth.getUser(), "Coach").user;
   await seedNutritionGoals(admin, { org: demo.id, clientId: lena.id, userId: coachUser.id, byStaff: true, activeFast: false, kcal: 1900, suggested: 1800 });
+  await seedCoachTools(admin, { org: demo.id, clientId: lena.id, coachUserId: coachUser.id, today: localDay(0) });
 }
 
 writeFileSync(".help-shots.json", JSON.stringify({ password, admin: { email: sa.email, secret: factor.totp.secret }, self: { email: jana.email }, demoOrg: demo.id }, null, 2));

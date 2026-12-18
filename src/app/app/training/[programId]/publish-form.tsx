@@ -25,7 +25,7 @@ export function PublishForm({ versionId, programId, defaultDate }: { versionId: 
           <input type="hidden" name="programId" value={programId} />
           <FormError error={state.error} />
           <Field label={t("training.editor.effectiveFrom")}>{(p) => <Input {...p} type="date" name="effective_from" defaultValue={defaultDate} required />}</Field>
-          <Field label={t("training.editor.changeNote")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="note" maxLength={500} />}</Field>
+          <Field label={t("training.editor.changeNote")} hint={t("coachTools.planDiff.coachHint")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="note" maxLength={500} />}</Field>
           <Button type="submit" loading={pending} disabled={blocked} className="w-full">{t("training.editor.publish")}</Button>
         </form>
       </CardBody>

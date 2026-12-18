@@ -3,6 +3,9 @@ import { requirePermission } from "@/server/auth";
 import { loadConversation, loadGroupCandidates, loadOrgTimezone } from "@/server/messaging";
 import { ChatPage } from "@/components/messages/chat-page";
 import { pageMetadata } from "@/lib/page-meta";
+import { ChatMemoryStrip } from "@/components/coach-tools/chat-banners";
+import { isoDateInTz } from "@/lib/training-schedule";
+import { requestTime } from "@/lib/time";
 
 export const generateMetadata = () => pageMetadata("messages");
 
@@ -20,6 +23,7 @@ export default async function CoachConversationPage({ params, searchParams }: Pa
   const before = typeof sp.before === "string" && !Number.isNaN(Date.parse(sp.before)) ? sp.before : undefined;
   return (
     <ChatPage conversation={conversation} userId={user.id} area="app" before={before} tz={tz}
-      canModerate={membership.role === "owner"} staff={{ candidates }} />
+      canModerate={membership.role === "owner"} staff={{ candidates }}
+      banner={conversation.kind === "direct" && conversation.clientId ? <ChatMemoryStrip clientId={conversation.clientId} today={isoDateInTz(new Date(requestTime()), tz)} /> : undefined} />
   );
 }

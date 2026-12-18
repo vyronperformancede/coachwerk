@@ -63,6 +63,7 @@ export const trNavMenu: Messages["navMenu"] = {
   },
   clientHelp: {
     goalContract: "Ölçümlerinden otomatik işaretlenen kilometre taşlarıyla hedef anlaşmanız.",
+    myQuestions: "Bir sonraki görüşme için sorularını topla. Koçun bunları verilerinle görür ve burada yanıtlar.",
     home: "Günün bir bakışta: bugünkü antrenman, kaloriler, alışkanlıklar ve yenilikler.",
     workout: "Antrenman planın. Seansı başlat, setleri işaretle ve ağırlıkları gir.",
     nutrition: "Besin arama, barkod tarayıcı ve hedeflerinle beslenme günlüğü.",

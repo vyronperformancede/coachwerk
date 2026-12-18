@@ -17,6 +17,8 @@ export interface ConversationListItem {
   muted: boolean;
   memberCount: number;
   preview: { kind: string; body: string | null; deleted: boolean; mine: boolean } | null;
+  /** M14: Ampel, wenn der Kunde auf eine Antwort wartet (nur Coach-Liste). */
+  waiting?: { light: "ok" | "soon" | "late"; hours: number } | null;
 }
 
 export function shortTime(iso: string, locale: string, tz: string, now: number) {
@@ -60,6 +62,12 @@ export function ConversationList({ items, basePath, activeId, tz, now }: {
               </span>
               <span className="flex shrink-0 flex-col items-end gap-1">
                 {c.lastMessageAt && <span className="text-xs text-fg-3">{shortTime(c.lastMessageAt, locale, tz, now)}</span>}
+                {c.waiting && (
+                  <span className="inline-flex items-center gap-1 text-xs text-fg-3" data-testid="reply-light" title={t(`coachTools.reply.light.${c.waiting.light}`)}>
+                    <span aria-hidden className={cn("size-2 rounded-full", c.waiting.light === "late" ? "bg-danger" : c.waiting.light === "soon" ? "bg-warning" : "bg-success")} />
+                    <span className="sr-only">{t(`coachTools.reply.light.${c.waiting.light}`)} · </span>{t("coachTools.reply.waiting", { h: c.waiting.hours })}
+                  </span>
+                )}
                 {c.unread > 0 && (
                   <span className="min-w-5 rounded-full bg-gold px-1.5 text-center text-xs font-semibold leading-5 text-on-gold">
                     <span aria-hidden>{c.unread > 99 ? "99+" : c.unread}</span><span className="sr-only"> {t("messages.unread", { count: c.unread })}</span>

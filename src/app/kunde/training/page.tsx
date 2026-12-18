@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronDown, Compass, History, Pencil, Play, Plus } from "lucide-react";
 import { getT } from "@/i18n/server";
-import { formatDateTime } from "@/i18n/format";
+import { formatDate, formatDateTime } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { prescription } from "@/lib/workout/prescription";
@@ -11,6 +11,7 @@ import { exerciseName } from "@/lib/exercise-name";
 import { circuitPresets } from "@/content/templates/circuits";
 import { requireClient } from "@/server/auth";
 import { isoDateInTz, loadTodayPlan } from "@/server/training";
+import { recentPlanUpdate } from "@/server/plan-diff";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Alert, Badge, EmptyState } from "@/components/ui/feedback";
@@ -52,6 +53,8 @@ export default async function ClientTrainingPage() {
     ? (await supabase.from("pregnancy_profiles").select("due_date").eq("client_id", clientId).maybeSingle()).data
     : null;
   const preg = pregnancy ? pregnancyStatus(pregnancy.due_date, today) : null;
+  // M11: Hinweis auf geänderten Plan (letzte 14 Tage)
+  const planUpdated = today_.assignment ? await recentPlanUpdate(today_.assignment.program_id) : null;
   // Comeback-Plan nach mind. 14 Tagen Pause (N5)
   const comeback = comebackState((finished ?? []).map((f) => f.finished_at!));
   // Zyklusbasiertes Training: nur mit eingeschalteter Anpassung und Einwilligung
@@ -139,6 +142,7 @@ export default async function ClientTrainingPage() {
         </Alert>
       )}
 
+      {planUpdated && <Alert tone="info" data-testid="plan-update-banner">{t("coachTools.planDiff.banner", { date: formatDate(planUpdated, locale) })} <Link href="/kunde/training/aenderungen" className="font-medium text-gold hover:underline">{t("coachTools.planDiff.bannerLink")}</Link></Alert>}
       {preg && !preg.over && <Alert tone="info" data-testid="pregnancy-banner"><Link href="/kunde/schwangerschaft" className="hover:underline">{t("everyday.pregnancy.banner", { w: preg.weeks + 1 })}</Link></Alert>}
 
       {soreWarning && <Alert tone="warning" data-testid="sore-warning"><Link href="/kunde/training/kompass" className="hover:underline">{soreWarning}</Link></Alert>}

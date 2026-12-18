@@ -3743,14 +3743,14 @@ isOneToOne: false
                   ]
                 },"messaging_settings": {
                   Row: {
-                    "away_mode": string,"away_text": string | null,"business_hours": NonNullable<Json>,"organization_id": string,"updated_at": string,"welcome_enabled": boolean,"welcome_text": string | null
+                    "away_mode": string,"away_text": string | null,"business_hours": NonNullable<Json>,"reply_promise_hours": number | null,"organization_id": string,"updated_at": string,"welcome_enabled": boolean,"welcome_text": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "away_mode"?: string,"away_text"?: string | null,"business_hours"?: NonNullable<Json>,"organization_id": string,"updated_at"?: string,"welcome_enabled"?: boolean,"welcome_text"?: string | null
+                    "away_mode"?: string,"away_text"?: string | null,"business_hours"?: NonNullable<Json>,"reply_promise_hours"?: number | null,"organization_id": string,"updated_at"?: string,"welcome_enabled"?: boolean,"welcome_text"?: string | null
                   }
                   Update: {
-                    "away_mode"?: string,"away_text"?: string | null,"business_hours"?: NonNullable<Json>,"organization_id"?: string,"updated_at"?: string,"welcome_enabled"?: boolean,"welcome_text"?: string | null
+                    "away_mode"?: string,"away_text"?: string | null,"business_hours"?: NonNullable<Json>,"reply_promise_hours"?: number | null,"organization_id"?: string,"updated_at"?: string,"welcome_enabled"?: boolean,"welcome_text"?: string | null
                   }
                   Relationships: [
                     {
@@ -5713,6 +5713,72 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"client_questions": {
+                  Row: {
+                    "answer": string | null,"answered_at": string | null,"answered_by": string | null,"body": string,"client_id": string,"created_at": string,"id": string,"organization_id": string,"status": string,"topic": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answer"?: string | null,"answered_at"?: string | null,"answered_by"?: string | null,"body": string,"client_id": string,"created_at"?: string,"id"?: string,"organization_id": string,"status"?: string,"topic"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "answer"?: string | null,"answered_at"?: string | null,"answered_by"?: string | null,"body"?: string,"client_id"?: string,"created_at"?: string,"id"?: string,"organization_id"?: string,"status"?: string,"topic"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_questions_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_questions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"client_memories": {
+                  Row: {
+                    "body": string,"client_id": string,"created_at": string,"created_by": string | null,"id": string,"organization_id": string,"remind_on": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"client_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"organization_id": string,"remind_on"?: string | null
+                  }
+                  Update: {
+                    "body"?: string,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"organization_id"?: string,"remind_on"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_memories_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_memories_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"calendar_feeds": {
+                  Row: {
+                    "created_at": string,"last_used_at": string | null,"token_hash": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"last_used_at"?: string | null,"token_hash": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"last_used_at"?: string | null,"token_hash"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"time_capsules": {
                   Row: {
                     "client_id": string,"created_at": string,"id": string,"message": string,"open_on": string,"opened_at": string | null,"organization_id": string,"snapshot": NonNullable<Json>
@@ -6474,6 +6540,18 @@ isOneToOne: false
                            },
 "process_leagues":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"reply_promise":
+{ Args: { p_org: string }; Returns: number
+                           },
+"calendar_feed_create":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"calendar_feed_delete":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"calendar_feed_events":
+{ Args: { p_token: string }; Returns: Json
                            },
 "coach_finder_list":
 { Args: Record<PropertyKey, never>; Returns: Json

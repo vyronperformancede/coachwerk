@@ -2,6 +2,8 @@ import Link from "next/link";
 import { AlarmClock, AlertTriangle, CalendarClock, ClipboardCheck, Dumbbell, Euro, ListChecks, MessageCircle, PauseCircle, Plus, Receipt, UserMinus, UserPlus, Users } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatMoney, formatNumber } from "@/i18n/format";
+import { loadTodayList } from "@/server/today-list";
+import { TodayListCard } from "@/components/coach-tools/today-list-card";
 import { PANEL_WIDGETS, PERIODS, STAT_WIDGETS, resolveWidgets, type WidgetKey } from "@/lib/dashboard-widgets";
 import { DashboardCustomizer } from "./dashboard-customizer";
 import { createClient } from "@/lib/supabase/server";
@@ -95,6 +97,9 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
     failedPayments: { value: x.failedPayments ?? 0, icon: <AlertTriangle className="size-4" />, href: "/app/zahlungen" },
     cancellations: { value: x.cancellations ?? 0, icon: <UserMinus className="size-4" />, hint: period },
   };
+  const todayList = active.includes("todayList")
+    ? await loadTodayList(membership.organizationId, dayInTz(new Date(now), tz), { checkins: permissions.has("checkins.manage"), clients: permissions.has("clients.manage") }).catch(() => null)
+    : null;
   const radar = active.includes("churnRadar") ? (await loadChurnRadar(membership.organizationId)).filter((e) => e.level !== "low" && !e.contactedRecently) : [];
   const cockpit = active.includes("revenueCockpit") ? await loadRevenueCockpit(membership.organizationId).catch(() => null) : null;
   const statKeys = active.filter((k): k is (typeof STAT_WIDGETS)[number] => (STAT_WIDGETS as readonly string[]).includes(k));
@@ -149,6 +154,8 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
           })}
         </section>
       )}
+
+      {todayList && <TodayListCard list={todayList} />}
 
       <div className="grid gap-6 lg:grid-cols-2">
         {panelKeys.includes("revenueCockpit") && cockpit && (

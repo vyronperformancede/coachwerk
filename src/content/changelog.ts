@@ -14,6 +14,14 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Coach-Werkzeuge: Heute-Liste, Fragen-Kiste, Plan-Warnungen und mehr", items: [
+    "Heute-Liste auf dem Dashboard: Check-ins, Abbruch-Risiko, offene Fragen, Geburtstage und gemerkte Dinge mit geschätzter Zeit.",
+    "Fragen-Kiste: Kunden sammeln Fragen für das nächste Gespräch, Coaches sehen sie als Agenda mit passenden Daten und antworten direkt.",
+    "Klienten-Gedächtnis: persönliche Notizen mit Erinnerung, sichtbar im Chat, nur fürs Team.",
+    "Antwortzeit-Versprechen: Kunden sehen im Chat, wie schnell ihr Coach antwortet, Coaches eine Ampel für offene Nachrichten.",
+    "Plan-Änderungen mit Begründung: Kunden sehen, was sich an ihrem Plan geändert hat und warum. Plan-Warnungen bei Übungen gegen Beschwerden oder fehlende Geräte.",
+    "Abschluss-Bericht mit Erhaltungsplan, Paketpreis-Rechner und Kalender-Abo für Google, Apple und Outlook.",
+  ] },
   { date: "2026-12-18", title: "Wochen-Liga, Trainingspartner und Coach-Matching-Quiz", items: [
     "Wochen-Liga: Punkte für Training, Aktivitäten, Ernährung, Gewohnheiten und Check-ins sammeln, montags steigen die besten 3 auf. Andere sehen nur deinen Spitznamen.",
     "Trainingspartner: mit einem Code verbinden, die Sätze des anderen live sehen und anfeuern (Selbst-Tracker).",
@@ -326,6 +334,14 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Coach tools: today list, question box, plan warnings and more", items: [
+    "Today list on the dashboard: check-ins, churn risk, open questions, birthdays and remembered items with estimated time.",
+    "Question box: clients collect questions for the next talk, coaches see them as an agenda with matching data and answer directly.",
+    "Client memory: personal notes with reminders, shown in the chat, team only.",
+    "Reply time promise: clients see in the chat how fast their coach replies, coaches get a traffic light for open messages.",
+    "Plan changes with a reason: clients see what changed in their plan and why. Plan warnings for exercises that clash with complaints or missing equipment.",
+    "Closing report with maintenance plan, package price calculator and calendar subscription for Google, Apple and Outlook.",
+  ] },
   { date: "2026-12-18", title: "Weekly league, training partner and coach matching quiz", items: [
     "Weekly league: collect points for training, activities, nutrition, habits and check-ins; every Monday the top 3 move up. Others only see your nickname.",
     "Training partner: connect with a code, see each other's sets live and cheer each other on (self-trackers).",
@@ -638,6 +654,14 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Koç araçları: bugünün listesi, soru kutusu, plan uyarıları ve daha fazlası", items: [
+    "Panoda bugünün listesi: check-in'ler, bırakma riski, açık sorular, doğum günleri ve not edilenler tahmini süreyle.",
+    "Soru kutusu: danışanlar bir sonraki görüşme için soru toplar, koçlar bunları ilgili verilerle gündem olarak görür ve doğrudan yanıtlar.",
+    "Danışan hafızası: hatırlatmalı kişisel notlar, sohbette görünür, yalnızca ekip için.",
+    "Yanıt süresi sözü: danışanlar koçlarının ne kadar hızlı yanıt verdiğini sohbette görür, koçlar açık mesajlar için trafik ışığı alır.",
+    "Gerekçeli plan değişiklikleri: danışanlar planlarında neyin neden değiştiğini görür. Şikayetlerle veya eksik ekipmanla çakışan egzersizler için plan uyarıları.",
+    "Koruma planlı kapanış raporu, paket fiyat hesaplayıcı ve Google, Apple ve Outlook için takvim aboneliği.",
+  ] },
   { date: "2026-12-18", title: "Haftalık lig, antrenman partneri ve koç eşleştirme testi", items: [
     "Haftalık lig: Antrenman, aktiviteler, beslenme, alışkanlıklar ve check-in'ler için puan topla; her pazartesi ilk 3 yükselir. Diğerleri yalnızca takma adını görür.",
     "Antrenman partneri: Bir kodla bağlan, birbirinizin setlerini canlı gör ve tezahürat yap (kendi takipçileri).",

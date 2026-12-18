@@ -1,4 +1,6 @@
 import { CalendarPlus, Download, Video } from "lucide-react";
+import { CalendarFeedCard } from "@/components/coach-tools/calendar-feed-card";
+import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
 import { loadAppointmentsBetween, loadAppointmentTypes, loadOrgTz } from "@/server/calendar";
@@ -35,6 +37,7 @@ export default async function ClientCalendarPage({ searchParams }: PageProps<"/k
   const history = [...past.filter((a) => a.status !== "scheduled" || new Date(a.ends_at).getTime() < now), ...cancelledUpcoming]
     .sort((a, b) => b.starts_at.localeCompare(a.starts_at)).slice(0, 30);
 
+  const { data: feed } = await (await createClient()).from("calendar_feeds").select("created_at").maybeSingle();
   return (
     <>
       <PageHeader title={t("calendar.title")} description={t("calendar.clientSubtitle")}
@@ -97,6 +100,7 @@ export default async function ClientCalendarPage({ searchParams }: PageProps<"/k
         </Card>
       )}
       <p className="mt-3 text-xs text-fg-3">{t("calendar.timezoneNote", { tz })}</p>
+      <div className="mt-6 max-w-2xl"><CalendarFeedCard activeSince={feed?.created_at ?? null} /></div>
     </>
   );
 }

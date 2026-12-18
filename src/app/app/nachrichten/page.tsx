@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Megaphone, MessageCircle, Plus, Search, Settings2 } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requirePermission } from "@/server/auth";
-import { loadConversations, loadOrgTimezone, searchMessages } from "@/server/messaging";
+import { loadConversations, loadMessagingSettings, loadOrgTimezone, searchMessages } from "@/server/messaging";
+import { replyLight } from "@/lib/coach-tools/reply-promise";
 import { Card } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
 import { Alert, EmptyState, PageHeader } from "@/components/ui/feedback";
@@ -20,11 +21,18 @@ export default async function MessagesPage({ searchParams }: PageProps<"/app/nac
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : "";
   const archived = sp.archiv === "1";
-  const [conversations, tz, results] = await Promise.all([
+  const [conversations, tz, results, settings] = await Promise.all([
     loadConversations(user.id, { archived }),
     loadOrgTimezone(membership.organizationId),
     q.trim().length >= 2 ? searchMessages(q) : Promise.resolve(null),
+    loadMessagingSettings(membership.organizationId),
   ]);
+  const now = requestTime();
+  const promise = settings?.reply_promise_hours ?? null;
+  const waiting = (c: (typeof conversations)[number]) => {
+    if (c.kind !== "direct" || !c.lastMessageAt || !c.preview || c.preview.mine || c.preview.deleted || c.preview.kind === "system") return null;
+    return { light: replyLight(c.lastMessageAt, promise, now), hours: Math.floor((now - Date.parse(c.lastMessageAt)) / 3_600_000) };
+  };
 
   return (
     <>
@@ -54,8 +62,8 @@ export default async function MessagesPage({ searchParams }: PageProps<"/app/nac
           {conversations.length === 0 ? (
             <EmptyState icon={<MessageCircle className="size-6" aria-hidden />} title={t("messages.empty")} text={t("messages.emptyText")} />
           ) : (
-            <ConversationList basePath="/app/nachrichten" tz={tz} now={requestTime()}
-              items={conversations.map((c) => ({ id: c.id, kind: c.kind, title: c.title, lastMessageAt: c.lastMessageAt, unread: c.unread, muted: c.muted, memberCount: c.members.length, preview: c.preview }))} />
+            <ConversationList basePath="/app/nachrichten" tz={tz} now={now}
+              items={conversations.map((c) => ({ id: c.id, kind: c.kind, title: c.title, lastMessageAt: c.lastMessageAt, unread: c.unread, muted: c.muted, memberCount: c.members.length, preview: c.preview, waiting: waiting(c) }))} />
           )}
         </Card>
       )}

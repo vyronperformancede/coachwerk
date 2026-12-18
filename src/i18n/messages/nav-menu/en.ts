@@ -63,6 +63,7 @@ export const enNavMenu: Messages["navMenu"] = {
   },
   clientHelp: {
     goalContract: "Your goal agreement with milestones that tick off automatically from your measurements.",
+    myQuestions: "Collect questions for your next talk. Your coach sees them with your data and answers here.",
     home: "Your day at a glance: today's workout, calories, habits and news.",
     workout: "Your training plan. Start a session, tick off sets and log weights.",
     nutrition: "Food diary with food search, barcode scanner and your goals.",
