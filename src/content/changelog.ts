@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Ernährung: Wochenkonto, Augenmaß und Pausen", items: [
+    "Wochen-Kalorienkonto: Dein Tagesziel × 7 als Wochenbudget. Die App zeigt, was du gespart hast, und wie viel du an den restlichen Tagen essen kannst.",
+    "Augenmaß-Training: Kalorien erst schätzen, dann auflösen. So trainierst du dein Gefühl für Portionen und siehst, ob du besser wirst.",
+    "Tracking-Pause: Urlaub oder Feiertage mit klarer Regel planen (Gewicht halten, nur wiegen oder komplette Pause). Pausentage zählen nicht fürs Wochenkonto.",
+  ] },
   { date: "2026-12-18", title: "Training passt sich deiner Lage an", items: [
     "15-Minuten-Version: Bei wenig Zeit startest du deinen Plantag mit 3 Übungen, je 2 Sätzen und kurzen Pausen.",
     "Reise-Modus: Wähle die Geräte, die du dabei hast. Fehlende Geräte werden durch passende Übungen für denselben Muskel ersetzt.",
@@ -263,6 +268,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Nutrition: weekly account, eyeball training and breaks", items: [
+    "Weekly calorie account: your daily goal × 7 as a weekly budget. The app shows what you saved and how much you can eat on the remaining days.",
+    "Eyeball training: estimate the calories first, then reveal them. This trains your feel for portions and shows whether you are improving.",
+    "Tracking break: plan holidays or festive days with a clear rule (maintain weight, weigh only or full break). Break days don't count for the weekly account.",
+  ] },
   { date: "2026-12-18", title: "Training adapts to your situation", items: [
     "15-minute version: when time is short, start your plan day with 3 exercises, 2 sets each and short rests.",
     "Travel mode: pick the equipment you have with you. Missing equipment is replaced with matching exercises for the same muscle.",
@@ -512,6 +522,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Beslenme: haftalık hesap, göz kararı ve aralar", items: [
+    "Haftalık kalori hesabı: günlük hedefin × 7 haftalık bütçe olarak. Uygulama ne kadar tasarruf ettiğini ve kalan günlerde ne kadar yiyebileceğini gösterir.",
+    "Göz kararı antrenmanı: kalorileri önce tahmin et, sonra göster. Böylece porsiyon hissini geliştirir ve ilerleyip ilerlemediğini görürsün.",
+    "Takip arası: tatili veya bayramları net bir kuralla planla (kiloyu koru, sadece tartıl ya da tam ara). Ara günleri haftalık hesaba katılmaz.",
+  ] },
   { date: "2026-12-18", title: "Antrenman durumuna uyum sağlıyor", items: [
     "15 dakikalık sürüm: vaktin az olduğunda plan gününü 3 egzersiz, her biri 2 set ve kısa molalarla başlat.",
     "Seyahat modu: yanındaki ekipmanı seç. Eksik ekipman, aynı kas için uygun egzersizlerle değiştirilir.",

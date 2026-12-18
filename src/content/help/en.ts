@@ -203,6 +203,23 @@ export const helpEn: HelpTexts = {
         "The comparison only uses your own completed workouts. If there was no workout with that exercise back then, the column stays empty.",
       ],
     },
+    "ernaehrung-wochenkonto-augenmass-pause": {
+      title: "Weekly calorie account, eyeball training and tracking break",
+      summary: "Even out days across the week, train your feel for calories and plan breaks with a clear rule instead of just stopping.",
+      steps: [
+        "Weekly calorie account: below your diary you see your weekly budget (daily goal × 7) and your balance. Every completed day with entries counts: saved calories show in green, too many in orange.",
+        "Below that you see how much you can eat on the remaining days so the week adds up. The suggestion stays between 80 and 125% of your daily goal.",
+        "Eyeball training: turn the mode on in the “Eyeball training” card. With your next entry the calories are hidden. Enter your estimate and tap “Reveal” to see how far off you were.",
+        "The card shows how many estimates you made, how far off you are on average and, from 20 estimates on, whether you are getting better.",
+        "Tracking break: open “Tracking break”, choose from and until (6 weeks at most) and your rule: maintain weight, weigh only or full break. Tap “Plan break”.",
+        "During the break your rule shows at the top of the diary. Break days don't count for the weekly account. “End break” takes you straight back to normal.",
+      ],
+      tips: [
+        "Eyeball mode and your estimates are saved on this device.",
+        "Your coach sees a planned break with your nutrition goals so they know about it.",
+        "If “Hide calories” is on in the settings, there is no weekly account and no eyeball training.",
+      ],
+    },
     "erholungsampel": {
       title: "Recovery light from wearable data",
       summary: "Sleep, resting heart rate and HRV turn into a traffic light every morning. On red days your workout starts lighter automatically.",

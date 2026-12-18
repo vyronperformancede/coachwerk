@@ -13,7 +13,8 @@ import {
   decideClientTargetAction, deleteClientSupplementAction, refreshClientTargetAction, saveClientGoalsAction, saveClientSupplementAction,
 } from "@/server/nutrition-goals-actions";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { Badge, PageHeader } from "@/components/ui/feedback";
+import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
+import { parsePause } from "@/lib/nutrition/smart";
 import { GoalsEditor } from "@/components/nutrition/goals-editor";
 import { SupplementManager } from "@/components/nutrition/supplement-manager";
 import { TargetSuggestionCard } from "@/components/nutrition/target-suggestion";
@@ -38,7 +39,7 @@ export default async function ClientNutritionTargetsPage({ params }: PageProps<"
   const days = Array.from({ length: 7 }, (_, i) => isoDateInTz(new Date(now - (i + 1) * 86_400_000))).map((d) => ({ date: d, weekday: weekdayIndex(d) }));
 
   const [{ data: settings }, { data: assignment }, suggestions, fasts, items, { data: intakes }] = await Promise.all([
-    supabase.from("client_nutrition_settings").select(GOAL_COLS).eq("client_id", id).maybeSingle(),
+    supabase.from("client_nutrition_settings").select(`pause_from, pause_until, pause_mode, ${GOAL_COLS}`).eq("client_id", id).maybeSingle(),
     supabase.from("nutrition_assignments").select("plan_id").eq("client_id", id).eq("status", "active").lte("start_date", today)
       .or(`end_date.is.null,end_date.gte.${today}`).limit(1).maybeSingle(),
     loadSuggestions(id, 8),
@@ -54,6 +55,15 @@ export default async function ClientNutritionTargetsPage({ params }: PageProps<"
     <>
       <Link href={`/app/kunden/${id}`} className="mb-2 inline-block text-sm text-fg-2 hover:text-fg">← {name}</Link>
       <PageHeader title={t("nutriGoals.coach.pageTitle")} description={t("nutriGoals.coach.subtitle", { name })} />
+      {(() => {
+        // Tracking-Pause, die der Kunde selbst geplant hat (N12)
+        const p = parsePause(settings);
+        return p && p.until >= today ? (
+          <div className="mb-4" data-testid="coach-tracking-pause"><Alert tone="info">
+            {t("smart.nutrition.pause.coach", { from: formatDate(p.from, locale), until: formatDate(p.until, locale), mode: t(`smart.nutrition.pause.modes.${p.mode}.title` as MessageKey) })}
+          </Alert></div>
+        ) : null;
+      })()}
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">
           <section aria-labelledby="goals-h" className="space-y-2">

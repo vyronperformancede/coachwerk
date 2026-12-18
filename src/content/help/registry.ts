@@ -64,6 +64,7 @@ export const helpArticles = [
   { slug: "ziele-trainings-ruhetage", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/einstellungen"), appPaths: ["/kunde/ernaehrung/einstellungen"] },
   { slug: "adaptives-kalorienziel", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung") },
   { slug: "fastentimer", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/fasten"), appPaths: ["/kunde/ernaehrung/fasten"] },
+  { slug: "ernaehrung-wochenkonto-augenmass-pause", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung", "[data-testid=week-bank]") },
   { slug: "einkaufsliste", area: "selbst-tracker", group: "self-nutrition", shot: mobile("client", "/kunde/ernaehrung/einkaufsliste"), appPaths: ["/kunde/ernaehrung/einkaufsliste"] },
   { slug: "meal-prep", area: "selbst-tracker", group: "self-nutrition", shot: mobile("client", "/kunde/ernaehrung/einkaufsliste", "click:[data-testid=tab-prep]") },
   { slug: "supplements", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/supplements"), appPaths: ["/kunde/ernaehrung/supplements"] },

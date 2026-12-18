@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Ernährung: Wochenkonto, Augenmaß, Tracking-Pause (2026-12-18)
+
+### Neu
+- Wochen-Kalorienkonto unter dem Tagebuch (`weekBank` in `src/lib/nutrition/smart.ts`): Budget Tagesziel × 7, Kontostand aus abgeschlossenen erfassten Tagen, Vorschlag je Resttag (80–125 % des Tagesziels)
+- Augenmaß-Training: Kalorien im Portionsdialog verdeckt bis zur eigenen Schätzung, Verlauf und Treffer nur im Browser (localStorage)
+- Tracking-Pause mit Regel (Migration `20261218000300_tracking_pause.sql`: `client_nutrition_settings.pause_from/pause_until/pause_mode`, max. 42 Tage); Hinweis im Tagebuch und für den Coach unter Ernährungsziele
+- Hilfe-Artikel `ernaehrung-wochenkonto-augenmass-pause`
+
 ## [Unreleased] – Trainings-Modi (2026-12-18)
 
 ### Neu

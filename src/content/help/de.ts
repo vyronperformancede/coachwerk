@@ -207,6 +207,23 @@ export const helpDe: HelpTexts = {
         "Der Vergleich nutzt nur deine eigenen abgeschlossenen Trainings. Gab es damals noch kein Training mit dieser Übung, bleibt die Spalte leer.",
       ],
     },
+    "ernaehrung-wochenkonto-augenmass-pause": {
+      title: "Wochen-Kalorienkonto, Augenmaß-Training und Tracking-Pause",
+      summary: "Gleiche Tage über die Woche aus, trainiere dein Gefühl für Kalorien und plane Pausen mit klarer Regel, statt einfach aufzuhören.",
+      steps: [
+        "Wochen-Kalorienkonto: Unter deinem Tagebuch siehst du dein Wochenbudget (Tagesziel × 7) und deinen Kontostand. Jeder abgeschlossene Tag mit Einträgen zählt mit: gesparte Kalorien stehen grün, zu viel orange.",
+        "Darunter steht, wie viel du an den restlichen Tagen essen kannst, damit die Woche aufgeht. Der Vorschlag bleibt zwischen 80 und 125 % deines Tagesziels.",
+        "Augenmaß-Training: Schalte in der Karte „Augenmaß-Training“ den Modus ein. Beim nächsten Eintrag sind die Kalorien verdeckt. Gib deine Schätzung ein und tippe auf „Auflösen“, dann siehst du, wie weit du daneben lagst.",
+        "Die Karte zeigt, wie viele Schätzungen du gemacht hast, wie weit du im Schnitt daneben liegst und ab 20 Schätzungen, ob du besser wirst.",
+        "Tracking-Pause: Öffne „Tracking-Pause“, wähle Von und Bis (höchstens 6 Wochen) und deine Regel: Gewicht halten, nur wiegen oder komplette Pause. Tippe auf „Pause planen“.",
+        "Während der Pause steht deine Regel oben im Tagebuch. Pausentage zählen nicht fürs Wochenkonto. Mit „Pause beenden“ geht es sofort normal weiter.",
+      ],
+      tips: [
+        "Der Augenmaß-Modus und deine Schätzungen bleiben auf diesem Gerät gespeichert.",
+        "Dein Coach sieht eine geplante Pause bei deinen Ernährungszielen, damit er Bescheid weiß.",
+        "Ist „Kalorien ausblenden“ in den Einstellungen an, gibt es kein Wochenkonto und kein Augenmaß-Training.",
+      ],
+    },
     "erholungsampel": {
       title: "Erholungsampel aus Wearable-Daten",
       summary: "Schlaf, Ruhepuls und HRV ergeben jeden Morgen eine Ampel. An roten Tagen startet dein Training automatisch leichter.",
