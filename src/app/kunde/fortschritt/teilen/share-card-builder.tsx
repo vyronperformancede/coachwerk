@@ -70,7 +70,16 @@ export function ShareCardBuilder({ period, options, hasName, linkHint }: { perio
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
-      <Card>
+      <figure className="space-y-2 lg:sticky lg:top-6 lg:order-2 lg:self-start" data-testid="generator-preview">
+        <div className={format === "story" ? "mx-auto max-w-[230px] sm:max-w-[300px]" : "mx-auto max-w-[300px] sm:max-w-[400px]"}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- serverseitig erzeugtes PNG, Vorschau ohne Optimierung */}
+          <img key={src} src={src} alt={t("progress.share.previewAlt")} width={1080} height={format === "story" ? 1920 : 1080}
+            className="h-auto w-full rounded-xl border border-line bg-black" data-testid="share-preview" />
+        </div>
+        <figcaption className="text-center text-xs text-fg-3">{t("progress.share.preview")}</figcaption>
+      </figure>
+
+      <Card className="lg:order-1">
         <CardBody className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t("progress.share.period")}>
@@ -126,14 +135,6 @@ export function ShareCardBuilder({ period, options, hasName, linkHint }: { perio
         </CardBody>
       </Card>
 
-      <figure className="space-y-2">
-        <div className={format === "story" ? "mx-auto max-w-[300px]" : "mx-auto max-w-[400px]"}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- serverseitig erzeugtes PNG, Vorschau ohne Optimierung */}
-          <img key={src} src={src} alt={t("progress.share.previewAlt")} width={1080} height={format === "story" ? 1920 : 1080}
-            className="h-auto w-full rounded-xl border border-line bg-black" data-testid="share-preview" />
-        </div>
-        <figcaption className="text-center text-xs text-fg-3">{t("progress.share.preview")}</figcaption>
-      </figure>
     </div>
   );
 }

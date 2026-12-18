@@ -109,6 +109,30 @@ export function SocialPostBuilder({ clientId, slides, photos, hasName, from, to,
 
   return (
     <div className="space-y-6">
+      <section aria-labelledby="social-slides" data-testid="generator-preview">
+        <h3 id="social-slides" className="mb-3 text-sm font-medium">{t("socialPost.coach.builder.slides")}</h3>
+        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5" data-testid="social-slides">
+          {slides.map((s, i) => {
+            const src = srcFor(s, format);
+            const slideName = t(`socialPost.coach.builder.slideNames.${s}` as MessageKey);
+            return (
+              <li key={s} className="min-w-0 space-y-2">
+                {/* eslint-disable-next-line @next/next/no-img-element -- serverseitig erzeugtes PNG */}
+                <img key={src} src={src} alt={t("socialPost.coach.builder.slideAlt", { index: i + 1, name: slideName })} width={width} height={height} loading="lazy"
+                  className="h-auto w-full rounded-lg border border-line bg-black" data-testid={`social-slide-${s}`} />
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="truncate text-fg-2">{i + 1}. {slideName}</span>
+                  <a href={src} download={slideFileName(i, s, format)} className="inline-flex min-h-9 items-center gap-1 text-gold hover:underline">
+                    <Download className="size-3.5" aria-hidden />{t("socialPost.coach.builder.download")}
+                  </a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {slides.length > 1 && <p className="mt-2 text-xs text-fg-3">{t("socialPost.coach.builder.carouselHint")}</p>}
+      </section>
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Field label={t("socialPost.coach.builder.format")}>
           {(p) => (
@@ -145,29 +169,6 @@ export function SocialPostBuilder({ clientId, slides, photos, hasName, from, to,
         </div>
       ) : null}
 
-      <section aria-labelledby="social-slides">
-        <h3 id="social-slides" className="mb-3 text-sm font-medium">{t("socialPost.coach.builder.slides")}</h3>
-        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5" data-testid="social-slides">
-          {slides.map((s, i) => {
-            const src = srcFor(s, format);
-            const slideName = t(`socialPost.coach.builder.slideNames.${s}` as MessageKey);
-            return (
-              <li key={s} className="min-w-0 space-y-2">
-                {/* eslint-disable-next-line @next/next/no-img-element -- serverseitig erzeugtes PNG */}
-                <img key={src} src={src} alt={t("socialPost.coach.builder.slideAlt", { index: i + 1, name: slideName })} width={width} height={height} loading="lazy"
-                  className="h-auto w-full rounded-lg border border-line bg-black" data-testid={`social-slide-${s}`} />
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="truncate text-fg-2">{i + 1}. {slideName}</span>
-                  <a href={src} download={slideFileName(i, s, format)} className="inline-flex min-h-9 items-center gap-1 text-gold hover:underline">
-                    <Download className="size-3.5" aria-hidden />{t("socialPost.coach.builder.download")}
-                  </a>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        {slides.length > 1 && <p className="mt-2 text-xs text-fg-3">{t("socialPost.coach.builder.carouselHint")}</p>}
-      </section>
 
       <div className="flex flex-wrap items-center gap-2">
         <Button onClick={downloadAll} disabled={busy} data-testid="social-download-all">

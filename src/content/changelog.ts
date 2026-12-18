@@ -14,6 +14,9 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Vorschau immer oben", items: [
+    "Wochen-Video, Jahresrückblick, Fortschrittskarte und Erfolgspost sind jetzt gleich aufgebaut: oben die Vorschau, darunter die Einstellungen. Jede Änderung siehst du sofort in der Vorschau. Am Computer bleibt die Vorschau rechts beim Scrollen sichtbar.",
+  ] },
   { date: "2026-12-17", title: "Übungsinfo schon beim Aussuchen", items: [
     "Auch in „Übung auswählen“ hat jede Übung jetzt ein „i“: Beschreibung, Ausführung und häufige Fehler ansehen, bevor du sie hinzufügst. Gilt im Training, bei eigenen Zirkeln und für Coaches im Planer und Live-Training.",
     "Ist ein Fenster wie die Übungsauswahl offen, scrollt die Seite dahinter nicht mehr mit.",
@@ -244,6 +247,9 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Preview always on top", items: [
+    "Weekly video, year in review, progress card and success post now share the same layout: preview on top, settings below. Every change shows up in the preview right away. On a computer the preview stays visible on the right while you scroll.",
+  ] },
   { date: "2026-12-17", title: "Exercise info while picking", items: [
     "“Choose exercise” now has an “i” on every exercise too: see the description, steps and common mistakes before you add it. Works in workouts, own circuits and for coaches in the plan builder and live training.",
     "While a window such as the exercise picker is open, the page behind it no longer scrolls.",
@@ -474,6 +480,9 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Önizleme hep üstte", items: [
+    "Haftalık video, yıl özeti, ilerleme kartı ve başarı paylaşımı artık aynı düzende: üstte önizleme, altında ayarlar. Her değişikliği önizlemede hemen görürsün. Bilgisayarda önizleme kaydırırken sağda görünür kalır.",
+  ] },
   { date: "2026-12-17", title: "Seçerken egzersiz bilgisi", items: [
     "„Egzersiz seç“ penceresinde de artık her egzersizde bir „i“ var: eklemeden önce açıklamayı, uygulama adımlarını ve sık yapılan hataları gör. Antrenmanda, kendi devrelerinde ve koçlar için plan oluşturucuda ve canlı antrenmanda çalışır.",
     "Egzersiz seçimi gibi bir pencere açıkken arkadaki sayfa artık kaymaz.",

@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Einheitliche Vorschau in Generatoren (2026-12-18)
+
+### Geändert
+- Wochen-Video, Jahresrückblick, Fortschrittskarte und Erfolgspost: Vorschau steht oben, Einstellungen darunter (mobil); am Desktop Vorschau rechts und `lg:sticky`. Hilfe-Screenshots (fortschritt-teilen, jahresrueckblick, erfolgspost) und PDFs neu erzeugt
+
 ## [Unreleased] – Chat-Eingabezeile bleibt stehen, keine wischbaren Reiterleisten (2026-12-18)
 
 ### Behoben
