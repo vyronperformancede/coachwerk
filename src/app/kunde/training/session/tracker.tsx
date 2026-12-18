@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Disc3, ExternalLink, Info, Pause, PersonStanding, Play, Plus, Repeat, ScanEye, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff, Workflow } from "lucide-react";
+import { Bandage, Check, Disc3, Gauge, ExternalLink, Info, Pause, PersonStanding, Play, Plus, Repeat, ScanEye, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff, Workflow } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -30,6 +30,7 @@ import { exerciseInfoAction, exerciseSwapSuggestionsAction, searchExercisesForCl
 import { ExerciseInfoDialog } from "@/components/training/exercise-info-dialog";
 import { syncSession } from "../sync";
 import { GHOST_WEEKS, ghostScore, type GhostWeeks } from "@/lib/workout/modes";
+import { adjustWeight, dayForm } from "@/lib/compass/training";
 
 const GHOST_KEY = "cw-ghost-weeks";
 
@@ -44,7 +45,7 @@ const emptySet = (prev?: TrackerSet): TrackerSet => ({
   duration_seconds: prev?.duration_seconds ?? null, distance_m: prev?.distance_m ?? null, completed: false, completed_at: null,
 });
 
-export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos, notice, ghosts = {} }: {
+export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos, notice, ghosts = {}, warnings = {} }: {
   sessionId: string | null;
   /** Hinweis oben (z. B. „Gewichte um 10 % reduziert“), wird nicht mit dem Training gespeichert */
   notice?: string;
@@ -54,6 +55,8 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   /** „Gegen mein früheres Ich“: letzte Leistung vor 4/8/12 Wochen je Übung */
   ghosts?: Partial<Record<GhostWeeks, PreviousPerformance>>;
   records: KnownRecords;
+  /** Reha-Modus/Muskelkater: Hinweistext je Übung (exercise_id) */
+  warnings?: Record<string, string>;
   /** Technik-Videos je Übung (eigenes Video der Organisation oder hinterlegter Link) */
   videos: Record<string, SwapVideo>;
 }) {
@@ -74,6 +77,8 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   const [videos, setVideos] = useState<Record<string, SwapVideo>>(initialVideos);
   const [videoOpen, setVideoOpen] = useState<string | null>(null);
   const [ghostWeeks, setGhostWeeks] = useState<GhostWeeks | null>(null);
+  // Tagesform-Autopilot: pro Übung einmal anbieten (übernommen oder abgelehnt)
+  const [formDone, setFormDone] = useState<Record<string, "applied" | "dismissed">>({});
   useEffect(() => {
     // Auswahl bleibt auf dem Gerät (die URL wird nach dem Start ersetzt)
     const v = Number(window.localStorage.getItem(GHOST_KEY));
@@ -489,6 +494,9 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                       }}><Trash2 className="size-4" aria-hidden /></Button>
                   </div>
                 </div>
+                {ex.exercise_id && warnings[ex.exercise_id] && !ex.skipped && (
+                  <p className="mt-2 flex items-start gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-2 py-1.5 text-xs text-warning" data-testid="exercise-warning"><Bandage className="mt-0.5 size-3.5 shrink-0" aria-hidden />{warnings[ex.exercise_id]}</p>
+                )}
                 {(video || showWeight || (showReps && movementForSlug(ex.slug))) && !ex.skipped && (
                   <div className="mt-2 flex flex-wrap gap-2">
                     {video && (video.kind === "upload" ? (
@@ -574,6 +582,15 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                         );
                       })}
                     </ul>
+                    {showWeight && ex.exercise_id && !formDone[ex.key] && (
+                      <AutopilotChip ex={ex} last={previous[ex.exercise_id]?.sets[0]}
+                        onApply={(factor) => {
+                          updateEx(ex.key, (e) => ({ ...e, sets: e.sets.map((x) => (!x.completed && x.set_type !== "warmup" && x.weight_kg != null && x.weight_kg > 0 ? { ...x, weight_kg: adjustWeight(x.weight_kg, factor) } : x)) }));
+                          setFormDone((d) => ({ ...d, [ex.key]: "applied" }));
+                        }}
+                        onDismiss={() => setFormDone((d) => ({ ...d, [ex.key]: "dismissed" }))} />
+                    )}
+                    {formDone[ex.key] === "applied" && <p className="mt-2 text-xs text-gold" role="status">{t("compass.autopilot.applied")}</p>}
                     <div className="mt-2 flex gap-2">
                       <Button size="sm" variant="ghost" disabled={ex.sets.length >= 30}
                         onClick={() => updateEx(ex.key, (e) => ({ ...e, sets: [...e.sets, emptySet(e.sets.at(-1))] }))}>
@@ -768,5 +785,33 @@ function GhostBar({ weeks, onPick, exercises, ghost }: {
           </div>
         ))}
     </Card>
+  );
+}
+
+/** M2 Tagesform-Autopilot: erster Arbeitssatz heute gegen den ersten Arbeitssatz beim letzten Mal. */
+function AutopilotChip({ ex, last, onApply, onDismiss }: {
+  ex: TrackerExercise;
+  last: { weight_kg: number | null; reps: number | null } | undefined;
+  onApply: (factor: number) => void;
+  onDismiss: () => void;
+}) {
+  const { t, locale } = useT();
+  const work = ex.sets.filter((x) => x.set_type !== "warmup");
+  const first = work[0];
+  const open = work.filter((x) => !x.completed && x.weight_kg != null && x.weight_kg > 0);
+  if (!first?.completed || !open.length) return null;
+  const form = dayForm({ weight: first.weight_kg, reps: first.reps }, last ? { weight: last.weight_kg, reps: last.reps } : undefined);
+  if (!form) return null;
+  const kg = adjustWeight(open[0].weight_kg!, form.factor);
+  if (kg === open[0].weight_kg) return null;
+  const kgText = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(kg);
+  return (
+    <div className="mt-2 space-y-2 rounded-lg border border-gold/40 bg-gold/10 p-3 text-sm" data-testid="autopilot">
+      <p className="flex items-start gap-2"><Gauge className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />{t(form.percent > 0 ? "compass.autopilot.up" : "compass.autopilot.down", { pct: Math.abs(form.percent) })}</p>
+      <div className="flex flex-wrap gap-2">
+      <Button size="sm" data-testid="autopilot-apply" onClick={() => onApply(form.factor)}>{t("compass.autopilot.apply", { kg: kgText })}</Button>
+      <Button size="sm" variant="ghost" onClick={onDismiss}>{t("compass.autopilot.dismiss")}</Button>
+      </div>
+    </div>
   );
 }

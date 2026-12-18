@@ -188,6 +188,37 @@ export const helpTr: HelpTexts = {
         "Genel bir yönlendirmedir; tıbbi tavsiye ve doğum kontrol yöntemi değildir.",
       ],
     },
+    "trainings-kompass": {
+      title: "Antrenman pusulası: denge, kas ağrısı, en iyi saat, rehabilitasyon modu ve günlük form",
+      summary: "Kendi setlerinin söyledikleri, yapay zekâ olmadan: hangi kaslar eksik kalıyor, hangi egzersizler ağrı yapıyor, ne zaman en güçlüsün, hedefe ne zaman ulaşırsın ve bugün formun nasıl.",
+      steps: [
+        "„Antrenman“ı aç ve üstte „Pusula“ya dokun (veya menüde „Sağlık“ altında).",
+        "Kas dengesi: Çubuklar son 4 haftadaki kas grubu başına çalışma setlerini gösterir. 20 setten itibaren uygulama dengesizlikleri bildirir (örneğin çekmekten çok daha fazla itme) ve uygun egzersizler önerir.",
+        "Kas ağrısı haritası: Bugün ağrıyan kaslara dokun (bir kez hafif, iki kez belirgin, üç kez güçlü) ve kaydet. Uygulama hangi egzersizlerin 1–2 gün sonra ağrı yaptığını öğrenir. Bugünkü plan ağrıyan bir kasa denk gelirse antrenman sayfasında uyarı çıkar.",
+        "En iyi antrenman saati: Uygulama sabah, öğle, öğleden sonra ve akşam performansını kendi ortalamanla karşılaştırır (son 6 ay, her biri en az 3 antrenman).",
+        "Rehabilitasyon modu: Rahatsız eden bölgeleri işaretle (örn. diz veya omuz). Antrenmanda bu bölgeyi zorlayan egzersizlerde uyarı görürsün. Koçun bölgeleri antrenman analizinde görür.",
+        "Güç tahmini: „Geçmiş ve rekorlar“ altında bir egzersiz ve hedef ağırlık (1RM) seç. Uygulama son 12 haftandan ne zaman ulaşacağını hesaplar.",
+        "Günlük form otopilotu: İlk çalışma setini işaretlediğinde uygulama onu geçen seferki ilk setle karşılaştırır. %3 veya daha fazla güçlü ya da zayıfsan kalan setleri uyarlamayı önerir (en fazla ±%10, 1,25 kg adımlarla).",
+      ],
+      tips: [
+        "Her şey yalnızca kendi verilerinden hesaplanır; hiçbiri tıbbi teşhis değildir.",
+        "Bölgeler egzersizlere kas grupları üzerinden kabaca eşleştirilir. Ağrı varsa sadece ağrısız antrenman yap veya egzersizi değiştir.",
+      ],
+    },
+    "mobility-und-rennen": {
+      title: "Mobilite rutinleri ve fitness yarışı hesaplayıcı",
+      summary: "Zamanlayıcılı, rehberli esneme ve mobilite rutinleri ile 8 × 1 km koşu ve 8 istasyonlu fitness yarışları için ara süreler.",
+      steps: [
+        "Antrenman pusulasını aç ve altta „Mobilite rutinleri“ veya „Fitness yarışı hesaplayıcı“ya dokun.",
+        "Mobilite: 5 rutinden birini seç (masa başı molası, kalçayı aç, rahat omuzlar, sabah rutini, koşudan sonra) ve „Başlat“a dokun. Zamanlayıcı her egzersizi geri sayar; tek taraflı egzersizler sol ve sağ olarak gelir.",
+        "„Duraklat“, „Sonraki“ ve „Bitir“ ile akışı kontrol edersin. Her geçişte kısa bir ses çalar, telefonda titreşir.",
+        "Yarış hesaplayıcı: Hedef süreni ayarla (40 ila 180 dakika). Kilometre başına koşu temposunu, istasyon başına süreyi ve her bölümden sonraki toplamı görürsün.",
+      ],
+      tips: [
+        "Yarış hesaplayıcıdaki süreler tipik yarışlardan yol gösterici değerlerdir. Güçlü yönlerin dağılımı değiştirebilir.",
+        "İstasyonları „Antrenman araçları“ altındaki aralık zamanlayıcısıyla çalış.",
+      ],
+    },
     "trainings-modi": {
       title: "15 dakika, seyahat modu, geri dönüş ve geçmişteki sen",
       summary: "Vaktin az, salon yok ya da uzun bir ara mı verdin: plan gününü duruma göre başlat ve antrenmanda kendini 4, 8 veya 12 hafta önceki halinle karşılaştır.",

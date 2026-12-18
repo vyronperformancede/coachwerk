@@ -9,6 +9,11 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/feedback";
 import { pageMetadata } from "@/lib/page-meta";
 import { exerciseName } from "@/lib/exercise-name";
+import { formatNumber } from "@/i18n/format";
+import { isoDateInTz } from "@/server/training";
+import { loadTrainingData } from "@/server/training-analytics";
+import { strengthForecast, strengthPoints } from "@/lib/compass/training";
+import { ForecastCard, type ForecastView } from "./forecast-card";
 
 export const generateMetadata = () => pageMetadata("records");
 
@@ -28,11 +33,32 @@ export default async function RecordsPage() {
     g.rows.push(p);
     byExercise.set(p.exercise_id, g);
   }
+  // M7: Kraft-Prognose für gesetzte Ziele
+  const today = isoDateInTz(new Date());
+  const { data: targets } = await supabase.from("strength_targets").select("exercise_id, target_kg").eq("client_id", clientId).order("created_at").limit(20);
+  const from = new Date(Date.parse(`${today}T12:00:00Z`) - 84 * 86_400_000).toISOString().slice(0, 10);
+  const train = targets?.length ? await loadTrainingData(clientId, from, today) : { sets: [] };
+  const nf = (n: number) => formatNumber(n, locale, 1);
+  const forecasts: ForecastView[] = (targets ?? []).map((g) => {
+    const target = Number(g.target_kg);
+    const f = strengthForecast(strengthPoints(train.sets, g.exercise_id), target, today);
+    const current = f.kind === "tooFew" ? 0 : f.current;
+    return {
+      exerciseId: g.exercise_id, name: byExercise.get(g.exercise_id)?.name ?? "–", target, reached: f.kind === "reached",
+      pct: Math.min(100, Math.round((current / target) * 100)),
+      headline: f.kind === "reached" ? t("compass.forecast.reached", { current: nf(f.current) })
+        : f.kind === "date" ? t("compass.forecast.date", { date: formatDate(`${f.date}T12:00:00Z`, locale) })
+        : f.kind === "flat" ? t("compass.forecast.flat", { current: nf(f.current) }) : t("compass.forecast.tooFew"),
+      detail: f.kind === "date" ? t("compass.forecast.dateDetail", { current: nf(f.current), perWeek: nf(f.perWeek) }) : null,
+    };
+  });
+  const options = [...byExercise.entries()].filter(([, g]) => g.rows.some((r) => r.kind === "e1rm")).map(([id, g]) => ({ id, name: g.name })).sort((a, b) => a.name.localeCompare(b.name));
   const order = ["e1rm", "max_weight", "max_reps", "max_volume_set"];
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <Link href="/kunde/training" className="inline-flex min-h-11 items-center gap-1 text-sm text-fg-3 hover:text-fg"><ArrowLeft className="size-4" aria-hidden />{t("workout.title")}</Link>
       <h1 className="text-2xl font-semibold tracking-tight">{t("workout.records")}</h1>
+      {(options.length > 0 || forecasts.length > 0) && <ForecastCard items={forecasts} options={options} />}
       {!byExercise.size ? <EmptyState title={t("workout.noHistory")} /> : [...byExercise.values()].sort((a, b) => a.name.localeCompare(b.name)).map((g) => (
         <Card key={g.name}>
           <CardHeader title={g.name} />

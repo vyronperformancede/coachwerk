@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Trainings-Kompass, Tagesform-Autopilot, Mobility, Rennen-Rechner (2026-12-18)
+
+### Neu
+- `/kunde/training/kompass` (Kunden und Selbst-Tracker, Menügruppe Gesundheit, Knopf „Kompass“ auf der Trainingsseite): Muskel-Balance (M5, 4 Wochen, ab 20 Sätzen), Muskelkater-Karte mit Lernliste (M6), beste Trainingszeit (M8, 6 Monate), Reha-Modus mit Beschwerde-Bereichen; Logik in `src/lib/compass/training.ts`
+- Tagesform-Autopilot (M2) im Tracker: erster Arbeitssatz gegen letztes Mal (e1RM), ab ±3 % Vorschlag für die restlichen Sätze (max. ±10 %, 1,25-kg-Schritte)
+- Kraft-Prognose (M7) unter Rekorde: Ziel je Übung, lineare Regression über 12 Wochen
+- Hinweise im Training bei Übungen, die Beschwerde-Bereiche oder heute schmerzende Muskeln belasten; Warnung auf der Trainingsseite; Coach sieht Bereiche in der Trainingsanalyse
+- `/kunde/training/mobility` (5 geführte Routinen mit Timer) und `/kunde/training/rennen` (Zwischenzeiten für 8 × 1 km + 8 Stationen)
+- Migration `20261218000800_training_compass.sql` (`soreness_logs`, `strength_targets` max. 20, `body_limits`), RLS-Tests `tests/rls/training-compass.test.ts`, Unit-Tests `src/lib/compass/compass.test.ts`, Hilfe-Artikel `trainings-kompass` und `mobility-und-rennen`
+
 ## [Unreleased] – Funktions-Entdecker N20 (2026-12-18)
 
 ### Neu

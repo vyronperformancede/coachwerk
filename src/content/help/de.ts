@@ -192,6 +192,37 @@ export const helpDe: HelpTexts = {
         "Allgemeine Orientierung, kein medizinischer Rat und keine Verhütungsmethode.",
       ],
     },
+    "trainings-kompass": {
+      title: "Trainings-Kompass: Balance, Muskelkater, beste Zeit, Reha-Modus und Tagesform",
+      summary: "Was deine eigenen Sätze verraten, ohne KI: welche Muskeln zu kurz kommen, welche Übungen dir Muskelkater machen, wann du am stärksten bist, wann du dein Ziel erreichst und wie du heute in Form bist.",
+      steps: [
+        "Öffne „Training“ und tippe oben auf „Kompass“ (oder im Menü unter „Gesundheit“).",
+        "Muskel-Balance: Balken zeigen deine Arbeitssätze je Muskelgruppe der letzten 4 Wochen. Ab 20 Sätzen meldet die App Ungleichgewichte, zum Beispiel deutlich mehr Drücken als Ziehen, und schlägt passende Übungen vor.",
+        "Muskelkater-Karte: Tippe die Muskeln an, die heute schmerzen (einmal leicht, zweimal deutlich, dreimal stark), und speichere. Die App lernt, welche Übungen dir 1–2 Tage später Muskelkater machen. Trifft dein heutiger Plan einen schmerzenden Muskel, erscheint auf der Trainingsseite ein Hinweis.",
+        "Beste Trainingszeit: Die App vergleicht deine Leistung morgens, mittags, nachmittags und abends mit deinem eigenen Durchschnitt (letzte 6 Monate, ab je 3 Trainings).",
+        "Reha-Modus: Markiere Bereiche, die gerade zwicken (z. B. Knie oder Schulter). Im Training siehst du bei Übungen, die diesen Bereich belasten, einen Hinweis. Dein Coach sieht die Bereiche in deiner Trainingsanalyse.",
+        "Kraft-Prognose: Unter „Verlauf und Rekorde“ wählst du eine Übung und ein Zielgewicht (1RM). Die App rechnet aus deinen letzten 12 Wochen aus, wann du es voraussichtlich schaffst.",
+        "Tagesform-Autopilot: Hast du im Training den ersten Arbeitssatz abgehakt, vergleicht die App ihn mit dem ersten Satz beim letzten Mal. Bist du 3 % oder mehr stärker oder schwächer, bietet sie an, die restlichen Sätze anzupassen (höchstens ±10 %, in 1,25-kg-Schritten).",
+      ],
+      tips: [
+        "Alles wird nur aus deinen eigenen Daten berechnet, nichts davon ist ein medizinischer Befund.",
+        "Die Zuordnung von Bereichen zu Übungen läuft grob über die Muskelgruppen. Bei Schmerzen trainiere nur schmerzfrei oder tausche die Übung.",
+      ],
+    },
+    "mobility-und-rennen": {
+      title: "Mobility-Routinen und Fitness-Rennen-Rechner",
+      summary: "Geführte Dehn- und Mobility-Routinen mit Timer und Zwischenzeiten für Fitness-Rennen mit 8 × 1 km Laufen und 8 Stationen.",
+      steps: [
+        "Öffne den Trainings-Kompass und tippe unten auf „Mobility-Routinen“ oder „Fitness-Rennen-Rechner“.",
+        "Mobility: Wähle eine der 5 Routinen (Schreibtisch-Pause, Hüfte öffnen, Schultern frei, Morgen-Routine, Nach dem Laufen) und tippe auf „Starten“. Der Timer zählt jede Übung herunter, einseitige Übungen kommen links und rechts.",
+        "Mit „Pause“, „Nächste“ und „Beenden“ steuerst du den Ablauf. Beim Wechsel ertönt ein kurzer Ton, auf dem Handy vibriert es.",
+        "Rennen-Rechner: Stell deine Zielzeit ein (40 bis 180 Minuten). Du siehst deine Lauf-Pace pro Kilometer, die Zeit je Station und die Gesamtzeit nach jedem Abschnitt.",
+      ],
+      tips: [
+        "Die Zeiten im Rennen-Rechner sind Richtwerte aus typischen Rennverläufen. Deine Stärken können die Verteilung verschieben.",
+        "Die Stationen trainierst du am besten mit dem Intervall-Timer unter „Trainings-Werkzeuge“.",
+      ],
+    },
     "trainings-modi": {
       title: "15 Minuten, Reise-Modus, Comeback und dein früheres Ich",
       summary: "Wenig Zeit, kein Studio oder lange Pause: Starte deinen Plantag passend zur Lage und vergleiche dich im Training mit dir selbst von vor 4, 8 oder 12 Wochen.",
