@@ -9,6 +9,8 @@ import { loadUnreadTotal } from "@/server/messaging";
 import { loadOrgTz, loadUpcoming } from "@/server/calendar";
 import { AppointmentCard } from "@/components/calendar/appointment-card";
 import { getProfile, requireStaff } from "@/server/auth";
+import { loadCoachDiscoveries } from "@/server/discovery";
+import { DiscoveryCard } from "@/components/discovery/discovery-card";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, EmptyState, StatCard } from "@/components/ui/feedback";
 import { loadChurnRadar } from "@/server/churn-radar";
@@ -98,6 +100,8 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
   const statKeys = active.filter((k): k is (typeof STAT_WIDGETS)[number] => (STAT_WIDGETS as readonly string[]).includes(k));
   const panelKeys = active.filter((k): k is (typeof PANEL_WIDGETS)[number] => (PANEL_WIDGETS as readonly string[]).includes(k));
 
+  const discoveries = await loadCoachDiscoveries(membership.organizationId, permissions).catch(() => []);
+
   return (
     <div className="space-y-6">
       {denied && <Alert tone="warning">{t("errors.forbidden")}</Alert>}
@@ -124,6 +128,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
       </div>
 
       {membership.role === "owner" && <SetupProgress orgId={membership.organizationId} />}
+      <DiscoveryCard items={discoveries} audience="coach" />
 
       <nav aria-label={t("dashboard.period")} className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-fg-3">{t("dashboard.period")}:</span>
