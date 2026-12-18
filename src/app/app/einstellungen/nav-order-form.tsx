@@ -9,8 +9,9 @@ import { FormError } from "@/components/ui/form-message";
 import { cn } from "@/components/ui/cn";
 import { initialState, type ActionState } from "@/lib/action-state";
 import { moveItem } from "@/lib/nav-order";
-import { bySection, groupToken, groupsIn, sectionOf, type NavGroup, type NavSection } from "@/components/layout/nav-config";
+import { bySection, groupToken, groupsIn, sectionOf, type NavGroup, type NavScope, type NavSection } from "@/components/layout/nav-config";
 import { saveNavOrderAction } from "./actions";
+import { saveClientNavOrderAction } from "@/app/kunde/einstellungen/actions";
 
 export interface NavOrderEntry { href: string; label: MessageKey; icon: string; locked: boolean; group?: NavSection }
 
@@ -20,7 +21,7 @@ export interface NavOrderEntry { href: string; label: MessageKey; icon: string; 
  * Punkte werden innerhalb ihres Abschnitts verschoben (Hauptpunkte, Menügruppe, unten); die Menügruppen selbst lassen
  * sich als Ganzes verschieben (gespeichert als Platzhalter-Pfade, siehe GROUP_TOKEN_PREFIX).
  */
-export function NavOrderForm({ items, defaults }: { items: NavOrderEntry[]; defaults: NavOrderEntry[] }) {
+export function NavOrderForm({ items, defaults, scope = "coach" }: { items: NavOrderEntry[]; defaults: NavOrderEntry[]; scope?: NavScope }) {
   const { t } = useT();
   const defaultGroups = groupsIn(defaults);
   const [groups, setGroups] = useState<NavGroup[]>(() => groupsIn(items));
@@ -73,12 +74,12 @@ export function NavOrderForm({ items, defaults }: { items: NavOrderEntry[]; defa
     if (reset) fd.set("reset", "1");
     else {
       order.forEach((x) => fd.append("item", x.href));
-      groupOrder.forEach((g) => fd.append("item", groupToken(g)));
+      groupOrder.forEach((g) => fd.append("item", groupToken(g, scope)));
     }
     setBusy(reset ? "reset" : "save");
     setState(initialState);
     startTransition(async () => {
-      const res = await saveNavOrderAction(initialState, fd);
+      const res = await (scope === "client" ? saveClientNavOrderAction : saveNavOrderAction)(initialState, fd);
       startTransition(() => {
         if (res.ok) { setList(order); setSaved(order); setGroups(groupOrder); setSavedGroups(groupOrder); }
         setState(res);

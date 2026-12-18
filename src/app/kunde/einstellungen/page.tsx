@@ -26,6 +26,8 @@ import { loadHostBranding } from "@/server/app-branding";
 import { AvatarEditor } from "@/components/clients/avatar-editor";
 import { signAvatar } from "@/server/avatars";
 import { TourRestartButton } from "@/components/layout/tour-restart";
+import { NavOrderForm, type NavOrderEntry } from "@/app/app/einstellungen/nav-order-form";
+import { loadClientNav, loadDefaultClientNav } from "@/server/client-nav";
 import { BirthdayForm } from "@/components/loyalty/birthday-form";
 
 export const generateMetadata = () => pageMetadata("settings");
@@ -48,7 +50,8 @@ export default async function ClientSettingsPage() {
     .eq("user_id", profile.id).eq("consent_documents.kind", "ai_plan_draft").eq("granted", true).is("withdrawn_at", null).limit(1)).data?.length) : false;
   const chatAi = personal ? { offered: false, consent: false } : await chatReplyConsentOffer(membership.organizationId);
   const voiceAi = personal ? { offered: false, consent: false } : await voiceCheckinOffer(membership.organizationId);
-  const avatarSrc = await signAvatar(avatarFileId);
+  const [avatarSrc, nav, navDefaults] = await Promise.all([signAvatar(avatarFileId), loadClientNav(), loadDefaultClientNav()]);
+  const toEntry = (i: (typeof nav)[number]): NavOrderEntry => ({ href: i.href, label: i.label, icon: i.icon, locked: Boolean(i.locked), group: i.group });
   const birthDate = personal ? null : (await supabase.from("clients").select("birth_date").eq("id", clientId).maybeSingle()).data?.birth_date ?? null;
   const referralUrl = code && orgSlug ? `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/bewerbung/${orgSlug}?ref=${code}` : null;
   return (
@@ -100,6 +103,8 @@ export default async function ClientSettingsPage() {
         </CardBody></Card>
       )}
       {profile && <NotificationAndAppSettings userId={profile.id} />}
+      <Card id="menue"><CardHeader title={t("settings.navOrder.title")} description={t("settings.navOrder.description")} />
+        <CardBody><NavOrderForm scope="client" items={nav.map(toEntry)} defaults={navDefaults.map(toEntry)} /></CardBody></Card>
       <Card><CardHeader title={t("workspace.tour.restartTitle")} description={t("workspace.tour.restartText")} action={<TourRestartButton home="/kunde" />} /></Card>
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><NotInDemo><MfaPanel /></NotInDemo></CardBody></Card>
       {passkeyEnabled && <Card id="passkeys"><CardHeader title={t("auth.passkey.title")} /><CardBody><NotInDemo><PasskeyPanel /></NotInDemo></CardBody></Card>}

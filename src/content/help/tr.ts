@@ -834,6 +834,18 @@ export const helpTr: HelpTexts = {
         "Kendi ikinci hesapların ve aynı e-posta veya ödeme yöntemine sahip hesaplar sayılmaz.",
       ],
     },
+    "app-menue": {
+      title: "Menü ve kısa açıklamalar",
+      summary: "Gruplu menü, her öğenin yanındaki „?“ ve kendi sıralaman.",
+      steps: [
+        "Menünün en üstünde her zaman Ana sayfa, Antrenman, Beslenme ve İlerleme, koçun varsa Mesajlar da yer alır. Akıllı telefonda bunları ayrıca alttaki çubukta bulursun.",
+        "Diğer her şey gruplara ayrılmıştır: Koçluğum, Sağlık ve günlük yaşam, Motivasyon ve topluluk ile Hesap ve sözleşme. Koçun yoksa yalnızca sana uygun grupları görürsün.",
+        "Bir grubu açmak veya kapatmak için adına dokun. Sayı, grupta kaç öğe olduğunu gösterir.",
+        "Bulunduğun sayfanın grubu otomatik olarak açıktır. Diğer hangi grupları açık bıraktığını cihazın hatırlar.",
+        "Bir öğenin yanındaki „?“ işaretine dokunursan kısa bir açıklama ve ilgili kılavuzun bağlantısı görünür.",
+      ],
+      tips: ["Ayarlar › Menü sıralaması bölümünde öğeleri her grubun içinde sıralar, grupları bütün olarak yukarı veya aşağı taşırsın.", "Kilitli öğeler aboneliğine dahil değildir. Dokunduğunda hangi tarifede olduğunu görürsün."],
+    },
     "einstellungen-kunde": {
       title: "Danışan hesabındaki ayarlar",
       summary: "Dil, görünüm, birimler, bildirimler ve güvenlik.",

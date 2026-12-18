@@ -8,7 +8,7 @@ import { useT } from "@/i18n/client";
 import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/feedback";
 import { cn } from "@/components/ui/cn";
-import { groupsIn, navGroups, navHelpKey, type NavGroup, type NavItem } from "./nav-config";
+import { allNavGroups, groupsIn, navHelpKey, type NavGroup, type NavItem } from "./nav-config";
 import type { MessageKey } from "@/i18n/translate";
 import { brand } from "@/config/brand";
 import { helpHrefFor } from "@/content/help/registry";
@@ -125,7 +125,7 @@ function NavRow({ item, onNavigate, onLocked, help }: {
       </div>
       {help.open && (
         <div id={helpId} role="note" className="mb-2 ml-9 mr-1 mt-1 rounded-lg border border-gold/40 bg-surface px-3 py-2.5 text-[13px] leading-snug text-fg-2">
-          <p>{t(navHelpKey(item.label))}</p>
+          <p>{t(navHelpKey(item.label, item.href))}</p>
           <a href={helpHrefFor(item.href)} target="_blank" rel="noopener" onClick={onNavigate}
             className="mt-1.5 inline-flex min-h-8 items-center gap-1 font-medium text-gold hover:underline">
             {t("navMenu.helpMore")} <span aria-hidden>→</span>
@@ -139,7 +139,7 @@ function NavRow({ item, onNavigate, onLocked, help }: {
 const NAV_GROUPS_KEY = "cw-nav-groups";
 
 /**
- * Menü: ohne Gruppen (Kunden-App) eine einfache Liste; im Coach-Portal Hauptpunkte, aufklappbare Gruppen und
+ * Menü (Coach-Portal und Kunden-App): Hauptpunkte, aufklappbare Gruppen und
  * feste Punkte unten. Die Gruppe der aktuellen Seite ist immer offen; geöffnete Gruppen merkt sich das Gerät.
  */
 function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => void }) {
@@ -156,7 +156,7 @@ function NavLinks({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => 
     try {
       const stored = JSON.parse(localStorage.getItem(NAV_GROUPS_KEY) ?? "[]");
       // eslint-disable-next-line react-hooks/set-state-in-effect -- gespeicherter Zustand erst nach dem Hydrieren
-      if (Array.isArray(stored)) setOpenGroups(stored.filter((g): g is NavGroup => (navGroups as readonly string[]).includes(g)));
+      if (Array.isArray(stored)) setOpenGroups(stored.filter((g): g is NavGroup => (allNavGroups as readonly string[]).includes(g)));
     } catch { /* ungültiger Speicherinhalt: Standard */ }
   }, [grouped]);
   const toggleGroup = (g: NavGroup, open: boolean) => {

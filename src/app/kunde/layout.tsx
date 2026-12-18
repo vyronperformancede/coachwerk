@@ -5,15 +5,12 @@ import { getT } from "@/i18n/server";
 import { Alert } from "@/components/ui/feedback";
 import { AppShell } from "@/components/layout/app-shell";
 import { clientNav } from "@/components/layout/nav-config";
-import { loadEnabledFlags } from "@/server/flags";
+import { loadClientNav } from "@/server/client-nav";
 import { brand } from "@/config/brand";
 import { SystemNoticeGate } from "@/components/layout/system-notice";
 import { BrandStyle } from "@/components/brand/brand-style";
 import { getActiveMembership, getProfile, requireUser } from "@/server/auth";
 import { loadUnreadTotal } from "@/server/messaging";
-import { loadConsumerPlans, loadOrgFeatures } from "@/server/billing";
-import { requiredPlanFor } from "@/lib/plan-features";
-import type { NavItem } from "@/components/layout/nav-config";
 import { loadUnreadNotificationCount } from "@/server/notifications";
 import { signAvatar } from "@/server/avatars";
 import { createClient } from "@/lib/supabase/server";
@@ -42,15 +39,12 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
     const path = (await headers()).get("x-pathname") ?? "";
     if (isCoachOnlyClientPath(path)) redirect("/kunde");
   }
-  const [unread, features, notes] = membership
-    ? await Promise.all([loadUnreadTotal(), loadOrgFeatures(membership.organizationId), loadUnreadNotificationCount()])
-    : [0, new Set<string>(), 0];
-  // Persönlicher Bereich: nicht enthaltene Funktionen bleiben sichtbar, aber gesperrt (Hinweis auf den kleinsten Nutzer-Tarif)
+  const [unread, notes, nav] = membership
+    ? await Promise.all([loadUnreadTotal(), loadUnreadNotificationCount(), loadClientNav()])
+    : [0, 0, []];
   const selfAccount = profile?.account_type === "self";
-  const [consumerPlans, request] = personal
-    ? await Promise.all([loadConsumerPlans(), loadMyCoachRequest()])
-    : [[], selfAccount && membership ? await loadMyCoachRequest() : null];
-  const [flags, branding] = await Promise.all([loadEnabledFlags(), membership && !personal ? loadAppBranding(membership.organizationId) : null]);
+  const request = personal || (selfAccount && membership) ? await loadMyCoachRequest() : null;
+  const branding = membership && !personal ? await loadAppBranding(membership.organizationId) : null;
   // Eigenes Profilbild (Kundenakte im aktiven Bereich)
   const avatarSrc = membership
     ? await signAvatar((await (await createClient()).from("clients").select("avatar_file_id").eq("organization_id", membership.organizationId).eq("user_id", user.id).maybeSingle()).data?.avatar_file_id)
@@ -59,15 +53,8 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
   // Über „Coach finden“ übernommen, Daten noch nicht ausgewählt: Hinweis im Coach-Bereich
   const importPending = !personal && request?.status === "linked" && request.organizationId === membership?.organizationId && !request.importedAt;
   const { t } = importPending ? await getT() : { t: null };
-  const items = clientNav
-    .filter((i) => (personal ? i.personal : !i.personalOnly))
-    .filter((i) => !i.flag || flags.has(i.flag))
-    .map((i): NavItem | null => {
-      if (!i.feature || features.has(i.feature)) return i.href === "/kunde/nachrichten" ? { ...i, badge: unread } : i;
-      const plan = personal ? requiredPlanFor(i.feature, consumerPlans) : null;
-      return plan ? { ...i, bottom: false, locked: { feature: i.feature, planName: plan.name, canUpgrade: true, href: `/kunde/abo?funktion=${i.feature}` } } : null;
-    })
-    .filter((i): i is NavItem => i !== null);
+  // Menü: Gruppen, Sperren und persönliche Reihenfolge aus loadClientNav; Zähler für ungelesene Nachrichten
+  const items = nav.map((i) => (i.href === "/kunde/nachrichten" && !i.locked ? { ...i, badge: unread } : i));
   return (
     <>
       <BrandStyle accent={membership?.accentColor ?? null} />

@@ -838,6 +838,18 @@ export const helpDe: HelpTexts = {
         "Eigene Zweitkonten und Konten mit gleicher E-Mail oder Zahlungsmethode zählen nicht.",
       ],
     },
+    "app-menue": {
+      title: "Menü und Kurzerklärungen",
+      summary: "Das Menü in Gruppen, das „?“ neben jedem Punkt und die eigene Reihenfolge.",
+      steps: [
+        "Oben im Menü stehen immer Start, Training, Ernährung und Fortschritt, mit Coach auch Nachrichten. Auf dem Smartphone findest du sie zusätzlich in der Leiste unten.",
+        "Alles Weitere ist in Gruppen sortiert: Mein Coaching, Gesundheit & Alltag, Motivation & Community sowie Konto & Vertrag. Ohne Coach siehst du nur die Gruppen, die für dich passen.",
+        "Tippe auf den Namen einer Gruppe, um sie auf- oder zuzuklappen. Die Zahl zeigt, wie viele Punkte darin stecken.",
+        "Die Gruppe der Seite, auf der du gerade bist, ist automatisch offen. Welche Gruppen du sonst offen lässt, merkt sich dein Gerät.",
+        "Ein Tipp auf das „?“ neben einem Punkt zeigt eine kurze Erklärung und einen Link zur passenden Anleitung.",
+      ],
+      tips: ["Unter Einstellungen › Menü-Reihenfolge sortierst du die Punkte innerhalb jeder Gruppe und verschiebst ganze Gruppen nach oben oder unten.", "Punkte mit Schloss sind in deinem Abo nicht enthalten. Ein Tipp zeigt, ab welchem Tarif es sie gibt."],
+    },
     "einstellungen-kunde": {
       title: "Einstellungen im Kundenkonto",
       summary: "Sprache, Aussehen, Einheiten, Mitteilungen und Sicherheit.",

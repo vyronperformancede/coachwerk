@@ -834,6 +834,18 @@ export const helpEn: HelpTexts = {
         "Your own second accounts and accounts with the same email or payment method do not count.",
       ],
     },
+    "app-menue": {
+      title: "Menu and quick explanations",
+      summary: "The menu in groups, the “?” next to each item and your own order.",
+      steps: [
+        "Home, Training, Nutrition and Progress are always at the top of the menu, plus Messages if you have a coach. On a smartphone you also find them in the bar at the bottom.",
+        "Everything else is sorted into groups: My coaching, Health & daily life, Motivation & community and Account & contract. Without a coach you only see the groups that apply to you.",
+        "Tap a group's name to expand or collapse it. The number shows how many items it contains.",
+        "The group of the page you are on opens automatically. Your device remembers which other groups you keep open.",
+        "Tap the “?” next to an item for a short explanation and a link to the matching guide.",
+      ],
+      tips: ["Under Settings › Menu order you sort the items within each group and move whole groups up or down.", "Items with a lock are not included in your subscription. Tap to see which plan includes them."],
+    },
     "einstellungen-kunde": {
       title: "Settings in your client account",
       summary: "Language, look, units, notifications and security.",

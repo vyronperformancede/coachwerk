@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Gruppiertes Menü in der Kunden-App (2026-12-18)
+
+### Geändert
+- Kunden-App (Klienten und Selbst-Tracker): Menü in aufklappbare Gruppen (`clientNavGroups`: myCoaching, health, motivation, account) wie im Coach-Portal, „?“-Kurzerklärungen (`navMenu.clientHelp.*`), Gruppen-/Punkt-Reihenfolge unter `/kunde/einstellungen` (Spalte `profiles.client_nav_order`, Migration `20261218000100_client_nav_order.sql`, Gruppen als Platzhalter `/kunde/menue-gruppe/<gruppe>`). Menülogik aus dem Layout nach `src/server/client-nav.ts`
+- Hilfe-Artikel `app-menue` (de/en/tr)
+
 ## [Unreleased] – Chat: Eingabezeile über der iPhone-Tastatur (2026-12-18)
 
 ### Behoben

@@ -3,8 +3,8 @@ import { de } from "@/i18n/messages/de";
 import { en } from "@/i18n/messages/en";
 import { tr } from "@/i18n/messages/tr";
 import { applyNavOrder } from "@/lib/nav-order";
-import { bySection, coachNav, groupOrderFrom, groupToken, groupsIn, navGroups, navHelpKey, sectionOf } from "./nav-config";
-import { isNavPath } from "@/lib/nav-order";
+import { bySection, clientNav, clientNavGroups, coachNav, groupOrderFrom, groupToken, groupsIn, navGroups, navHelpKey, sectionOf } from "./nav-config";
+import { isClientNavPath, isNavPath } from "@/lib/nav-order";
 
 const lookup = (dict: unknown, key: string) => key.split(".").reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], dict);
 
@@ -47,5 +47,35 @@ describe("Coach-Menü: Gruppen und Kurzerklärungen", () => {
     expect(groupsIn(result)).toEqual(groups);
     expect(sectionOf(result[0])).toBe("main");
     expect(result.at(-1)!.href).toBe("/app/einstellungen");
+  });
+});
+
+describe("Kunden-App-Menü: Gruppen, Kurzerklärungen und Reihenfolge", () => {
+  it("jede Gruppe hat Einträge, Hauptpunkte sind die untere Leiste, Einstellungen unten", () => {
+    for (const g of clientNavGroups) expect(clientNav.some((i) => i.group === g)).toBe(true);
+    expect(clientNav.filter((i) => !i.group).every((i) => i.bottom)).toBe(true);
+    expect(clientNav.at(-1)!.group).toBe("footer");
+    expect(bySection(clientNav, clientNavGroups).map((i) => i.href)).toEqual(clientNav.map((i) => i.href));
+  });
+  it("jeder Menüpunkt hat eine Kurzerklärung und jede Gruppe einen Namen in de/en/tr", () => {
+    for (const dict of [de, en, tr]) {
+      for (const item of clientNav) {
+        const text = lookup(dict, navHelpKey(item.label, item.href));
+        expect(typeof text, `${item.label}`).toBe("string");
+        expect((text as string).length).toBeLessThanOrEqual(160);
+      }
+      for (const g of clientNavGroups) expect(typeof lookup(dict, `navMenu.groups.${g}`)).toBe("string");
+    }
+  });
+  it("Gruppen-Platzhalter passen zum Pfadformat der Kunden-App und lassen sich zurücklesen", () => {
+    for (const g of clientNavGroups) expect(isClientNavPath(groupToken(g, "client"))).toBe(true);
+    expect(groupOrderFrom(null, "client")).toEqual([...clientNavGroups]);
+    const order = [groupToken("account", "client"), groupToken("myCoaching", "client"), groupToken("sales"), "/kunde/erfolge", "/kunde/challenges"];
+    const groups = groupOrderFrom(order, "client");
+    expect(groups).toEqual(["account", "myCoaching", "health", "motivation"]);
+    const result = bySection(applyNavOrder(clientNav, order), groups);
+    expect(groupsIn(result)).toEqual(groups);
+    expect(result.at(-1)!.href).toBe("/kunde/einstellungen");
+    expect(result.filter((i) => i.group === "motivation")[0].href).toBe("/kunde/erfolge");
   });
 });
