@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { loadOrgFeatures } from "@/server/billing";
 import Link from "next/link";
-import { BarChart3, ChefHat, ChevronRight, Pill, ScanText, Settings, ShoppingCart, Timer } from "lucide-react";
+import { BarChart3, ChefHat, ChevronRight, Pill, ScanText, Settings, ShoppingCart, Timer, Wrench } from "lucide-react";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -156,6 +156,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold tracking-tight">{t("diary.title")}</h1>
         <div className="flex gap-1">
+          <Link href="/kunde/ernaehrung/werkzeuge" className={buttonClasses("ghost", "sm")} aria-label={t("nutriTools.hub.title")} data-testid="tools-link"><Wrench className="size-4" aria-hidden /></Link>
           <Link href="/kunde/ernaehrung/fasten" className={buttonClasses("ghost", "sm")} aria-label={t("nutriGoals.fasting.pageTitle")}><Timer className="size-4" aria-hidden /></Link>
           <Link href="/kunde/ernaehrung/supplements" className={buttonClasses("ghost", "sm")} aria-label={t("nutriGoals.supplements.pageTitle")}><Pill className="size-4" aria-hidden /></Link>
           <Link href={`/kunde/ernaehrung/woche?date=${date}`} className={buttonClasses("ghost", "sm")} aria-label={t("diary2.weekLink")}><BarChart3 className="size-4" aria-hidden /></Link>
@@ -195,6 +196,17 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
       />
       {bank && goals.kcal && <WeekBankCard bank={bank} goal={goals.kcal} weekDone={weekDone} hasPause={weekDays.some((d) => inPause(pause, d.date))}
         dates={weekDays.map((d) => d.date)} today={today} todayMacros={todayMacros} boosted={(settings?.bank_boost ?? []).some((b) => b > 0)} />}
+      {isToday && (
+        <Link href="/kunde/ernaehrung/werkzeuge" data-testid="tools-card"
+          className="flex min-h-11 items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 hover:border-gold">
+          <Wrench className="size-5 shrink-0 text-gold" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold">{t("nutriTools.hub.title")}</span>
+            <span className="block text-xs text-fg-3">{t("nutriTools.hub.entry")}</span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-fg-3" aria-hidden />
+        </Link>
+      )}
       {menuScan && menuScan.state !== "off" && menuScan.state !== "trial" && (
         <Link href="/kunde/ernaehrung/speisekarte" data-testid="menu-scan-link"
           className="flex min-h-11 items-center gap-3 rounded-xl border border-gold/40 bg-surface px-4 py-3 hover:border-gold">

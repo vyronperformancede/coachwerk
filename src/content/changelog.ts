@@ -14,6 +14,13 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Restmakro-Puzzle, Vorrat, Kochmodus und Heißhunger-SOS", items: [
+    "Restmakro-Puzzle: Die App zeigt, welche Kombination aus Lebensmitteln, die du oft isst, deine restlichen Makros heute am besten füllt, mit Grammangaben und einem Tipp ins Tagebuch.",
+    "Tauschliste: Alternativen mit ähnlichem Makro-Profil und der Menge für gleich viele Kalorien.",
+    "Vorrat mit Haltbarkeit: Was bald abläuft, steht oben, und die Einkaufsliste zeigt, was schon da ist.",
+    "Kochmodus: Rezepte Schritt für Schritt, mit Vorlesen, Mengen für Erwachsene und Kinder und Bildschirm, der anbleibt.",
+    "Heißhunger-SOS: ein geführter 5-Minuten-Ablauf und dein persönliches Muster nach Tageszeit und Art.",
+  ] },
   { date: "2026-12-18", title: "Trainings-Kompass und Tagesform-Autopilot", items: [
     "Tagesform-Autopilot: Nach dem ersten Satz vergleicht die App mit dem letzten Mal und passt auf Wunsch die restlichen Gewichte an.",
     "Muskel-Balance: Welche Muskelgruppen in den letzten 4 Wochen zu kurz kamen, mit passenden Übungen zum Ausgleich.",
@@ -302,6 +309,13 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Macro puzzle, pantry, cooking mode and craving SOS", items: [
+    "Macro puzzle: the app shows which combination of foods you eat often best fills your remaining macros today, with gram amounts and one tap into the diary.",
+    "Swap list: alternatives with a similar macro profile and the amount for the same calories.",
+    "Pantry with best-before dates: what expires soon is at the top, and the shopping list shows what you already have.",
+    "Cooking mode: recipes step by step, read aloud, amounts for adults and children and a screen that stays on.",
+    "Craving SOS: a guided 5-minute routine and your personal pattern by time of day and type.",
+  ] },
   { date: "2026-12-18", title: "Training compass and daily form autopilot", items: [
     "Daily form autopilot: after the first set the app compares with last time and, if you want, adjusts the remaining weights.",
     "Muscle balance: which muscle groups fell short over the last 4 weeks, with matching exercises to even it out.",
@@ -590,6 +604,13 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Kalan makro bulmacası, kiler, pişirme modu ve aşırı istek SOS", items: [
+    "Kalan makro bulmacası: Uygulama, sık yediğin besinlerin hangi kombinasyonunun bugün kalan makrolarını en iyi doldurduğunu gram miktarlarıyla ve tek dokunuşla günlüğe ekleme seçeneğiyle gösterir.",
+    "Takas listesi: Benzer makro profilli alternatifler ve aynı kalori için gereken miktar.",
+    "Son kullanma tarihli kiler: Yakında bitenler üstte durur, alışveriş listesi evde olanları gösterir.",
+    "Pişirme modu: Adım adım tarifler, sesli okuma, yetişkinler ve çocuklar için miktarlar ve açık kalan ekran.",
+    "Aşırı istek SOS: 5 dakikalık rehberli akış ve günün saatine ve türüne göre kişisel örüntün.",
+  ] },
   { date: "2026-12-18", title: "Antrenman pusulası ve günlük form otopilotu", items: [
     "Günlük form otopilotu: İlk setten sonra uygulama geçen seferle karşılaştırır ve istersen kalan ağırlıkları uyarlar.",
     "Kas dengesi: Son 4 haftada hangi kas gruplarının eksik kaldığı ve dengelemek için uygun egzersizler.",

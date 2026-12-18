@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Ernährungs-Werkzeuge: Restmakro-Puzzle, Tauschliste, Vorrat, Kochmodus, Heißhunger-SOS (2026-12-18)
+
+### Neu
+- `/kunde/ernaehrung/werkzeuge` (Kunden und Selbst-Tracker mit Ernährung, Karte im Tagebuch + Werkzeug-Knopf): Restmakro-Puzzle M3 (1–2 häufige Lebensmittel der letzten 60 Tage + Favoriten, 10-g-Raster, „Ins Tagebuch“), Tauschliste M4 (ähnliches Makro-Profil, gleiche kcal); Logik `src/lib/nutrition/tools.ts`
+- `/kunde/ernaehrung/vorrat`: Vorrats-Inventar mit Haltbarkeit (max. 200), Hinweis „im Vorrat“ auf der Einkaufsliste
+- `/kunde/ernaehrung/rezept/[id]`: Kochmodus mit Familien-Portionen (Kinder 0,6, im Gerät gespeichert), Schritten aus der Zubereitung, Vorlesen (Web Speech API) und Wake Lock; Links im Tagebuch (Plan + Einträge mit Rezept)
+- `/kunde/ernaehrung/heisshunger`: Heißhunger-SOS M9 (5-Minuten-Ablauf, Stärke vorher/nachher, Ausgang), Muster ab 3 Einträgen, Alternativen aus dem Puzzle
+- Migration `20261218000900_nutrition_tools.sql` (`pantry_items`, `craving_logs`), RLS-Tests `tests/rls/nutrition-tools.test.ts`, Unit-Tests `src/lib/nutrition/tools.test.ts`, Hilfe-Artikel `ernaehrungs-werkzeuge` und `kochmodus-und-heisshunger`
+
 ## [Unreleased] – Trainings-Kompass, Tagesform-Autopilot, Mobility, Rennen-Rechner (2026-12-18)
 
 ### Neu
