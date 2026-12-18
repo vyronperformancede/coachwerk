@@ -26,7 +26,7 @@ curl -H "x-auth-token: $CODEMAGIC_API_TOKEN" -H "Content-Type: application/json"
   -d '{"appId":"<codemagic-app-id>","workflowId":"ios-testflight","branch":"main"}' https://api.codemagic.io/builds
 ```
 
-Voraussetzungen in Codemagic: App-Store-Connect-Integration „A-I-1 Build“ (App-Manager-Schlüssel) und
+Voraussetzungen in Codemagic: App-Store-Connect-Integration „A-I-1“ (App-Manager-Schlüssel) und
 Variablengruppe `ios_signing` mit `CERTIFICATE_PRIVATE_KEY`.
 
 ## Lokal ändern
