@@ -14,20 +14,41 @@ export function ChatFrame({ children }: { children: ReactNode }) {
     const el = ref.current;
     if (!vv || !el) return;
     const update = () => {
-      // Von der Tastatur verdeckter Teil unten im Layout-Viewport
-      const covered = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-      el.style.bottom = `${covered}px`;
-      el.style.paddingBottom = covered > 0 ? "0px" : "";
+      // Sichtbarer Bereich (ohne Tastatur) in Koordinaten des Layout-Viewports. Nicht window.innerHeight verwenden:
+      // iOS Safari meldet dort teils schon die verkleinerte Höhe, dann blieb die Eingabezeile hinter der Tastatur.
+      const visibleTop = vv.offsetTop;
+      const visibleBottom = vv.offsetTop + vv.height;
+      const header = document.querySelector("[data-shell-header]")?.getBoundingClientRect();
+      const headerBottom = header && header.height > 0 ? header.bottom : 0;
+      const top = Math.max(headerBottom, visibleTop);
+      // Verlauf, der unten stand, bleibt unten (letzte Nachricht über der Tastatur sichtbar)
+      const log = el.querySelector<HTMLElement>("[role=log]");
+      const atBottom = log ? log.scrollHeight - log.scrollTop - log.clientHeight < 48 : false;
+      el.style.top = `${Math.round(top)}px`;
+      el.style.bottom = "auto";
+      el.style.height = `${Math.max(0, Math.round(visibleBottom - top))}px`;
+      // Bei offener Tastatur kein Abstand für den Home-Balken
+      const keyboard = document.documentElement.clientHeight - vv.height > 120;
+      el.style.paddingBottom = keyboard ? "0px" : "";
+      if (log && atBottom) log.scrollTop = log.scrollHeight;
     };
     // iOS schiebt die Seite beim Fokussieren eines Felds hoch und nach dem Schließen nicht immer zurück
     const reset = () => { if (window.scrollY !== 0) window.scrollTo(0, 0); };
-    const onResize = () => { update(); reset(); };
+    const onResize = () => { reset(); update(); };
+    // Manche iOS-Versionen melden die Tastatur erst verzögert
+    const later = () => { update(); window.setTimeout(update, 100); window.setTimeout(update, 400); };
     update();
+    document.addEventListener("focusin", later);
+    document.addEventListener("focusout", later);
+    window.addEventListener("resize", update);
     vv.addEventListener("resize", onResize);
     vv.addEventListener("scroll", update);
     return () => {
       vv.removeEventListener("resize", onResize);
       vv.removeEventListener("scroll", update);
+      document.removeEventListener("focusin", later);
+      document.removeEventListener("focusout", later);
+      window.removeEventListener("resize", update);
     };
   }, []);
   return (

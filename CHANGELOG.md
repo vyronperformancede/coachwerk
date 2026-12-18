@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Chat: Eingabezeile über der iPhone-Tastatur (2026-12-18)
+
+### Behoben
+- `ChatFrame` richtet sich direkt am `visualViewport` aus (oben/Höhe statt `bottom` aus `window.innerHeight`). iOS Safari meldet `innerHeight` bereits verkleinert, dadurch lag die Eingabezeile bei offener Tastatur dahinter. Verlauf bleibt unten, wenn er unten stand
+
 ## [Unreleased] – Einheitliche Vorschau in Generatoren (2026-12-18)
 
 ### Geändert
