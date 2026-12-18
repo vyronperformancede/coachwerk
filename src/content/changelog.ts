@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Training ohne Netz, Deload-Vorschlag, Trainingszeiten im Kalender und Serien-Joker", items: [
+    "Training ohne Netz: Trainingswoche aufs Handy laden und im Studio ohne Empfang trainieren. Alles wird übertragen, sobald du wieder online bist.",
+    "Deload-Vorschlag: Die App erkennt aus Trainingswochen, Anstrengung, Volumen und Erholungsampel, wann dir eine leichtere Woche guttut, und startet sie mit einem Tipp.",
+    "Trainingszeiten im Kalender: feste Trainingstage und Uhrzeit festlegen, sie erscheinen über das Kalender-Abo in Google, Outlook oder Apple Kalender.",
+    "Serien-Joker: 2 Joker pro Monat retten deine Gewohnheits-Serie, wenn du einen Tag verpasst hast.",
+  ] },
   { date: "2026-12-18", title: "Geräte-Wechsel per QR-Code und Monats-Newsletter", items: [
     "Auf neuem Gerät anmelden: Das neue Handy zeigt einen QR-Code, du scannst ihn mit dem alten und bestätigst. Ohne Passwort, der Code gilt 3 Minuten.",
     "Kein Scanner zur Hand: den achtstelligen Code in den Einstellungen unter „Auf neuem Gerät anmelden“ eintippen.",
@@ -369,6 +375,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Offline training, deload suggestion, training times in your calendar and streak jokers", items: [
+    "Train without signal: save your training week to your phone and train at the gym without reception. Everything is sent once you are back online.",
+    "Deload suggestion: the app recognises from training weeks, effort, volume and the recovery light when a lighter week will do you good, and starts it with one tap.",
+    "Training times in your calendar: set fixed training days and a time, they appear in Google, Outlook or Apple Calendar via the calendar subscription.",
+    "Streak jokers: 2 jokers per month save your habit streak when you missed a day.",
+  ] },
   { date: "2026-12-18", title: "Switch devices with a QR code and monthly newsletter", items: [
     "Sign in on a new device: the new phone shows a QR code, you scan it with the old one and confirm. No password, the code is valid for 3 minutes.",
     "No scanner at hand: type the eight-character code in settings under \"Sign in on a new device\".",
@@ -724,6 +736,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "İnternetsiz antrenman, deload önerisi, takvimde antrenman saatleri ve seri jokerleri", items: [
+    "İnternetsiz antrenman: antrenman haftanı telefona kaydet ve salonda çekim olmadan antrenman yap. Tekrar çevrimiçi olunca her şey aktarılır.",
+    "Deload önerisi: uygulama antrenman haftalarından, zorlanmadan, hacimden ve toparlanma ışığından daha hafif bir haftanın ne zaman iyi geleceğini anlar ve tek dokunuşla başlatır.",
+    "Takvimde antrenman saatleri: sabit antrenman günleri ve saat belirle, takvim aboneliğiyle Google, Outlook veya Apple Takvim'de görünür.",
+    "Seri jokerleri: bir günü kaçırdığında ayda 2 joker alışkanlık serini kurtarır.",
+  ] },
   { date: "2026-12-18", title: "QR kod ile cihaz değiştirme ve aylık bülten", items: [
     "Yeni cihazda giriş: Yeni telefon bir QR kod gösterir, eskisiyle tarar ve onaylarsın. Şifresiz, kod 3 dakika geçerli.",
     "Tarayıcı yok mu: sekiz karakterli kodu ayarlarda \"Yeni cihazda giriş yap\" altına yaz.",
