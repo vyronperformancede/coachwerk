@@ -1132,6 +1132,51 @@ export const helpTr: HelpTexts = {
         "Acil şeyler için sohbeti kullan.",
       ],
     },
+    "check-in-schnellmodus": {
+      title: "Hızlı modda check-in'ler",
+      summary: "Tüm açık check-in'leri art arda, neredeyse yalnızca klavyeyle incele.",
+      steps: [
+        "\"Check-in'ler\" sayfasını aç ve üstte \"Hızlı mod\"a dokun.",
+        "Solda danışanının yanıtları, sağda senin yanıtın var. Üstte kaçıncı check-in'de olduğunu görürsün.",
+        "1-9 tuşları bir hazır metin ekler. Danışanının adı otomatik olarak eklenir.",
+        "Ctrl + Enter yanıtını gönderir, check-in'i tamamlar ve sonrakine geçer. R yalnızca görüldü olarak işaretler.",
+        "J ve K ya da ok tuşları gezinir, E metin alanına geçer, F görüşme işareti koyar, O check-in'in tamamını, P danışan dosyasını açar. ? tüm kısayolları gösterir.",
+      ],
+      tips: [
+        "Hazır metinlerini \"Hazır metinleri düzenle\" altında düzenlersin. Bu cihazda saklanır.",
+        "Hızlı mod telefonda da çalışır, tuş yerine dokunarak.",
+      ],
+    },
+    "kunden-vergleich": {
+      title: "Danışanları karşılaştır",
+      summary: "En fazla 4 danışan yan yana: antrenman, beslenme, check-in'ler, ruh hali, kilo ve bırakma riski.",
+      steps: [
+        "\"Danışanlar\" sayfasını aç ve \"Karşılaştır\"a dokun. Ya da listede 2-4 danışanı işaretleyip \"Seçilenleri karşılaştır\"a dokun.",
+        "Üstte en fazla 4 danışan seç ve \"Karşılaştır\"a dokun.",
+        "Tablo koçluktaki haftaları, son 14 gündeki antrenman ve beslenme günlerini, son 28 gündeki gönderilen check-in'leri, ruh halini, 12 haftalık kilo değişimini ve bırakma riskini gösterir.",
+        "Her satırdaki en iyi değer altın, yüksek bırakma riski kırmızı işaretlenir.",
+        "Bir isme tıklamak danışan dosyasını açar.",
+      ],
+      tips: [
+        "Karşılaştırmada yalnızca aktif danışanlar görünür.",
+        "Telefonda her ölçüt ayrı bir kart olarak gösterilir.",
+      ],
+    },
+    "tipp-karten": {
+      title: "Instagram için ipucu kartları",
+      summary: "Fitness ipuçları, mitler, listeler ve alıntılar kendi markanla hazır görsel olarak.",
+      steps: [
+        "\"İçerik ve topluluk\" bölümünü, ardından \"İpucu kartları\"nı aç.",
+        "Başlangıç fikri seç ya da kendin yaz: ipucu, mit ve gerçek, liste veya alıntı.",
+        "Biçimi seç, gönderi (4:5) ya da hikâye (9:16), ve kartın dilini belirle.",
+        "Önizleme logonu, vurgu rengini ve web siteni hemen gösterir.",
+        "\"Görseli indir\"e dokun ve Instagram'da paylaş.",
+      ],
+      tips: [
+        "Logo ve rengi Web sitesi veya Marka bölümünde ayarlarsın.",
+        "Kartlar kaydedilmez. Sayfadan çıkmadan önce indir.",
+      ],
+    },
     "heute-liste": {
       title: "Bugünün listesi",
       summary: "Bugün yapılacak her şey tahmini süreyle tek listede.",

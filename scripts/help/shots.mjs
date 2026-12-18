@@ -60,6 +60,8 @@ const demoOrg = cfg.demoOrg;
 const lena = (await admin.from("clients").select("id").eq("organization_id", demoOrg).eq("first_name", "Lena").single()).data;
 const program = (await admin.from("workout_programs").select("id").eq("organization_id", demoOrg).or("description.is.null,description.neq.demo:circuits").order("created_at").limit(1).single()).data;
 const lenaProgram = (await admin.from("program_assignments").select("program_id").eq("client_id", lena.id).in("status", ["active", "scheduled"]).limit(1).maybeSingle()).data;
+const compareIds = ((await admin.from("clients").select("id").eq("organization_id", demoOrg).eq("status", "active").order("created_at").limit(3)).data ?? []).map((c) => c.id);
+const compareQuery = [lena.id, ...compareIds.filter((id) => id !== lena.id)].slice(0, 3).map((id) => `ids=${id}`).join("&");
 const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.id).eq("status", "submitted").limit(1).single()).data;
 const nplan = (await admin.from("nutrition_plans").select("id").eq("organization_id", demoOrg).or("description.is.null,description.neq.demo:shopping").order("created_at").limit(1).single()).data;
 const jana = await selfClient(admin, cfg.self.email);
@@ -109,7 +111,7 @@ await seedForecast(admin, { jana, lena });
 const janaRun = (await admin.from("activities").select("id").eq("client_id", jana.id).eq("source", "gpx").eq("run_kind", "long").order("performed_on", { ascending: false }).limit(1).single()).data;
 // KI-Antwortvorschläge: Lenas Chat (Freischaltung + Nachrichten je Aufnahmesprache, siehe unten)
 const chatLena = await prepareChatReply(admin, { org: demoOrg });
-const fill = (p) => p.replace("{voiceCheckin}", VOICE_IDS.submitted).replace("{chatLena}", chatLena).replace("{quizLead}", quizLead).replace("{teamChallenge}", teamChallenge).replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{lenaProgram}", lenaProgram?.program_id ?? program.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
+const fill = (p) => p.replace("{voiceCheckin}", VOICE_IDS.submitted).replace("{chatLena}", chatLena).replace("{quizLead}", quizLead).replace("{teamChallenge}", teamChallenge).replace("{shoppingPlan}", shoppingPlan).replace("{circuitProgram}", circuitProgram).replace("{janaRun}", janaRun.id).replace("{squat}", squat.id).replace("{space}", space?.id ?? "").replace("{compare}", compareQuery).replace("{cycleClient}", lena.id).replace("{client}", lena.id).replace("{lenaProgram}", lenaProgram?.program_id ?? program.id).replace("{program}", program.id).replace("{checkin}", checkin.id).replace("{nutritionPlan}", nplan.id);
 
 const ACCOUNTS = {
   coach: { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD },

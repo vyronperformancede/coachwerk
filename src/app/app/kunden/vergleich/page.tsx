@@ -70,7 +70,31 @@ export default async function ClientComparePage({ searchParams }: PageProps<"/ap
       {rows.length < 2 ? (
         <EmptyState icon={<Columns3 className="size-6" aria-hidden />} title={t("coachExtra.compare.emptyTitle")} text={t("coachExtra.compare.emptyText")} />
       ) : (
-        <Card data-testid="compare-table">
+        <>
+        <div className="grid gap-3 md:hidden" data-testid="compare-cards">
+          {COMPARE_METRICS.map((m) => {
+            const best = bestOf(rows, m);
+            return (
+              <Card key={m}>
+                <CardBody className="space-y-2">
+                  <div>
+                    <p className="font-medium text-fg">{t(`coachExtra.compare.metrics.${m}` as MessageKey)}</p>
+                    <p className="text-xs text-fg-3">{t(`coachExtra.compare.hints.${m}` as MessageKey)}</p>
+                  </div>
+                  <ul className="divide-y divide-line text-sm tabular-nums">
+                    {rows.map((r, i) => (
+                      <li key={r.id} className="flex items-center justify-between gap-3 py-1.5">
+                        <span className="min-w-0 truncate text-fg-2">{chosen[i]?.name}</span>
+                        <span className={cn("shrink-0", best === r.id && "font-semibold text-gold", m === "risk" && (r.values.risk ?? 0) >= 50 && "text-danger")}>{fmt(m, r.values[m])}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardBody>
+              </Card>
+            );
+          })}
+        </div>
+        <Card data-testid="compare-table" className="hidden md:block">
           <CardBody className="overflow-x-auto p-0">
             <table className="w-full min-w-[32rem] text-sm tabular-nums">
               <thead>
@@ -104,6 +128,7 @@ export default async function ClientComparePage({ searchParams }: PageProps<"/ap
             </table>
           </CardBody>
         </Card>
+        </>
       )}
       <p className="mt-3 text-xs text-fg-3">{t("coachExtra.compare.note")}</p>
     </>

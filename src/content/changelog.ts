@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Check-in-Schnellmodus, Kunden-Vergleich und Tipp-Karten", items: [
+    "Check-in-Schnellmodus: offene Check-ins nacheinander per Tastatur prüfen, Textbausteine mit 1 bis 9 einfügen, mit Strg + Enter senden und weiter.",
+    "Kunden-Vergleich: bis zu 4 Kunden nebeneinander mit Training, Ernährung, Check-ins, Stimmung, Gewicht und Abbruch-Risiko.",
+    "Tipp-Karten: Fitness-Tipps, Mythen, Listen und Zitate als Instagram-Beitrag oder Story in deinem Branding herunterladen.",
+  ] },
   { date: "2026-12-18", title: "Produkt-Duell, Koffein-Uhr und Protein-Verteilung", items: [
     "Produkt-Duell: zwei Produkte scannen und sofort sehen, welches besser in deine restlichen Makros von heute passt.",
     "Koffein-Uhr: Koffeinspiegel über den Tag, Wert zur Schlafenszeit und bis wann der letzte Kaffee geht.",
@@ -354,6 +359,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Check-in quick mode, client comparison and tip cards", items: [
+    "Check-in quick mode: review open check-ins one after another by keyboard, insert snippets with 1 to 9, send with Ctrl + Enter and move on.",
+    "Client comparison: up to 4 clients side by side with training, nutrition, check-ins, mood, weight and churn risk.",
+    "Tip cards: download fitness tips, myths, lists and quotes as an Instagram post or story in your branding.",
+  ] },
   { date: "2026-12-18", title: "Product duel, caffeine clock and protein distribution", items: [
     "Product duel: scan two products and instantly see which one fits your remaining macros for today better.",
     "Caffeine clock: your caffeine level through the day, the value at bedtime and until when your last coffee is fine.",
@@ -694,6 +704,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Check-in hızlı modu, danışan karşılaştırma ve ipucu kartları", items: [
+    "Check-in hızlı modu: açık check-in'leri klavyeyle art arda incele, 1-9 ile hazır metin ekle, Ctrl + Enter ile gönder ve devam et.",
+    "Danışan karşılaştırma: antrenman, beslenme, check-in'ler, ruh hali, kilo ve bırakma riskiyle en fazla 4 danışan yan yana.",
+    "İpucu kartları: fitness ipuçlarını, mitleri, listeleri ve alıntıları kendi markanla Instagram gönderisi veya hikâyesi olarak indir.",
+  ] },
   { date: "2026-12-18", title: "Ürün düellosu, kafein saati ve protein dağılımı", items: [
     "Ürün düellosu: İki ürünü tara ve bugünkü kalan makrolarına hangisinin daha iyi uyduğunu hemen gör.",
     "Kafein saati: Gün boyu kafein seviyen, yatma saatindeki değer ve son kahvenin ne zamana kadar içilebileceği.",

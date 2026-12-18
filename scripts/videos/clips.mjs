@@ -122,6 +122,16 @@ async function prepareCoachTools(locale) {
   lenaProgramId = (await sb.from("program_assignments").select("program_id").eq("client_id", lena.id).in("status", ["active", "scheduled"]).limit(1).maybeSingle()).data?.program_id ?? null;
 }
 
+/** Schnellmodus, Vergleich, Tipp-Karten: Vergleichs-Auswahl aus aktiven Demo-Kunden (Lena zuerst). */
+let compareQuery = "";
+async function prepareCoachSpeed() {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: lena } = await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single();
+  const { data: others } = await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("status", "active").neq("id", lena.id).order("created_at").limit(3);
+  compareQuery = [lena.id, ...(others ?? []).map((c) => c.id)].map((id) => `ids=${id}`).join("&");
+}
+
 /** Umsatz-Cockpit: Abbruch-Radar-Kunden plus Pakete, Verträge und 12 Monate Zahlungen (nur lokal). */
 async function prepareRevenue(locale) {
   await prepareChurnRadar(locale);
@@ -1357,6 +1367,17 @@ export const CLIPS = [
     { run: async (page) => { await page.locator('[data-testid="price-hoursPerWeek"]').fill("15"); } }, { wait: 2000 },
     { go: "/app/kalender" }, { wait: 600 },
     { scrollTo: '[data-testid="calendar-feed"]', ms: 1400 }, { wait: 1800 },
+  ] },
+  // Check-in-Schnellmodus (Tastatur, Baustein ohne Senden), Kunden-Vergleich, Tipp-Karten
+  { id: "coach-coachSpeed", feature: "coachSpeed", as: "coach", device: "desktop", start: "/app/check-ins/schnell", prepare: prepareCoachSpeed, steps: [
+    { wait: 1200 },
+    { run: async (page) => { await page.keyboard.press("?"); } }, { wait: 2200 },
+    { run: async (page) => { await page.keyboard.press("?"); await page.keyboard.press("1"); } }, { wait: 2200 },
+    { run: async (page) => { await page.goto(page.url().split("/app/")[0] + "/app/kunden/vergleich?" + compareQuery); } }, { wait: 1200 },
+    { hover: true, target: '[data-testid="compare-table"] tbody tr:nth-child(2)' }, { wait: 2400 },
+    { go: "/app/tipp-karten" }, { wait: 900 },
+    { tap: true, target: 'main button.rounded-full >> nth=1' }, { wait: 1800 },
+    { tap: true, target: 'main [role="radio"] >> nth=1' }, { wait: 2600 },
   ] },
   { id: "self-habitPlans", feature: "habitPlans", as: "self", device: "mobile", start: "/kunde/gewohnheiten", prepare: prepareHabitPlans, steps: [
     { wait: 1500 },
