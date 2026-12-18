@@ -13,4 +13,5 @@
 - [ ] Hilfe-Center: Artikel, Screenshots, PDFs (`pnpm help:shots`)
 - [ ] Sitemap, `CHANGELOG.md`, `IMPLEMENTATION_STATUS.md`
 - [ ] Funktionsvideo: 16:9-Clip für die Startseite und 9:16-Reels de/en/tr
+- [ ] Beim Livegang: Funktionsliste, Instagram-Reel mit Musik und Titelbild in Metricool eingeplant
 - [ ] Nicht zutreffend (rein technische Änderung)
