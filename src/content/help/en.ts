@@ -224,6 +224,22 @@ export const helpEn: HelpTexts = {
         "If “Hide calories” is on in the settings, there is no weekly account and no eyeball training.",
       ],
     },
+    "wenn-dann-plaene": {
+      title: "If-then plans and habit chains",
+      summary: "Link each habit to a fixed moment or attach it to another habit. That way it becomes automatic.",
+      steps: [
+        "Open “Habits” and tap “Set an if-then plan” on a habit.",
+        "Under “If …” write the moment, for example “I get up in the morning”. It becomes: “If I get up in the morning, then drink 2 litres of water.”",
+        "For a chain, choose under “Or as a chain” the habit this one should follow, for example mobility after water.",
+        "Tap “Save plan”. “Your habit chains” appears at the top with all links.",
+        "When you tick off a habit, the chain shows “Up next” on the following one. When all are done it says “Chain done for today!”.",
+      ],
+      tips: [
+        "You also set the plan yourself for habits from your coach. Your coach can see it.",
+        "A chain cannot form a loop; the app prevents that.",
+        "Habits that are not due today are skipped in the chain.",
+      ],
+    },
     "einblicke": {
       title: "Insights: patterns, plateau detective, clothing goal and time capsule",
       summary: "What your own data says about you, without AI: patterns in your everyday life, reasons for a plateau, a piece of clothing as your goal and a message to your future self.",

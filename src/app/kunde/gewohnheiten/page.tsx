@@ -1,4 +1,4 @@
-import { ListTodo } from "lucide-react";
+import { Link2, ListTodo } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -14,6 +14,9 @@ import { Card } from "@/components/ui/card";
 import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { WeekDots } from "@/components/daily/week-dots";
 import { HabitToday } from "./habit-toggle";
+import { HabitPlanEditor } from "./habit-plan";
+import { buildChains, nextInChain, type HabitPlan } from "@/lib/habit-chains";
+import { cn } from "@/components/ui/cn";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const generateMetadata = () => pageMetadata("habits");
@@ -27,6 +30,14 @@ export default async function HabitsPage() {
   const today = isoDateInTz(new Date(requestTime()));
   const { habits, logMaps, comments } = await loadHabits(supabase, clientId, today, { includePaused: false });
   const active = habits.filter((h) => !h.end_date || h.end_date >= today);
+  const { data: planRows } = active.length
+    ? await supabase.from("habit_plans").select("habit_id, cue, after_habit_id").eq("client_id", clientId)
+    : { data: [] as HabitPlan[] };
+  const plans: HabitPlan[] = planRows ?? [];
+  const byId = new Map(active.map((h) => [h.id, h]));
+  const doneToday = (id: string) => (logMaps.get(id)?.get(today) ?? 0) > 0;
+  const dueToday = (id: string) => { const h = byId.get(id); return h ? isDueOn(h, today) : false; };
+  const chains = buildChains(active.map((h) => h.id), plans);
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -35,6 +46,32 @@ export default async function HabitsPage() {
       {!active.length ? <EmptyState icon={<ListTodo className="size-6" aria-hidden />} title={t(selfManaged ? "habits.selfEmpty" : "habits.clientEmpty")} /> : (
         <>
           <p className="mb-4 text-sm text-fg-3">{t("habits.encouragement")}</p>
+          {active.length > 1 && (
+            <Card className="mb-4 space-y-3 p-4" data-testid="habit-chains">
+              <div>
+                <h2 className="flex items-center gap-2 font-semibold"><Link2 className="size-4 text-gold" aria-hidden />{t("smart.habits.chainsTitle")}</h2>
+                <p className="text-sm text-fg-2">{t("smart.habits.chainsLead")}</p>
+              </div>
+              {chains.length ? chains.map((chain) => {
+                const next = nextInChain(chain.filter(dueToday), doneToday);
+                return (
+                  <ol key={chain[0]} className="flex flex-wrap items-center gap-2 text-sm" data-testid="habit-chain">
+                    {chain.map((id, i) => (
+                      <li key={id} className="flex items-center gap-2">
+                        {i > 0 && <span className="text-fg-3" aria-hidden>→</span>}
+                        <span className={cn("rounded-full border px-3 py-1",
+                          !dueToday(id) ? "border-line text-fg-3" : doneToday(id) ? "border-gold bg-gold text-on-gold" : id === next ? "border-gold text-fg" : "border-line text-fg-2")}>
+                          {byId.get(id)?.title}{!dueToday(id) && <> · {t("smart.habits.notToday")}</>}
+                        </span>
+                        {id === next && <span className="text-xs font-medium text-gold" data-testid="chain-next">{t("smart.habits.next")}</span>}
+                      </li>
+                    ))}
+                    {!next && <li className="text-xs font-medium text-success" data-testid="chain-done">{t("smart.habits.chainDone")}</li>}
+                  </ol>
+                );
+              }) : <p className="text-sm text-fg-3">{t("smart.habits.chainEmpty")}</p>}
+            </Card>
+          )}
           <ul className="space-y-3" data-testid="client-habits">
             {active.map((h) => {
               const logs = logMaps.get(h.id) ?? new Map<string, number>();
@@ -59,6 +96,8 @@ export default async function HabitsPage() {
                       ) : <span className="text-xs text-fg-3">{t("habits.notDueToday")}</span>}
                     </div>
                     <WeekDots habit={h} logs={logs} today={today} t={t} />
+                    <HabitPlanEditor habit={{ id: h.id, title: h.title }} plan={plans.find((p) => p.habit_id === h.id) ?? null}
+                      others={active.filter((o) => o.id !== h.id).map((o) => ({ id: o.id, title: o.title }))} plans={plans} />
                     {selfManaged && (
                       <form action={setHabitStateAction} className="flex justify-end">
                         <input type="hidden" name="id" value={h.id} />

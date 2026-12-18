@@ -2859,6 +2859,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"habit_plans": {
+                  Row: {
+                    "after_habit_id": string | null,"client_id": string,"created_at": string,"cue": string | null,"habit_id": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "after_habit_id"?: string | null,"client_id": string,"created_at"?: string,"cue"?: string | null,"habit_id": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "after_habit_id"?: string | null,"client_id"?: string,"created_at"?: string,"cue"?: string | null,"habit_id"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "habit_plans_after_habit_id_fkey"
+      columns: ["after_habit_id"]
+isOneToOne: false
+      referencedRelation: "habits"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "habit_plans_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "habit_plans_habit_id_fkey"
+      columns: ["habit_id"]
+isOneToOne: true
+      referencedRelation: "habits"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "habit_plans_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"habits": {
                   Row: {
                     "archived_at": string | null,"client_id": string,"created_at": string,"created_by": string | null,"description": string | null,"end_date": string | null,"frequency": string,"id": string,"kind": string,"organization_id": string,"paused_at": string | null,"start_date": string,"streaks_enabled": boolean,"target_value": number | null,"times_per_week": number | null,"title": string,"unit": string | null,"updated_at": string,"weekdays": (number)[]

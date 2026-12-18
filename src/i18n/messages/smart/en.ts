@@ -1,6 +1,27 @@
 import type { deSmart } from "./de";
 
 export const enSmart: typeof deSmart = {
+  habits: {
+    planTitle: "If-then plan",
+    planLead: "Link the habit to a fixed moment. With a clear plan it works much more often.",
+    cue: "If …",
+    cuePlaceholder: "e.g. I have poured my morning coffee",
+    after: "Or as a chain: after this habit",
+    afterNone: "None (own trigger)",
+    save: "Save plan",
+    remove: "Remove plan",
+    plan: "If {cue}, then {habit}.",
+    afterPlan: "After “{prev}”, then {habit}.",
+    add: "Set an if-then plan",
+    edit: "Change plan",
+    cycle: "That would create a loop. Choose another habit.",
+    chainsTitle: "Your habit chains",
+    chainsLead: "One habit pulls the next one along. Tick it off and the next one is up.",
+    next: "Up next",
+    chainDone: "Chain done for today!",
+    chainEmpty: "No chain yet. Open the if-then plan of a habit and choose which habit it follows.",
+    notToday: "off today",
+  },
   insights: {
     title: "Insights",
     lead: "What your own data says about you. Everything is calculated from your entries only, without AI and without comparing you with others.",

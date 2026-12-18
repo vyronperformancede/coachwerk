@@ -1,5 +1,26 @@
 /** Neue Funktionen ohne laufende Kosten (N1–N20): Training, Ernährung, Einblicke, Gewohnheiten, Coach, Admin. */
 export const deSmart = {
+  habits: {
+    planTitle: "Wenn-Dann-Plan",
+    planLead: "Verknüpfe die Gewohnheit mit einem festen Moment. Mit einem klaren Plan klappt es deutlich öfter.",
+    cue: "Wenn …",
+    cuePlaceholder: "z. B. ich morgens den Kaffee eingeschenkt habe",
+    after: "Oder als Kette: nach dieser Gewohnheit",
+    afterNone: "Keine (eigener Auslöser)",
+    save: "Plan speichern",
+    remove: "Plan entfernen",
+    plan: "Wenn {cue}, dann {habit}.",
+    afterPlan: "Nach „{prev}“, dann {habit}.",
+    add: "Wenn-Dann-Plan festlegen",
+    edit: "Plan ändern",
+    cycle: "Das würde einen Kreis ergeben. Wähle eine andere Gewohnheit.",
+    chainsTitle: "Deine Gewohnheits-Ketten",
+    chainsLead: "Eine Gewohnheit zieht die nächste nach sich. Hake ab, und die nächste ist dran.",
+    next: "Als Nächstes",
+    chainDone: "Kette heute geschafft!",
+    chainEmpty: "Noch keine Kette. Öffne bei einer Gewohnheit den Wenn-Dann-Plan und wähle, nach welcher sie kommt.",
+    notToday: "heute frei",
+  },
   insights: {
     title: "Einblicke",
     lead: "Was deine eigenen Daten über dich verraten. Alles wird nur aus deinen Einträgen berechnet, ohne KI und ohne Vergleich mit anderen.",

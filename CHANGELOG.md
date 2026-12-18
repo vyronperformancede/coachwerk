@@ -4,6 +4,12 @@
 
 ### Neu
 - Karte „Schon entdeckt?“ auf `/kunde` und `/app`: eine im Tarif enthaltene, noch nie genutzte Funktion mit einem Satz Nutzen (Texte aus `marketing.featuresSelf`/`marketing.features`), Rotation je Tag, „Kenne ich schon“ per localStorage (`src/lib/discovery.ts`, `src/server/discovery.ts`). Keine Migration; global abschaltbar über den Schalter `module.discovery` (anlegen und aus lassen)
+## [Unreleased] – Gewohnheiten: Wenn-Dann-Pläne und Ketten (2026-12-18)
+
+### Neu
+- `/kunde/gewohnheiten`: Wenn-Dann-Plan je Gewohnheit (Auslöser-Text) und Ketten („nach Gewohnheit X“) mit Karte „Deine Gewohnheits-Ketten“ und „Als Nächstes“ (`src/lib/habit-chains.ts` mit Unit-Tests)
+- Migration `20261218000500_habit_plans.sql`: `habit_plans` (Kunde schreibt, Coach liest), Trigger gegen Kreise und fremde Gewohnheiten; RLS-Tests `tests/rls/habit-plans.test.ts`; Datenexport ergänzt
+- Hilfe-Artikel `wenn-dann-plaene`
 
 ## [Unreleased] – Wochenkonto 2.0, Makros in Prozent (2026-12-18)
 

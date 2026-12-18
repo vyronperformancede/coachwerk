@@ -17,6 +17,10 @@ const de: Release[] = [
   { date: "2026-12-18", title: "Funktions-Entdecker", items: [
     "Auf deiner Startseite zeigt dir die App eine Funktion deines Tarifs, die du noch nie genutzt hast, mit einem Satz, was sie dir bringt. „Kenne ich schon“ blendet sie aus und zeigt die nächste.",
   ] },
+  { date: "2026-12-18", title: "Wenn-Dann-Pläne und Gewohnheits-Ketten", items: [
+    "Wenn-Dann-Plan: Verknüpfe jede Gewohnheit mit einem festen Moment, zum Beispiel „Wenn ich morgens aufstehe, dann 2 Liter Wasser trinken“.",
+    "Gewohnheits-Ketten: Hänge Gewohnheiten aneinander. Die Kette zeigt, was als Nächstes dran ist, und meldet, wenn sie heute geschafft ist.",
+  ] },
   { date: "2026-12-18", title: "Wochenkonto 2.0 und Makros in Prozent", items: [
     "Wochenkonto einstellen: Starttag der Woche wählen, Gespartes bevorzugt auf Trainingstage verteilen und Protein fix halten, sodass sich nur Kohlenhydrate und Fett anpassen.",
     "Extra-Kalorien für einzelne Tage, zum Beispiel Samstag +500. Die übrigen Tage sparen das automatisch ein.",
@@ -286,6 +290,10 @@ const en: Release[] = [
   { date: "2026-12-18", title: "Feature discovery", items: [
     "Your home page shows you a feature of your plan you have never used, with one sentence on what it does for you. “I know it” hides it and shows the next one.",
   ] },
+  { date: "2026-12-18", title: "If-then plans and habit chains", items: [
+    "If-then plan: link each habit to a fixed moment, for example “If I get up in the morning, then drink 2 litres of water”.",
+    "Habit chains: string habits together. The chain shows what is up next and tells you when it is done for today.",
+  ] },
   { date: "2026-12-18", title: "Weekly budget 2.0 and macros in percent", items: [
     "Set up the weekly budget: choose the start day, spread savings mainly on training days and keep protein fixed so only carbs and fat adjust.",
     "Extra calories for single days, for example Saturday +500. The other days save it automatically.",
@@ -554,6 +562,10 @@ const en: Release[] = [
 const tr: Release[] = [
   { date: "2026-12-18", title: "Özellik keşfi", items: [
     "Ana sayfan, paketinde olup hiç kullanmadığın bir özelliği sana ne kazandırdığını anlatan tek bir cümleyle gösterir. “Zaten biliyorum” onu gizler ve bir sonrakini gösterir.",
+  ] },
+  { date: "2026-12-18", title: "Eğer-o zaman planları ve alışkanlık zincirleri", items: [
+    "Eğer-o zaman planı: Her alışkanlığı sabit bir ana bağla, örneğin „Eğer sabah kalktığımda, o zaman 2 litre su iç“.",
+    "Alışkanlık zincirleri: Alışkanlıkları birbirine ekle. Zincir sıradakini gösterir ve bugün tamamlandığında haber verir.",
   ] },
   { date: "2026-12-18", title: "Haftalık hesap 2.0 ve yüzde olarak makrolar", items: [
     "Haftalık hesabı ayarla: başlangıç gününü seç, tasarrufu öncelikle antrenman günlerine dağıt ve proteini sabit tut, böylece sadece karbonhidrat ve yağ uyum sağlar.",

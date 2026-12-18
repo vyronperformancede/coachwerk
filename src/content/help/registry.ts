@@ -78,6 +78,7 @@ export const helpArticles = [
   { slug: "erfolge", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/erfolge"), appPaths: ["/kunde/erfolge"] },
   { slug: "tagesform", area: "selbst-tracker", group: "self-daily", shot: mobile("self", "/kunde", "[data-testid=daily-check]") },
   { slug: "gewohnheiten", area: "selbst-tracker", group: "self-daily", shot: mobile("self", "/kunde/gewohnheiten"), appPaths: ["/kunde/gewohnheiten"] },
+  { slug: "wenn-dann-plaene", area: "selbst-tracker", group: "self-daily", shot: mobile("self", "/kunde/gewohnheiten", "[data-testid=habit-chains]") },
   { slug: "cardio", area: "selbst-tracker", group: "self-daily", shot: mobile("self", "/kunde/aktivitaeten"), appPaths: ["/kunde/aktivitaeten"] },
   { slug: "coach-finden", area: "selbst-tracker", group: "self-coach", shot: mobile("self", "/kunde/coach-finden"), appPaths: ["/kunde/coach-finden"] },
   { slug: "betreuung-starten", area: "selbst-tracker", group: "self-coach" },

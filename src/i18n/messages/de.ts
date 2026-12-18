@@ -3601,6 +3601,7 @@ export const de = {
       trainingModes: { title: "Training für jede Lage", text: "15-Minuten-Version bei wenig Zeit, Reise-Modus mit deinen Geräten, sanfter Comeback-Plan nach einer Pause und der Vergleich mit dir selbst von vor 4, 8 oder 12 Wochen." },
       nutritionSmart: { title: "Wochenkonto, Augenmaß & Pausen", text: "Wochen-Kalorienkonto statt starrer Tagesgrenze, mit Extra-Kalorien fürs Wochenende und Ansicht Tag/Woche, Augenmaß-Training (erst schätzen, dann auflösen) und Tracking-Pausen mit klarer Regel für Urlaub und Feiertage." },
       insights: { title: "Einblicke aus deinen Daten", text: "Persönliche Zusammenhänge aus Schlaf, Training und Ernährung, ein Plateau-Detektiv mit möglichen Gründen, die Lieblingsjeans als Ziel und eine Zeitkapsel für dein zukünftiges Ich. Ohne KI." },
+      habitPlans: { title: "Wenn-Dann-Pläne & Ketten", text: "Verknüpfe Gewohnheiten mit festen Momenten („Wenn ich aufstehe, dann …“) oder hänge sie aneinander. Die Kette zeigt, was als Nächstes dran ist." },
       appMenu: { title: "Aufgeräumtes Menü", text: "Alles in aufklappbaren Gruppen, ein „?“ erklärt jeden Punkt, und du bestimmst selbst die Reihenfolge von Punkten und Gruppen." },
       photos: { title: "Fortschrittsfotos und Berichte", text: "Mit Posen-Hilfe fotografieren – dein letztes Foto liegt als Vorlage über der Kamera –, privat speichern, vergleichen und als Bericht zusammenfassen." },
       mealPhotos: { title: "Mahlzeitenfotos", text: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Privat gespeichert, ohne Aufnahmeort." },
