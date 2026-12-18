@@ -1,5 +1,6 @@
 // Beispieldaten für Coach-Einblicke (Kapazität, Plan-Wirksamkeit, Klienten-Zwillinge), Zielvertrag und
 // Ergebnis-Siegel in der Demo-Organisation (Hilfe-Screenshots, Funktionsvideos; nur lokal, fiktiv).
+import { SITE } from "./lead-quiz-demo.mjs";
 import { randomUUID } from "node:crypto";
 
 const must = (r, what) => { if (r.error) throw new Error(`${what}: ${r.error.message}`); return r.data; };
@@ -99,5 +100,6 @@ export async function seedCoachInsights(admin, { demoOrg, coachUserId, locale = 
     must(await admin.from("body_measurements").insert({ id: randomUUID(), organization_id: demoOrg, client_id: lena.id, metric_key: "waist", measured_on: today, value: 78.5 }), "waist");
   }
   // Ergebnis-Siegel auf der Demo-Website einschalten
-  await admin.from("coach_sites").update({ show_results_seal: true }).eq("organization_id", demoOrg);
+  const site = SITE[locale] ?? SITE.de;
+  await admin.from("coach_sites").update({ show_results_seal: true, headline: site.headline, about: site.about }).eq("organization_id", demoOrg);
 }

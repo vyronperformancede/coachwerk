@@ -5,7 +5,7 @@ const must = (r, what) => { if (r.error) throw new Error(`${what}: ${r.error.mes
 const HOUR = 3_600_000;
 
 const MIA = "1ead0012-0000-4000-8000-00000000a001";
-const SITE = {
+export const SITE = {
   de: { headline: "Online-Coaching für Kraft und Figur", about: "Ich begleite dich mit Training, Ernährung und wöchentlichen Check-ins, online und in Berlin.", message: "Am liebsten abends anrufen, danke!" },
   en: { headline: "Online coaching for strength and shape", about: "I guide you with training, nutrition and weekly check-ins, online and in Berlin.", message: "Please call in the evening, thanks!" },
   tr: { headline: "Güç ve form için online koçluk", about: "Antrenman, beslenme ve haftalık check-in'lerle online ve Berlin'de yanındayım.", message: "Lütfen akşam ara, teşekkürler!" },
