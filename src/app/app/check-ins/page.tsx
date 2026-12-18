@@ -29,7 +29,7 @@ export default async function CheckinsPage({ searchParams }: PageProps<"/app/che
   const supabase = await createClient();
 
   const tabs = (
-    <nav aria-label={t("checkins.title")} className="mb-4 flex gap-1 overflow-x-auto border-b border-line">
+    <nav aria-label={t("checkins.title")} className="mb-4 flex flex-wrap gap-x-1 border-b border-line">
       {(["inbox", "templates"] as const).map((k) => (
         <Link key={k} href={k === "inbox" ? "/app/check-ins" : "/app/check-ins?tab=templates"} aria-current={tab === k ? "page" : undefined}
           className={cn("min-h-11 whitespace-nowrap border-b-2 px-4 py-3 text-sm", tab === k ? "border-gold text-fg" : "border-transparent text-fg-3 hover:text-fg")}>

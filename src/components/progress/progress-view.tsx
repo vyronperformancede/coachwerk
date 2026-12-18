@@ -80,7 +80,7 @@ export async function ProgressView({ clientId, orgId, mode, basePath, reportPath
         <ButtonLink href={`${reportPath}?range=${range}`} variant="secondary" size="sm"><Printer className="size-4" aria-hidden />{t("progress.report")}</ButtonLink>
       </div>
 
-      <nav aria-label={t("progress.values")} className="flex gap-2 overflow-x-auto pb-1">
+      <nav aria-label={t("progress.values")} className="flex flex-wrap gap-2 pb-1">
         {defs.map((d) => (
           <Link key={d.key} href={`${basePath}?${new URLSearchParams({ metric: d.key, range }).toString()}`} aria-current={d.key === metric.key ? "true" : undefined}
             className={cn("inline-flex min-h-9 shrink-0 items-center rounded-full border px-3 text-sm", d.key === metric.key ? "border-gold text-gold" : "border-line text-fg-2 hover:text-fg")}>

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Chat-Eingabezeile bleibt stehen, keine wischbaren Reiterleisten (2026-12-18)
+
+### Behoben
+- Chat (Coach und Kunden): Die Seite war höher als der Bildschirm (Hinweisbanner, Kopfleiste mit Notch), dadurch scrollte die ganze Seite und die Eingabezeile rutschte weg oder hinterließ unten eine Lücke. Neuer fester Rahmen `ChatFrame` unter der Kopfleiste, nur der Nachrichtenverlauf scrollt; mit offener Tastatur endet der Rahmen über der Tastatur (`visualViewport`)
+- Reiterleisten (Training, Check-ins, Berichte, Videos, Trainingsanalyse, Fortschrittswerte, Programm-Reiter im Planer) brechen auf dem Smartphone um statt seitlich zu wischen
+
 ## [Unreleased] – Admin-Auswertungen: Umsatz, Trichter, Kosten, Handlungsbedarf (2026-12-17)
 
 ### Neu

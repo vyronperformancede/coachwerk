@@ -92,7 +92,7 @@ export function ProgramBuilder({ versionId, initial }: { versionId: string; init
   return (
     <div className="space-y-4">
       <div className="sticky top-0 z-10 -mx-1 flex flex-wrap items-center gap-2 bg-bg/95 px-1 py-2 backdrop-blur">
-        <div role="tablist" aria-label={t("training.programs")} className="flex flex-1 gap-1 overflow-x-auto">
+        <div role="tablist" aria-label={t("training.programs")} className="flex min-w-0 flex-1 flex-wrap gap-1">
           {weeks.map((w, i) => (
             <button key={w.key} role="tab" type="button" aria-selected={i === wIdx} onClick={() => setActiveWeek(i)}
               className={cn("min-h-11 whitespace-nowrap rounded-lg border px-3 text-sm", i === wIdx ? "border-gold text-fg" : "border-line text-fg-3 hover:text-fg")}>
