@@ -1858,7 +1858,8 @@ export const helpEn: HelpTexts = {
         "Write an announcement that all logged-in users see.",
         "Under “Feature flags” you switch features on or off, for example self-tracker sign-up or the referral program.",
       ],
-      tips: ["Only turn on features that cost money (for example AI) once they are approved.", "“auth.oauth_google” and “auth.oauth_apple” show sign-in with Google or Apple. Only turn them on once the provider is set up in Supabase."],
+      tips: [
+        "Feature discovery: on their home page coaches, clients and self-trackers see one tip about a feature of their plan they have never used. To turn it off for everyone, create a switch “module.discovery” and leave it off.","Only turn on features that cost money (for example AI) once they are approved.", "“auth.oauth_google” and “auth.oauth_apple” show sign-in with Google or Apple. Only turn them on once the provider is set up in Supabase."],
     },
     protokolle: {
       title: "Logs",

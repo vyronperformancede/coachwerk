@@ -209,4 +209,9 @@ export const enSmart: typeof deSmart = {
       hint: "Tick off sets and see if you are stronger than {n} weeks ago.",
     },
   },
+  discovery: {
+    kicker: "Discovered yet? In your plan",
+    try: "Try it",
+    known: "I know it",
+  },
 };

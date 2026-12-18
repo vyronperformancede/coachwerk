@@ -208,4 +208,9 @@ export const deSmart = {
       hint: "Hake Sätze ab und sieh, ob du stärker bist als vor {n} Wochen.",
     },
   },
+  discovery: {
+    kicker: "Schon entdeckt? In deinem Tarif",
+    try: "Ausprobieren",
+    known: "Kenne ich schon",
+  },
 };
