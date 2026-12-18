@@ -1419,14 +1419,14 @@ isOneToOne: false
                   ]
                 },"coach_listings": {
                   Row: {
-                    "bio": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"languages": (string)[],"location_text": string | null,"open_slots": number,"organization_id": string,"photo_path": string | null,"published": boolean,"review_note": string | null,"review_status": string,"reviewed_at": string | null,"reviewed_by": string | null,"submitted_at": string | null,"updated_at": string,"video_path": string | null
+                    "bio": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"languages": (string)[],"location_text": string | null,"open_slots": number,"organization_id": string,"photo_path": string | null,"price_from": number | null,"published": boolean,"review_note": string | null,"review_status": string,"reviewed_at": string | null,"reviewed_by": string | null,"submitted_at": string | null,"updated_at": string,"video_path": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "bio"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"open_slots"?: number,"organization_id": string,"photo_path"?: string | null,"published"?: boolean,"review_note"?: string | null,"review_status"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"submitted_at"?: string | null,"updated_at"?: string,"video_path"?: string | null
+                    "bio"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"open_slots"?: number,"organization_id": string,"photo_path"?: string | null,"price_from"?: number | null,"published"?: boolean,"review_note"?: string | null,"review_status"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"submitted_at"?: string | null,"updated_at"?: string,"video_path"?: string | null
                   }
                   Update: {
-                    "bio"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"open_slots"?: number,"organization_id"?: string,"photo_path"?: string | null,"published"?: boolean,"review_note"?: string | null,"review_status"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"submitted_at"?: string | null,"updated_at"?: string,"video_path"?: string | null
+                    "bio"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"open_slots"?: number,"organization_id"?: string,"photo_path"?: string | null,"price_from"?: number | null,"published"?: boolean,"review_note"?: string | null,"review_status"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"submitted_at"?: string | null,"updated_at"?: string,"video_path"?: string | null
                   }
                   Relationships: [
                     {
@@ -5625,6 +5625,94 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"partner_invites": {
+                  Row: {
+                    "code": string,"created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"training_partners": {
+                  Row: {
+                    "created_at": string,"user_a": string,"user_b": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_a": string,"user_b": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_a"?: string,"user_b"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"league_members": {
+                  Row: {
+                    "client_id": string,"group_no": number,"joined_at": string,"nickname": string,"organization_id": string,"pool_org": string | null,"tier": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"group_no"?: number,"joined_at"?: string,"nickname": string,"organization_id": string,"pool_org"?: string | null,"tier"?: number,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "client_id"?: string,"group_no"?: number,"joined_at"?: string,"nickname"?: string,"organization_id"?: string,"pool_org"?: string | null,"tier"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "league_members_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "league_members_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "league_members_pool_org_fkey"
+      columns: ["pool_org"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"league_results": {
+                  Row: {
+                    "group_size": number,"outcome": string,"points": number,"rank": number,"tier": number,"user_id": string,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "group_size": number,"outcome": string,"points": number,"rank": number,"tier": number,"user_id": string,"week_start": string
+                  }
+                  Update: {
+                    "group_size"?: number,"outcome"?: string,"points"?: number,"rank"?: number,"tier"?: number,"user_id"?: string,"week_start"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"league_weeks": {
+                  Row: {
+                    "processed_at": string,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "processed_at"?: string,"week_start": string
+                  }
+                  Update: {
+                    "processed_at"?: string,"week_start"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"time_capsules": {
                   Row: {
                     "client_id": string,"created_at": string,"id": string,"message": string,"open_on": string,"opened_at": string | null,"organization_id": string,"snapshot": NonNullable<Json>
@@ -6362,6 +6450,30 @@ isOneToOne: false
                            },
 "coach_dashboard_stats":
 { Args: { "p_org": string }; Returns: Json
+                           },
+"league_board":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"league_join":
+{ Args: { p_org: string; p_nickname: string }; Returns: undefined
+                           },
+"league_leave":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"partner_accept":
+{ Args: { p_code: string }; Returns: string
+                           },
+"partner_cheer":
+{ Args: { p_partner: string }; Returns: boolean
+                           },
+"partner_my_code":
+{ Args: { p_new?: boolean }; Returns: string
+                           },
+"partner_overview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"process_leagues":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "coach_finder_list":
 { Args: Record<PropertyKey, never>; Returns: Json

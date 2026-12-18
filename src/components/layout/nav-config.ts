@@ -169,6 +169,8 @@ export const clientNav: NavItem[] = [
   // Motivation & Community
   { href: "/kunde/erfolge", label: "nav.achievements", icon: "Medal", personal: true, group: "motivation" },
   { href: "/kunde/challenges", label: "nav.challenges", icon: "Trophy", group: "motivation" },
+  { href: "/kunde/liga", label: "nav.league", icon: "Crown", personal: true, group: "motivation" },
+  { href: "/kunde/trainingspartner", label: "nav.trainingPartner", icon: "Handshake", personal: true, personalOnly: true, group: "motivation" },
   { href: "/kunde/community", label: "nav.community", icon: "MessagesSquare", group: "motivation" },
   { href: "/kunde/gruppen", label: "nav.groups", icon: "Group", group: "motivation" },
   { href: "/kunde/videos", label: "nav.videos", icon: "Film", group: "motivation" },

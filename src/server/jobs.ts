@@ -31,6 +31,8 @@ export async function runScheduledJobs() {
   await step("broadcasts", async () => { const r = await db.rpc("process_due_broadcasts", { p_limit: 20 }); return r.error ? "error" : r.data; });
   await step("nutritionTargets", async () => { const r = await db.rpc("generate_nutrition_target_suggestions", { p_limit: 500 }); return r.error ? "error" : r.data; });
   await step("challenges", async () => { const r = await db.rpc("process_challenges"); return r.error ? "error" : r.data; });
+  // Wochen-Liga: montags Vorwoche werten (idempotent über league_weeks)
+  await step("leagues", async () => { const r = await db.rpc("process_leagues"); return r.error ? "error" : r.data; });
   await step("substitutions", async () => { const r = await db.rpc("process_substitutions"); return r.error ? "error" : r.data; });
   await step("importPurge", async () => { const r = await db.rpc("purge_import_jobs"); return r.error ? "error" : r.data; });
   await step("webhooks", () => deliverWebhooks(100));

@@ -8,6 +8,7 @@ import { seedInsights } from "../help/insights-demo.mjs";
 import { seedCompass } from "../help/compass-demo.mjs";
 import { seedEveryday } from "../help/everyday-demo.mjs";
 import { seedEverydayMore } from "../help/everyday-more-demo.mjs";
+import { seedTogether } from "../help/together-demo.mjs";
 import { seedNutriTools } from "../help/nutri-tools-demo.mjs";
 import { seedHabitPlans } from "../help/habit-plans-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
@@ -448,6 +449,16 @@ async function prepareEverydayMore() {
   const me = await selfClient(sb, cfg.self.email);
   const { data: row } = await sb.from("clients").select("user_id").eq("id", me.id).single();
   await seedEverydayMore(sb, { org: me.organization_id, clientId: me.id, userId: row.user_id });
+}
+
+/** Liga, Trainingspartner und Steckbrief-Preis der Selbst-Trackerin neu anlegen (nur lokal). */
+async function prepareTogether(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  const { data: row } = await sb.from("clients").select("user_id").eq("id", me.id).single();
+  await seedTogether(sb, { org: me.organization_id, clientId: me.id, userId: row.user_id, url: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    anon: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, password: cfg.password, domain: "help.coachwerk.invalid", locale });
 }
 
 /** Ernährungs-Werkzeuge: Vorrat, Heißhunger-Einträge und Rezept der Selbst-Trackerin neu anlegen (nur lokal). */
@@ -1205,6 +1216,18 @@ export const CLIPS = [
     { go: "/kunde/fortschritt/zeitraffer" }, { wait: 6500 },
     { go: "/kunde/einstellungen#app-sperre" }, { wait: 800 },
     { scrollTo: '[data-testid="app-lock-settings"]', ms: 1200 }, { wait: 2200 },
+  ] },
+  { id: "self-together", feature: "together", as: "self", device: "mobile", start: "/kunde/liga", prepare: prepareTogether, steps: [
+    { wait: 1200 },
+    { scrollTo: '[data-testid="league-table"]', ms: 1400 }, { wait: 2600 },
+    { go: "/kunde/trainingspartner" }, { wait: 1000 },
+    { scrollTo: '[data-testid="partner-live"]', ms: 1200 }, { wait: 2600 },
+    { tap: true, target: '[data-testid="partner-card"] button' }, { wait: 1600 },
+    { go: "/kunde/coach-finden/quiz" }, { wait: 900 },
+    { tap: true, target: '[data-testid="quiz-opt-fatLoss"]' }, { wait: 300 }, { tap: true, target: '[data-testid="quiz-next"]' }, { wait: 500 },
+    { tap: true, target: '[data-testid="quiz-opt-online"]' }, { wait: 300 }, { tap: true, target: '[data-testid="quiz-next"]' }, { wait: 500 },
+    { tap: true, target: '[data-testid="quiz-opt-de"]' }, { wait: 300 }, { tap: true, target: '[data-testid="quiz-next"]' }, { wait: 500 },
+    { tap: true, target: '[data-testid="quiz-opt-100"]' }, { wait: 300 }, { tap: true, target: '[data-testid="quiz-next"]' }, { wait: 3200 },
   ] },
   { id: "self-nutriTools", feature: "nutriTools", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: prepareNutriTools, steps: [
     { wait: 1000 },

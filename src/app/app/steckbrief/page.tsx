@@ -88,6 +88,7 @@ export default async function ListingPage() {
             </fieldset>
             <Field label={t("marketplace.listing.location")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="location_text" maxLength={120} defaultValue={l?.location_text ?? ""} />}</Field>
             <Field label={t("marketplace.listing.openSlots")} hint={t("marketplace.listing.openSlotsHint")}>{(p) => <Input {...p} type="number" name="open_slots" min={0} max={500} defaultValue={l?.open_slots ?? 0} required />}</Field>
+            <Field label={t("together.listingPrice.label")} hint={t("together.listingPrice.hint")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} type="number" name="price_from" min={0} max={5000} step={1} defaultValue={l?.price_from ?? ""} data-testid="listing-price-from" />}</Field>
             <div className="rounded-lg border border-gold/50 p-3">
               <Checkbox name="published" defaultChecked={l?.published ?? false} label={t("marketplace.listing.publish")} />
               <p className="text-xs text-fg-3">{t("marketplace.listing.publishHint")}</p>

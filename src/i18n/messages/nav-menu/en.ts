@@ -81,6 +81,8 @@ export const enNavMenu: Messages["navMenu"] = {
     activities: "Log steps and everyday activities like cycling or swimming.",
     everyday: "Sleep coach, breathing exercises against stress, movement snacks for long sitting days, self-experiments and the large view.",
     pregnancy: "Training and nutrition matched to your week of pregnancy, with warning signs. Only you see the information.",
+    league: "Weekly league with nicknames: collect points, move up, reach Diamond.",
+    trainingPartner: "Train together with friends and see each other's sets live.",
     trainingCompass: "Muscle balance, soreness map, your best training time, rehab mode for aches, mobility routines and race calculator.",
     insights: "Your personal patterns, plateau detective, clothing goal and a time capsule for your future self.",
     recovery: "Recovery light from sleep, resting heart rate and HRV. On red days training gets lighter.",

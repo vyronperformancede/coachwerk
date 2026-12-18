@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Wochen-Liga, Trainingspartner und Coach-Matching-Quiz", items: [
+    "Wochen-Liga: Punkte für Training, Aktivitäten, Ernährung, Gewohnheiten und Check-ins sammeln, montags steigen die besten 3 auf. Andere sehen nur deinen Spitznamen.",
+    "Trainingspartner: mit einem Code verbinden, die Sätze des anderen live sehen und anfeuern (Selbst-Tracker).",
+    "Coach-Matching-Quiz in „Coach finden“: ein paar Fragen, dann die passenden Coaches mit Begründung. Coaches können im Steckbrief einen Preis ab angeben.",
+  ] },
   { date: "2026-12-18", title: "Haltungs-Check, Fortschritts-Zeitraffer und App-Sperre", items: [
     "Haltungs-Check: Die Kamera misst deine Haltung von vorne oder der Seite und zeigt einen Haltungswert mit passenden Übungen. Das Bild bleibt auf deinem Gerät.",
     "Fortschritts-Zeitraffer: deine Fortschrittsfotos als kurzes Video zum Speichern und Teilen.",
@@ -321,6 +326,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Weekly league, training partner and coach matching quiz", items: [
+    "Weekly league: collect points for training, activities, nutrition, habits and check-ins; every Monday the top 3 move up. Others only see your nickname.",
+    "Training partner: connect with a code, see each other's sets live and cheer each other on (self-trackers).",
+    "Coach matching quiz in “Find a coach”: a few questions, then the matching coaches with reasons. Coaches can add a starting price to their profile.",
+  ] },
   { date: "2026-12-18", title: "Posture check, progress timelapse and app lock", items: [
     "Posture check: the camera measures your posture from the front or side and shows a posture score with matching exercises. The image stays on your device.",
     "Progress timelapse: your progress photos as a short video to save and share.",
@@ -628,6 +638,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Haftalık lig, antrenman partneri ve koç eşleştirme testi", items: [
+    "Haftalık lig: Antrenman, aktiviteler, beslenme, alışkanlıklar ve check-in'ler için puan topla; her pazartesi ilk 3 yükselir. Diğerleri yalnızca takma adını görür.",
+    "Antrenman partneri: Bir kodla bağlan, birbirinizin setlerini canlı gör ve tezahürat yap (kendi takipçileri).",
+    "„Koç bul“ içinde koç eşleştirme testi: Birkaç soru, ardından gerekçeleriyle uygun koçlar. Koçlar profillerine başlangıç fiyatı ekleyebilir.",
+  ] },
   { date: "2026-12-18", title: "Duruş kontrolü, ilerleme hızlandırılmış videosu ve uygulama kilidi", items: [
     "Duruş kontrolü: Kamera duruşunu önden veya yandan ölçer ve uygun egzersizlerle bir duruş puanı gösterir. Görüntü cihazında kalır.",
     "İlerleme hızlandırılmış videosu: İlerleme fotoğrafların kaydedip paylaşabileceğin kısa bir video olarak.",

@@ -30,6 +30,7 @@ export function ListingSummary({ listing, t, locale, full = false, children }: {
         {listing.languages.length > 0 && <div><dt className="text-fg-3">{t("marketplace.finder.languages")}</dt><dd>{listing.languages.join(" · ")}</dd></div>}
         {listing.formats.length > 0 && <div><dt className="text-fg-3">{t("marketplace.finder.formats")}</dt><dd>{listing.formats.map((f) => t(`website.formatNames.${f}` as MessageKey)).join(" · ")}</dd></div>}
         {(listing.locationText || listing.city) && <div><dt className="text-fg-3">{t("marketplace.finder.location")}</dt><dd>{listing.locationText || listing.city}</dd></div>}
+        {listing.priceFrom != null && <div><dt className="text-fg-3">{t("together.listingPrice.label")}</dt><dd>{t("together.quiz.priceFrom", { price: listing.priceFrom })}</dd></div>}
       </dl>
       {children}
     </div>

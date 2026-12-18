@@ -17,6 +17,7 @@ import { seedInsights } from "./insights-demo.mjs";
 import { seedCompass } from "./compass-demo.mjs";
 import { seedEveryday } from "./everyday-demo.mjs";
 import { seedEverydayMore } from "./everyday-more-demo.mjs";
+import { seedTogether } from "./together-demo.mjs";
 import { seedNutriTools } from "./nutri-tools-demo.mjs";
 import { seedHabitPlans } from "./habit-plans-demo.mjs";
 
@@ -108,7 +109,7 @@ const photo = await sharp({ create: { width: 640, height: 640, channels: 3, back
 const photoPath = `${demo.id}/listing-${randomUUID()}.webp`;
 must(await admin.storage.from("site-assets").upload(photoPath, photo, { contentType: "image/webp", upsert: true }), "Steckbrief-Foto");
 await admin.from("coach_listings").delete().eq("organization_id", demo.id);
-must(await admin.from("coach_listings").insert({ organization_id: demo.id, headline: "Krafttraining und Ernährung – online und im Studio", bio: "Ich begleite dich mit klaren Plänen, wöchentlichen Check-ins und ehrlichem Feedback. Fiktiver Demo-Steckbrief.", focus_areas: ["Kraftaufbau", "Abnehmen", "Ernährung"], languages: ["Deutsch", "English"], formats: ["online", "hybrid"], location_text: "Köln", open_slots: 4, photo_path: photoPath }), "Steckbrief");
+must(await admin.from("coach_listings").insert({ organization_id: demo.id, headline: "Krafttraining und Ernährung – online und im Studio", bio: "Ich begleite dich mit klaren Plänen, wöchentlichen Check-ins und ehrlichem Feedback. Fiktiver Demo-Steckbrief.", focus_areas: ["Kraftaufbau", "Abnehmen", "Ernährung"], languages: ["Deutsch", "English"], formats: ["online", "hybrid"], location_text: "Köln", open_slots: 4, price_from: 89, photo_path: photoPath }), "Steckbrief");
 must(await admin.from("coach_listings").update({ published: true }).eq("organization_id", demo.id), "Steckbrief einreichen");
 must(await sa.client.rpc("admin_review_listing", { p_org: demo.id, p_approve: true, p_note: null }), "Steckbrief freigeben");
 
@@ -230,6 +231,7 @@ await seedInsights(admin, { org, clientId: me.id, plateau: true });
 await seedCompass(admin, { org, clientId: me.id });
 await seedEveryday(admin, { org, clientId: me.id });
 await seedEverydayMore(admin, { org, clientId: me.id, userId: jana.id });
+await seedTogether(admin, { org, clientId: me.id, userId: jana.id, url: URL_, anon: ANON, password, domain: DOMAIN });
 await seedNutriTools(admin, { org, clientId: me.id });
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "lunch", "Bowl aus der Kantine", ["#c58b4a", "#3f8f3a", "#efe3c2"]);
 await mealPhoto(jana.client, org, me.id, jana.id, localDay(0), "breakfast", null, ["#e8c77a", "#b23a48", "#f3ead2"]);

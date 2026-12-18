@@ -50,10 +50,12 @@ export async function saveListingAction(_prev: ActionState, form: FormData): Pro
     focus_areas: z.string().max(1000), languages: z.string().max(400),
     formats: z.array(z.enum(SITE_FORMATS)),
     open_slots: z.coerce.number().int().min(0).max(500),
+    price_from: z.union([z.literal(""), z.coerce.number().int().min(0).max(5000)]),
   }).safeParse({
     headline: form.get("headline") ?? "", bio: form.get("bio") ?? "", location_text: form.get("location_text") ?? "",
     focus_areas: form.get("focus_areas") ?? "", languages: form.get("languages") ?? "",
     formats: form.getAll("formats"), open_slots: form.get("open_slots") ?? 0,
+    price_from: String(form.get("price_from") ?? "").trim(),
   });
   if (!parsed.success) return { error: "errors.validation" };
   const d = parsed.data;
@@ -61,7 +63,7 @@ export async function saveListingAction(_prev: ActionState, form: FormData): Pro
   const row = {
     headline: d.headline, bio: d.bio, location_text: d.location_text,
     focus_areas: clean(lines(d.focus_areas, 8, 60)), languages: clean(lines(d.languages, 6, 40)),
-    formats: d.formats, open_slots: d.open_slots, published: form.get("published") === "on",
+    formats: d.formats, open_slots: d.open_slots, price_from: d.price_from === "" ? null : d.price_from, published: form.get("published") === "on",
   };
   const supabase = await createClient();
   const { error } = await writeListing(supabase, org, row);
