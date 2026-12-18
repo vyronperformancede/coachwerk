@@ -839,6 +839,39 @@ export const helpEn: HelpTexts = {
         "Passkey, Google and Apple sign-in are not available on your domain. They stay on {product}.",
       ],
     },
+    "coach-einblicke": {
+      title: "Coach insights: capacity planner, plan effectiveness, client twins and check-in preview",
+      summary: "How many more clients fit, which of your templates work best and what worked for similar clients. All from your own data, no AI.",
+      steps: [
+        "Open “Coach insights” in the menu under “Insights”.",
+        "Capacity planner: at the top you see your active clients plus check-ins and messages per week from the last 4 weeks. Enter how many minutes you need per check-in, per message and per client, and how many hours per week you want to coach.",
+        "The bar shows your load and how many more clients fit (with a 10 % buffer). From 85 % the app warns you; above 100 % you are overloaded.",
+        "Plan effectiveness: the table shows per training template how many clients had it, the weight change per 4 weeks, the check-in rate and workouts per week.",
+        "Client twins: in the client file you see up to 3 earlier clients with a similar start (goal, experience, age, starting weight), their result in the first 12 weeks, their check-in rate and their plan.",
+        "Check-in preview: when filling in a check-in, your clients see their week in numbers (workouts, nutrition, weight, daily check) and can add it to their note with one tap.",
+      ],
+      tips: [
+        "Your minute assumptions are saved in your browser.",
+        "The more complete goal, experience, birth date and weight are, the better the twins match.",
+        "Numbers show correlations, not proof. From about 3 clients per template they become meaningful.",
+      ],
+    },
+    "zielvertrag-und-siegel": {
+      title: "Goal contract and results seal",
+      summary: "Agree on a goal with milestones that tick off automatically, and show real, anonymous results on your website.",
+      steps: [
+        "Open the client file and tap “Create a new goal contract”.",
+        "Enter a title and the agreement, for example what you both commit to. Add up to 6 milestones: measurement, start and target value, optionally a date. The start value is pre-filled with the latest measurement.",
+        "Tap “Create and sign”. Your client sees a note on their home page and confirms the contract with their name. After that, goal and milestones are fixed.",
+        "As soon as a measurement reaches a milestone, it is ticked off. With “Close as achieved” or “End” you close the contract.",
+        "Results seal: turn on the results seal under “Website”. Your website then shows the average weight change in the first 12 weeks and your check-in rate of the last 90 days.",
+      ],
+      tips: [
+        "The seal only appears from 5 clients with 12 weeks of coaching or 20 check-ins, so nobody can be identified.",
+        "{product} calculates the values from the real data. You cannot edit them, which makes them credible.",
+        "There is one active goal contract per client.",
+      ],
+    },
     "abbruch-radar": {
       title: "Churn radar",
       summary: "Spot early which clients might drop out and send a fitting message.",

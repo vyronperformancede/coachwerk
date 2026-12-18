@@ -1529,14 +1529,14 @@ isOneToOne: true
                   ]
                 },"coach_sites": {
                   Row: {
-                    "about": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"imprint": string | null,"languages": (string)[],"location_text": string | null,"noindex": boolean,"organization_id": string,"package_ids": (string)[],"photo_path": string | null,"privacy": string | null,"published": boolean,"published_at": string | null,"qualifications": (string)[],"qualifications_confirmed_at": string | null,"seo_description": string | null,"seo_title": string | null,"show_application": boolean,"show_contact": boolean,"show_prices": boolean,"updated_at": string
+                    "about": string | null,"focus_areas": (string)[],"formats": (string)[],"headline": string | null,"imprint": string | null,"languages": (string)[],"location_text": string | null,"noindex": boolean,"organization_id": string,"package_ids": (string)[],"photo_path": string | null,"privacy": string | null,"published": boolean,"published_at": string | null,"qualifications": (string)[],"qualifications_confirmed_at": string | null,"seo_description": string | null,"seo_title": string | null,"show_application": boolean,"show_contact": boolean,"show_prices": boolean,"show_results_seal": boolean,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "about"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"imprint"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"noindex"?: boolean,"organization_id": string,"package_ids"?: (string)[],"photo_path"?: string | null,"privacy"?: string | null,"published"?: boolean,"published_at"?: string | null,"qualifications"?: (string)[],"qualifications_confirmed_at"?: string | null,"seo_description"?: string | null,"seo_title"?: string | null,"show_application"?: boolean,"show_contact"?: boolean,"show_prices"?: boolean,"updated_at"?: string
+                    "about"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"imprint"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"noindex"?: boolean,"organization_id": string,"package_ids"?: (string)[],"photo_path"?: string | null,"privacy"?: string | null,"published"?: boolean,"published_at"?: string | null,"qualifications"?: (string)[],"qualifications_confirmed_at"?: string | null,"seo_description"?: string | null,"seo_title"?: string | null,"show_application"?: boolean,"show_contact"?: boolean,"show_prices"?: boolean,"show_results_seal"?: boolean,"updated_at"?: string
                   }
                   Update: {
-                    "about"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"imprint"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"noindex"?: boolean,"organization_id"?: string,"package_ids"?: (string)[],"photo_path"?: string | null,"privacy"?: string | null,"published"?: boolean,"published_at"?: string | null,"qualifications"?: (string)[],"qualifications_confirmed_at"?: string | null,"seo_description"?: string | null,"seo_title"?: string | null,"show_application"?: boolean,"show_contact"?: boolean,"show_prices"?: boolean,"updated_at"?: string
+                    "about"?: string | null,"focus_areas"?: (string)[],"formats"?: (string)[],"headline"?: string | null,"imprint"?: string | null,"languages"?: (string)[],"location_text"?: string | null,"noindex"?: boolean,"organization_id"?: string,"package_ids"?: (string)[],"photo_path"?: string | null,"privacy"?: string | null,"published"?: boolean,"published_at"?: string | null,"qualifications"?: (string)[],"qualifications_confirmed_at"?: string | null,"seo_description"?: string | null,"seo_title"?: string | null,"show_application"?: boolean,"show_contact"?: boolean,"show_prices"?: boolean,"show_results_seal"?: boolean,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -2737,6 +2737,32 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "fridge_recipe_usage_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"goal_contracts": {
+                  Row: {
+                    "client_id": string,"client_signature": string | null,"client_signed_at": string | null,"coach_signed_at": string,"coach_signed_by": string,"coach_signed_name": string | null,"created_at": string,"end_date": string | null,"goal": string,"id": string,"milestones": NonNullable<Json>,"organization_id": string,"start_date": string,"status": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"client_signature"?: string | null,"client_signed_at"?: string | null,"coach_signed_at"?: string,"coach_signed_by": string,"coach_signed_name"?: string | null,"created_at"?: string,"end_date"?: string | null,"goal": string,"id": string,"milestones"?: NonNullable<Json>,"organization_id": string,"start_date": string,"status"?: string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"client_signature"?: string | null,"client_signed_at"?: string | null,"coach_signed_at"?: string,"coach_signed_by"?: string,"coach_signed_name"?: string | null,"created_at"?: string,"end_date"?: string | null,"goal"?: string,"id"?: string,"milestones"?: NonNullable<Json>,"organization_id"?: string,"start_date"?: string,"status"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "goal_contracts_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "goal_contracts_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
@@ -6455,6 +6481,9 @@ isOneToOne: false
 "public_lead_quiz":
 { Args: { "p_slug": string }; Returns: Json
                            },
+"public_results_seal":
+{ Args: { "p_slug": string }; Returns: Json
+                           },
 "publish_nutrition_version":
 { Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
                            },
@@ -6543,6 +6572,9 @@ isOneToOne: false
 "respond_request_slot":
 { Args: { "p_accept": boolean,"p_request": string }; Returns: undefined
                            },
+"results_seal_preview":
+{ Args: { "p_org": string }; Returns: Json
+                           },
 "revoke_recovery_token":
 { Args: { "p_client": string }; Returns: undefined
                            },
@@ -6603,6 +6635,9 @@ isOneToOne: false
                            },
 "set_testimonial_status":
 { Args: { "p_id": string,"p_status": string }; Returns: undefined
+                           },
+"sign_goal_contract":
+{ Args: { "p_id": string,"p_name": string }; Returns: undefined
                            },
 "staff_set_booking":
 { Args: { "p_class": string,"p_client": string,"p_status": string }; Returns: undefined

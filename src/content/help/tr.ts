@@ -839,6 +839,39 @@ export const helpTr: HelpTexts = {
         "Senin alan adında Passkey, Google ve Apple girişi yoktur. Bunlar {product} üzerinde kalır.",
       ],
     },
+    "coach-einblicke": {
+      title: "Koç içgörüleri: kapasite planlayıcı, plan etkinliği, danışan ikizleri ve check-in önizlemesi",
+      summary: "Kaç danışan daha sığar, hangi şablonların en iyi işler ve benzer danışanlarda ne işe yaradı. Hepsi kendi verilerinden, yapay zekâ olmadan.",
+      steps: [
+        "Menüde „Analiz“ altında „Koç içgörüleri“ni aç.",
+        "Kapasite planlayıcı: Üstte aktif danışanların ve son 4 haftanın haftalık check-in ve mesaj sayıları durur. Check-in, mesaj ve danışan başına kaç dakika harcadığını ve haftada kaç saat koçluk yapmak istediğini gir.",
+        "Çubuk doluluğunu ve kaç danışanın daha sığdığını gösterir (%10 yedekle). %85'ten itibaren uygulama uyarır, %100'ün üstünde aşırı yüklüsün.",
+        "Plan etkinliği: Tablo her antrenman şablonu için kaç danışanın kullandığını, 4 haftadaki kilo değişimini, check-in oranını ve haftalık antrenmanı gösterir.",
+        "Danışan ikizleri: Danışan dosyasında benzer başlangıca (hedef, deneyim, yaş, başlangıç kilosu) sahip en fazla 3 önceki danışanı, ilk 12 haftadaki sonuçlarını, check-in oranlarını ve planlarını görürsün.",
+        "Check-in önizlemesi: Danışanların check-in doldururken haftalarını rakamlarla görür (antrenman, beslenme, kilo, günlük durum) ve tek dokunuşla notlarına ekleyebilir.",
+      ],
+      tips: [
+        "Dakika varsayımların tarayıcında kayıtlı kalır.",
+        "Hedef, deneyim, doğum tarihi ve kilo ne kadar eksiksizse ikizler o kadar iyi eşleşir.",
+        "Rakamlar bağlantı gösterir, kanıt değil. Şablon başına yaklaşık 3 danışandan itibaren anlamlı olur.",
+      ],
+    },
+    "zielvertrag-und-siegel": {
+      title: "Hedef sözleşmesi ve sonuç mührü",
+      summary: "Danışanınla otomatik işaretlenen kilometre taşlarıyla bir hedef üzerinde anlaş ve web sitende gerçek, anonim sonuçlar göster.",
+      steps: [
+        "Danışan dosyasını aç ve „Yeni hedef sözleşmesi oluştur“a dokun.",
+        "Başlığı ve anlaşmayı gir, örneğin ikinizin neye söz verdiğini. En fazla 6 kilometre taşı ekle: ölçüm, başlangıç ve hedef değer, isteğe bağlı bir tarih. Başlangıç değeri son ölçümle doldurulur.",
+        "„Oluştur ve imzala“ya dokun. Danışanın ana sayfasında bir bildirim görür ve sözleşmeyi adıyla onaylar. Bundan sonra hedef ve kilometre taşları sabittir.",
+        "Bir ölçüm kilometre taşına ulaştığı anda işaretlenir. „Ulaşıldı olarak kapat“ ya da „Sonlandır“ ile sözleşmeyi kapatırsın.",
+        "Sonuç mührü: „Web sitesi“ altında sonuç mührünü aç. Web siten ilk 12 haftadaki ortalama kilo değişimini ve son 90 günün check-in oranını gösterir.",
+      ],
+      tips: [
+        "Mühür, kimse tanınmasın diye ancak 12 hafta koçluk almış 5 danışandan ya da 20 check-in'den sonra görünür.",
+        "Değerleri {product} gerçek verilerden hesaplar. Düzenleyemezsin, bu da onları güvenilir kılar.",
+        "Danışan başına bir aktif hedef sözleşmesi olur.",
+      ],
+    },
     "abbruch-radar": {
       title: "Bırakma radarı",
       summary: "Hangi danışanların bırakabileceğini erkenden fark et ve uygun bir mesaj gönder.",

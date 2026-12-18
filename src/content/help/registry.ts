@@ -156,6 +156,8 @@ export const helpArticles = [
   { slug: "erfolgspost", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kunden/{client}/erfolgspost", "[data-testid=social-slides]"), appPaths: ["/app/kunden/[id]/erfolgspost"] },
   { slug: "kunden-app-branding", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/branding"), appPaths: ["/app/branding"] },
   { slug: "abbruch-radar", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kundenbindung", "click:[data-testid=radar-prepare]"), appPaths: ["/app/kundenbindung"] },
+  { slug: "coach-einblicke", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/coach-einblicke", "[data-testid=capacity-planner]"), appPaths: ["/app/coach-einblicke"] },
+  { slug: "zielvertrag-und-siegel", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kunden/{client}/zielvertrag", "[data-testid=goal-contract]"), appPaths: ["/app/kunden/[id]/zielvertrag", "/kunde/zielvertrag"] },
   { slug: "kunden-binden", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/kunden/{client}", "[data-testid=daily-check-history]") },
   { slug: "steckbrief-und-anfragen", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/steckbrief"), appPaths: ["/app/steckbrief", "/app/anfragen"] },
   { slug: "empfehlen-coach", area: "coach", group: "coach-growth", shot: desktop("coach", "/app/empfehlen"), appPaths: ["/app/empfehlen"] },

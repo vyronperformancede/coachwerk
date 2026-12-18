@@ -51,6 +51,7 @@ export const trNavMenu: Messages["navMenu"] = {
     reports: "Belirli bir dönem için danışan, gelir ve etkinlik rakamları.",
     revenueCockpit: "Aylık gelir, 3 aylık tahmin ve sona eren sözleşmeler ya da yükseltme adayları gibi ipuçları.",
     retention: "Bırakma radarı: hangi danışanların bırakabileceğini nedenleri ve mesaj önerisiyle gösterir. Ayrıca ipuçları ve anketler.",
+    coachInsights: "Kapasite planlayıcı (kaç danışan daha sığar) ve şablonlarının tüm danışanlardaki etkisi.",
     automations: "Karşılama mesajları veya hatırlatmalar gibi tekrarlayan işleri otomatik yaptır.",
     team: "Çalışanlarını davet et ve neleri görüp düzenleyebileceklerini belirle.",
     studio: "Şubeler, salonlar, grup dersleri ve QR check-in ile katılım.",
@@ -61,6 +62,7 @@ export const trNavMenu: Messages["navMenu"] = {
     settings: "Profil, marka, bildirimler, abonelik ve bu menünün sırası.",
   },
   clientHelp: {
+    goalContract: "Ölçümlerinden otomatik işaretlenen kilometre taşlarıyla hedef anlaşmanız.",
     home: "Günün bir bakışta: bugünkü antrenman, kaloriler, alışkanlıklar ve yenilikler.",
     workout: "Antrenman planın. Seansı başlat, setleri işaretle ve ağırlıkları gir.",
     nutrition: "Besin arama, barkod tarayıcı ve hedeflerinle beslenme günlüğü.",

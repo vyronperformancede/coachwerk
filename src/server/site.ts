@@ -61,3 +61,13 @@ export const loadSiteQuiz = cache(async (slug: string, site: PublicSite): Promis
   const { data: q } = await supabase.from("lead_quizzes").select("enabled, headline, intro").eq("organization_id", org.id).maybeSingle();
   return q?.enabled ? { headline: q.headline, intro: q.intro } : null;
 });
+
+export interface ResultsSeal { clients: number; avg_kg_12w: number | null; checkin_rate: number | null }
+
+/** N17: Ergebnis-Siegel (nur Aggregat, nur wenn eingeschaltet und genug Daten). */
+export const loadResultsSeal = cache(async (slug: string): Promise<ResultsSeal | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("public_results_seal", { p_slug: slug });
+  const s = data as unknown as ResultsSeal | null;
+  return s && (s.avg_kg_12w != null || s.checkin_rate != null) ? s : null;
+});

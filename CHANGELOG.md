@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Coach: Einblicke, Zielvertrag, Ergebnis-Siegel, Check-in-Vorschau (2026-12-18)
+
+### Neu
+- `/app/coach-einblicke` (Menügruppe Auswertung, `progress.view`): Kapazitäts-Planer (Check-ins/Nachrichten der letzten 4 Wochen, Annahmen in localStorage `cw-capacity`) und Plan-Wirksamkeit je Trainings-Vorlage (`src/lib/coach-insights.ts`, `src/server/coach-insights.ts`, Unit-Tests)
+- Kundenakte: Klienten-Zwillinge (ähnlicher Start, Ergebnis der ersten 12 Wochen), Kleidungs-Ziele des Kunden, Zielvertrag-Link
+- Zielvertrag (`/app/kunden/[id]/zielvertrag`, `/kunde/zielvertrag`, Startseiten-Hinweis): Meilensteine aus Messwerten (`src/lib/goal-contract.ts`), Bestätigung per RPC `sign_goal_contract`, danach Inhalt fest
+- Ergebnis-Siegel auf der Coach-Website (`coach_sites.show_results_seal`, RPC `public_results_seal`/`results_seal_preview`, nur Aggregat ab 5 Kunden bzw. 20 Check-ins)
+- Check-in-Vorschau: Wochenbilanz im Check-in-Formular mit „In Notiz übernehmen“ (`src/lib/insights/week-summary.ts`)
+- Migration `20261218000600_goal_contract_results_seal.sql`; RLS-Tests `tests/rls/goal-contract.test.ts`; Hilfe-Artikel `coach-einblicke`, `zielvertrag-und-siegel`
+
 ## [Unreleased] – Gewohnheiten: Wenn-Dann-Pläne und Ketten (2026-12-18)
 
 ### Neu

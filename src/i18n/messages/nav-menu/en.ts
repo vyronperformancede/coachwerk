@@ -51,6 +51,7 @@ export const enNavMenu: Messages["navMenu"] = {
     reports: "Key figures on clients, revenue and activity over a period of time.",
     revenueCockpit: "Monthly revenue, a 3-month forecast and hints such as expiring contracts or upgrade candidates.",
     retention: "Churn radar: shows which clients might drop out, with reasons and a suggested message. Plus hints and surveys.",
+    coachInsights: "Capacity planner (how many more clients fit) and how well your templates work across all clients.",
     automations: "Let recurring tasks run automatically, such as welcome messages or reminders.",
     team: "Invite staff and decide what they may see and edit.",
     studio: "Locations, rooms, group classes and attendance via QR check-in.",
@@ -61,6 +62,7 @@ export const enNavMenu: Messages["navMenu"] = {
     settings: "Profile, branding, notifications, subscription and the order of this menu.",
   },
   clientHelp: {
+    goalContract: "Your goal agreement with milestones that tick off automatically from your measurements.",
     home: "Your day at a glance: today's workout, calories, habits and news.",
     workout: "Your training plan. Start a session, tick off sets and log weights.",
     nutrition: "Food diary with food search, barcode scanner and your goals.",

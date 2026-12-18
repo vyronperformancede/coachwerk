@@ -7,7 +7,8 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Input, Textarea } from "@/components/ui/form";
 import { buttonClasses } from "@/components/ui/button";
-import { loadSite, loadSiteQuiz, loadSiteTestimonials } from "@/server/site";
+import { loadSite, loadSiteQuiz, loadSiteTestimonials, loadResultsSeal } from "@/server/site";
+import { ResultsSealView } from "@/components/website/results-seal";
 import { ListChecks } from "lucide-react";
 import { siteAssetUrl } from "@/lib/site";
 import type { MessageKey } from "@/i18n/translate";
@@ -33,7 +34,7 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
   const { slug } = await params;
   const site = await loadSite(slug);
   if (!site) notFound();
-  const [stories, quiz] = await Promise.all([loadSiteTestimonials(slug), loadSiteQuiz(slug, site)]);
+  const [stories, quiz, seal] = await Promise.all([loadSiteTestimonials(slug), loadSiteQuiz(slug, site), loadResultsSeal(slug)]);
   const { t, locale } = await getT();
   const photo = siteAssetUrl(site.photo_path);
   const canBook = connectConfig().enabled && !site.draft;
@@ -58,6 +59,8 @@ export default async function CoachSitePage({ params }: PageProps<"/coach/[slug]
           </div>
         </div>
       </section>
+
+      {seal && <ResultsSealView seal={seal} />}
 
       {site.about && (
         <section aria-labelledby="about" className="space-y-3">

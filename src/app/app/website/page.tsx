@@ -3,6 +3,8 @@ import { ExternalLink } from "lucide-react";
 import { getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
+import type { ResultsSeal } from "@/server/site";
+import { ResultsSealView } from "@/components/website/results-seal";
 import { requirePermission } from "@/server/auth";
 import { publicEnv } from "@/lib/env";
 import { siteAssetUrl, SITE_FORMATS } from "@/lib/site";
@@ -34,6 +36,9 @@ export default async function WebsiteSettingsPage() {
     supabase.from("lead_quizzes").select("enabled, headline, intro").eq("organization_id", org).maybeSingle(),
     loadEntitlements(org),
   ]);
+  const { data: sealRaw } = await supabase.rpc("results_seal_preview", { p_org: org });
+  const seal = sealRaw as unknown as ResultsSeal | null;
+  const sealReady = !!seal && (seal.avg_kg_12w != null || seal.checkin_rate != null);
   const quizAllowed = !!ent?.features.includes("crm");
   const url = `${publicEnv.NEXT_PUBLIC_SITE_URL}/coach/${o!.slug}`;
   const quizUrl = `${url}/quiz`;
@@ -98,6 +103,11 @@ export default async function WebsiteSettingsPage() {
             </fieldset>
             <Checkbox name="show_application" defaultChecked={site?.show_application ?? true} label={(forms ?? []).length ? t("website.showApplication") : t("website.showApplicationNone")} />
             <Checkbox name="show_contact" defaultChecked={site?.show_contact ?? true} label={t("website.showContact")} />
+            <div className="space-y-2" data-testid="seal-setting">
+              <Checkbox name="show_results_seal" defaultChecked={site?.show_results_seal ?? false} label={t("smart.seal.toggle")} />
+              {sealReady ? <div className="space-y-1"><p className="text-xs text-fg-3">{t("smart.seal.preview")}</p><ResultsSealView seal={seal!} /></div>
+                : <p className="text-xs text-fg-3">{t("smart.seal.notEnough")}</p>}
+            </div>
             <h3 className="pt-2 text-sm font-semibold">{t("website.seo")}</h3>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label={t("website.seoTitle")} optionalLabel={t("common.optional")}>{(p) => <Input {...p} name="seo_title" maxLength={70} defaultValue={site?.seo_title ?? ""} />}</Field>

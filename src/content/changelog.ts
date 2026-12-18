@@ -14,6 +14,14 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Für Coaches: Einblicke, Zielvertrag und Ergebnis-Siegel", items: [
+    "Kapazitäts-Planer: Aus Check-ins und Nachrichten der letzten 4 Wochen siehst du, wie ausgelastet du bist und wie viele Kunden noch passen.",
+    "Plan-Wirksamkeit: Welche deiner Trainings-Vorlagen im Schnitt den meisten Fortschritt und die beste Check-in-Treue bringen.",
+    "Klienten-Zwillinge: In der Kundenakte frühere Kunden mit ähnlichem Start und was bei ihnen funktioniert hat.",
+    "Zielvertrag: Ziel mit Meilensteinen, die sich aus Messwerten automatisch abhaken, digital von Coach und Kunde bestätigt.",
+    "Ergebnis-Siegel: Echte, anonyme Durchschnittsergebnisse deiner Kunden auf deiner Website, berechnet von der App.",
+    "Check-in-Vorschau: Kunden sehen vor dem Abschicken ihre Woche in Zahlen und können sie in die Notiz übernehmen.",
+  ] },
   { date: "2026-12-18", title: "Wenn-Dann-Pläne und Gewohnheits-Ketten", items: [
     "Wenn-Dann-Plan: Verknüpfe jede Gewohnheit mit einem festen Moment, zum Beispiel „Wenn ich morgens aufstehe, dann 2 Liter Wasser trinken“.",
     "Gewohnheits-Ketten: Hänge Gewohnheiten aneinander. Die Kette zeigt, was als Nächstes dran ist, und meldet, wenn sie heute geschafft ist.",
@@ -278,6 +286,14 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "For coaches: insights, goal contract and results seal", items: [
+    "Capacity planner: from check-ins and messages of the last 4 weeks you see how busy you are and how many more clients fit.",
+    "Plan effectiveness: which of your training templates bring the most progress and best check-in adherence on average.",
+    "Client twins: in the client file, earlier clients with a similar start and what worked for them.",
+    "Goal contract: a goal with milestones that tick off automatically from measurements, confirmed digitally by coach and client.",
+    "Results seal: real, anonymous average results of your clients on your website, calculated by the app.",
+    "Check-in preview: before submitting, clients see their week in numbers and can add it to their note.",
+  ] },
   { date: "2026-12-18", title: "If-then plans and habit chains", items: [
     "If-then plan: link each habit to a fixed moment, for example “If I get up in the morning, then drink 2 litres of water”.",
     "Habit chains: string habits together. The chain shows what is up next and tells you when it is done for today.",
@@ -542,6 +558,14 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Koçlar için: içgörüler, hedef sözleşmesi ve sonuç mührü", items: [
+    "Kapasite planlayıcı: Son 4 haftanın check-in ve mesajlarından ne kadar dolu olduğunu ve kaç danışanın daha sığdığını görürsün.",
+    "Plan etkinliği: Hangi antrenman şablonlarının ortalamada en fazla ilerlemeyi ve en iyi check-in bağlılığını getirdiği.",
+    "Danışan ikizleri: Danışan dosyasında benzer başlangıca sahip önceki danışanlar ve onlarda neyin işe yaradığı.",
+    "Hedef sözleşmesi: Ölçümlerden otomatik işaretlenen kilometre taşlarıyla, koç ve danışan tarafından dijital onaylanan hedef.",
+    "Sonuç mührü: Danışanlarının gerçek, anonim ortalama sonuçları web sitende, uygulama tarafından hesaplanır.",
+    "Check-in önizlemesi: Danışanlar göndermeden önce haftalarını rakamlarla görür ve notlarına ekleyebilir.",
+  ] },
   { date: "2026-12-18", title: "Eğer-o zaman planları ve alışkanlık zincirleri", items: [
     "Eğer-o zaman planı: Her alışkanlığı sabit bir ana bağla, örneğin „Eğer sabah kalktığımda, o zaman 2 litre su iç“.",
     "Alışkanlık zincirleri: Alışkanlıkları birbirine ekle. Zincir sıradakini gösterir ve bugün tamamlandığında haber verir.",

@@ -29,6 +29,9 @@ import { ClientPaymentsPanel } from "@/components/payments/client-payments-panel
 import { loadOrgFeatures } from "@/server/billing";
 import { loadOrgTz } from "@/server/calendar";
 import { GoalForecastSummary } from "@/components/progress/goal-forecast-summary";
+import { ClientTwinsPanel } from "@/components/coach/client-twins-panel";
+import { ClientClothingGoals } from "@/components/coach/client-clothing-goals";
+import { ContractFileLink } from "@/components/goal-contract/contract-file-link";
 import { ClientAchievementsPanel } from "@/components/achievements/client-achievements-panel";
 import { DailyCheckHistory } from "@/components/loyalty/daily-check-history";
 import { isoDateInTz } from "@/lib/training-schedule";
@@ -208,6 +211,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
             <GoalForecastSummary clientId={client.id} orgId={membership.organizationId} today={isoDateInTz(new Date(requestTime()), orgTz)} basePath={`/app/kunden/${client.id}/fortschritt`} mode="coach" />
           )}
           {permissions.has("progress.view") && <ClientAchievementsPanel clientId={client.id} tz={orgTz} />}
+          {permissions.has("progress.view") && <ContractFileLink clientId={client.id} today={isoDateInTz(new Date(requestTime()), orgTz)} />}
+          {permissions.has("progress.view") && <ClientClothingGoals clientId={client.id} />}
+          {permissions.has("progress.view") && <ClientTwinsPanel clientId={client.id} today={isoDateInTz(new Date(requestTime()), orgTz)} />}
           <ClientTestimonialPanel clientId={client.id} linked={Boolean(client.user_id)} tz={orgTz} />
           {permissions.has("progress.view") && membership.kind !== "personal" && <ClientSocialPostPanel clientId={client.id} tz={orgTz} />}
           {canManage && (
