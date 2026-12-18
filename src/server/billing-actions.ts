@@ -11,6 +11,7 @@ import { publicEnv } from "@/lib/env";
 import { rateLimit } from "@/lib/rate-limit";
 import { pricesVisible, verifyStripePrice } from "@/server/plan-prices";
 import { checkoutDiscountParams, isPromoRejection } from "@/server/promo";
+import { isNativeAppRequest } from "@/server/native-app";
 
 type UrlResult = { ok: true; url: string } | { ok: false; error: string };
 const base = () => publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
@@ -34,6 +35,7 @@ async function ensureCustomer(orgId: string, email: string | undefined): Promise
 export async function startCheckoutAction(planKey: string, interval: string): Promise<UrlResult> {
   const demo = await demoBlocked();
   if (demo) return demo;
+  if (await isNativeAppRequest()) return { ok: false, error: "nativeApp.billingUnavailable" };
   const { user, membership } = await requirePermission("billing.manage");
   const parsed = z.object({ plan: z.string().regex(/^[a-z0-9_]{2,40}$/), interval: z.enum(["month", "year"]) }).safeParse({ plan: planKey, interval });
   if (!parsed.success) return { ok: false, error: "errors.validation" };
@@ -87,6 +89,7 @@ export async function startCheckoutAction(planKey: string, interval: string): Pr
 export async function openPortalAction(): Promise<UrlResult> {
   const demo = await demoBlocked();
   if (demo) return demo;
+  if (await isNativeAppRequest()) return { ok: false, error: "nativeApp.billingUnavailable" };
   const { membership } = await requirePermission("billing.manage");
   if (!rateLimit(`portal:${membership.organizationId}`, 10, 60_000)) return { ok: false, error: "errors.rateLimited" };
   const stripe = getStripe();
@@ -114,6 +117,7 @@ export async function openPortalAction(): Promise<UrlResult> {
 export async function upgradeSubscriptionAction(planKey: string, interval: string): Promise<UrlResult> {
   const demo = await demoBlocked();
   if (demo) return demo;
+  if (await isNativeAppRequest()) return { ok: false, error: "nativeApp.billingUnavailable" };
   const { membership } = await requirePermission("billing.manage");
   const parsed = z.object({ plan: z.string().regex(/^[a-z0-9_]{2,40}$/), interval: z.enum(["month", "year"]) }).safeParse({ plan: planKey, interval });
   if (!parsed.success) return { ok: false, error: "errors.validation" };
@@ -189,6 +193,7 @@ async function requirePersonal() {
 export async function startPersonalCheckoutAction(planKey: string, interval: string, waiver: boolean): Promise<UrlResult> {
   const demo = await demoBlocked();
   if (demo) return demo;
+  if (await isNativeAppRequest()) return { ok: false, error: "nativeApp.billingUnavailable" };
   const ctx = await requirePersonal();
   if (!ctx) return { ok: false, error: "errors.forbidden" };
   const parsed = z.object({ plan: z.string().regex(/^consumer_[a-z0-9_]{2,30}$/), interval: z.enum(["month", "year"]), waiver: z.literal(true) })
@@ -239,6 +244,7 @@ export async function startPersonalCheckoutAction(planKey: string, interval: str
 export async function openPersonalPortalAction(): Promise<UrlResult> {
   const demo = await demoBlocked();
   if (demo) return demo;
+  if (await isNativeAppRequest()) return { ok: false, error: "nativeApp.billingUnavailable" };
   const ctx = await requirePersonal();
   if (!ctx) return { ok: false, error: "errors.forbidden" };
   const orgId = ctx.membership.organizationId;

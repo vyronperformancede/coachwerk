@@ -12,6 +12,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Alert, Badge, PageHeader } from "@/components/ui/feedback";
 import { CurrentPlanMarker } from "@/components/billing/current-plan-marker";
 import { ConsumerCheckout, ConsumerPortalButton } from "@/components/billing/consumer-billing";
+import { isNativeAppRequest } from "@/server/native-app";
 import { PromoCodeBox } from "@/components/billing/promo-code";
 import { activePromo } from "@/server/promo";
 import { describePromo } from "@/lib/promo";
@@ -26,6 +27,7 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
   if (membership.kind !== "personal") redirect("/kunde");
   const sp = await searchParams;
   const { t, locale } = await getT();
+  const native = await isNativeAppRequest();
   const [ent, plans, visible, cycleOn] = await Promise.all([loadPersonalEntitlements(), loadConsumerPlans(), pricesVisible(), cycleModuleEnabled()]);
   const highlight = typeof sp.funktion === "string" ? sp.funktion : null;
   const money = (cents: number, currency: string) => new Intl.NumberFormat(locale, { style: "currency", currency }).format(cents / 100);
@@ -40,6 +42,7 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <PageHeader title={t("consumerBilling.title")} description={t("consumerBilling.subtitle")} />
+      {native && <Alert tone="info">{t("nativeApp.billingUnavailable")}</Alert>}
       {sp.checkout === "erfolg" && <Alert tone="success">{t("consumerBilling.checkoutSuccess")}</Alert>}
       {highlight && (CONSUMER_FEATURES as readonly string[]).includes(highlight) && !ent?.features.includes(highlight) && (
         <Alert tone="info">{t("consumerBilling.featureLocked", { feature: t(`billing.features.${highlight}` as MessageKey) })}</Alert>
@@ -57,8 +60,8 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
               {ent.currentPeriodEnd && <> {t(ent.cancelAtPeriodEnd ? "consumerBilling.endsOn" : "consumerBilling.renewsOn", { date: formatDate(ent.currentPeriodEnd, locale) })}</>}
             </p>
           )}
-          {ent?.hasCustomer && <ConsumerPortalButton />}
-          {ent?.hasCustomer && (ent.status === "paused" || (ent.active && !ent.cancelAtPeriodEnd)) && (
+          {!native && ent?.hasCustomer && <ConsumerPortalButton />}
+          {!native && ent?.hasCustomer && (ent.status === "paused" || (ent.active && !ent.cancelAtPeriodEnd)) && (
             <Link href="/kunde/abo/kuendigen" className="block text-sm text-fg-3 underline hover:text-fg" data-testid="cancel-link">
               {ent.status === "paused" ? t("loyalty.cancel.managePause") : t("loyalty.cancel.link")}
             </Link>
@@ -66,9 +69,9 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
         </CardBody>
       </Card>
 
-      {!running && visible && <PromoCodeBox kind="self" active={promo ? { code: promo.code, text: describePromo(promo, t, locale) } : null} />}
+      {!native && !running && visible && <PromoCodeBox kind="self" active={promo ? { code: promo.code, text: describePromo(promo, t, locale) } : null} />}
 
-      <div className="grid gap-4 md:grid-cols-3" id="tarife">
+      {!native && <div className="grid gap-4 md:grid-cols-3" id="tarife">
         {plans.map((p) => {
           const current = ent?.active && ent.plan === p.key && ent.status !== "trialing";
           return (
@@ -99,8 +102,8 @@ export default async function PersonalPlanPage({ searchParams }: PageProps<"/kun
             </Card>
           );
         })}
-      </div>
-      {running && <p className="text-sm text-fg-2">{t("consumerBilling.changeViaPortal")}</p>}
+      </div>}
+      {!native && running && <p className="text-sm text-fg-2">{t("consumerBilling.changeViaPortal")}</p>}
       <p className="text-xs text-fg-3">{t("consumerBilling.dataNote")}</p>
       <p className="text-xs text-fg-3">{t("billing.billingQuestions")} <a href={`mailto:${contactEmails.billing}`} className="text-gold hover:underline">{contactEmails.billing}</a></p>
     </div>

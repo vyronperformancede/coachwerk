@@ -10,6 +10,7 @@ import { trTrainingTools } from "./training-tools/tr";
 import { trCircuit } from "./circuit/tr";
 import { trCycleSync } from "./cycle-sync/tr";
 import { trRecovery } from "./recovery/tr";
+import { trNativeApp } from "./native-app/tr";
 import { trShopping } from "./shopping/tr";
 import { trMenuScan } from "./menu-scan/tr";
 import { trFridge } from "./fridge/tr";
@@ -60,6 +61,7 @@ export const tr: Messages = {
   circuit: trCircuit,
   cycleSync: trCycleSync,
   recovery: trRecovery,
+  nativeApp: trNativeApp,
   shopping: trShopping,
   menuScan: trMenuScan,
   fridge: trFridge,

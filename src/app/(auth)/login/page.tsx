@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/page-meta";
 import { AuthDivider, OAuthButtons } from "@/components/auth/oauth-buttons";
 import { PasskeyLoginButton } from "@/components/auth/passkey";
 import { parseProviders } from "@/lib/oauth";
+import { isNativeAppRequest } from "@/server/native-app";
 import { createClient } from "@/lib/supabase/server";
 import { loadHostBranding } from "@/server/app-branding";
 import { brand } from "@/config/brand";
@@ -21,7 +22,9 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const [{ data: rawProviders }, { data: passkeyRaw }] = await Promise.all([supabase.rpc("oauth_providers_enabled"), supabase.rpc("passkey_login_enabled")]);
   // Coach-Domain: Passkeys (an a-i-1.de gebunden), Google/Apple (Rückleitung nur zur Plattform) und Registrierung entfallen
   const hostBrand = await loadHostBranding();
-  const providers = hostBrand ? [] : parseProviders(rawProviders);
+  // Google sperrt die Anmeldung in eingebetteten WebViews (iOS-App) – dort nur Apple/E-Mail/Passkey
+  const native = await isNativeAppRequest();
+  const providers = hostBrand ? [] : parseProviders(rawProviders).filter((p) => !(native && p === "google"));
   const passkey = hostBrand ? null : passkeyRaw;
   const errorKey =
     sp.error === "oauth" ? "auth.social.error"
