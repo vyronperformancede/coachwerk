@@ -7,6 +7,7 @@ import { localizeSupplements, seedNutritionGoals } from "../help/nutrition-goals
 import { seedInsights } from "../help/insights-demo.mjs";
 import { seedCompass } from "../help/compass-demo.mjs";
 import { seedEveryday } from "../help/everyday-demo.mjs";
+import { seedNutriTools } from "../help/nutri-tools-demo.mjs";
 import { seedHabitPlans } from "../help/habit-plans-demo.mjs";
 import { seedRunning } from "../help/running-demo.mjs";
 import { prepareMenuScan } from "../help/menu-scan-demo.mjs";
@@ -437,6 +438,15 @@ async function prepareEveryday(locale) {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const me = await selfClient(sb, cfg.self.email);
   await seedEveryday(sb, { org: me.organization_id, clientId: me.id, locale });
+}
+
+/** Ernährungs-Werkzeuge: Vorrat, Heißhunger-Einträge und Rezept der Selbst-Trackerin neu anlegen (nur lokal). */
+async function prepareNutriTools(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  await localizeNutrition(sb, me.id, locale);
+  await seedNutriTools(sb, { org: me.organization_id, clientId: me.id, locale });
 }
 
 /** Offene Trainings der Kundin Lena löschen (nur lokal), damit die Startoptionen frisch beginnen. */
@@ -1176,6 +1186,17 @@ export const CLIPS = [
     { scrollTo: '[data-testid="everyday-large"]', ms: 1200 }, { wait: 1200 },
     { tap: true, nav: true, from: "/kunde/alltag", target: '[data-testid="experiment-link"]' }, { wait: 1500 },
     { scrollTo: '[data-testid="experiment-list"]', ms: 1400 }, { wait: 2600 },
+  ] },
+  { id: "self-nutriTools", feature: "nutriTools", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: prepareNutriTools, steps: [
+    { wait: 1000 },
+    { scrollTo: '[data-testid="tools-card"]', ms: 1200 }, { wait: 500 },
+    { tap: true, nav: true, from: "/kunde/ernaehrung", target: '[data-testid="tools-card"]' }, { wait: 1500 },
+    { scrollTo: '[data-testid="macro-puzzle"]', ms: 1200 }, { wait: 1800 },
+    { scrollTo: '[data-testid="swap-list"]', ms: 1200 }, { wait: 1800 },
+    { go: "/kunde/ernaehrung/vorrat" }, { wait: 2200 },
+    { go: "/kunde/ernaehrung/heisshunger" }, { wait: 1200 },
+    { tap: true, target: '[data-testid="sos-start"]' }, { wait: 2600 },
+    { scrollTo: '[data-testid="sos-pattern"]', ms: 1200 }, { wait: 2000 },
   ] },
   { id: "self-insights", feature: "insights", as: "self", device: "mobile", start: "/kunde", prepare: prepareInsights, steps: [
     { wait: 1200 },

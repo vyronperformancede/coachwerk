@@ -30,9 +30,11 @@ function rollOver(s: ShoppingState, today: string): ShoppingState {
   return { ...s, period_start: today, checked: [], extras: s.extras.filter((e) => !done.has(`x:${e.id}`)) };
 }
 
-export function ShoppingListView({ days, source, diaryRange, initial, today, storageKey, save }: {
+export function ShoppingListView({ days, source, diaryRange, initial, today, storageKey, save, pantry = [] }: {
   days: ShopPlanDay[]; source: "plan" | "diary"; diaryRange?: { from: string; to: string };
   initial: ShoppingState | null; today: string; storageKey: string; save: Save;
+  /** Namen aus dem Vorrat (klein geschrieben): passende Zeilen bekommen den Hinweis „im Vorrat“. */
+  pantry?: string[];
 }) {
   const { t, locale } = useT();
   const [state, setState] = useState<ShoppingState>(() => rollOver(initial ?? { period_start: today, period_days: 7, people: 1, checked: [], extras: [] }, today));
@@ -129,6 +131,12 @@ export function ShoppingListView({ days, source, diaryRange, initial, today, sto
 
   const removeExtra = (id: string) => update((s) => ({ ...s, extras: s.extras.filter((x) => x.id !== id), checked: s.checked.filter((k) => k !== `x:${id}`) }));
 
+  // Ganze Wörter mit einfacher Plural-Kürzung vergleichen („Tomaten“ = „Tomate“, aber „Reis“ ≠ „Reiswaffeln“)
+  const stem = (w: string) => w.replace(/(en|n|s|e)$/u, "");
+  const words = (s: string) => s.toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length >= 3).map(stem);
+  const pantryStems = new Set(pantry.map((p) => words(p)[0]).filter(Boolean));
+  const inPantry = (name: string) => words(name).some((w) => pantryStems.has(w));
+
   const row = (key: string, name: string, amount: string | null, hint: string | null, removeId?: string) => {
     const isDone = checked.has(key);
     if (hideDone && isDone) return null;
@@ -140,7 +148,7 @@ export function ShoppingListView({ days, source, diaryRange, initial, today, sto
             {isDone && <Check className="size-4" strokeWidth={3} />}
           </span>
           <span className={cn("min-w-0 flex-1", isDone && "text-fg-3 line-through")}>
-            <span className="block break-words">{name}</span>
+            <span className="block break-words">{name}{inPantry(name) && <span className="ml-2 inline-block rounded-full border border-success/40 px-1.5 text-[11px] text-success" data-testid="in-pantry">{t("nutriTools.pantry.onList")}</span>}</span>
             {hint && <span className="block text-xs text-fg-3">{hint}</span>}
           </span>
           {amount && <span className={cn("shrink-0 tabular-nums", isDone ? "text-fg-3 line-through" : "text-fg-2")}>{amount}</span>}

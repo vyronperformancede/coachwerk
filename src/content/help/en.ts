@@ -219,6 +219,36 @@ export const helpEn: HelpTexts = {
         "Train the stations with the interval timer under “Training tools”.",
       ],
     },
+    "ernaehrungs-werkzeuge": {
+      title: "Macro puzzle, swap list and pantry",
+      summary: "What still fits into your day, what could you eat instead and what is at home? All calculated from your own entries, no AI.",
+      steps: [
+        "Open “Nutrition” and tap “Nutrition tools” (or the tool icon at the top).",
+        "Macro puzzle: at the top you see your remaining calories and macros for today. Below, the app shows up to 3 suggestions made of 1–2 foods you ate often in the last 60 days or marked as favourites, with matching gram amounts. “Add to diary” logs the suggestion in the current meal.",
+        "Swap list: choose a food and the amount. The app shows alternatives with a similar split of protein, carbs and fat, the amount for the same calories, and whether you get more or less protein.",
+        "Pantry: add what you have at home, with amount and best-before date. What expires soon is at the top and marked. On the shopping list, matching lines show “in pantry” so you don’t buy twice.",
+      ],
+      tips: [
+        "The puzzle needs daily goals (from your plan or under Nutrition > Settings) and a few diary entries.",
+        "Up to 200 pantry items per person. Your coach can see your pantry but not change it.",
+      ],
+    },
+    "kochmodus-und-heisshunger": {
+      title: "Cooking mode with read-aloud and craving SOS",
+      summary: "Cook recipes step by step with read-aloud and amounts for your family, and ride out craving waves with a 5-minute routine.",
+      steps: [
+        "Cooking mode: in the diary tap the chef icon next to a recipe, or “Cook” in your plan.",
+        "Set how many adults and children you cook for. Children count as 0.6 portions and the ingredient amounts adjust. Your device remembers the setting.",
+        "Use “Next” and “Back” to go through the steps. “Read aloud” reads the current step, and while reading the app reads the next step when you move on. The screen stays on while cooking mode is open.",
+        "Craving SOS: open the nutrition tools and tap “Craving SOS”. Choose what you crave and how strongly (1–10) and tap “Start SOS”.",
+        "For 5 minutes the app guides you through drinking water, breathing, moving and checking whether it is really hunger. Afterwards you enter how strong it is now and how it ended.",
+        "From 3 entries, “Your pattern” shows at what time of day and for what you crave most often, how often you mastered it and how much it drops on average.",
+      ],
+      tips: [
+        "Read-aloud uses your browser’s speech output. If your browser can’t do it, you see a note.",
+        "“Ate it anyway” is not a failure: every wave you observe makes the pattern clearer.",
+      ],
+    },
     "trainings-modi": {
       title: "15 minutes, travel mode, comeback and your past self",
       summary: "Short on time, no gym or a long break: start your plan day to fit the situation and compare yourself with your own numbers from 4, 8 or 12 weeks ago.",

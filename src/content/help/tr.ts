@@ -219,6 +219,36 @@ export const helpTr: HelpTexts = {
         "İstasyonları „Antrenman araçları“ altındaki aralık zamanlayıcısıyla çalış.",
       ],
     },
+    "ernaehrungs-werkzeuge": {
+      title: "Kalan makro bulmacası, takas listesi ve kiler",
+      summary: "Gününe daha ne sığar, yerine ne yiyebilirsin ve evde ne var? Hepsi kendi kayıtlarından hesaplanır, yapay zekâ yok.",
+      steps: [
+        "„Beslenme“yi aç ve „Beslenme araçları“na (ya da üstteki araç simgesine) dokun.",
+        "Kalan makro bulmacası: Üstte bugün için kalan kalorilerini ve makrolarını görürsün. Altında uygulama, son 60 günde sık yediğin ya da favori olarak işaretlediğin 1–2 besinden, uygun gram miktarlarıyla en fazla 3 öneri gösterir. „Günlüğe ekle“ öneriyi mevcut öğüne kaydeder.",
+        "Takas listesi: Bir besin ve miktar seç. Uygulama benzer protein, karbonhidrat ve yağ dağılımına sahip alternatifleri, aynı kalori için gereken miktarla ve daha fazla ya da daha az protein alıp almadığınla gösterir.",
+        "Kiler: Evde olanları miktar ve son kullanma tarihiyle ekle. Yakında bitenler üstte ve işaretli durur. Alışveriş listesinde eşleşen satırlarda „kilerde“ yazar, böylece iki kez almazsın.",
+      ],
+      tips: [
+        "Bulmaca için günlük hedefler (planından ya da Beslenme > Ayarlar altından) ve günlükte birkaç kayıt gerekir.",
+        "Kişi başına en fazla 200 kiler kaydı. Koçun kilerini görebilir ama değiştiremez.",
+      ],
+    },
+    "kochmodus-und-heisshunger": {
+      title: "Sesli okumalı pişirme modu ve aşırı istek SOS",
+      summary: "Tarifleri sesli okuma ve ailene göre miktarlarla adım adım pişir, aşırı istek dalgalarını 5 dakikalık bir akışla atlat.",
+      steps: [
+        "Pişirme modu: Günlükte bir tarifin yanındaki aşçı simgesine ya da planında „Pişir“e dokun.",
+        "Kaç yetişkin ve çocuk için pişirdiğini ayarla. Çocuklar 0,6 porsiyon sayılır, malzeme miktarları uyarlanır. Cihazın bu ayarı hatırlar.",
+        "„İleri“ ve „Geri“ ile adımlarda gezin. „Sesli oku“ mevcut adımı okur, okuma açıkken ilerlediğinde uygulama sonraki adımı okur. Pişirme modu açıkken ekran açık kalır.",
+        "Aşırı istek SOS: Beslenme araçlarını aç ve „Aşırı istek SOS“a dokun. Neyi canının çektiğini ve ne kadar güçlü olduğunu (1–10) seç ve „SOS başlat“a dokun.",
+        "Uygulama 5 dakika boyunca seni su içme, nefes alma, hareket etme ve bunun gerçekten açlık olup olmadığını sorgulama adımlarından geçirir. Sonra şimdi ne kadar güçlü olduğunu ve nasıl sonuçlandığını girersin.",
+        "3 kayıttan itibaren „Örüntün“ günün hangi saatinde ve en çok neye istek duyduğunu, ne sıklıkla üstesinden geldiğini ve ortalama ne kadar azaldığını gösterir.",
+      ],
+      tips: [
+        "Sesli okuma tarayıcının konuşma çıktısını kullanır. Tarayıcın bunu yapamıyorsa bir not görürsün.",
+        "„Yine de yedim“ başarısızlık değildir: Gözlemlediğin her dalga örüntüyü netleştirir.",
+      ],
+    },
     "trainings-modi": {
       title: "15 dakika, seyahat modu, geri dönüş ve geçmişteki sen",
       summary: "Vaktin az, salon yok ya da uzun bir ara mı verdin: plan gününü duruma göre başlat ve antrenmanda kendini 4, 8 veya 12 hafta önceki halinle karşılaştır.",

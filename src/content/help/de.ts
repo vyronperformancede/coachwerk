@@ -223,6 +223,36 @@ export const helpDe: HelpTexts = {
         "Die Stationen trainierst du am besten mit dem Intervall-Timer unter „Trainings-Werkzeuge“.",
       ],
     },
+    "ernaehrungs-werkzeuge": {
+      title: "Restmakro-Puzzle, Tauschliste und Vorrat",
+      summary: "Was passt noch in deinen Tag, was kannst du stattdessen essen und was ist zu Hause? Alles aus deinen eigenen Einträgen berechnet, ohne KI.",
+      steps: [
+        "Öffne „Ernährung“ und tippe auf „Ernährungs-Werkzeuge“ (oder oben auf das Werkzeug-Symbol).",
+        "Restmakro-Puzzle: Oben stehen deine restlichen Kalorien und Makros für heute. Darunter zeigt die App bis zu 3 Vorschläge aus 1–2 Lebensmitteln, die du in den letzten 60 Tagen oft gegessen oder als Favorit markiert hast, mit passenden Grammangaben. „Ins Tagebuch“ trägt den Vorschlag in die aktuelle Mahlzeit ein.",
+        "Tauschliste: Wähle ein Lebensmittel und die Menge. Die App zeigt Alternativen mit ähnlicher Verteilung aus Eiweiß, Kohlenhydraten und Fett, mit der Menge für gleich viele Kalorien, und ob du dabei mehr oder weniger Eiweiß bekommst.",
+        "Vorrat: Trag ein, was du zu Hause hast, mit Menge und „Haltbar bis“. Was bald abläuft, steht oben und ist markiert. Auf der Einkaufsliste erscheint bei passenden Zeilen „im Vorrat“, damit du nichts doppelt kaufst.",
+      ],
+      tips: [
+        "Das Puzzle braucht Tagesziele (aus deinem Plan oder unter Ernährung > Einstellungen) und ein paar Einträge im Tagebuch.",
+        "Bis zu 200 Vorräte pro Person. Dein Coach kann deinen Vorrat sehen, aber nicht ändern.",
+      ],
+    },
+    "kochmodus-und-heisshunger": {
+      title: "Kochmodus mit Vorlesen und Heißhunger-SOS",
+      summary: "Rezepte Schritt für Schritt mit Vorlesen und Mengen für deine Familie kochen, und Heißhunger-Wellen mit einem 5-Minuten-Ablauf überstehen.",
+      steps: [
+        "Kochmodus: Tippe im Tagebuch bei einem Rezept auf das Koch-Symbol oder im Plan auf „Kochen“.",
+        "Stell ein, für wie viele Erwachsene und Kinder du kochst. Kinder zählen als 0,6 Portionen, die Zutatenmengen passen sich an. Die Einstellung merkt sich dein Gerät.",
+        "Mit „Weiter“ und „Zurück“ gehst du durch die Zubereitung. „Vorlesen“ liest den aktuellen Schritt vor, beim Weiterblättern liest die App den nächsten Schritt vor. Der Bildschirm bleibt an, solange der Kochmodus offen ist.",
+        "Heißhunger-SOS: Öffne die Ernährungs-Werkzeuge und tippe auf „Heißhunger-SOS“. Wähle, worauf du Lust hast und wie stark (1–10), und tippe auf „SOS starten“.",
+        "5 Minuten lang führt dich die App durch Wasser trinken, Atmen, Bewegen und die Frage, ob es wirklich Hunger ist. Danach gibst du an, wie stark es jetzt ist und wie es ausgegangen ist.",
+        "Ab 3 Einträgen zeigt „Dein Muster“, zu welcher Tageszeit und worauf du am häufigsten Heißhunger hast, wie oft du ihn gemeistert hast und wie stark er im Schnitt nachlässt.",
+      ],
+      tips: [
+        "Vorlesen nutzt die Sprachausgabe deines Browsers. Wenn dein Browser das nicht kann, siehst du einen Hinweis.",
+        "„Doch gegessen“ ist kein Scheitern: Jede beobachtete Welle macht das Muster klarer.",
+      ],
+    },
     "trainings-modi": {
       title: "15 Minuten, Reise-Modus, Comeback und dein früheres Ich",
       summary: "Wenig Zeit, kein Studio oder lange Pause: Starte deinen Plantag passend zur Lage und vergleiche dich im Training mit dir selbst von vor 4, 8 oder 12 Wochen.",

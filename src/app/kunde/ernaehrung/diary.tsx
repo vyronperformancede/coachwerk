@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronRight, Droplet, Footprints, Minus, Plus, Save, Scale, Trash2, Utensils, X } from "lucide-react";
+import { ChefHat, ChevronRight, Droplet, Footprints, Minus, Plus, Save, Scale, Trash2, Utensils, X } from "lucide-react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
@@ -131,6 +131,11 @@ export function Diary({ date, today, yesterday, hideCalories, planName, planDay,
                       {editable ? (
                         <button type="button" className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2 text-left" aria-label={t("diary2.editEntry", { name: l.name })} onClick={() => setEditLog(l)}>{body}</button>
                       ) : <div className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2">{body}</div>}
+                      {l.recipe_id && (
+                        <Link href={`/kunde/ernaehrung/rezept/${l.recipe_id}`} className="grid min-h-11 w-10 shrink-0 place-items-center text-fg-3 hover:text-gold" aria-label={`${t("nutriTools.cook.link")}: ${l.name}`} data-testid="cook-link">
+                          <ChefHat className="size-4" aria-hidden />
+                        </Link>
+                      )}
                       <Button size="sm" variant="ghost" aria-label={`${t("diary.delete")}: ${l.name}`} disabled={pending} onClick={() => run(() => deleteLogAction(l.id))}>
                         <Trash2 className="size-4" aria-hidden />
                       </Button>
@@ -151,6 +156,11 @@ export function Diary({ date, today, yesterday, hideCalories, planName, planDay,
                         {alt && <span className="mr-1 text-xs text-gold">{t("nutrition.editor.alternativeShort")}</span>}
                         {i.amount} {i.ref.kind === "food" ? i.ref.unit : `× ${t("nutrition.serving")}`} {i.ref.name}
                         {!hideCalories && <span className="ml-1 text-xs text-fg-3">({n.kcal ?? "?"} kcal)</span>}
+                        {i.ref.kind === "recipe" && (
+                          <Link href={`/kunde/ernaehrung/rezept/${i.ref.id}`} className="ml-2 inline-flex items-center gap-1 text-xs text-gold hover:underline" data-testid="cook-link-planned">
+                            <ChefHat className="size-3.5" aria-hidden />{t("nutriTools.cook.link")}
+                          </Link>
+                        )}
                       </li>
                     );
                   })}

@@ -67,6 +67,8 @@ export const helpArticles = [
   { slug: "adaptives-kalorienziel", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung") },
   { slug: "fastentimer", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/fasten"), appPaths: ["/kunde/ernaehrung/fasten"] },
   { slug: "ernaehrung-wochenkonto-augenmass-pause", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung", "[data-testid=week-bank]") },
+  { slug: "ernaehrungs-werkzeuge", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/werkzeuge", "[data-testid=macro-puzzle]"), appPaths: ["/kunde/ernaehrung/werkzeuge", "/kunde/ernaehrung/vorrat"] },
+  { slug: "kochmodus-und-heisshunger", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/heisshunger"), appPaths: ["/kunde/ernaehrung/heisshunger", "/kunde/ernaehrung/rezept"] },
   { slug: "einkaufsliste", area: "selbst-tracker", group: "self-nutrition", shot: mobile("client", "/kunde/ernaehrung/einkaufsliste"), appPaths: ["/kunde/ernaehrung/einkaufsliste"] },
   { slug: "meal-prep", area: "selbst-tracker", group: "self-nutrition", shot: mobile("client", "/kunde/ernaehrung/einkaufsliste", "click:[data-testid=tab-prep]") },
   { slug: "supplements", area: "selbst-tracker", group: "self-nutrition", shot: mobile("self", "/kunde/ernaehrung/supplements"), appPaths: ["/kunde/ernaehrung/supplements"] },
