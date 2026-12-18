@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased] – Funktions-Entdecker N20 (2026-12-18)
+
+### Neu
+- Karte „Schon entdeckt?“ auf `/kunde` und `/app`: eine im Tarif enthaltene, noch nie genutzte Funktion mit einem Satz Nutzen (Texte aus `marketing.featuresSelf`/`marketing.features`), Rotation je Tag, „Kenne ich schon“ per localStorage (`src/lib/discovery.ts`, `src/server/discovery.ts`). Keine Migration; global abschaltbar über den Schalter `module.discovery` (anlegen und aus lassen)
 ## [Unreleased] – Coach: Einblicke, Zielvertrag, Ergebnis-Siegel, Check-in-Vorschau (2026-12-18)
 
 ### Neu

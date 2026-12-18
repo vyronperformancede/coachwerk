@@ -14,6 +14,9 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Funktions-Entdecker", items: [
+    "Auf deiner Startseite zeigt dir die App eine Funktion deines Tarifs, die du noch nie genutzt hast, mit einem Satz, was sie dir bringt. „Kenne ich schon“ blendet sie aus und zeigt die nächste.",
+  ] },
   { date: "2026-12-18", title: "Für Coaches: Einblicke, Zielvertrag und Ergebnis-Siegel", items: [
     "Kapazitäts-Planer: Aus Check-ins und Nachrichten der letzten 4 Wochen siehst du, wie ausgelastet du bist und wie viele Kunden noch passen.",
     "Plan-Wirksamkeit: Welche deiner Trainings-Vorlagen im Schnitt den meisten Fortschritt und die beste Check-in-Treue bringen.",
@@ -292,6 +295,9 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "Feature discovery", items: [
+    "Your home page shows you a feature of your plan you have never used, with one sentence on what it does for you. “I know it” hides it and shows the next one.",
+  ] },
   { date: "2026-12-18", title: "For coaches: insights, goal contract and results seal", items: [
     "Capacity planner: from check-ins and messages of the last 4 weeks you see how busy you are and how many more clients fit.",
     "Plan effectiveness: which of your training templates bring the most progress and best check-in adherence on average.",
@@ -570,6 +576,9 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Özellik keşfi", items: [
+    "Ana sayfan, paketinde olup hiç kullanmadığın bir özelliği sana ne kazandırdığını anlatan tek bir cümleyle gösterir. “Zaten biliyorum” onu gizler ve bir sonrakini gösterir.",
+  ] },
   { date: "2026-12-18", title: "Koçlar için: içgörüler, hedef sözleşmesi ve sonuç mührü", items: [
     "Kapasite planlayıcı: Son 4 haftanın check-in ve mesajlarından ne kadar dolu olduğunu ve kaç danışanın daha sığdığını görürsün.",
     "Plan etkinliği: Hangi antrenman şablonlarının ortalamada en fazla ilerlemeyi ve en iyi check-in bağlılığını getirdiği.",

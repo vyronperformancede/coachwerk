@@ -1897,7 +1897,8 @@ export const helpDe: HelpTexts = {
         "Schreibe eine Ankündigung, die alle angemeldeten Nutzer sehen.",
         "Unter „Feature Flags“ schaltest du Funktionen ein oder aus, zum Beispiel die Registrierung als Selbst-Tracker oder das Empfehlungsprogramm.",
       ],
-      tips: ["Schalte Funktionen mit Kosten (zum Beispiel KI) nur ein, wenn sie freigegeben sind.", "„auth.oauth_google“ und „auth.oauth_apple“ zeigen die Anmeldung mit Google bzw. Apple. Schalte sie erst ein, wenn der Anbieter in Supabase eingerichtet ist."],
+      tips: [
+        "Funktions-Entdecker: Auf der Startseite sehen Coaches, Kunden und Selbst-Tracker je einen Tipp zu einer Funktion ihres Tarifs, die sie noch nie genutzt haben. Zum Abschalten für alle einen Schalter „module.discovery“ anlegen und ausgeschaltet lassen.","Schalte Funktionen mit Kosten (zum Beispiel KI) nur ein, wenn sie freigegeben sind.", "„auth.oauth_google“ und „auth.oauth_apple“ zeigen die Anmeldung mit Google bzw. Apple. Schalte sie erst ein, wenn der Anbieter in Supabase eingerichtet ist."],
     },
     protokolle: {
       title: "Protokolle",
