@@ -213,12 +213,16 @@ export const helpDe: HelpTexts = {
       steps: [
         "Wochen-Kalorienkonto: Unter deinem Tagebuch siehst du dein Wochenbudget (Tagesziel × 7) und deinen Kontostand. Jeder abgeschlossene Tag mit Einträgen zählt mit: gesparte Kalorien stehen grün, zu viel orange.",
         "Darunter steht, wie viel du an den restlichen Tagen essen kannst, damit die Woche aufgeht. Der Vorschlag bleibt zwischen 80 und 125 % deines Tagesziels.",
+        "Wochenkonto einstellen: Tippe unter dem Konto auf „Wochenkonto einstellen“. Dort wählst du, an welchem Tag deine Woche beginnt, ob Gespartes gleichmäßig oder bevorzugt auf deine geplanten Trainingstage verteilt wird, und ob Protein fix bleibt (dann passen sich nur Kohlenhydrate und Fett an).",
+        "Extra-Kalorien je Tag: Trag zum Beispiel beim Samstag 500 ein. Die anderen Tage sparen das automatisch ein, die Vorschau zeigt dir den ganzen Wochenplan.",
+        "Tag oder Woche: Oben im Tagebuch schaltest du die Rechnung zwischen Tag und Woche um. In der Wochenansicht siehst du Wochenziel − bisher = übrig, die Makros der Woche und wie viele Tage noch bleiben.",
         "Augenmaß-Training: Schalte in der Karte „Augenmaß-Training“ den Modus ein. Beim nächsten Eintrag sind die Kalorien verdeckt. Gib deine Schätzung ein und tippe auf „Auflösen“, dann siehst du, wie weit du daneben lagst.",
         "Die Karte zeigt, wie viele Schätzungen du gemacht hast, wie weit du im Schnitt daneben liegst und ab 20 Schätzungen, ob du besser wirst.",
         "Tracking-Pause: Öffne „Tracking-Pause“, wähle Von und Bis (höchstens 6 Wochen) und deine Regel: Gewicht halten, nur wiegen oder komplette Pause. Tippe auf „Pause planen“.",
         "Während der Pause steht deine Regel oben im Tagebuch. Pausentage zählen nicht fürs Wochenkonto. Mit „Pause beenden“ geht es sofort normal weiter.",
       ],
       tips: [
+        "Bei den Tageszielen schaltest du die Makros zwischen Gramm und Prozent um. Gespeichert wird immer in Gramm, darunter siehst du jeweils die andere Einheit.",
         "Der Augenmaß-Modus und deine Schätzungen bleiben auf diesem Gerät gespeichert.",
         "Dein Coach sieht eine geplante Pause bei deinen Ernährungszielen, damit er Bescheid weiß.",
         "Ist „Kalorien ausblenden“ in den Einstellungen an, gibt es kein Wochenkonto und kein Augenmaß-Training.",

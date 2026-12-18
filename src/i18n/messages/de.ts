@@ -3597,7 +3597,7 @@ export const de = {
       habits: { title: "Gewohnheiten und Cardio", text: "Tägliche Gewohnheiten abhaken sowie Cardio und Aktivitäten erfassen – ohne Druck." },
       nutrition: { title: "Ernährungstagebuch", text: "Oben die Tagesrechnung Ziel − Bisher = Übrig, darunter Frühstück, drei Snacks, Mittag- und Abendessen mit Uhrzeiten. Ein Plus für Lebensmittel, Wasser, Aktivität und Gewicht, Barcode-Scanner, Portionen und morgen schon vorplanen." },
       trainingModes: { title: "Training für jede Lage", text: "15-Minuten-Version bei wenig Zeit, Reise-Modus mit deinen Geräten, sanfter Comeback-Plan nach einer Pause und der Vergleich mit dir selbst von vor 4, 8 oder 12 Wochen." },
-      nutritionSmart: { title: "Wochenkonto, Augenmaß & Pausen", text: "Wochen-Kalorienkonto statt starrer Tagesgrenze, Augenmaß-Training (erst schätzen, dann auflösen) und Tracking-Pausen mit klarer Regel für Urlaub und Feiertage." },
+      nutritionSmart: { title: "Wochenkonto, Augenmaß & Pausen", text: "Wochen-Kalorienkonto statt starrer Tagesgrenze, mit Extra-Kalorien fürs Wochenende und Ansicht Tag/Woche, Augenmaß-Training (erst schätzen, dann auflösen) und Tracking-Pausen mit klarer Regel für Urlaub und Feiertage." },
       appMenu: { title: "Aufgeräumtes Menü", text: "Alles in aufklappbaren Gruppen, ein „?“ erklärt jeden Punkt, und du bestimmst selbst die Reihenfolge von Punkten und Gruppen." },
       photos: { title: "Fortschrittsfotos und Berichte", text: "Mit Posen-Hilfe fotografieren – dein letztes Foto liegt als Vorlage über der Kamera –, privat speichern, vergleichen und als Bericht zusammenfassen." },
       mealPhotos: { title: "Mahlzeitenfotos", text: "Fotografiere deinen Teller direkt im Ernährungstagebuch. Privat gespeichert, ohne Aufnahmeort." },
