@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bandage, Check, Disc3, Gauge, ExternalLink, Info, Pause, PersonStanding, Play, Plus, Repeat, ScanEye, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff, Workflow } from "lucide-react";
+import { Bandage, Check, Disc3, Flame, Gauge, ExternalLink, Info, Pause, PersonStanding, Play, Plus, Repeat, ScanEye, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff, Workflow } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -22,6 +22,9 @@ import { CircuitRunner, type CircuitMark } from "@/components/training/circuit-r
 import { CircuitCreator } from "@/components/training/circuit-creator";
 import { IntervalTimer } from "@/components/training/interval-timer";
 import { PlateCalculator } from "@/components/training/plate-calculator";
+import { WarmupCalculator } from "@/components/gym-tools/warmup-calculator";
+import { MachineSettingRow, type MachineSetting } from "@/components/gym-tools/machine-setting";
+import type { WarmupSet } from "@/lib/workout/warmup";
 import { FormCheck } from "@/components/training/form-check";
 import { movementForSlug } from "@/lib/formcheck/movements";
 import { SwapSheet, type SwapVideo } from "@/components/training/swap-sheet";
@@ -45,7 +48,7 @@ const emptySet = (prev?: TrackerSet): TrackerSet => ({
   duration_seconds: prev?.duration_seconds ?? null, distance_m: prev?.distance_m ?? null, completed: false, completed_at: null,
 });
 
-export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos, notice, ghosts = {}, warnings = {} }: {
+export function WorkoutTracker({ sessionId, serverState, template, previous, records, videos: initialVideos, notice, ghosts = {}, warnings = {}, machines = {} }: {
   sessionId: string | null;
   /** Hinweis oben (z. B. „Gewichte um 10 % reduziert“), wird nicht mit dem Training gespeichert */
   notice?: string;
@@ -57,6 +60,8 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   records: KnownRecords;
   /** Reha-Modus/Muskelkater: Hinweistext je Übung (exercise_id) */
   warnings?: Record<string, string>;
+  /** Geräte-Gedächtnis: gemerkte Einstellungen je Übung */
+  machines?: Record<string, MachineSetting[]>;
   /** Technik-Videos je Übung (eigenes Video der Organisation oder hinterlegter Link) */
   videos: Record<string, SwapVideo>;
 }) {
@@ -94,6 +99,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   const [swapKey, setSwapKey] = useState<string | null>(null);
   const [infoKey, setInfoKey] = useState<string | null>(null);
   const [tool, setTool] = useState<"timer" | { plates: string } | null>(null);
+  const [warmKey, setWarmKey] = useState<string | null>(null);
   const [formKey, setFormKey] = useState<string | null>(null);
   const [circuitOpen, setCircuitOpen] = useState<string | null>(null);
   const [creatingCircuit, setCreatingCircuit] = useState(false);
@@ -338,6 +344,23 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
   // Scheiben-Rechner: Gewicht in den ersten offenen Arbeitssatz der Übung übernehmen
   const plateEx = tool !== null && tool !== "timer" ? state.exercises.find((e) => e.key === tool.plates) : undefined;
   const plateSet = plateEx?.sets.find((x) => !x.completed && x.set_type !== "warmup") ?? plateEx?.sets.find((x) => !x.completed);
+  const warmEx = warmKey ? state.exercises.find((e) => e.key === warmKey) : undefined;
+  const warmWork = warmEx?.sets.find((x) => x.set_type !== "warmup" && x.weight_kg != null)?.weight_kg
+    ?? (warmEx?.exercise_id ? compareTo[warmEx.exercise_id]?.sets.find((x) => x.weight_kg != null)?.weight_kg : null) ?? null;
+  // Aufwärmsätze ersetzen: offene Aufwärmsätze raus, berechnete vor die Arbeitssätze (erledigte bleiben)
+  const applyWarmup = (sets: WarmupSet[]) => {
+    if (!warmEx) return;
+    updateEx(warmEx.key, (e) => {
+      const done = e.sets.filter((x) => x.set_type === "warmup" && x.completed);
+      const work = e.sets.filter((x) => x.set_type !== "warmup");
+      const fresh: TrackerSet[] = sets.slice(done.length).map((w) => ({
+        id: crypto.randomUUID(), set_type: "warmup", weight_kg: w.kg, reps: w.reps, rpe: null, rir: null,
+        duration_seconds: null, distance_m: null, completed: false, completed_at: null,
+      }));
+      return { ...e, sets: [...done, ...fresh, ...work] };
+    });
+    setWarmKey(null);
+  };
   const applyPlates = (kg: number) => {
     if (plateEx && plateSet) updateSet(plateEx.key, plateSet.id, { weight_kg: kg });
     setTool(null);
@@ -508,6 +531,11 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                         <ExternalLink className="size-4" aria-hidden />{t("trainingTools.video.show")}
                       </a>
                     ))}
+                    {showWeight && !circuit && (
+                      <Button size="sm" variant="secondary" data-testid="warmup-open" onClick={() => setWarmKey(ex.key)}>
+                        <Flame className="size-4" aria-hidden />{t("gymTools.warmup.open")}
+                      </Button>
+                    )}
                     {showWeight && (
                       <Button size="sm" variant="secondary" data-testid="plates-open" onClick={() => setTool({ plates: ex.key })}>
                         <Disc3 className="size-4" aria-hidden />{t("trainingTools.plates.open")}
@@ -519,6 +547,9 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                       </Button>
                     )}
                   </div>
+                )}
+                {ex.exercise_id && showWeight && !ex.skipped && state.status !== "completed" && (
+                  <MachineSettingRow key={ex.exercise_id} exerciseId={ex.exercise_id} items={machines[ex.exercise_id] ?? []} />
                 )}
                 {videoOpen === ex.key && video?.kind === "upload" && (
                   <video src={video.src} controls playsInline autoPlay muted preload="metadata" aria-label={t("trainingTools.video.playerLabel", { name: ex.name })}
@@ -679,6 +710,9 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
       </ToolDialog>
       <ToolDialog open={!!formEx && !!formMovement} onClose={() => setFormKey(null)} title={formEx?.name ?? t("formCheck.title")} wide>
         {formEx && formMovement && <FormCheck key={formEx.key} initialMovement={formMovement} fixedMovement onUseReps={formSet ? applyFormReps : undefined} onClose={() => setFormKey(null)} />}
+      </ToolDialog>
+      <ToolDialog open={!!warmEx} onClose={() => setWarmKey(null)} title={warmEx ? `${t("gymTools.warmup.title")}: ${warmEx.name}` : t("gymTools.warmup.title")}>
+        {warmEx && <WarmupCalculator initialKg={warmWork} onApply={state.status === "completed" ? undefined : applyWarmup} />}
       </ToolDialog>
       <ToolDialog open={tool !== null && tool !== "timer"} onClose={() => setTool(null)} title={t("trainingTools.plates.title")}>
         {plateEx && <PlateCalculator initialKg={plateSet?.weight_kg ?? plateEx.sets.at(-1)?.weight_kg ?? null} onUse={plateSet ? applyPlates : undefined} />}

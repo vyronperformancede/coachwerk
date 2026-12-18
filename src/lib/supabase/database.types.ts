@@ -23,7 +23,41 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "achievement_definitions": {
+            "ab_experiments": {
+                  Row: {
+                    "active": boolean,"created_at": string,"ended_at": string | null,"key": string,"name": string,"started_at": string | null,"variant_b": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"created_at"?: string,"ended_at"?: string | null,"key": string,"name": string,"started_at"?: string | null,"variant_b": NonNullable<Json>
+                  }
+                  Update: {
+                    "active"?: boolean,"created_at"?: string,"ended_at"?: string | null,"key"?: string,"name"?: string,"started_at"?: string | null,"variant_b"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"ab_stats": {
+                  Row: {
+                    "clicks": number,"day": string,"experiment_key": string,"variant": string,"views": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "clicks"?: number,"day": string,"experiment_key": string,"variant": string,"views"?: number
+                  }
+                  Update: {
+                    "clicks"?: number,"day"?: string,"experiment_key"?: string,"variant"?: string,"views"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ab_stats_experiment_key_fkey"
+      columns: ["experiment_key"]
+isOneToOne: false
+      referencedRelation: "ab_experiments"
+      referencedColumns: ["key"]
+    }
+                  ]
+                },"achievement_definitions": {
                   Row: {
                     "key": string,"metric": string,"sort_order": number,"threshold": number,"tier": number
                   }
@@ -541,6 +575,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"body_limits": {
+                  Row: {
+                    "areas": (string)[],"client_id": string,"note": string | null,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "areas"?: (string)[],"client_id": string,"note"?: string | null,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "areas"?: (string)[],"client_id"?: string,"note"?: string | null,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "body_limits_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "body_limits_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"body_measurements": {
                   Row: {
                     "checkin_id": string | null,"client_id": string,"created_at": string,"created_by": string | null,"id": string,"measured_on": string,"metric_key": string,"organization_id": string,"source": string,"source_note": string | null,"value": number
@@ -583,6 +643,20 @@ isOneToOne: false
                   }
                   Update: {
                     "barcode"?: string,"brand"?: string | null,"carbs_g"?: number | null,"fat_g"?: number | null,"fiber_g"?: number | null,"imported_at"?: string,"kcal"?: number,"name"?: string,"protein_g"?: number | null,"salt_g"?: number | null,"scans"?: number,"search_norm"?: never,"serving_label"?: string | null,"serving_size"?: number | null,"sold_de"?: boolean,"sold_tr"?: boolean,"sugar_g"?: number | null,"unit"?: Database["public"]['Enums']["food_unit"]
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"calendar_feeds": {
+                  Row: {
+                    "created_at": string,"last_used_at": string | null,"token_hash": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"last_used_at"?: string | null,"token_hash": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"last_used_at"?: string | null,"token_hash"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -1133,6 +1207,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_memories": {
+                  Row: {
+                    "body": string,"client_id": string,"created_at": string,"created_by": string | null,"id": string,"organization_id": string,"remind_on": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"client_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"organization_id": string,"remind_on"?: string | null
+                  }
+                  Update: {
+                    "body"?: string,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"organization_id"?: string,"remind_on"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_memories_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_memories_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_notes": {
                   Row: {
                     "author_id": string | null,"body": string,"client_id": string,"created_at": string,"id": string,"organization_id": string,"pinned": boolean,"updated_at": string,"visibility": string
@@ -1185,6 +1285,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"client_questions": {
+                  Row: {
+                    "answer": string | null,"answered_at": string | null,"answered_by": string | null,"body": string,"client_id": string,"created_at": string,"id": string,"organization_id": string,"status": string,"topic": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answer"?: string | null,"answered_at"?: string | null,"answered_by"?: string | null,"body": string,"client_id": string,"created_at"?: string,"id"?: string,"organization_id": string,"status"?: string,"topic"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "answer"?: string | null,"answered_at"?: string | null,"answered_by"?: string | null,"body"?: string,"client_id"?: string,"created_at"?: string,"id"?: string,"organization_id"?: string,"status"?: string,"topic"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_questions_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_questions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_reports": {
                   Row: {
                     "approved_at": string | null,"approved_by": string | null,"client_id": string,"coach_comment": string | null,"created_at": string,"created_by": string | null,"data": Json | null,"data_generated_at": string | null,"id": string,"intro": string | null,"organization_id": string,"period_from": string,"period_to": string,"read_at": string | null,"sections": (string)[],"sent_at": string | null,"status": string,"template_id": string | null,"title": string,"updated_at": string
@@ -1214,6 +1340,32 @@ isOneToOne: false
       columns: ["template_id"]
 isOneToOne: false
       referencedRelation: "report_templates"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"client_rewards": {
+                  Row: {
+                    "claimed_at": string | null,"client_id": string,"created_at": string,"id": string,"metric": string,"organization_id": string,"starts_on": string,"target": number,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "claimed_at"?: string | null,"client_id": string,"created_at"?: string,"id": string,"metric": string,"organization_id": string,"starts_on"?: string,"target": number,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "claimed_at"?: string | null,"client_id"?: string,"created_at"?: string,"id"?: string,"metric"?: string,"organization_id"?: string,"starts_on"?: string,"target"?: number,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_rewards_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_rewards_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
       referencedColumns: ["id"]
     }
                   ]
@@ -2343,6 +2495,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"craving_logs": {
+                  Row: {
+                    "after_intensity": number | null,"client_id": string,"id": string,"intensity": number,"kind": string,"logged_at": string,"organization_id": string,"outcome": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "after_intensity"?: number | null,"client_id": string,"id": string,"intensity": number,"kind": string,"logged_at"?: string,"organization_id": string,"outcome"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "after_intensity"?: number | null,"client_id"?: string,"id"?: string,"intensity"?: number,"kind"?: string,"logged_at"?: string,"organization_id"?: string,"outcome"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "craving_logs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "craving_logs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"custom_field_definitions": {
                   Row: {
                     "entity": string,"field_type": string,"id": string,"key": string,"label": string,"options": (string)[],"organization_id": string,"sort_order": number
@@ -2629,6 +2807,40 @@ isOneToOne: false
                   }
                   Update: {
                     "description"?: string,"enabled"?: boolean,"key"?: string,"rollout"?: NonNullable<Json>,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"feature_wish_votes": {
+                  Row: {
+                    "created_at": string,"user_id": string,"wish_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string,"wish_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string,"wish_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "feature_wish_votes_wish_id_fkey"
+      columns: ["wish_id"]
+isOneToOne: false
+      referencedRelation: "feature_wishes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"feature_wishes": {
+                  Row: {
+                    "admin_note": string | null,"audience": string,"body": string | null,"created_at": string,"id": string,"status": string,"title": string,"updated_at": string,"user_id": string | null,"votes": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "admin_note"?: string | null,"audience": string,"body"?: string | null,"created_at"?: string,"id": string,"status"?: string,"title": string,"updated_at"?: string,"user_id"?: string | null,"votes"?: number
+                  }
+                  Update: {
+                    "admin_note"?: string | null,"audience"?: string,"body"?: string | null,"created_at"?: string,"id"?: string,"status"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string | null,"votes"?: number
                   }
                   Relationships: [
                     
@@ -3233,6 +3445,66 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"league_members": {
+                  Row: {
+                    "client_id": string,"group_no": number,"joined_at": string,"nickname": string,"organization_id": string,"pool_org": string | null,"tier": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"group_no"?: number,"joined_at"?: string,"nickname": string,"organization_id": string,"pool_org"?: string | null,"tier"?: number,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "client_id"?: string,"group_no"?: number,"joined_at"?: string,"nickname"?: string,"organization_id"?: string,"pool_org"?: string | null,"tier"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "league_members_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "league_members_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "league_members_pool_org_fkey"
+      columns: ["pool_org"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"league_results": {
+                  Row: {
+                    "group_size": number,"outcome": string,"points": number,"rank": number,"tier": number,"user_id": string,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "group_size": number,"outcome": string,"points": number,"rank": number,"tier": number,"user_id": string,"week_start": string
+                  }
+                  Update: {
+                    "group_size"?: number,"outcome"?: string,"points"?: number,"rank"?: number,"tier"?: number,"user_id"?: string,"week_start"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"league_weeks": {
+                  Row: {
+                    "processed_at": string,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "processed_at"?: string,"week_start": string
+                  }
+                  Update: {
+                    "processed_at"?: string,"week_start"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"library_item_targets": {
                   Row: {
                     "available_from": string | null,"client_id": string | null,"course_enrollment_id": string | null,"group_id": string | null,"id": string,"item_id": string,"organization_id": string
@@ -3465,6 +3737,38 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "locations_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"machine_settings": {
+                  Row: {
+                    "client_id": string,"created_at": string,"exercise_id": string,"gym": string,"id": string,"organization_id": string,"settings": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"exercise_id": string,"gym"?: string,"id": string,"organization_id": string,"settings": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"exercise_id"?: string,"gym"?: string,"id"?: string,"organization_id"?: string,"settings"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "machine_settings_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "machine_settings_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "machine_settings_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
@@ -3743,20 +4047,46 @@ isOneToOne: false
                   ]
                 },"messaging_settings": {
                   Row: {
-                    "away_mode": string,"away_text": string | null,"business_hours": NonNullable<Json>,"reply_promise_hours": number | null,"organization_id": string,"updated_at": string,"welcome_enabled": boolean,"welcome_text": string | null
+                    "away_mode": string,"away_text": string | null,"business_hours": NonNullable<Json>,"organization_id": string,"reply_promise_hours": number | null,"updated_at": string,"welcome_enabled": boolean,"welcome_text": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "away_mode"?: string,"away_text"?: string | null,"business_hours"?: NonNullable<Json>,"reply_promise_hours"?: number | null,"organization_id": string,"updated_at"?: string,"welcome_enabled"?: boolean,"welcome_text"?: string | null
+                    "away_mode"?: string,"away_text"?: string | null,"business_hours"?: NonNullable<Json>,"organization_id": string,"reply_promise_hours"?: number | null,"updated_at"?: string,"welcome_enabled"?: boolean,"welcome_text"?: string | null
                   }
                   Update: {
-                    "away_mode"?: string,"away_text"?: string | null,"business_hours"?: NonNullable<Json>,"reply_promise_hours"?: number | null,"organization_id"?: string,"updated_at"?: string,"welcome_enabled"?: boolean,"welcome_text"?: string | null
+                    "away_mode"?: string,"away_text"?: string | null,"business_hours"?: NonNullable<Json>,"organization_id"?: string,"reply_promise_hours"?: number | null,"updated_at"?: string,"welcome_enabled"?: boolean,"welcome_text"?: string | null
                   }
                   Relationships: [
                     {
       foreignKeyName: "messaging_settings_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: true
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"move_snack_settings": {
+                  Row: {
+                    "client_id": string,"created_at": string,"enabled": boolean,"every_min": number,"from_hour": number,"organization_id": string,"to_hour": number,"updated_at": string,"weekdays_only": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"enabled"?: boolean,"every_min"?: number,"from_hour"?: number,"organization_id": string,"to_hour"?: number,"updated_at"?: string,"weekdays_only"?: boolean
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"enabled"?: boolean,"every_min"?: number,"from_hour"?: number,"organization_id"?: string,"to_hour"?: number,"updated_at"?: string,"weekdays_only"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "move_snack_settings_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "move_snack_settings_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
       referencedRelation: "organizations"
       referencedColumns: ["id"]
     }
@@ -4223,6 +4553,60 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"pantry_items": {
+                  Row: {
+                    "best_before": string | null,"client_id": string,"created_at": string,"id": string,"name": string,"organization_id": string,"quantity": number | null,"unit": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "best_before"?: string | null,"client_id": string,"created_at"?: string,"id": string,"name": string,"organization_id": string,"quantity"?: number | null,"unit"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "best_before"?: string | null,"client_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"organization_id"?: string,"quantity"?: number | null,"unit"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pantry_items_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pantry_items_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"partner_invites": {
+                  Row: {
+                    "code": string,"created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"partner_payouts": {
+                  Row: {
+                    "amount_cents": number,"created_by": string | null,"id": string,"month": string,"note": string | null,"paid_at": string,"partner_user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_cents": number,"created_by"?: string | null,"id"?: string,"month": string,"note"?: string | null,"paid_at"?: string,"partner_user_id": string
+                  }
+                  Update: {
+                    "amount_cents"?: number,"created_by"?: string | null,"id"?: string,"month"?: string,"note"?: string | null,"paid_at"?: string,"partner_user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"payment_accounts": {
                   Row: {
                     "charges_enabled": boolean,"created_at": string,"details_submitted": boolean,"livemode": boolean,"organization_id": string,"payouts_enabled": boolean,"stripe_account_id": string,"updated_at": string
@@ -4423,6 +4807,78 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"posture_checks": {
+                  Row: {
+                    "client_id": string,"created_at": string,"head_forward": number | null,"head_shift": number | null,"hip_tilt": number | null,"id": string,"organization_id": string,"score": number,"shoulder_forward": number | null,"shoulder_tilt": number | null,"view": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"head_forward"?: number | null,"head_shift"?: number | null,"hip_tilt"?: number | null,"id": string,"organization_id": string,"score": number,"shoulder_forward"?: number | null,"shoulder_tilt"?: number | null,"view": string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"head_forward"?: number | null,"head_shift"?: number | null,"hip_tilt"?: number | null,"id"?: string,"organization_id"?: string,"score"?: number,"shoulder_forward"?: number | null,"shoulder_tilt"?: number | null,"view"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "posture_checks_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "posture_checks_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"pregnancy_profiles": {
+                  Row: {
+                    "client_id": string,"created_at": string,"due_date": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"due_date": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"due_date"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pregnancy_profiles_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pregnancy_profiles_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"privacy_deadline_notices": {
+                  Row: {
+                    "created_at": string,"request_id": string,"stage": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"request_id": string,"stage": string
+                  }
+                  Update: {
+                    "created_at"?: string,"request_id"?: string,"stage"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "privacy_deadline_notices_request_id_fkey"
+      columns: ["request_id"]
+isOneToOne: false
+      referencedRelation: "privacy_requests"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"privacy_requests": {
                   Row: {
                     "completed_at": string | null,"created_at": string,"id": string,"kind": string,"note": string | null,"organization_id": string | null,"status": string,"user_id": string
@@ -4594,15 +5050,15 @@ isOneToOne: false
     }
                   ]
                 },"promo_codes": {
-                  Row: {"partner_user_id": string | null,"commission_pct": number | null,
-                    "active": boolean,"amount_off_cents": number | null,"audience": string,"campaign": string,"code": string,"created_at": string,"created_by": string | null,"currency": string,"deactivated_at": string | null,"duration": string,"duration_months": number | null,"expires_at": string | null,"first_time_only": boolean,"id": string,"livemode": boolean,"max_redemptions": number | null,"percent_off": number | null,"stripe_coupon_id": string,"stripe_promotion_code_id": string,"updated_at": string
+                  Row: {
+                    "active": boolean,"amount_off_cents": number | null,"audience": string,"campaign": string,"code": string,"commission_pct": number | null,"created_at": string,"created_by": string | null,"currency": string,"deactivated_at": string | null,"duration": string,"duration_months": number | null,"expires_at": string | null,"first_time_only": boolean,"id": string,"livemode": boolean,"max_redemptions": number | null,"partner_user_id": string | null,"percent_off": number | null,"stripe_coupon_id": string,"stripe_promotion_code_id": string,"updated_at": string
                   }
                   ComputedFields: never
-                  Insert: {"partner_user_id"?: string | null,"commission_pct"?: number | null,
-                    "active"?: boolean,"amount_off_cents"?: number | null,"audience": string,"campaign": string,"code": string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"deactivated_at"?: string | null,"duration": string,"duration_months"?: number | null,"expires_at"?: string | null,"first_time_only"?: boolean,"id"?: string,"livemode": boolean,"max_redemptions"?: number | null,"percent_off"?: number | null,"stripe_coupon_id": string,"stripe_promotion_code_id": string,"updated_at"?: string
+                  Insert: {
+                    "active"?: boolean,"amount_off_cents"?: number | null,"audience": string,"campaign": string,"code": string,"commission_pct"?: number | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"deactivated_at"?: string | null,"duration": string,"duration_months"?: number | null,"expires_at"?: string | null,"first_time_only"?: boolean,"id"?: string,"livemode": boolean,"max_redemptions"?: number | null,"partner_user_id"?: string | null,"percent_off"?: number | null,"stripe_coupon_id": string,"stripe_promotion_code_id": string,"updated_at"?: string
                   }
-                  Update: {"partner_user_id"?: string | null,"commission_pct"?: number | null,
-                    "active"?: boolean,"amount_off_cents"?: number | null,"audience"?: string,"campaign"?: string,"code"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"deactivated_at"?: string | null,"duration"?: string,"duration_months"?: number | null,"expires_at"?: string | null,"first_time_only"?: boolean,"id"?: string,"livemode"?: boolean,"max_redemptions"?: number | null,"percent_off"?: number | null,"stripe_coupon_id"?: string,"stripe_promotion_code_id"?: string,"updated_at"?: string
+                  Update: {
+                    "active"?: boolean,"amount_off_cents"?: number | null,"audience"?: string,"campaign"?: string,"code"?: string,"commission_pct"?: number | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"deactivated_at"?: string | null,"duration"?: string,"duration_months"?: number | null,"expires_at"?: string | null,"first_time_only"?: boolean,"id"?: string,"livemode"?: boolean,"max_redemptions"?: number | null,"partner_user_id"?: string | null,"percent_off"?: number | null,"stripe_coupon_id"?: string,"stripe_promotion_code_id"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -4985,6 +5441,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"self_experiments": {
+                  Row: {
+                    "change_text": string | null,"client_id": string,"created_at": string,"days": number,"id": string,"metric": string,"organization_id": string,"start_date": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "change_text"?: string | null,"client_id": string,"created_at"?: string,"days": number,"id": string,"metric": string,"organization_id": string,"start_date": string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "change_text"?: string | null,"client_id"?: string,"created_at"?: string,"days"?: number,"id"?: string,"metric"?: string,"organization_id"?: string,"start_date"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "self_experiments_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "self_experiments_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"signup_attribution": {
                   Row: {
                     "created_at": string,"source": string | null,"user_id": string,"utm_campaign": string | null,"utm_medium": string | null,"utm_source": string | null
@@ -4998,6 +5480,64 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"soreness_logs": {
+                  Row: {
+                    "client_id": string,"levels": NonNullable<Json>,"log_date": string,"organization_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"levels"?: NonNullable<Json>,"log_date": string,"organization_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"levels"?: NonNullable<Json>,"log_date"?: string,"organization_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "soreness_logs_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "soreness_logs_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"strength_targets": {
+                  Row: {
+                    "client_id": string,"created_at": string,"exercise_id": string,"organization_id": string,"target_kg": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"exercise_id": string,"organization_id": string,"target_kg": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"exercise_id"?: string,"organization_id"?: string,"target_kg"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "strength_targets_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "strength_targets_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "strength_targets_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"stripe_customers": {
                   Row: {
@@ -5345,146 +5885,30 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"system_incidents": {
-                  Row: {
-                    "check_key": string,"detail": Json,"id": string,"is_public": boolean,"last_seen_at": string,"resolved_at": string | null,"severity": string,"started_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "check_key": string,"detail"?: Json,"id"?: string,"is_public"?: boolean,"last_seen_at"?: string,"resolved_at"?: string | null,"severity": string,"started_at"?: string
-                  }
-                  Update: {
-                    "check_key"?: string,"detail"?: Json,"id"?: string,"is_public"?: boolean,"last_seen_at"?: string,"resolved_at"?: string | null,"severity"?: string,"started_at"?: string
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"privacy_deadline_notices": {
-                  Row: {
-                    "created_at": string,"request_id": string,"stage": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "created_at"?: string,"request_id": string,"stage": string
-                  }
-                  Update: {
-                    "created_at"?: string,"request_id"?: string,"stage"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "privacy_deadline_notices_request_id_fkey"
-      columns: ["request_id"]
-isOneToOne: false
-      referencedRelation: "privacy_requests"
-      referencedColumns: ["id"]
-    }
-                  ]
                 },"system_banners": {
                   Row: {
-                    "audiences": string[],"created_at": string,"created_by": string | null,"ends_at": string | null,"id": string,"message": string,"plans": string[],"starts_at": string,"tone": string
+                    "audiences": (string)[],"created_at": string,"created_by": string | null,"ends_at": string | null,"id": string,"message": string,"plans": (string)[],"starts_at": string,"tone": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "audiences": string[],"created_at"?: string,"created_by"?: string | null,"ends_at"?: string | null,"id"?: string,"message": string,"plans"?: string[],"starts_at"?: string,"tone"?: string
+                    "audiences": (string)[],"created_at"?: string,"created_by"?: string | null,"ends_at"?: string | null,"id"?: string,"message": string,"plans"?: (string)[],"starts_at"?: string,"tone"?: string
                   }
                   Update: {
-                    "audiences"?: string[],"created_at"?: string,"created_by"?: string | null,"ends_at"?: string | null,"id"?: string,"message"?: string,"plans"?: string[],"starts_at"?: string,"tone"?: string
+                    "audiences"?: (string)[],"created_at"?: string,"created_by"?: string | null,"ends_at"?: string | null,"id"?: string,"message"?: string,"plans"?: (string)[],"starts_at"?: string,"tone"?: string
                   }
                   Relationships: [
                     
                   ]
-                },"feature_wishes": {
+                },"system_incidents": {
                   Row: {
-                    "admin_note": string | null,"audience": string,"body": string | null,"created_at": string,"id": string,"status": string,"title": string,"updated_at": string,"user_id": string | null,"votes": number
+                    "check_key": string,"detail": NonNullable<Json>,"id": string,"is_public": boolean,"last_seen_at": string,"resolved_at": string | null,"severity": string,"started_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "admin_note"?: string | null,"audience": string,"body"?: string | null,"created_at"?: string,"id": string,"status"?: string,"title": string,"updated_at"?: string,"user_id"?: string | null,"votes"?: number
+                    "check_key": string,"detail"?: NonNullable<Json>,"id"?: string,"is_public"?: boolean,"last_seen_at"?: string,"resolved_at"?: string | null,"severity": string,"started_at"?: string
                   }
                   Update: {
-                    "admin_note"?: string | null,"audience"?: string,"body"?: string | null,"created_at"?: string,"id"?: string,"status"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string | null,"votes"?: number
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"feature_wish_votes": {
-                  Row: {
-                    "created_at": string,"user_id": string,"wish_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "created_at"?: string,"user_id": string,"wish_id": string
-                  }
-                  Update: {
-                    "created_at"?: string,"user_id"?: string,"wish_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "feature_wish_votes_wish_id_fkey"
-      columns: ["wish_id"]
-isOneToOne: false
-      referencedRelation: "feature_wishes"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"winback_mails": {
-                  Row: {
-                    "created_at": string,"id": string,"organization_id": string,"promo_code_id": string | null,"sent_by": string | null
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "created_at"?: string,"id"?: string,"organization_id": string,"promo_code_id"?: string | null,"sent_by"?: string | null
-                  }
-                  Update: {
-                    "created_at"?: string,"id"?: string,"organization_id"?: string,"promo_code_id"?: string | null,"sent_by"?: string | null
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "winback_mails_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"partner_payouts": {
-                  Row: {
-                    "amount_cents": number,"created_by": string | null,"id": string,"month": string,"note": string | null,"paid_at": string,"partner_user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "amount_cents": number,"created_by"?: string | null,"id"?: string,"month": string,"note"?: string | null,"paid_at"?: string,"partner_user_id": string
-                  }
-                  Update: {
-                    "amount_cents"?: number,"created_by"?: string | null,"id"?: string,"month"?: string,"note"?: string | null,"paid_at"?: string,"partner_user_id"?: string
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"ab_experiments": {
-                  Row: {
-                    "active": boolean,"created_at": string,"ended_at": string | null,"key": string,"name": string,"started_at": string | null,"variant_b": Json
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "active"?: boolean,"created_at"?: string,"ended_at"?: string | null,"key": string,"name": string,"started_at"?: string | null,"variant_b": Json
-                  }
-                  Update: {
-                    "active"?: boolean,"created_at"?: string,"ended_at"?: string | null,"key"?: string,"name"?: string,"started_at"?: string | null,"variant_b"?: Json
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"ab_stats": {
-                  Row: {
-                    "clicks": number,"day": string,"experiment_key": string,"variant": string,"views": number
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "clicks"?: number,"day": string,"experiment_key": string,"variant": string,"views"?: number
-                  }
-                  Update: {
-                    "clicks"?: number,"day"?: string,"experiment_key"?: string,"variant"?: string,"views"?: number
+                    "check_key"?: string,"detail"?: NonNullable<Json>,"id"?: string,"is_public"?: boolean,"last_seen_at"?: string,"resolved_at"?: string | null,"severity"?: string,"started_at"?: string
                   }
                   Relationships: [
                     
@@ -5528,400 +5952,6 @@ isOneToOne: false
       referencedRelation: "organizations"
       referencedColumns: ["id"]
     }
-                  ]
-                },"body_limits": {
-                  Row: {
-                    "areas": string[],"client_id": string,"note": string | null,"organization_id": string,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "areas"?: string[],"client_id": string,"note"?: string | null,"organization_id": string,"updated_at"?: string
-                  }
-                  Update: {
-                    "areas"?: string[],"client_id"?: string,"note"?: string | null,"organization_id"?: string,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "body_limits_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "body_limits_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"soreness_logs": {
-                  Row: {
-                    "client_id": string,"levels": NonNullable<Json>,"log_date": string,"organization_id": string,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "client_id": string,"levels"?: NonNullable<Json>,"log_date": string,"organization_id": string,"updated_at"?: string
-                  }
-                  Update: {
-                    "client_id"?: string,"levels"?: NonNullable<Json>,"log_date"?: string,"organization_id"?: string,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "soreness_logs_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "soreness_logs_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"strength_targets": {
-                  Row: {
-                    "client_id": string,"created_at": string,"exercise_id": string,"organization_id": string,"target_kg": number,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "client_id": string,"created_at"?: string,"exercise_id": string,"organization_id": string,"target_kg": number,"updated_at"?: string
-                  }
-                  Update: {
-                    "client_id"?: string,"created_at"?: string,"exercise_id"?: string,"organization_id"?: string,"target_kg"?: number,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "strength_targets_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "strength_targets_exercise_id_fkey"
-      columns: ["exercise_id"]
-isOneToOne: false
-      referencedRelation: "exercises"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "strength_targets_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"craving_logs": {
-                  Row: {
-                    "after_intensity": number | null,"client_id": string,"id": string,"intensity": number,"kind": string,"logged_at": string,"organization_id": string,"outcome": string | null,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "after_intensity"?: number | null,"client_id": string,"id": string,"intensity": number,"kind": string,"logged_at"?: string,"organization_id": string,"outcome"?: string | null,"updated_at"?: string
-                  }
-                  Update: {
-                    "after_intensity"?: number | null,"client_id"?: string,"id"?: string,"intensity"?: number,"kind"?: string,"logged_at"?: string,"organization_id"?: string,"outcome"?: string | null,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "craving_logs_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "craving_logs_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"pantry_items": {
-                  Row: {
-                    "best_before": string | null,"client_id": string,"created_at": string,"id": string,"name": string,"organization_id": string,"quantity": number | null,"unit": string | null,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "best_before"?: string | null,"client_id": string,"created_at"?: string,"id": string,"name": string,"organization_id": string,"quantity"?: number | null,"unit"?: string | null,"updated_at"?: string
-                  }
-                  Update: {
-                    "best_before"?: string | null,"client_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"organization_id"?: string,"quantity"?: number | null,"unit"?: string | null,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "pantry_items_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "pantry_items_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"move_snack_settings": {
-                  Row: {
-                    "client_id": string,"created_at": string,"enabled": boolean,"every_min": number,"from_hour": number,"organization_id": string,"to_hour": number,"updated_at": string,"weekdays_only": boolean
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "client_id": string,"created_at"?: string,"enabled"?: boolean,"every_min"?: number,"from_hour"?: number,"organization_id": string,"to_hour"?: number,"updated_at"?: string,"weekdays_only"?: boolean
-                  }
-                  Update: {
-                    "client_id"?: string,"created_at"?: string,"enabled"?: boolean,"every_min"?: number,"from_hour"?: number,"organization_id"?: string,"to_hour"?: number,"updated_at"?: string,"weekdays_only"?: boolean
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "move_snack_settings_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "move_snack_settings_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"self_experiments": {
-                  Row: {
-                    "change_text": string | null,"client_id": string,"created_at": string,"days": number,"id": string,"metric": string,"organization_id": string,"start_date": string,"title": string,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "change_text"?: string | null,"client_id": string,"created_at"?: string,"days": number,"id": string,"metric": string,"organization_id": string,"start_date": string,"title": string,"updated_at"?: string
-                  }
-                  Update: {
-                    "change_text"?: string | null,"client_id"?: string,"created_at"?: string,"days"?: number,"id"?: string,"metric"?: string,"organization_id"?: string,"start_date"?: string,"title"?: string,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "self_experiments_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "self_experiments_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"posture_checks": {
-                  Row: {
-                    "client_id": string,"created_at": string,"head_forward": number | null,"head_shift": number | null,"hip_tilt": number | null,"id": string,"organization_id": string,"score": number,"shoulder_forward": number | null,"shoulder_tilt": number | null,"view": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "client_id": string,"created_at"?: string,"head_forward"?: number | null,"head_shift"?: number | null,"hip_tilt"?: number | null,"id": string,"organization_id": string,"score": number,"shoulder_forward"?: number | null,"shoulder_tilt"?: number | null,"view": string
-                  }
-                  Update: {
-                    "client_id"?: string,"created_at"?: string,"head_forward"?: number | null,"head_shift"?: number | null,"hip_tilt"?: number | null,"id"?: string,"organization_id"?: string,"score"?: number,"shoulder_forward"?: number | null,"shoulder_tilt"?: number | null,"view"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "posture_checks_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "posture_checks_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"pregnancy_profiles": {
-                  Row: {
-                    "client_id": string,"created_at": string,"due_date": string,"organization_id": string,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "client_id": string,"created_at"?: string,"due_date": string,"organization_id": string,"updated_at"?: string
-                  }
-                  Update: {
-                    "client_id"?: string,"created_at"?: string,"due_date"?: string,"organization_id"?: string,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "pregnancy_profiles_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "pregnancy_profiles_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"partner_invites": {
-                  Row: {
-                    "code": string,"created_at": string,"user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "code": string,"created_at"?: string,"user_id": string
-                  }
-                  Update: {
-                    "code"?: string,"created_at"?: string,"user_id"?: string
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"training_partners": {
-                  Row: {
-                    "created_at": string,"user_a": string,"user_b": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "created_at"?: string,"user_a": string,"user_b": string
-                  }
-                  Update: {
-                    "created_at"?: string,"user_a"?: string,"user_b"?: string
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"league_members": {
-                  Row: {
-                    "client_id": string,"group_no": number,"joined_at": string,"nickname": string,"organization_id": string,"pool_org": string | null,"tier": number,"updated_at": string,"user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "client_id": string,"group_no"?: number,"joined_at"?: string,"nickname": string,"organization_id": string,"pool_org"?: string | null,"tier"?: number,"updated_at"?: string,"user_id": string
-                  }
-                  Update: {
-                    "client_id"?: string,"group_no"?: number,"joined_at"?: string,"nickname"?: string,"organization_id"?: string,"pool_org"?: string | null,"tier"?: number,"updated_at"?: string,"user_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "league_members_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "league_members_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "league_members_pool_org_fkey"
-      columns: ["pool_org"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"league_results": {
-                  Row: {
-                    "group_size": number,"outcome": string,"points": number,"rank": number,"tier": number,"user_id": string,"week_start": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "group_size": number,"outcome": string,"points": number,"rank": number,"tier": number,"user_id": string,"week_start": string
-                  }
-                  Update: {
-                    "group_size"?: number,"outcome"?: string,"points"?: number,"rank"?: number,"tier"?: number,"user_id"?: string,"week_start"?: string
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"league_weeks": {
-                  Row: {
-                    "processed_at": string,"week_start": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "processed_at"?: string,"week_start": string
-                  }
-                  Update: {
-                    "processed_at"?: string,"week_start"?: string
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"client_questions": {
-                  Row: {
-                    "answer": string | null,"answered_at": string | null,"answered_by": string | null,"body": string,"client_id": string,"created_at": string,"id": string,"organization_id": string,"status": string,"topic": string,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "answer"?: string | null,"answered_at"?: string | null,"answered_by"?: string | null,"body": string,"client_id": string,"created_at"?: string,"id"?: string,"organization_id": string,"status"?: string,"topic"?: string,"updated_at"?: string
-                  }
-                  Update: {
-                    "answer"?: string | null,"answered_at"?: string | null,"answered_by"?: string | null,"body"?: string,"client_id"?: string,"created_at"?: string,"id"?: string,"organization_id"?: string,"status"?: string,"topic"?: string,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "client_questions_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "client_questions_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"client_memories": {
-                  Row: {
-                    "body": string,"client_id": string,"created_at": string,"created_by": string | null,"id": string,"organization_id": string,"remind_on": string | null
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "body": string,"client_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"organization_id": string,"remind_on"?: string | null
-                  }
-                  Update: {
-                    "body"?: string,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"organization_id"?: string,"remind_on"?: string | null
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "client_memories_client_id_fkey"
-      columns: ["client_id"]
-isOneToOne: false
-      referencedRelation: "clients"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "client_memories_organization_id_fkey"
-      columns: ["organization_id"]
-isOneToOne: false
-      referencedRelation: "organizations"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"calendar_feeds": {
-                  Row: {
-                    "created_at": string,"last_used_at": string | null,"token_hash": string,"user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "created_at"?: string,"last_used_at"?: string | null,"token_hash": string,"user_id": string
-                  }
-                  Update: {
-                    "created_at"?: string,"last_used_at"?: string | null,"token_hash"?: string,"user_id"?: string
-                  }
-                  Relationships: [
-                    
                   ]
                 },"time_capsules": {
                   Row: {
@@ -5992,6 +6022,20 @@ isOneToOne: false
       referencedRelation: "workout_programs"
       referencedColumns: ["id"]
     }
+                  ]
+                },"training_partners": {
+                  Row: {
+                    "created_at": string,"user_a": string,"user_b": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_a": string,"user_b": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_a"?: string,"user_b"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"trial_reminders": {
                   Row: {
@@ -6158,6 +6202,32 @@ isOneToOne: false
       columns: ["organization_id"]
 isOneToOne: false
       referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"winback_mails": {
+                  Row: {
+                    "created_at": string,"id": string,"organization_id": string,"promo_code_id": string | null,"sent_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"organization_id": string,"promo_code_id"?: string | null,"sent_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"organization_id"?: string,"promo_code_id"?: string | null,"sent_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "winback_mails_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "winback_mails_promo_code_id_fkey"
+      columns: ["promo_code_id"]
+isOneToOne: false
+      referencedRelation: "promo_codes"
       referencedColumns: ["id"]
     }
                   ]
@@ -6397,7 +6467,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "accept_contract":
+            "ab_track":
+{ Args: { "p_event": string,"p_key": string,"p_variant": string }; Returns: undefined
+                           },
+"accept_contract":
 { Args: { "p_contract": string,"p_sha256": string }; Returns: undefined
                            },
 "accept_invitation":
@@ -6411,10 +6484,16 @@ isOneToOne: false
 "activate_my_substitutions":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
+"active_ab_experiment":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "add_conversation_members":
 { Args: { "p_client_ids": (string)[],"p_conv": string,"p_staff_ids": (string)[] }; Returns: undefined
                            },
 "admin_action_list":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_coach_health":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "admin_create_promo_code":
@@ -6425,6 +6504,9 @@ isOneToOne: false
                            },
 "admin_extend_trial":
 { Args: { "p_days": number,"p_org": string,"p_reason": string }; Returns: undefined
+                           },
+"admin_feature_paths":
+{ Args: { "p_days"?: number,"p_kind"?: string }; Returns: Json
                            },
 "admin_feature_usage":
 { Args: { "p_days"?: number }; Returns: Json
@@ -6456,6 +6538,12 @@ isOneToOne: false
 "admin_org_costs":
 { Args: { "p_days"?: number }; Returns: Json
                            },
+"admin_org_view":
+{ Args: { "p_org": string }; Returns: Json
+                           },
+"admin_partner_overview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "admin_platform_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -6465,6 +6553,12 @@ isOneToOne: false
 "admin_queue_reminder":
 { Args: { "p_bodies": Json,"p_kind": string,"p_org": string,"p_subject_key": string }; Returns: undefined
                            },
+"admin_queue_winback":
+{ Args: { "p_bodies": Json,"p_org": string,"p_promo"?: string }; Returns: undefined
+                           },
+"admin_record_partner_payout":
+{ Args: { "p_month": string,"p_partner": string }; Returns: number
+                           },
 "admin_referral_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -6473,6 +6567,9 @@ isOneToOne: false
                            },
 "admin_review_listing":
 { Args: { "p_approve": boolean,"p_note": string,"p_org": string }; Returns: undefined
+                           },
+"admin_set_code_partner":
+{ Args: { "p_code": string,"p_email": string,"p_pct": number }; Returns: undefined
                            },
 "admin_set_organization_status":
 { Args: { "p_org": string,"p_reason": string,"p_status": Database["public"]['Enums']["org_status"] }; Returns: undefined
@@ -6486,62 +6583,17 @@ isOneToOne: false
 "admin_system_status":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
-"admin_weekly_snapshot":
-{ Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"admin_coach_health":
-{ Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"admin_feature_paths":
-{ Args: { "p_days"?: number; "p_kind"?: string | null }; Returns: Json
-                           },
 "admin_tax_export":
 { Args: { "p_period": string }; Returns: Json
                            },
-"claim_privacy_deadline_notices":
+"admin_weekly_snapshot":
 { Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"public_status_history":
-{ Args: { "p_days"?: number }; Returns: Json
-                           },
-"system_watch_metrics":
-{ Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"admin_org_view":
-{ Args: { "p_org": string }; Returns: Json
-                           },
-"my_banners":
-{ Args: { "p_org": string }; Returns: Json
-                           },
-"toggle_wish_vote":
-{ Args: { "p_wish": string }; Returns: Json
                            },
 "admin_winback_list":
 { Args: { "p_days"?: number }; Returns: Json
                            },
-"admin_queue_winback":
-{ Args: { "p_org": string; "p_bodies": Json; "p_promo"?: string | null }; Returns: undefined
-                           },
 "affiliate_overview":
 { Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"admin_partner_overview":
-{ Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"admin_set_code_partner":
-{ Args: { "p_code": string; "p_email": string | null; "p_pct": number | null }; Returns: undefined
-                           },
-"admin_record_partner_payout":
-{ Args: { "p_partner": string; "p_month": string }; Returns: number
-                           },
-"active_ab_experiment":
-{ Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"ab_track":
-{ Args: { "p_key": string; "p_variant": string; "p_event": string }; Returns: undefined
-                           },
-"is_affiliate":
-{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "agree_coach_request":
 { Args: { "p_request": string }; Returns: string
@@ -6600,6 +6652,15 @@ isOneToOne: false
 "broadcast_recipient_count":
 { Args: { "p_audience": string,"p_group": string,"p_org": string }; Returns: number
                            },
+"calendar_feed_create":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"calendar_feed_delete":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"calendar_feed_events":
+{ Args: { "p_token": string }; Returns: Json
+                           },
 "cancel_broadcast":
 { Args: { "p_id": string }; Returns: undefined
                            },
@@ -6643,6 +6704,9 @@ isOneToOne: false
 { Args: { "p_limit"?: number }; Returns: {
               "attempts": number,"body": string,"email": string,"id": string,"locale": string,"subject_key": string,"subject_params": Json
             }[]
+                           },
+"claim_privacy_deadline_notices":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "claim_push_outbox":
 { Args: { "p_limit"?: number }; Returns: {
@@ -6714,42 +6778,6 @@ isOneToOne: false
                            },
 "coach_dashboard_stats":
 { Args: { "p_org": string }; Returns: Json
-                           },
-"league_board":
-{ Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"league_join":
-{ Args: { p_org: string; p_nickname: string }; Returns: undefined
-                           },
-"league_leave":
-{ Args: Record<PropertyKey, never>; Returns: undefined
-                           },
-"partner_accept":
-{ Args: { p_code: string }; Returns: string
-                           },
-"partner_cheer":
-{ Args: { p_partner: string }; Returns: boolean
-                           },
-"partner_my_code":
-{ Args: { p_new?: boolean }; Returns: string
-                           },
-"partner_overview":
-{ Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"process_leagues":
-{ Args: Record<PropertyKey, never>; Returns: number
-                           },
-"reply_promise":
-{ Args: { p_org: string }; Returns: number
-                           },
-"calendar_feed_create":
-{ Args: Record<PropertyKey, never>; Returns: string
-                           },
-"calendar_feed_delete":
-{ Args: Record<PropertyKey, never>; Returns: undefined
-                           },
-"calendar_feed_events":
-{ Args: { p_token: string }; Returns: Json
                            },
 "coach_finder_list":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -6916,6 +6944,9 @@ isOneToOne: false
 "import_personal_data":
 { Args: { "p_categories": (string)[],"p_request": string }; Returns: Json
                            },
+"is_affiliate":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "is_slug_available":
 { Args: { "p_slug": string }; Returns: boolean
                            },
@@ -6932,6 +6963,15 @@ isOneToOne: false
                            },
 "lead_stats":
 { Args: { "p_org": string,"p_since": string }; Returns: Json
+                           },
+"league_board":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"league_join":
+{ Args: { "p_nickname": string,"p_org": string }; Returns: undefined
+                           },
+"league_leave":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "link_coach_request":
 { Args: { "p_code": string,"p_request": string }; Returns: string
@@ -6968,6 +7008,9 @@ isOneToOne: false
                            },
 "my_ai_plan_draft_offered":
 { Args: { "p_org": string }; Returns: boolean
+                           },
+"my_banners":
+{ Args: { "p_org": string }; Returns: Json
                            },
 "my_chat_reply_consent_offer":
 { Args: { "p_org": string }; Returns: Json
@@ -7042,6 +7085,18 @@ isOneToOne: false
 "org_report":
 { Args: { "p_from": string,"p_org": string,"p_to": string }; Returns: Json
                            },
+"partner_accept":
+{ Args: { "p_code": string }; Returns: string
+                           },
+"partner_cheer":
+{ Args: { "p_partner": string }; Returns: boolean
+                           },
+"partner_my_code":
+{ Args: { "p_new"?: boolean }; Returns: string
+                           },
+"partner_overview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "passkey_login_enabled":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -7074,6 +7129,9 @@ isOneToOne: false
                            },
 "process_due_broadcasts":
 { Args: { "p_limit"?: number }; Returns: number
+                           },
+"process_leagues":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "process_substitutions":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -7111,6 +7169,9 @@ isOneToOne: false
                            },
 "public_results_seal":
 { Args: { "p_slug": string }; Returns: Json
+                           },
+"public_status_history":
+{ Args: { "p_days"?: number }; Returns: Json
                            },
 "publish_nutrition_version":
 { Args: { "p_effective_from"?: string,"p_note"?: string,"p_version": string }; Returns: undefined
@@ -7175,6 +7236,9 @@ isOneToOne: false
                            },
 "reply_coach_review":
 { Args: { "p_reply": string,"p_review": string }; Returns: undefined
+                           },
+"reply_promise":
+{ Args: { "p_org": string }; Returns: number
                            },
 "reply_support_ticket":
 { Args: { "p_body": string,"p_message"?: string,"p_ticket": string }; Returns: boolean
@@ -7323,6 +7387,12 @@ isOneToOne: false
                            },
 "system_notice":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"system_watch_metrics":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"toggle_wish_vote":
+{ Args: { "p_wish": string }; Returns: Json
                            },
 "update_conversation":
 { Args: { "p_archived": boolean,"p_conv": string,"p_read_receipts": boolean,"p_title": string }; Returns: undefined

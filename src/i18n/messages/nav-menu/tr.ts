@@ -84,6 +84,7 @@ export const trNavMenu: Messages["navMenu"] = {
     activities: "Adımları ve bisiklet ya da yüzme gibi günlük aktiviteleri gir.",
     everyday: "Uyku koçu, strese karşı nefes egzersizleri, uzun oturma günleri için hareket atıştırmalıkları, kendi deneylerin ve büyük görünüm.",
     pregnancy: "Hamilelik haftana uygun antrenman ve beslenme, uyarı işaretleriyle. Bilgileri yalnızca sen görürsün.",
+    rewards: "Kendi belirlediğin ödüller ve ilerleme çubuğu, örneğin 20 antrenmandan sonra yeni ayakkabı.",
     league: "Takma adlarla haftalık lig: puan topla, yüksel, Elmas'a ulaş.",
     trainingPartner: "Arkadaşlarınla birlikte antrenman yap ve birbirinizin setlerini canlı gör.",
     trainingCompass: "Kas dengesi, kas ağrısı haritası, en iyi antrenman saatin, şikâyetler için rehabilitasyon modu, mobilite rutinleri ve yarış hesaplayıcı.",

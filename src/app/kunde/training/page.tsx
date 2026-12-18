@@ -248,6 +248,8 @@ export default async function ClientTrainingPage() {
         <ButtonLink href="/kunde/training/timer" variant="secondary">{t("trainingTools.timer.open")}</ButtonLink>
         <ButtonLink href="/kunde/training/formcheck" variant="secondary">{t("formCheck.trainingLink")}</ButtonLink>
         <ButtonLink href="/kunde/laufen" variant="secondary">{t("running.trainingLink")}</ButtonLink>
+        <ButtonLink href="/kunde/training/karte" variant="secondary">{t("gymTools.card.open")}</ButtonLink>
+        <ButtonLink href="/kunde/training/geraete" variant="secondary">{t("gymTools.machines.title")}</ButtonLink>
       </div>
 
       <Card data-testid="own-circuits">

@@ -9,6 +9,7 @@ import { seedCompass } from "../help/compass-demo.mjs";
 import { seedEveryday } from "../help/everyday-demo.mjs";
 import { seedEverydayMore } from "../help/everyday-more-demo.mjs";
 import { seedTogether } from "../help/together-demo.mjs";
+import { seedGymTools } from "../help/gym-tools-demo.mjs";
 import { prepareSelfWishes } from "../help/admin-growth-demo.mjs";
 import { seedNutriTools } from "../help/nutri-tools-demo.mjs";
 import { seedHabitPlans } from "../help/habit-plans-demo.mjs";
@@ -548,6 +549,15 @@ async function prepareExerciseVideo() {
     await sb.from("exercise_alternatives").insert({ exercise_id: squat, alternative_id: await libId(sb, alt), organization_id: org.id });
   }
   return `/app/training/uebungen/${squat}`;
+}
+
+/** Geräte-Gedächtnis und Belohnungen anlegen, dann laufendes Training starten (nur lokal). */
+async function startGymTools(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = svc();
+  const me = await selfClient(sb, cfg.self.email);
+  await seedGymTools(sb, { org: me.organization_id, clientId: me.id, locale });
+  return prepareSelfWorkout(locale);
 }
 
 /** Laufendes Training des Selbst-Trackers (Kniebeuge + Bankdrücken) für den Werkzeug-Clip. */
@@ -1258,6 +1268,16 @@ export const CLIPS = [
     { scrollTo: '[data-testid="wishes-open"]', ms: 1400 }, { wait: 600 },
     { tap: true, target: '[data-testid="wishes-open"] li:nth-child(2) button[aria-pressed]' }, { wait: 1600 },
     { scrollTo: '[data-testid="wishes-done"]', ms: 1400 }, { wait: 2600 },
+  ] },
+  { id: "self-gymTools", feature: "gymTools", as: "self", device: "mobile", start: startGymTools, steps: [
+    { wait: 900 },
+    { tap: true, target: '[data-testid="exercise-0"] [data-testid="warmup-open"]' }, { wait: 2200 },
+    { tap: true, target: 'dialog[open] [data-testid="warmup-apply"]' }, { wait: 1400 },
+    { scrollTo: '[data-testid="exercise-0"] [data-testid="machine-settings"]', ms: 1200 }, { wait: 1800 },
+    { go: "/kunde/belohnungen" }, { wait: 900 },
+    { scrollTo: '[data-testid="rewards-open"]', ms: 1400 }, { wait: 2600 },
+    { go: "/kunde/training/karte" }, { wait: 900 },
+    { scrollTo: '[data-testid="gym-card"]', ms: 1200 }, { wait: 2800 },
   ] },
   { id: "self-nutriTools", feature: "nutriTools", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: prepareNutriTools, steps: [
     { wait: 1000 },

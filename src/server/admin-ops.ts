@@ -42,7 +42,7 @@ export async function loadCoachHealth(): Promise<CoachHealthRow[]> {
 
 export async function loadFeaturePaths(days: number, kind: "coach" | "personal" | null): Promise<FeaturePathData> {
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("admin_feature_paths", { p_days: days, p_kind: kind });
+  const { data, error } = await supabase.rpc("admin_feature_paths", { p_days: days, p_kind: kind ?? undefined });
   if (error) throw new Error("feature_paths_failed");
   return data as unknown as FeaturePathData;
 }

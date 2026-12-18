@@ -205,6 +205,51 @@ export const helpTr: HelpTexts = {
         "Bölgeler egzersizlere kas grupları üzerinden kabaca eşleştirilir. Ağrı varsa sadece ağrısız antrenman yap veya egzersizi değiştir.",
       ],
     },
+    "aufwaermen-und-geraete": {
+      title: "Isınma hesaplayıcı ve alet hafızası",
+      summary: "Antrenman sırasında uygulama, çalışma ağırlığından uygun ısınma setlerini hesaplar ve koltuk yüksekliği veya tutuş gibi alet ayarlarını salon bazında hatırlar.",
+      steps: [
+        "Bir antrenman başlat. Ağırlıklı egzersizlerde „Isınma“ düğmesini görürsün.",
+        "Ona dokun. Uygulama ağırlığı ilk çalışma setinden veya geçen seferden alır ve 1 ile 5 arası ısınma seti gösterir.",
+        "Barı seç (olimpik bar, EZ barı veya dambıl/makine) ve „Isınma seti olarak ekle“ye dokun. Setler çalışma setlerinin önüne eklenir.",
+        "Egzersizin altında „Ayarı kaydet“e dokun ve örneğin „koltuk 4, ped 2“ ile isteğe bağlı salonunu gir.",
+        "Bir sonraki antrenmanda ayar doğrudan egzersizde görünür. Tüm kayıtlı ayarları Antrenman → „Alet hafızası“ altında bulursun.",
+      ],
+      tips: [
+        "Isınma setleri rekor sayılmaz.",
+        "Her egzersiz ve salon için bir ayar vardır. İki salonda antrenman yapıyorsan ikisini de kaydet.",
+        "Koçun ayarlarını görebilir ama değiştiremez.",
+      ],
+    },
+    "gym-karte": {
+      title: "Spor kartı: planın yazdırmak için veya kilit ekranı olarak",
+      summary: "Spor kartı bir antrenman gününü setler, tekrarlar ve molalarla kompakt şekilde gösterir. Yazdırabilir veya kilit ekranı görseli olarak kaydedebilirsin.",
+      steps: [
+        "Antrenman'ı aç ve „Spor kartı“na dokun.",
+        "Üstte antrenman gününü seç. Antrenman planı yoksa kart son antrenmanlarını set, tekrar ve ağırlıkla gösterir.",
+        "Yanına alacağın küçük bir kart için „Yazdır“a dokun.",
+        "Veya „Kilit ekranı görseli olarak“a dokun. Görsel kaydedilir ve telefon ayarlarında kilit ekranı olarak seçersin.",
+      ],
+      tips: [
+        "Karttaki QR kod antrenmanını doğrudan uygulamada açar.",
+        "Görsel cihazında oluşturulur. Hiçbir şey yüklenmez.",
+      ],
+    },
+    "eigene-belohnungen": {
+      title: "Kendi ödüllerin",
+      summary: "Kendini nasıl ödüllendireceğine kendin karar ver, örneğin 20 antrenmandan sonra yeni ayakkabı. Bir ilerleme çubuğu ne kadar yol aldığını gösterir.",
+      steps: [
+        "Menüde „Motivasyon ve topluluk“ altında „Ödüller“i aç.",
+        "Ödülünü gir, neye göre olduğunu (antrenmanlar, antrenman dakikası, koşu kilometresi veya check-in'ler) ve hedefini seç.",
+        "„Yeni ödül“e dokun. Bugünden itibaren uygulama otomatik sayar.",
+        "Hedefe ulaştığında „Başardın!“ görünür. Ödülü kullandıktan sonra „Kullanıldı“ya dokun.",
+      ],
+      tips: [
+        "Aynı anda en fazla 10 açık ödülün olabilir.",
+        "Antrenman dakikaları kuvvet antrenmanı ve kardiyoyu birlikte sayar.",
+        "Check-in'ler yalnızca koçla kullanılabilir.",
+      ],
+    },
     "mobility-und-rennen": {
       title: "Mobilite rutinleri ve fitness yarışı hesaplayıcı",
       summary: "Zamanlayıcılı, rehberli esneme ve mobilite rutinleri ile 8 × 1 km koşu ve 8 istasyonlu fitness yarışları için ara süreler.",

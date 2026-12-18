@@ -209,6 +209,51 @@ export const helpDe: HelpTexts = {
         "Die Zuordnung von Bereichen zu Übungen läuft grob über die Muskelgruppen. Bei Schmerzen trainiere nur schmerzfrei oder tausche die Übung.",
       ],
     },
+    "aufwaermen-und-geraete": {
+      title: "Aufwärm-Rechner und Geräte-Gedächtnis",
+      summary: "Im Training rechnet die App aus deinem Arbeitsgewicht passende Aufwärmsätze aus und merkt sich deine Einstellungen an Geräten, zum Beispiel Sitzhöhe oder Griff, je Studio.",
+      steps: [
+        "Starte ein Training. Bei Übungen mit Gewicht siehst du den Knopf „Aufwärmen“.",
+        "Tippe darauf. Die App nimmt dein Gewicht aus dem ersten Arbeitssatz oder vom letzten Mal und zeigt 1 bis 5 Aufwärmsätze.",
+        "Wähle die Stange (Langhantel, Kurzhantelstange oder Kurzhantel/Maschine) und tippe auf „Als Aufwärmsätze übernehmen“. Die Sätze stehen dann vor deinen Arbeitssätzen.",
+        "Unter der Übung tippst du auf „Einstellung merken“ und trägst zum Beispiel „Sitz 4, Polster 2“ und optional dein Studio ein.",
+        "Beim nächsten Training steht die Einstellung direkt bei der Übung. Alle gemerkten Einstellungen findest du unter Training → „Geräte-Gedächtnis“.",
+      ],
+      tips: [
+        "Aufwärmsätze zählen nicht für Rekorde.",
+        "Pro Übung und Studio gibt es eine Einstellung. Trainierst du in zwei Studios, merkst du dir beide.",
+        "Dein Coach kann deine Einstellungen sehen, aber nicht ändern.",
+      ],
+    },
+    "gym-karte": {
+      title: "Gym-Karte: dein Plan zum Drucken oder als Sperrbildschirm",
+      summary: "Die Gym-Karte zeigt einen Trainingstag kompakt mit Sätzen, Wiederholungen und Pausen. Du kannst sie ausdrucken oder als Bild für den Sperrbildschirm speichern.",
+      steps: [
+        "Öffne Training und tippe auf „Gym-Karte“.",
+        "Wähle oben den Trainingstag. Ohne Trainingsplan zeigt die Karte deine letzten Trainings mit Sätzen, Wiederholungen und Gewicht.",
+        "Tippe auf „Drucken“ für eine kleine Karte zum Mitnehmen.",
+        "Oder tippe auf „Als Sperrbildschirm-Bild“. Das Bild wird gespeichert und du wählst es in den Handy-Einstellungen als Sperrbildschirm.",
+      ],
+      tips: [
+        "Der QR-Code auf der Karte öffnet direkt dein Training in der App.",
+        "Das Bild entsteht auf deinem Gerät. Es wird nichts hochgeladen.",
+      ],
+    },
+    "eigene-belohnungen": {
+      title: "Eigene Belohnungen",
+      summary: "Lege selbst fest, womit du dich belohnst, zum Beispiel neue Schuhe nach 20 Trainings. Ein Fortschrittsbalken zeigt, wie weit du bist.",
+      steps: [
+        "Öffne im Menü unter „Motivation & Community“ die „Belohnungen“.",
+        "Gib deine Belohnung ein, wähle wofür (Trainings, Trainingsminuten, Lauf-Kilometer oder Check-ins) und dein Ziel.",
+        "Tippe auf „Neue Belohnung“. Ab heute zählt die App automatisch mit.",
+        "Ist das Ziel erreicht, erscheint „Geschafft!“. Tippe nach dem Einlösen auf „Eingelöst“.",
+      ],
+      tips: [
+        "Du kannst bis zu 10 offene Belohnungen gleichzeitig haben.",
+        "Trainingsminuten zählen Krafttraining und Cardio zusammen.",
+        "Check-ins gibt es nur mit Coach.",
+      ],
+    },
     "mobility-und-rennen": {
       title: "Mobility-Routinen und Fitness-Rennen-Rechner",
       summary: "Geführte Dehn- und Mobility-Routinen mit Timer und Zwischenzeiten für Fitness-Rennen mit 8 × 1 km Laufen und 8 Stationen.",

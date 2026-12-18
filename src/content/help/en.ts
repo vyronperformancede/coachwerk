@@ -205,6 +205,51 @@ export const helpEn: HelpTexts = {
         "Areas are matched to exercises roughly via muscle groups. If something hurts, only train pain-free or swap the exercise.",
       ],
     },
+    "aufwaermen-und-geraete": {
+      title: "Warm-up calculator and machine memory",
+      summary: "During your workout the app calculates matching warm-up sets from your working weight and remembers your machine settings, such as seat height or grip, per gym.",
+      steps: [
+        "Start a workout. Exercises with weight show a “Warm-up” button.",
+        "Tap it. The app takes the weight from your first working set or from last time and shows 1 to 5 warm-up sets.",
+        "Choose the bar (barbell, EZ bar or dumbbell/machine) and tap “Use as warm-up sets”. The sets then appear before your working sets.",
+        "Below the exercise tap “Remember setting” and enter, for example, “seat 4, pad 2” and optionally your gym.",
+        "Next time the setting shows right at the exercise. You find all saved settings under Training → “Machine memory”.",
+      ],
+      tips: [
+        "Warm-up sets do not count for records.",
+        "There is one setting per exercise and gym. If you train in two gyms, save both.",
+        "Your coach can see your settings but cannot change them.",
+      ],
+    },
+    "gym-karte": {
+      title: "Gym card: your plan to print or as a lock screen",
+      summary: "The gym card shows one workout day compactly with sets, reps and rests. You can print it or save it as an image for your lock screen.",
+      steps: [
+        "Open Training and tap “Gym card”.",
+        "Choose the workout day at the top. Without a training plan the card shows your last workouts with sets, reps and weight.",
+        "Tap “Print” for a small card to take along.",
+        "Or tap “As lock screen image”. The image is saved and you choose it as your lock screen in your phone settings.",
+      ],
+      tips: [
+        "The QR code on the card opens your workout in the app.",
+        "The image is created on your device. Nothing is uploaded.",
+      ],
+    },
+    "eigene-belohnungen": {
+      title: "Own rewards",
+      summary: "Decide yourself how you treat yourself, for example new shoes after 20 workouts. A progress bar shows how far you are.",
+      steps: [
+        "Open “Rewards” in the menu under “Motivation & community”.",
+        "Enter your reward, choose what it is for (workouts, training minutes, running kilometres or check-ins) and your goal.",
+        "Tap “New reward”. From today the app counts automatically.",
+        "Once you reach the goal, “Done!” appears. After redeeming it tap “Redeemed”.",
+      ],
+      tips: [
+        "You can have up to 10 open rewards at the same time.",
+        "Training minutes count strength training and cardio together.",
+        "Check-ins are only available with a coach.",
+      ],
+    },
     "mobility-und-rennen": {
       title: "Mobility routines and fitness race calculator",
       summary: "Guided stretching and mobility routines with a timer, plus split times for fitness races with 8 × 1 km running and 8 stations.",

@@ -83,6 +83,7 @@ export const deNavMenu = {
     activities: "Schritte und Alltagsaktivitäten wie Radfahren oder Schwimmen eintragen.",
     everyday: "Schlaf-Coach, Atemübungen gegen Stress, Bewegungs-Snacks für lange Sitztage, Selbstversuche und die große Ansicht.",
     pregnancy: "Training und Ernährung passend zur Schwangerschaftswoche, mit Warnzeichen. Nur du siehst die Angaben.",
+    rewards: "Selbst gesetzte Belohnungen mit Fortschrittsbalken, zum Beispiel neue Schuhe nach 20 Trainings.",
     league: "Wöchentliche Liga mit Spitznamen: Punkte sammeln, aufsteigen, Diamant erreichen.",
     trainingPartner: "Mit Freunden zusammen trainieren und die Sätze des anderen live sehen.",
     trainingCompass: "Muskel-Balance, Muskelkater-Karte, deine beste Trainingszeit, Reha-Modus bei Beschwerden, Mobility-Routinen und Rennen-Rechner.",
