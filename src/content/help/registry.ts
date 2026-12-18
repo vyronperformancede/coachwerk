@@ -42,6 +42,7 @@ export const helpArticles = [
   { slug: "fitness-rechner", area: "selbst-tracker", group: "self-start", shot: mobile("guest", "/rechner/kalorienbedarf") },
   { slug: "app-installieren", area: "selbst-tracker", group: "self-start", shot: mobile("self", "/kunde") },
   { slug: "startseite", area: "selbst-tracker", group: "self-start", shot: mobile("self", "/kunde"), appPaths: ["/kunde"] },
+  { slug: "app-menue", area: "selbst-tracker", group: "self-start", shot: desktop("client", "/kunde/check-ins", "click:[aria-controls='nav-help--kunde-check-ins']") },
   { slug: "training-aufzeichnen", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training"), appPaths: ["/kunde/training"] },
   { slug: "trainings-werkzeuge", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/timer"), appPaths: ["/kunde/training/timer"] },
   { slug: "ki-formcheck", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training/formcheck", "click:[data-testid=form-check-start]", 9000), appPaths: ["/kunde/training/formcheck"] },

@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-18", title: "Aufgeräumtes Menü für Kunden und Selbst-Tracker", items: [
+    "Das Menü der App ist jetzt in aufklappbare Gruppen sortiert: Mein Coaching, Gesundheit & Alltag, Motivation & Community sowie Konto & Vertrag. Oben bleiben Start, Training, Ernährung, Fortschritt und Nachrichten.",
+    "Neben jedem Menüpunkt erklärt ein „?“ kurz, wofür er da ist.",
+    "Unter Einstellungen › Menü-Reihenfolge sortierst du Punkte und ganze Gruppen nach deinem Geschmack.",
+  ] },
   { date: "2026-12-18", title: "Vorschau immer oben", items: [
     "Wochen-Video, Jahresrückblick, Fortschrittskarte und Erfolgspost sind jetzt gleich aufgebaut: oben die Vorschau, darunter die Einstellungen. Jede Änderung siehst du sofort in der Vorschau. Am Computer bleibt die Vorschau rechts beim Scrollen sichtbar.",
   ] },
@@ -247,6 +252,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-18", title: "A tidier menu for clients and self-trackers", items: [
+    "The app menu is now sorted into collapsible groups: My coaching, Health & daily life, Motivation & community and Account & contract. Home, Training, Nutrition, Progress and Messages stay at the top.",
+    "A “?” next to each menu item briefly explains what it is for.",
+    "Under Settings › Menu order you arrange items and whole groups the way you like.",
+  ] },
   { date: "2026-12-18", title: "Preview always on top", items: [
     "Weekly video, year in review, progress card and success post now share the same layout: preview on top, settings below. Every change shows up in the preview right away. On a computer the preview stays visible on the right while you scroll.",
   ] },
@@ -480,6 +490,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-18", title: "Danışanlar ve kendi takipçiler için düzenli menü", items: [
+    "Uygulama menüsü artık açılır gruplara ayrıldı: Koçluğum, Sağlık ve günlük yaşam, Motivasyon ve topluluk ile Hesap ve sözleşme. Ana sayfa, Antrenman, Beslenme, İlerleme ve Mesajlar en üstte kalır.",
+    "Her menü öğesinin yanındaki „?“ ne işe yaradığını kısaca açıklar.",
+    "Ayarlar › Menü sıralaması bölümünde öğeleri ve grupları istediğin gibi sıralarsın.",
+  ] },
   { date: "2026-12-18", title: "Önizleme hep üstte", items: [
     "Haftalık video, yıl özeti, ilerleme kartı ve başarı paylaşımı artık aynı düzende: üstte önizleme, altında ayarlar. Her değişikliği önizlemede hemen görürsün. Bilgisayarda önizleme kaydırırken sağda görünür kalır.",
   ] },

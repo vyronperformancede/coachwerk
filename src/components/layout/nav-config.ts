@@ -2,22 +2,32 @@ import type { MessageKey } from "@/i18n/translate";
 
 /** Aufklappbare Gruppen des Coach-Menüs in fester Reihenfolge. */
 export const navGroups = ["coaching", "content", "sales", "insights", "admin"] as const;
-export type NavGroup = (typeof navGroups)[number];
+/** Aufklappbare Gruppen der Kunden-App (Klienten und Selbst-Tracker) in fester Reihenfolge. */
+export const clientNavGroups = ["myCoaching", "health", "motivation", "account"] as const;
+export const allNavGroups = [...navGroups, ...clientNavGroups] as const;
+export type NavGroup = (typeof allNavGroups)[number];
 export type NavSection = NavGroup | "footer";
+export type NavScope = "coach" | "client";
 /** Reihenfolge der Abschnitte: Hauptpunkte, Gruppen, unten. */
 export const navSections = ["main", ...navGroups, "footer"] as const;
-export const sectionOf = (item: { group?: NavSection }): (typeof navSections)[number] => item.group ?? "main";
+export const sectionOf = (item: { group?: NavSection }): "main" | NavSection => item.group ?? "main";
+export const scopeGroups = (scope: NavScope): readonly NavGroup[] => (scope === "client" ? clientNavGroups : navGroups);
 
 /**
- * Gespeicherte Gruppen-Reihenfolge: Platzhalter-Pfade in `profiles.nav_order` (passen zum Pfadformat der Spalte,
- * keine echte Seite). Fehlende Gruppen folgen in Standardreihenfolge.
+ * Gespeicherte Gruppen-Reihenfolge: Platzhalter-Pfade in `profiles.nav_order` bzw. `profiles.client_nav_order`
+ * (passen zum Pfadformat der Spalte, keine echte Seite). Fehlende Gruppen folgen in Standardreihenfolge.
  */
 export const GROUP_TOKEN_PREFIX = "/app/menue-gruppe/";
-export const groupToken = (g: NavGroup) => `${GROUP_TOKEN_PREFIX}${g}`;
-export function groupOrderFrom(order: readonly string[] | null | undefined): NavGroup[] {
-  const saved = (order ?? []).filter((h) => h.startsWith(GROUP_TOKEN_PREFIX)).map((h) => h.slice(GROUP_TOKEN_PREFIX.length))
-    .filter((g, i, a): g is NavGroup => (navGroups as readonly string[]).includes(g) && a.indexOf(g) === i);
-  return [...saved, ...navGroups.filter((g) => !saved.includes(g))];
+export const CLIENT_GROUP_TOKEN_PREFIX = "/kunde/menue-gruppe/";
+const tokenPrefix = (scope: NavScope) => (scope === "client" ? CLIENT_GROUP_TOKEN_PREFIX : GROUP_TOKEN_PREFIX);
+export const groupToken = (g: NavGroup, scope: NavScope = "coach") => `${tokenPrefix(scope)}${g.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
+const fromToken = (t: string) => t.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+export function groupOrderFrom(order: readonly string[] | null | undefined, scope: NavScope = "coach"): NavGroup[] {
+  const groups = scopeGroups(scope);
+  const prefix = tokenPrefix(scope);
+  const saved = (order ?? []).filter((h) => h.startsWith(prefix)).map((h) => fromToken(h.slice(prefix.length)))
+    .filter((g, i, a): g is NavGroup => (groups as readonly string[]).includes(g) && a.indexOf(g) === i);
+  return [...saved, ...groups.filter((g) => !saved.includes(g))];
 }
 
 /** Sortiert Menüpunkte stabil nach Abschnitt (Reihenfolge innerhalb bleibt erhalten); Gruppen optional in eigener Reihenfolge. */
@@ -32,8 +42,12 @@ export function groupsIn(items: readonly { group?: NavSection }[]): NavGroup[] {
   return seen;
 }
 
-/** Schlüssel der Kurzerklärung hinter dem „?“ (navMenu.help.<label ohne "nav.">). */
-export const navHelpKey = (label: MessageKey) => `navMenu.help.${label.slice(4)}` as MessageKey;
+/**
+ * Schlüssel der Kurzerklärung hinter dem „?“ (navMenu.help.<label ohne "nav."> im Coach-Portal,
+ * navMenu.clientHelp.<…> in der Kunden-App).
+ */
+export const navHelpKey = (label: MessageKey, href = "/app") =>
+  `navMenu.${href.startsWith("/kunde") ? "clientHelp" : "help"}.${label.slice(4)}` as MessageKey;
 
 export interface NavItem {
   href: string;
@@ -119,37 +133,47 @@ export const coachNav: NavItem[] = [
   { href: "/app/einstellungen", label: "nav.settings", icon: "Settings", group: "footer" },
 ];
 
+/**
+ * Kunden-App (Klienten und Selbst-Tracker): Hauptpunkte (auch untere Leiste auf Smartphones), aufklappbare Gruppen
+ * und Einstellungen unten. Persönliche Reihenfolge in profiles.client_nav_order.
+ */
 export const clientNav: NavItem[] = [
+  // Hauptpunkte (immer sichtbar)
   { href: "/kunde", label: "nav.home", icon: "Home", bottom: true, personal: true },
   { href: "/kunde/training", label: "nav.workout", icon: "Dumbbell", bottom: true, personal: true },
   { href: "/kunde/ernaehrung", label: "nav.nutrition", icon: "Salad", feature: "nutrition", bottom: true, personal: true },
   { href: "/kunde/fortschritt", label: "nav.progress", icon: "TrendingUp", bottom: true, personal: true },
   { href: "/kunde/nachrichten", label: "nav.messages", icon: "MessageCircle", bottom: true },
-  { href: "/kunde/check-ins", label: "nav.checkins", icon: "ClipboardCheck" },
-  { href: "/kunde/roadmap", label: "nav.roadmap", icon: "Route" },
-  { href: "/kunde/berichte", label: "nav.weeklyReports", icon: "FileText" },
-  { href: "/kunde/tests", label: "nav.assessments", icon: "Gauge" },
-  { href: "/kunde/videos", label: "nav.videos", icon: "Film" },
-  { href: "/kunde/gruppen", label: "nav.groups", icon: "Group" },
-  { href: "/kunde/community", label: "nav.community", icon: "MessagesSquare" },
-  { href: "/kunde/challenges", label: "nav.challenges", icon: "Trophy" },
-  { href: "/kunde/feedback", label: "nav.feedback", icon: "MessageSquareHeart" },
-  { href: "/kunde/aufgaben", label: "nav.tasks", icon: "ListChecks" },
-  { href: "/kunde/gewohnheiten", label: "nav.habits", icon: "ListTodo", personal: true },
-  { href: "/kunde/laufen", label: "nav.running", icon: "Timer", personal: true },
-  { href: "/kunde/aktivitaeten", label: "nav.activities", icon: "Footprints", personal: true },
-  { href: "/kunde/erfolge", label: "nav.achievements", icon: "Medal", personal: true },
-  { href: "/kunde/kalender", label: "nav.calendar", icon: "CalendarDays", feature: "calendar" },
-  { href: "/kunde/dokumente", label: "nav.documents", icon: "BookOpen" },
-  { href: "/kunde/kurse", label: "nav.courses", icon: "GraduationCap" },
-  { href: "/kunde/studio", label: "nav.studio", icon: "QrCode" },
-  { href: "/kunde/laborwerte", label: "nav.labValues", icon: "FlaskConical", feature: "lab_values" },
-  { href: "/kunde/erholung", label: "nav.recovery", icon: "HeartPulse", personal: true, flag: "module.recovery" },
-  { href: "/kunde/zyklus", label: "nav.cycle", icon: "CalendarHeart", feature: "cycle_tracking", personal: true },
-  { href: "/kunde/vertrag", label: "nav.contract", icon: "FileSignature", feature: "crm" },
-  { href: "/kunde/zahlungen", label: "nav.payments", icon: "Wallet", feature: "payments" },
-  { href: "/kunde/coach-finden", label: "nav.coachFinder", icon: "UserSearch", personal: true, personalOnly: true, feature: "coach_finder" },
-  { href: "/kunde/abo", label: "nav.myPlan", icon: "CreditCard", personal: true, personalOnly: true },
-  { href: "/kunde/empfehlen", label: "nav.referral", icon: "Gift", personal: true, personalOnly: true, flag: "referral.program" },
-  { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings", personal: true },
+  // Mein Coaching
+  { href: "/kunde/check-ins", label: "nav.checkins", icon: "ClipboardCheck", group: "myCoaching" },
+  { href: "/kunde/roadmap", label: "nav.roadmap", icon: "Route", group: "myCoaching" },
+  { href: "/kunde/berichte", label: "nav.weeklyReports", icon: "FileText", group: "myCoaching" },
+  { href: "/kunde/tests", label: "nav.assessments", icon: "Gauge", group: "myCoaching" },
+  { href: "/kunde/aufgaben", label: "nav.tasks", icon: "ListChecks", group: "myCoaching" },
+  { href: "/kunde/kalender", label: "nav.calendar", icon: "CalendarDays", feature: "calendar", group: "myCoaching" },
+  { href: "/kunde/dokumente", label: "nav.documents", icon: "BookOpen", group: "myCoaching" },
+  { href: "/kunde/feedback", label: "nav.feedback", icon: "MessageSquareHeart", group: "myCoaching" },
+  // Gesundheit & Alltag
+  { href: "/kunde/gewohnheiten", label: "nav.habits", icon: "ListTodo", personal: true, group: "health" },
+  { href: "/kunde/laufen", label: "nav.running", icon: "Timer", personal: true, group: "health" },
+  { href: "/kunde/aktivitaeten", label: "nav.activities", icon: "Footprints", personal: true, group: "health" },
+  { href: "/kunde/erholung", label: "nav.recovery", icon: "HeartPulse", personal: true, flag: "module.recovery", group: "health" },
+  { href: "/kunde/zyklus", label: "nav.cycle", icon: "CalendarHeart", feature: "cycle_tracking", personal: true, group: "health" },
+  { href: "/kunde/laborwerte", label: "nav.labValues", icon: "FlaskConical", feature: "lab_values", group: "health" },
+  // Motivation & Community
+  { href: "/kunde/erfolge", label: "nav.achievements", icon: "Medal", personal: true, group: "motivation" },
+  { href: "/kunde/challenges", label: "nav.challenges", icon: "Trophy", group: "motivation" },
+  { href: "/kunde/community", label: "nav.community", icon: "MessagesSquare", group: "motivation" },
+  { href: "/kunde/gruppen", label: "nav.groups", icon: "Group", group: "motivation" },
+  { href: "/kunde/videos", label: "nav.videos", icon: "Film", group: "motivation" },
+  { href: "/kunde/kurse", label: "nav.courses", icon: "GraduationCap", group: "motivation" },
+  { href: "/kunde/studio", label: "nav.studio", icon: "QrCode", group: "motivation" },
+  // Konto & Vertrag
+  { href: "/kunde/vertrag", label: "nav.contract", icon: "FileSignature", feature: "crm", group: "account" },
+  { href: "/kunde/zahlungen", label: "nav.payments", icon: "Wallet", feature: "payments", group: "account" },
+  { href: "/kunde/coach-finden", label: "nav.coachFinder", icon: "UserSearch", personal: true, personalOnly: true, feature: "coach_finder", group: "account" },
+  { href: "/kunde/abo", label: "nav.myPlan", icon: "CreditCard", personal: true, personalOnly: true, group: "account" },
+  { href: "/kunde/empfehlen", label: "nav.referral", icon: "Gift", personal: true, personalOnly: true, flag: "referral.program", group: "account" },
+  // Unten (immer sichtbar)
+  { href: "/kunde/einstellungen", label: "nav.settings", icon: "Settings", personal: true, group: "footer" },
 ];

@@ -2,9 +2,15 @@
 
 export const NAV_ORDER_MAX = 60;
 const PATH = /^\/app(\/[a-z0-9-]{1,40}){0,3}$/;
+const CLIENT_PATH = /^\/kunde(\/[a-z0-9-]{1,40}){0,3}$/;
 
 export function isNavPath(v: string): boolean {
   return PATH.test(v);
+}
+
+/** Pfad der Kunden-App (Klienten und Selbst-Tracker), gespeichert in profiles.client_nav_order. */
+export function isClientNavPath(v: string): boolean {
+  return CLIENT_PATH.test(v);
 }
 
 /**
