@@ -116,6 +116,13 @@ html:has([aria-modal="true"]) body {
   overflow: hidden;
 }
 
+/* Chat-Seite: Rahmen ist fest positioniert, nur der Verlauf scrollt – die Seite dahinter nicht. */
+html:has([data-chat-frame]),
+html:has([data-chat-frame]) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 /* Dialoge: Inhalt nie breiter als das Fenster, kein seitliches Nachschwingen */
 dialog {
   overflow-x: hidden;
