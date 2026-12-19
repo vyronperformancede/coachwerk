@@ -31,7 +31,7 @@ import { applyCycleKcal } from "@/lib/cycle/phase";
 import { loadOwnCycleSync } from "@/server/cycle-sync";
 import { menuScanStatus } from "@/server/menu-scan";
 import { fridgeRecipeStatus } from "@/server/fridge-recipe";
-import { bankWeekStart, flexMacros, inPause, parsePause, weekBank, type BankMode } from "@/lib/nutrition/smart";
+import { bankBoosted, bankWeekStart, flexMacros, inPause, parsePause, weekBank, type BankMode } from "@/lib/nutrition/smart";
 import { EyeballCard, PauseCard, WeekBankCard } from "./smart-cards";
 
 export const generateMetadata = () => pageMetadata("nutrition");
@@ -209,7 +209,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
         week={weekView}
       />
       {bank && goals.kcal && <WeekBankCard bank={bank} goal={goals.kcal} weekDone={weekDone} hasPause={weekDays.some((d) => inPause(pause, d.date))}
-        dates={weekDays.map((d) => d.date)} today={today} todayMacros={todayMacros} boosted={(settings?.bank_boost ?? []).some((b) => b > 0)} />}
+        dates={weekDays.map((d) => d.date)} today={today} todayMacros={todayMacros} boosted={bankBoosted(settings?.bank_boost)} />}
       {isToday && (
         <Link href="/kunde/ernaehrung/werkzeuge" data-testid="tools-card"
           className="flex min-h-11 items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 hover:border-gold">

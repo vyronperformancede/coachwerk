@@ -74,6 +74,16 @@ describe("Tagesziele", () => {
     expect((await clientA.client.from("client_nutrition_settings").update({ training_weekdays: [7] }).eq("client_id", clientRowA)).error).not.toBeNull();
   });
 
+  it("Wochenkonto: Kalorien je Tag als Abweichung, Minus erlaubt, NULL = automatisch, Grenze ±1500", async () => {
+    const boost = [null, null, null, null, null, 650, -200];
+    expect((await clientA.client.from("client_nutrition_settings").update({ bank_boost: boost as number[] }).eq("client_id", clientRowA)).error).toBeNull();
+    expect((await clientA.client.from("client_nutrition_settings").select("bank_boost").eq("client_id", clientRowA).single()).data?.bank_boost).toEqual(boost);
+    expect((await clientA.client.from("client_nutrition_settings").update({ bank_boost: [0, 0, 0, 0, 0, 0, -1600] }).eq("client_id", clientRowA)).error).not.toBeNull();
+    expect((await clientA.client.from("client_nutrition_settings").update({ bank_boost: [0, 0, 0] }).eq("client_id", clientRowA)).error).not.toBeNull();
+    // Andere Kunden ändern fremde Einstellungen nicht
+    await clientA2.client.from("client_nutrition_settings").update({ bank_boost: [1, 1, 1, 1, 1, 1, 1] }).eq("client_id", clientRowA);
+    expect((await clientA.client.from("client_nutrition_settings").select("bank_boost").eq("client_id", clientRowA).single()).data?.bank_boost).toEqual(boost);
+  });
   it("Coach mit Ernährungsrecht setzt Ziele per RPC; Assistenz und Fremde nicht", async () => {
     const goals = { kcal_goal: 2500, protein_goal_g: 170, carbs_goal_g: 280, fat_goal_g: 70, rest_kcal_goal: 2100, rest_carbs_goal_g: 180, training_weekdays: [1, 3], adaptive_enabled: true, weekly_rate_kg: -0.5 };
     expect((await coachA.client.rpc("set_client_nutrition_goals", { p_client: clientRowA, p_goals: goals })).error).toBeNull();

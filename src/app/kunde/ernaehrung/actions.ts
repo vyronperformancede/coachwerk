@@ -379,11 +379,13 @@ export async function endTrackingPauseAction(): Promise<Result> {
 const bankSchema = z.object({
   weekStart: z.number().int().min(0).max(6),
   mode: z.enum(BANK_MODES),
-  boost: z.array(z.number().int().min(0).max(BANK_BOOST_MAX)).length(7),
+  // Abweichung vom Tagesziel je Wochentag; null = automatisch
+  boost: z.array(z.number().int().min(-BANK_BOOST_MAX).max(BANK_BOOST_MAX).nullable()).length(7),
   proteinFixed: z.boolean(),
-}).refine((b) => b.boost.some((v) => v === 0)); // mindestens ein Tag muss ausgleichen
+  // Ohne automatischen Tag muss sich alles zu null aufheben, sonst stimmt das Wochenbudget nicht
+}).refine((b) => b.boost.some((v) => v == null) || b.boost.reduce<number>((s, v) => s + (v ?? 0), 0) === 0);
 
-/** Wochenkonto einstellen: Starttag, Verteilung, Extra-kcal je Wochentag, fixes Protein. */
+/** Wochenkonto einstellen: Starttag, Verteilung, Kalorien je Wochentag (als Abweichung), fixes Protein. */
 export async function saveWeekBankAction(payload: unknown): Promise<Result> {
   const { membership, clientId } = await requireClient();
   const parsed = bankSchema.safeParse(payload);
@@ -391,7 +393,7 @@ export async function saveWeekBankAction(payload: unknown): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.from("client_nutrition_settings").upsert({
     client_id: clientId, organization_id: membership.organizationId,
-    week_start: parsed.data.weekStart, bank_mode: parsed.data.mode, bank_boost: parsed.data.boost, bank_protein_fixed: parsed.data.proteinFixed,
+    week_start: parsed.data.weekStart, bank_mode: parsed.data.mode, bank_boost: parsed.data.boost as number[], bank_protein_fixed: parsed.data.proteinFixed,
     updated_at: new Date().toISOString(),
   });
   return error ? { ok: false, error: "errors.generic" } : done();

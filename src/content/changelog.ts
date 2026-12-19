@@ -14,6 +14,10 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Wochenkonto: Kalorien je Tag schon ausgefüllt", items: [
+    "In den Wochenkonto-Einstellungen stehen die vorgeschlagenen Kalorien je Tag jetzt direkt in den Feldern. Einen Tag hoch- oder runtersetzen, die übrigen Tage gleichen sofort aus.",
+    "Auch weniger an einzelnen Tagen ist jetzt möglich, zum Beispiel Sonntag −300. Mit „Auf Vorschlag zurücksetzen“ ist alles wieder wie vorgeschlagen.",
+  ] },
   { date: "2026-12-19", title: "Etikett-Scan, Rezept per Link, Protein-Preis und Essen rund ums Training", items: [
     "Etikett scannen: Nährwerttabelle fotografieren, die App liest die Werte direkt auf dem Handy ab. Das Foto wird nicht hochgeladen.",
     "Rezept per Link: Zutaten und Schritte aus einem Rezept im Internet übernehmen, die Nährwerte schätzt die App selbst aus der Lebensmittel-Datenbank.",
@@ -391,6 +395,10 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Weekly budget: calories per day already filled in", items: [
+    "The weekly budget settings now show the suggested calories per day right in the fields. Move a day up or down and the other days balance it at once.",
+    "Fewer calories on single days are now possible too, for example Sunday −300. \"Reset to suggestion\" puts everything back.",
+  ] },
   { date: "2026-12-19", title: "Label scan, recipe from a link, protein price and eating around training", items: [
     "Scan a label: take a photo of the nutrition table, the app reads the values right on your phone. The photo is not uploaded.",
     "Recipe from a link: take ingredients and steps from a recipe on the web, the app estimates the nutrition itself from the food database.",
@@ -768,6 +776,10 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "Haftalık hesap: gün başına kaloriler hazır dolu", items: [
+    "Haftalık hesap ayarlarında önerilen günlük kaloriler artık doğrudan alanlarda yazılı. Bir günü artır veya azalt, diğer günler hemen dengeler.",
+    "Tek tek günlerde daha az kalori de artık mümkün, örneğin pazar −300. \"Öneriye sıfırla\" her şeyi geri alır.",
+  ] },
   { date: "2026-12-19", title: "Etiket tarama, bağlantıdan tarif, protein fiyatı ve antrenman öncesi ve sonrası beslenme", items: [
     "Etiket tara: besin tablosunun fotoğrafını çek, uygulama değerleri doğrudan telefonunda okur. Fotoğraf yüklenmez.",
     "Bağlantıdan tarif: internetteki bir tariften malzemeleri ve adımları al, besin değerlerini uygulama besin veritabanından kendisi tahmin eder.",

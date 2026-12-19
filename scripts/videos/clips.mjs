@@ -449,11 +449,11 @@ async function resetNutrition(locale) {
 }
 
 /** Tracking-Pause von Jana entfernen (nur lokal), damit das Formular gezeigt wird. */
-async function clearPause() {
+async function clearPause({ bank = false } = {}) {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const me = await selfClient(sb, cfg.self.email);
-  await sb.from("client_nutrition_settings").update({ pause_from: null, pause_until: null, pause_mode: null }).eq("client_id", me.id);
+  await sb.from("client_nutrition_settings").update({ pause_from: null, pause_until: null, pause_mode: null, ...(bank ? { bank_boost: [null, null, null, null, null, null, null] } : {}) }).eq("client_id", me.id);
 }
 
 /** Einblicke-Beispieldaten der Selbst-Trackerin (Plateau, Kleidungs-Ziel, fällige Zeitkapsel) neu anlegen (nur lokal). */
@@ -1266,11 +1266,22 @@ export const CLIPS = [
     } }, { wait: 2800 },
   ] },
   // Wochenkonto, Augenmaß-Training (schätzen → auflösen), Tracking-Pause planen
-  { id: "self-nutritionSmart", feature: "nutritionSmart", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: async (l) => { await resetNutrition(l); await clearPause(); await localizeSupplements(createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } }), l); }, steps: [
+  { id: "self-nutritionSmart", feature: "nutritionSmart", as: "self", device: "mobile", start: "/kunde/ernaehrung", prepare: async (l) => { await resetNutrition(l); await clearPause({ bank: true }); await localizeSupplements(createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } }), l); }, steps: [
     { eval: () => { localStorage.removeItem("cw-eyeball"); localStorage.removeItem("cw-eyeball-log"); localStorage.removeItem("cw-diary-scope"); } }, { go: "/kunde/ernaehrung" }, { wait: 700 },
     { tap: true, target: '[data-testid="diary-scope-week"]' }, { wait: 2400 },
     { tap: true, target: '[data-testid="diary-scope-day"]' }, { wait: 600 },
     { scrollTo: '[data-testid="week-bank"]', ms: 1600 }, { wait: 2600 },
+    // Wochenkonto einstellen: Vorschlagswerte stehen in den Feldern, Samstag hoch, Sonntag runter
+    { go: "/kunde/ernaehrung/einstellungen" }, { wait: 500 },
+    { scrollTo: '[data-testid="week-bank-settings"] fieldset:nth-of-type(2)', ms: 1400 }, { wait: 1800 },
+    { run: async (page) => { await page.locator('[data-testid="bank-day-5"]').fill(""); } },
+    { type: "2750", target: '[data-testid="bank-day-5"]' }, { wait: 500 },
+    { run: async (page) => { await page.locator('[data-testid="bank-day-6"]').fill(""); } },
+    { type: "1900", target: '[data-testid="bank-day-6"]' }, { wait: 400 },
+    { run: async (page) => { await page.locator('[data-testid="bank-day-6"]').blur(); } }, { wait: 2200 },
+    { tap: true, target: '[data-testid="bank-save"]' }, { wait: 1400 },
+    { go: "/kunde/ernaehrung" }, { wait: 600 },
+    { scrollTo: '[data-testid="week-bank"]', ms: 1400 }, { wait: 2200 },
     { scrollTo: '[data-testid="eyeball-card"]', ms: 1400 }, { wait: 500 },
     { tap: true, target: '[data-testid="eyeball-toggle"]' }, { wait: 700 },
     { eval: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, { wait: 800 },
