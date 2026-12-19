@@ -4,3 +4,6 @@
 "NSCameraUsageDescription" = "A-I-1 kamerayı ilerleme fotoğrafları, yemek fotoğrafları, barkod tarama ve form kontrolü için kullanır.";
 "NSPhotoLibraryUsageDescription" = "İlerleme ve yemek fotoğraflarını yükleyebilmen için A-I-1'in fotoğraflarına erişmesi gerekir.";
 "NSMicrophoneUsageDescription" = "A-I-1 mikrofonu sesli check-in, dikte ve sesli mesajlar için kullanır.";
+
+"NSLocationWhenInUseUsageDescription" = "A-I-1 istersen spor salonunun yerini hatırlar ve vardığında sana antrenmanı hatırlatır. Konum iPhone'unda kalır.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Salon hatırlatıcısının uygulama kapalıyken de çalışması için A-I-1 arka planda konuma ihtiyaç duyar. Konum iPhone'unda kalır ve gönderilmez.";

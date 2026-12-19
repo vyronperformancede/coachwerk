@@ -5,6 +5,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // HealthKit-Hintergrundzustellung muss bei jedem Start neu registriert werden
         HealthBackground.shared.start()
+        GymReminder.shared.start()
         return true
     }
 

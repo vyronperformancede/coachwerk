@@ -4,3 +4,6 @@
 "NSCameraUsageDescription" = "A-I-1 uses the camera for progress photos, meal photos, barcode scanning and the form check.";
 "NSPhotoLibraryUsageDescription" = "A-I-1 needs access to your photos so you can upload progress and meal photos.";
 "NSMicrophoneUsageDescription" = "A-I-1 uses the microphone for voice check-ins, dictation and voice messages.";
+
+"NSLocationWhenInUseUsageDescription" = "A-I-1 can remember where your gym is and remind you to train when you arrive. The location stays on your iPhone.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "So the gym reminder also works when the app is closed, A-I-1 needs location in the background. The location stays on your iPhone and is never sent.";

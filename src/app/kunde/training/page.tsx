@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { GymReminderCard } from "@/components/native/gym-reminder-card";
 import { ChevronDown, Compass, History, Pencil, Play, Plus } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatDateTime } from "@/i18n/format";
@@ -272,6 +273,7 @@ export default async function ClientTrainingPage({ searchParams }: PageProps<"/k
       </div>
 
       {plan && assignment && <OfflinePrepare clientId={clientId} />}
+      <GymReminderCard />
 
       <Card data-testid="own-circuits">
         <CardHeader title={t("circuit.own.title")} description={t("circuit.own.listLead")} />

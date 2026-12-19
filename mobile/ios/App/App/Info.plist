@@ -47,6 +47,10 @@
 	<string>A-I-1 liest Schlaf, Ruhepuls und Herzfrequenzvariabilität aus Apple Health, um deine Erholungsampel zu berechnen. Die Werte werden nur nach deiner Einwilligung übertragen.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>A-I-1 schreibt keine Daten in Apple Health.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Damit die Studio-Erinnerung auch bei geschlossener App kommt, braucht A-I-1 den Ort im Hintergrund. Der Ort bleibt auf deinem iPhone und wird nicht gesendet.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>A-I-1 merkt sich auf Wunsch den Ort deines Studios, um dich beim Ankommen ans Training zu erinnern. Der Ort bleibt auf deinem iPhone.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>A-I-1 nutzt das Mikrofon für Sprach-Check-ins, Diktat und Sprachnachrichten.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

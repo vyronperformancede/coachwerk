@@ -2,6 +2,7 @@ import Foundation
 import UIKit
 import AVFoundation
 import Capacitor
+import Vision
 import WidgetKit
 #if canImport(ActivityKit)
 import ActivityKit
@@ -22,6 +23,10 @@ public class A1NativePlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDel
         CAPPluginMethod(name: "endActivity", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "speak", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "haptic", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "scanBarcode", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setGymReminder", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clearGymReminder", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "gymReminderStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setBackgroundSync", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "clearBackgroundSync", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "backgroundSyncStatus", returnType: CAPPluginReturnPromise),
@@ -39,7 +44,8 @@ public class A1NativePlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDel
         #if canImport(ActivityKit)
         if #available(iOS 16.1, *) { liveActivities = ActivityAuthorizationInfo().areActivitiesEnabled }
         #endif
-        call.resolve(["version": 2, "widgets": true, "liveActivities": liveActivities, "speech": true, "backgroundHealth": true])
+        call.resolve(["version": 2, "widgets": true, "liveActivities": liveActivities, "speech": true, "backgroundHealth": true,
+                      "scanner": { if #available(iOS 16.0, *) { return NativeScanner.isAvailable } else { return false } }(), "gym": true])
     }
 
     // MARK: Widgets
@@ -143,6 +149,46 @@ public class A1NativePlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDel
             }
         }
         call.resolve()
+    }
+
+    // MARK: Strichcode-Scanner (VisionKit)
+
+    private var activeScanner: AnyObject?
+
+    @objc func scanBarcode(_ call: CAPPluginCall) {
+        guard #available(iOS 16.0, *), NativeScanner.isAvailable else { call.reject("unsupported"); return }
+        let names = call.getArray("symbologies", String.self) ?? ["ean13", "ean8", "upce"]
+        let map: [String: VNBarcodeSymbology] = ["ean13": .ean13, "ean8": .ean8, "upce": .upce, "qr": .qr]
+        let symbologies = names.compactMap { map[$0] }
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, let host = self.bridge?.viewController else { call.reject("unavailable"); return }
+            let scanner = NativeScanner()
+            self.activeScanner = scanner
+            scanner.present(from: host, symbologies: symbologies.isEmpty ? [.ean13, .ean8, .upce] : symbologies) { [weak self] code in
+                self?.activeScanner = nil
+                if let code = code { call.resolve(["code": code]) } else { call.resolve(["cancelled": true]) }
+            }
+        }
+    }
+
+    // MARK: Studio-Erinnerung (Ort bleibt auf dem Gerät)
+
+    @objc func setGymReminder(_ call: CAPPluginCall) {
+        guard let title = call.getString("title"), let body = call.getString("body") else { call.reject("invalid"); return }
+        GymReminder.shared.enable(title: title, body: body, radius: call.getDouble("radius") ?? 120) { ok, reason in
+            var r: [String: Any] = ["ok": ok]
+            if let reason = reason { r["reason"] = reason }
+            call.resolve(r)
+        }
+    }
+
+    @objc func clearGymReminder(_ call: CAPPluginCall) {
+        GymReminder.shared.disable()
+        call.resolve()
+    }
+
+    @objc func gymReminderStatus(_ call: CAPPluginCall) {
+        call.resolve(["enabled": GymReminder.shared.enabled])
     }
 
     // MARK: Apple Health im Hintergrund (Erholungsampel)

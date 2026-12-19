@@ -15,6 +15,7 @@ workflows:
       vars:
         BUNDLE_ID: de.vyronshop.ai1
         WIDGET_BUNDLE_ID: de.vyronshop.ai1.widgets
+        STICKER_BUNDLE_ID: de.vyronshop.ai1.stickers
         XCODE_PROJECT: mobile/ios/App/App.xcodeproj
         XCODE_SCHEME: App
     scripts:
@@ -26,11 +27,14 @@ workflows:
           # Widget-Erweiterung (Home-/Sperrbildschirm-Widgets, Live-Aktivitäten) braucht eine eigene Bundle-ID
           WID=$(app-store-connect bundle-ids list --bundle-id-identifier "$WIDGET_BUNDLE_ID" --strict-match-identifier --platform IOS --json | jq -r '.[0].id // empty')
           if [ -z "$WID" ]; then app-store-connect bundle-ids create "$WIDGET_BUNDLE_ID" --name "AI1 Widgets" --platform IOS; fi
+          SID=$(app-store-connect bundle-ids list --bundle-id-identifier "$STICKER_BUNDLE_ID" --strict-match-identifier --platform IOS --json | jq -r '.[0].id // empty')
+          if [ -z "$SID" ]; then app-store-connect bundle-ids create "$STICKER_BUNDLE_ID" --name "AI1 Stickers" --platform IOS; fi
       - name: Signierung
         script: |
           keychain initialize
           app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
           app-store-connect fetch-signing-files "$WIDGET_BUNDLE_ID" --type IOS_APP_STORE --create
+          app-store-connect fetch-signing-files "$STICKER_BUNDLE_ID" --type IOS_APP_STORE --create
           keychain add-certificates
           xcode-project use-profiles --project "$XCODE_PROJECT"
       - name: Capacitor
