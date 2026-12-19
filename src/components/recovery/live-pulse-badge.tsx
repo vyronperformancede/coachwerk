@@ -21,7 +21,7 @@ export function LivePulseBadge({ clientId }: { clientId: string }) {
   if (!pulse) return null;
   const minutes = pulse.minutes;
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-danger/50 bg-danger/10 px-2.5 py-0.5 text-sm font-medium text-danger" data-testid="live-pulse"
+    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-danger/50 bg-danger/10 px-2.5 py-0.5 text-sm font-medium text-danger" data-testid="live-pulse"
       title={t("healthSync.live.hint")}>
       <Heart className="size-3.5 animate-pulse fill-current" aria-hidden />
       {t("healthSync.live.bpm", { bpm: String(pulse.bpm) })}
