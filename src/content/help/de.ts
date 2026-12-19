@@ -1727,9 +1727,9 @@ export const helpDe: HelpTexts = {
       steps: [
         "Öffne „Einstellungen“ und scrolle zu „Datenschutz“.",
         "Tippe auf Datenexport. Du bekommst eine Datei mit all deinen Daten.",
-        "Möchtest du dein Konto löschen, stelle dort einen Löschantrag.",
+        "Möchtest du dein Konto löschen, tippe auf „Konto jetzt löschen“, bestätige und es ist sofort weg. Läuft noch ein Abo, kündige es vorher.",
       ],
-      tips: ["Bist du bei einem Coach, bekommt auch er deine Löschanfrage, weil er für die Coaching-Daten verantwortlich ist."],
+      tips: ["Bist du bei einem Coach, wird er informiert und löscht die Coaching-Daten bei sich, weil er dafür verantwortlich ist."],
     },
 
     // ── Coaches ─────────────────────────────────────────────────

@@ -40,6 +40,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       {sp.gesperrt && <Alert tone="danger" className="mb-4">{t("errors.accountLocked")}</Alert>}
       {errorKey && <Alert tone="warning" className="mb-4">{t(errorKey)}</Alert>}
       {sp.bestaetigt && !errorKey && <Alert tone="success" className="mb-4">{t("auth.login.emailConfirmed")}</Alert>}
+      {sp.konto === "geloescht" && !errorKey && <Alert tone="success" className="mb-4">{t("settings.deleteNow.deleted")}</Alert>}
       {passkey === true && <PasskeyLoginButton next={next} />}
       <OAuthButtons providers={providers} next={next} className={passkey === true ? "mt-3" : ""} />
       {passkey === true && providers.length === 0 && <AuthDivider />}

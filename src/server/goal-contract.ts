@@ -20,7 +20,7 @@ export async function loadContract(clientId: string, today: string): Promise<Con
   const [{ data: meas }, { data: coach }] = await Promise.all([
     keys.length ? supabase.from("body_measurements").select("metric_key, value, measured_on").eq("client_id", clientId).in("metric_key", keys).gte("measured_on", c.start_date)
       .order("measured_on", { ascending: false }).limit(200) : Promise.resolve({ data: [] as { metric_key: string; value: number; measured_on: string }[] }),
-    c.coach_signed_name ? Promise.resolve({ data: null }) : supabase.from("profiles").select("full_name").eq("id", c.coach_signed_by).maybeSingle(),
+    c.coach_signed_name || !c.coach_signed_by ? Promise.resolve({ data: null }) : supabase.from("profiles").select("full_name").eq("id", c.coach_signed_by).maybeSingle(),
   ]);
   const milestones = ms.map((m) => {
     const cur = meas?.find((x) => x.metric_key === m.metric_key);

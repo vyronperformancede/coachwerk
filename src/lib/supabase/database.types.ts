@@ -3135,14 +3135,14 @@ isOneToOne: false
                   ]
                 },"goal_contracts": {
                   Row: {
-                    "client_id": string,"client_signature": string | null,"client_signed_at": string | null,"coach_signed_at": string,"coach_signed_by": string,"coach_signed_name": string | null,"created_at": string,"end_date": string | null,"goal": string,"id": string,"milestones": NonNullable<Json>,"organization_id": string,"start_date": string,"status": string,"title": string,"updated_at": string
+                    "client_id": string,"client_signature": string | null,"client_signed_at": string | null,"coach_signed_at": string,"coach_signed_by": string | null,"coach_signed_name": string | null,"created_at": string,"end_date": string | null,"goal": string,"id": string,"milestones": NonNullable<Json>,"organization_id": string,"start_date": string,"status": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "client_id": string,"client_signature"?: string | null,"client_signed_at"?: string | null,"coach_signed_at"?: string,"coach_signed_by": string,"coach_signed_name"?: string | null,"created_at"?: string,"end_date"?: string | null,"goal": string,"id": string,"milestones"?: NonNullable<Json>,"organization_id": string,"start_date": string,"status"?: string,"title": string,"updated_at"?: string
+                    "client_id": string,"client_signature"?: string | null,"client_signed_at"?: string | null,"coach_signed_at"?: string,"coach_signed_by"?: string | null,"coach_signed_name"?: string | null,"created_at"?: string,"end_date"?: string | null,"goal": string,"id": string,"milestones"?: NonNullable<Json>,"organization_id": string,"start_date": string,"status"?: string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "client_id"?: string,"client_signature"?: string | null,"client_signed_at"?: string | null,"coach_signed_at"?: string,"coach_signed_by"?: string,"coach_signed_name"?: string | null,"created_at"?: string,"end_date"?: string | null,"goal"?: string,"id"?: string,"milestones"?: NonNullable<Json>,"organization_id"?: string,"start_date"?: string,"status"?: string,"title"?: string,"updated_at"?: string
+                    "client_id"?: string,"client_signature"?: string | null,"client_signed_at"?: string | null,"coach_signed_at"?: string,"coach_signed_by"?: string | null,"coach_signed_name"?: string | null,"created_at"?: string,"end_date"?: string | null,"goal"?: string,"id"?: string,"milestones"?: NonNullable<Json>,"organization_id"?: string,"start_date"?: string,"status"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -5113,17 +5113,23 @@ isOneToOne: false
                   ]
                 },"privacy_requests": {
                   Row: {
-                    "completed_at": string | null,"created_at": string,"id": string,"kind": string,"note": string | null,"organization_id": string | null,"status": string,"user_id": string
+                    "account_deleted_at": string | null,"client_id": string | null,"completed_at": string | null,"created_at": string,"id": string,"kind": string,"note": string | null,"organization_id": string | null,"status": string,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "completed_at"?: string | null,"created_at"?: string,"id"?: string,"kind": string,"note"?: string | null,"organization_id"?: string | null,"status"?: string,"user_id": string
+                    "account_deleted_at"?: string | null,"client_id"?: string | null,"completed_at"?: string | null,"created_at"?: string,"id"?: string,"kind": string,"note"?: string | null,"organization_id"?: string | null,"status"?: string,"user_id"?: string | null
                   }
                   Update: {
-                    "completed_at"?: string | null,"created_at"?: string,"id"?: string,"kind"?: string,"note"?: string | null,"organization_id"?: string | null,"status"?: string,"user_id"?: string
+                    "account_deleted_at"?: string | null,"client_id"?: string | null,"completed_at"?: string | null,"created_at"?: string,"id"?: string,"kind"?: string,"note"?: string | null,"organization_id"?: string | null,"status"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "privacy_requests_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "privacy_requests_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
@@ -7314,6 +7320,9 @@ isOneToOne: false
                            },
 "delete_recovery_data":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"delete_user_account":
+{ Args: { "p_user": string }; Returns: undefined
                            },
 "device_login_claim":
 { Args: { "p_id": string,"p_secret_hash": string }; Returns: Json

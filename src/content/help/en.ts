@@ -1723,9 +1723,9 @@ export const helpEn: HelpTexts = {
       steps: [
         "Open “Settings” and scroll to “Privacy”.",
         "Tap data export. You get a file with all your data.",
-        "If you want to delete your account, request deletion there.",
+        "To delete your account, tap “Delete account now”, confirm and it is gone immediately. If a subscription is still running, cancel it first.",
       ],
-      tips: ["If you have a coach, they get your deletion request too, because they are responsible for the coaching data."],
+      tips: ["If you have a coach, they are informed and delete the coaching data on their side, because they are responsible for it."],
     },
 
     "coach-loslegen": {
