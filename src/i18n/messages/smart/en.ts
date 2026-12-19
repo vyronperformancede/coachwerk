@@ -238,6 +238,7 @@ export const enSmart: typeof deSmart = {
       reset: "Reset to suggestion",
       noAuto: "Leave at least one day automatic so the week adds up.",
       tooLow: "One day would drop below {kcal} kcal. Spread the change a bit differently.",
+      clamped: "A day can be at most {kcal} kcal above or below your daily goal, so the value was adjusted.",
       proteinFixed: "Keep protein fixed, only carbs and fat adjust",
       save: "Save",
     },

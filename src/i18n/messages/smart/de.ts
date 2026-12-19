@@ -237,6 +237,7 @@ export const deSmart = {
       reset: "Auf Vorschlag zurücksetzen",
       noAuto: "Lass mindestens einen Tag automatisch, damit die Woche aufgeht.",
       tooLow: "Ein Tag läge unter {kcal} kcal. Verteile die Änderung etwas anders.",
+      clamped: "Ein Tag kann höchstens {kcal} kcal über oder unter deinem Tagesziel liegen, darum wurde der Wert angepasst.",
       proteinFixed: "Protein bleibt fix, nur Kohlenhydrate und Fett passen sich an",
       save: "Speichern",
     },

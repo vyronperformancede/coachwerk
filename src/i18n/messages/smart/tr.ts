@@ -238,6 +238,7 @@ export const trSmart: typeof deSmart = {
       reset: "Öneriye sıfırla",
       noAuto: "Haftanın tutması için en az bir günü otomatik bırak.",
       tooLow: "Bir gün {kcal} kcal altına düşer. Değişikliği biraz farklı dağıt.",
+      clamped: "Bir gün günlük hedefinin en fazla {kcal} kcal üstünde veya altında olabilir, bu yüzden değer ayarlandı.",
       proteinFixed: "Protein sabit kalsın, sadece karbonhidrat ve yağ uyum sağlasın",
       save: "Kaydet",
     },
