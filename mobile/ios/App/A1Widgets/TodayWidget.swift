@@ -51,6 +51,8 @@ struct TodayProvider: TimelineProvider {
 }
 
 private let gold = Color(red: 0.83, green: 0.69, blue: 0.36)
+/// Fester heller Grauton: der Hintergrund ist immer schwarz, .secondary wäre im hellen Modus fast unsichtbar.
+private let muted = Color.white.opacity(0.72)
 
 private func recoveryColor(_ r: String?) -> Color {
     switch r { case "green": return .green; case "yellow": return .yellow; case "red": return .red; default: return .gray }
@@ -95,18 +97,18 @@ struct TodayWidgetView: View {
             }
             if !d.isToday {
                 Spacer()
-                Text(d.label("open", "Öffne A-I-1")).font(.footnote).foregroundStyle(.secondary)
+                Text(d.label("open", "Öffne A-I-1")).font(.footnote).foregroundStyle(muted)
                 Spacer()
             } else {
                 if let k = d.kcalLeft {
                     Text("\(abs(k))").font(.system(size: family == .systemSmall ? 30 : 34, weight: .bold, design: .rounded)).minimumScaleFactor(0.6)
-                    Text(d.label(k >= 0 ? "kcalLeft" : "kcalOver", "kcal")).font(.caption2).foregroundStyle(.secondary)
+                    Text(d.label(k >= 0 ? "kcalLeft" : "kcalOver", "kcal")).font(.caption2).foregroundStyle(muted)
                 }
-                if family != .systemSmall, let p = d.proteinLeft { Text("\(p) \(d.label("protein", "g Protein"))").font(.caption2).foregroundStyle(.secondary) }
+                if family != .systemSmall, let p = d.proteinLeft { Text("\(p) \(d.label("protein", "g Protein"))").font(.caption2).foregroundStyle(muted) }
                 Spacer(minLength: 0)
                 if let t = d.training { Label(t, systemImage: "dumbbell.fill").font(.caption).lineLimit(1) }
                 if let done = d.habitsDone, let total = d.habitsTotal {
-                    Label("\(done)/\(total)", systemImage: "checkmark.circle").font(.caption2).foregroundStyle(.secondary)
+                    Label("\(done)/\(total)", systemImage: "checkmark.circle").font(.caption2).foregroundStyle(muted)
                 }
             }
         }
@@ -118,10 +120,10 @@ struct TodayWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "A1Today", provider: TodayProvider()) { entry in
             if #available(iOS 17.0, *) {
-                TodayWidgetView(entry: entry).containerBackground(for: .widget) { Color.black }
+                TodayWidgetView(entry: entry).environment(\.colorScheme, .dark).containerBackground(for: .widget) { Color.black }
                     .widgetURL(URL(string: "ai1://open/kunde"))
             } else {
-                TodayWidgetView(entry: entry).padding().background(Color.black)
+                TodayWidgetView(entry: entry).environment(\.colorScheme, .dark).padding().background(Color.black)
                     .widgetURL(URL(string: "ai1://open/kunde"))
             }
         }
