@@ -884,6 +884,7 @@ export const de = {
     finishConfirm: "Training abschließen? Nicht abgehakte Sätze werden nicht gewertet.",
     pause: "Pausieren",
     resume: "Fortsetzen",
+    pausedHint: "Training pausiert, die Trainingszeit steht.",
     abandon: "Verwerfen",
     abandonConfirm: "Training abbrechen und verwerfen?",
     skip: "Übung überspringen",
