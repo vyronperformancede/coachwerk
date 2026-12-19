@@ -98,7 +98,7 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
         ...(referralCode ? { referral_code: referralCode } : {}),
         ...(invited ? {} : signupAttribution(form)),
       },
-      emailRedirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}`,
+      emailRedirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/confirm?art=registrierung&next=${encodeURIComponent(next)}`,
     },
   });
   // Keine Auskunft darüber, ob die Adresse bereits existiert (Enumeration-Schutz).

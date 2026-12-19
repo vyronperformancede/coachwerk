@@ -170,6 +170,7 @@ export const de = {
   },
   auth: {
     login: {
+      emailConfirmed: "Deine E-Mail-Adresse ist bestätigt. Melde dich jetzt an.",
       title: "Anmelden",
       subtitle: "Willkommen zurück bei {product}.",
       email: "E-Mail-Adresse",

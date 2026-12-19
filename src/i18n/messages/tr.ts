@@ -144,6 +144,7 @@ export const tr: Messages = {
   },
   auth: {
     login: {
+      emailConfirmed: "E-posta adresin onaylandı. Şimdi giriş yap.",
       title: "Giriş yap", subtitle: "Tekrar hoş geldin – {product}.", email: "E-posta adresi", password: "Şifre",
       submit: "Giriş yap", forgot: "Şifreni mi unuttun?", noAccount: "Henüz hesabın yok mu?", register: "Hemen kayıt ol",
     },

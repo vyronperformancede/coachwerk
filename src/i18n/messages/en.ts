@@ -140,6 +140,7 @@ export const en: Messages = {
   },
   auth: {
     login: {
+      emailConfirmed: "Your email address is confirmed. Please sign in now.",
       title: "Sign in", subtitle: "Welcome back to {product}.", email: "Email address", password: "Password",
       submit: "Sign in", forgot: "Forgot password?", noAccount: "No account yet?", register: "Register now",
     },
