@@ -20,6 +20,7 @@ import { Badge } from "@/components/ui/feedback";
 import { MfaPanel, OnboardingFormSettings, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { DevicesPanel } from "@/components/security/devices-panel";
 import { DictationSettingsForm } from "@/components/dictation/dictation-settings-form";
 import { loadDictationMode } from "@/server/dictation";
 import { VoiceCheckinActivateForm } from "@/components/checkins/voice-checkin";
@@ -166,6 +167,10 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
           <CardBody><NotInDemo><PasskeyPanel /></NotInDemo></CardBody>
         </Card>
       )}
+      <Card id="geraete">
+        <CardHeader title={t("sAll.devices.title")} description={t("sAll.devices.text")} />
+        <CardBody><DevicesPanel /></CardBody>
+      </Card>
       <Card>
         <CardHeader title={t("settings.privacy")} />
         <CardBody><PrivacyPanel /></CardBody>

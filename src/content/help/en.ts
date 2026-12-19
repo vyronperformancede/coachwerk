@@ -528,6 +528,21 @@ export const helpEn: HelpTexts = {
         "With two-factor sign-in set up, the new device also asks for your code.",
       ],
     },
+    "angemeldete-geraete": {
+      title: "Signed-in devices and alert email",
+      summary: "See where your account is signed in, sign out unknown or old devices and get an email for every new sign-in.",
+      steps: [
+        "Open “Settings” and scroll to “Signed-in devices”. “This device” is at the top, all others below with browser, system and last activity.",
+        "Don't recognise a device (e.g. an old phone, a friend's laptop)? Tap “Sign out” and confirm.",
+        "“Sign out all other devices” keeps you signed in on the current device only.",
+        "Whenever your account signs in on a new device, you get an email with time and device. Its link leads straight here.",
+      ],
+      tips: [
+        "Signed-out devices are logged out within 15 minutes.",
+        "Wasn't you? Sign the device out, change your password right away and ideally turn on two-factor sign-in.",
+        "We only store browser, system and time, no IP address and no location.",
+      ],
+    },
     "monats-newsletter-app": {
       title: "Monthly newsletter with all updates",
       summary: "Once a month a short email with everything new in the app. Unsubscribe with one click.",
@@ -891,6 +906,21 @@ export const helpEn: HelpTexts = {
       tips: [
         "Your photos are private. Only you see them, and later your coach if you allow it.",
         "Same light and same pose make comparing easier.",
+      ],
+    },
+    "fortschritt-mit-familie": {
+      title: "Share progress with family",
+      summary: "A view-only link for your partner, parents or friends. You choose what they see and can withdraw it any time.",
+      steps: [
+        "Open “Progress” and tap “Share with family”.",
+        "Enter who the link is for (e.g. “Mum”) and, if you like, your first name for the page.",
+        "Pick what they may see: workouts per week, weekly streak, weight change or activities. Set how long the link is valid.",
+        "Tap “Create link” and send it via WhatsApp, copy it or show the QR code. Below you see all links with their views and can withdraw each one.",
+      ],
+      tips: [
+        "The link is shown only once. Lost it? Create a new one and withdraw the old one.",
+        "Weight only appears as a change, never as an absolute value. Photos, measurements, nutrition and messages are never shared.",
+        "Your coach does not see these links. At most 5 active links at a time.",
       ],
     },
     "fortschritt-teilen": {
@@ -1679,6 +1709,21 @@ export const helpEn: HelpTexts = {
         "The code is valid for 3 minutes and only once.",
         "Only confirm codes you showed yourself. Always decline other people's QR codes.",
         "Your two-factor sign-in stays active: the new device also asks for the code.",
+      ],
+    },
+    "angemeldete-geraete-coach": {
+      title: "Signed-in devices and alert email",
+      summary: "Keep track of where your coach account is signed in and sign devices out remotely.",
+      steps: [
+        "Open “Settings” → “Signed-in devices”. Every device is listed with browser, system, sign-in time and last activity.",
+        "Unknown or old device: click “Sign out” and confirm. After losing a phone, use “Sign out all other devices”.",
+        "Each sign-in on a new device automatically sends you an email with time and device.",
+        "Your clients and self-trackers have the same list in their settings.",
+      ],
+      tips: [
+        "Signed-out devices are logged out within 15 minutes.",
+        "Unknown sign-in? Sign the device out, change your password and enable two-factor sign-in.",
+        "No IP addresses or locations are stored.",
       ],
     },
     "monats-newsletter": {

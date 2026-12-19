@@ -1,5 +1,6 @@
 import "server-only";
 import { queueMonthlyNewsletter } from "@/server/newsletter";
+import { sendDeviceAlerts } from "@/server/device-alerts";
 import { createServiceClient } from "@/lib/supabase/server";
 import { sendOutbox } from "@/server/email";
 import { sendPushOutbox } from "@/server/push";
@@ -54,6 +55,7 @@ export async function runScheduledJobs() {
   await step("privacyDeadlines", () => sendPrivacyDeadlineNotices());
   await step("systemWatch", () => runSystemWatch());
   await step("newsletter", () => queueMonthlyNewsletter());
+  await step("deviceAlerts", () => sendDeviceAlerts());
   await step("emails", () => sendOutbox(50));
   await step("push", () => sendPushOutbox(200));
   await step("retention", async () => { const r = await db.rpc("run_retention"); return r.error ? "error" : r.data; });

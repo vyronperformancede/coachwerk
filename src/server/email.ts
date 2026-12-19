@@ -39,7 +39,7 @@ export async function sendOutbox(limit = 20) {
     try {
       if (!m.email) throw new Error("no_recipient");
       // Plattform-Mails (Testphase, Empfehlungen, Bestellung) stammen nicht vom Coaching-Team
-      const platformMail = /^emails\.(trial|referral|order|reminder|report|watch|deadline|winback|newsletter)\./.test(m.subject_key);
+      const platformMail = /^emails\.(trial|referral|order|reminder|report|watch|deadline|winback|newsletter|device)\./.test(m.subject_key);
       const footer = t(platformMail ? "emails.automation.platformFooter" : "emails.automation.footer");
       const subject = t(m.subject_key as MessageKey, m.subject_params as Record<string, string>);
       const site = publicEnv.NEXT_PUBLIC_SITE_URL;

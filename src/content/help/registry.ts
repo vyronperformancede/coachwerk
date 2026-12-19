@@ -88,6 +88,7 @@ export const helpArticles = [
   { slug: "fortschritts-zeitraffer", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt/zeitraffer", "[data-testid=generator-preview]"), appPaths: ["/kunde/fortschritt/zeitraffer"] },
   { slug: "einblicke", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/einblicke", "[data-testid=insight-patterns]"), appPaths: ["/kunde/einblicke"] },
   { slug: "fortschrittsfotos", area: "selbst-tracker", group: "self-progress" },
+  { slug: "fortschritt-mit-familie", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt/familie", "[data-testid=family-links]"), appPaths: ["/kunde/fortschritt/familie"] },
   { slug: "fortschritt-teilen", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/fortschritt/teilen"), appPaths: ["/kunde/fortschritt/teilen"] },
   { slug: "wochenvideo", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/wochenvideo", "[data-testid=week-video-canvas]"), appPaths: ["/kunde/wochenvideo"] },
   { slug: "jahresrueckblick", area: "selbst-tracker", group: "self-progress", shot: mobile("self", "/kunde/jahresrueckblick"), appPaths: ["/kunde/jahresrueckblick"] },
@@ -118,6 +119,7 @@ export const helpArticles = [
   { slug: "face-id-anmeldung", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#passkeys") },
   { slug: "geraet-wechseln", area: "selbst-tracker", group: "self-account", shot: mobile("guest", "/login/qr", "[data-testid=qr-login-code]"), appPaths: ["/login/qr", "/verbinden"] },
   { slug: "monats-newsletter-app", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#newsletter", "[data-testid=newsletter-toggle]"), appPaths: ["/newsletter/abmelden"] },
+  { slug: "angemeldete-geraete", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#geraete", "[data-testid=devices-panel]") },
   { slug: "app-sperre", area: "selbst-tracker", group: "self-account", shot: mobile("self", "/kunde/einstellungen#app-sperre", "[data-testid=app-lock-settings]") },
   { slug: "daten-und-datenschutz", area: "selbst-tracker", group: "self-account" },
 
@@ -128,6 +130,7 @@ export const helpArticles = [
   { slug: "tarif-und-abo", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen/abo"), appPaths: ["/app/einstellungen/abo"] },
   { slug: "einstellungen-coach", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen"), appPaths: ["/app/einstellungen", "/app/benachrichtigungen"] },
   { slug: "geraet-wechseln-coach", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen#neues-geraet", "[data-testid=device-code-input]") },
+  { slug: "angemeldete-geraete-coach", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen#geraete", "[data-testid=devices-panel]"), appPaths: ["/sicherheit"] },
   { slug: "monats-newsletter", area: "coach", group: "coach-start", shot: desktop("coach", "/app/einstellungen#newsletter", "[data-testid=newsletter-toggle]") },
   { slug: "face-id-anmeldung-coach", area: "coach", group: "coach-start", shot: desktop("guest", "/login") },
   { slug: "team-und-rechte", area: "coach", group: "coach-start", shot: desktop("coach", "/app/team"), appPaths: ["/app/team"] },

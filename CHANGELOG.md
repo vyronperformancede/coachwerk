@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Angemeldete Geräte, Hinweis-Mail bei neuem Gerät, Fortschritt mit Familie teilen (2026-12-19)
+
+### Neu
+- Migration `20261218002400_devices_family_share.sql`: `user_devices` (je Supabase-Sitzung: Browser, System, Geräteart, erste/letzte Aktivität, keine IP), RPCs `touch_device` (prüft `auth.sessions`, markiert frische Anmeldungen ab dem zweiten Gerät für die Hinweis-Mail), `my_devices`, `revoke_device`, `revoke_other_devices` (löschen die eigene Sitzung in `auth.sessions`), `claim_device_alerts` (nur Service-Rolle)
+- Proxy erfasst das Gerät höchstens alle 15 Minuten (Cookie `cw_dev`), meldet den Browser ab, wenn seine Sitzung anderswo beendet wurde; Gerätebeschreibung aus dem User-Agent (`src/lib/security/device-label.ts`)
+- Job-Schritt `deviceAlerts`: Hinweis-Mail (generischer Betreff, Zeitpunkt + Gerät, Link `/sicherheit#geraete`)
+- Karte „Angemeldete Geräte“ in `/app/einstellungen`, `/kunde/einstellungen` und `/sicherheit`
+- Familien-Link: `progress_share_links` (nur Hash, Auswahl der Kennzahlen, Ablauf 7/30/90/365 Tage oder ohne, max. 5 aktiv, Coach sieht sie nicht), RPCs `create_progress_share`, `revoke_progress_share`, anonym `public_progress_share` (Trainings je Woche 12 Wochen, Wochenserie, Gewichtsveränderung, Aktivitäten); Seiten `/kunde/fortschritt/familie` und öffentlich `/familie/[token]` (noindex, no-store, no-referrer)
+- RLS-Tests `tests/rls/devices-family.test.ts`, Unit-Test Gerätebeschreibung, Hilfe-Artikel `angemeldete-geraete`, `angemeldete-geraete-coach`, `fortschritt-mit-familie`, Video `self-familyDevices`
 ## [Unreleased] – Sammel-Planwechsel, Zufriedenheits-Puls, Bewertungs-Anfrage beim Meilenstein (2026-12-19)
 
 ### Neu

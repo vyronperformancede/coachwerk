@@ -5183,6 +5183,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"progress_share_links": {
+                  Row: {
+                    "client_id": string,"created_at": string,"created_by": string,"display_name": string,"expires_at": string | null,"id": string,"label": string,"last_viewed_at": string | null,"organization_id": string,"revoked_at": string | null,"show_activities": boolean,"show_streak": boolean,"show_weight": boolean,"show_workouts": boolean,"token_hash": string,"view_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"created_by": string,"display_name"?: string,"expires_at"?: string | null,"id"?: string,"label": string,"last_viewed_at"?: string | null,"organization_id": string,"revoked_at"?: string | null,"show_activities"?: boolean,"show_streak"?: boolean,"show_weight"?: boolean,"show_workouts"?: boolean,"token_hash": string,"view_count"?: number
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"created_by"?: string,"display_name"?: string,"expires_at"?: string | null,"id"?: string,"label"?: string,"last_viewed_at"?: string | null,"organization_id"?: string,"revoked_at"?: string | null,"show_activities"?: boolean,"show_streak"?: boolean,"show_weight"?: boolean,"show_workouts"?: boolean,"token_hash"?: string,"view_count"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "progress_share_links_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "progress_share_links_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"progression_rules": {
                   Row: {
                     "client_id": string | null,"created_at": string,"deload_percent": number,"id": string,"increment_kg": number,"method": string,"organization_id": string,"plateau_sessions": number,"rep_step": number,"updated_at": string,"updated_by": string | null
@@ -6353,6 +6379,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"user_devices": {
+                  Row: {
+                    "alert_state": string,"browser": string,"first_seen": string,"kind": string,"last_seen": string,"os": string,"session_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alert_state"?: string,"browser"?: string,"first_seen"?: string,"kind"?: string,"last_seen"?: string,"os"?: string,"session_id": string,"user_id": string
+                  }
+                  Update: {
+                    "alert_state"?: string,"browser"?: string,"first_seen"?: string,"kind"?: string,"last_seen"?: string,"os"?: string,"session_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"video_analyses": {
                   Row: {
                     "client_id": string,"client_note": string | null,"compare_file_id": string | null,"created_at": string,"created_by": string | null,"id": string,"organization_id": string,"seen_at": string | null,"shared_at": string | null,"status": string,"summary": string | null,"title": string,"updated_at": string,"video_file_id": string
@@ -7005,6 +7045,11 @@ isOneToOne: false
               "amount_cents": number,"currency": string,"ends_at": string,"label": string,"stripe_price_id": string,"variant": string
             }[]
                            },
+"claim_device_alerts":
+{ Args: { "p_limit"?: number }; Returns: {
+              "browser": string,"first_seen": string,"kind": string,"os": string,"session_id": string,"user_id": string
+            }[]
+                           },
 "claim_email_outbox":
 { Args: { "p_limit"?: number }; Returns: {
               "attempts": number,"body": string,"email": string,"id": string,"locale": string,"subject_key": string,"subject_params": Json
@@ -7150,6 +7195,9 @@ isOneToOne: false
                            },
 "create_program_draft":
 { Args: { "p_program": string }; Returns: string
+                           },
+"create_progress_share":
+{ Args: { "p_activities": boolean,"p_client": string,"p_days": number,"p_display_name": string,"p_label": string,"p_streak": boolean,"p_token_hash": string,"p_weight": boolean,"p_workouts": boolean }; Returns: string
                            },
 "create_substitution":
 { Args: { "p_absent_member": string,"p_briefing": string,"p_cover_chat": boolean,"p_cover_checkins": boolean,"p_ends_at": string,"p_notice": Json,"p_notify_clients": boolean,"p_org": string,"p_starts_at": string,"p_substitute_member": string }; Returns: string
@@ -7346,6 +7394,11 @@ isOneToOne: false
 "my_coach_review":
 { Args: { "p_request": string }; Returns: Json
                            },
+"my_devices":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "browser": string,"current": boolean,"first_seen": string,"kind": string,"last_seen": string,"os": string,"session_id": string
+            }[]
+                           },
 "my_entitlements":
 { Args: { "p_org": string }; Returns: Json
                            },
@@ -7504,6 +7557,9 @@ isOneToOne: false
 "public_lead_quiz":
 { Args: { "p_slug": string }; Returns: Json
                            },
+"public_progress_share":
+{ Args: { "p_token": string }; Returns: Json
+                           },
 "public_results_seal":
 { Args: { "p_slug": string }; Returns: Json
                            },
@@ -7606,6 +7662,15 @@ isOneToOne: false
                            },
 "results_seal_preview":
 { Args: { "p_org": string }; Returns: Json
+                           },
+"revoke_device":
+{ Args: { "p_session": string }; Returns: boolean
+                           },
+"revoke_other_devices":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"revoke_progress_share":
+{ Args: { "p_id": string }; Returns: boolean
                            },
 "revoke_recovery_token":
 { Args: { "p_client": string }; Returns: undefined
@@ -7745,6 +7810,9 @@ isOneToOne: false
                            },
 "toggle_wish_vote":
 { Args: { "p_wish": string }; Returns: Json
+                           },
+"touch_device":
+{ Args: { "p_browser": string,"p_kind": string,"p_os": string }; Returns: boolean
                            },
 "update_conversation":
 { Args: { "p_archived": boolean,"p_conv": string,"p_read_receipts": boolean,"p_title": string }; Returns: undefined
