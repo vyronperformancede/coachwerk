@@ -44,6 +44,7 @@ import { trNutriExtra } from "./nutri-extra/tr";
 import { trSTraining } from "./s-training/tr";
 import { trSNutrition } from "./s-nutrition/tr";
 import { trSAll } from "./s-all/tr";
+import { trHealthSync } from "./health-sync/tr";
 import { trCoachS3 } from "./coach-s3/tr";
 import { trCoachExtra } from "./coach-extra/tr";
 import { trCoachGrowth } from "./coach-growth/tr";
@@ -100,6 +101,7 @@ export const tr: Messages = {
   sTraining: trSTraining,
   sNutrition: trSNutrition,
   sAll: trSAll,
+  healthSync: trHealthSync,
   coachS3: trCoachS3,
   coachExtra: trCoachExtra,
   coachGrowth: trCoachGrowth,
@@ -1046,7 +1048,7 @@ export const tr: Messages = {
     date: "Tarih",
     value: "Değer",
     source: "Kaynak",
-    sources: { manual: "Elle", checkin: "Check-in", import: "İçe aktarma" },
+    sources: { manual: "Elle", checkin: "Check-in", import: "İçe aktarma", health: "Apple Health" },
     sourceNote: "Yöntem",
     sourceNoteHint: "Vücut yağı için zorunlu, ör. kaliper veya BIA tartısı. Hiçbir değer hesaplanmaz.",
     add: "Ölçüm ekle",
@@ -3276,6 +3278,7 @@ export const tr: Messages = {
     legalDraft: "Taslak – bu metin hukuki olarak incelenmedi ve yayınlanmadan önce yetkili bir kişi tarafından onaylanmalıdır.",
   },
   pageTitles: {
+    appleHealth: "Apple Health",
     familyShare: "İlerlemeyi ailenle paylaş",
     familyProgress: "Antrenman ilerlemesi",
     packagePrice: "Paket fiyat hesaplayıcı",

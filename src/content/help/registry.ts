@@ -41,6 +41,7 @@ export const helpArticles = [
   { slug: "konto-erstellen", area: "selbst-tracker", group: "self-start", shot: mobile("guest", "/registrieren?art=selbst") },
   { slug: "fitness-rechner", area: "selbst-tracker", group: "self-start", shot: mobile("guest", "/rechner/kalorienbedarf") },
   { slug: "app-installieren", area: "selbst-tracker", group: "self-start", shot: mobile("self", "/kunde") },
+  { slug: "apple-health", area: "selbst-tracker", group: "self-start", shot: mobile("self", "/kunde/apple-health"), appPaths: ["/kunde/apple-health"] },
   { slug: "startseite", area: "selbst-tracker", group: "self-start", shot: mobile("self", "/kunde"), appPaths: ["/kunde"] },
   { slug: "app-menue", area: "selbst-tracker", group: "self-start", shot: desktop("client", "/kunde/check-ins", "click:[aria-controls='nav-help--kunde-check-ins']") },
   { slug: "training-aufzeichnen", area: "selbst-tracker", group: "self-training", shot: mobile("self", "/kunde/training"), appPaths: ["/kunde/training"] },

@@ -90,6 +90,22 @@ export const helpDe: HelpTexts = {
         "Zeigt das Symbol auf dem iPhone noch ein altes Logo? Entferne die Verknüpfung und lege sie neu an. iOS lädt das Symbol nur beim Hinzufügen.",
       ],
     },
+    "apple-health": {
+      title: "Apple Health automatisch übernehmen",
+      summary: "In der iPhone-App übernimmt {product} Schritte, Gewicht, Workouts und deine Erholungswerte automatisch aus Apple Health.",
+      steps: [
+        "Öffne in der iPhone-App „Einstellungen“ und tippe bei „Apple Health“ auf „Einstellen“.",
+        "Wähle, was übernommen werden soll: Schritte, Gewicht, Workouts und Erholung.",
+        "Tippe auf „Mit Apple Health verbinden“ und erlaube in der Health-Abfrage die gewählten Werte.",
+        "Ab jetzt gleicht die App bei jedem Öffnen ab, höchstens alle 3 Stunden. Schritte und Gewicht siehst du unter „Fortschritt“, Workouts unter „Aktivitäten“.",
+      ],
+      tips: [
+        "Je Tag gibt es einen Schrittwert und einen Gewichtswert. Ändert sich der Wert in Apple Health, wird er beim nächsten Abgleich aktualisiert.",
+        "Workouts werden nur einmal übernommen, auch wenn du mehrmals abgleichst.",
+        "Für Schlaf, Ruhepuls und HRV muss die Erholungsampel eingeschaltet sein. So steht deine Ampel morgens schon fest, wenn du die App öffnest.",
+        "Mit „Übernommene Werte löschen“ entfernst du alle Schritte und Gewichtswerte aus Apple Health wieder.",
+      ],
+    },
     startseite: {
       title: "Die Startseite",
       summary: "Auf der Startseite siehst du, was heute wichtig ist.",

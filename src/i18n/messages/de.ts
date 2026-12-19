@@ -46,6 +46,7 @@ import { deNutriExtra } from "./nutri-extra/de";
 import { deSTraining } from "./s-training/de";
 import { deSNutrition } from "./s-nutrition/de";
 import { deSAll } from "./s-all/de";
+import { deHealthSync } from "./health-sync/de";
 import { deCoachS3 } from "./coach-s3/de";
 import { deCoachExtra } from "./coach-extra/de";
 import { deCoachGrowth } from "./coach-growth/de";
@@ -98,6 +99,7 @@ export const de = {
   sTraining: deSTraining,
   sNutrition: deSNutrition,
   sAll: deSAll,
+  healthSync: deHealthSync,
   coachS3: deCoachS3,
   coachExtra: deCoachExtra,
   coachGrowth: deCoachGrowth,
@@ -1496,7 +1498,7 @@ export const de = {
     date: "Datum",
     value: "Wert",
     source: "Quelle",
-    sources: { manual: "Manuell", checkin: "Check-in", import: "Import" },
+    sources: { manual: "Manuell", checkin: "Check-in", import: "Import", health: "Apple Health" },
     sourceNote: "Messmethode",
     sourceNoteHint: "Pflicht beim Körperfettanteil, z. B. Caliper oder BIA-Waage. Es wird kein Wert berechnet.",
     add: "Messwert erfassen",
@@ -3730,6 +3732,7 @@ export const de = {
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
   pageTitles: {
+    appleHealth: "Apple Health",
     familyShare: "Fortschritt mit Familie teilen",
     familyProgress: "Trainingsfortschritt",
     packagePrice: "Paketpreis-Rechner",

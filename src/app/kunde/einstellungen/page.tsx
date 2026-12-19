@@ -32,6 +32,7 @@ import { TourRestartButton } from "@/components/layout/tour-restart";
 import { NavOrderForm, type NavOrderEntry } from "@/app/app/einstellungen/nav-order-form";
 import { loadClientNav, loadDefaultClientNav } from "@/server/client-nav";
 import { BirthdayForm } from "@/components/loyalty/birthday-form";
+import { isNativeAppRequest } from "@/server/native-app";
 
 export const generateMetadata = () => pageMetadata("settings");
 
@@ -53,7 +54,7 @@ export default async function ClientSettingsPage() {
     .eq("user_id", profile.id).eq("consent_documents.kind", "ai_plan_draft").eq("granted", true).is("withdrawn_at", null).limit(1)).data?.length) : false;
   const chatAi = personal ? { offered: false, consent: false } : await chatReplyConsentOffer(membership.organizationId);
   const voiceAi = personal ? { offered: false, consent: false } : await voiceCheckinOffer(membership.organizationId);
-  const [avatarSrc, nav, navDefaults] = await Promise.all([signAvatar(avatarFileId), loadClientNav(), loadDefaultClientNav()]);
+  const [avatarSrc, nav, navDefaults, inApp] = await Promise.all([signAvatar(avatarFileId), loadClientNav(), loadDefaultClientNav(), isNativeAppRequest()]);
   const toEntry = (i: (typeof nav)[number]): NavOrderEntry => ({ href: i.href, label: i.label, icon: i.icon, locked: Boolean(i.locked), group: i.group });
   const birthDate = personal ? null : (await supabase.from("clients").select("birth_date").eq("id", clientId).maybeSingle()).data?.birth_date ?? null;
   const referralUrl = code && orgSlug ? `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/bewerbung/${orgSlug}?ref=${code}` : null;
@@ -113,6 +114,7 @@ export default async function ClientSettingsPage() {
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><NotInDemo><MfaPanel /></NotInDemo></CardBody></Card>
       {passkeyEnabled && <Card id="app-sperre"><CardHeader title={t("everyday.lock.title")} /><CardBody><AppLockSettings userId={user.id} /></CardBody></Card>}
       {passkeyEnabled && <Card id="passkeys"><CardHeader title={t("auth.passkey.title")} /><CardBody><NotInDemo><PasskeyPanel /></NotInDemo></CardBody></Card>}
+      {inApp && <Card id="apple-health"><CardHeader title={t("healthSync.settingsCard.title")} description={t("healthSync.settingsCard.text")} action={<ButtonLink href="/kunde/apple-health" variant="secondary" size="sm">{t("healthSync.settingsCard.open")}</ButtonLink>} /></Card>}
       <Card id="geraete"><CardHeader title={t("sAll.devices.title")} description={t("sAll.devices.text")} /><CardBody><DevicesPanel /></CardBody></Card>
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
       {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}

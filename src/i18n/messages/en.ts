@@ -44,6 +44,7 @@ import { enNutriExtra } from "./nutri-extra/en";
 import { enSTraining } from "./s-training/en";
 import { enSNutrition } from "./s-nutrition/en";
 import { enSAll } from "./s-all/en";
+import { enHealthSync } from "./health-sync/en";
 import { enCoachS3 } from "./coach-s3/en";
 import { enCoachExtra } from "./coach-extra/en";
 import { enCoachGrowth } from "./coach-growth/en";
@@ -96,6 +97,7 @@ export const en: Messages = {
   sTraining: enSTraining,
   sNutrition: enSNutrition,
   sAll: enSAll,
+  healthSync: enHealthSync,
   coachS3: enCoachS3,
   coachExtra: enCoachExtra,
   coachGrowth: enCoachGrowth,
@@ -1042,7 +1044,7 @@ export const en: Messages = {
     date: "Date",
     value: "Value",
     source: "Source",
-    sources: { manual: "Manual", checkin: "Check-in", import: "Import" },
+    sources: { manual: "Manual", checkin: "Check-in", import: "Import", health: "Apple Health" },
     sourceNote: "Method",
     sourceNoteHint: "Required for body fat, e.g. caliper or BIA scale. No value is calculated.",
     add: "Add measurement",
@@ -3272,6 +3274,7 @@ export const en: Messages = {
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
   pageTitles: {
+    appleHealth: "Apple Health",
     familyShare: "Share progress with family",
     familyProgress: "Training progress",
     packagePrice: "Package price calculator",
