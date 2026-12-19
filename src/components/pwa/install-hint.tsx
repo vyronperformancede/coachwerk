@@ -10,6 +10,8 @@ interface BeforeInstallPromptEvent extends Event { prompt: () => Promise<void>; 
 const DISMISS_KEY = "cw_install_dismissed";
 
 function isStandalone() {
+  // In der iOS-App (Capacitor, User-Agent-Zusatz A-I-1-iOS) gibt es nichts zu installieren
+  if (navigator.userAgent.includes("A-I-1-iOS")) return true;
   return window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 }
 export function isIos() {
