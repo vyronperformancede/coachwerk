@@ -414,6 +414,8 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
             )}
             <Button size="sm" variant="ghost" data-testid="tracker-timer" aria-label={t("trainingTools.timer.open")} onClick={() => setTool("timer")}><TimerReset className="size-4" aria-hidden /></Button>
             <Button size="sm" variant={notStarted ? "secondary" : "primary"} onClick={() => setConfirm("finish")}>{t("workout.finish")}</Button>
+            <IconAction data-testid="tracker-abandon" label={t("workout.abandonLabel")} className="hover:text-danger"
+              onClick={() => setConfirm("abandon")}><Trash2 className="size-4" aria-hidden /></IconAction>
           </div>
         </div>
         {!online && <p className="mt-2 text-xs text-warning">{t("workout.offline")}</p>}
@@ -429,6 +431,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
       {confirm && (
         <Card className="mb-4 space-y-3 border-gold/50 p-4" role="alertdialog" aria-labelledby="confirm-title">
           <p id="confirm-title" className="font-medium">{confirm === "finish" ? t("workout.finishConfirm") : t("workout.abandonConfirm")}</p>
+          {confirm === "abandon" && <p className="text-sm text-fg-2">{t("workout.abandonHint")}</p>}
           {confirm === "finish" && (
             <>
               <label className="block space-y-1 text-sm">
@@ -465,7 +468,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
               setConfirm(null);
               setRestEnd(null);
               if (confirm === "abandon") router.push(paths.home);
-            }}>{t("common.confirm")}</Button>
+            }}>{confirm === "abandon" ? t("workout.abandon") : t("common.confirm")}</Button>
           </div>
         </Card>
       )}

@@ -14,6 +14,9 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Training: Verwerfen direkt per Papierkorb", items: [
+    "Neben „Training abschließen“ sitzt jetzt ein Papierkorb. Damit verwirfst du ein Training direkt, nach einer kurzen Sicherheitsabfrage.",
+  ] },
   { date: "2026-12-19", title: "Training: Tasten der Übungskarte erklärt, Überspringen mit Rückgängig", items: [
     "Lange drücken (am Computer: darüberfahren) zeigt bei jeder Taste der Übungskarte, was sie tut.",
     "Übersprungene Übungen zeigen jetzt klar, was gezählt wird, und lassen sich mit „Rückgängig“ zurückholen.",
@@ -406,6 +409,9 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Training: discard right from the bin", items: [
+    "There's now a bin next to “Finish workout”. Use it to discard a workout straight away, after a short confirmation.",
+  ] },
   { date: "2026-12-19", title: "Training: exercise card buttons explained, skip with undo", items: [
     "Press and hold (on a computer: hover) any button on an exercise card to see what it does.",
     "Skipped exercises now say clearly what counts and can be brought back with “Undo”.",
@@ -798,6 +804,9 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "Antrenman: çöp kutusuyla doğrudan sil", items: [
+    "„Antrenmanı bitir“ yanında artık bir çöp kutusu var. Kısa bir onaydan sonra antrenmanı doğrudan silersin.",
+  ] },
   { date: "2026-12-19", title: "Antrenman: egzersiz kartı tuşları açıklandı, geri alınabilir atlama", items: [
     "Egzersiz kartındaki bir tuşa basılı tut (bilgisayarda üzerine gel), ne yaptığını gösterir.",
     "Atlanan egzersizler artık neyin sayıldığını açıkça gösterir ve „Geri al“ ile geri getirilebilir.",

@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Training verwerfen per Papierkorb (2026-12-19)
+
+### Geändert
+- Trainings-Tracker: Papierkorb (`IconAction`, `tracker-abandon`) neben „Training abschließen“ öffnet direkt die Sicherheitsabfrage „Training verwerfen“ mit Hinweis (nicht gewertet, nicht rückgängig); Bestätigungstaste heißt dort „Verwerfen“. Hilfe-Tipp de/en/tr. Keine Migration.
+
 ## [Unreleased] – Übungskarte: Tasten erklärt, Überspringen mit Rückgängig (2026-12-19)
 
 ### Geändert
