@@ -14,7 +14,7 @@ import { nutrientsFor } from "@/lib/nutrition/calc";
 import { rateLimit } from "@/lib/rate-limit";
 import { foodFormSchema, logEntrySchema, MEAL_SLOTS } from "@/lib/validation/nutrition";
 import type { ActionState } from "@/lib/action-state";
-import { BANK_BOOST_MAX, BANK_MODES, PAUSE_MAX_DAYS, PAUSE_MODES, pauseDays } from "@/lib/nutrition/smart";
+import { BANK_BOOST_MAX, BANK_MIN_RANGE, BANK_MIN_UNITS, BANK_MODES, PAUSE_MAX_DAYS, PAUSE_MODES, pauseDays } from "@/lib/nutrition/smart";
 
 const uuid = z.string().uuid();
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -382,6 +382,9 @@ const bankSchema = z.object({
   // Abweichung vom Tagesziel je Wochentag; null = automatisch
   boost: z.array(z.number().int().min(-BANK_BOOST_MAX).max(BANK_BOOST_MAX).nullable()).length(7),
   proteinFixed: z.boolean(),
+  // Untergrenze je Tag; fehlt, wenn der Coach sie festgelegt hat
+  min: z.object({ unit: z.enum(BANK_MIN_UNITS), value: z.number().int().nullable() })
+    .refine((m) => m.value == null || (m.value >= BANK_MIN_RANGE[m.unit][0] && m.value <= BANK_MIN_RANGE[m.unit][1])).optional(),
   // Ohne automatischen Tag muss sich alles zu null aufheben, sonst stimmt das Wochenbudget nicht
 }).refine((b) => b.boost.some((v) => v == null) || b.boost.reduce<number>((s, v) => s + (v ?? 0), 0) === 0);
 
@@ -394,6 +397,7 @@ export async function saveWeekBankAction(payload: unknown): Promise<Result> {
   const { error } = await supabase.from("client_nutrition_settings").upsert({
     client_id: clientId, organization_id: membership.organizationId,
     week_start: parsed.data.weekStart, bank_mode: parsed.data.mode, bank_boost: parsed.data.boost as number[], bank_protein_fixed: parsed.data.proteinFixed,
+    ...(parsed.data.min ? { bank_min_unit: parsed.data.min.unit, bank_min_value: parsed.data.min.value } : {}),
     updated_at: new Date().toISOString(),
   });
   return error ? { ok: false, error: "errors.generic" } : done();

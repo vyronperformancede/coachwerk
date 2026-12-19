@@ -470,7 +470,7 @@ export const helpTr: HelpTexts = {
         "Haftalık kalori hesabı: günlüğünün altında haftalık bütçeni (günlük hedef × 7) ve bakiyeni görürsün. Kaydı olan her tamamlanmış gün sayılır: tasarruf edilen kaloriler yeşil, fazlası turuncu görünür.",
         "Altında, haftanın tutması için kalan günlerde ne kadar yiyebileceğin yazar. Öneri günlük hedefinin %80 ile %125'i arasında kalır.",
         "Haftalık hesabı ayarla: Hesabın altındaki “Haftalık hesabı ayarla”ya dokun. Haftanın hangi gün başlayacağını, tasarrufun eşit mi yoksa öncelikle planlı antrenman günlerine mi dağıtılacağını ve proteinin sabit kalıp kalmayacağını seç (o zaman sadece karbonhidrat ve yağ uyum sağlar).",
-        "Gün başına kalori: Yedi alanda günlük hedefinden önerilen değerler zaten yazılı. Bir günü artır veya azalt, örneğin cumartesi 2.750 ya da pazar 1.900. Diğer günler haftanın tutması için hemen dengeler. Değiştirilen günler altın çerçevelidir, boşaltılan alan yine otomatik olur, \"Öneriye sıfırla\" her şeyi geri alır. Sınırlar: Bir gün günlük hedefinin en fazla 1.500 kcal üstünde veya altında olur ve asla %60'ının altına düşmez.",
+        "Gün başına kalori: Yedi alanda günlük hedefinden önerilen değerler zaten yazılı. Bir günü artır veya azalt, örneğin cumartesi 2.750 ya da pazar 1.900. Diğer günler haftanın tutması için hemen dengeler. Değiştirilen günler altın çerçevelidir, boşaltılan alan yine otomatik olur, \"Öneriye sıfırla\" her şeyi geri alır. Sınırlar: Bir gün günlük hedefinin en fazla 1.500 kcal üstünde veya altında olur ve asla alt sınırının altına düşmez. Bunu \"Hiçbir gün şunun altında değil\" altında yüzde veya kcal olarak ayarlarsın (varsayılan %60); koçun belirlediyse sadece koçun değiştirebilir.",
         "Gün veya hafta: Günlüğün üstünde hesaplamayı gün ve hafta arasında değiştirirsin. Hafta görünümü haftalık hedef − yenen = kalan, haftanın makrolarını ve kaç gün kaldığını gösterir.",
         "Göz kararı antrenmanı: “Göz kararı antrenmanı” kartında modu aç. Bir sonraki girişte kaloriler gizlenir. Tahminini gir ve “Göster”e dokun, ne kadar saptığını görürsün.",
         "Kart kaç tahmin yaptığını, ortalama ne kadar saptığını ve 20 tahminden sonra gelişip gelişmediğini gösterir.",
@@ -2087,6 +2087,7 @@ export const helpTr: HelpTexts = {
         "„Takviye planı“ altında danışanın işaretleyebileceği kayıtlar eklersin. Sağ üstte son 7 günün alım oranını, üstünde son oruçları görürsün.",
       ],
       tips: [
+        "\"Haftalık hesap: gün başına alt sınır\" altında tek bir günün ne kadar düşebileceğini belirlersin, günlük hedefin yüzdesi veya kcal olarak. \"Belirle ve kilitle\" ile danışan değiştiremez, \"Danışana serbest bırak\" ile yeniden değiştirebilir.",
         "Hedef değerleri olan aktif bir beslenme planı bu günlük hedeflerden önceliklidir.",
         "„Beslenmeyi yönet“ yetkisi olan ekip üyeleri değişiklik yapabilir. Danışanı yalnızca görebilenler her şeyi salt okunur görür.",
         "Öneriler hedefi haftada en fazla 250 kcal değiştirir ve asla 1.200 kcal'nin altına inmez.",

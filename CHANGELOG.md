@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Wochenkonto: Untergrenze je Tag einstellbar, Tippen ersetzt Wert (2026-12-19)
+
+### Neu
+- Migration `20261219000200_week_bank_min.sql`: `client_nutrition_settings.bank_min_unit` (pct/kcal), `bank_min_value` (pct 30–95, kcal 500–5000, NULL = 60 %), `bank_min_by_staff`; Trigger `private.week_bank_min_guard` (Kunde kann gesperrte Grenze nicht ändern, Kennzeichen nur per RPC), RPC `set_client_bank_min` (Recht `nutrition.manage`)
+- `BankMinField` (Umschalter Prozent/kcal) in den Wochenkonto-Einstellungen und Karte „Wochenkonto: Untergrenze je Tag“ in `/app/kunden/[id]/ernaehrungsziele` (festlegen und sperren / freigeben); `bankDayMin`, `convertBankMin`, `typedOver` in `src/lib/nutrition/smart.ts`
+
+### Geändert
+- Tagesfelder: Textfelder mit Ziffernblock, Antippen markiert, erste Eingabe ersetzt den alten Wert; Hinweis, wenn auf ±1.500 kcal begrenzt
 ## [Unreleased] – Wochenkonto: Kalorien je Tag mit Vorschlagswerten (2026-12-19)
 
 ### Geändert

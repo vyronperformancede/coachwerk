@@ -8,6 +8,7 @@ import { requireClient, requirePermission } from "@/server/auth";
 import { loadOrgFeatures } from "@/server/billing";
 import { rateLimit } from "@/lib/rate-limit";
 import { SUPPLEMENT_TIMINGS, WEEKLY_RATES } from "@/lib/nutrition/day-goals";
+import { BANK_MIN_RANGE, BANK_MIN_UNITS } from "@/lib/nutrition/smart";
 import type { ActionState } from "@/lib/action-state";
 
 /**
@@ -96,6 +97,22 @@ export async function saveClientGoalsAction(_prev: ActionState, form: FormData):
   if (error) return { error: rpcError(error.message), data: raw };
   refreshStaff(clientId.data);
   return { ok: true, message: "nutriGoals.coach.saved" };
+}
+
+/** Wochenkonto-Untergrenze eines Kunden festlegen (lock) oder für den Kunden freigeben. */
+const bankMinSchema = z.object({
+  clientId: uuid, unit: z.enum(BANK_MIN_UNITS), value: z.number().int().nullable(), lock: z.boolean(),
+}).refine((m) => m.value == null || (m.value >= BANK_MIN_RANGE[m.unit][0] && m.value <= BANK_MIN_RANGE[m.unit][1]));
+
+export async function setClientBankMinAction(payload: unknown): Promise<{ ok: boolean; error?: string }> {
+  await requirePermission("nutrition.manage");
+  const p = bankMinSchema.safeParse(payload);
+  if (!p.success) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_client_bank_min", { p_client: p.data.clientId, p_unit: p.data.unit, p_value: p.data.value as number, p_lock: p.data.lock });
+  if (error) return { ok: false, error: rpcError(error.message) };
+  refreshStaff(p.data.clientId);
+  return { ok: true };
 }
 
 // ---------------------------------------------------------------------------

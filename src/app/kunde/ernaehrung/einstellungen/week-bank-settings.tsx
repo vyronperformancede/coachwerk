@@ -10,11 +10,13 @@ import { Card } from "@/components/ui/card";
 import { Checkbox, Input, Select } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { formatNumber } from "@/i18n/format";
-import { BANK_BOOST_MAX, BANK_DAY_MIN, BANK_MODES, bankBase, type BankMode } from "@/lib/nutrition/smart";
+import { BANK_BOOST_MAX, BANK_MODES, bankBase, bankDayMin, typedOver, type BankMode } from "@/lib/nutrition/smart";
+import { BankMinField, bankMinValid, type BankMinValue } from "@/components/nutrition/bank-min-field";
 import { saveWeekBankAction } from "../actions";
 
 /** boost: Abweichung vom Tagesziel je Wochentag (0 = Montag), null = automatisch. */
-export interface WeekBankValues { weekStart: number; mode: BankMode; boost: (number | null)[]; proteinFixed: boolean }
+/** min: Untergrenze je Tag; minLocked = vom Coach festgelegt (nur Anzeige). */
+export interface WeekBankValues { weekStart: number; mode: BankMode; boost: (number | null)[]; proteinFixed: boolean; min: BankMinValue; minLocked: boolean }
 
 const AUTO: (number | null)[] = [null, null, null, null, null, null, null];
 const round10 = (n: number) => Math.round(n / 10) * 10;
@@ -40,7 +42,8 @@ export function WeekBankSettings({ values, kcalGoal }: { values: WeekBankValues;
   const shown = (d: number) => (base ? (v.boost[d] != null ? Math.round(base[d]) : round10(base[d])) : null);
   const fixedSum = v.boost.reduce<number>((s, b) => s + (b ?? 0), 0);
   const noAuto = v.boost.every((b) => b != null) && fixedSum !== 0;
-  const minDay = goal ? Math.round(goal * BANK_DAY_MIN) : null;
+  const minDay = goal ? bankDayMin(goal, v.min.unit, v.min.value) : null;
+  const minOk = bankMinValid(v.min);
   const tooLow = !!base && !!minDay && base.some((k) => k < minDay);
   const customized = v.boost.some((b) => b != null);
   const sign = (n: number) => (n > 0 ? `+${formatNumber(n, locale)}` : n < 0 ? `−${formatNumber(-n, locale)}` : "±0");
@@ -57,7 +60,8 @@ export function WeekBankSettings({ values, kcalGoal }: { values: WeekBankValues;
   };
   const save = () => start(async () => {
     setMsg(null);
-    const r = await saveWeekBankAction(v);
+    const { min, minLocked, ...rest } = v;
+    const r = await saveWeekBankAction(minLocked ? rest : { ...rest, min });
     setMsg(r.ok ? { ok: true, text: "common.savedSuccess" } : { ok: false, text: (r.error ?? "errors.generic") as MessageKey });
     if (r.ok) router.refresh();
   });
@@ -99,13 +103,14 @@ export function WeekBankSettings({ values, kcalGoal }: { values: WeekBankValues;
                   aria-label={t(`training.weekdays.${d}` as MessageKey)}
                   className={cn("px-1 text-center tabular-nums", fixed ? "font-semibold ring-1 ring-gold" : goal && "text-fg-2")}
                   data-testid={`bank-day-${d}`} data-fixed={fixed ? "1" : "0"}
-                  onFocus={(e) => { const el = e.currentTarget; setEditing({ day: d, text: value, orig: value, fresh: true }); setTimeout(() => el.select(), 0); }}
+                  onFocus={(e) => { setEditing({ day: d, text: value, orig: value, fresh: true }); e.currentTarget.select(); }}
                   onMouseUp={(e) => { if (editing?.day === d && editing.fresh) e.preventDefault(); }}
+                  onPointerUp={(e) => { if (editing?.day === d && editing.fresh) e.preventDefault(); }}
                   onChange={(e) => {
                     let text = e.target.value;
                     // Erste Eingabe nach dem Antippen ersetzt den alten Wert (falls das Markieren nicht gegriffen hat)
                     const ed = editing?.day === d ? editing : null;
-                    if (ed?.fresh && ed.orig && text.length > ed.orig.length && text.startsWith(ed.orig)) text = text.slice(ed.orig.length);
+                    if (ed?.fresh) text = typedOver(ed.orig, text);
                     text = text.replace(goal ? /[^0-9]/g : /(?!^-)[^0-9]/g, "").slice(0, 5);
                     setEditing({ day: d, text, orig: ed ? ed.orig : value, fresh: false });
                     take(d, text, false);
@@ -140,9 +145,14 @@ export function WeekBankSettings({ values, kcalGoal }: { values: WeekBankValues;
           </button>
         )}
       </fieldset>
+      <fieldset className="space-y-1 border-t border-line pt-4">
+        <legend className="sr-only">{t("smart.nutrition.bankMin.label")}</legend>
+        <BankMinField value={v.min} goal={goal} disabled={v.minLocked} onChange={(min) => setV({ ...v, min })} />
+        {v.minLocked && <p className="text-xs text-gold" data-testid="bank-min-locked">{t("smart.nutrition.bankMin.locked")}</p>}
+      </fieldset>
       <Checkbox label={t("smart.nutrition.bankSettings.proteinFixed")} checked={v.proteinFixed} onChange={(e) => setV({ ...v, proteinFixed: e.target.checked })} data-testid="bank-protein-fixed" />
       {msg && <p role="status" className={cn("text-sm", msg.ok ? "text-success" : "text-danger")}>{t(msg.text)}</p>}
-      <Button onClick={save} loading={pending} disabled={noAuto || tooLow} data-testid="bank-save">{t("smart.nutrition.bankSettings.save")}</Button>
+      <Button onClick={save} loading={pending} disabled={noAuto || tooLow || !minOk} data-testid="bank-save">{t("smart.nutrition.bankSettings.save")}</Button>
     </Card>
   );
 }

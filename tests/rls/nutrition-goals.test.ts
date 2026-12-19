@@ -99,6 +99,31 @@ describe("Tagesziele", () => {
   });
 });
 
+describe("Wochenkonto-Untergrenze", () => {
+  const minOf = async () => (await clientA.client.from("client_nutrition_settings").select("bank_min_unit, bank_min_value, bank_min_by_staff").eq("client_id", clientRowA).single()).data;
+  it("Kunde stellt selbst ein (Prozent oder kcal, im Bereich), Kennzeichen 'vom Team' kann er nicht setzen", async () => {
+    expect((await clientA.client.from("client_nutrition_settings").update({ bank_min_unit: "pct", bank_min_value: 50, bank_min_by_staff: true }).eq("client_id", clientRowA)).error).toBeNull();
+    expect(await minOf()).toEqual({ bank_min_unit: "pct", bank_min_value: 50, bank_min_by_staff: false });
+    expect((await clientA.client.from("client_nutrition_settings").update({ bank_min_value: 20 }).eq("client_id", clientRowA)).error).not.toBeNull();
+    expect((await clientA.client.from("client_nutrition_settings").update({ bank_min_unit: "kcal", bank_min_value: 50 }).eq("client_id", clientRowA)).error).not.toBeNull();
+  });
+  it("Coach legt fest und sperrt; Kunde kann nicht mehr ändern; nach Freigabe wieder", async () => {
+    expect((await assistantA.client.rpc("set_client_bank_min", { p_client: clientRowA, p_unit: "kcal", p_value: 1400, p_lock: true })).error).not.toBeNull();
+    expect((await ownerB.client.rpc("set_client_bank_min", { p_client: clientRowA, p_unit: "kcal", p_value: 1400, p_lock: true })).error).not.toBeNull();
+    expect((await clientA.client.rpc("set_client_bank_min", { p_client: clientRowA, p_unit: "kcal", p_value: 1400, p_lock: false })).error).not.toBeNull();
+    expect((await coachA.client.rpc("set_client_bank_min", { p_client: clientRowA, p_unit: "kcal", p_value: 1400, p_lock: true })).error).toBeNull();
+    expect(await minOf()).toEqual({ bank_min_unit: "kcal", bank_min_value: 1400, bank_min_by_staff: true });
+    expect((await clientA.client.from("client_nutrition_settings").update({ bank_min_value: 1000 }).eq("client_id", clientRowA)).error).not.toBeNull();
+    expect((await clientA.client.from("client_nutrition_settings").update({ bank_min_by_staff: false }).eq("client_id", clientRowA)).error).toBeNull();
+    expect((await minOf())?.bank_min_by_staff).toBe(true);
+    // Andere Einstellungen bleiben für den Kunden änderbar
+    expect((await clientA.client.from("client_nutrition_settings").update({ week_start: 5 }).eq("client_id", clientRowA)).error).toBeNull();
+    expect((await coachA.client.rpc("set_client_bank_min", { p_client: clientRowA, p_unit: "kcal", p_value: 1400, p_lock: false })).error).toBeNull();
+    expect((await clientA.client.from("client_nutrition_settings").update({ bank_min_value: 1000 }).eq("client_id", clientRowA)).error).toBeNull();
+    expect(await minOf()).toEqual({ bank_min_unit: "kcal", bank_min_value: 1000, bank_min_by_staff: false });
+  });
+});
+
 describe("Adaptives Kalorienziel", () => {
   let suggestionId: string;
   it("Wochenvorschlag aus Zufuhr und Gewichtstrend, begrenzt auf ±250 kcal", async () => {

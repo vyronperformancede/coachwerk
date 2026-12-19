@@ -470,7 +470,7 @@ export const helpEn: HelpTexts = {
         "Weekly calorie account: below your diary you see your weekly budget (daily goal × 7) and your balance. Every completed day with entries counts: saved calories show in green, too many in orange.",
         "Below that you see how much you can eat on the remaining days so the week adds up. The suggestion stays between 80 and 125% of your daily goal.",
         "Set up the weekly budget: tap “Set up weekly budget” below the account. Choose the day your week starts, whether savings are spread evenly or mainly on your planned training days, and whether protein stays fixed (then only carbs and fat adjust).",
-        "Calories per day: the seven fields already show the suggested values from your daily goal. Move a day up or down, for example Saturday 2,750 or Sunday 1,900. The other days balance it at once so the week adds up. Changed days have a gold border, a cleared field becomes automatic again, and \"Reset to suggestion\" undoes everything. Limits: a day is at most 1,500 kcal above or below your daily goal and never below 60 % of it.",
+        "Calories per day: the seven fields already show the suggested values from your daily goal. Move a day up or down, for example Saturday 2,750 or Sunday 1,900. The other days balance it at once so the week adds up. Changed days have a gold border, a cleared field becomes automatic again, and \"Reset to suggestion\" undoes everything. Limits: a day is at most 1,500 kcal above or below your daily goal and never below your minimum. Set it under \"No day below\" in percent or kcal (default 60 %); if your coach has set it, only your coach can change it.",
         "Day or week: at the top of the diary you switch the calculation between day and week. The week view shows weekly goal − eaten = left, the week's macros and how many days are left.",
         "Eyeball training: turn the mode on in the “Eyeball training” card. With your next entry the calories are hidden. Enter your estimate and tap “Reveal” to see how far off you were.",
         "The card shows how many estimates you made, how far off you are on average and, from 20 estimates on, whether you are getting better.",
@@ -2087,6 +2087,7 @@ export const helpEn: HelpTexts = {
         "Under “Supplement plan” you add entries the client can tick off. Top right shows the last 7 days' adherence; above it the latest fasts.",
       ],
       tips: [
+        "Under \"Weekly budget: minimum per day\" you set how low a single day may go, as a percentage of the daily goal or in kcal. \"Set and lock\" stops the client from changing it, \"Release to client\" lets them again.",
         "An active nutrition plan with targets takes priority over these daily goals.",
         "Team members with the “Manage nutrition” permission can make changes. Anyone who can only view the client sees everything read-only.",
         "Suggestions change the goal by at most 250 kcal per week and never go below 1,200 kcal.",
