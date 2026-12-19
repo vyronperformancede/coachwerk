@@ -1,0 +1,25 @@
+A-I-1 by VYRON; koçlar, danışanları ve kendi başına antrenman yapan herkes için hepsi bir arada fitness platformudur.
+
+DANIŞANLAR VE KENDİ TAKİBİNİ YAPANLAR İÇİN
+• Set takibi, dinlenme zamanlayıcısı, süper setler ve koşu antrenmanı içeren antrenman planları
+• Barkod tarama, makrolar ve tariflerle beslenme günlüğü
+• Apple Sağlık'tan uyku, dinlenme nabzı ve HRV ile toparlanma ışığı
+• Check-in'ler, ilerleme fotoğrafları, ölçüler ve hedef tahmini
+• Alışkanlıklar, seriler ve başarılar
+• Koçunla sohbet
+
+KOÇLAR İÇİN
+• Danışanlar, planlar ve check-in'ler tek yerde
+• Şablonlarla antrenman ve beslenme planları
+• Mesajlar, randevular ve görevler
+• Bir şey olduğunda anlık bildirimler
+
+İPHONE'DA
+• Apple Sağlık: Uyku, dinlenme nabzı ve HRV yalnızca onayınla okunur. A-I-1, Apple Sağlık'a hiçbir veri yazmaz.
+• Mesajlar, check-in'ler ve randevular için anlık bildirimler
+• Passkey ile Face ID girişi
+
+GİZLİLİK
+Sunucular AB'de (Frankfurt). Bildirimler sağlık verisi içermez. Verilerini istediğin zaman dışa aktarabilir veya hesabını silebilirsin.
+
+Uygulamayı kullanmak için bir A-I-1 hesabına ihtiyacın var.

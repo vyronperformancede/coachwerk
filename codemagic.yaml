@@ -47,3 +47,37 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  # Store-Eintrag (Texte de/en/tr + Bilder aus mobile/fastlane/) hochladen; mit SUBMIT=true zur Prüfung einreichen.
+  ios-store-metadata:
+    name: iOS-App → Store-Eintrag
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: A-I-1
+    environment:
+      vars:
+        SUBMIT: "false"
+        STORE_BUILD: ""
+    scripts:
+      - name: Store-Eintrag hochladen
+        script: |
+          jq -n --arg k "$APP_STORE_CONNECT_KEY_IDENTIFIER" --arg i "$APP_STORE_CONNECT_ISSUER_ID" --arg p "$APP_STORE_CONNECT_PRIVATE_KEY" \
+            '{key_id:$k, issuer_id:$i, key:$p, in_house:false}' > /tmp/asc_key.json
+          EXTRA=""
+          if [ -n "$STORE_BUILD" ]; then EXTRA="build_number:$STORE_BUILD"; fi
+          fastlane run deliver \
+            api_key_path:/tmp/asc_key.json \
+            app_identifier:de.vyronshop.ai1 \
+            platform:ios \
+            metadata_path:mobile/fastlane/metadata \
+            screenshots_path:mobile/fastlane/screenshots \
+            skip_binary_upload:true \
+            overwrite_screenshots:true \
+            force:true \
+            run_precheck_before_submit:false \
+            automatic_release:false \
+            submit_for_review:$SUBMIT \
+            submission_information:'{"add_id_info_uses_idfa":false,"export_compliance_uses_encryption":false}' \
+            $EXTRA
+          rm -f /tmp/asc_key.json

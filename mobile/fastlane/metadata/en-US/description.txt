@@ -1,0 +1,25 @@
+A-I-1 by VYRON is the all in one fitness platform for coaches, their clients and everyone who trains on their own.
+
+FOR CLIENTS AND SELF-TRACKERS
+• Workout plans with set tracking, rest timer, supersets and running
+• Food diary with barcode scan, macros and recipes
+• Recovery light from sleep, resting heart rate and HRV, straight from Apple Health
+• Check-ins, progress photos, measurements and goal forecast
+• Habits, streaks and achievements
+• Chat with your coach
+
+FOR COACHES
+• Clients, plans and check-ins in one place
+• Workout and nutrition plans with templates
+• Messages, appointments and tasks
+• Push notifications when something happens
+
+ON YOUR IPHONE
+• Apple Health: sleep, resting heart rate and HRV are read only with your consent. A-I-1 never writes to Apple Health.
+• Push notifications for messages, check-ins and appointments
+• Sign in with Face ID using passkeys
+
+PRIVACY
+Servers in the EU (Frankfurt). Notifications never contain health data. You can export your data or delete your account at any time.
+
+You need an A-I-1 account to use the app.
