@@ -129,6 +129,7 @@ export const helpEn: HelpTexts = {
         "Each exercise shows a picture of the muscles that work.",
         "Tap the “i” on an exercise to see its description, steps and common mistakes in your language. The “i” is also in “Choose exercise”.",
         "You can pause a workout and continue later.",
+        "Changed your mind? Tap the bin next to “Finish workout” at the top and confirm with “Discard”. The workout then won't count.",
         "Added an exercise by mistake? Tap the bin at the top right of the exercise.",
         "Want to leave an exercise out? Tap the button with the arrow and bar (next to the bin). The exercise folds up and shows “Skipped”. Open sets won't count, ticked sets stay saved. Tap “Undo” to bring it back.",
         "Not sure what a button does? Press and hold it to see its name. On a computer, just hover over it.",

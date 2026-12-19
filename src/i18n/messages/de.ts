@@ -887,6 +887,8 @@ export const de = {
     pausedHint: "Training pausiert, die Trainingszeit steht.",
     abandon: "Verwerfen",
     abandonConfirm: "Training abbrechen und verwerfen?",
+    abandonLabel: "Training verwerfen",
+    abandonHint: "Das Training wird beendet und nicht gewertet. Das lässt sich nicht rückgängig machen.",
     skip: "Übung überspringen",
     skipped: "Übersprungen",
     skippedHint: "Übersprungen – diese Übung wird nicht gewertet.",

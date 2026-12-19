@@ -7,6 +7,13 @@ import { cn } from "./cn";
 const HOLD_MS = 450;
 const SHOW_MS = 2200;
 
+// Fokus-Erklärung nur bei Tastatur-Bedienung (nicht nach Tippen oder programmatischem Fokus)
+let keyboardNav = false;
+if (typeof window !== "undefined") {
+  window.addEventListener("keydown", (e) => { if (e.key === "Tab") keyboardNav = true; }, true);
+  window.addEventListener("pointerdown", () => { keyboardNav = false; }, true);
+}
+
 /**
  * Icon-Taste mit Erklärung: Am Desktop erscheint der Name beim Darüberfahren bzw. Tastatur-Fokus,
  * auf dem Handy beim langen Drücken als kleine Blase (ohne die Aktion auszulösen).
@@ -31,6 +38,16 @@ export function IconAction({ label, children, onClick, className, ...rest }: Omi
     longPressed.current = false;
     cancelHold();
     if (e.pointerType === "mouse") return;
+    // Loslassen oder Scrollen irgendwo auf der Seite bricht das lange Drücken ab
+    const stop = () => {
+      cancelHold();
+      window.removeEventListener("pointerup", stop);
+      window.removeEventListener("pointercancel", stop);
+      window.removeEventListener("scroll", stop, true);
+    };
+    window.addEventListener("pointerup", stop);
+    window.addEventListener("pointercancel", stop);
+    window.addEventListener("scroll", stop, true);
     hold.current = window.setTimeout(() => {
       longPressed.current = true;
       setShow(true);
@@ -65,7 +82,7 @@ export function IconAction({ label, children, onClick, className, ...rest }: Omi
         onPointerDown={onPointerDown} onPointerUp={cancelHold} onPointerCancel={cancelHold}
         onPointerEnter={(e) => { if (e.pointerType === "mouse") showSoon(); }}
         onPointerLeave={(e) => { if (e.pointerType === "mouse") hideNow(); else cancelHold(); }}
-        onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) showSoon(); }} onBlur={hideNow}
+        onFocus={() => { if (keyboardNav) showSoon(); }} onBlur={hideNow}
         onContextMenu={(e) => e.preventDefault()} onClick={handleClick}>
         {children}
       </Button>

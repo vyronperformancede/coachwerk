@@ -133,6 +133,7 @@ export const helpDe: HelpTexts = {
         "Bei jeder Übung zeigt ein Bild, welche Muskeln arbeiten.",
         "Tippe bei einer Übung auf das „i“, dann siehst du Beschreibung, Ausführung und häufige Fehler in deiner Sprache. Das „i“ gibt es auch schon in „Übung auswählen“.",
         "Du kannst ein Training pausieren und später fortsetzen.",
+        "Training doch nicht machen? Tippe oben neben „Training abschließen“ auf den Papierkorb und bestätige mit „Verwerfen“. Das Training wird dann nicht gewertet.",
         "Übung aus Versehen hinzugefügt? Tippe bei der Übung auf den Mülleimer oben rechts.",
         "Übung auslassen? Tippe auf die Taste mit dem Pfeil und Strich (neben dem Mülleimer). Die Übung klappt zu und zeigt „Übersprungen“. Offene Sätze werden nicht gewertet, bereits abgehakte bleiben gespeichert. Mit „Rückgängig“ holst du sie zurück.",
         "Nicht sicher, was eine Taste tut? Halte sie kurz gedrückt, dann erscheint ihr Name. Am Computer reicht es, mit der Maus darüberzufahren.",

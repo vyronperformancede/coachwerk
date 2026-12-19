@@ -129,6 +129,7 @@ export const helpTr: HelpTexts = {
         "Her egzersizde hangi kasların çalıştığını gösteren bir görsel vardır.",
         "Bir egzersizde „i“ simgesine dokun; açıklamayı, uygulama adımlarını ve sık yapılan hataları kendi dilinde görürsün. „i“ simgesi „Egzersiz seç“ penceresinde de var.",
         "Antrenmanı duraklatıp sonra devam edebilirsin.",
+        "Vazgeçtin mi? Üstte „Antrenmanı bitir“ yanındaki çöp kutusuna dokun ve „Antrenmanı sil“ ile onayla. Antrenman o zaman sayılmaz.",
         "Yanlışlıkla egzersiz mi ekledin? Egzersizin sağ üstündeki çöp kutusuna dokun.",
         "Bir egzersizi atlamak mı istiyorsun? Çöp kutusunun yanındaki ok ve çizgili tuşa dokun. Egzersiz kapanır ve „Atlandı“ gösterir. Açık setler sayılmaz, işaretlenen setler kayıtlı kalır. „Geri al“ ile geri getirirsin.",
         "Bir tuşun ne yaptığından emin değil misin? Tuşa basılı tut, adı görünür. Bilgisayarda fareyle üzerine gelmen yeterli.",
