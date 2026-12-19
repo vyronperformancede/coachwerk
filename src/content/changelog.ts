@@ -14,6 +14,10 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Community: Personen blockieren", items: [
+    "In der Community kannst du jetzt andere Mitglieder blockieren. Ihre Beiträge und Kommentare siehst du dann nicht mehr. Die Liste und „Blockierung aufheben“ findest du auf der Community-Seite.",
+    "Konto löschen: Der Antrag zeigt jetzt, dass die Löschung spätestens innerhalb von 30 Tagen erfolgt.",
+  ] },
   { date: "2026-12-19", title: "E-Mail-Adresse selbst ändern", items: [
     "In den Einstellungen änderst du jetzt die E-Mail-Adresse, mit der du dich anmeldest. Du bestätigst die Änderung per Link an die neue Adresse. Passwort, Zwei-Faktor-Anmeldung und Face ID bleiben gleich.",
   ] },
@@ -412,6 +416,10 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Community: block people", items: [
+    "You can now block other members in the community. You will no longer see their posts and comments. The list and \"Unblock\" are on the community page.",
+    "Delete account: the request now states that deletion takes place within 30 days at the latest.",
+  ] },
   { date: "2026-12-19", title: "Change your email address yourself", items: [
     "In settings you can now change the email address you sign in with. You confirm the change via a link sent to the new address. Your password, two-factor sign-in and Face ID stay the same.",
   ] },
@@ -810,6 +818,10 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "Topluluk: kişileri engelle", items: [
+    "Toplulukta artık diğer üyeleri engelleyebilirsin. Gönderilerini ve yorumlarını artık görmezsin. Liste ve \"Engeli kaldır\" topluluk sayfasında.",
+    "Hesabı sil: Talep artık silme işleminin en geç 30 gün içinde yapıldığını gösteriyor.",
+  ] },
   { date: "2026-12-19", title: "E-posta adresini kendin değiştir", items: [
     "Ayarlarda artık giriş yaptığın e-posta adresini değiştirebilirsin. Değişikliği yeni adrese gönderilen bağlantıyla onaylarsın. Şifren, iki adımlı giriş ve Face ID aynı kalır.",
   ] },

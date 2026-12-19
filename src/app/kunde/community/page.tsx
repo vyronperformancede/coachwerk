@@ -3,7 +3,7 @@ import { MessagesSquare } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
-import { joinCommunityAction, leaveCommunityAction } from "@/server/community-actions";
+import { joinCommunityAction, leaveCommunityAction, unblockMemberAction } from "@/server/community-actions";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState, PageHeader } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
@@ -49,7 +49,10 @@ export default async function ClientCommunityPage() {
     );
   }
 
-  const { data: spaces } = await supabase.from("community_spaces").select("id, name, description").is("archived_at", null).order("created_at");
+  const [{ data: spaces }, { data: blocks }] = await Promise.all([
+    supabase.from("community_spaces").select("id, name, description").is("archived_at", null).order("created_at"),
+    supabase.from("community_blocks").select("blocked_id, blocked_name").eq("organization_id", membership.organizationId).eq("user_id", user.id).order("created_at"),
+  ]);
   return (
     <div className="space-y-6">
       <PageHeader title={t("community.title")} description={t("community.clientSubtitle", { name: profile.display_name })} />
@@ -66,6 +69,19 @@ export default async function ClientCommunityPage() {
         )}
       </Card>
       {rules}
+      <Card><CardHeader title={t("community.blockedTitle")} description={t("community.blockedHint")} /><CardBody>
+        {!blocks?.length ? <p className="text-sm text-fg-3">{t("community.noneBlocked")}</p> : (
+          <ul className="divide-y divide-line">
+            {blocks.map((b) => (
+              <li key={b.blocked_id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                <span className="font-medium">{b.blocked_name}</span>
+                <form action={unblockMemberAction}><input type="hidden" name="blockedId" value={b.blocked_id} />
+                  <Button type="submit" variant="secondary" size="sm">{t("community.unblock")}</Button></form>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardBody></Card>
       <Card><CardHeader title={t("community.profile")} /><CardBody className="space-y-6">
         <ActionForm action={joinCommunityAction} submitLabel={t("common.save")} variant="secondary">
           <Field label={t("community.displayName")} hint={t("community.displayNameHint")}>{(p) => <Input {...p} name="display_name" required minLength={2} maxLength={40} defaultValue={profile.display_name} />}</Field>

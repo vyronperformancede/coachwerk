@@ -607,6 +607,7 @@ export const deExt = {
     emptyFeed: "Noch keine Beiträge.", team: "Team", pinned: "Angeheftet", hiddenBadge: "Ausgeblendet", edited: "bearbeitet",
     hide: "Ausblenden", unhide: "Einblenden", pin: "Anheften", unpin: "Lösen",
     comment: "Kommentieren", yourComment: "Dein Kommentar",
+    block: "Person blockieren", blockConfirm: "Blockieren? Du siehst Beiträge und Kommentare dieser Person dann nicht mehr. Sie erfährt davon nichts.", blockYes: "Ja, blockieren", blocked: "Person blockiert. Ihre Inhalte sind für dich ausgeblendet.", blockedTitle: "Blockierte Personen", blockedHint: "Inhalte dieser Personen siehst du nicht. Du kannst die Blockierung jederzeit aufheben.", unblock: "Blockierung aufheben", noneBlocked: "Du hast niemanden blockiert.",
     report: "Melden", sendReport: "Meldung senden", reason: "Grund", reportNote: "Hinweis", reported: "Danke, die Meldung wurde an das Team übermittelt.",
     reasons: { spam: "Spam/Werbung", offensive: "Beleidigend", health: "Gefährliche Gesundheitsinhalte", privacy: "Privatsphäre verletzt", other: "Sonstiges" },
     reactions: { like: "Gefällt mir", strong: "Stark", fire: "Feuer", clap: "Applaus" },

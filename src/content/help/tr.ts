@@ -2376,7 +2376,7 @@ export const helpTr: HelpTexts = {
         "„Meydan okumalar“ı aç ve „Yeni meydan okuma“ya dokun, örneğin adım veya antrenman.",
         "Danışanlar anonim bir sıralama görür ve rozet kazanır.",
       ],
-      tips: ["Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir.", "Bir gönderiyi gizlersen fotoğrafları ve videoları da başkalarına görünmez olur."],
+      tips: ["Danışanlar diğer danışanların gönderilerini ve yorumlarını şikâyet edebilir ya da kişiyi engelleyebilir. Engellenen içerikler yalnızca onlar için gizlenir; şikâyetler incelemen için sana gelir.", "Kilo verme veya kalori üzerine meydan okumalar bilerek mümkün değildir.", "Bir gönderiyi gizlersen fotoğrafları ve videoları da başkalarına görünmez olur."],
     },
     "team-challenges": {
       title: "Sıralamalı takım meydan okumaları",

@@ -2381,7 +2381,7 @@ export const helpDe: HelpTexts = {
         "Öffne „Challenges“ und tippe auf „Neue Challenge“, zum Beispiel Schritte oder Trainings.",
         "Kunden sehen eine anonyme Rangliste und bekommen Abzeichen.",
       ],
-      tips: ["Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich.", "Blendest du einen Beitrag aus, sind auch seine Fotos und Videos für andere unsichtbar."],
+      tips: ["Kunden können Beiträge und Kommentare anderer Kunden melden oder die Person blockieren. Blockierte Inhalte sind dann nur für sie ausgeblendet; Meldungen landen bei dir zur Prüfung.", "Challenges zu Gewichtsverlust oder Kalorien sind bewusst nicht möglich.", "Blendest du einen Beitrag aus, sind auch seine Fotos und Videos für andere unsichtbar."],
     },
     "team-challenges": {
       title: "Team-Challenges mit Rangliste",

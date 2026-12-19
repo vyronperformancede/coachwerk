@@ -115,6 +115,36 @@ export async function reportContentAction(_prev: ActionState, form: FormData): P
   return { ok: true, message: "community.reported" };
 }
 
+/** Andere Kunden blockieren: deren Beiträge und Kommentare sind für mich ausgeblendet (App-Store-Richtlinie 1.2).
+ *  Team-Mitglieder und man selbst sind nicht blockierbar (zusätzlich per RLS geprüft). */
+export async function blockMemberAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { user } = await requireClient();
+  const parsed = z.object({ spaceId: uuid, postId: uuid.optional(), commentId: uuid.optional() }).safeParse(Object.fromEntries(form));
+  if (!parsed.success || (!parsed.data.postId === !parsed.data.commentId)) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { data: src } = parsed.data.postId
+    ? await supabase.from("community_posts").select("organization_id, author_id, author_name, author_is_staff").eq("id", parsed.data.postId).maybeSingle()
+    : await supabase.from("community_comments").select("organization_id, author_id, author_name, author_is_staff").eq("id", parsed.data.commentId!).maybeSingle();
+  if (!src || !src.author_id || src.author_is_staff || src.author_id === user.id) return { error: "errors.forbidden" };
+  const { error } = await supabase.from("community_blocks").upsert(
+    { organization_id: src.organization_id, user_id: user.id, blocked_id: src.author_id, blocked_name: src.author_name.slice(0, 80) || "-" },
+    { onConflict: "organization_id,user_id,blocked_id", ignoreDuplicates: true },
+  );
+  if (error) return { error: "errors.forbidden" };
+  refresh(parsed.data.spaceId);
+  revalidatePath("/kunde/community");
+  return { ok: true, message: "community.blocked" };
+}
+
+export async function unblockMemberAction(form: FormData) {
+  const { user, membership } = await requireClient();
+  const id = uuid.safeParse(form.get("blockedId"));
+  if (!id.success) return;
+  const supabase = await createClient();
+  await supabase.from("community_blocks").delete().eq("organization_id", membership.organizationId).eq("user_id", user.id).eq("blocked_id", id.data);
+  revalidatePath("/kunde/community", "layout");
+}
+
 /** Eigene Beiträge/Kommentare löschen; Moderation (clients.manage) darf ebenfalls löschen. */
 export async function deleteContentAction(form: FormData) {
   await requireUser();
