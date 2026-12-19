@@ -39,7 +39,7 @@ export const trHealthSync = {
     today: "Bugün", kcalLeft: "kcal kaldı", kcalOver: "kcal fazla", protein: "g protein kaldı", training: "Antrenman", rest: "Dinlenme günü",
     noTraining: "Planlı antrenman yok", recovery: "Toparlanma", green: "Yeşil", yellow: "Sarı", red: "Kırmızı", habits: "Alışkanlıklar",
     open: "A-I-1'i aç", siriKcal: "Bugün {n} kilokalori hakkın kaldı.", siriNoData: "Bugün için kalori hedefi yok.",
-    rest_timer: "Set arası", interval: "Interval", fasting: "Oruç", workout: "Antrenman sürüyor",
+    rest_timer: "Set arası", interval: "İnterval", fasting: "Oruç", workout: "Antrenman sürüyor",
   },
   settingsCard: { title: "Apple Health", text: "Adımları, kiloyu, antrenmanları ve toparlanmayı otomatik aktar.", open: "Ayarla" },
   workoutTypes: { traditionalStrengthTraining: "Kuvvet antrenmanı", functionalStrengthTraining: "Fonksiyonel kuvvet antrenmanı", highIntensityIntervalTraining: "HIIT", crossTraining: "Cross antrenman", coreTraining: "Core antrenmanı", yoga: "Yoga", pilates: "Pilates", mixedCardio: "Karma kardiyo", boxing: "Boks", dance: "Dans", flexibility: "Esneklik", cooldown: "Soğuma", soccer: "Futbol", tennis: "Tenis", basketball: "Basketbol", martialArts: "Dövüş sanatları", climbing: "Tırmanış", jumpRope: "İp atlama" },
