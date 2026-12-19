@@ -14,6 +14,12 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Etikett-Scan, Rezept per Link, Protein-Preis und Essen rund ums Training", items: [
+    "Etikett scannen: Nährwerttabelle fotografieren, die App liest die Werte direkt auf dem Handy ab. Das Foto wird nicht hochgeladen.",
+    "Rezept per Link: Zutaten und Schritte aus einem Rezept im Internet übernehmen, die Nährwerte schätzt die App selbst aus der Lebensmittel-Datenbank.",
+    "Protein-Preis: Preise eintragen und sehen, welche Eiweißquelle je 20 g Eiweiß am günstigsten ist, mit Vorschlägen aus der Einkaufsliste.",
+    "Essen rund ums Training: aus deinen Trainingszeiten die Fenster für die Mahlzeit vorher, einen Snack und die Mahlzeit danach, mit Mengen passend zu deinem Gewicht.",
+  ] },
   { date: "2026-12-19", title: "Training ohne Netz, Deload-Vorschlag, Trainingszeiten im Kalender und Serien-Joker", items: [
     "Training ohne Netz: Trainingswoche aufs Handy laden und im Studio ohne Empfang trainieren. Alles wird übertragen, sobald du wieder online bist.",
     "Deload-Vorschlag: Die App erkennt aus Trainingswochen, Anstrengung, Volumen und Erholungsampel, wann dir eine leichtere Woche guttut, und startet sie mit einem Tipp.",
@@ -375,6 +381,12 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Label scan, recipe from a link, protein price and eating around training", items: [
+    "Scan a label: take a photo of the nutrition table, the app reads the values right on your phone. The photo is not uploaded.",
+    "Recipe from a link: take ingredients and steps from a recipe on the web, the app estimates the nutrition itself from the food database.",
+    "Protein price: enter prices and see which protein source is cheapest per 20 g of protein, with suggestions from your shopping list.",
+    "Eating around training: from your training times, the windows for the meal before, a snack and the meal after, with amounts that fit your weight.",
+  ] },
   { date: "2026-12-19", title: "Offline training, deload suggestion, training times in your calendar and streak jokers", items: [
     "Train without signal: save your training week to your phone and train at the gym without reception. Everything is sent once you are back online.",
     "Deload suggestion: the app recognises from training weeks, effort, volume and the recovery light when a lighter week will do you good, and starts it with one tap.",
@@ -736,6 +748,12 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "Etiket tarama, bağlantıdan tarif, protein fiyatı ve antrenman öncesi ve sonrası beslenme", items: [
+    "Etiket tara: besin tablosunun fotoğrafını çek, uygulama değerleri doğrudan telefonunda okur. Fotoğraf yüklenmez.",
+    "Bağlantıdan tarif: internetteki bir tariften malzemeleri ve adımları al, besin değerlerini uygulama besin veritabanından kendisi tahmin eder.",
+    "Protein fiyatı: fiyatları gir ve 20 g protein başına en uygun protein kaynağını gör, alışveriş listesinden önerilerle.",
+    "Antrenman öncesi ve sonrası beslenme: antrenman saatlerinden önceki öğün, atıştırmalık ve sonraki öğün için pencereler, kilona uygun miktarlarla.",
+  ] },
   { date: "2026-12-19", title: "İnternetsiz antrenman, deload önerisi, takvimde antrenman saatleri ve seri jokerleri", items: [
     "İnternetsiz antrenman: antrenman haftanı telefona kaydet ve salonda çekim olmadan antrenman yap. Tekrar çevrimiçi olunca her şey aktarılır.",
     "Deload önerisi: uygulama antrenman haftalarından, zorlanmadan, hacimden ve toparlanma ışığından daha hafif bir haftanın ne zaman iyi geleceğini anlar ve tek dokunuşla başlatır.",

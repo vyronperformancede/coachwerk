@@ -25,3 +25,17 @@ Salz 0,02 g <0,01 g`);
     expect(labelLooksComplete(parseNutritionLabel("Zutaten: Hafer"))).toBe(false);
   });
 });
+
+describe("OCR-Verwechslungen", () => {
+  it("liest typische Fehler der Texterkennung richtig", () => {
+    const text = "Nährwertangaben pro 100g\nEnergie 263 kJ / 63 kcal\nFett 0,29\ndavon gesättigte Fettsäuren 0,1g\nKohlenhydrate 3,6g\ndavon Zucker 3,6g\nEiweiß llg\nSalz 0,139";
+    expect(parseNutritionLabel(text)).toEqual({ kcal: 63, protein_g: 11, carbs_g: 3.6, sugar_g: 3.6, fat_g: 0.2, fiber_g: null, salt_g: 0.13 });
+  });
+});
+
+describe("Türkisch ohne Sonderzeichen", () => {
+  it("liest Yag/Seker ohne ğ/ş", () => {
+    const v = parseNutritionLabel("Enerji 263 kJ / 63 kcal\nYag 0,29\nDoymus yag 0,1g\nKarbonhidrat 3,6g\nSeker 3,6g\nProtein 11g\nTuz 0,13g");
+    expect(v).toMatchObject({ kcal: 63, fat_g: 0.2, sugar_g: 3.6, carbs_g: 3.6, protein_g: 11, salt_g: 0.13 });
+  });
+});

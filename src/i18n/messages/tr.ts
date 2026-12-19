@@ -41,6 +41,7 @@ import { trAdminGrowth } from "./admin-growth/tr";
 import { trNutriTools } from "./nutri-tools/tr";
 import { trNutriExtra } from "./nutri-extra/tr";
 import { trSTraining } from "./s-training/tr";
+import { trSNutrition } from "./s-nutrition/tr";
 import { trCoachExtra } from "./coach-extra/tr";
 import { trCoachGrowth } from "./coach-growth/tr";
 import { trAccountExtra } from "./account-extra/tr";
@@ -93,6 +94,7 @@ export const tr: Messages = {
   nutriTools: trNutriTools,
   nutriExtra: trNutriExtra,
   sTraining: trSTraining,
+  sNutrition: trSNutrition,
   coachExtra: trCoachExtra,
   coachGrowth: trCoachGrowth,
   accountExtra: trAccountExtra,
@@ -3231,6 +3233,7 @@ export const tr: Messages = {
       everyday: { title: "Günlük yaşam: uyku, stres ve hareket atıştırmalıkları", text: "Son 14 gecenden uyku koçu, strese karşı rehberli nefes egzersizleri, ofiste 2 dakikalık hareket hatırlatmaları, önce-sonra karşılaştırmalı kendi deneylerin ve daha yüksek kontrastlı büyük görünüm. Yapay zekâ yok." },
       nutriTools: { title: "Kalan makro bulmacası, kiler ve aşırı istek SOS", text: "Gününe daha ne sığar? Sık yediğin besinlerden uygun miktarlarla kombinasyonlar. Ayrıca takas listesi, son kullanma tarihli kiler, adımları sesli okuyan ve aile için porsiyonlayan pişirme modu ve aşırı istek için 5 dakikalık SOS. Yapay zekâ yok." },
       nutriExtra: { title: "Ürün düellosu, kafein saati ve protein dağılımı", text: "Markette iki ürünü tara ve hangisinin kalan makrolarına daha iyi uyduğunu gör. Ayrıca yatma saatindeki seviyeyi ve son fincanı gösteren kafein saati ve en zayıf öğün için ipuçlarıyla öğün başına proteinin. Yapay zekâ yok." },
+      nutriLabel: { title: "Etiket tarama, bağlantıdan tarif ve protein fiyatı", text: "Besin tablosunun fotoğrafını çek, değerler doğrudan günlüğüne gelsin, fotoğraf telefonda kalır. Tarifleri bağlantıdan al, besin değerlerini uygulama kendisi tahmin eder. Ayrıca 20 g protein başına fiyat ve antrenman öncesi ve sonrası beslenmen. Yapay zekâ yok." },
       trainingCompass: { title: "Antrenman pusulası ve günlük form otopilotu", text: "Kas dengesi, kas ağrısı haritası, en iyi antrenman saatin, hedef tarihli güç tahmini, şikâyetler için rehabilitasyon modu ve ilk setten sonra ağırlıkları günlük formuna göre uyarlayan bir otopilot. Ayrıca mobilite rutinleri ve yarış hesaplayıcı. Yapay zekâ yok." },
       insights: { title: "Verilerinden içgörüler", text: "Uyku, antrenman ve beslenmeden kişisel bağlantılar, olası nedenleriyle bir plato dedektifi, hedef olarak en sevdiğin kot ve gelecekteki kendin için bir zaman kapsülü. Yapay zekâ yok." },
       habitPlans: { title: "Eğer-o zaman planları ve zincirler", text: "Alışkanlıkları sabit anlara bağla („Kalktığımda …“) ya da birbirine ekle. Zincir sıradakini gösterir." },
@@ -3294,6 +3297,10 @@ export const tr: Messages = {
     gymCard: "Spor kartı",
     offlineTraining: "İnternetsiz antrenman",
     trainingTimes: "Antrenman saatleri",
+    labelScan: "Etiket tara",
+    recipeLink: "Bağlantıdan tarif",
+    proteinPrice: "Protein fiyatı",
+    trainingNutrition: "Antrenman öncesi ve sonrası beslenme",
     machineMemory: "Alet hafızası",
     rewards: "Kendi ödüllerin",
     insights: "İçgörüler",

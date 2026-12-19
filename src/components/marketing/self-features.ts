@@ -37,6 +37,7 @@ export const SELF_FEATURES = [
   { key: "nutritionSmart", Icon: PiggyBank, from: "plus" },
   { key: "nutriTools", Icon: Puzzle, from: "plus" },
   { key: "nutriExtra", Icon: Swords, from: "plus" },
+  { key: "nutriLabel", Icon: ScanText, from: "plus" },
   { key: "shopping", Icon: ShoppingBasket, from: "plus" },
   { key: "photos", Icon: Camera, from: "plus" },
   { key: "coachFinder", Icon: UserSearch, from: "premium" },

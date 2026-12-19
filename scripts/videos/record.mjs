@@ -106,7 +106,7 @@ async function runStep(page, step, mobile, locale) {
   if (step.eval) return page.evaluate(step.eval);
   if (step.scroll) return smoothScroll(page, step.scroll, step.ms ?? 1600);
   if (step.go) { await page.goto(fill(step.go)); await settle(page); return; }
-  if (step.run) { await step.run(page); await settle(page); return; }
+  if (step.run) { await step.run(page, locale); await settle(page); return; }
   // Weich zu einem Element scrollen (oberer Rand mit etwas Abstand)
   if (step.scrollTo) {
     const dy = await page.locator(fill(step.scrollTo)).first().evaluate((el) => el.getBoundingClientRect().top - 90);

@@ -17,13 +17,21 @@ const FIRST_NUM = /<?\s*(\d{1,4}(?:[.,]\d{1,2})?)/;
 
 type Key = keyof Omit<LabelValues, "kcal">;
 const RULES: { key: Key; match: RegExp; not?: RegExp }[] = [
-  { key: "sugar_g", match: /zucker|sugars?|şeker/ },
+  { key: "sugar_g", match: /zucker|sugars?|şeker|seker/ },
   { key: "carbs_g", match: /kohlenhydrat|carbohydrate|karbonhidrat/ },
-  { key: "fat_g", match: /^\W*(fett|fat|yağ)\b|^\W*(fett|fat|yağ)\s*\d|\bfett\b|\bfat\b|\byağ\b/, not: /säure|saturate|doymuş|gesättigt/ },
+  { key: "fat_g", match: /^\W*(fett|fat|yağ|yag)\b|^\W*(fett|fat|yağ|yag)\s*\d|\bfett\b|\bfat\b|\byağ\b|\byag\b/, not: /säure|saturate|doymuş|doymus|gesättigt/ },
   { key: "fiber_g", match: /ballaststoff|fibre|fiber|\blif\b/ },
   { key: "protein_g", match: /eiwei(ß|ss)|protein/ },
   { key: "salt_g", match: /\bsalz\b|\bsalt\b|\btuz\b/ },
 ];
+
+/** Typische OCR-Verwechslungen in Zahlen: „llg“ → „11g“, „O,5“ → „0,5“. */
+const fixDigits = (s: string) =>
+  s.replace(/(^|[\s:])([li|o\d]+(?:[.,][li|o\d]+)?)(?=\s*g\b|\s*$)/g, (all, pre: string, tok: string) =>
+    /\d/.test(tok) || /^[li|]{1,3}$/.test(tok) ? pre + tok.replace(/[li|]/g, "1").replace(/o/g, "0") : all);
+
+/** „0,2g“ wird oft als „0,29“ gelesen: Endet eine Dezimalzahl auf 9 und folgt kein „g“, war die 9 das „g“. */
+const dropMisreadG = (n: string, rest: string) => (/^\d+[.,]\d*9$/.test(n) && n.split(/[.,]/)[1].length >= 2 && !/^\s*g\b/.test(rest) ? n.slice(0, -1) : n);
 
 const clean = (v: number, max: number) => (Number.isFinite(v) && v >= 0 && v <= max ? Math.round(v * 100) / 100 : null);
 
@@ -43,8 +51,9 @@ export function parseNutritionLabel(text: string): LabelValues {
       if (out[r.key] !== null || !r.match.test(line) || r.not?.test(line)) continue;
       // Zahl nach dem Stichwort (nicht davor stehende Zahlen wie Prozentwerte)
       const kw = line.search(r.match);
-      const m = FIRST_NUM.exec(line.slice(kw).replace(/^[^\d<]*/, ""));
-      if (m) out[r.key] = clean(num(m[1]), 100);
+      const seg = fixDigits(line.slice(kw).replace(/^\S+/, "")).replace(/^[^\d<]*/, "");
+      const m = FIRST_NUM.exec(seg);
+      if (m) out[r.key] = clean(num(dropMisreadG(m[1], seg.slice(m.index + m[0].length))), 100);
       break;
     }
   }

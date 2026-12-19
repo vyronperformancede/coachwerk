@@ -1,11 +1,13 @@
 import { redirect } from "next/navigation";
 import { loadOrgFeatures } from "@/server/billing";
 import Link from "next/link";
-import { BarChart3, ChefHat, ChevronRight, Pill, ScanText, Settings, ShoppingCart, Timer, Wrench } from "lucide-react";
+import { BarChart3, ChefHat, ChevronRight, Dumbbell, Pill, ScanText, Settings, ShoppingCart, Timer, Wrench } from "lucide-react";
 import { z } from "zod";
 import { getT } from "@/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
+import { loadTrainingNutrition } from "@/server/s-nutrition";
+import { hhmm } from "@/lib/nutrition/s2";
 import { dayForWeekday, loadNutritionStructure, loadRecipeRefs } from "@/server/nutrition";
 import { cleanMicros, type Micros } from "@/lib/nutrition/micros";
 import { MicroTable } from "@/components/nutrition/micro-table";
@@ -106,13 +108,15 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
     : applyCycleKcal({ kcal: own.kcal, protein_g: own.protein_g, carbs_g: own.carbs_g, fat_g: own.fat_g, fromPlan: false }, cycleKcal);
   const cycleNote = cycleKcal > 0 ? (planGoals ? "plan" : goals.kcal != null && !settings?.hide_calories ? "own" : null) : null;
   const dayType = planGoals ? (planDay!.kind === "custom" ? null : planDay!.kind) : own.dayType;
-  const [suggestions, fasts, supplements, menuScan, fridge] = await Promise.all([
+  const [suggestions, fasts, supplements, menuScan, fridge, trainingNutrition] = await Promise.all([
     isToday && settings?.adaptive_enabled ? loadSuggestions(clientId, 1) : Promise.resolve([]),
     isToday ? loadFasts(clientId, 2) : Promise.resolve([]),
     loadSupplementDay(clientId, date),
     isToday ? menuScanStatus(membership.organizationId) : Promise.resolve(null),
     isToday ? fridgeRecipeStatus(membership.organizationId) : Promise.resolve(null),
+    isToday ? loadTrainingNutrition(clientId, date) : Promise.resolve(null),
   ]);
+  const trainingWindowToday = trainingNutrition?.next?.offset === 0 ? trainingNutrition.next.window : null;
   const suggestion = suggestions[0] && (suggestions[0].status === "pending" || (await requestTime()) - new Date(suggestions[0].created_at).getTime() < 7 * 86_400_000) && suggestions[0].status !== "dismissed" && suggestions[0].status !== "accepted" ? suggestions[0] : null;
   const activeFast = fasts.find((f) => !f.ended_at) ?? null;
   const lastFast = fasts.find((f) => f.ended_at) ?? null;
@@ -175,6 +179,16 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
               : t(`nutriGoals.dayType.${dayType}`)}
           </Badge>
         </div>
+      )}
+      {trainingWindowToday && (
+        <Link href="/kunde/ernaehrung/rund-ums-training" data-testid="training-window-card"
+          className="flex min-h-11 items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-sm hover:border-gold">
+          <Dumbbell className="size-4 shrink-0 text-gold" aria-hidden />
+          <span className="min-w-0 flex-1">
+            {t("sNutrition.window.card", { time: hhmm(trainingWindowToday.start), from: hhmm(trainingWindowToday.pre.from), to: hhmm(trainingWindowToday.pre.to), post: hhmm(trainingWindowToday.post.to) })}
+            <span className="block text-xs text-gold">{t("sNutrition.window.cardLink")}</span>
+          </span>
+        </Link>
       )}
       <Diary
         date={date}

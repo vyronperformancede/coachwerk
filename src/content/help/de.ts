@@ -225,6 +225,67 @@ export const helpDe: HelpTexts = {
         "Dein Coach kann deine Einstellungen sehen, aber nicht ändern.",
       ],
     },
+    "etikett-scannen": {
+      title: "Nährwert-Etikett scannen",
+      summary: "Fotografiere die Nährwerttabelle einer Verpackung. Die App liest die Werte je 100 g direkt auf deinem Handy ab und speichert das Lebensmittel für dich.",
+      steps: [
+        "Öffne Ernährung → Werkzeuge → „Etikett scannen“.",
+        "Tippe auf „Foto aufnehmen“ und fotografiere die Nährwerttabelle gerade von vorn. Ein vorhandenes Bild wählst du mit „Bild auswählen“.",
+        "Die App erkennt Kalorien, Eiweiß, Kohlenhydrate, Zucker, Fett, Ballaststoffe und Salz und trägt sie ins Formular ein.",
+        "Vergleiche die Werte kurz mit dem Etikett, ergänze den Namen und tippe auf „Als Lebensmittel speichern“.",
+        "Danach findest du das Lebensmittel in der Suche im Tagebuch.",
+      ],
+      tips: [
+        "Das Foto bleibt auf deinem Gerät und wird nicht hochgeladen. Die Texterkennung läuft im Browser.",
+        "Gutes Licht und ein glattes Etikett helfen am meisten.",
+        "Fehlt ein Wert, kannst du ihn einfach selbst eintragen. Mit „Ohne Foto eintragen“ geht es auch ganz ohne Bild.",
+      ],
+    },
+    "rezept-per-link": {
+      title: "Rezept per Link importieren",
+      summary: "Füge den Link zu einem Rezept aus dem Internet ein. Die App übernimmt Name, Portionen, Zutaten und Schritte und schätzt die Nährwerte selbst.",
+      steps: [
+        "Öffne Ernährung → Werkzeuge → „Rezept per Link“.",
+        "Füge den Link ein und tippe auf „Rezept laden“.",
+        "Du siehst die Zutaten. Ein Haken zeigt, welche Zutat die App in unserer Lebensmittel-Datenbank erkannt und mitgerechnet hat.",
+        "Prüfe die geschätzten Nährwerte je Portion und passe sie bei Bedarf an.",
+        "Bestätige, dass du das Rezept privat nutzen darfst, und tippe auf „In meine Sammlung“.",
+        "Im Rezept trägst du mit „Ins Tagebuch“ eine oder mehrere Portionen ein.",
+      ],
+      tips: [
+        "Nährwertangaben der Webseite übernehmen wir bewusst nicht. Die Werte sind eine Schätzung aus der Zutatenliste.",
+        "Viele Rezeptseiten funktionieren. Manche geben ihre Rezepte aber nicht maschinenlesbar heraus, dann klappt der Import nicht.",
+        "Du kannst bis zu 100 Rezepte speichern. Dein Coach kann sie sehen.",
+      ],
+    },
+    "protein-preis": {
+      title: "Protein-Preis-Rechner",
+      summary: "Was kosten dich 20 g Eiweiß? Trage Preis und Packungsgröße ein und sieh, welche Eiweißquelle am günstigsten ist.",
+      steps: [
+        "Öffne Ernährung → Werkzeuge → „Protein-Preis“.",
+        "Trage Lebensmittel, Eiweiß je 100 g, Packungsgröße und Preis ein und tippe auf „Hinzufügen“.",
+        "Hast du eine Einkaufsliste, schlägt die App eiweißreiche Lebensmittel daraus vor. Ein Tipp übernimmt Name und Eiweiß.",
+        "Die Liste sortiert alles nach dem Preis je 20 g Eiweiß. Die Krone zeigt die günstigste Quelle.",
+      ],
+      tips: [
+        "Preise bleiben bei dir. Wir vergleichen keine Geschäfte.",
+        "Ändern sich Preise, tippe auf „Bearbeiten“.",
+      ],
+    },
+    "essen-rund-ums-training": {
+      title: "Essen rund ums Training",
+      summary: "Aus deinen festen Trainingszeiten berechnet die App, wann eine Mahlzeit vor dem Training passt, wann ein kleiner Snack und wann du danach essen kannst.",
+      steps: [
+        "Trage unter Training → „Trainingszeiten“ deine festen Trainingstage und die Uhrzeit ein.",
+        "Öffne Ernährung → Werkzeuge → „Essen rund ums Training“.",
+        "Du siehst für den nächsten Trainingstag eine Zeitleiste mit Mahlzeit vorher, Snack, Training und Mahlzeit danach, jeweils mit ungefähren Mengen.",
+        "An Trainingstagen erscheint im Tagebuch zusätzlich ein kurzer Hinweis mit deinen Zeiten.",
+      ],
+      tips: [
+        "Die Mengen richten sich nach deinem zuletzt eingetragenen Gewicht.",
+        "Das sind Richtwerte für gesunde Erwachsene. Dein Tagesziel ist wichtiger als das genaue Timing.",
+      ],
+    },
     "training-ohne-netz": {
       title: "Training ohne Netz",
       summary: "Kein Empfang im Studio? Speichere deine Trainingswoche auf dem Handy. Du trainierst dann ganz normal, und die Sätze werden übertragen, sobald du wieder online bist.",
