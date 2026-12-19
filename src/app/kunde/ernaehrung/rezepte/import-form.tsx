@@ -92,7 +92,7 @@ export function RecipeImportForm() {
             <div className="rounded-lg border border-line bg-surface-2 p-3">
               <h3 className="text-sm font-semibold">{t("sNutrition.recipes.estimate")}</h3>
               <p className="mt-1 text-xs text-fg-3">{t("sNutrition.recipes.estimateHint", { matched: preview.estimate.matched, total: preview.estimate.total })}</p>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
+              <div className="mt-3 grid grid-cols-2 items-end gap-3 sm:grid-cols-5">
                 <NumField label={t("sNutrition.recipes.servings")} value={servings} onChange={setServings} testId="recipe-servings" />
                 <NumField label={t("sNutrition.recipes.kcal")} value={vals.kcal} onChange={(v) => setVals((o) => ({ ...o, kcal: v }))} testId="recipe-kcal" />
                 <NumField label={t("sNutrition.recipes.protein")} value={vals.protein_g} onChange={(v) => setVals((o) => ({ ...o, protein_g: v }))} />

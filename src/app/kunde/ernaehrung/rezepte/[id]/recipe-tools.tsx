@@ -49,7 +49,7 @@ export function EditValues({ id, initial }: { id: string; initial: Values }) {
   const set = (k: keyof typeof v) => (x: string) => setV((o) => ({ ...o, [k]: x }));
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-2 items-end gap-3 sm:grid-cols-5">
         <NumField label={t("sNutrition.recipes.servings")} value={v.servings} onChange={set("servings")} />
         <NumField label={t("sNutrition.recipes.kcal")} value={v.kcal} onChange={set("kcal")} />
         <NumField label={t("sNutrition.recipes.protein")} value={v.protein_g} onChange={set("protein_g")} />

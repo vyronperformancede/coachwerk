@@ -101,7 +101,7 @@ export function LabelScan({ locale, manual = false }: { locale: string; manual?:
           </span>
         </Alert>
       )}
-      <Card>
+      <Card data-testid="label-scan">
         <CardHeader title={<span className="flex items-center gap-2"><ScanText className="size-4 text-gold" aria-hidden />{t("sNutrition.label.title")}</span>} description={t("sNutrition.label.privacy")} />
         <CardBody className="space-y-3">
           <input ref={cam} type="file" accept="image/*" capture="environment" className="hidden" data-testid="label-camera" onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} />
@@ -121,9 +121,9 @@ export function LabelScan({ locale, manual = false }: { locale: string; manual?:
         <Card data-testid="label-form">
           <CardBody className="space-y-4">
             {raw && <Alert tone={complete ? "info" : "warning"}>{complete ? t("sNutrition.label.complete") : t("sNutrition.label.partial")}</Alert>}
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Field label={t("sNutrition.label.name")}>{(p) => <Input {...p} value={name} maxLength={160} placeholder={t("sNutrition.label.namePlaceholder")} data-testid="label-name" onChange={(e) => setName(e.target.value)} />}</Field>
-              <Field label={t("sNutrition.label.brand")}>{(p) => <Input {...p} value={brand} maxLength={120} onChange={(e) => setBrand(e.target.value)} />}</Field>
+            <div className="grid grid-cols-2 items-end gap-3">
+              <div className="col-span-2 sm:col-span-1"><Field label={t("sNutrition.label.name")}>{(p) => <Input {...p} value={name} maxLength={160} placeholder={t("sNutrition.label.namePlaceholder")} data-testid="label-name" onChange={(e) => setName(e.target.value)} />}</Field></div>
+              <div className="col-span-2 sm:col-span-1"><Field label={t("sNutrition.label.brand")}>{(p) => <Input {...p} value={brand} maxLength={120} onChange={(e) => setBrand(e.target.value)} />}</Field></div>
               <Field label={t("sNutrition.label.unit")}>{(p) => (
                 <Select {...p} value={unit} onChange={(e) => setUnit(e.target.value as "g" | "ml")}><option value="g">100 g</option><option value="ml">100 ml</option></Select>
               )}</Field>
