@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/card";
 import { Checkbox, Input, Select } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
 import { formatNumber } from "@/i18n/format";
-import { BANK_BOOST_MAX, BANK_MODES, bankBase, bankDayMin, typedOver, type BankMode } from "@/lib/nutrition/smart";
+import { BANK_BOOST_MAX, BANK_MODES, BANK_TRAIN_BUMP, bankBase, bankDayMin, typedOver, type BankMode } from "@/lib/nutrition/smart";
 import { BankMinField, bankMinValid, type BankMinValue } from "@/components/nutrition/bank-min-field";
 import { saveWeekBankAction } from "../actions";
 
@@ -26,7 +26,7 @@ const round10 = (n: number) => Math.round(n / 10) * 10;
  * Mit Tagesziel stehen die vorgeschlagenen Tageswerte direkt in den Feldern: Wer einen Tag ändert (auch nach unten),
  * legt ihn fest, die übrigen Tage gleichen sofort aus. Ohne Tagesziel wird die Abweichung je Tag eingetragen.
  */
-export function WeekBankSettings({ values, kcalGoal }: { values: WeekBankValues; kcalGoal: number | null }) {
+export function WeekBankSettings({ values, kcalGoal, trainingDays = [] }: { values: WeekBankValues; kcalGoal: number | null; trainingDays?: number[] }) {
   const { t, locale } = useT();
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -38,7 +38,10 @@ export function WeekBankSettings({ values, kcalGoal }: { values: WeekBankValues;
   const [msg, setMsg] = useState<{ ok: boolean; text: MessageKey } | null>(null);
   const goal = kcalGoal && kcalGoal > 0 ? kcalGoal : null;
   const days = Array.from({ length: 7 }, (_, k) => (v.weekStart + k) % 7);
-  const base = goal ? bankBase(goal, v.boost) : null;
+  // Modus „Trainingstage": automatische Trainingstage bekommen im Vorschlag eine Erhöhung, die übrigen gleichen aus
+  const train = v.mode === "training" ? trainingDays : [];
+  const base = goal ? bankBase(goal, v.boost, undefined, train) : null;
+  const trainBump = !!goal && train.some((d) => v.boost[d] == null) && v.boost.some((b, d) => b == null && !train.includes(d));
   const shown = (d: number) => (base ? (v.boost[d] != null ? Math.round(base[d]) : round10(base[d])) : null);
   const fixedSum = v.boost.reduce<number>((s, b) => s + (b ?? 0), 0);
   const noAuto = v.boost.every((b) => b != null) && fixedSum !== 0;
@@ -117,7 +120,7 @@ export function WeekBankSettings({ values, kcalGoal }: { values: WeekBankValues;
                   }}
                   onBlur={(e) => { if (editing?.day === d && e.target.value !== editing.orig) take(d, e.target.value, true); setEditing(null); }} />
                 <span className={cn("block tabular-nums", fixed ? "text-gold" : "text-fg-3")} data-testid={`bank-day-note-${d}`}>
-                  {fixed ? sign(adj) : t("smart.nutrition.bankSettings.auto")}
+                  {fixed ? sign(adj) : t(trainBump && train.includes(d) ? "smart.nutrition.bankSettings.autoTrain" : "smart.nutrition.bankSettings.auto")}
                 </span>
               </label>
             );
@@ -126,6 +129,8 @@ export function WeekBankSettings({ values, kcalGoal }: { values: WeekBankValues;
         <p className="text-xs text-fg-3">
           {goal ? t("smart.nutrition.bankSettings.dayKcalHint", { kcal: formatNumber(goal, locale) }) : t("smart.nutrition.bankSettings.boostHint")}
         </p>
+        {trainBump && <p className="text-xs text-gold" data-testid="bank-train-bump">{t("smart.nutrition.bankSettings.trainBump", { pct: Math.round(BANK_TRAIN_BUMP * 100) })}</p>}
+        {goal && v.mode === "training" && !trainingDays.length && <p className="text-xs text-fg-3" data-testid="bank-train-none">{t("smart.nutrition.bankSettings.trainNone")}</p>}
         {goal && (
           <p className="text-sm tabular-nums" data-testid="bank-week-sum">
             {t("smart.nutrition.bankSettings.weekSum", { kcal: formatNumber(goal * 7, locale) })}

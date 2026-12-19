@@ -60,18 +60,32 @@ export const bankAdj = (boost: readonly (number | null)[] | null | undefined, we
 /** Wurde mindestens ein Tag vom Tagesziel abweichend festgelegt? */
 export const bankBoosted = (boost: readonly (number | null)[] | null | undefined) => (boost ?? []).some((b) => b != null && b !== 0);
 
+/** Vorschlag: automatische Trainingstage bekommen so viel mehr (Anteil am Tagesziel), die übrigen automatischen Tage gleichen aus. */
+export const BANK_TRAIN_BUMP = 0.1;
+
 /**
  * Grundziel je Wochentag (Index 0 = Montag, ungerundet): festgelegte Tage = Tagesziel + Abweichung,
  * automatische Tage teilen sich den Ausgleich. `counted` = Wochentage, die zählen (Standard: alle).
+ * `train` = Trainingstage: automatische Trainingstage bekommen je BANK_TRAIN_BUMP × Tagesziel mehr, die übrigen
+ * automatischen Tage gleichen aus (höchstens um denselben Anteil nach unten). Die Wochensumme bleibt gleich.
  */
-export function bankBase(goal: number, boost: readonly (number | null)[] | null | undefined, counted: readonly number[] = [0, 1, 2, 3, 4, 5, 6]): number[] {
+export function bankBase(goal: number, boost: readonly (number | null)[] | null | undefined, counted: readonly number[] = [0, 1, 2, 3, 4, 5, 6], train: readonly number[] = []): number[] {
   const set = new Set(counted);
   const fixedSum = counted.reduce((s, d) => s + (bankAdj(boost, d) ?? 0), 0);
-  const auto = counted.filter((d) => bankAdj(boost, d) == null).length;
+  const autoDays = counted.filter((d) => bankAdj(boost, d) == null);
+  const auto = autoDays.length;
+  const tset = new Set(train);
+  const tAuto = autoDays.filter((d) => tset.has(d)).length;
+  const rAuto = auto - tAuto;
+  // Erhöhung je automatischem Trainingstag; Ruhetage sinken höchstens um BANK_TRAIN_BUMP
+  const bump = tAuto && rAuto ? goal * BANK_TRAIN_BUMP * Math.min(1, rAuto / tAuto) : 0;
   return Array.from({ length: 7 }, (_, d) => {
     const a = bankAdj(boost, d);
     if (a != null) return goal + a;
-    return goal - (set.has(d) && auto ? fixedSum / auto : 0);
+    if (!set.has(d) || !auto) return goal;
+    const share = goal - fixedSum / auto;
+    if (!bump) return share;
+    return tset.has(d) ? share + bump : share - (bump * tAuto) / rAuto;
   });
 }
 export const BANK_MODES = ["even", "training"] as const;
@@ -112,7 +126,7 @@ const round10 = (n: number) => Math.round(n / 10) * 10;
 export function weekBank(goal: number, days: BankDay[], today: string, skip: (d: string) => boolean = () => false, opts: BankOptions = {}): WeekBank {
   const counted = days.filter((d) => !skip(d.date));
   // Grundziel je Tag: festgelegte Tage bekommen ihre Abweichung, die automatischen gleichen gemeinsam aus
-  const bases = bankBase(goal, opts.boost, counted.map((d) => weekdayOf(d.date)));
+  const bases = bankBase(goal, opts.boost, counted.map((d) => weekdayOf(d.date)), opts.mode === "training" ? opts.trainingDays : []);
   const base = (d: string) => bases[weekdayOf(d)];
   const closed = counted.filter((d) => d.date < today);
   const logged = closed.filter((d) => d.count > 0);

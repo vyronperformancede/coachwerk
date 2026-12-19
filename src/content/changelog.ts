@@ -14,6 +14,9 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Wochenkonto: Trainingstage automatisch höher", items: [
+    "Im Modus „Bevorzugt auf Trainingstage“ bekommen deine eingetragenen Trainingstage im Vorschlag automatisch 10 % mehr. Die übrigen Tage gleichen aus, die Wochensumme bleibt gleich.",
+  ] },
   { date: "2026-12-19", title: "Wochenkonto: eigene Untergrenze je Tag", items: [
     "„Kein Tag unter“ selbst einstellen, in Prozent des Tagesziels oder in kcal. Coaches können die Grenze für Kunden festlegen und sperren.",
     "Antippen und tippen ersetzt den alten Wert in den Tagesfeldern direkt.",
@@ -399,6 +402,9 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Weekly budget: training days higher automatically", items: [
+    "In “Mainly on training days” mode, your training days automatically get 10 % more in the suggestion. The other days balance it out and the weekly total stays the same.",
+  ] },
   { date: "2026-12-19", title: "Weekly budget: your own minimum per day", items: [
     "Set \"No day below\" yourself, as a percentage of your daily goal or in kcal. Coaches can set and lock it for clients.",
     "Tapping a day field and typing now replaces the old value right away.",
@@ -784,6 +790,9 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "Haftalık hesap: antrenman günleri otomatik daha yüksek", items: [
+    "“Öncelikle antrenman günlerine” modunda girdiğin antrenman günleri öneride otomatik olarak %10 daha fazla alır. Diğer günler dengeler, haftalık toplam aynı kalır.",
+  ] },
   { date: "2026-12-19", title: "Haftalık hesap: gün başına kendi alt sınırın", items: [
     "\"Hiçbir gün şunun altında değil\" değerini kendin ayarla, günlük hedefin yüzdesi veya kcal olarak. Koçlar bunu danışanlar için belirleyip kilitleyebilir.",
     "Gün alanına dokunup yazınca eski değer hemen değişir.",

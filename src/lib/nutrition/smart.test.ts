@@ -38,8 +38,9 @@ describe("weekBank", () => {
   it("verteilt im Trainings-Modus nur auf geplante Trainingstage", () => {
     // Mo–Do je 200 gespart, offen Fr/Sa/So, Training Fr + So
     const b = weekBank(2000, week([1800, 1800, 1800, 1800, null, null, null]), "2026-12-18", () => false, { mode: "training", trainingDays: [4, 6] });
-    expect(b.targets.slice(4)).toEqual([2400, 2000, 2400]);
-    expect(b.perDay).toBe(2400);
+    // Grundziel: Trainingstage +10 % (2200), Ruhetage gleichen aus (1920); Gespartes geht auf Fr/So
+    expect(b.targets.slice(4)).toEqual([2440, 1920, 2440]);
+    expect(b.perDay).toBe(2440);
   });
   it("Trainings-Modus ohne offene Trainingstage verteilt gleichmäßig", () => {
     const b = weekBank(2000, week([1800, 1800, 1800, 1800, null, null, null]), "2026-12-18", () => false, { mode: "training", trainingDays: [0] });
@@ -47,13 +48,20 @@ describe("weekBank", () => {
     expect(b.even).toBe(true);
   });
   it("was auf Trainingstagen über 125 % ginge, bekommen die anderen Tage", () => {
-    // 2000 gespart, offen Fr/Sa/So, nur Fr Training: Fr max 2500, Rest 1500 auf Sa/So
+    // Fr Training (Grundziel 2200, max 2750), übrige Tage 1967 (max 2458); Gespartes passt nicht ganz hinein
     const b = weekBank(2000, week([1500, 1500, 1500, 1500, null, null, null]), "2026-12-18", () => false, { mode: "training", trainingDays: [4] });
-    expect(b.targets.slice(4)).toEqual([2500, 2500, 2500]);
+    expect(b.targets.slice(4)).toEqual([2750, 2460, 2460]);
     expect(b.capped).toBe(true);
   });
   it("zählt Gegessenes der ganzen Woche", () => {
     expect(weekBank(2000, week([1800, 2100, null, null, null, null, null]), "2026-12-16").eaten).toBe(3900);
+  });
+  it("Modus Trainingstage hebt Trainingstage schon im Grundziel an", () => {
+    const b = weekBank(2000, week([null, null, null, null, null, null, null]), "2026-12-14", undefined, { mode: "training", trainingDays: [0] });
+    expect(b.targets[0]).toBe(2200);
+    expect(b.targets[1]).toBe(1970);
+    const even = weekBank(2000, week([null, null, null, null, null, null, null]), "2026-12-14", undefined, { mode: "even", trainingDays: [0] });
+    expect(even.targets[0]).toBe(2000);
   });
 });
 
@@ -66,6 +74,25 @@ describe("bankBase", () => {
     expect(bankAdj([5000], 0)).toBe(1500);
     expect(bankAdj([-5000], 0)).toBe(-1500);
     expect(bankAdj([null], 0)).toBeNull();
+  });
+  it("Trainingstage bekommen im Vorschlag mehr, Ruhetage gleichen aus", () => {
+    const AUTO = [null, null, null, null, null, null, null];
+    // 3 Trainingstage (Mo, Mi, Fr): je +10 %, 4 Ruhetage tragen zusammen −780
+    const b = bankBase(2600, AUTO, undefined, [0, 2, 4]);
+    expect(b[0]).toBe(2860);
+    expect(b[1]).toBe(2405);
+    expect(b.reduce((s, x) => s + x, 0)).toBeCloseTo(2600 * 7);
+    // Festgelegter Trainingstag bleibt fest, die übrigen automatischen Tage verteilen weiter
+    const f = bankBase(2600, [null, null, null, null, 400, null, null], undefined, [0, 4]);
+    expect(f[4]).toBe(3000);
+    expect(f.reduce((s, x) => s + x, 0)).toBeCloseTo(2600 * 7);
+    expect(f[0]).toBeGreaterThan(f[1]);
+    // Ruhetage sinken höchstens um 10 %
+    const many = bankBase(2000, AUTO, undefined, [0, 1, 2, 3, 4, 5]);
+    expect(many[6]).toBe(1800);
+    expect(many.reduce((s, x) => s + x, 0)).toBeCloseTo(14000);
+    // Nur Trainingstage oder keine: gleichmäßig
+    expect(bankBase(2000, AUTO, undefined, [0, 1, 2, 3, 4, 5, 6])).toEqual(Array(7).fill(2000));
   });
   it("erkennt festgelegte Abweichungen", () => {
     expect(bankBoosted([0, null, null, null, null, null, null])).toBe(false);
