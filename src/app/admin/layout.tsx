@@ -33,6 +33,7 @@ const adminNav: NavItem[] = [
   { href: "/admin/datenschutz", label: "admin.nav.privacy", icon: "Lock" },
   { href: "/admin/kontakt", label: "admin.nav.contact", icon: "MessageCircle" },
   { href: "/admin/support", label: "admin.nav.support", icon: "LifeBuoy" },
+  { href: "/sicherheit", label: "settings.security", icon: "KeyRound" },
   { href: "/admin/ansicht", label: "adminOps.nav.viewAs", icon: "Repeat" },
 ];
 

@@ -19,6 +19,19 @@ export async function GET(request: NextRequest) {
 
   const target = request.nextUrl.clone();
   target.search = "";
+  // Ziel darf eine Abfrage/Sprungmarke enthalten (z. B. /kunde/einstellungen?email=geaendert#email)
+  const dest = new URL(next, "https://ziel.invalid");
+  const toNext = () => {
+    target.pathname = dest.pathname;
+    target.search = dest.search;
+    target.hash = dest.hash;
+    return NextResponse.redirect(target);
+  };
+  // Sichere E-Mail-Änderung: erster von zwei Links bestätigt (kein Code, nur Hinweis von Supabase)
+  if (!ok && !code && !tokenHash && searchParams.get("message") && !searchParams.get("error")) {
+    dest.searchParams.set("email", "teilweise");
+    return toNext();
+  }
   if (!ok) {
     target.pathname = "/login";
     // Abbruch oder Fehler beim Anbieter (Google/Apple) vs. abgelaufener E-Mail-Link
@@ -47,6 +60,5 @@ export async function GET(request: NextRequest) {
       return NextResponse.redirect(target);
     }
   }
-  target.pathname = next;
-  return NextResponse.redirect(target);
+  return toNext();
 }

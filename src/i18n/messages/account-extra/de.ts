@@ -70,4 +70,18 @@ export const deAccountExtra = {
     unknownDevice: "Unbekanntes Gerät",
     mfaHint: "Hast du die Zwei-Faktor-Anmeldung eingerichtet, fragt das neue Gerät danach zusätzlich deinen Code ab.",
   },
+  emailChange: {
+    title: "E-Mail-Adresse",
+    text: "Mit dieser Adresse meldest du dich an und bekommst E-Mails von {product}.",
+    current: "Aktuelle Adresse",
+    newEmail: "Neue E-Mail-Adresse",
+    submit: "Adresse ändern",
+    sent: "Fast geschafft: Wir haben dir an die alte und an die neue Adresse je einen Bestätigungslink geschickt. Erst wenn du beide geklickt hast, wird die neue Adresse aktiv.",
+    pending: "Wartet auf Bestätigung: {email}. Bitte klick die Links in beiden Postfächern.",
+    partial: "Danke, ein Link ist bestätigt. Bitte klick jetzt noch den Link im anderen Postfach.",
+    done: "Deine E-Mail-Adresse ist geändert. Ab jetzt meldest du dich mit der neuen Adresse an.",
+    same: "Das ist schon deine aktuelle Adresse.",
+    taken: "Diese E-Mail-Adresse wird schon für ein anderes Konto verwendet.",
+    hint: "Passwort, Zwei-Faktor-Anmeldung und Face ID bleiben gleich.",
+  },
 };

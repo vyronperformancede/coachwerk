@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – E-Mail-Adresse selbst ändern (2026-12-19)
+
+### Hinzugefügt
+- Karte „E-Mail-Adresse“ (`src/components/account/email-change.tsx`) in `/app/einstellungen`, `/kunde/einstellungen` und `/sicherheit` (Super-Admin, jetzt auch im Admin-Menü verlinkt). `changeEmailAction` (`src/server/email-change-actions.ts`): Zod, Demo-Sperre, 3 Versuche/Stunde je Nutzer, `auth.updateUser({ email })` mit sicherer E-Mail-Änderung (Link an alte und neue Adresse).
+- `/auth/confirm`: Ziel darf Abfrage und Sprungmarke enthalten; erster von zwei Bestätigungslinks (nur `message`) führt zu `?email=teilweise` statt zur Fehlermeldung.
+- Hilfe-Center: Artikel „email-adresse-aendern“ (Selbst-Tracker/Kunde) und „email-adresse-aendern-coach“ in de/en/tr, Neuerungen-Eintrag. E2E-Test `tests/e2e/email-change.spec.ts`. Keine Migration.
+
 ## [Unreleased] – Super-Admin: Ansicht wechseln (Coach / Klient / Selbst-Tracker + Tarif) (2026-12-19)
 
 ### Hinzugefügt

@@ -71,4 +71,18 @@ export const enAccountExtra: typeof deAccountExtra = {
     unknownDevice: "Unknown device",
     mfaHint: "If you set up two-factor sign-in, the new device will also ask for your code.",
   },
+  emailChange: {
+    title: "Email address",
+    text: "You sign in with this address and receive emails from {product} there.",
+    current: "Current address",
+    newEmail: "New email address",
+    submit: "Change address",
+    sent: "Almost done: we sent a confirmation link to both your old and your new address. The new address becomes active once you have clicked both.",
+    pending: "Waiting for confirmation: {email}. Please click the links in both inboxes.",
+    partial: "Thanks, one link is confirmed. Please now click the link in the other inbox.",
+    done: "Your email address has been changed. From now on, sign in with the new address.",
+    same: "This is already your current address.",
+    taken: "This email address is already used by another account.",
+    hint: "Your password, two-factor sign-in and Face ID stay the same.",
+  },
 };
