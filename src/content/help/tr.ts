@@ -74,9 +74,9 @@ export const helpTr: HelpTexts = {
     },
     "app-installieren": {
       title: "Uygulamayı telefona yükle",
-      summary: "{product} tarayıcıda çalışır. Bir uygulama gibi ana ekranına ekleyebilirsin.",
+      summary: "{product} iPhone için App Store'da var. Tarayıcıda ayrıca bir uygulama gibi ana ekranına ekleyebilirsin.",
       steps: [
-        "iPhone: {product}'u Safari'de aç. „Paylaş“a, sonra „Ana Ekrana Ekle“ye dokun.",
+        "iPhone: En kolayı App Store'dan „A-I-1“ uygulamasını indirmek („iPhone uygulaması“ makalesine bak). Uygulamasız: {product}'u Safari'de aç, „Paylaş“a, sonra „Ana Ekrana Ekle“ye dokun.",
         "Android: {product}'u Chrome'da aç. Üç noktaya, sonra „Uygulamayı yükle“ye dokun.",
         "Bundan sonra {product}'u ana ekranındaki yeni simgeyle aç.",
         "Antrenman ve mesajlar için hatırlatma istiyorsan bildirimlere izin ver.",
@@ -84,6 +84,22 @@ export const helpTr: HelpTexts = {
       tips: [
         "Antrenmanın internet olmadan da kaydedilir. Tekrar çevrimiçi olduğunda her şey aktarılır.",
         "iPhone'daki simge hâlâ eski logoyu mu gösteriyor? Kısayolu kaldır ve yeniden ekle. iOS simgeyi yalnızca eklerken yükler.",
+      ],
+    },
+    "iphone-app": {
+      title: "iPhone uygulaması",
+      summary: "{product} App Store'da uygulama olarak var. Mevcut hesabınla giriş yaparsın, tüm verilerin hemen orada.",
+      steps: [
+        "iPhone'unda App Store'u aç ve „A-I-1“ ara ya da a-i-1.de'de „App Store'dan indir“e dokun.",
+        "Uygulamayı indir ve e-posta adresin ile şifrenle giriş yap. Sonrasında Face ID ile daha da hızlı.",
+        "Antrenman, check-in ve yeni mesajlar için hatırlatma almak üzere bildirimlere izin ver. Ayarlarda „Bu cihazda push bildirimleri“ altında istediğin zaman açıp kapatabilirsin.",
+        "„Toparlanma“ bölümünde Apple Health'i tek dokunuşla bağlarsın. Uygulama uyku, dinlenme nabzı ve HRV'yi kısayol olmadan doğrudan okur.",
+      ],
+      tips: [
+        "Uygulama ve tarayıcı aynı verileri gösterir. İstediğin zaman geçiş yapabilirsin.",
+        "Uygulama Apple Health'i yalnızca okur. Neyi okuyabileceğini Sağlık uygulamasında Paylaşma › Uygulamalar › A-I-1 altında değiştirirsin.",
+        "Aboneliğini tarayıcıda a-i-1.de üzerinden yönetirsin.",
+        "Android telefon mu kullanıyorsun? {product}'u „Uygulamayı telefona yükle“ makalesindeki gibi ana ekrana ekle.",
       ],
     },
     startseite: {
@@ -1755,6 +1771,20 @@ export const helpTr: HelpTexts = {
         "„Menü sırası“ altında ana öğeleri ve her menü grubundaki öğeleri sıralar, grupların hangi sırayla görüneceğini belirlersin.",
         "„Güvenlik“ altında ikinci adımlı girişi aç. Bu, danışanlarının verilerini korur. „Passkey'ler“ altında bundan sonra Face ID veya parmak izi ile giriş yaparsın.",
         "„Tanıtım turu“ altında turu istediğin zaman yeniden başlatırsın.",
+      ],
+    },
+    "iphone-app-coach": {
+      title: "Koçlar ve danışanlar için iPhone uygulaması",
+      summary: "{product} senin ve danışanların için App Store'da uygulama olarak var. Herkes mevcut hesabıyla giriş yapar.",
+      steps: [
+        "App Store'dan „A-I-1“ uygulamasını indir ve koç hesabınla giriş yap. Tüm portalın uygulamada.",
+        "Bildirimlere izin ver, yeni mesajlar, check-in'ler ve görevler iPhone'una anlık bildirim olarak gelsin.",
+        "Danışanlarına App Store bağlantısını gönder. Danışan hesaplarıyla giriş yapar ve planlarını hemen görürler.",
+        "Danışanlar uygulamada „Toparlanma“ altında Apple Health'i bağlar. Uyku, dinlenme nabzı ve HRV doğrudan toparlanma ışığına gider; danışan paylaşırsa danışan dosyasında görürsün.",
+      ],
+      tips: [
+        "Bildirim metinleri her zaman geneldir, örneğin „Yeni bir mesajın var.“ İçerik asla kilit ekranında görünmez.",
+        "Paketini, faturalarını ve ödemelerini tarayıcıda a-i-1.de üzerinden yönetirsin.",
       ],
     },
     "geraet-wechseln-coach": {

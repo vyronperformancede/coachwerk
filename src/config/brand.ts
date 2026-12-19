@@ -23,6 +23,8 @@ export const brand = {
   company: "VYRON",
   /** Vorgesehene Produktionsdomain (über NEXT_PUBLIC_SITE_URL überschreibbar) */
   defaultUrl: "https://a-i-1.de",
+  /** iPhone-App im App Store (Apple-ID 6849361974, Bundle de.vyronshop.ai1, Quellcode in mobile/) */
+  appStoreUrl: "https://apps.apple.com/app/id6849361974",
   themeColor: "#080808",
   gold: "#CFAE5A",
   /** Logo-Grafiken (aus dem Branding-Paket, proportional verkleinert) mit Pixelmaßen */
