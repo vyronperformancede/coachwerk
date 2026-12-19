@@ -64,7 +64,10 @@ workflows:
         script: |
           set -e
           echo "Key-ID gesetzt: ${#APP_STORE_CONNECT_KEY_IDENTIFIER} Zeichen, Issuer: ${#APP_STORE_CONNECT_ISSUER_ID}, Schlüssel: ${#APP_STORE_CONNECT_PRIVATE_KEY} Zeichen, $(printf '%s' "$APP_STORE_CONNECT_PRIVATE_KEY" | grep -c BEGIN) BEGIN-Zeilen"
-          if [ -f "$APP_STORE_CONNECT_PRIVATE_KEY" ]; then echo "Schlüssel ist eine Datei"; KEY=$(cat "$APP_STORE_CONNECT_PRIVATE_KEY"); else echo "Schlüssel ist Text, beginnt mit ${APP_STORE_CONNECT_PRIVATE_KEY:0:1}"; KEY=$(printf '%b' "$APP_STORE_CONNECT_PRIVATE_KEY"); fi
+          KP="$APP_STORE_CONNECT_PRIVATE_KEY"; case "$KP" in @file:*) KP="${KP#@file:}";; @env:*) V="${KP#@env:}"; KP="${!V}";; esac
+          echo "Verweis-Art: ${APP_STORE_CONNECT_PRIVATE_KEY%%:*}"
+          if [ -f "$KP" ]; then echo "Schlüsseldatei gefunden"; KEY=$(cat "$KP"); elif [ "${KP:0:1}" != "@" ]; then KEY=$(printf '%b' "$KP"); fi
+          if false; then echo "Schlüssel ist eine Datei"; KEY=$(cat "$APP_STORE_CONNECT_PRIVATE_KEY"); else echo "Schlüssel ist Text, beginnt mit ${APP_STORE_CONNECT_PRIVATE_KEY:0:1}"; KEY=$(printf '%b' "$APP_STORE_CONNECT_PRIVATE_KEY"); fi
           printf '%s' "$KEY" | grep -c BEGIN || true
           jq -n --arg k "$APP_STORE_CONNECT_KEY_IDENTIFIER" --arg i "$APP_STORE_CONNECT_ISSUER_ID" --arg p "$KEY" \
             '{key_id:$k, issuer_id:$i, key:$p, in_house:false}' > /tmp/asc_key.json
