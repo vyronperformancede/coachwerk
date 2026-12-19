@@ -32,7 +32,7 @@ export async function menuScanStatus(organizationId: string): Promise<MenuScanSt
 }
 
 /** Tagesziele (Plan vor eigenen Zielen, wie im Tagebuch) und bisher gegessene Werte eines Tages. */
-export async function loadDayGoalsAndEaten(clientId: string, date: string): Promise<{ goals: Remaining; eaten: { kcal: number; protein_g: number; carbs_g: number; fat_g: number } }> {
+export async function loadDayGoalsAndEaten(clientId: string, date: string): Promise<{ goals: Remaining; eaten: { kcal: number; protein_g: number; carbs_g: number; fat_g: number }; waterTarget?: number | null }> {
   const supabase = await createClient();
   const [{ data: settings }, { data: assignment }, { data: logs }] = await Promise.all([
     supabase.from("client_nutrition_settings").select(GOAL_COLS).eq("client_id", clientId).maybeSingle(),
@@ -48,8 +48,8 @@ export async function loadDayGoalsAndEaten(clientId: string, date: string): Prom
   const sum = (k: "kcal" | "protein_g" | "carbs_g" | "fat_g") => (logs ?? []).reduce((s, l) => s + Number(l[k] ?? 0), 0);
   const eaten = { kcal: sum("kcal"), protein_g: sum("protein_g"), carbs_g: sum("carbs_g"), fat_g: sum("fat_g") };
   if (planDay && (planDay.kcal_target || planDay.protein_target_g)) {
-    return { goals: { kcal: planDay.kcal_target, protein_g: planDay.protein_target_g, carbs_g: planDay.carbs_target_g, fat_g: planDay.fat_target_g }, eaten };
+    return { goals: { kcal: planDay.kcal_target, protein_g: planDay.protein_target_g, carbs_g: planDay.carbs_target_g, fat_g: planDay.fat_target_g }, eaten, waterTarget: planDay.water_target_ml ?? null };
   }
   const own = resolveGoals(settings, date, hasRestGoals(settings) ? await trainedOn(clientId, date) : false);
-  return { goals: { kcal: own.kcal, protein_g: own.protein_g, carbs_g: own.carbs_g, fat_g: own.fat_g }, eaten };
+  return { goals: { kcal: own.kcal, protein_g: own.protein_g, carbs_g: own.carbs_g, fat_g: own.fat_g }, eaten, waterTarget: planDay?.water_target_ml ?? null };
 }

@@ -12,7 +12,8 @@ struct CapacitorApp: App {
                 .onOpenURL { url in
                     // Widgets: ai1://open/<pfad> öffnet die Seite in der App
                     if url.scheme == "ai1", url.host == "open" {
-                        let path = url.path.isEmpty ? "/kunde" : url.path
+                        let base = url.path.isEmpty ? "/kunde" : url.path
+                        let path = url.query.map { "\(base)?\($0)" } ?? base
                         UserDefaults.standard.set(path, forKey: A1BridgeViewController.pendingPathKey)
                         NotificationCenter.default.post(name: A1BridgeViewController.openPathNotification, object: path)
                         return

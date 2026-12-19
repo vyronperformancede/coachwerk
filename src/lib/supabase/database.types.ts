@@ -6567,6 +6567,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"widget_tokens": {
+                  Row: {
+                    "client_id": string,"created_at": string,"organization_id": string,"token_hash": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"organization_id": string,"token_hash": string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"organization_id"?: string,"token_hash"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "widget_tokens_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "widget_tokens_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"winback_mails": {
                   Row: {
                     "created_at": string,"id": string,"organization_id": string,"promo_code_id": string | null,"sent_by": string | null
@@ -7710,6 +7736,9 @@ isOneToOne: false
 "revoke_recovery_token":
 { Args: { "p_client": string }; Returns: undefined
                            },
+"revoke_widget_tokens":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "run_retention":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -7776,6 +7805,9 @@ isOneToOne: false
                            },
 "set_testimonial_status":
 { Args: { "p_id": string,"p_status": string }; Returns: undefined
+                           },
+"set_widget_token":
+{ Args: { "p_client": string,"p_hash": string }; Returns: boolean
                            },
 "sign_goal_contract":
 { Args: { "p_id": string,"p_name": string }; Returns: undefined
@@ -7872,6 +7904,9 @@ isOneToOne: false
                            },
 "void_payment":
 { Args: { "p_payment": string }; Returns: undefined
+                           },
+"widget_action":
+{ Args: { "p_date": string,"p_done": boolean,"p_habit": string,"p_hash": string,"p_kind": string,"p_ml": number }; Returns: string
                            },
 "withdraw_contract":
 { Args: { "p_contract": string }; Returns: undefined

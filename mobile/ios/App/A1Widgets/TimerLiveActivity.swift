@@ -2,9 +2,6 @@ import ActivityKit
 import SwiftUI
 import WidgetKit
 
-private let gold = Color(red: 0.83, green: 0.69, blue: 0.36)
-/// Fester heller Grauton: der Hintergrund ist immer schwarz, .secondary wäre im hellen Modus fast unsichtbar.
-private let muted = Color.white.opacity(0.72)
 
 private func icon(_ kind: String) -> String {
     switch kind { case "fasting": return "fork.knife"; case "interval": return "timer"; case "run": return "figure.run"; default: return "dumbbell.fill" }

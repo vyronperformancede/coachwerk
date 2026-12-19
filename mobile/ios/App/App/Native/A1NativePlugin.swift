@@ -18,6 +18,7 @@ public class A1NativePlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDel
         CAPPluginMethod(name: "info", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setWidgetData", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "clearWidgetData", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setWidgetToken", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "startActivity", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "updateActivity", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "endActivity", returnType: CAPPluginReturnPromise),
@@ -48,7 +49,8 @@ public class A1NativePlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDel
             var scanner = false
             if #available(iOS 16.0, *) { scanner = NativeScanner.isAvailable }
             call.resolve(["version": 3, "widgets": true, "liveActivities": liveActivities, "speech": true, "backgroundHealth": true,
-                          "scanner": scanner, "gym": true])
+                          "scanner": scanner, "gym": true,
+                          "widgetActions": true, "widgetOwner": (SharedStore.json("widgetToken")?["owner"] as? String) ?? ""])
         }
     }
 
@@ -65,8 +67,21 @@ public class A1NativePlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDel
         call.resolve()
     }
 
+    /// Schlüssel für Knöpfe im Widget (Wasser, Gewohnheiten); gehört zu genau einem Kundenkonto.
+    @objc func setWidgetToken(_ call: CAPPluginCall) {
+        guard let token = call.getString("token"), token.hasPrefix("wgt_"), token.count == 47,
+              let owner = call.getString("owner"), owner.count == 36,
+              let json = try? JSONSerialization.data(withJSONObject: ["token": token, "owner": owner]) else {
+            call.reject("invalid"); return
+        }
+        SharedStore.set(json, for: "widgetToken")
+        WidgetCenter.shared.reloadAllTimelines()
+        call.resolve()
+    }
+
     @objc func clearWidgetData(_ call: CAPPluginCall) {
         SharedStore.remove("widget")
+        SharedStore.remove("widgetToken")
         WidgetCenter.shared.reloadAllTimelines()
         call.resolve()
     }

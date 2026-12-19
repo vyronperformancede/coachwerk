@@ -36,6 +36,7 @@ export const enHealthSync = {
   },
   siri: { waterAdded: "{ml} ml of water logged." },
   widget: {
+    water: "Water", carbs: "Carbs", fat: "Fat", proteinShort: "Protein", macros: "Macros", start: "Start", sleep: "Sleep", rhr: "Resting HR", hrv: "HRV", weight: "Weight", fastingFor: "Fasting for", exercises: "{n} exercises", noHabits: "No habits today", allDone: "All done", goal: "Goal",
     watchStrength: "Strength", watchRun: "Run", watchEnd: "End",
     today: "Today", kcalLeft: "kcal left", kcalOver: "kcal over", protein: "g protein to go", training: "Workout", rest: "Rest day",
     noTraining: "No workout planned", recovery: "Recovery", green: "Green", yellow: "Yellow", red: "Red", habits: "Habits",

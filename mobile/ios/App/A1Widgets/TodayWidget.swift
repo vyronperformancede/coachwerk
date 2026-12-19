@@ -1,62 +1,6 @@
 import SwiftUI
 import WidgetKit
 
-/// Tagesübersicht aus den Daten, die die App beim Öffnen ablegt (SharedStore "widget").
-struct TodayData {
-    var kcalLeft: Int?
-    var kcalTarget: Int?
-    var proteinLeft: Int?
-    var training: String?
-    var recovery: String?
-    var habitsDone: Int?
-    var habitsTotal: Int?
-    var updated: Date?
-    var labels: [String: String]
-
-    func label(_ key: String, _ fallback: String) -> String { labels[key] ?? fallback }
-
-    static func load() -> TodayData {
-        let d = SharedStore.json("widget") ?? [:]
-        func int(_ k: String) -> Int? { (d[k] as? NSNumber).map { $0.intValue } }
-        let updated = (d["updated"] as? NSNumber).map { Date(timeIntervalSince1970: $0.doubleValue / 1000) }
-        return TodayData(kcalLeft: int("kcalLeft"), kcalTarget: int("kcalTarget"), proteinLeft: int("proteinLeft"),
-                         training: d["training"] as? String, recovery: d["recovery"] as? String,
-                         habitsDone: int("habitsDone"), habitsTotal: int("habitsTotal"), updated: updated,
-                         labels: d["labels"] as? [String: String] ?? [:])
-    }
-
-    /// Daten von gestern zeigen nichts Falsches an
-    var isToday: Bool { updated.map { Calendar.current.isDateInToday($0) } ?? false }
-    var hasData: Bool { updated != nil }
-}
-
-struct TodayEntry: TimelineEntry {
-    let date: Date
-    let data: TodayData
-}
-
-struct TodayProvider: TimelineProvider {
-    func placeholder(in context: Context) -> TodayEntry {
-        TodayEntry(date: .now, data: TodayData(kcalLeft: 850, kcalTarget: 2200, proteinLeft: 60, training: "Push", recovery: "green",
-                                               habitsDone: 2, habitsTotal: 4, updated: .now, labels: [:]))
-    }
-    func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
-        completion(context.isPreview ? placeholder(in: context) : TodayEntry(date: .now, data: .load()))
-    }
-    func getTimeline(in context: Context, completion: @escaping (Timeline<TodayEntry>) -> Void) {
-        // Die App lädt die Widgets bei neuen Daten neu; nach Mitternacht einmal auffrischen, damit „gestern“ verschwindet
-        let midnight = Calendar.current.startOfDay(for: .now.addingTimeInterval(86_400)).addingTimeInterval(60)
-        completion(Timeline(entries: [TodayEntry(date: .now, data: .load())], policy: .after(midnight)))
-    }
-}
-
-private let gold = Color(red: 0.83, green: 0.69, blue: 0.36)
-/// Fester heller Grauton: der Hintergrund ist immer schwarz, .secondary wäre im hellen Modus fast unsichtbar.
-private let muted = Color.white.opacity(0.72)
-
-private func recoveryColor(_ r: String?) -> Color {
-    switch r { case "green": return .green; case "yellow": return .yellow; case "red": return .red; default: return .gray }
-}
 
 struct TodayWidgetView: View {
     @Environment(\.widgetFamily) var family
@@ -89,6 +33,17 @@ struct TodayWidgetView: View {
     }
 
     @ViewBuilder func home(_ d: TodayData) -> some View {
+        if family == .systemMedium && d.isToday {
+            HStack(alignment: .top, spacing: 14) {
+                left(d)
+                MacroColumn(d: d).frame(width: 150)
+            }
+        } else {
+            left(d)
+        }
+    }
+
+    @ViewBuilder func left(_ d: TodayData) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(d.label("today", "Heute")).font(.caption).bold().foregroundStyle(gold)
@@ -104,7 +59,6 @@ struct TodayWidgetView: View {
                     Text("\(abs(k))").font(.system(size: family == .systemSmall ? 30 : 34, weight: .bold, design: .rounded)).minimumScaleFactor(0.6)
                     Text(d.label(k >= 0 ? "kcalLeft" : "kcalOver", "kcal")).font(.caption2).foregroundStyle(muted)
                 }
-                if family != .systemSmall, let p = d.proteinLeft { Text("\(p) \(d.label("protein", "g Protein"))").font(.caption2).foregroundStyle(muted) }
                 Spacer(minLength: 0)
                 if let t = d.training { Label(t, systemImage: "dumbbell.fill").font(.caption).lineLimit(1) }
                 if let done = d.habitsDone, let total = d.habitsTotal {
@@ -119,16 +73,48 @@ struct TodayWidgetView: View {
 struct TodayWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "A1Today", provider: TodayProvider()) { entry in
-            if #available(iOS 17.0, *) {
-                TodayWidgetView(entry: entry).environment(\.colorScheme, .dark).containerBackground(for: .widget) { Color.black }
-                    .widgetURL(URL(string: "ai1://open/kunde"))
-            } else {
-                TodayWidgetView(entry: entry).environment(\.colorScheme, .dark).padding().background(Color.black)
-                    .widgetURL(URL(string: "ai1://open/kunde"))
-            }
+            TodayWidgetView(entry: entry).a1Background().widgetURL(appURL("/kunde"))
         }
         .configurationDisplayName("A-I-1")
         .description(Text("widget.description"))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryInline, .accessoryCircular, .accessoryRectangular])
+    }
+}
+
+/// Rechte Hälfte des mittleren Heute-Widgets: Makros als Balken und Wasser
+struct MacroColumn: View {
+    let d: TodayData
+    var body: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            if let p = d.protein { MacroBar(name: d.label("proteinShort", "Protein"), m: p, color: gold) }
+            if let c = d.carbs { MacroBar(name: d.label("carbs", "Kohlenhydrate"), m: c, color: .orange) }
+            if let f = d.fat { MacroBar(name: d.label("fat", "Fett"), m: f, color: .pink) }
+            if let w = d.waterMl {
+                MacroBar(name: d.label("water", "Wasser"), m: Macro(eaten: w, target: d.waterGoal), color: waterBlue, valueText: liters(w))
+            }
+        }
+        .frame(maxHeight: .infinity, alignment: .center)
+    }
+}
+
+struct MacroBar: View {
+    let name: String
+    let m: Macro
+    let color: Color
+    var valueText: String? = nil
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                Text(name).font(.caption2).foregroundStyle(muted).lineLimit(1)
+                Spacer(minLength: 4)
+                Text(valueText ?? (m.target.map { "\(m.eaten)/\($0) g" } ?? "\(m.eaten) g")).font(.caption2.monospacedDigit()).lineLimit(1)
+            }
+            GeometryReader { g in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(track)
+                    Capsule().fill(color).frame(width: g.size.width * CGFloat(min(1, Double(m.eaten) / Double(max(1, m.target ?? m.eaten)))))
+                }
+            }.frame(height: 5)
+        }
     }
 }
