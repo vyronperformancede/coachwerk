@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Bestätigungslink nach Registrierung: keine falsche Fehlermeldung mehr (2026-12-19)
+
+### Behoben
+- Wurde der Bestätigungslink in einem anderen Browser geöffnet als registriert (z. B. Registrierung in der iPhone-App, Link öffnet Safari), scheiterte nur der PKCE-Code-Tausch, obwohl Supabase die Adresse schon bestätigt hatte. `/auth/confirm` zeigt dann jetzt „E-Mail-Adresse bestätigt, jetzt anmelden“ (`/login?bestaetigt=1`, Marker `art=registrierung` im Registrierungs-Redirect). Bereits angemeldete Nutzer gehen bei erneutem Öffnen direkt weiter. Abgelaufene Registrierungslinks zeigen „Link abgelaufen“ statt eines Anbieter-Fehlers.
+
 ## [Unreleased] – Community: Personen blockieren (App-Store-Prüfung, Richtlinie 1.2) (2026-12-19)
 
 ### Hinzugefügt

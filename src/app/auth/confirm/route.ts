@@ -33,9 +33,19 @@ export async function GET(request: NextRequest) {
     return toNext();
   }
   if (!ok) {
+    // Bereits angemeldet (Link ein zweites Mal geöffnet): einfach weiter
+    if ((await supabase.auth.getUser()).data.user) return toNext();
+    // Registrierung: Supabase hat die Adresse schon bestätigt, bevor es hierher weiterleitet. Scheitert nur der
+    // Code-Tausch (Link in einem anderen Browser geöffnet als registriert, z. B. App → Safari), ist das kein Fehler.
+    if (code && searchParams.get("art") === "registrierung" && !searchParams.get("error")) {
+      target.pathname = "/login";
+      target.searchParams.set("bestaetigt", "1");
+      if (next !== "/app") target.searchParams.set("next", next);
+      return NextResponse.redirect(target);
+    }
     target.pathname = "/login";
     // Abbruch oder Fehler beim Anbieter (Google/Apple) vs. abgelaufener E-Mail-Link
-    target.searchParams.set("error", searchParams.get("error") ? "oauth" : "link");
+    target.searchParams.set("error", searchParams.get("error") && !searchParams.get("art") ? "oauth" : "link");
     return NextResponse.redirect(target);
   }
   if (code) {
