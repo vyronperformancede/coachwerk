@@ -199,6 +199,9 @@ def main():
                              ok_conflict=True)
                     if "_conflict" not in r:
                         n += 1
+                    elif n == 0 and not globals().get("_shown"):
+                        globals()["_shown"] = True
+                        print("  Konflikt Gratis-Woche:", r["_conflict"][:1200])
                 print(f"  Gratis-Woche in {n} Ländern")
 
             # Verfügbarkeit (alle Länder mit Preis, neue Länder automatisch)
