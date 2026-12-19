@@ -20,6 +20,8 @@ import { SupplementManager } from "@/components/nutrition/supplement-manager";
 import { TargetSuggestionCard } from "@/components/nutrition/target-suggestion";
 import { pageMetadata } from "@/lib/page-meta";
 import { RefreshTarget } from "./refresh-target";
+import { BankMinCoach } from "./bank-min-coach";
+import type { BankMinUnit } from "@/lib/nutrition/smart";
 
 export const generateMetadata = () => pageMetadata("nutritionTargets");
 
@@ -39,7 +41,7 @@ export default async function ClientNutritionTargetsPage({ params }: PageProps<"
   const days = Array.from({ length: 7 }, (_, i) => isoDateInTz(new Date(now - (i + 1) * 86_400_000))).map((d) => ({ date: d, weekday: weekdayIndex(d) }));
 
   const [{ data: settings }, { data: assignment }, suggestions, fasts, items, { data: intakes }] = await Promise.all([
-    supabase.from("client_nutrition_settings").select(`pause_from, pause_until, pause_mode, ${GOAL_COLS}`).eq("client_id", id).maybeSingle(),
+    supabase.from("client_nutrition_settings").select(`pause_from, pause_until, pause_mode, bank_min_unit, bank_min_value, bank_min_by_staff, ${GOAL_COLS}`).eq("client_id", id).maybeSingle(),
     supabase.from("nutrition_assignments").select("plan_id").eq("client_id", id).eq("status", "active").lte("start_date", today)
       .or(`end_date.is.null,end_date.gte.${today}`).limit(1).maybeSingle(),
     loadSuggestions(id, 8),
@@ -83,6 +85,8 @@ export default async function ClientNutritionTargetsPage({ params }: PageProps<"
               }}
             />
           </section>
+          <BankMinCoach clientId={id} goal={settings?.kcal_goal ?? null} canManage={canManage} locked={settings?.bank_min_by_staff ?? false}
+            initial={{ unit: (settings?.bank_min_unit ?? "pct") as BankMinUnit, value: settings?.bank_min_value ?? null }} />
         </div>
 
         <div className="space-y-6">

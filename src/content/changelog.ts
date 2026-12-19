@@ -14,6 +14,10 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Wochenkonto: eigene Untergrenze je Tag", items: [
+    "„Kein Tag unter“ selbst einstellen, in Prozent des Tagesziels oder in kcal. Coaches können die Grenze für Kunden festlegen und sperren.",
+    "Antippen und tippen ersetzt den alten Wert in den Tagesfeldern direkt.",
+  ] },
   { date: "2026-12-19", title: "Wochenkonto: Kalorien je Tag schon ausgefüllt", items: [
     "In den Wochenkonto-Einstellungen stehen die vorgeschlagenen Kalorien je Tag jetzt direkt in den Feldern. Einen Tag hoch- oder runtersetzen, die übrigen Tage gleichen sofort aus.",
     "Auch weniger an einzelnen Tagen ist jetzt möglich, zum Beispiel Sonntag −300. Mit „Auf Vorschlag zurücksetzen“ ist alles wieder wie vorgeschlagen.",
@@ -395,6 +399,10 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Weekly budget: your own minimum per day", items: [
+    "Set \"No day below\" yourself, as a percentage of your daily goal or in kcal. Coaches can set and lock it for clients.",
+    "Tapping a day field and typing now replaces the old value right away.",
+  ] },
   { date: "2026-12-19", title: "Weekly budget: calories per day already filled in", items: [
     "The weekly budget settings now show the suggested calories per day right in the fields. Move a day up or down and the other days balance it at once.",
     "Fewer calories on single days are now possible too, for example Sunday −300. \"Reset to suggestion\" puts everything back.",
@@ -776,6 +784,10 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "Haftalık hesap: gün başına kendi alt sınırın", items: [
+    "\"Hiçbir gün şunun altında değil\" değerini kendin ayarla, günlük hedefin yüzdesi veya kcal olarak. Koçlar bunu danışanlar için belirleyip kilitleyebilir.",
+    "Gün alanına dokunup yazınca eski değer hemen değişir.",
+  ] },
   { date: "2026-12-19", title: "Haftalık hesap: gün başına kaloriler hazır dolu", items: [
     "Haftalık hesap ayarlarında önerilen günlük kaloriler artık doğrudan alanlarda yazılı. Bir günü artır veya azalt, diğer günler hemen dengeler.",
     "Tek tek günlerde daha az kalori de artık mümkün, örneğin pazar −300. \"Öneriye sıfırla\" her şeyi geri alır.",

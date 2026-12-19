@@ -30,8 +30,26 @@ export interface WeekBank {
 export const BANK_MIN = 0.8;
 export const BANK_MAX = 1.25;
 export const BANK_BOOST_MAX = 1500;
-/** Kein Tag darf unter diesen Anteil des Tagesziels fallen (Einstellungen). */
+/** Standard: kein Tag unter diesem Anteil des Tagesziels (Einstellungen), solange nichts anderes festgelegt ist. */
 export const BANK_DAY_MIN = 0.6;
+/** Untergrenze je Tag in Prozent des Tagesziels oder in kcal (wie DB-Check). */
+export const BANK_MIN_UNITS = ["pct", "kcal"] as const;
+export type BankMinUnit = (typeof BANK_MIN_UNITS)[number];
+export const BANK_MIN_RANGE: Record<BankMinUnit, readonly [number, number]> = { pct: [30, 95], kcal: [500, 5000] };
+
+/** Untergrenze je Tag in kcal; `value` null = Standard (60 %). */
+export function bankDayMin(goal: number, unit: BankMinUnit, value: number | null): number {
+  if (value == null) return Math.round(goal * BANK_DAY_MIN);
+  return unit === "pct" ? Math.round((goal * value) / 100) : value;
+}
+
+/** Wert beim Umschalten der Einheit umrechnen (gerundet, im erlaubten Bereich). */
+export function convertBankMin(goal: number | null, from: BankMinUnit, to: BankMinUnit, value: number | null): number | null {
+  if (value == null || from === to || !goal) return from === to ? value : null;
+  const raw = to === "kcal" ? Math.round((goal * value) / 100 / 10) * 10 : Math.round((value / goal) * 100);
+  const [lo, hi] = BANK_MIN_RANGE[to];
+  return Math.max(lo, Math.min(hi, raw));
+}
 
 /** Festgelegte Abweichung eines Wochentags oder null (automatisch), begrenzt auf ±BANK_BOOST_MAX. */
 export const bankAdj = (boost: readonly (number | null)[] | null | undefined, weekday: number): number | null => {
@@ -156,6 +174,18 @@ export function flexMacros(
     carbs_g: Math.max(0, Math.round(c + (delta * ck) / (ck + fk) / 4)),
     fat_g: Math.max(0, Math.round(f + (delta * fk) / (ck + fk) / 9)),
   };
+}
+
+/**
+ * Erste Eingabe in ein Feld ersetzt den alten Wert: Wurde nur etwas eingefügt (Markierung hat nicht gegriffen,
+ * Cursor irgendwo im alten Wert), bleibt nur das Eingefügte. Löschen oder Ersetzen bleibt unverändert.
+ */
+export function typedOver(orig: string, text: string): string {
+  const k = text.length - orig.length;
+  if (!orig || k <= 0) return text;
+  let i = 0;
+  while (i < orig.length && text[i] === orig[i]) i++;
+  return text.slice(0, i) + text.slice(i + k) === orig ? text.slice(i, i + k) : text;
 }
 
 // ---------- N10: Augenmaß-Training ----------

@@ -474,7 +474,7 @@ export const helpDe: HelpTexts = {
         "Wochen-Kalorienkonto: Unter deinem Tagebuch siehst du dein Wochenbudget (Tagesziel × 7) und deinen Kontostand. Jeder abgeschlossene Tag mit Einträgen zählt mit: gesparte Kalorien stehen grün, zu viel orange.",
         "Darunter steht, wie viel du an den restlichen Tagen essen kannst, damit die Woche aufgeht. Der Vorschlag bleibt zwischen 80 und 125 % deines Tagesziels.",
         "Wochenkonto einstellen: Tippe unter dem Konto auf „Wochenkonto einstellen“. Dort wählst du, an welchem Tag deine Woche beginnt, ob Gespartes gleichmäßig oder bevorzugt auf deine geplanten Trainingstage verteilt wird, und ob Protein fix bleibt (dann passen sich nur Kohlenhydrate und Fett an).",
-        "Kalorien je Tag: In den sieben Feldern stehen schon die vorgeschlagenen Werte aus deinem Tagesziel. Ändere einen Tag nach oben oder unten, zum Beispiel Samstag 2.750 oder Sonntag 1.900. Die übrigen Tage gleichen sofort aus, damit die Woche aufgeht. Geänderte Tage sind gold umrandet, ein geleertes Feld wird wieder automatisch, „Auf Vorschlag zurücksetzen“ stellt alles zurück.",
+        "Kalorien je Tag: In den sieben Feldern stehen schon die vorgeschlagenen Werte aus deinem Tagesziel. Ändere einen Tag nach oben oder unten, zum Beispiel Samstag 2.750 oder Sonntag 1.900. Die übrigen Tage gleichen sofort aus, damit die Woche aufgeht. Geänderte Tage sind gold umrandet, ein geleertes Feld wird wieder automatisch, „Auf Vorschlag zurücksetzen“ stellt alles zurück. Grenzen: Ein Tag liegt höchstens 1.500 kcal über oder unter deinem Tagesziel und nie unter deiner Untergrenze. Die stellst du unter „Kein Tag unter“ in Prozent oder kcal ein (Standard 60 %); hat dein Coach sie festgelegt, kann nur er sie ändern.",
         "Tag oder Woche: Oben im Tagebuch schaltest du die Rechnung zwischen Tag und Woche um. In der Wochenansicht siehst du Wochenziel − bisher = übrig, die Makros der Woche und wie viele Tage noch bleiben.",
         "Augenmaß-Training: Schalte in der Karte „Augenmaß-Training“ den Modus ein. Beim nächsten Eintrag sind die Kalorien verdeckt. Gib deine Schätzung ein und tippe auf „Auflösen“, dann siehst du, wie weit du daneben lagst.",
         "Die Karte zeigt, wie viele Schätzungen du gemacht hast, wie weit du im Schnitt daneben liegst und ab 20 Schätzungen, ob du besser wirst.",
@@ -2092,6 +2092,7 @@ export const helpDe: HelpTexts = {
         "Unter „Supplement-Plan“ legst du Einträge an, die der Kunde abhaken kann. Oben rechts siehst du die Einnahme der letzten 7 Tage, darüber die letzten Fasten.",
       ],
       tips: [
+        "Unter „Wochenkonto: Untergrenze je Tag“ legst du fest, wie tief ein einzelner Tag sinken darf, in Prozent des Tagesziels oder in kcal. Mit „Festlegen und sperren“ kann der Kunde sie nicht mehr ändern, mit „Für Kunde freigeben“ wieder.",
         "Ein aktiver Ernährungsplan mit Zielwerten hat Vorrang vor diesen Tageszielen.",
         "Ändern können Teammitglieder mit dem Recht „Ernährung verwalten“. Wer den Kunden nur sehen darf, sieht alles ohne Bearbeiten.",
         "Vorschläge ändern das Ziel höchstens um 250 kcal pro Woche und gehen nie unter 1.200 kcal.",

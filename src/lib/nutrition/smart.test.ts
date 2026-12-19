@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bankAdj, bankBase, bankBoosted, bankWeekStart, eyeballStats, flexMacros, inPause, parsePause, pauseDays, weekBank, weekdayOf } from "./smart";
+import { bankAdj, bankBase, bankBoosted, bankDayMin, convertBankMin, typedOver, bankWeekStart, eyeballStats, flexMacros, inPause, parsePause, pauseDays, weekBank, weekdayOf } from "./smart";
 
 const week = (kcals: (number | null)[]) => kcals.map((k, i) => ({ date: `2026-12-${14 + i}`, kcal: k ?? 0, count: k == null ? 0 : 3 }));
 
@@ -70,6 +70,32 @@ describe("bankBase", () => {
   it("erkennt festgelegte Abweichungen", () => {
     expect(bankBoosted([0, null, null, null, null, null, null])).toBe(false);
     expect(bankBoosted([null, null, -200, null, null, null, null])).toBe(true);
+  });
+});
+
+describe("Wochenkonto-Untergrenze", () => {
+  it("Standard 60 %, sonst Prozent oder kcal", () => {
+    expect(bankDayMin(2600, "pct", null)).toBe(1560);
+    expect(bankDayMin(2600, "pct", 50)).toBe(1300);
+    expect(bankDayMin(2600, "kcal", 1200)).toBe(1200);
+  });
+  it("rechnet beim Umschalten um und bleibt im Bereich", () => {
+    expect(convertBankMin(2600, "pct", "kcal", 50)).toBe(1300);
+    expect(convertBankMin(2600, "kcal", "pct", 1300)).toBe(50);
+    expect(convertBankMin(2600, "kcal", "pct", 500)).toBe(30);
+    expect(convertBankMin(null, "pct", "kcal", 50)).toBeNull();
+    expect(convertBankMin(2600, "pct", "pct", 70)).toBe(70);
+  });
+});
+
+describe("typedOver", () => {
+  it("erste Eingabe ersetzt den alten Wert, egal wo der Cursor steht", () => {
+    expect(typedOver("2600", "26003")).toBe("3");
+    expect(typedOver("2600", "32600")).toBe("3");
+    expect(typedOver("2600", "26300")).toBe("3");
+    expect(typedOver("2600", "3")).toBe("3");
+    expect(typedOver("2600", "260")).toBe("260");
+    expect(typedOver("", "3")).toBe("3");
   });
 });
 
