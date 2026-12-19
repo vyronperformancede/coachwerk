@@ -71,4 +71,18 @@ export const trAccountExtra: typeof deAccountExtra = {
     unknownDevice: "Bilinmeyen cihaz",
     mfaHint: "İki adımlı girişi kurduysan yeni cihaz ayrıca kodunu soracak.",
   },
+  emailChange: {
+    title: "E-posta adresi",
+    text: "Bu adresle giriş yapar ve {product} e-postalarını alırsın.",
+    current: "Mevcut adres",
+    newEmail: "Yeni e-posta adresi",
+    submit: "Adresi değiştir",
+    sent: "Neredeyse tamam: Eski ve yeni adresine birer onay bağlantısı gönderdik. İkisine de tıkladığında yeni adres etkin olur.",
+    pending: "Onay bekleniyor: {email}. Lütfen iki gelen kutusundaki bağlantılara tıkla.",
+    partial: "Teşekkürler, bir bağlantı onaylandı. Şimdi lütfen diğer gelen kutusundaki bağlantıya tıkla.",
+    done: "E-posta adresin değiştirildi. Bundan sonra yeni adresle giriş yap.",
+    same: "Bu zaten mevcut adresin.",
+    taken: "Bu e-posta adresi başka bir hesap tarafından kullanılıyor.",
+    hint: "Şifren, iki adımlı giriş ve Face ID aynı kalır.",
+  },
 };

@@ -19,7 +19,9 @@ import { OrgLabImportForm } from "@/components/health/lab-ai-forms";
 import { Badge } from "@/components/ui/feedback";
 import { MfaPanel, OnboardingFormSettings, OrganizationForm, PrivacyPanel, ProfileForm } from "./forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { brand } from "@/config/brand";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { EmailChangePanel } from "@/components/account/email-change";
 import { DevicesPanel } from "@/components/security/devices-panel";
 import { DictationSettingsForm } from "@/components/dictation/dictation-settings-form";
 import { loadDictationMode } from "@/server/dictation";
@@ -30,7 +32,7 @@ export const generateMetadata = () => pageMetadata("settings");
 
 export default async function SettingsPage({ searchParams }: PageProps<"/app/einstellungen">) {
   const sp = await searchParams;
-  const { membership, permissions } = await requireStaff();
+  const { user, membership, permissions } = await requireStaff();
   const profile = await getProfile();
   const { t } = await getT();
   const [nav, navDefaults] = await Promise.all([loadCoachNav(), loadDefaultCoachNav()]);
@@ -157,6 +159,10 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
           <CardBody><DictationSettingsForm mode={await loadDictationMode(membership.organizationId)} /></CardBody>
         </Card>
       )}
+      <Card id="email">
+        <CardHeader title={t("accountExtra.emailChange.title")} description={t("accountExtra.emailChange.text", { product: brand.productName })} />
+        <CardBody><NotInDemo><EmailChangePanel current={user.email ?? ""} pending={user.new_email ?? null} from="/app/einstellungen" status={typeof sp.email === "string" ? sp.email : undefined} /></NotInDemo></CardBody>
+      </Card>
       <Card>
         <CardHeader title={t("auth.mfa.title")} />
         <CardBody><NotInDemo><MfaPanel /></NotInDemo></CardBody>

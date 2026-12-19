@@ -22,7 +22,9 @@ import { VoiceCheckinConsentForm } from "@/components/checkins/voice-checkin";
 import { voiceCheckinOffer } from "@/server/voice-checkin";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
+import { brand } from "@/config/brand";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { EmailChangePanel } from "@/components/account/email-change";
 import { DevicesPanel } from "@/components/security/devices-panel";
 import { AppLockSettings } from "@/components/security/app-lock-settings";
 import { loadHostBranding } from "@/server/app-branding";
@@ -36,7 +38,8 @@ import { isNativeAppRequest } from "@/server/native-app";
 
 export const generateMetadata = () => pageMetadata("settings");
 
-export default async function ClientSettingsPage() {
+export default async function ClientSettingsPage({ searchParams }: PageProps<"/kunde/einstellungen">) {
+  const sp = await searchParams;
   const [profile, { clientId, membership, firstName, lastName, avatarFileId, user }] = await Promise.all([getProfile(), requireClient()]);
   const { t } = await getT();
   const [code, orgSlug] = await Promise.all([loadMyReferral(clientId), loadOrgSlug(membership.organizationId)]);
@@ -111,6 +114,7 @@ export default async function ClientSettingsPage() {
       <Card id="menue"><CardHeader title={t("settings.navOrder.title")} description={t("settings.navOrder.description")} />
         <CardBody><NavOrderForm scope="client" items={nav.map(toEntry)} defaults={navDefaults.map(toEntry)} /></CardBody></Card>
       <Card><CardHeader title={t("workspace.tour.restartTitle")} description={t("workspace.tour.restartText")} action={<TourRestartButton home="/kunde" />} /></Card>
+      <Card id="email"><CardHeader title={t("accountExtra.emailChange.title")} description={t("accountExtra.emailChange.text", { product: brand.productName })} /><CardBody><NotInDemo><EmailChangePanel current={user.email ?? ""} pending={user.new_email ?? null} from="/kunde/einstellungen" status={typeof sp.email === "string" ? sp.email : undefined} /></NotInDemo></CardBody></Card>
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><NotInDemo><MfaPanel /></NotInDemo></CardBody></Card>
       {passkeyEnabled && <Card id="app-sperre"><CardHeader title={t("everyday.lock.title")} /><CardBody><AppLockSettings userId={user.id} /></CardBody></Card>}
       {passkeyEnabled && <Card id="passkeys"><CardHeader title={t("auth.passkey.title")} /><CardBody><NotInDemo><PasskeyPanel /></NotInDemo></CardBody></Card>}

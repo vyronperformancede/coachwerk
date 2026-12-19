@@ -609,6 +609,21 @@ export const helpTr: HelpTexts = {
         "İki adımlı giriş kuruluysa yeni cihaz ayrıca kodunu sorar.",
       ],
     },
+    "email-adresse-aendern": {
+      title: "E-posta adresini değiştir",
+      summary: "Bundan sonra başka bir e-posta adresiyle giriş yap. Güvenlik için değişikliği iki gelen kutusunda da onaylarsın.",
+      steps: [
+        "„Ayarlar“ı aç ve „E-posta adresi“ne kaydır. Mevcut adresin orada görünür.",
+        "Yeni adresi gir ve „Adresi değiştir“e dokun.",
+        "Eski ve yeni adresine birer e-posta gelir. İkisinde de onay bağlantısına dokun.",
+        "İkinci tıklamadan sonra yeni adres etkin olur. Artık bu adresle giriş yapar ve tüm e-postaları oraya alırsın.",
+      ],
+      tips: [
+        "Şifren, iki adımlı giriş ve Face ID aynı kalır.",
+        "E-posta gelmedi mi? Spam klasörüne bak. Onaylayana kadar eski adresin geçerli kalır.",
+        "Eski gelen kutuna artık erişemiyorsan destek ekibimize yaz.",
+      ],
+    },
     "angemeldete-geraete": {
       title: "Oturum açık cihazlar ve uyarı e-postası",
       summary: "Hesabının nerede açık olduğunu gör, yabancı veya eski cihazların oturumunu kapat ve her yeni girişte e-posta al.",
@@ -1790,6 +1805,19 @@ export const helpTr: HelpTexts = {
         "Kod 3 dakika ve yalnızca bir kez geçerlidir.",
         "Yalnızca kendin gösterdiğin kodları onayla. Yabancı QR kodları her zaman reddet.",
         "İki adımlı girişin etkin kalır: yeni cihaz ayrıca kodu sorar.",
+      ],
+    },
+    "email-adresse-aendern-coach": {
+      title: "E-posta adresini değiştir",
+      summary: "Giriş yaptığın adresi değiştir. Değişikliği eski ve yeni gelen kutusunda onaylarsın.",
+      steps: [
+        "„Ayarlar“ → „E-posta adresi“ni aç.",
+        "Yeni adresi gir ve „Adresi değiştir“e tıkla.",
+        "İki gelen kutusundaki onay bağlantılarına tıkla. Yeni adres ancak bundan sonra giriş ve sistem e-postaları için geçerli olur.",
+      ],
+      tips: [
+        "Şifren, iki adımlı giriş, passkey'lerin ve organizasyonun değişmeden kalır.",
+        "Faturalardaki ve web sitendeki iletişim e-postasını „Organizasyon“ ve „Web sitesi“ altında ayrıca ayarlarsın.",
       ],
     },
     "angemeldete-geraete-coach": {

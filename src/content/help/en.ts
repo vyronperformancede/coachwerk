@@ -609,6 +609,21 @@ export const helpEn: HelpTexts = {
         "With two-factor sign-in set up, the new device also asks for your code.",
       ],
     },
+    "email-adresse-aendern": {
+      title: "Change your email address",
+      summary: "Sign in with a different email address from now on. For security, you confirm the change in both inboxes.",
+      steps: [
+        "Open “Settings” and scroll to “Email address”. Your current address is shown there.",
+        "Enter the new address and tap “Change address”.",
+        "You get one email at your old and one at your new address. Tap the confirmation link in both.",
+        "After the second click the new address is active. From now on you sign in with it and receive all emails there.",
+      ],
+      tips: [
+        "Your password, two-factor sign-in and Face ID stay the same.",
+        "No email? Check your spam folder. Until you confirm, your old address stays valid.",
+        "If you no longer have access to your old inbox, contact our support.",
+      ],
+    },
     "angemeldete-geraete": {
       title: "Signed-in devices and alert email",
       summary: "See where your account is signed in, sign out unknown or old devices and get an email for every new sign-in.",
@@ -1790,6 +1805,19 @@ export const helpEn: HelpTexts = {
         "The code is valid for 3 minutes and only once.",
         "Only confirm codes you showed yourself. Always decline other people's QR codes.",
         "Your two-factor sign-in stays active: the new device also asks for the code.",
+      ],
+    },
+    "email-adresse-aendern-coach": {
+      title: "Change your email address",
+      summary: "Change the address you sign in with. You confirm the change in both the old and the new inbox.",
+      steps: [
+        "Open “Settings” → “Email address”.",
+        "Enter the new address and click “Change address”.",
+        "Click the confirmation links in both inboxes. Only then does the new address apply to sign-in and system emails.",
+      ],
+      tips: [
+        "Your password, two-factor sign-in, passkeys and your organization stay unchanged.",
+        "The contact email on invoices and your website is set separately under “Organization” and “Website”.",
       ],
     },
     "angemeldete-geraete-coach": {

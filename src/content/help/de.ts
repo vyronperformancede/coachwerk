@@ -613,6 +613,21 @@ export const helpDe: HelpTexts = {
         "Mit eingerichteter Zwei-Faktor-Anmeldung fragt das neue Gerät zusätzlich deinen Code ab.",
       ],
     },
+    "email-adresse-aendern": {
+      title: "E-Mail-Adresse ändern",
+      summary: "Melde dich künftig mit einer anderen E-Mail-Adresse an. Zur Sicherheit bestätigst du die Änderung in beiden Postfächern.",
+      steps: [
+        "Öffne „Einstellungen“ und scrolle zu „E-Mail-Adresse“. Dort steht deine aktuelle Adresse.",
+        "Gib die neue Adresse ein und tippe auf „Adresse ändern“.",
+        "Du bekommst je eine E-Mail an die alte und an die neue Adresse. Tippe in beiden auf den Bestätigungslink.",
+        "Nach dem zweiten Klick ist die neue Adresse aktiv. Ab jetzt meldest du dich damit an und bekommst alle E-Mails dorthin.",
+      ],
+      tips: [
+        "Passwort, Zwei-Faktor-Anmeldung und Face ID bleiben gleich.",
+        "Keine E-Mail bekommen? Schau im Spam-Ordner nach. Bis zur Bestätigung gilt weiter deine alte Adresse.",
+        "Kommst du nicht mehr an dein altes Postfach, schreib unserem Support.",
+      ],
+    },
     "angemeldete-geraete": {
       title: "Angemeldete Geräte und Hinweis-Mail",
       summary: "Sieh, wo dein Konto angemeldet ist, melde fremde oder alte Geräte ab und bekomm eine E-Mail bei jeder neuen Anmeldung.",
@@ -1795,6 +1810,19 @@ export const helpDe: HelpTexts = {
         "Der Code gilt 3 Minuten und nur einmal.",
         "Bestätige nur Codes, die du selbst angezeigt hast. Fremde QR-Codes immer ablehnen.",
         "Deine Zwei-Faktor-Anmeldung bleibt aktiv: Das neue Gerät fragt zusätzlich den Code ab.",
+      ],
+    },
+    "email-adresse-aendern-coach": {
+      title: "E-Mail-Adresse ändern",
+      summary: "Ändere die Adresse, mit der du dich anmeldest. Die Änderung bestätigst du in der alten und in der neuen Mailbox.",
+      steps: [
+        "Öffne „Einstellungen“ → „E-Mail-Adresse“.",
+        "Neue Adresse eingeben und auf „Adresse ändern“ klicken.",
+        "Klicke die Bestätigungslinks in beiden Postfächern. Erst danach gilt die neue Adresse für Anmeldung und System-E-Mails.",
+      ],
+      tips: [
+        "Passwort, Zwei-Faktor-Anmeldung, Passkeys und deine Organisation bleiben unverändert.",
+        "Die Kontakt-E-Mail auf Rechnungen und deiner Website stellst du getrennt unter „Organisation“ bzw. „Website“ ein.",
       ],
     },
     "angemeldete-geraete-coach": {
