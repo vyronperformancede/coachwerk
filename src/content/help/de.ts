@@ -134,6 +134,8 @@ export const helpDe: HelpTexts = {
         "Tippe bei einer Übung auf das „i“, dann siehst du Beschreibung, Ausführung und häufige Fehler in deiner Sprache. Das „i“ gibt es auch schon in „Übung auswählen“.",
         "Du kannst ein Training pausieren und später fortsetzen.",
         "Übung aus Versehen hinzugefügt? Tippe bei der Übung auf den Mülleimer oben rechts.",
+        "Übung auslassen? Tippe auf die Taste mit dem Pfeil und Strich (neben dem Mülleimer). Die Übung klappt zu und zeigt „Übersprungen“. Offene Sätze werden nicht gewertet, bereits abgehakte bleiben gespeichert. Mit „Rückgängig“ holst du sie zurück.",
+        "Nicht sicher, was eine Taste tut? Halte sie kurz gedrückt, dann erscheint ihr Name. Am Computer reicht es, mit der Maus darüberzufahren.",
         "Verlässt du ein laufendes Training, holst du es unter „Training“ mit „Training fortsetzen“ zurück.",
         "Gerät belegt? Tausche die Übung mit den zwei Pfeilen. Hat dein Coach ein Video hinterlegt, findest du es bei der Übung unter „Technik-Video“.",
       ],

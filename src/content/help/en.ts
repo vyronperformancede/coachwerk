@@ -130,6 +130,8 @@ export const helpEn: HelpTexts = {
         "Tap the “i” on an exercise to see its description, steps and common mistakes in your language. The “i” is also in “Choose exercise”.",
         "You can pause a workout and continue later.",
         "Added an exercise by mistake? Tap the bin at the top right of the exercise.",
+        "Want to leave an exercise out? Tap the button with the arrow and bar (next to the bin). The exercise folds up and shows “Skipped”. Open sets won't count, ticked sets stay saved. Tap “Undo” to bring it back.",
+        "Not sure what a button does? Press and hold it to see its name. On a computer, just hover over it.",
         "If you leave a running workout, go to “Training” and tap “Continue workout” to get it back.",
         "Machine taken? Swap the exercise with the two arrows. If your coach added a video, you'll find it on the exercise under “Technique video”.",
       ],

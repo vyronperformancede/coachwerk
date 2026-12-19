@@ -5,10 +5,11 @@ import { useLiveActivity } from "@/components/native/use-live-activity";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bandage, Check, Disc3, Flame, Gauge, ExternalLink, Info, Pause, PersonStanding, Play, Plus, Repeat, ScanEye, SkipForward, Timer, TimerReset, Trash2, Trophy, Video, WifiOff, Workflow } from "lucide-react";
+import { Bandage, Check, Disc3, Flame, Gauge, ExternalLink, Info, Pause, PersonStanding, Play, Plus, Repeat, ScanEye, SkipForward, Timer, TimerReset, Trash2, Trophy, Undo2, Video, WifiOff, Workflow } from "lucide-react";
 import { useT } from "@/i18n/client";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { IconAction } from "@/components/ui/icon-action";
 import { Alert } from "@/components/ui/feedback";
 import { Select, Textarea } from "@/components/ui/form";
 import { cn } from "@/components/ui/cn";
@@ -500,7 +501,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                   </div>
                 </Card>
               )}
-              <Card className={cn("p-4", ex.skipped && "opacity-60")} data-testid={`exercise-${exIndex}`}>
+              <Card className={cn("p-4", ex.skipped && "[&_h2]:text-fg-3")} data-testid={`exercise-${exIndex}`}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <h2 className="font-semibold [overflow-wrap:anywhere]">{ex.group_key && <span className="mr-1 text-gold">{ex.group_key}</span>}{ex.name}</h2>
@@ -510,23 +511,24 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                   </div>
                   <div className="flex shrink-0 flex-wrap justify-end">
                     {ex.exercise_id && (
-                      <Button size="sm" variant="ghost" data-testid="exercise-info-open" aria-label={t("workout.exerciseInfo")}
-                        onClick={() => setInfoKey(ex.key)}><Info className="size-4" aria-hidden /></Button>
+                      <IconAction data-testid="exercise-info-open" label={t("workout.exerciseInfo")}
+                        onClick={() => setInfoKey(ex.key)}><Info className="size-4" aria-hidden /></IconAction>
                     )}
                     {muscleImageUrl(ex.slug, locale) && (
-                      <Button size="sm" variant="ghost" aria-label={t("training.muscleImageShow")} aria-expanded={musclesOpen === ex.key}
-                        onClick={() => setMusclesOpen((k) => (k === ex.key ? null : ex.key))}><PersonStanding className="size-4" aria-hidden /></Button>
+                      <IconAction label={t("training.muscleImageShow")} aria-expanded={musclesOpen === ex.key}
+                        onClick={() => setMusclesOpen((k) => (k === ex.key ? null : ex.key))}><PersonStanding className="size-4" aria-hidden /></IconAction>
                     )}
-                    <Button size="sm" variant="ghost" data-testid="swap-open" aria-label={t("trainingTools.swap.button")} disabled={ex.sets.some((s) => s.completed)}
-                      onClick={() => (ex.exercise_id ? setSwapKey(ex.key) : setPicker({ mode: "replace", key: ex.key }))}><Repeat className="size-4" aria-hidden /></Button>
-                    <Button size="sm" variant="ghost" aria-label={t("workout.skip")} aria-pressed={ex.skipped}
-                      onClick={() => updateEx(ex.key, (e) => ({ ...e, skipped: !e.skipped }))}><SkipForward className="size-4" aria-hidden /></Button>
-                    <Button size="sm" variant="ghost" aria-label={t("workout.removeExercise")}
+                    <IconAction data-testid="swap-open" label={t("trainingTools.swap.button")} disabled={ex.sets.some((s) => s.completed)}
+                      onClick={() => (ex.exercise_id ? setSwapKey(ex.key) : setPicker({ mode: "replace", key: ex.key }))}><Repeat className="size-4" aria-hidden /></IconAction>
+                    <IconAction data-testid="exercise-skip" label={ex.skipped ? t("workout.skipUndoLabel") : t("workout.skip")}
+                      className={cn(ex.skipped && "text-gold hover:text-gold-light")}
+                      onClick={() => updateEx(ex.key, (e) => ({ ...e, skipped: !e.skipped }))}><SkipForward className="size-4" aria-hidden /></IconAction>
+                    <IconAction label={t("workout.removeExercise")}
                       onClick={() => {
                         // Leere Übung ohne Eingaben direkt entfernen, sonst erst nachfragen
                         const hasData = ex.sets.some((x) => x.completed || x.weight_kg != null || x.reps != null || x.duration_seconds != null || x.distance_m != null);
                         if (hasData) setRemoveKey(ex.key); else removeExercise(ex.key);
-                      }}><Trash2 className="size-4" aria-hidden /></Button>
+                      }}><Trash2 className="size-4" aria-hidden /></IconAction>
                   </div>
                 </div>
                 {ex.exercise_id && warnings[ex.exercise_id] && !ex.skipped && (
@@ -581,7 +583,20 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
                   <img src={muscleImageUrl(ex.slug, locale)!} alt={t("training.muscleImageAlt", { name: ex.name })} width={720} height={900}
                     className="mx-auto mt-3 h-auto w-full max-w-xs rounded-lg border border-line" />
                 )}
-                {ex.skipped ? <p className="mt-2 text-sm text-fg-3">{t("workout.skipped")}</p> : (
+                {ex.skipped ? (
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface-2 px-3 py-2" role="status" data-testid="exercise-skipped">
+                    <p className="flex min-w-0 items-start gap-2 text-sm text-fg-2">
+                      <SkipForward className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                      <span>{ex.sets.some((x) => x.completed)
+                        ? t("workout.skippedHintDone", { count: ex.sets.filter((x) => x.completed).length })
+                        : t("workout.skippedHint")}</span>
+                    </p>
+                    <Button size="sm" variant="secondary" data-testid="exercise-skip-undo" aria-label={t("workout.skipUndoLabel")}
+                      onClick={() => updateEx(ex.key, (e) => ({ ...e, skipped: false }))}>
+                      <Undo2 className="size-4" aria-hidden />{t("workout.skipUndo")}
+                    </Button>
+                  </div>
+                ) : (
                   <>
                     <div className="mt-3 grid grid-cols-[2.5rem_1fr_repeat(var(--cols),minmax(0,5rem))_3rem] items-center gap-2 text-[11px] uppercase tracking-wide text-fg-3"
                       style={{ "--cols": [showWeight, showReps, showTime, showDist].filter(Boolean).length } as React.CSSProperties}>
