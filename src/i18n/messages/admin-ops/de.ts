@@ -1,6 +1,6 @@
 /** Runde 2 ohne laufende Kosten: Betriebswerkzeuge für den Plattformbetreiber (Systemwächter, Fristen, Steuer-Export, Coach-Gesundheit, Funktions-Pfade, Tarif-Ansicht). */
 export const deAdminOps = {
-  nav: { health: "Coach-Gesundheit", paths: "Funktions-Pfade", view: "Tarif-Ansicht" },
+  nav: { health: "Coach-Gesundheit", paths: "Funktions-Pfade", view: "Tarif-Ansicht", viewAs: "Ansicht wechseln" },
   watch: {
     title: "Systemwächter",
     lead: "Prüft bei jedem Systemlauf Datenbank, Anmeldung, Jobs, E-Mail-Versand, Automatisierungen und Fehlerrate. Bei einer Störung und wenn sie behoben ist, bekommst du eine E-Mail.",
@@ -120,5 +120,25 @@ export const deAdminOps = {
     groups: { main: "Hauptmenü", bottom: "Unten" },
     open: "Ansicht",
     privacy: "Aus Datenschutzgründen gibt es keine Anmeldung als anderer Nutzer. Für Support-Zugriff auf eine Organisation gilt weiter der befristete Ausnahmezugriff.",
+  },
+  viewAs: {
+    title: "Ansicht wechseln",
+    lead: "Geh mit deinem Admin-Konto als Coach, Klient oder Selbst-Tracker durch die App und wähle den Tarif dazu. Du musst dich dafür nicht mit anderen Konten anmelden.",
+    how: "Dafür bekommt dein Konto eigene Test-Bereiche. Sie enthalten keine Daten anderer Nutzer, zählen nicht in Umsatz und Statistiken und der Tarif wird ohne Zahlung freigeschaltet.",
+    roles: { coach: "Coach", client: "Klient", self: "Selbst-Tracker" },
+    roleLead: {
+      coach: "Coach-Bereich mit Menü, Sperren und Funktionen des gewählten Tarifs.",
+      client: "Kunden-App eines Coaches. Was der Klient sieht, hängt vom Tarif des Coaches ab.",
+      self: "App für Selbst-Tracker ohne Coach mit dem gewählten Nutzer-Abo.",
+    },
+    plan: "Tarif",
+    trial: "Testphase",
+    none: "Ohne Tarif (abgelaufen)",
+    open: "Als {role} öffnen",
+    bar: "Admin-Ansicht: {role}, {plan}",
+    switch: "Wechseln",
+    back: "Zurück zum Admin",
+    error: "Die Ansicht konnte nicht geöffnet werden. Bitte versuch es noch einmal.",
+    stripeNote: "Im Test-Bereich keine Tarife über Stripe buchen: das wäre eine echte Zahlung. Den Tarif wechselst du hier.",
   },
 };

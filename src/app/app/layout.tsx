@@ -10,6 +10,7 @@ import type { NavItem } from "@/components/layout/nav-config";
 import { loadUnreadNotificationCount } from "@/server/notifications";
 import { isAffiliate } from "@/server/admin-growth";
 import { TargetedBanners } from "@/components/admin-growth/targeted-banners";
+import { AdminViewBar } from "@/components/admin-view/view-as-bar";
 
 export default async function CoachLayout({ children }: LayoutProps<"/app">) {
   const { user, membership, permissions } = await requireStaff();
@@ -39,6 +40,7 @@ export default async function CoachLayout({ children }: LayoutProps<"/app">) {
       <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={membership.organizationName} notifications={{ href: "/app/benachrichtigungen", count: notes }} plan={plan}
         search="coach" tour={{ kind: "coach", auto: !(profile?.tours_seen ?? []).includes("coach") }}>
         <SystemNoticeGate>
+          <AdminViewBar membership={membership} />
           <TargetedBanners orgId={membership.organizationId} />
           {ent && <SubscriptionBanner ent={ent} canManage={permissions.has("billing.manage")} />}
           {children}

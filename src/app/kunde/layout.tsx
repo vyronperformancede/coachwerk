@@ -21,6 +21,7 @@ import { HealthAutoSync } from "@/components/native/health-auto-sync";
 import { WidgetFeed } from "@/components/native/widget-feed";
 import { isAffiliate } from "@/server/admin-growth";
 import { TargetedBanners } from "@/components/admin-growth/targeted-banners";
+import { AdminViewBar } from "@/components/admin-view/view-as-bar";
 import type { Metadata } from "next";
 
 /** Kunden eines Coaches mit Business-Branding: Tab-Titel, Startbildschirm-Name und -Icon des Coaches. */
@@ -72,6 +73,7 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
         avatarSrc={avatarSrc} search={membership ? "client" : undefined}
         tour={membership ? { kind: tourKind, auto: !(profile?.tours_seen ?? []).includes(tourKind) } : undefined}>
         <SystemNoticeGate>
+          <AdminViewBar membership={membership} />
           {membership && <TargetedBanners orgId={membership.organizationId} />}
           {importPending && t && request && (
             <Alert className="mb-4">
