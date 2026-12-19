@@ -160,7 +160,7 @@ export function PrivacyPanel() {
         <Saved message={state.ok ? state.message : undefined} />
         {/* Zweistufig: erst Rückfrage, dann Absenden (ein Klick allein legt keinen Löschantrag an). */}
         {!asking ? (
-          <Button type="button" variant="ghost" className="text-danger hover:text-danger" onClick={() => setAsking(true)}>{t("settings.deleteRequest")}</Button>
+          <Button type="button" variant="danger" onClick={() => setAsking(true)}>{t("settings.deleteRequest")}</Button>
         ) : (
           <div role="group" className="space-y-2 rounded-lg border border-danger/40 p-3">
             <p className="text-sm text-fg-2">{t("settings.deleteConfirm")}</p>
