@@ -19,7 +19,11 @@ export async function loadFeed(spaceId: string, userId: string, limit = 50): Pro
   const { data: posts } = await supabase.from("community_posts")
     .select("id, author_id, author_name, author_is_staff, body, pinned, hidden_at, edited_at, created_at")
     .eq("space_id", spaceId).order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(limit);
-  const ids = (posts ?? []).map((p) => p.id);
+  // Blockierte Personen (nur für mich): ihre Beiträge und Kommentare ausblenden
+  const { data: blocks } = await supabase.from("community_blocks").select("blocked_id").eq("user_id", userId);
+  const blocked = new Set((blocks ?? []).map((b) => b.blocked_id));
+  const visible = (posts ?? []).filter((p) => !p.author_id || !blocked.has(p.author_id));
+  const ids = visible.map((p) => p.id);
   if (!ids.length) return [];
   const [{ data: comments }, { data: reactions }, { data: polls }, { data: mediaRows }] = await Promise.all([
     supabase.from("community_comments").select("id, post_id, author_id, author_name, author_is_staff, body, hidden_at, created_at").in("post_id", ids).order("created_at").limit(1000),
@@ -53,9 +57,9 @@ export async function loadFeed(spaceId: string, userId: string, limit = 50): Pro
     });
   }));
   const summary = summarizeReactions(reactions ?? [], userId);
-  return (posts ?? []).map((p) => ({
+  return visible.map((p) => ({
     ...p,
-    comments: (comments ?? []).filter((c) => c.post_id === p.id),
+    comments: (comments ?? []).filter((c) => c.post_id === p.id && !(c.author_id && blocked.has(c.author_id))),
     reactions: summary.get(p.id),
     poll: pollMap.get(p.id) ?? null,
     media: mediaByPost.get(p.id) ?? [],

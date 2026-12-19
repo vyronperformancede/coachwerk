@@ -608,6 +608,7 @@ export const enExt: ExtMessages = {
     emptyFeed: "No posts yet.", team: "Team", pinned: "Pinned", hiddenBadge: "Hidden", edited: "edited",
     hide: "Hide", unhide: "Unhide", pin: "Pin", unpin: "Unpin",
     comment: "Comment", yourComment: "Your comment",
+    block: "Block person", blockConfirm: "Block? You will no longer see posts and comments from this person. They will not be notified.", blockYes: "Yes, block", blocked: "Person blocked. Their content is hidden for you.", blockedTitle: "Blocked people", blockedHint: "You don't see content from these people. You can unblock them at any time.", unblock: "Unblock", noneBlocked: "You haven't blocked anyone.",
     report: "Report", sendReport: "Send report", reason: "Reason", reportNote: "Note", reported: "Thanks, the report was sent to the team.",
     reasons: { spam: "Spam/advertising", offensive: "Offensive", health: "Dangerous health content", privacy: "Privacy violation", other: "Other" },
     reactions: { like: "Like", strong: "Strong", fire: "Fire", clap: "Applause" },

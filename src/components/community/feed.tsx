@@ -1,11 +1,11 @@
-import { Flag, Pin } from "lucide-react";
+import { Ban, Flag, Pin } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
 import type { MessageKey } from "@/i18n/translate";
 import { COMMUNITY_REACTIONS, REACTION_EMOJI, REPORT_REASONS } from "@/lib/community";
 import type { FeedPost } from "@/server/community";
 import {
-  banMemberAction, closePollAction, createCommentAction, createPostAction, deleteContentAction, moderateAction, reportContentAction,
+  banMemberAction, blockMemberAction, closePollAction, createCommentAction, createPostAction, deleteContentAction, moderateAction, reportContentAction,
   toggleReactionAction, votePollAction,
 } from "@/server/community-actions";
 import { Card, CardBody } from "@/components/ui/card";
@@ -33,6 +33,18 @@ async function ReportForm({ spaceId, target }: { spaceId: string; target: { post
           </Select>
         )}</Field>
         <Field label={t("community.reportNote")} optionalLabel={t("common.optional")}>{(p) => <Textarea {...p} name="note" maxLength={500} />}</Field>
+      </ActionForm>
+    </details>
+  );
+}
+
+async function BlockForm({ spaceId, target }: { spaceId: string; target: { postId: string } | { commentId: string } }) {
+  const { t } = await getT();
+  return (
+    <details className="text-xs">
+      <summary className="inline-flex cursor-pointer items-center gap-1 text-fg-3 hover:text-fg"><Ban className="size-3" aria-hidden />{t("community.block")}</summary>
+      <ActionForm action={blockMemberAction} submitLabel={t("community.blockYes")} hidden={{ spaceId, ...target }} variant="secondary" className="mt-2 max-w-sm">
+        <p className="text-sm text-fg-2">{t("community.blockConfirm")}</p>
       </ActionForm>
     </details>
   );
@@ -142,6 +154,7 @@ export async function CommunityFeed({ spaceId, posts, me, moderator, canPost, st
                   </>
                 )}
                 {!own && !staff && <ReportForm spaceId={spaceId} target={{ postId: p.id }} />}
+                {!own && !staff && !p.author_is_staff && p.author_id && <BlockForm spaceId={spaceId} target={{ postId: p.id }} />}
               </div>
 
               <div className="space-y-2 border-t border-line pt-3">
@@ -164,6 +177,7 @@ export async function CommunityFeed({ spaceId, posts, me, moderator, canPost, st
                           <Button type="submit" variant="ghost" size="sm">{c.hidden_at ? t("community.unhide") : t("community.hide")}</Button></form>
                       )}
                       {c.author_id !== me && !staff && <ReportForm spaceId={spaceId} target={{ commentId: c.id }} />}
+                      {c.author_id !== me && !staff && !c.author_is_staff && c.author_id && <BlockForm spaceId={spaceId} target={{ commentId: c.id }} />}
                     </div>
                   </div>
                 ))}

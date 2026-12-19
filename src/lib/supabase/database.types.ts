@@ -2003,6 +2003,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"community_blocks": {
+                  Row: {
+                    "blocked_id": string,"blocked_name": string,"created_at": string,"organization_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "blocked_id": string,"blocked_name": string,"created_at"?: string,"organization_id": string,"user_id": string
+                  }
+                  Update: {
+                    "blocked_id"?: string,"blocked_name"?: string,"created_at"?: string,"organization_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_blocks_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"community_comments": {
                   Row: {
                     "author_id": string | null,"author_is_staff": boolean,"author_name": string,"body": string,"created_at": string,"hidden_at": string | null,"id": string,"organization_id": string,"post_id": string
@@ -6905,9 +6925,6 @@ isOneToOne: false
 "admin_grant_plan":
 { Args: { "p_org": string,"p_plan": string,"p_reason": string,"p_until": string }; Returns: undefined
                            },
-"admin_view_as":
-{ Args: { "p_plan": string,"p_role": string }; Returns: string
-                           },
 "admin_list_listings":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -6979,6 +6996,9 @@ isOneToOne: false
                            },
 "admin_tax_export":
 { Args: { "p_period": string }; Returns: Json
+                           },
+"admin_view_as":
+{ Args: { "p_plan": string,"p_role": string }; Returns: string
                            },
 "admin_weekly_snapshot":
 { Args: Record<PropertyKey, never>; Returns: Json

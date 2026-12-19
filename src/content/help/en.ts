@@ -2376,7 +2376,7 @@ export const helpEn: HelpTexts = {
         "Open “Challenges” and tap “New challenge”, for example steps or workouts.",
         "Clients see an anonymous leaderboard and earn badges.",
       ],
-      tips: ["Challenges about weight loss or calories are not possible on purpose.", "If you hide a post, its photos and videos are hidden from others too."],
+      tips: ["Clients can report posts and comments from other clients or block the person. Blocked content is then hidden only for them; reports reach you for review.", "Challenges about weight loss or calories are not possible on purpose.", "If you hide a post, its photos and videos are hidden from others too."],
     },
     "team-challenges": {
       title: "Team challenges with leaderboard",

@@ -606,6 +606,7 @@ export const trExt: ExtMessages = {
     emptyFeed: "Henüz gönderi yok.", team: "Ekip", pinned: "Sabitlendi", hiddenBadge: "Gizli", edited: "düzenlendi",
     hide: "Gizle", unhide: "Göster", pin: "Sabitle", unpin: "Sabitlemeyi kaldır",
     comment: "Yorum yap", yourComment: "Yorumun",
+    block: "Kişiyi engelle", blockConfirm: "Engellensin mi? Bu kişinin gönderilerini ve yorumlarını artık görmezsin. Kişiye bildirim gitmez.", blockYes: "Evet, engelle", blocked: "Kişi engellendi. İçerikleri senin için gizlendi.", blockedTitle: "Engellenen kişiler", blockedHint: "Bu kişilerin içeriklerini görmezsin. Engeli istediğin zaman kaldırabilirsin.", unblock: "Engeli kaldır", noneBlocked: "Kimseyi engellemedin.",
     report: "Şikâyet et", sendReport: "Şikâyeti gönder", reason: "Sebep", reportNote: "Not", reported: "Teşekkürler, şikâyet ekibe iletildi.",
     reasons: { spam: "Spam/reklam", offensive: "Saldırgan", health: "Tehlikeli sağlık içeriği", privacy: "Gizlilik ihlali", other: "Diğer" },
     reactions: { like: "Beğen", strong: "Güçlü", fire: "Ateş", clap: "Alkış" },

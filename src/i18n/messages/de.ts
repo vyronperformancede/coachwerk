@@ -646,8 +646,8 @@ export const de = {
     exportData: "Meine Daten exportieren (JSON)",
     exportHint: "Enthält deine Profil-, Einwilligungs- und Kundendaten, auf die du als betroffene Person Anspruch hast.",
     deleteRequest: "Löschung meines Kontos beantragen",
-    deleteRequested: "Dein Löschantrag wurde erfasst.",
-    deleteConfirm: "Wirklich die Löschung deines Kontos beantragen? Danach werden deine Daten nach Prüfung endgültig gelöscht.",
+    deleteRequested: "Dein Löschantrag wurde erfasst. Die Löschung erfolgt spätestens innerhalb von 30 Tagen.",
+    deleteConfirm: "Wirklich die Löschung deines Kontos beantragen? Dein Konto und deine Daten werden dann spätestens innerhalb von 30 Tagen endgültig gelöscht.",
     deleteConfirmYes: "Ja, Löschung beantragen",
     consents: {
       title: "Einwilligungen",

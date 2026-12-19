@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] – Community: Personen blockieren (App-Store-Prüfung, Richtlinie 1.2) (2026-12-19)
+
+### Hinzugefügt
+- Migration `20261219000800_community_blocks`: Tabelle `community_blocks` (nur eigene Zeilen, nur andere Community-Mitglieder ohne Team-Rolle), Hilfsfunktion `private.has_community_profile`. RLS-Test `tests/rls/community-blocks.test.ts`.
+- `blockMemberAction`/`unblockMemberAction`, Feed blendet Beiträge und Kommentare blockierter Personen aus, Liste „Blockierte Personen“ auf `/kunde/community`. Hilfe-Center-Tipp de/en/tr.
+
+### Geändert
+- Kontolöschung: Bestätigung und Erfolgsmeldung nennen die Frist (spätestens 30 Tage).
+
 ## [Unreleased] – E-Mail-Änderung: Bestätigung nur an die neue Adresse (2026-12-19)
 
 ### Geändert
