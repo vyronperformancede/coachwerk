@@ -73,14 +73,14 @@ isOneToOne: false
                   ]
                 },"activities": {
                   Row: {
-                    "activity_type": string,"avg_heart_rate": number | null,"best_efforts": Json | null,"client_id": string,"coach_note": string | null,"created_at": string,"created_by": string | null,"custom_type": string | null,"distance_km": number | null,"duration_min": number | null,"duration_s": number | null,"elevation_gain_m": number | null,"id": string,"max_heart_rate": number | null,"notes": string | null,"organization_id": string,"performed_on": string | null,"plan_session": string | null,"planned_by": string | null,"planned_date": string | null,"rpe": number | null,"run_kind": string | null,"running_plan_id": string | null,"source": string,"status": string,"steps": number | null,"target_distance_km": number | null,"target_duration_min": number | null,"updated_at": string
+                    "activity_type": string,"avg_heart_rate": number | null,"best_efforts": Json | null,"client_id": string,"coach_note": string | null,"created_at": string,"created_by": string | null,"custom_type": string | null,"distance_km": number | null,"duration_min": number | null,"duration_s": number | null,"elevation_gain_m": number | null,"external_id": string | null,"id": string,"max_heart_rate": number | null,"notes": string | null,"organization_id": string,"performed_on": string | null,"plan_session": string | null,"planned_by": string | null,"planned_date": string | null,"rpe": number | null,"run_kind": string | null,"running_plan_id": string | null,"source": string,"status": string,"steps": number | null,"target_distance_km": number | null,"target_duration_min": number | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "activity_type": string,"avg_heart_rate"?: number | null,"best_efforts"?: Json | null,"client_id": string,"coach_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_type"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"duration_s"?: number | null,"elevation_gain_m"?: number | null,"id": string,"max_heart_rate"?: number | null,"notes"?: string | null,"organization_id": string,"performed_on"?: string | null,"plan_session"?: string | null,"planned_by"?: string | null,"planned_date"?: string | null,"rpe"?: number | null,"run_kind"?: string | null,"running_plan_id"?: string | null,"source"?: string,"status"?: string,"steps"?: number | null,"target_distance_km"?: number | null,"target_duration_min"?: number | null,"updated_at"?: string
+                    "activity_type": string,"avg_heart_rate"?: number | null,"best_efforts"?: Json | null,"client_id": string,"coach_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_type"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"duration_s"?: number | null,"elevation_gain_m"?: number | null,"external_id"?: string | null,"id": string,"max_heart_rate"?: number | null,"notes"?: string | null,"organization_id": string,"performed_on"?: string | null,"plan_session"?: string | null,"planned_by"?: string | null,"planned_date"?: string | null,"rpe"?: number | null,"run_kind"?: string | null,"running_plan_id"?: string | null,"source"?: string,"status"?: string,"steps"?: number | null,"target_distance_km"?: number | null,"target_duration_min"?: number | null,"updated_at"?: string
                   }
                   Update: {
-                    "activity_type"?: string,"avg_heart_rate"?: number | null,"best_efforts"?: Json | null,"client_id"?: string,"coach_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_type"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"duration_s"?: number | null,"elevation_gain_m"?: number | null,"id"?: string,"max_heart_rate"?: number | null,"notes"?: string | null,"organization_id"?: string,"performed_on"?: string | null,"plan_session"?: string | null,"planned_by"?: string | null,"planned_date"?: string | null,"rpe"?: number | null,"run_kind"?: string | null,"running_plan_id"?: string | null,"source"?: string,"status"?: string,"steps"?: number | null,"target_distance_km"?: number | null,"target_duration_min"?: number | null,"updated_at"?: string
+                    "activity_type"?: string,"avg_heart_rate"?: number | null,"best_efforts"?: Json | null,"client_id"?: string,"coach_note"?: string | null,"created_at"?: string,"created_by"?: string | null,"custom_type"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"duration_s"?: number | null,"elevation_gain_m"?: number | null,"external_id"?: string | null,"id"?: string,"max_heart_rate"?: number | null,"notes"?: string | null,"organization_id"?: string,"performed_on"?: string | null,"plan_session"?: string | null,"planned_by"?: string | null,"planned_date"?: string | null,"rpe"?: number | null,"run_kind"?: string | null,"running_plan_id"?: string | null,"source"?: string,"status"?: string,"steps"?: number | null,"target_distance_km"?: number | null,"target_duration_min"?: number | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -3797,6 +3797,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"live_pulse": {
+                  Row: {
+                    "bpm": number,"client_id": string,"ended_at": string | null,"measured_at": string,"organization_id": string,"started_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bpm": number,"client_id": string,"ended_at"?: string | null,"measured_at"?: string,"organization_id": string,"started_at"?: string | null
+                  }
+                  Update: {
+                    "bpm"?: number,"client_id"?: string,"ended_at"?: string | null,"measured_at"?: string,"organization_id"?: string,"started_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "live_pulse_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "live_pulse_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"live_sessions": {
                   Row: {
                     "coach_user_id": string,"created_at": string,"finished_at": string | null,"group_id": string | null,"id": string,"notes": string | null,"organization_id": string,"started_at": string,"status": string,"title": string,"updated_at": string
@@ -5363,14 +5389,14 @@ isOneToOne: false
                   ]
                 },"recovery_ingest_tokens": {
                   Row: {
-                    "client_id": string,"created_at": string,"last_used_at": string | null,"organization_id": string,"token_hash": string
+                    "app_token_hash": string | null,"client_id": string,"created_at": string,"last_used_at": string | null,"organization_id": string,"token_hash": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "client_id": string,"created_at"?: string,"last_used_at"?: string | null,"organization_id": string,"token_hash": string
+                    "app_token_hash"?: string | null,"client_id": string,"created_at"?: string,"last_used_at"?: string | null,"organization_id": string,"token_hash"?: string | null
                   }
                   Update: {
-                    "client_id"?: string,"created_at"?: string,"last_used_at"?: string | null,"organization_id"?: string,"token_hash"?: string
+                    "app_token_hash"?: string | null,"client_id"?: string,"created_at"?: string,"last_used_at"?: string | null,"organization_id"?: string,"token_hash"?: string | null
                   }
                   Relationships: [
                     {
@@ -7306,6 +7332,9 @@ isOneToOne: false
 "group_member_count":
 { Args: { "p_group": string }; Returns: number
                            },
+"health_import":
+{ Args: { "p_client": string,"p_measurements"?: Json,"p_workouts"?: Json }; Returns: Json
+                           },
 "health_share_candidates":
 { Args: { "p_client": string }; Returns: {
               "member_id": string,"name": string
@@ -7345,6 +7374,9 @@ isOneToOne: false
                            },
 "link_coach_request":
 { Args: { "p_code": string,"p_request": string }; Returns: string
+                           },
+"live_pulse_ingest":
+{ Args: { "p_bpm": number,"p_end": boolean,"p_hash": string,"p_started": string }; Returns: string
                            },
 "log_event":
 { Args: { "p_action": string,"p_entity_id"?: string,"p_entity_type": string,"p_metadata"?: Json,"p_org": string }; Returns: undefined
@@ -7672,6 +7704,9 @@ isOneToOne: false
 "revoke_progress_share":
 { Args: { "p_id": string }; Returns: boolean
                            },
+"revoke_recovery_app_token":
+{ Args: { "p_client": string }; Returns: undefined
+                           },
 "revoke_recovery_token":
 { Args: { "p_client": string }; Returns: undefined
                            },
@@ -7732,6 +7767,9 @@ isOneToOne: false
                            },
 "set_own_birth_date":
 { Args: { "p_client": string,"p_date": string }; Returns: undefined
+                           },
+"set_recovery_app_token":
+{ Args: { "p_client": string,"p_hash": string }; Returns: undefined
                            },
 "set_recovery_token":
 { Args: { "p_client": string,"p_hash": string }; Returns: undefined

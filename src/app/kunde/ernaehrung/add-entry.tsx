@@ -16,6 +16,7 @@ import { isVirtualFood, itemNutrients, type ItemRef } from "@/lib/nutrition/plan
 import { DIARY_SLOTS, type MealSlot } from "@/lib/validation/nutrition";
 import type { OffFood } from "@/lib/nutrition/open-food-facts";
 import { createBarcodeReader, pickProductCode } from "@/lib/barcode/detector";
+import { a1, a1Safe } from "@/lib/native/a1";
 import { createOwnFoodAction, loadLogItemAction, loadQuickListsAction, lookupBarcodeAction, resolveBaseFoodClientAction, searchClientItemsAction, searchOffClientAction, type QuickItem } from "./actions";
 import type { DiaryLog } from "./diary";
 import { addEyeballEntry, useEyeballMode } from "./smart-cards";
@@ -492,7 +493,7 @@ function QuickForm({ slot, onBack, onSubmit }: { slot: MealSlot; onBack: () => v
   );
 }
 
-type CameraState = "starting" | "on" | "denied" | "unsupported";
+type CameraState = "starting" | "on" | "denied" | "unsupported" | "cancelled";
 
 export function Scanner({ onCode, pending }: { onCode: (code: string) => void; pending: boolean }) {
   const { t } = useT();
@@ -507,6 +508,13 @@ export function Scanner({ onCode, pending }: { onCode: (code: string) => void; p
     let stream: MediaStream | null = null;
     let stop = false;
     (async () => {
+      // iPhone-App: nativer Scanner (VisionKit), schneller und ohne Kamerafreigabe im Browser
+      if (a1()) {
+        const r = await a1Safe((p) => p.scanBarcode({ symbologies: ["ean13", "ean8", "upce"] }));
+        if (stop) return;
+        if (r?.code) { onCodeRef.current(r.code); return; }
+        if (r?.cancelled) { setCamera("cancelled"); return; }
+      }
       if (!navigator.mediaDevices?.getUserMedia) { setCamera("unsupported"); return; }
       // Leser parallel zur Kamerafreigabe laden (nativ oder ZXing-WebAssembly, z. B. auf dem iPhone)
       const readerPromise = createBarcodeReader(["ean_13", "ean_8", "upc_a", "upc_e"]);
@@ -547,7 +555,7 @@ export function Scanner({ onCode, pending }: { onCode: (code: string) => void; p
             <ScanBarcode className="size-4" aria-hidden />{camera === "starting" ? t("diary2.scanStarting") : t("diary.scanHint")}
           </p>
         </>
-      ) : <Alert tone="info">{camera === "denied" ? t("diary2.scanDenied") : t("diary.scanUnsupported")}</Alert>}
+      ) : camera === "cancelled" ? null : <Alert tone="info">{camera === "denied" ? t("diary2.scanDenied") : t("diary.scanUnsupported")}</Alert>}
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (/^[0-9]{6,14}$/.test(manual)) onCode(manual); }}>
         <label className="sr-only" htmlFor="manual-barcode">{t("nutrition.barcode")}</label>
         <Input id="manual-barcode" inputMode="numeric" pattern="[0-9]{6,14}" value={manual} onChange={(e) => setManual(e.target.value.replace(/\D/g, ""))} placeholder={t("nutrition.barcode")} />

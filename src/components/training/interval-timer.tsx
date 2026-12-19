@@ -1,5 +1,7 @@
 "use client";
 
+import { a1Safe } from "@/lib/native/a1";
+import { useLiveActivity } from "@/components/native/use-live-activity";
 import { NumberInput } from "@/components/ui/number-input";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
@@ -57,7 +59,7 @@ function NumberField({ label, value, onChange, min, max, step = 1, suffix }: {
  * Sperren des Bildschirms), Signaltöne in den letzten 3 Sekunden, Vibration beim Phasenwechsel, Bildschirm bleibt an.
  */
 export function IntervalTimer({ compact = false }: { compact?: boolean }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const [config, setConfig] = useState<TimerConfig>(DEFAULT_TIMER.tabata);
   const [sound, setSound] = useState(true);
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -119,10 +121,12 @@ export function IntervalTimer({ compact = false }: { compact?: boolean }) {
     if (snap.segmentIndex !== prevIndex) {
       beep(snap.phase === "rest" ? 440 : 990, snap.phase === "done" ? 900 : 450);
       if ("vibrate" in navigator) navigator.vibrate?.(snap.phase === "done" ? [300, 120, 300, 120, 300] : [250]);
+      // iPhone-App: Ansage über AirPods/Lautsprecher (Musik wird kurz leiser)
+      if (sound) void a1Safe((p) => p.speak({ text: t(`trainingTools.timer.phase.${snap.phase}`), lang: locale }));
     } else if (running && snap.remaining <= 3 && snap.remaining >= 1) {
       beep(660, 120);
     }
-  }, [snap.segmentIndex, snap.remaining, snap.phase, startedAt, running, beep]);
+  }, [snap.segmentIndex, snap.remaining, snap.phase, startedAt, running, beep, sound, t, locale]);
 
   const start = () => {
     unlock();
@@ -138,6 +142,15 @@ export function IntervalTimer({ compact = false }: { compact?: boolean }) {
   const pause = () => setPausedAt(Date.now());
   const reset = () => { setStartedAt(null); setPausedAt(null); setPausedMs(0); setAmrapRounds(0); lastSecond.current = ""; };
   const set = (patch: Partial<TimerConfig>) => setConfig((c) => normalizeConfig({ ...c, ...patch }));
+
+  // iPhone-App: aktuelle Phase als Live-Aktivität (Sperrbildschirm, Dynamic Island)
+  const seg = schedule[snap.segmentIndex];
+  useLiveActivity(startedAt === null || finished || !seg ? null : {
+    kind: "interval", title: t(`trainingTools.timer.modes.${config.mode}`),
+    label: `${t(`trainingTools.timer.phase.${snap.phase}`)}${snap.round > 0 && config.mode !== "amrap" ? ` · ${snap.round}/${config.rounds}` : ""}`,
+    endsAt: pausedAt === null ? startedAt + pausedMs + (seg.start + seg.duration) * 1000 : undefined,
+    paused: pausedAt !== null,
+  });
 
   const phaseLabel = startedAt === null ? t(`trainingTools.timer.modes.${config.mode}`) : t(`trainingTools.timer.phase.${snap.phase}`);
   const display = startedAt === null ? formatDuration(total) : formatDuration(Math.max(0, snap.remaining));

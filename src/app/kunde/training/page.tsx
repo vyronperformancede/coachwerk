@@ -1,4 +1,6 @@
+import { redirect } from "next/navigation";
 import Link from "next/link";
+import { GymReminderCard } from "@/components/native/gym-reminder-card";
 import { ChevronDown, Compass, History, Pencil, Play, Plus } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { formatDate, formatDateTime } from "@/i18n/format";
@@ -35,7 +37,7 @@ import { OfflinePrepare } from "@/components/s-training/offline-prepare";
 
 export const generateMetadata = () => pageMetadata("training");
 
-export default async function ClientTrainingPage() {
+export default async function ClientTrainingPage({ searchParams }: PageProps<"/kunde/training">) {
   const { clientId, membership } = await requireClient();
   const { t, locale } = await getT();
   const supabase = await createClient();
@@ -52,6 +54,12 @@ export default async function ClientTrainingPage() {
     supabase.from("workout_sessions").select("finished_at").eq("client_id", clientId).eq("status", "completed")
       .not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(20),
   ]);
+  // Siri „Starte mein Training“ (?start=heute): laufendes Training fortsetzen, sonst heutigen Plantag öffnen
+  if ((await searchParams).start === "heute") {
+    if (open) redirect(`/kunde/training/session?id=${open.id}`);
+    const d = today_.todayDay;
+    if (d && !d.is_rest && d.exercises.length > 0 && today_.assignment) redirect(`/kunde/training/session?day=${d.key}&assignment=${today_.assignment.id}`);
+  }
   // Schwangerschafts-Modus (nur bei eingeschaltetem Schalter, Daten nur für die Person selbst)
   const pregnancy = (await loadEnabledFlags()).has("module.pregnancy")
     ? (await supabase.from("pregnancy_profiles").select("due_date").eq("client_id", clientId).maybeSingle()).data
@@ -265,6 +273,7 @@ export default async function ClientTrainingPage() {
       </div>
 
       {plan && assignment && <OfflinePrepare clientId={clientId} />}
+      <GymReminderCard />
 
       <Card data-testid="own-circuits">
         <CardHeader title={t("circuit.own.title")} description={t("circuit.own.listLead")} />

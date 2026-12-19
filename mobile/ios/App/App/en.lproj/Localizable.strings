@@ -1,0 +1,9 @@
+"intent.startTraining" = "Start workout";
+"intent.startTraining.description" = "Opens today's workout in A-I-1.";
+"intent.logWater" = "Log water";
+"intent.logWater.description" = "Adds water to your nutrition diary.";
+"intent.logWater.amount" = "Amount (ml)";
+"intent.caloriesLeft" = "Calories left";
+"intent.caloriesLeft.description" = "Tells you how many calories you have left today.";
+"intent.caloriesLeft.noData" = "Open A-I-1 once, then I can tell you your calories.";
+"intent.recovery" = "Show recovery";

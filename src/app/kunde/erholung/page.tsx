@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/form";
 import { HealthShareForm } from "@/components/health/share-form";
 import { LightDot, RecoveryCard } from "@/components/recovery/recovery-card";
+import { SleepCoachCard } from "@/components/recovery/sleep-coach-card";
 import { AppleTokenForm } from "@/components/recovery/apple-token";
 import { NativeHealthSync } from "@/components/recovery/native-health-sync";
 import {
@@ -61,6 +62,7 @@ export default async function RecoveryPage({ searchParams }: PageProps<"/kunde/e
       <PageHeader title={t("recovery.title")} description={t("recovery.subtitle")} />
       <div className="space-y-6">
         <RecoveryCard state={state} date={today} />
+        <SleepCoachCard logs={state.logs} today={today} />
 
         <Card data-testid="recovery-entry">
           <CardHeader title={t("recovery.entry.title")} description={t("recovery.entry.hint")} />

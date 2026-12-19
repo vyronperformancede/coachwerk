@@ -86,6 +86,22 @@ export const helpEn: HelpTexts = {
         "Does the icon on your iPhone still show an old logo? Remove the shortcut and add it again. iOS only loads the icon when you add it.",
       ],
     },
+    "apple-health": {
+      title: "Import Apple Health automatically",
+      summary: "In the iPhone app, {product} imports steps, weight, workouts and your recovery values from Apple Health automatically.",
+      steps: [
+        "Open “Settings” in the iPhone app and tap “Set up” next to “Apple Health”.",
+        "Choose what to import: steps, weight, workouts and recovery.",
+        "Tap “Connect Apple Health” and allow the selected values in the Health prompt.",
+        "From now on the app syncs whenever you open it, at most every 3 hours. Steps and weight appear under “Progress”, workouts under “Activities”.",
+      ],
+      tips: [
+        "There is one step value and one weight value per day. If the value changes in Apple Health, it is updated at the next sync.",
+        "Workouts are imported only once, even if you sync several times.",
+        "Sleep, resting heart rate and HRV need the recovery light switched on. That way your light is ready in the morning when you open the app.",
+        "“Delete imported values” removes all steps and weight values from Apple Health again.",
+      ],
+    },
     startseite: {
       title: "The home screen",
       summary: "The home screen shows what matters today.",

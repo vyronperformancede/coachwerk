@@ -86,6 +86,22 @@ export const helpTr: HelpTexts = {
         "iPhone'daki simge hâlâ eski logoyu mu gösteriyor? Kısayolu kaldır ve yeniden ekle. iOS simgeyi yalnızca eklerken yükler.",
       ],
     },
+    "apple-health": {
+      title: "Apple Health'i otomatik aktar",
+      summary: "iPhone uygulamasında {product}, adımları, kiloyu, antrenmanları ve toparlanma değerlerini Apple Health'ten otomatik olarak aktarır.",
+      steps: [
+        "iPhone uygulamasında „Ayarlar“ı aç ve „Apple Health“ yanında „Ayarla“ya dokun.",
+        "Neyin aktarılacağını seç: adımlar, kilo, antrenmanlar ve toparlanma.",
+        "„Apple Health'e bağlan“a dokun ve Sağlık sorusunda seçilen değerlere izin ver.",
+        "Bundan sonra uygulama her açıldığında en fazla 3 saatte bir eşitler. Adımları ve kiloyu „İlerleme“de, antrenmanları „Aktiviteler“de görürsün.",
+      ],
+      tips: [
+        "Her gün için bir adım ve bir kilo değeri vardır. Değer Apple Health'te değişirse bir sonraki eşitlemede güncellenir.",
+        "Antrenmanlar, birkaç kez eşitlesen de yalnızca bir kez aktarılır.",
+        "Uyku, dinlenme nabzı ve HRV için toparlanma ışığı açık olmalı. Böylece sabah uygulamayı açtığında ışığın hazır olur.",
+        "„Aktarılan değerleri sil“ ile Apple Health'ten gelen tüm adım ve kilo değerlerini yeniden kaldırırsın.",
+      ],
+    },
     startseite: {
       title: "Ana ekran",
       summary: "Ana ekran bugün neyin önemli olduğunu gösterir.",

@@ -1,4 +1,6 @@
 "use client";
+
+import { useLiveActivity } from "@/components/native/use-live-activity";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
@@ -56,6 +58,9 @@ export function FastingTimer({ active, last, defaultHours, compact = false }: { 
   const p = active && now !== null ? fastingProgress(active.started_at, active.target_hours, now) : null;
   const r = 52; const c = 2 * Math.PI * r;
   const goalAt = active ? new Date(new Date(active.started_at).getTime() + active.target_hours * 3_600_000) : null;
+  // iPhone-App: Fasten als Live-Aktivität; bleibt beim Verlassen der Seite, endet mit dem Fasten
+  useLiveActivity(active ? { kind: "fasting", title: t("nutriGoals.fasting.title"), label: t("nutriGoals.fasting.hours", { hours: active.target_hours }),
+    startedAt: new Date(active.started_at).getTime(), endsAt: goalAt!.getTime() } : null, { persist: "fasting" });
 
   return (
     <section className="rounded-xl border border-line bg-surface p-4" aria-labelledby="fasting-title" data-testid="fasting-timer">

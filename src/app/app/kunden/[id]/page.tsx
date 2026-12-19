@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import { LivePulseBadge } from "@/components/recovery/live-pulse-badge";
 import { getT } from "@/i18n/server";
 import { formatDateTime } from "@/i18n/format";
 import { createClient } from "@/lib/supabase/server";
@@ -107,6 +108,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
             <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-fg-2">
               <span className="tabular-nums">#{client.client_number}</span>
               <ClientStatusBadge status={client.status} t={t} />
+              <LivePulseBadge clientId={client.id} />
               <Badge tone={client.user_id ? "success" : "neutral"}>{client.user_id ? t("clients.linked") : t("clients.notLinked")}</Badge>
               {coachNames.length > 0 && <span>{t("clients.coach")}: {coachNames.join(", ")}</span>}
             </div>

@@ -161,6 +161,17 @@ export async function setWaterAction(date: string, ml: number): Promise<Result> 
   return error ? { ok: false, error: "errors.generic" } : done();
 }
 
+/** Siri/Kurzbefehl „Trag 500 ml Wasser ein“: Menge zum heutigen Stand addieren (öffnet /kunde/ernaehrung?wasser=500). */
+export async function addWaterAction(date: string, add: number): Promise<Result> {
+  const { membership, clientId } = await requireClient();
+  if (!isoDate.safeParse(date).success || !Number.isInteger(add) || add < 50 || add > 2000) return { ok: false, error: "errors.validation" };
+  const supabase = await createClient();
+  const { data } = await supabase.from("water_logs").select("ml").eq("client_id", clientId).eq("log_date", date).maybeSingle();
+  const ml = Math.min(20000, (data?.ml ?? 0) + add);
+  const { error } = await supabase.from("water_logs").upsert({ client_id: clientId, organization_id: membership.organizationId, log_date: date, ml, updated_at: new Date().toISOString() });
+  return error ? { ok: false, error: "errors.generic" } : done();
+}
+
 export async function toggleFavoriteAction(foodId: string, on: boolean): Promise<Result> {
   const { membership, user } = await requireClient();
   if (!uuid.safeParse(foodId).success) return { ok: false, error: "errors.validation" };

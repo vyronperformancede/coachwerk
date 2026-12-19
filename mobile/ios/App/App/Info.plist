@@ -24,6 +24,17 @@
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>de.vyronshop.ai1</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>ai1</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
@@ -36,10 +47,16 @@
 	<string>A-I-1 liest Schlaf, Ruhepuls und Herzfrequenzvariabilität aus Apple Health, um deine Erholungsampel zu berechnen. Die Werte werden nur nach deiner Einwilligung übertragen.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>A-I-1 schreibt keine Daten in Apple Health.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Damit die Studio-Erinnerung auch bei geschlossener App kommt, braucht A-I-1 den Ort im Hintergrund. Der Ort bleibt auf deinem iPhone und wird nicht gesendet.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>A-I-1 merkt sich auf Wunsch den Ort deines Studios, um dich beim Ankommen ans Training zu erinnern. Der Ort bleibt auf deinem iPhone.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>A-I-1 nutzt das Mikrofon für Sprach-Check-ins, Diktat und Sprachnachrichten.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>A-I-1 braucht Zugriff auf deine Fotos, damit du Fortschritts- und Mahlzeitenfotos hochladen kannst.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
