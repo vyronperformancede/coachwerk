@@ -453,7 +453,7 @@ export const tr: Messages = {
     theme: "Görünüm", themeDark: "Koyu", themeLight: "Açık", units: "Birimler",
     metric: "Metrik (kg, cm, km)", imperial: "İngiliz birimleri (lb, in, mi)", exportData: "Verilerimi dışa aktar (JSON)",
     exportHint: "Profilini, onaylarını ve ilgili kişi olarak hak sahibi olduğun danışan verilerini içerir.",
-    deleteRequest: "Hesabımın silinmesini talep et", deleteRequested: "Silme talebin kaydedildi. Silme işlemi en geç 30 gün içinde yapılır.",
+    deleteRequest: "Hesabımın silinmesini talep et", deleteRequested: "Silme talebin kaydedildi. Silme işlemi en geç 30 gün içinde yapılır.", deleteRequestedOn: "Hesabının silinmesi {date} tarihinde talep edildi. Silme işlemi talepten itibaren en geç 30 gün içinde yapılır.",
     deleteConfirm: "Hesabının silinmesini gerçekten talep etmek istiyor musun? Hesabın ve verilerin en geç 30 gün içinde kalıcı olarak silinir.", deleteConfirmYes: "Evet, silme talep et",
     consents: {
       title: "Onaylar",

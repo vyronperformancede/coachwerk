@@ -146,31 +146,38 @@ export function MfaPanel() {
   );
 }
 
-export function PrivacyPanel() {
-  const { t } = useT();
+export function PrivacyPanel({ deletionRequestedAt = null }: { deletionRequestedAt?: string | null }) {
+  const { t, locale } = useT();
   const [state, action, pending] = useActionState(requestDeletionAction, initialState);
   const keep = useKeepForm(action, state, { resetOnSuccess: false });
   const [asking, setAsking] = useState(false);
+  // Nach erfolgreichem Antrag: Rückfrage verschwindet, stattdessen Hinweis mit Datum (bestehender Antrag kommt vom Server).
+  const [submittedAt, setSubmittedAt] = useState<string | null>(null);
+  const requestedAt = deletionRequestedAt ?? (state.ok ? submittedAt : null);
+  const date = requestedAt ? new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(requestedAt)) : null;
   return (
     <div className="space-y-4">
       <p className="text-sm text-fg-2">{t("settings.exportHint")}</p>
       <a href="/api/me/export" className="inline-flex h-11 items-center rounded-lg border border-line bg-surface px-4 text-sm hover:border-gold/60">{t("settings.exportData")}</a>
-      <form {...keep} className="space-y-2">
-        <FormError error={state.error} />
-        <Saved message={state.ok ? state.message : undefined} />
-        {/* Zweistufig: erst Rückfrage, dann Absenden (ein Klick allein legt keinen Löschantrag an). */}
-        {!asking ? (
-          <Button type="button" variant="danger" onClick={() => setAsking(true)}>{t("settings.deleteRequest")}</Button>
-        ) : (
-          <div role="group" className="space-y-2 rounded-lg border border-danger/40 p-3">
-            <p className="text-sm text-fg-2">{t("settings.deleteConfirm")}</p>
-            <div className="flex flex-wrap gap-2">
-              <Button type="submit" variant="danger" size="sm" loading={pending}>{t("settings.deleteConfirmYes")}</Button>
-              <Button type="button" variant="ghost" size="sm" onClick={() => setAsking(false)}>{t("common.cancel")}</Button>
+      {date ? (
+        <Alert tone="warning">{t("settings.deleteRequestedOn", { date })}</Alert>
+      ) : (
+        <form {...keep} onSubmit={(e) => { setSubmittedAt(new Date().toISOString()); keep.onSubmit(e); }} className="space-y-2">
+          <FormError error={state.error} />
+          {/* Zweistufig: erst Rückfrage, dann Absenden (ein Klick allein legt keinen Löschantrag an). */}
+          {!asking ? (
+            <Button type="button" variant="danger" onClick={() => setAsking(true)}>{t("settings.deleteRequest")}</Button>
+          ) : (
+            <div role="group" className="space-y-2 rounded-lg border border-danger/40 p-3">
+              <p className="text-sm text-fg-2">{t("settings.deleteConfirm")}</p>
+              <div className="flex flex-wrap gap-2">
+                <Button type="submit" variant="danger" size="sm" loading={pending}>{t("settings.deleteConfirmYes")}</Button>
+                <Button type="button" variant="ghost" size="sm" onClick={() => setAsking(false)}>{t("common.cancel")}</Button>
+              </div>
             </div>
-          </div>
-        )}
-      </form>
+          )}
+        </form>
+      )}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { AccountExtraCards } from "@/components/account-extra/account-cards";
 import { createClient } from "@/lib/supabase/server";
+import { loadOpenDeletionRequestAt } from "@/server/privacy";
 import { getProfile, requireStaff } from "@/server/auth";
 import { ConsentList } from "@/components/privacy/consent-list";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -179,7 +180,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
       </Card>
       <Card>
         <CardHeader title={t("settings.privacy")} />
-        <CardBody><PrivacyPanel /></CardBody>
+        <CardBody><PrivacyPanel deletionRequestedAt={await loadOpenDeletionRequestAt(supabase, user.id)} /></CardBody>
       </Card>
       {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}
     </div>

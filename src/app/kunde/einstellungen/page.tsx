@@ -11,6 +11,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/feedback";
 import { createClient } from "@/lib/supabase/server";
+import { loadOpenDeletionRequestAt } from "@/server/privacy";
 import { loadOrgFeatures } from "@/server/billing";
 import { aiStatus } from "@/server/ai";
 import { AiConsentForm } from "@/components/ai/ai-settings-forms";
@@ -120,7 +121,7 @@ export default async function ClientSettingsPage({ searchParams }: PageProps<"/k
       {passkeyEnabled && <Card id="passkeys"><CardHeader title={t("auth.passkey.title")} /><CardBody><NotInDemo><PasskeyPanel /></NotInDemo></CardBody></Card>}
       {inApp && <Card id="apple-health"><CardHeader title={t("healthSync.settingsCard.title")} description={t("healthSync.settingsCard.text")} action={<ButtonLink href="/kunde/apple-health" variant="secondary" size="sm">{t("healthSync.settingsCard.open")}</ButtonLink>} /></Card>}
       <Card id="geraete"><CardHeader title={t("sAll.devices.title")} description={t("sAll.devices.text")} /><CardBody><DevicesPanel /></CardBody></Card>
-      <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
+      <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel deletionRequestedAt={await loadOpenDeletionRequestAt(supabase, user.id)} /></CardBody></Card>
       {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}
     </div>
   );

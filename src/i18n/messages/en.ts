@@ -449,7 +449,7 @@ export const en: Messages = {
     theme: "Appearance", themeDark: "Dark", themeLight: "Light", units: "Units",
     metric: "Metric (kg, cm, km)", imperial: "Imperial (lb, in, mi)", exportData: "Export my data (JSON)",
     exportHint: "Contains your profile, consent and client data you are entitled to as a data subject.",
-    deleteRequest: "Request deletion of my account", deleteRequested: "Your deletion request has been recorded. Deletion takes place within 30 days at the latest.",
+    deleteRequest: "Request deletion of my account", deleteRequested: "Your deletion request has been recorded. Deletion takes place within 30 days at the latest.", deleteRequestedOn: "Deletion of your account was requested on {date}. It takes place within 30 days of the request at the latest.",
     deleteConfirm: "Really request deletion of your account? Your account and data will then be deleted permanently within 30 days at the latest.", deleteConfirmYes: "Yes, request deletion",
     consents: {
       title: "Consents",

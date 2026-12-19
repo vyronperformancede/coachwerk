@@ -66,3 +66,10 @@ export function jsonDownload(payload: unknown, name: string) {
     },
   });
 }
+
+/** Zeitpunkt des ältesten offenen Löschantrags der Person (für den Hinweis in den Einstellungen), sonst null. */
+export async function loadOpenDeletionRequestAt(db: SupabaseClient, userId: string): Promise<string | null> {
+  const { data } = await db.from("privacy_requests").select("created_at").eq("user_id", userId).eq("kind", "erasure")
+    .in("status", ["open", "in_progress"]).order("created_at", { ascending: true }).limit(1).maybeSingle();
+  return (data?.created_at as string | undefined) ?? null;
+}
