@@ -2754,6 +2754,7 @@ export const tr: Messages = {
     maintenanceAdmin: "Bakım modu aktif – uygulamayı yalnızca platform yöneticileri görebilir.",
   },
   push: {
+    nativeDenied: "A-I-1 için bildirimler kapalı. iPhone Ayarları › Bildirimler › A-I-1 altından izin verebilirsin.",
     title: "Bu cihazda push bildirimleri",
     intro: "Push bildirimleri yalnızca genel bir uyarı gösterir (ör. “Yeni bir mesajın var.”) – içerik yok.",
     enable: "Bu cihazda etkinleştir", disable: "Bu cihazda kapat", enabled: "Bu cihazda push aktif.",

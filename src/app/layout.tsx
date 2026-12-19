@@ -6,6 +6,7 @@ import { getLocale, getMessages, getT } from "@/i18n/server";
 import { ogLocale } from "@/i18n/config";
 import { I18nProvider } from "@/i18n/client";
 import { PwaProvider } from "@/components/pwa/pwa-provider";
+import { NativeBridge } from "@/components/pwa/native-bridge";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? brand.defaultUrl;
 
@@ -53,6 +54,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <I18nProvider messages={messages} locale={locale}>
           {children}
           <PwaProvider />
+          <NativeBridge />
         </I18nProvider>
       </body>
     </html>
