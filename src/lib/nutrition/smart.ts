@@ -30,12 +30,41 @@ export interface WeekBank {
 export const BANK_MIN = 0.8;
 export const BANK_MAX = 1.25;
 export const BANK_BOOST_MAX = 1500;
+/** Kein Tag darf unter diesen Anteil des Tagesziels fallen (Einstellungen). */
+export const BANK_DAY_MIN = 0.6;
+
+/** Festgelegte Abweichung eines Wochentags oder null (automatisch), begrenzt auf ±BANK_BOOST_MAX. */
+export const bankAdj = (boost: readonly (number | null)[] | null | undefined, weekday: number): number | null => {
+  const v = boost?.[weekday];
+  return v == null || !Number.isFinite(v) ? null : Math.max(-BANK_BOOST_MAX, Math.min(BANK_BOOST_MAX, Math.round(v)));
+};
+
+/** Wurde mindestens ein Tag vom Tagesziel abweichend festgelegt? */
+export const bankBoosted = (boost: readonly (number | null)[] | null | undefined) => (boost ?? []).some((b) => b != null && b !== 0);
+
+/**
+ * Grundziel je Wochentag (Index 0 = Montag, ungerundet): festgelegte Tage = Tagesziel + Abweichung,
+ * automatische Tage teilen sich den Ausgleich. `counted` = Wochentage, die zählen (Standard: alle).
+ */
+export function bankBase(goal: number, boost: readonly (number | null)[] | null | undefined, counted: readonly number[] = [0, 1, 2, 3, 4, 5, 6]): number[] {
+  const set = new Set(counted);
+  const fixedSum = counted.reduce((s, d) => s + (bankAdj(boost, d) ?? 0), 0);
+  const auto = counted.filter((d) => bankAdj(boost, d) == null).length;
+  return Array.from({ length: 7 }, (_, d) => {
+    const a = bankAdj(boost, d);
+    if (a != null) return goal + a;
+    return goal - (set.has(d) && auto ? fixedSum / auto : 0);
+  });
+}
 export const BANK_MODES = ["even", "training"] as const;
 export type BankMode = (typeof BANK_MODES)[number];
 
 export interface BankOptions {
-  /** Extra-kcal je Wochentag (0 = Montag); die Tage ohne Extra gleichen die Summe aus */
-  boost?: number[];
+  /**
+   * Abweichung vom Tagesziel je Wochentag (0 = Montag): Zahl = festgelegt (auch negativ oder 0),
+   * null = automatisch; die automatischen Tage gleichen die Summe der festgelegten aus.
+   */
+  boost?: (number | null)[];
   /** even = Rest gleichmäßig verteilen, training = bevorzugt auf geplante Trainingstage */
   mode?: BankMode;
   /** Geplante Trainingstage (0 = Montag) */
@@ -56,19 +85,17 @@ export function bankWeekStart(date: string, weekStart = 0): string {
 const round10 = (n: number) => Math.round(n / 10) * 10;
 
 /**
- * Wochenkonto: Tagesziel × gezählte Tage als Budget. Extra-kcal einzelner Wochentage (z. B. Samstag +500)
- * werden von den übrigen Tagen eingespart. Abgeschlossene Tage (vor `today`) mit Einträgen gehen mit
+ * Wochenkonto: Tagesziel × gezählte Tage als Budget. Festgelegte Tage (z. B. Samstag +500, Sonntag −300)
+ * werden von den automatischen Tagen ausgeglichen. Abgeschlossene Tage (vor `today`) mit Einträgen gehen mit
  * Ziel − gegessen ins Konto ein; der Rest wird auf die verbleibenden Tage verteilt (gleichmäßig oder
  * bevorzugt auf Trainingstage), je Tag begrenzt auf 80–125 % seines Ziels.
  * `skip` = Tage, die nicht zählen (z. B. Tracking-Pause).
  */
 export function weekBank(goal: number, days: BankDay[], today: string, skip: (d: string) => boolean = () => false, opts: BankOptions = {}): WeekBank {
   const counted = days.filter((d) => !skip(d.date));
-  const boostOf = (d: string) => Math.max(0, Math.min(BANK_BOOST_MAX, opts.boost?.[weekdayOf(d)] ?? 0));
-  const boostSum = counted.reduce((s, d) => s + boostOf(d.date), 0);
-  const plain = counted.filter((d) => boostOf(d.date) === 0).length;
-  // Grundziel je Tag: Extra-Tage bekommen ihr Plus, die anderen sparen es gemeinsam ein
-  const base = (d: string) => goal + (boostOf(d) > 0 ? boostOf(d) : plain ? -boostSum / plain : 0);
+  // Grundziel je Tag: festgelegte Tage bekommen ihre Abweichung, die automatischen gleichen gemeinsam aus
+  const bases = bankBase(goal, opts.boost, counted.map((d) => weekdayOf(d.date)));
+  const base = (d: string) => bases[weekdayOf(d)];
   const closed = counted.filter((d) => d.date < today);
   const logged = closed.filter((d) => d.count > 0);
   const balance = Math.round(logged.reduce((s, d) => s + (base(d.date) - d.kcal), 0));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bankWeekStart, eyeballStats, flexMacros, inPause, parsePause, pauseDays, weekBank, weekdayOf } from "./smart";
+import { bankAdj, bankBase, bankBoosted, bankWeekStart, eyeballStats, flexMacros, inPause, parsePause, pauseDays, weekBank, weekdayOf } from "./smart";
 
 const week = (kcals: (number | null)[]) => kcals.map((k, i) => ({ date: `2026-12-${14 + i}`, kcal: k ?? 0, count: k == null ? 0 : 3 }));
 
@@ -20,10 +20,20 @@ describe("weekBank", () => {
     expect(b).toMatchObject({ balance: 500, missing: 1, budget: 12000 });
   });
   it("Extra-kcal am Samstag werden von den übrigen Tagen eingespart", () => {
-    const b = weekBank(2000, week([null, null, null, null, null, null, null]), "2026-12-14", () => false, { boost: [0, 0, 0, 0, 0, 600, 0] });
+    const b = weekBank(2000, week([null, null, null, null, null, null, null]), "2026-12-14", () => false, { boost: [null, null, null, null, null, 600, null] });
     expect(b.targets).toEqual([1900, 1900, 1900, 1900, 1900, 2600, 1900]);
     expect(b.budget).toBe(14000);
     expect(b.even).toBe(false);
+  });
+  it("Minus-Tage geben ihr Weniger an die automatischen Tage", () => {
+    // Sa +600, So −300, Mo genau Tagesziel festgelegt: Di–Fr gleichen 300 aus
+    const b = weekBank(2000, week([null, null, null, null, null, null, null]), "2026-12-14", () => false, { boost: [0, null, null, null, null, 600, -300] });
+    expect(b.targets).toEqual([2000, 1930, 1930, 1930, 1930, 2600, 1700]);
+    expect(b.budget).toBe(14000);
+  });
+  it("Pausentage zählen beim Ausgleich nicht mit", () => {
+    const b = weekBank(2000, week([null, null, null, null, null, null, null]), "2026-12-14", (d) => d === "2026-12-14", { boost: [null, null, null, null, null, 500, null] });
+    expect(b.targets).toEqual([null, 1900, 1900, 1900, 1900, 2500, 1900]);
   });
   it("verteilt im Trainings-Modus nur auf geplante Trainingstage", () => {
     // Mo–Do je 200 gespart, offen Fr/Sa/So, Training Fr + So
@@ -44,6 +54,22 @@ describe("weekBank", () => {
   });
   it("zählt Gegessenes der ganzen Woche", () => {
     expect(weekBank(2000, week([1800, 2100, null, null, null, null, null]), "2026-12-16").eaten).toBe(3900);
+  });
+});
+
+describe("bankBase", () => {
+  it("ohne Festlegung überall das Tagesziel", () => {
+    expect(bankBase(2100, [null, null, null, null, null, null, null])).toEqual([2100, 2100, 2100, 2100, 2100, 2100, 2100]);
+    expect(bankBase(2100, undefined)).toEqual(Array(7).fill(2100));
+  });
+  it("begrenzt Abweichungen auf ±1500", () => {
+    expect(bankAdj([5000], 0)).toBe(1500);
+    expect(bankAdj([-5000], 0)).toBe(-1500);
+    expect(bankAdj([null], 0)).toBeNull();
+  });
+  it("erkennt festgelegte Abweichungen", () => {
+    expect(bankBoosted([0, null, null, null, null, null, null])).toBe(false);
+    expect(bankBoosted([null, null, -200, null, null, null, null])).toBe(true);
   });
 });
 

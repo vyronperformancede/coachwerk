@@ -45,7 +45,7 @@ export default async function NutritionSettingsPage() {
       {!data?.hide_calories && (
         <WeekBankSettings
           kcalGoal={data?.kcal_goal ?? null}
-          values={{ weekStart: data?.week_start ?? 0, mode: (data?.bank_mode ?? "even") as BankMode, boost: data?.bank_boost?.length === 7 ? data.bank_boost : [0, 0, 0, 0, 0, 0, 0], proteinFixed: data?.bank_protein_fixed ?? true }}
+          values={{ weekStart: data?.week_start ?? 0, mode: (data?.bank_mode ?? "even") as BankMode, boost: data?.bank_boost?.length === 7 ? (data.bank_boost as (number | null)[]) : [null, null, null, null, null, null, null], proteinFixed: data?.bank_protein_fixed ?? true }}
         />
       )}
       <SettingsForm values={{ hide_calories: data?.hide_calories ?? false, hide_body_weight: data?.hide_body_weight ?? false, preferences: data?.preferences ?? "", allergies: data?.allergies ?? "" }} />

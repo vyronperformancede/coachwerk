@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Wochenkonto: Kalorien je Tag mit Vorschlagswerten (2026-12-19)
+
+### Geändert
+- Wochenkonto-Einstellungen (`week-bank-settings.tsx`): Felder „Kalorien je Tag“ zeigen die Vorschlagswerte aus dem Tagesziel; geänderte Tage werden festgelegt (gold, Abweichung darunter), die automatischen Tage gleichen live aus; „Auf Vorschlag zurücksetzen“; Prüfung „mindestens ein Tag automatisch“ und kein Tag unter 60 % des Tagesziels. Ohne Tagesziel wird die Abweichung je Tag eingetragen.
+- Migration `20261219000100_week_bank_day_targets.sql`: `bank_boost` = Abweichung je Wochentag −1500…1500, `NULL` = automatisch (bisherige `0` → `NULL`); `bankBase`/`bankAdj`/`bankBoosted` in `src/lib/nutrition/smart.ts`, `weekBank` rechnet mit Minus-Tagen und festgelegten 0-Tagen
 ## [Unreleased] – Etikett-Scan, Rezept per Link, Protein-Preis, Essen rund ums Training (2026-12-19)
 
 ### Neu
