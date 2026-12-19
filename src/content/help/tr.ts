@@ -1444,6 +1444,53 @@ export const helpTr: HelpTexts = {
         "Danışan başına bir aktif hedef sözleşmesi olur.",
       ],
     },
+    "sammel-planwechsel": {
+      title: "Toplu plan değişikliği",
+      summary: "Birden fazla danışanı tek seferde başka bir antrenman veya beslenme planına geçir, örneğin yeni bir blok başladığında.",
+      steps: [
+        "Antrenman'ı aç ve üstte „Toplu plan değişikliği“ne dokun. Beslenme planları için üstte „Beslenme planları“na geç.",
+        "„Bu plandan“ altında mevcut planı seç. Bu planın kişiye özel kopyaları otomatik olarak dahil edilir.",
+        "Bu plana sahip tüm danışanlar seçilidir. Kalması gereken danışanların işaretini kaldır.",
+        "„Bu plana“ altında yeni planı ve başlangıç gününü seç.",
+        "Özeti kontrol et ve „Danışanları geçir“e dokun.",
+      ],
+      tips: [
+        "Mevcut plan başlangıçtan bir gün önce biter, yeni plan başlangıç gününden itibaren danışanlarının uygulamasında görünür.",
+        "Hedef yalnızca yayınlanmış bir plan olabilir, kişiye özel kopya olamaz.",
+        "Başlangıç en fazla 180 gün ileride olabilir.",
+      ],
+    },
+    "bewertungs-anfrage-meilenstein": {
+      title: "Kilometre taşında değerlendirme isteği",
+      summary: "Danışanların bir kilometre taşına ulaştığında uygulama onlardan otomatik olarak kısa bir başarı hikâyesi ister. Tam da en memnun oldukları anda.",
+      steps: [
+        "Danışan bağlılığı'nı aç ve „Nabız ve değerlendirmeler“e geç.",
+        "„Otomatik olarak başarı hikâyesi iste“ seçeneğini işaretle.",
+        "Kilometre taşlarını seç: hedefe ulaşıldı, 50 antrenman, 12 hafta veya 6 ay koçluk.",
+        "„Kaydet“e dokun. Artık uygulama kimin bir kilometre taşına ulaştığını düzenli olarak kontrol eder.",
+        "Aşağıda hangi isteklerin gönderildiğini görürsün. Gönderilen hikâyeleri her zamanki gibi başarı hikâyeleri altında onaylarsın.",
+      ],
+      tips: [
+        "Her danışana her kilometre taşı için en fazla bir kez sorulur.",
+        "Zaten başarı hikâyesi göndermiş olana tekrar sorulmaz.",
+        "Uygulama erişimi olmayan danışanlara sorulmaz.",
+      ],
+    },
+    "zufriedenheits-puls": {
+      title: "Memnuniyet nabzı",
+      summary: "Düzenli olarak tek bir soru: Koçluğundan 0'dan 10'a ne kadar memnunsun. Böylece bir şeyler yolunda gitmediğinde erkenden fark edersin.",
+      steps: [
+        "Danışan bağlılığı'nı aç ve „Nabız ve değerlendirmeler“e geç.",
+        "„Memnuniyet nabzını sor“ seçeneğini işaretle ve ne sıklıkla sorulacağını seç (varsayılan 8 haftada bir).",
+        "„Kaydet“e dokun. Danışanlar soruyu koçluğun 14. gününden itibaren ana sayfalarında görür.",
+        "Sağda ortalamayı, yanıt oranını ve çok memnun, memnun ve eleştirel dağılımını görürsün.",
+        "6 veya altında hemen bildirim alırsın. Yanıt „Son yanıtlar“ altında „Takip et“ ile işaretlenir.",
+      ],
+      tips: [
+        "Danışanlar kısa bir yorum ekleyebilir.",
+        "Çalışma saatleri dışındaki otomatik yanıtı Mesajlar › Ayarlar altında ayarlarsın.",
+      ],
+    },
     "abbruch-radar": {
       title: "Bırakma radarı",
       summary: "Hangi danışanların bırakabileceğini erkenden fark et ve uygun bir mesaj gönder.",

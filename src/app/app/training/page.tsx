@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Dumbbell, Library, LibraryBig } from "lucide-react";
+import { Dumbbell, Library, LibraryBig, Repeat } from "lucide-react";
 import { loadEntitlements } from "@/server/billing";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
@@ -45,6 +45,7 @@ export default async function TrainingPage({ searchParams }: PageProps<"/app/tra
           <>
             {hasLibrary && <ButtonLink href="/app/vorlagen" variant="secondary"><LibraryBig className="size-4" aria-hidden />{t("templateLibrary.startFromLibrary")}</ButtonLink>}
             <ButtonLink href="/app/training/uebungen" variant="secondary"><Library className="size-4" aria-hidden />{t("training.library")}</ButtonLink>
+            <ButtonLink href="/app/training/sammelwechsel" variant="secondary"><Repeat className="size-4" aria-hidden />{t("coachS3.bulk.link")}</ButtonLink>
           </>
         }
       />

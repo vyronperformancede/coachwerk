@@ -259,7 +259,7 @@ export const deExt = {
   retention: {
     title: "Kundenbindung",
     subtitle: "Erkenne früh, wer abspringen könnte, und melde dich rechtzeitig. Entscheiden und schreiben tust immer du.",
-    tabs: { radar: "Abbruch-Radar", overview: "Hinweise", surveys: "Befragungen" },
+    tabs: { radar: "Abbruch-Radar", overview: "Hinweise", surveys: "Befragungen", pulse: "Puls & Bewertungen" },
     signalsHint: "Jeder Hinweis nennt seinen Grund. Eine Einstufung nach Abbruchrisiko mit Nachrichtenvorschlag findest du im Abbruch-Radar.",
     inactiveFor: "Ohne Aktivität seit",
     days: "{count} Tagen",

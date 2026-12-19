@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { loadOpenPulse } from "@/server/coach-feedback";
+import { PulseCard } from "@/components/coach-s3/pulse-card";
 import { OnboardingChecklist } from "@/components/growth/onboarding-checklist";
 import { InstallHint } from "@/components/pwa/install-hint";
 import { ClipboardCheck, Clapperboard, Dumbbell, FileSignature, Gift, Hourglass, ListTodo, Play, Salad, Scale, Sparkles } from "lucide-react";
@@ -67,6 +69,7 @@ export default async function ClientHome() {
   const { data: testimonial } = membership.kind === "personal" ? { data: null } : await supabase.from("client_testimonials").select("status").eq("client_id", me.id).maybeSingle();
   const { data: referralRaw } = membership.kind === "personal" ? { data: null } : await supabase.rpc("my_client_referral", { p_create: false });
   const referralReward = (referralRaw as { reward?: string } | null)?.reward ?? null;
+  const openPulse = membership.kind === "personal" ? null : await loadOpenPulse(me.id);
   const { data: socialConsent } = membership.kind === "personal" ? { data: null } : await supabase.from("client_social_consents").select("status").eq("client_id", me.id).maybeSingle();
   const { count: unsignedContracts } = membership.kind === "personal" ? { count: 0 } : await supabase.from("goal_contracts").select("id", { count: "exact", head: true }).eq("client_id", me.id).eq("status", "active").is("client_signed_at", null);
   const { count: readyCapsules } = await supabase.from("time_capsules").select("id", { count: "exact", head: true }).eq("client_id", me.id).is("opened_at", null).lte("open_on", today);
@@ -192,6 +195,7 @@ export default async function ClientHome() {
           <span className="shrink-0 text-gold">{t("achievements.bannerCta")}</span>
         </Link>
       )}
+      {openPulse && <PulseCard id={openPulse.id} />}
       {testimonial?.status === "requested" && (
         <Link href="/kunde/erfolgsgeschichte" className="flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-card)] border border-gold/40 bg-gold/10 px-5 py-3 text-sm hover:border-gold" data-testid="testimonial-banner">
           <span>{t("loyalty.testimonials.banner")}</span>

@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Sammel-Planwechsel, Zufriedenheits-Puls und Bewertungs-Anfrage beim Meilenstein", items: [
+    "Sammel-Planwechsel: mehrere Kunden auf einmal auf einen neuen Trainings- oder Ernährungsplan umstellen, individuelle Kopien zählen mit.",
+    "Zufriedenheits-Puls: alle 8 Wochen eine kurze Frage von 0 bis 10 an deine Kunden, mit Durchschnitt, Verteilung und sofortigem Hinweis bei niedriger Bewertung.",
+    "Bewertungs-Anfrage beim Meilenstein: automatisch um eine Erfolgsgeschichte bitten, wenn ein Kunde sein Ziel erreicht, 50 Trainings schafft oder 12 Wochen dabei ist.",
+  ] },
   { date: "2026-12-19", title: "Training ohne Netz, Deload-Vorschlag, Trainingszeiten im Kalender und Serien-Joker", items: [
     "Training ohne Netz: Trainingswoche aufs Handy laden und im Studio ohne Empfang trainieren. Alles wird übertragen, sobald du wieder online bist.",
     "Deload-Vorschlag: Die App erkennt aus Trainingswochen, Anstrengung, Volumen und Erholungsampel, wann dir eine leichtere Woche guttut, und startet sie mit einem Tipp.",
@@ -375,6 +380,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Bulk plan change, satisfaction pulse and review request at a milestone", items: [
+    "Bulk plan change: move several clients to a new training or nutrition plan at once, individual copies included.",
+    "Satisfaction pulse: a short question from 0 to 10 to your clients every 8 weeks, with average, distribution and an instant alert on low ratings.",
+    "Review request at a milestone: automatically ask for a success story when a client reaches their goal, completes 50 workouts or has been with you for 12 weeks.",
+  ] },
   { date: "2026-12-19", title: "Offline training, deload suggestion, training times in your calendar and streak jokers", items: [
     "Train without signal: save your training week to your phone and train at the gym without reception. Everything is sent once you are back online.",
     "Deload suggestion: the app recognises from training weeks, effort, volume and the recovery light when a lighter week will do you good, and starts it with one tap.",
@@ -736,6 +746,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "Toplu plan değişikliği, memnuniyet nabzı ve kilometre taşında değerlendirme isteği", items: [
+    "Toplu plan değişikliği: birden fazla danışanı tek seferde yeni bir antrenman veya beslenme planına geçir, kişiye özel kopyalar dahil.",
+    "Memnuniyet nabzı: her 8 haftada bir danışanlarına 0'dan 10'a kısa bir soru, ortalama, dağılım ve düşük puanda anında bildirim.",
+    "Kilometre taşında değerlendirme isteği: danışan hedefine ulaştığında, 50 antrenmanı tamamladığında veya 12 haftadır seninle olduğunda otomatik olarak başarı hikâyesi iste.",
+  ] },
   { date: "2026-12-19", title: "İnternetsiz antrenman, deload önerisi, takvimde antrenman saatleri ve seri jokerleri", items: [
     "İnternetsiz antrenman: antrenman haftanı telefona kaydet ve salonda çekim olmadan antrenman yap. Tekrar çevrimiçi olunca her şey aktarılır.",
     "Deload önerisi: uygulama antrenman haftalarından, zorlanmadan, hacimden ve toparlanma ışığından daha hafif bir haftanın ne zaman iyi geleceğini anlar ve tek dokunuşla başlatır.",
