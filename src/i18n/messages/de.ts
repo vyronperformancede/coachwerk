@@ -3913,6 +3913,7 @@ export const de = {
     adminCoachHealth: "Coach-Gesundheit",
     adminFeaturePaths: "Funktions-Pfade",
     adminPlanView: "Tarif-Ansicht",
+    adminViewAs: "Ansicht wechseln",
     wishes: "Wunschliste",
     partnerArea: "Partner-Bereich",
     adminWishes: "Wunschliste",

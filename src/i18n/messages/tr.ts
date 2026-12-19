@@ -3452,6 +3452,7 @@ export const tr: Messages = {
     adminCoachHealth: "Koç sağlığı",
     adminFeaturePaths: "Özellik yolları",
     adminPlanView: "Paket görünümü",
+    adminViewAs: "Görünümü değiştir",
     wishes: "İstek listesi",
     partnerArea: "Ortaklık alanı",
     adminWishes: "İstek listesi",

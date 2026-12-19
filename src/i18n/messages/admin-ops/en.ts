@@ -1,7 +1,7 @@
 import type { deAdminOps } from "./de";
 
 export const enAdminOps: typeof deAdminOps = {
-  nav: { health: "Coach health", paths: "Feature paths", view: "Plan view" },
+  nav: { health: "Coach health", paths: "Feature paths", view: "Plan view", viewAs: "Switch view" },
   watch: {
     title: "System watcher",
     lead: "Checks database, sign-in, jobs, email delivery, automations and error rate on every system run. You get an email when something breaks and when it is fixed.",
@@ -121,5 +121,25 @@ export const enAdminOps: typeof deAdminOps = {
     groups: { main: "Main menu", bottom: "Bottom" },
     open: "View",
     privacy: "For privacy reasons there is no sign-in as another user. Support access to an organisation still uses the time-limited exception access.",
+  },
+  viewAs: {
+    title: "Switch view",
+    lead: "Use the app with your admin account as a coach, client or self-tracker and pick the plan. No need to sign in with other accounts.",
+    how: "Your account gets its own test areas for this. They contain no data of other users, do not count in revenue or statistics, and the plan is unlocked without payment.",
+    roles: { coach: "Coach", client: "Client", self: "Self-tracker" },
+    roleLead: {
+      coach: "Coach area with the menu, locks and features of the chosen plan.",
+      client: "A coach's client app. What the client sees depends on the coach's plan.",
+      self: "App for self-trackers without a coach, with the chosen user plan.",
+    },
+    plan: "Plan",
+    trial: "Trial",
+    none: "No plan (expired)",
+    open: "Open as {role}",
+    bar: "Admin view: {role}, {plan}",
+    switch: "Switch",
+    back: "Back to admin",
+    error: "The view could not be opened. Please try again.",
+    stripeNote: "Do not book plans via Stripe in the test area: that would be a real payment. Change the plan here.",
   },
 };

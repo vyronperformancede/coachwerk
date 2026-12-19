@@ -1,7 +1,7 @@
 import type { deAdminOps } from "./de";
 
 export const trAdminOps: typeof deAdminOps = {
-  nav: { health: "Koç sağlığı", paths: "Özellik yolları", view: "Paket görünümü" },
+  nav: { health: "Koç sağlığı", paths: "Özellik yolları", view: "Paket görünümü", viewAs: "Görünümü değiştir" },
   watch: {
     title: "Sistem bekçisi",
     lead: "Her sistem çalışmasında veritabanını, girişi, işleri, e-posta gönderimini, otomasyonları ve hata oranını kontrol eder. Bir arıza olduğunda ve giderildiğinde e-posta alırsın.",
@@ -121,5 +121,25 @@ export const trAdminOps: typeof deAdminOps = {
     groups: { main: "Ana menü", bottom: "Alt" },
     open: "Görünüm",
     privacy: "Gizlilik nedeniyle başka bir kullanıcı olarak giriş yapılamaz. Bir organizasyona destek erişimi için süreli istisna erişimi geçerlidir.",
+  },
+  viewAs: {
+    title: "Görünümü değiştir",
+    lead: "Admin hesabınla uygulamayı koç, danışan veya kendi takipçisi olarak kullan ve paketi seç. Başka hesaplarla giriş yapman gerekmez.",
+    how: "Bunun için hesabına ayrı test alanları açılır. Başka kullanıcıların verilerini içermez, gelir ve istatistiklere sayılmaz, paket ödemesiz açılır.",
+    roles: { coach: "Koç", client: "Danışan", self: "Kendi takipçisi" },
+    roleLead: {
+      coach: "Seçilen paketin menüsü, kilitleri ve özellikleriyle koç alanı.",
+      client: "Bir koçun danışan uygulaması. Danışanın gördükleri koçun paketine bağlıdır.",
+      self: "Koçu olmayan kendi takipçileri için seçilen kullanıcı paketiyle uygulama.",
+    },
+    plan: "Paket",
+    trial: "Deneme süresi",
+    none: "Paket yok (süresi dolmuş)",
+    open: "{role} olarak aç",
+    bar: "Admin görünümü: {role}, {plan}",
+    switch: "Değiştir",
+    back: "Admin'e dön",
+    error: "Görünüm açılamadı. Lütfen tekrar dene.",
+    stripeNote: "Test alanında Stripe üzerinden paket satın alma: bu gerçek bir ödeme olur. Paketi buradan değiştir.",
   },
 };

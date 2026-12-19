@@ -33,7 +33,7 @@ const adminNav: NavItem[] = [
   { href: "/admin/datenschutz", label: "admin.nav.privacy", icon: "Lock" },
   { href: "/admin/kontakt", label: "admin.nav.contact", icon: "MessageCircle" },
   { href: "/admin/support", label: "admin.nav.support", icon: "LifeBuoy" },
-  { href: "/app", label: "nav.backToApp", icon: "ArrowLeft" },
+  { href: "/admin/ansicht", label: "adminOps.nav.viewAs", icon: "Repeat" },
 ];
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {

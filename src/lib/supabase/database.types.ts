@@ -6905,6 +6905,9 @@ isOneToOne: false
 "admin_grant_plan":
 { Args: { "p_org": string,"p_plan": string,"p_reason": string,"p_until": string }; Returns: undefined
                            },
+"admin_view_as":
+{ Args: { "p_plan": string,"p_role": string }; Returns: string
+                           },
 "admin_list_listings":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },

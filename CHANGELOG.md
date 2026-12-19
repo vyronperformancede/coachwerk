@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Super-Admin: Ansicht wechseln (Coach / Klient / Selbst-Tracker + Tarif) (2026-12-19)
+
+### Hinzugefügt
+- `/admin/ansicht` ersetzt „Zur App“ im Super-Admin-Menü: mit dem eigenen Admin-Konto als Coach, Klient oder Selbst-Tracker öffnen und den Tarif wählen (alle Coach-Tarife bzw. Nutzer-Abos, Testphase, ohne Tarif). Leiste oben im Coach- und Kundenbereich zum direkten Wechseln und „Zurück zum Admin“.
+- Migration `20261219000600_admin_view_as.sql`: `admin_view_as(role, plan)` (nur Super-Admin mit 2FA) legt je Admin bis zu drei Test-Bereiche an (`av-<rolle>-<id>`, `is_demo`, ohne Stripe, manuelle Vergabe) und setzt den Tarif; Audit `admin.view_as`.
+- `getActiveMembership` blendet die Test-Bereiche aus, solange sie nicht per Cookie gewählt sind (Admin landet nach der Anmeldung weiter im Admin-Bereich). E2E-Test `tests/e2e/admin-view-as.spec.ts`.
+
 ## [Unreleased] – Training verwerfen per Papierkorb (2026-12-19)
 
 ### Geändert

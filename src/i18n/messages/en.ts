@@ -3448,6 +3448,7 @@ export const en: Messages = {
     adminCoachHealth: "Coach health",
     adminFeaturePaths: "Feature paths",
     adminPlanView: "Plan view",
+    adminViewAs: "Switch view",
     wishes: "Wishlist",
     partnerArea: "Partner area",
     adminWishes: "Wishlist",
