@@ -611,12 +611,12 @@ export const helpTr: HelpTexts = {
     },
     "email-adresse-aendern": {
       title: "E-posta adresini değiştir",
-      summary: "Bundan sonra başka bir e-posta adresiyle giriş yap. Güvenlik için değişikliği iki gelen kutusunda da onaylarsın.",
+      summary: "Bundan sonra başka bir e-posta adresiyle giriş yap. Değişikliği yeni adrese gönderilen bağlantıyla onaylarsın.",
       steps: [
         "„Ayarlar“ı aç ve „E-posta adresi“ne kaydır. Mevcut adresin orada görünür.",
         "Yeni adresi gir ve „Adresi değiştir“e dokun.",
-        "Eski ve yeni adresine birer e-posta gelir. İkisinde de onay bağlantısına dokun.",
-        "İkinci tıklamadan sonra yeni adres etkin olur. Artık bu adresle giriş yapar ve tüm e-postaları oraya alırsın.",
+        "Yeni adresine bir e-posta gelir. İçindeki onay bağlantısına dokun.",
+        "Ardından yeni adres etkin olur. Artık bu adresle giriş yapar ve tüm e-postaları oraya alırsın.",
       ],
       tips: [
         "Şifren, iki adımlı giriş ve Face ID aynı kalır.",
@@ -1809,11 +1809,11 @@ export const helpTr: HelpTexts = {
     },
     "email-adresse-aendern-coach": {
       title: "E-posta adresini değiştir",
-      summary: "Giriş yaptığın adresi değiştir. Değişikliği eski ve yeni gelen kutusunda onaylarsın.",
+      summary: "Giriş yaptığın adresi değiştir. Değişikliği yeni adrese gönderilen bağlantıyla onaylarsın.",
       steps: [
         "„Ayarlar“ → „E-posta adresi“ni aç.",
         "Yeni adresi gir ve „Adresi değiştir“e tıkla.",
-        "İki gelen kutusundaki onay bağlantılarına tıkla. Yeni adres ancak bundan sonra giriş ve sistem e-postaları için geçerli olur.",
+        "Yeni adresine gelen e-postadaki onay bağlantısına tıkla. Ancak bundan sonra giriş ve sistem e-postaları için geçerli olur.",
       ],
       tips: [
         "Şifren, iki adımlı giriş, passkey'lerin ve organizasyonun değişmeden kalır.",

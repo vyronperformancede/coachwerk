@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { coachWithOrg, login, service } from "./fixtures";
 import { latestLinkFor } from "./mailpit";
 
-/** Eigene E-Mail-Adresse ändern: Bestätigung per Link an alte und neue Adresse, danach Anmeldung mit der neuen. */
-test("Coach ändert die E-Mail-Adresse mit doppelter Bestätigung", async ({ page }, info) => {
+/** Eigene E-Mail-Adresse ändern: Bestätigung per Link an die neue Adresse. */
+test("Coach ändert die E-Mail-Adresse mit Bestätigung an die neue Adresse", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop");
   test.setTimeout(120_000);
   const { coach } = await coachWithOrg("mailchange");
@@ -21,11 +21,7 @@ test("Coach ändert die E-Mail-Adresse mit doppelter Bestätigung", async ({ pag
   await expect(panel).toContainText("Fast geschafft");
   if (process.env.EMAIL_SHOTS) { await panel.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.EMAIL_SHOTS}/desktop-2-gesendet.png` }); }
 
-  // Erster Link (alte Adresse): nur Teilbestätigung
-  await page.goto(await latestLinkFor(coach.email));
-  await expect(page).toHaveURL(/\/app\/einstellungen\?email=teilweise/);
-  await expect(page.getByTestId("email-change")).toContainText("ein Link ist bestätigt");
-  // Zweiter Link (neue Adresse): Änderung aktiv
+  // Link an die neue Adresse: Änderung sofort aktiv
   await page.goto(await latestLinkFor(next));
   await expect(page).toHaveURL(/\/app\/einstellungen\?email=geaendert/);
   await expect(page.getByTestId("email-change")).toContainText("Deine E-Mail-Adresse ist geändert");

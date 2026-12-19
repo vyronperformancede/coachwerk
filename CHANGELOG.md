@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – E-Mail-Änderung: Bestätigung nur an die neue Adresse (2026-12-19)
+
+### Geändert
+- Supabase Auth „Secure email change“ aus (Cloud per Management API, lokal `double_confirm_changes: false`): Bestätigungslink geht nur noch an die neue Adresse. Texte in App, Hilfe-Center und Neuerungen (de/en/tr) angepasst, E2E-Test auf einen Link umgestellt. Keine Migration.
+
 ## [Unreleased] – E-Mail-Adresse selbst ändern (2026-12-19)
 
 ### Hinzugefügt

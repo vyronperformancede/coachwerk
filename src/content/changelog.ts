@@ -15,7 +15,7 @@ export interface Release {
 
 const de: Release[] = [
   { date: "2026-12-19", title: "E-Mail-Adresse selbst ändern", items: [
-    "In den Einstellungen änderst du jetzt die E-Mail-Adresse, mit der du dich anmeldest. Zur Sicherheit bestätigst du die Änderung per Link in der alten und in der neuen Mailbox. Passwort, Zwei-Faktor-Anmeldung und Face ID bleiben gleich.",
+    "In den Einstellungen änderst du jetzt die E-Mail-Adresse, mit der du dich anmeldest. Du bestätigst die Änderung per Link an die neue Adresse. Passwort, Zwei-Faktor-Anmeldung und Face ID bleiben gleich.",
   ] },
   { date: "2026-12-19", title: "Training: Verwerfen direkt per Papierkorb", items: [
     "Neben „Training abschließen“ sitzt jetzt ein Papierkorb. Damit verwirfst du ein Training direkt, nach einer kurzen Sicherheitsabfrage.",
@@ -413,7 +413,7 @@ const de: Release[] = [
 
 const en: Release[] = [
   { date: "2026-12-19", title: "Change your email address yourself", items: [
-    "In settings you can now change the email address you sign in with. For security, you confirm the change via a link in both your old and your new inbox. Your password, two-factor sign-in and Face ID stay the same.",
+    "In settings you can now change the email address you sign in with. You confirm the change via a link sent to the new address. Your password, two-factor sign-in and Face ID stay the same.",
   ] },
   { date: "2026-12-19", title: "Training: discard right from the bin", items: [
     "There's now a bin next to “Finish workout”. Use it to discard a workout straight away, after a short confirmation.",
@@ -811,7 +811,7 @@ const en: Release[] = [
 
 const tr: Release[] = [
   { date: "2026-12-19", title: "E-posta adresini kendin değiştir", items: [
-    "Ayarlarda artık giriş yaptığın e-posta adresini değiştirebilirsin. Güvenlik için değişikliği eski ve yeni gelen kutundaki bağlantıyla onaylarsın. Şifren, iki adımlı giriş ve Face ID aynı kalır.",
+    "Ayarlarda artık giriş yaptığın e-posta adresini değiştirebilirsin. Değişikliği yeni adrese gönderilen bağlantıyla onaylarsın. Şifren, iki adımlı giriş ve Face ID aynı kalır.",
   ] },
   { date: "2026-12-19", title: "Antrenman: çöp kutusuyla doğrudan sil", items: [
     "„Antrenmanı bitir“ yanında artık bir çöp kutusu var. Kısa bir onaydan sonra antrenmanı doğrudan silersin.",
