@@ -1,5 +1,7 @@
 "use client";
 
+import { a1Safe } from "@/lib/native/a1";
+import { useLiveActivity } from "@/components/native/use-live-activity";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -174,9 +176,12 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
     const id = setTimeout(() => {
       setRestEnd(null);
       if ("vibrate" in navigator) navigator.vibrate?.([200, 100, 200]);
+      void a1Safe((p) => p.haptic({ style: "success" }));
     }, Math.max(0, restEnd - Date.now()));
     return () => clearTimeout(id);
   }, [restEnd]);
+  // iPhone-App: Satzpause als Live-Aktivität (Sperrbildschirm, Dynamic Island)
+  useLiveActivity(restEnd ? { kind: "rest", title: state?.title || t("healthSync.widget.workout"), label: t("healthSync.widget.rest_timer"), endsAt: restEnd } : null);
 
   const mutate = useCallback((fn: (s: TrackerState) => TrackerState, opts?: { immediate?: boolean }) => {
     if (opts?.immediate) immediateRef.current = true;

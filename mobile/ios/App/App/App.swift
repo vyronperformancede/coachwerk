@@ -10,6 +10,13 @@ struct CapacitorApp: App {
             CapacitorView()
                 .ignoresSafeArea()
                 .onOpenURL { url in
+                    // Widgets: ai1://open/<pfad> öffnet die Seite in der App
+                    if url.scheme == "ai1", url.host == "open" {
+                        let path = url.path.isEmpty ? "/kunde" : url.path
+                        UserDefaults.standard.set(path, forKey: A1BridgeViewController.pendingPathKey)
+                        NotificationCenter.default.post(name: A1BridgeViewController.openPathNotification, object: path)
+                        return
+                    }
                     SceneDelegateProxy.shared.handle(openURL: url)
                 }
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in

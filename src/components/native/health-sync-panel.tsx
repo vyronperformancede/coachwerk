@@ -9,7 +9,8 @@ import type { MessageKey } from "@/i18n/translate";
 import { formatDateTime } from "@/i18n/format";
 import { isNativeIos } from "@/lib/native/bridge";
 import { LABELLED_WORKOUTS, SYNC_KINDS, workoutLabel, type SyncKind, type SyncPrefs } from "@/lib/native/health-sync";
-import { deleteHealthDataAction } from "@/server/health-sync-actions";
+import { deleteHealthDataAction, disableHealthBackgroundAction, enableHealthBackgroundAction } from "@/server/health-sync-actions";
+import { a1, a1Safe } from "@/lib/native/a1";
 import { healthPlugin, loadPrefs, runHealthSync, savePrefs } from "@/components/native/health-sync-run";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/feedback";
@@ -34,6 +35,7 @@ export function HealthSyncPanel({ recoveryOn }: { recoveryOn: boolean }) {
   const [pending, start] = useTransition();
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- App-Erkennung geht erst im Browser
     if (!isNativeIos()) { setState("browser"); return; }
     setPrefs(loadPrefs());
     void healthPlugin().then((h) => setState(h ? "ready" : "unavailable"));
@@ -86,6 +88,7 @@ export function HealthSyncPanel({ recoveryOn }: { recoveryOn: boolean }) {
         </Button>
         <p className="text-xs text-fg-3">{prefs.last ? t("healthSync.lastSync", { time: formatDateTime(new Date(prefs.last), locale) }) : t("healthSync.never")}</p>
         <p className="text-xs text-fg-3">{t("healthSync.auto")}</p>
+        {recoveryOn && prefs.recovery && prefs.linked && <BackgroundSync />}
         <p className="text-xs text-fg-3">{t("healthSync.readOnly")}</p>
         {prefs.linked && (
           <ConfirmButton label={t("healthSync.remove")} question={t("healthSync.removeQuestion")} variant="ghost"
@@ -93,5 +96,47 @@ export function HealthSyncPanel({ recoveryOn }: { recoveryOn: boolean }) {
         )}
       </CardBody>
     </Card>
+  );
+}
+
+/** Erholungswerte auch ohne Öffnen der App (HealthKit-Hintergrundzustellung, eigener Schlüssel im Schlüsselbund). */
+function BackgroundSync() {
+  const { t, locale } = useT();
+  const [status, setStatus] = useState<{ enabled: boolean; lastUpload: number | null } | null | "old">(null);
+  const [error, setError] = useState(false);
+  const [pending, start] = useTransition();
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- App-Erkennung geht erst im Browser
+    if (!a1()) { setStatus("old"); return; }
+    void a1Safe((p) => p.backgroundSyncStatus()).then((s) => setStatus(s ?? "old"));
+  }, []);
+
+  if (status === null) return null;
+  if (status === "old") return <p className="text-xs text-fg-3">{t("healthSync.background.needsApp")}</p>;
+
+  const toggle = (on: boolean) => start(async () => {
+    setError(false);
+    if (on) {
+      const r = await enableHealthBackgroundAction();
+      const token = r.data?.token;
+      if (!token || (await a1Safe((p) => p.setBackgroundSync({ token }))) === null) { setError(true); return; }
+    } else {
+      await a1Safe((p) => p.clearBackgroundSync());
+      await disableHealthBackgroundAction();
+    }
+    setStatus((await a1Safe((p) => p.backgroundSyncStatus())) ?? { enabled: on, lastUpload: null });
+  });
+
+  return (
+    <div className="rounded-lg border border-line p-3" data-testid="health-background">
+      <Checkbox name="background" checked={status.enabled} disabled={pending} onChange={(e) => toggle(e.currentTarget.checked)}
+        label={<span><span className="font-medium">{t("healthSync.background.title")}</span>
+          <span className="block text-xs text-fg-3">{t("healthSync.background.text")}</span></span>} />
+      {status.enabled && status.lastUpload && (
+        <p className="ml-7 mt-1 text-xs text-fg-3">{t("healthSync.background.lastUpload", { time: formatDateTime(new Date(status.lastUpload * 1000), locale) })}</p>
+      )}
+      {error && <p className="ml-7 mt-1 text-xs text-warning">{t("healthSync.background.failed")}</p>}
+    </div>
   );
 }

@@ -1,0 +1,9 @@
+"intent.startTraining" = "Antrenmanı başlat";
+"intent.startTraining.description" = "A-I-1'de bugünkü antrenmanını açar.";
+"intent.logWater" = "Su ekle";
+"intent.logWater.description" = "Beslenme günlüğüne su ekler.";
+"intent.logWater.amount" = "Miktar (ml)";
+"intent.caloriesLeft" = "Kalan kalori";
+"intent.caloriesLeft.description" = "Bugün kaç kalorin kaldığını söyler.";
+"intent.caloriesLeft.noData" = "A-I-1'i bir kez aç, sonra kalorini söyleyebilirim.";
+"intent.recovery" = "Toparlanmayı göster";

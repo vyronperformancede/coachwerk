@@ -5,6 +5,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { requireClient } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
+import { generateRecoveryToken } from "@/lib/recovery/token";
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const payload = z.object({
@@ -44,4 +45,25 @@ export async function deleteHealthDataAction(): Promise<ActionState> {
   if (error) return { error: "errors.generic" };
   revalidate();
   return { ok: true, message: "healthSync.removed" };
+}
+
+/**
+ * iPhone-App: eigener Schlüssel für den Hintergrund-Abgleich der Erholungswerte (Schlaf, Ruhepuls, HRV).
+ * Der Klartext geht genau einmal an die App (Schlüsselbund des Geräts); gespeichert ist nur der Hash.
+ */
+export async function enableHealthBackgroundAction(): Promise<ActionState> {
+  const { clientId } = await requireClient();
+  const { token, hash } = generateRecoveryToken();
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_recovery_app_token", { p_client: clientId, p_hash: hash });
+  if (error) return { error: "healthSync.background.failed" };
+  return { ok: true, data: { token } };
+}
+
+export async function disableHealthBackgroundAction(): Promise<ActionState> {
+  const { clientId } = await requireClient();
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("revoke_recovery_app_token", { p_client: clientId });
+  if (error) return { error: "errors.generic" };
+  return { ok: true };
 }

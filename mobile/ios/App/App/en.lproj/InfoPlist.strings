@@ -1,5 +1,5 @@
 "CFBundleDisplayName" = "A-I-1";
-"NSHealthShareUsageDescription" = "A-I-1 reads sleep, resting heart rate and heart rate variability from Apple Health to calculate your recovery light. Values are only transferred after your consent.";
+"NSHealthShareUsageDescription" = "A-I-1 reads steps, weight, workouts, sleep, resting heart rate and heart rate variability from Apple Health so you do not have to type them in and your recovery light can be calculated. You choose what is imported.";
 "NSHealthUpdateUsageDescription" = "A-I-1 does not write any data to Apple Health.";
 "NSCameraUsageDescription" = "A-I-1 uses the camera for progress photos, meal photos, barcode scanning and the form check.";
 "NSPhotoLibraryUsageDescription" = "A-I-1 needs access to your photos so you can upload progress and meal photos.";

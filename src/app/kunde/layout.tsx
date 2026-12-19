@@ -18,6 +18,7 @@ import { loadMyCoachRequest } from "@/server/marketplace";
 import { brandedMetadata, loadAppBranding } from "@/server/app-branding";
 import { AppLock } from "@/components/security/app-lock";
 import { HealthAutoSync } from "@/components/native/health-auto-sync";
+import { WidgetFeed } from "@/components/native/widget-feed";
 import { isAffiliate } from "@/server/admin-growth";
 import { TargetedBanners } from "@/components/admin-growth/targeted-banners";
 import type { Metadata } from "next";
@@ -65,7 +66,7 @@ export default async function ClientLayout({ children }: LayoutProps<"/kunde">) 
     <>
       <BrandStyle accent={membership?.accentColor ?? null} />
       {membership && <AppLock userId={user.id} />}
-      {membership && <HealthAutoSync />}
+      {membership && <><HealthAutoSync /><WidgetFeed /></>}
       <AppShell items={items} userName={profile?.full_name || user.email || ""} orgName={personal ? brand.productName : (membership?.organizationName ?? brand.productName)} poweredBy
         customBrand={branding ? { name: branding.appName, logoSrc: branding.logoUrl } : undefined} notifications={membership ? { href: "/kunde/benachrichtigungen", count: notes } : undefined}
         avatarSrc={avatarSrc} search={membership ? "client" : undefined}

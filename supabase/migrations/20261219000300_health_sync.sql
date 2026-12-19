@@ -87,3 +87,71 @@ begin
 end $$;
 revoke all on function public.health_import(uuid, jsonb, jsonb) from public, anon;
 grant execute on function public.health_import(uuid, jsonb, jsonb) to authenticated;
+
+-- Zweiter Schlüssel für die iPhone-App (Hintergrund-Abgleich der Erholungswerte), unabhängig vom Kurzbefehl.
+-- Beide Schlüssel liegen nur als SHA-256-Hash vor; Widerruf des einen lässt den anderen bestehen.
+alter table public.recovery_ingest_tokens alter column token_hash drop not null;
+alter table public.recovery_ingest_tokens add column app_token_hash text unique check (app_token_hash ~ '^[0-9a-f]{64}$');
+alter table public.recovery_ingest_tokens add constraint recovery_ingest_tokens_any check (token_hash is not null or app_token_hash is not null);
+
+create or replace function public.revoke_recovery_token(p_client uuid)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not private.is_own_client(p_client) then raise exception 'forbidden' using errcode = '42501'; end if;
+  delete from public.recovery_ingest_tokens where client_id = p_client and app_token_hash is null;
+  update public.recovery_ingest_tokens set token_hash = null where client_id = p_client;
+end $$;
+
+create or replace function public.recovery_token_status(p_client uuid)
+returns table (created_at timestamptz, last_used_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select t.created_at, t.last_used_at from public.recovery_ingest_tokens t
+  where t.client_id = p_client and t.token_hash is not null and private.is_own_client(p_client);
+$$;
+
+create or replace function public.set_recovery_app_token(p_client uuid, p_hash text)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not private.own_health(p_client, 'recovery') or not exists (select 1 from public.recovery_settings where client_id = p_client) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  insert into public.recovery_ingest_tokens (client_id, organization_id, app_token_hash)
+  values (p_client, (select organization_id from public.clients where id = p_client), p_hash)
+  on conflict (client_id) do update set app_token_hash = excluded.app_token_hash;
+end $$;
+
+create or replace function public.revoke_recovery_app_token(p_client uuid)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not private.is_own_client(p_client) then raise exception 'forbidden' using errcode = '42501'; end if;
+  delete from public.recovery_ingest_tokens where client_id = p_client and token_hash is null;
+  update public.recovery_ingest_tokens set app_token_hash = null where client_id = p_client;
+end $$;
+
+revoke all on function public.set_recovery_app_token(uuid, text), public.revoke_recovery_app_token(uuid) from public, anon;
+grant execute on function public.set_recovery_app_token(uuid, text), public.revoke_recovery_app_token(uuid) to authenticated;
+
+create or replace function public.recovery_ingest(p_hash text, p_day date, p_sleep int, p_rhr int, p_hrv int)
+returns text language plpgsql security definer set search_path = '' as $$
+declare v_client uuid; v_org uuid; v_today date; v_day date;
+begin
+  select t.client_id, t.organization_id into v_client, v_org from public.recovery_ingest_tokens t
+  where t.token_hash = p_hash or t.app_token_hash = p_hash;
+  if v_client is null or not exists (select 1 from public.recovery_settings s where s.client_id = v_client) then return 'invalid'; end if;
+  if not private.recovery_on() or not exists (select 1 from public.organizations o where o.id = v_org and o.status = 'active') then return 'off'; end if;
+  v_today := private.org_today(v_org);
+  v_day := coalesce(p_day, v_today);
+  if v_day not between v_today - 7 and v_today then return 'day'; end if;
+  if p_sleep is null and p_rhr is null and p_hrv is null then return 'invalid'; end if;
+  insert into public.recovery_logs as l (organization_id, client_id, log_date, sleep_minutes, resting_hr, hrv_ms, source)
+  values (v_org, v_client, v_day, p_sleep, p_rhr, p_hrv, 'apple_health')
+  on conflict (client_id, log_date) do update set
+    sleep_minutes = coalesce(excluded.sleep_minutes, l.sleep_minutes),
+    resting_hr = coalesce(excluded.resting_hr, l.resting_hr),
+    hrv_ms = coalesce(excluded.hrv_ms, l.hrv_ms),
+    source = 'apple_health';
+  update public.recovery_ingest_tokens set last_used_at = now() where client_id = v_client;
+  return 'ok';
+end $$;
+revoke all on function public.recovery_ingest(text, date, int, int, int) from public, anon, authenticated;
+grant execute on function public.recovery_ingest(text, date, int, int, int) to service_role;

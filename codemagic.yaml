@@ -14,6 +14,7 @@ workflows:
       xcode: latest
       vars:
         BUNDLE_ID: de.vyronshop.ai1
+        WIDGET_BUNDLE_ID: de.vyronshop.ai1.widgets
         XCODE_PROJECT: mobile/ios/App/App.xcodeproj
         XCODE_SCHEME: App
     scripts:
@@ -22,10 +23,14 @@ workflows:
           RID=$(app-store-connect bundle-ids list --bundle-id-identifier "$BUNDLE_ID" --strict-match-identifier --platform IOS --json | jq -r '.[0].id')
           echo "Bundle-ID-Ressource: $RID"
           app-store-connect bundle-ids enable-capabilities "$RID" --capability HealthKit "Associated Domains" "Push Notifications" || echo "Funktionen bereits aktiv"
+          # Widget-Erweiterung (Home-/Sperrbildschirm-Widgets, Live-Aktivitäten) braucht eine eigene Bundle-ID
+          WID=$(app-store-connect bundle-ids list --bundle-id-identifier "$WIDGET_BUNDLE_ID" --strict-match-identifier --platform IOS --json | jq -r '.[0].id // empty')
+          if [ -z "$WID" ]; then app-store-connect bundle-ids create "$WIDGET_BUNDLE_ID" --name "AI1 Widgets" --platform IOS; fi
       - name: Signierung
         script: |
           keychain initialize
           app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          app-store-connect fetch-signing-files "$WIDGET_BUNDLE_ID" --type IOS_APP_STORE --create
           keychain add-certificates
           xcode-project use-profiles --project "$XCODE_PROJECT"
       - name: Capacitor

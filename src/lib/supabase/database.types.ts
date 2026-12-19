@@ -5363,14 +5363,14 @@ isOneToOne: false
                   ]
                 },"recovery_ingest_tokens": {
                   Row: {
-                    "client_id": string,"created_at": string,"last_used_at": string | null,"organization_id": string,"token_hash": string
+                    "app_token_hash": string | null,"client_id": string,"created_at": string,"last_used_at": string | null,"organization_id": string,"token_hash": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "client_id": string,"created_at"?: string,"last_used_at"?: string | null,"organization_id": string,"token_hash": string
+                    "app_token_hash"?: string | null,"client_id": string,"created_at"?: string,"last_used_at"?: string | null,"organization_id": string,"token_hash"?: string | null
                   }
                   Update: {
-                    "client_id"?: string,"created_at"?: string,"last_used_at"?: string | null,"organization_id"?: string,"token_hash"?: string
+                    "app_token_hash"?: string | null,"client_id"?: string,"created_at"?: string,"last_used_at"?: string | null,"organization_id"?: string,"token_hash"?: string | null
                   }
                   Relationships: [
                     {
@@ -7675,6 +7675,9 @@ isOneToOne: false
 "revoke_progress_share":
 { Args: { "p_id": string }; Returns: boolean
                            },
+"revoke_recovery_app_token":
+{ Args: { "p_client": string }; Returns: undefined
+                           },
 "revoke_recovery_token":
 { Args: { "p_client": string }; Returns: undefined
                            },
@@ -7735,6 +7738,9 @@ isOneToOne: false
                            },
 "set_own_birth_date":
 { Args: { "p_client": string,"p_date": string }; Returns: undefined
+                           },
+"set_recovery_app_token":
+{ Args: { "p_client": string,"p_hash": string }; Returns: undefined
                            },
 "set_recovery_token":
 { Args: { "p_client": string,"p_hash": string }; Returns: undefined

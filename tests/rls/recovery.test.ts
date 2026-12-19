@@ -87,6 +87,26 @@ describe("Erholungsampel", () => {
     expect((await admin().rpc("recovery_ingest", { p_hash: h, p_day: today(), p_sleep: 400, p_rhr: null as never, p_hrv: null as never })).data).toBe("invalid");
   });
 
+  it("App-Schlüssel (iPhone-Hintergrund) neben dem Kurzbefehl: getrennt widerrufbar", async () => {
+    const short = hash(`rcv_${randomUUID()}`), app = hash(`rcv_${randomUUID()}`);
+    expect((await c2.client.rpc("set_recovery_app_token", { p_client: cl1, p_hash: app })).error).not.toBeNull();
+    expect((await coach.client.rpc("set_recovery_app_token", { p_client: cl1, p_hash: app })).error).not.toBeNull();
+    expect((await c1.client.rpc("set_recovery_app_token", { p_client: cl1, p_hash: app })).error).toBeNull();
+    // Nur App-Schlüssel: Kurzbefehl-Status bleibt leer
+    expect((await c1.client.rpc("recovery_token_status", { p_client: cl1 })).data).toEqual([]);
+    expect((await c1.client.rpc("set_recovery_token", { p_client: cl1, p_hash: short })).error).toBeNull();
+    const ingest = (h: string) => admin().rpc("recovery_ingest", { p_hash: h, p_day: today(), p_sleep: 410, p_rhr: null as never, p_hrv: null as never });
+    expect((await ingest(app)).data).toBe("ok");
+    expect((await ingest(short)).data).toBe("ok");
+    await c1.client.rpc("revoke_recovery_token", { p_client: cl1 });
+    expect((await ingest(short)).data).toBe("invalid");
+    expect((await ingest(app)).data).toBe("ok");
+    expect((await c2.client.rpc("revoke_recovery_app_token", { p_client: cl1 })).error).not.toBeNull();
+    await c1.client.rpc("revoke_recovery_app_token", { p_client: cl1 });
+    expect((await ingest(app)).data).toBe("invalid");
+    expect((await admin().from("recovery_ingest_tokens").select("client_id").eq("client_id", cl1)).data).toEqual([]);
+  });
+
   it("Löschen entfernt Werte, Schlüssel, Freigaben und Einwilligung", async () => {
     await c1.client.rpc("set_recovery_token", { p_client: cl1, p_hash: hash(`rcv_${randomUUID()}`) });
     await c1.client.from("health_shares").insert({ organization_id: org, client_id: cl1, member_id: coachMember, module: "recovery" });
