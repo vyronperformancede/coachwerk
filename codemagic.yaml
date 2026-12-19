@@ -62,7 +62,10 @@ workflows:
     scripts:
       - name: Store-Eintrag hochladen
         script: |
-          jq -n --arg k "$APP_STORE_CONNECT_KEY_IDENTIFIER" --arg i "$APP_STORE_CONNECT_ISSUER_ID" --arg p "$APP_STORE_CONNECT_PRIVATE_KEY" \
+          set -e
+          echo "Key-ID gesetzt: ${#APP_STORE_CONNECT_KEY_IDENTIFIER} Zeichen, Issuer: ${#APP_STORE_CONNECT_ISSUER_ID}, Schlüssel: ${#APP_STORE_CONNECT_PRIVATE_KEY} Zeichen, $(printf '%s' "$APP_STORE_CONNECT_PRIVATE_KEY" | grep -c BEGIN) BEGIN-Zeilen"
+          KEY=$(printf '%b' "$APP_STORE_CONNECT_PRIVATE_KEY")
+          jq -n --arg k "$APP_STORE_CONNECT_KEY_IDENTIFIER" --arg i "$APP_STORE_CONNECT_ISSUER_ID" --arg p "$KEY" \
             '{key_id:$k, issuer_id:$i, key:$p, in_house:false}' > /tmp/asc_key.json
           EXTRA=""
           if [ "$STORE_BUILD" != "none" ]; then EXTRA="build_number:$STORE_BUILD"; fi
