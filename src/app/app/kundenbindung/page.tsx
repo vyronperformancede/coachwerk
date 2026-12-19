@@ -144,7 +144,7 @@ export default async function RetentionPage({ searchParams }: PageProps<"/app/ku
                 {stats.answers > 0 && (
                   <div className="space-y-1.5 text-sm">
                     {([["promoters", "bg-success"], ["passives", "bg-gold"], ["detractors", "bg-danger"]] as const).map(([k, cls]) => (
-                      <div key={k} className="grid grid-cols-[9.5rem_1fr_2.5rem] items-center gap-2">
+                      <div key={k} className="grid grid-cols-[9.5rem_1fr_3.5rem] items-center gap-2">
                         <span className="truncate text-fg-2">{t(`coachS3.feedback.${k}`)}</span>
                         <span className="h-2.5 overflow-hidden rounded-full bg-surface-2"><span className={cn("block h-full rounded-full", cls)} style={{ width: `${pct(stats[k])}%` }} /></span>
                         <span className="text-right tabular-nums">{pct(stats[k])} %</span>
