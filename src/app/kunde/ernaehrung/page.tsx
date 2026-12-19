@@ -52,6 +52,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   // Auch zukünftige Tage (Mahlzeiten vorplanen), höchstens ein Jahr voraus
   const sp = await searchParams;
   const waterParam = z.coerce.number().int().min(50).max(2000).safeParse(sp.wasser);
+  const waterDone = z.coerce.number().int().min(50).max(2000).safeParse(sp.wasser_ok);
   const parsedDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).catch(today).parse((await searchParams).date);
   const date = parsedDate > shift(today, 366) ? today : parsedDate;
   const supabase = await createClient();
@@ -161,6 +162,7 @@ export default async function ClientNutritionPage({ searchParams }: PageProps<"/
   return (
     <div className="mx-auto max-w-2xl space-y-4 pb-20 lg:pb-0">
       {waterParam.success && <WaterFromLink ml={waterParam.data} today={today} />}
+      {waterDone.success && <Alert tone="success" data-testid="water-from-link">{t("healthSync.siri.waterAdded", { ml: String(waterDone.data) })}</Alert>}
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold tracking-tight">{t("diary.title")}</h1>
         <div className="flex gap-1">
