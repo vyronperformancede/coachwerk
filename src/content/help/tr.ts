@@ -1723,9 +1723,9 @@ export const helpTr: HelpTexts = {
       steps: [
         "„Ayarlar“ı aç ve „Gizlilik“e kadar kaydır.",
         "Veri dışa aktarmaya dokun. Tüm verilerini içeren bir dosya alırsın.",
-        "Hesabını silmek istiyorsan orada silme talebi oluştur.",
+        "Hesabını silmek için „Hesabı şimdi sil“e dokun, onayla ve hesabın hemen silinir. Devam eden bir abonelik varsa önce iptal et.",
       ],
-      tips: ["Bir koçla çalışıyorsan silme talebin ona da gider, çünkü koçluk verilerinden o sorumludur."],
+      tips: ["Bir koçla çalışıyorsan koçun bilgilendirilir ve koçluk verilerini kendi tarafında siler, çünkü bunlardan o sorumludur."],
     },
 
     "coach-loslegen": {

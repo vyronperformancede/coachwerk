@@ -5,11 +5,13 @@ import { useActionState, useState } from "react";
 import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
+import { ConfirmButton } from "@/components/ui/confirm-button";
 import { Alert } from "@/components/ui/feedback";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { FormError } from "@/components/ui/form-message";
 import { initialState, type ActionState } from "@/lib/action-state";
 import {
+  adminDeleteAccountAction,
   saveFeatureFlagAction, saveOverridesAction, saveSystemNoticeAction, setOrganizationStatusAction, setUserLockAction, updateContactRequestAction, updatePrivacyRequestAction,
 } from "@/server/admin-actions";
 
@@ -156,6 +158,18 @@ export function PrivacyStatusForm({ id, status }: { id: string; status: string }
       <Button type="submit" size="sm" variant="secondary" disabled={pending}>{t("common.save")}</Button>
       <Result state={state} />
     </form>
+  );
+}
+
+export function AdminDeleteAccountButton({ id }: { id: string }) {
+  const { t } = useT();
+  const [state, setState] = useState<ActionState>(initialState);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <ConfirmButton variant="danger" label={t("admin.privacy.deleteNow")} question={t("admin.privacy.deleteNowConfirm")} confirmLabel={t("admin.privacy.deleteNow")}
+        onConfirm={async () => setState(await adminDeleteAccountAction(id))} />
+      <Result state={state} />
+    </div>
   );
 }
 

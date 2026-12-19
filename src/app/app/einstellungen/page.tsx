@@ -2,7 +2,9 @@ import { NotInDemo } from "@/components/demo/not-in-demo";
 import { getT } from "@/i18n/server";
 import { NotificationAndAppSettings } from "@/components/pwa/app-settings";
 import { AccountExtraCards } from "@/components/account-extra/account-cards";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { loadDeletionStatus } from "@/server/account-deletion";
+import { isNativeAppRequest } from "@/server/native-app";
 import { getProfile, requireStaff } from "@/server/auth";
 import { ConsentList } from "@/components/privacy/consent-list";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -179,7 +181,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/ein
       </Card>
       <Card>
         <CardHeader title={t("settings.privacy")} />
-        <CardBody><PrivacyPanel /></CardBody>
+        <CardBody id="konto-loeschen"><PrivacyPanel deletion={{ blocks: (await loadDeletionStatus(createServiceClient(), user.id)).blocks, inApp: await isNativeAppRequest() }} /></CardBody>
       </Card>
       {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}
     </div>

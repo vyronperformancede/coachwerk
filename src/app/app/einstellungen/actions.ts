@@ -4,8 +4,11 @@ import { demoBlocked, isDemoSession } from "@/server/demo";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
-import { getMemberships, requirePermission, requireStaff, requireUser } from "@/server/auth";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
+import { deleteAccount } from "@/server/account-deletion";
+import { rateLimit } from "@/lib/rate-limit";
+import { requirePermission, requireStaff, requireUser } from "@/server/auth";
 import { isNavPath, NAV_ORDER_MAX } from "@/lib/nav-order";
 import { LOCALE_COOKIE, locales } from "@/i18n/config";
 import { syncAuthLocale } from "@/server/auth-locale";
@@ -52,22 +55,18 @@ export async function updateOrganizationAction(_prev: ActionState, form: FormDat
   return { ok: true, message: "common.savedSuccess" };
 }
 
-export async function requestDeletionAction(): Promise<ActionState> {
+/** Konto sofort löschen (nach zweistufiger Bestätigung in der Oberfläche). Sperren siehe src/server/account-deletion.ts. */
+export async function deleteAccountNowAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const demo = await demoBlocked();
   if (demo) return demo;
   const user = await requireUser();
+  if (form.get("confirm") !== "1") return { error: "errors.validation" };
+  if (!rateLimit(`delete-account:${user.id}`, 3, 60_000)) return { error: "errors.rateLimited" };
+  const result = await deleteAccount(createServiceClient(), user.id);
+  if (!result.ok) return { error: "blocks" in result ? "settings.deleteNow.blocked" : "errors.generic" };
   const supabase = await createClient();
-  // Kunden: Anfrage an jede Organisation, die ihre Coaching-Daten verantwortet (Coach ist Verantwortlicher),
-  // zusätzlich eine Anfrage an die Plattform für das Benutzerkonto selbst.
-  const targets: (string | null)[] = [null, ...(await getMemberships()).filter((m) => m.role === "client").map((m) => m.organizationId)];
-  const { data: existing } = await supabase.from("privacy_requests").select("organization_id").eq("user_id", user.id).eq("kind", "erasure").in("status", ["open", "in_progress"]);
-  const open = new Set((existing ?? []).map((r) => r.organization_id ?? "platform"));
-  for (const org of targets) {
-    if (open.has(org ?? "platform")) continue;
-    const { error } = await supabase.from("privacy_requests").insert({ user_id: user.id, kind: "erasure", organization_id: org });
-    if (error) return { error: "errors.generic" };
-  }
-  return { ok: true, message: "settings.deleteRequested" };
+  await supabase.auth.signOut().catch(() => undefined);
+  redirect("/login?konto=geloescht");
 }
 
 export async function withdrawConsentAction(form: FormData) {

@@ -14,6 +14,9 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Konto sofort löschen", items: [
+    "In den Einstellungen löschst du dein Konto jetzt mit „Konto jetzt löschen“ sofort und endgültig. Läuft noch ein Abo, kündigst du es vorher direkt von dort aus. Hast du einen Coach, wird er informiert.",
+  ] },
   { date: "2026-12-19", title: "Community: Personen blockieren", items: [
     "In der Community kannst du jetzt andere Mitglieder blockieren. Ihre Beiträge und Kommentare siehst du dann nicht mehr. Die Liste und „Blockierung aufheben“ findest du auf der Community-Seite.",
     "Konto löschen: Der Antrag zeigt jetzt, dass die Löschung spätestens innerhalb von 30 Tagen erfolgt.",
@@ -416,6 +419,9 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Delete your account instantly", items: [
+    "In the settings you can now delete your account immediately and permanently with “Delete account now”. If a subscription is still running, cancel it first right from there. If you have a coach, they are informed.",
+  ] },
   { date: "2026-12-19", title: "Community: block people", items: [
     "You can now block other members in the community. You will no longer see their posts and comments. The list and \"Unblock\" are on the community page.",
     "Delete account: the request now states that deletion takes place within 30 days at the latest.",
@@ -818,6 +824,9 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "Hesabı anında sil", items: [
+    "Ayarlarda hesabını artık „Hesabı şimdi sil“ ile hemen ve kalıcı olarak silebilirsin. Devam eden bir abonelik varsa önce oradan iptal edersin. Bir koçun varsa bilgilendirilir.",
+  ] },
   { date: "2026-12-19", title: "Topluluk: kişileri engelle", items: [
     "Toplulukta artık diğer üyeleri engelleyebilirsin. Gönderilerini ve yorumlarını artık görmezsin. Liste ve \"Engeli kaldır\" topluluk sayfasında.",
     "Hesabı sil: Talep artık silme işleminin en geç 30 gün içinde yapıldığını gösteriyor.",

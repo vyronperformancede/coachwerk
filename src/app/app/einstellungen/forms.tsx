@@ -12,7 +12,10 @@ import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
 import { FormError } from "@/components/ui/form-message";
 import { initialState } from "@/lib/action-state";
 import { brand } from "@/config/brand";
-import { requestDeletionAction, saveOnboardingFormAction, updateOrganizationAction, updateProfileAction } from "./actions";
+import type { DeletionBlock } from "@/server/account-deletion";
+import { PortalButton } from "@/components/billing/billing-buttons";
+import { ConsumerPortalButton } from "@/components/billing/consumer-billing";
+import { deleteAccountNowAction, saveOnboardingFormAction, updateOrganizationAction, updateProfileAction } from "./actions";
 
 function Saved({ message }: { message?: string }) {
   const { t } = useT();
@@ -146,26 +149,39 @@ export function MfaPanel() {
   );
 }
 
-export function PrivacyPanel() {
+export type DeletionInfo = { blocks: DeletionBlock[]; inApp: boolean };
+
+export function PrivacyPanel({ deletion }: { deletion: DeletionInfo }) {
   const { t } = useT();
-  const [state, action, pending] = useActionState(requestDeletionAction, initialState);
+  const [state, action, pending] = useActionState(deleteAccountNowAction, initialState);
   const keep = useKeepForm(action, state, { resetOnSuccess: false });
   const [asking, setAsking] = useState(false);
+  const blocked = deletion.blocks.length > 0;
   return (
     <div className="space-y-4">
       <p className="text-sm text-fg-2">{t("settings.exportHint")}</p>
       <a href="/api/me/export" className="inline-flex h-11 items-center rounded-lg border border-line bg-surface px-4 text-sm hover:border-gold/60">{t("settings.exportData")}</a>
+      {deletion.blocks.map((b, i) => (
+        <Alert key={i} tone="warning" title={b.kind === "subscription" ? t("settings.deleteNow.subscriptionTitle") : undefined}>
+          {b.kind === "subscription" ? (
+            <div className="space-y-3">
+              <p>{t(deletion.inApp ? "settings.deleteNow.subscriptionApp" : "settings.deleteNow.subscription")}</p>
+              {!deletion.inApp && (b.personal ? <ConsumerPortalButton label={t("settings.deleteNow.manage")} /> : <PortalButton label={t("settings.deleteNow.manage")} />)}
+            </div>
+          ) : b.kind === "members" ? t("settings.deleteNow.members", { org: b.orgName, count: b.count }) : t("settings.deleteNow.admin")}
+        </Alert>
+      ))}
       <form {...keep} className="space-y-2">
         <FormError error={state.error} />
-        <Saved message={state.ok ? state.message : undefined} />
-        {/* Zweistufig: erst Rückfrage, dann Absenden (ein Klick allein legt keinen Löschantrag an). */}
+        {/* Zweistufig: erst Rückfrage mit Häkchen, dann endgültig löschen. */}
         {!asking ? (
-          <Button type="button" variant="danger" onClick={() => setAsking(true)}>{t("settings.deleteRequest")}</Button>
+          <Button type="button" variant="danger" disabled={blocked} onClick={() => setAsking(true)}>{t("settings.deleteNow.button")}</Button>
         ) : (
-          <div role="group" className="space-y-2 rounded-lg border border-danger/40 p-3">
-            <p className="text-sm text-fg-2">{t("settings.deleteConfirm")}</p>
+          <div role="group" className="space-y-3 rounded-lg border border-danger/40 p-3">
+            <p className="text-sm text-fg-2">{t("settings.deleteNow.confirm")}</p>
+            <Checkbox name="confirm" value="1" required label={t("settings.deleteNow.check")} />
             <div className="flex flex-wrap gap-2">
-              <Button type="submit" variant="danger" size="sm" loading={pending}>{t("settings.deleteConfirmYes")}</Button>
+              <Button type="submit" variant="danger" size="sm" loading={pending}>{t("settings.deleteNow.yes")}</Button>
               <Button type="button" variant="ghost" size="sm" onClick={() => setAsking(false)}>{t("common.cancel")}</Button>
             </div>
           </div>

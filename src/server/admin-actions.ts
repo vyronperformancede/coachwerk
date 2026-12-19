@@ -6,6 +6,7 @@ import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { requireSuperAdmin } from "@/server/auth";
 import { CONSUMER_FEATURES, FEATURES } from "@/server/billing";
 import type { ActionState } from "@/lib/action-state";
+import { deleteAccount } from "@/server/account-deletion";
 
 const optInt = (min: number) => z.preprocess((v) => (v === "" || v == null ? null : v), z.coerce.number().int().min(min).max(10_000_000).nullable());
 /** Eingabe in Euro (Komma oder Punkt) → Cent; leer = nicht freigegeben. */
@@ -251,6 +252,20 @@ export async function updatePrivacyRequestAction(_prev: ActionState, form: FormD
   if (error || !data?.length) return { error: "errors.forbidden" };
   revalidatePath("/admin/datenschutz");
   return { ok: true, message: "admin.privacy.saved" };
+}
+
+/** Super-Admin: Konto zu einem offenen Plattform-Löschantrag sofort löschen (gleiche Sperren wie in der Selbstbedienung). */
+export async function adminDeleteAccountAction(id: string): Promise<ActionState> {
+  await requireSuperAdmin();
+  const parsed = z.uuid().safeParse(id);
+  if (!parsed.success) return { error: "errors.validation" };
+  const db = createServiceClient();
+  const { data: req } = await db.from("privacy_requests").select("user_id").eq("id", parsed.data).is("organization_id", null).eq("kind", "erasure").maybeSingle();
+  if (!req?.user_id) return { error: "errors.forbidden" };
+  const result = await deleteAccount(db, req.user_id);
+  if (!result.ok) return { error: "blocks" in result ? "admin.privacy.deleteBlocked" : "errors.generic" };
+  revalidatePath("/admin/datenschutz");
+  return { ok: true, message: "admin.privacy.deleted" };
 }
 
 export async function updateContactRequestAction(_prev: ActionState, form: FormData): Promise<ActionState> {

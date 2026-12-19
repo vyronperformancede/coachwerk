@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] – Konto sofort löschen statt Löschantrag (2026-12-19)
+
+### Geändert
+- „Konto jetzt löschen“ in den Einstellungen (Coach + Kunde) löscht sofort: eigener Bereich (Selbst-Tracker, Coach-Organisation ohne weitere Mitglieder) samt Dateien, dann das Benutzerkonto (`src/server/account-deletion.ts`). Gesperrt, solange sich ein Stripe-Abo verlängert (Hinweis + „Abo verwalten“, in der iOS-App nur Text), die eigene Organisation noch Team/Kunden hat oder es ein Plattform-Admin ist. Kunden eines Coaches: Coaching-Daten bleiben beim Coach, er bekommt eine Löschanfrage mit Hinweis „Konto selbst gelöscht“.
+- Super-Admin: „Konto jetzt löschen“ bei offenen Plattform-Löschanträgen in `/admin/datenschutz`.
+- Migration `20261219000900_account_self_delete`: `privacy_requests.user_id` nullable + `on delete set null`, neue Spalten `client_id`, `account_deleted_at`; FKs `admin_access_grants.approved_by`/`goal_contracts.coach_signed_by` auf `set null`; RPC `delete_user_account` (nur service_role) setzt `app.account_deletion`, Schutz-Trigger lassen dann das Nullsetzen von Verweisen zu (u. a. Community-Beiträge, die eine Löschung bisher blockierten). RLS-Test `tests/rls/account-delete.test.ts`.
+
 ## [Unreleased] – Bestätigungslink nach Registrierung: keine falsche Fehlermeldung mehr (2026-12-19)
 
 ### Behoben
