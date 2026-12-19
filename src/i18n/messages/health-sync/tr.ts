@@ -36,6 +36,7 @@ export const trHealthSync = {
   },
   siri: { waterAdded: "{ml} ml su eklendi." },
   widget: {
+    water: "Su", carbs: "Karbonhidrat", fat: "Yağ", proteinShort: "Protein", macros: "Makrolar", start: "Başla", sleep: "Uyku", rhr: "Dinlenik nabız", hrv: "HRV", weight: "Kilo", fastingFor: "Oruç süresi", exercises: "{n} egzersiz", noHabits: "Bugün alışkanlık yok", allDone: "Hepsi tamam", goal: "Hedef",
     watchStrength: "Kuvvet", watchRun: "Koşu", watchEnd: "Bitir",
     today: "Bugün", kcalLeft: "kcal kaldı", kcalOver: "kcal fazla", protein: "g protein kaldı", training: "Antrenman", rest: "Dinlenme günü",
     noTraining: "Planlı antrenman yok", recovery: "Toparlanma", green: "Yeşil", yellow: "Sarı", red: "Kırmızı", habits: "Alışkanlıklar",

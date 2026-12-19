@@ -36,6 +36,7 @@ export const deHealthSync = {
   },
   siri: { waterAdded: "{ml} ml Wasser eingetragen." },
   widget: {
+    water: "Wasser", carbs: "Kohlenhydrate", fat: "Fett", proteinShort: "Protein", macros: "Makros", start: "Starten", sleep: "Schlaf", rhr: "Ruhepuls", hrv: "HRV", weight: "Gewicht", fastingFor: "Fasten seit", exercises: "{n} Übungen", noHabits: "Heute keine Gewohnheiten", allDone: "Alles erledigt", goal: "Ziel",
     watchStrength: "Kraft", watchRun: "Laufen", watchEnd: "Beenden",
     today: "Heute", kcalLeft: "kcal übrig", kcalOver: "kcal drüber", protein: "g Protein offen", training: "Training", rest: "Ruhetag",
     noTraining: "Kein Training geplant", recovery: "Erholung", green: "Grün", yellow: "Gelb", red: "Rot", habits: "Gewohnheiten",

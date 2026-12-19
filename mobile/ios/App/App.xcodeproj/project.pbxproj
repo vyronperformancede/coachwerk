@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		04A179FE4D685D72FE20AB57 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = E12595112FB50220C0CA3A48 /* Views.swift */; };
 		0F1C1F672C4CAFD014996142 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92CAD08584F6B0FEE65522FC /* Foundation.framework */; };
+		192E63F54ECCAD100336470C /* WidgetActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0192832DC337D4481A2C068 /* WidgetActions.swift */; };
 		2EB255FD699960197921095E /* WatchModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA91BF7B3F71D3FF74A7CECC /* WatchModel.swift */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		35F43460C7057BE1F02589F1 /* TimerAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D3905BC721C90B2C198668 /* TimerAttributes.swift */; };
@@ -31,6 +32,7 @@
 		73191EC0223FE08126082E02 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01D10C9966433D6968F02412 /* WidgetKit.framework */; };
 		789064444C6AC693EC39D8A3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F04BCB1DA319B7AB80526709 /* Assets.xcassets */; };
 		813879FB3F2C4C6E54B7F77E /* A1WidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A9D74A7DF66E54277A55A35 /* A1WidgetsBundle.swift */; };
+		824EE24352B96B17BF381B7B /* WidgetModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 158950BD22762649855DF780 /* WidgetModel.swift */; };
 		83B1D4C1AED5B24250E00AF2 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B2EFF19833EBF1311770373 /* SharedStore.swift */; };
 		846C8392141C0EB3A150237C /* HealthBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6AEEEB8D1D1785289F272E /* HealthBackground.swift */; };
 		91C15AB0B196C312EE894050 /* Stickers.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 935D2D89D021FE49BA866FDC /* Stickers.xcassets */; };
@@ -39,7 +41,9 @@
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
 		984C9CB4F58385539A36E8A1 /* A1NativePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC398FB24358070B067F315 /* A1NativePlugin.swift */; };
+		9E48E3272AD8D65B30448111 /* MoreWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881FDD865A8C20557FF617C2 /* MoreWidgets.swift */; };
 		A5E7A2D41F0A451D556DD00E /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F551F6441B3E5FFAF0481D3B /* WatchBridge.swift */; };
+		A764F7F341A9A780EB90F584 /* CustomWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5116E8E8A996BF9BD613B15A /* CustomWidget.swift */; };
 		A8DC8A1DEE1F3EFF108BC323 /* WorkoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD5BADA52108642EF12B106 /* WorkoutManager.swift */; };
 		ABAB4096C121656D3998D334 /* A1Widgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5FB8645F7918E2E7D6E6CAF0 /* A1Widgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B126956897FFDA0C79495473 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92CAD08584F6B0FEE65522FC /* Foundation.framework */; };
@@ -107,6 +111,7 @@
 		0C6EE0D46816803CBC34A8A0 /* ActivityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ActivityKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/ActivityKit.framework; sourceTree = DEVELOPER_DIR; };
 		0C8EBBAF34381CEBDC1E9F45 /* A1Stickers.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = A1Stickers.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		118F235BCA10B78AC9F28390 /* A1Widgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = A1Widgets.entitlements; sourceTree = "<group>"; };
+		158950BD22762649855DF780 /* WidgetModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetModel.swift; sourceTree = "<group>"; };
 		18AEE08894642CF7A69709D0 /* de */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		193EFE58135815BDF6FD0F5D /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
 		194C55894A3893E2C8D12724 /* App.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
@@ -123,6 +128,7 @@
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+		5116E8E8A996BF9BD613B15A /* CustomWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CustomWidget.swift; sourceTree = "<group>"; };
 		553489BFC2BADBF3F20219DF /* GymReminder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GymReminder.swift; sourceTree = "<group>"; };
 		599D0254518A96788479ED09 /* tr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		5FB8645F7918E2E7D6E6CAF0 /* A1Widgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = A1Widgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -133,6 +139,7 @@
 		77FB72D3E76C56794AD70EB2 /* de */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		7C07FFE285FBE03DB01454B8 /* de */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		866AD54F0142580386517080 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		881FDD865A8C20557FF617C2 /* MoreWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoreWidgets.swift; sourceTree = "<group>"; };
 		90ACD22282371AB527AF39F2 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		927F9A8539A0EF5F5994603B /* TodayWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TodayWidget.swift; sourceTree = "<group>"; };
 		92CAD08584F6B0FEE65522FC /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
@@ -144,6 +151,7 @@
 		9B6AEEEB8D1D1785289F272E /* HealthBackground.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthBackground.swift; sourceTree = "<group>"; };
 		A2FA6B8F574AFABB988DF563 /* A1Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = A1Watch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ADAE4C1154D411C308DF577A /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B0192832DC337D4481A2C068 /* WidgetActions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetActions.swift; sourceTree = "<group>"; };
 		B5C59D3E9959012BC55D4745 /* TimerLiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TimerLiveActivity.swift; sourceTree = "<group>"; };
 		B74A0F7A4ED7EB3793DC413F /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BDCC607820FD719A9CF9F251 /* tr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -332,6 +340,10 @@
 				B74A0F7A4ED7EB3793DC413F /* Info.plist */,
 				118F235BCA10B78AC9F28390 /* A1Widgets.entitlements */,
 				B14D4B73342D3EF4DB9D86C4 /* Localizable.strings */,
+				158950BD22762649855DF780 /* WidgetModel.swift */,
+				881FDD865A8C20557FF617C2 /* MoreWidgets.swift */,
+				B0192832DC337D4481A2C068 /* WidgetActions.swift */,
+				5116E8E8A996BF9BD613B15A /* CustomWidget.swift */,
 			);
 			name = A1Widgets;
 			path = A1Widgets;
@@ -510,6 +522,10 @@
 				4B3E061C881E296D443DD63F /* TimerLiveActivity.swift in Sources */,
 				6CA536734ABE0BAF2BEA8557 /* SharedStore.swift in Sources */,
 				FB214F106940DB32FF3FE10C /* TimerAttributes.swift in Sources */,
+				824EE24352B96B17BF381B7B /* WidgetModel.swift in Sources */,
+				9E48E3272AD8D65B30448111 /* MoreWidgets.swift in Sources */,
+				192E63F54ECCAD100336470C /* WidgetActions.swift in Sources */,
+				A764F7F341A9A780EB90F584 /* CustomWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
