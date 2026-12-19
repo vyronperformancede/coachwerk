@@ -44,6 +44,7 @@ import { deAdminGrowth } from "./admin-growth/de";
 import { deNutriTools } from "./nutri-tools/de";
 import { deNutriExtra } from "./nutri-extra/de";
 import { deSTraining } from "./s-training/de";
+import { deSAll } from "./s-all/de";
 import { deCoachExtra } from "./coach-extra/de";
 import { deCoachGrowth } from "./coach-growth/de";
 import { deAccountExtra } from "./account-extra/de";
@@ -93,6 +94,7 @@ export const de = {
   nutriTools: deNutriTools,
   nutriExtra: deNutriExtra,
   sTraining: deSTraining,
+  sAll: deSAll,
   coachExtra: deCoachExtra,
   coachGrowth: deCoachGrowth,
   accountExtra: deAccountExtra,
@@ -2919,6 +2921,10 @@ export const de = {
       outro: "Details im Systemstatus: {link}",
     },
     newsletter: { subject: "Neu bei {product} im {month}" },
+    device: {
+      subject: "Neue Anmeldung bei {product}",
+      body: "Hallo,\n\nam {when} wurde dein {product}-Konto auf einem neuen Gerät angemeldet: {device}.\n\nWarst du das? Dann ist alles in Ordnung.\n\nWarst du es nicht? Melde das Gerät hier ab und ändere dein Passwort:\n{link}",
+    },
     winback: {
       subject: "Wir vermissen dich",
       body: "Hallo {name},\n\nvor einiger Zeit hast du dein Abo bei {product} beendet. Seitdem haben wir viel Neues gebaut, und vielleicht passt es jetzt besser zu dir.\n\nSchau dir an, was dazugekommen ist:\n{link}",
@@ -3680,6 +3686,7 @@ export const de = {
       together: { title: "Gemeinsam: Liga & Trainingspartner", text: "Wöchentliche Liga mit Spitznamen, Aufstieg bis Diamant und Punkten für Training, Ernährung und Gewohnheiten. Dazu Trainingspartner: Ihr seht die Sätze des anderen live und feuert euch an. Und ein Quiz, das dir den passenden Coach zeigt." },
       gymTools: { title: "Aufwärmen, Geräte-Gedächtnis & Belohnungen", text: "Aufwärmsätze automatisch aus deinem Arbeitsgewicht, Sitzhöhe und Griff je Gerät und Studio gemerkt, eigene Belohnungen mit Fortschrittsbalken und dein Plan als Gym-Karte zum Drucken oder als Sperrbildschirm." },
       offlineTraining: { title: "Training ohne Netz, Deload & Trainingszeiten", text: "Trainingswoche aufs Handy laden und im Studio ohne Empfang trainieren, alles wird später übertragen. Dazu der Deload-Vorschlag, wenn dir eine leichtere Woche guttut, deine Trainingszeiten im eigenen Kalender und 2 Serien-Joker pro Monat." },
+      familyDevices: { title: "Familien-Link & Geräte im Blick", text: "Teile deinen Trainingsfortschritt per Link mit Familie oder Freunden, nur zum Ansehen und jederzeit widerrufbar. Dazu alle angemeldeten Geräte auf einen Blick, Abmelden aus der Ferne und eine E-Mail bei jeder neuen Anmeldung." },
       wishes: { title: "Wunschliste", text: "Dir fehlt eine Funktion? Schlag sie vor und stimme für Ideen anderer. Was die meisten wollen, bauen wir zuerst, und du siehst, was geplant und schon umgesetzt ist." },
       deviceSwitch: { title: "Gerät wechseln per QR-Code", text: "Neues Handy? QR-Code scannen, auf dem alten Gerät bestätigen, fertig angemeldet. Dazu einmal im Monat alle Neuerungen per E-Mail, abbestellbar mit einem Klick." },
       everyday: { title: "Alltag: Schlaf, Stress & Bewegungs-Snacks", text: "Schlaf-Coach aus deinen letzten 14 Nächten, geführte Atemübungen gegen Stress, Erinnerungen an 2-Minuten-Bewegung im Büro, eigene Selbstversuche mit Vorher-Nachher-Vergleich und eine große Ansicht mit mehr Kontrast. Ohne KI." },
@@ -3716,6 +3723,8 @@ export const de = {
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
   pageTitles: {
+    familyShare: "Fortschritt mit Familie teilen",
+    familyProgress: "Trainingsfortschritt",
     packagePrice: "Paketpreis-Rechner",
     closingReport: "Abschluss-Bericht",
     planChanges: "Plan-Änderungen",

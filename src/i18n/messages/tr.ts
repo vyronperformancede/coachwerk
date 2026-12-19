@@ -42,6 +42,7 @@ import { trAdminGrowth } from "./admin-growth/tr";
 import { trNutriTools } from "./nutri-tools/tr";
 import { trNutriExtra } from "./nutri-extra/tr";
 import { trSTraining } from "./s-training/tr";
+import { trSAll } from "./s-all/tr";
 import { trCoachExtra } from "./coach-extra/tr";
 import { trCoachGrowth } from "./coach-growth/tr";
 import { trAccountExtra } from "./account-extra/tr";
@@ -95,6 +96,7 @@ export const tr: Messages = {
   nutriTools: trNutriTools,
   nutriExtra: trNutriExtra,
   sTraining: trSTraining,
+  sAll: trSAll,
   coachExtra: trCoachExtra,
   coachGrowth: trCoachGrowth,
   accountExtra: trAccountExtra,
@@ -2469,6 +2471,10 @@ export const tr: Messages = {
       outro: "Sistem durumunda ayrıntılar: {link}",
     },
     newsletter: { subject: "{month} ayında {product} yenilikleri" },
+    device: {
+      subject: "{product} hesabında yeni oturum",
+      body: "Merhaba,\n\n{when} tarihinde {product} hesabına yeni bir cihazdan giriş yapıldı: {device}.\n\nBu sen miydin? O zaman her şey yolunda.\n\nSen değil miydin? Cihazın oturumunu buradan kapat ve şifreni değiştir:\n{link}",
+    },
     winback: {
       subject: "Seni özledik",
       body: "Merhaba {name},\n\nbir süre önce {product} aboneliğini sonlandırdın. O zamandan beri çok yeni şey geliştirdik; belki şimdi sana daha uygun.\n\nYenilikleri gör:\n{link}",
@@ -3229,6 +3235,7 @@ export const tr: Messages = {
       together: { title: "Birlikte: lig ve antrenman partneri", text: "Takma adlarla haftalık lig, Elmas'a kadar yükselme ve antrenman, beslenme ve alışkanlıklar için puanlar. Ayrıca antrenman partneri: Birbirinizin setlerini canlı görür ve tezahürat yaparsınız. Bir de sana uygun koçu gösteren bir test." },
       gymTools: { title: "Isınma, alet hafızası ve ödüller", text: "Çalışma ağırlığından otomatik ısınma setleri, alet ve salon bazında kaydedilen koltuk yüksekliği ve tutuş, ilerleme çubuklu kendi ödüllerin ve planın yazdırılabilir spor kartı ya da kilit ekranı olarak." },
       offlineTraining: { title: "İnternetsiz antrenman, deload ve antrenman saatleri", text: "Antrenman haftanı telefona kaydet ve salonda çekim olmadan antrenman yap, her şey sonra aktarılır. Ayrıca daha hafif bir hafta iyi geleceğinde deload önerisi, kendi takviminde antrenman saatlerin ve ayda 2 seri jokeri." },
+      familyDevices: { title: "Aile bağlantısı ve cihaz kontrolü", text: "Antrenman ilerlemeni aile veya arkadaşlarınla sadece görüntüleme bağlantısıyla paylaş, istediğin zaman geri çek. Ayrıca oturum açık tüm cihazlar tek bakışta, uzaktan çıkış ve her yeni girişte e-posta." },
       wishes: { title: "İstek listesi", text: "Bir özellik mi eksik? Öner ve başkalarının fikirlerine oy ver. En çok isteneni önce geliştiriyoruz; neyin planlandığını ve neyin tamamlandığını görürsün." },
       deviceSwitch: { title: "QR kod ile cihaz değiştir", text: "Yeni telefon mu? QR kodu tara, eski cihazında onayla, giriş tamam. Ayrıca ayda bir tüm yenilikler e-postayla, tek tıkla abonelikten çık." },
       everyday: { title: "Günlük yaşam: uyku, stres ve hareket atıştırmalıkları", text: "Son 14 gecenden uyku koçu, strese karşı rehberli nefes egzersizleri, ofiste 2 dakikalık hareket hatırlatmaları, önce-sonra karşılaştırmalı kendi deneylerin ve daha yüksek kontrastlı büyük görünüm. Yapay zekâ yok." },
@@ -3262,6 +3269,8 @@ export const tr: Messages = {
     legalDraft: "Taslak – bu metin hukuki olarak incelenmedi ve yayınlanmadan önce yetkili bir kişi tarafından onaylanmalıdır.",
   },
   pageTitles: {
+    familyShare: "İlerlemeyi ailenle paylaş",
+    familyProgress: "Antrenman ilerlemesi",
     packagePrice: "Paket fiyat hesaplayıcı",
     closingReport: "Kapanış raporu",
     planChanges: "Plan değişiklikleri",

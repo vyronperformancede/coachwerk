@@ -42,6 +42,7 @@ import { enAdminGrowth } from "./admin-growth/en";
 import { enNutriTools } from "./nutri-tools/en";
 import { enNutriExtra } from "./nutri-extra/en";
 import { enSTraining } from "./s-training/en";
+import { enSAll } from "./s-all/en";
 import { enCoachExtra } from "./coach-extra/en";
 import { enCoachGrowth } from "./coach-growth/en";
 import { enAccountExtra } from "./account-extra/en";
@@ -91,6 +92,7 @@ export const en: Messages = {
   nutriTools: enNutriTools,
   nutriExtra: enNutriExtra,
   sTraining: enSTraining,
+  sAll: enSAll,
   coachExtra: enCoachExtra,
   coachGrowth: enCoachGrowth,
   accountExtra: enAccountExtra,
@@ -2465,6 +2467,10 @@ export const en: Messages = {
       outro: "Details in the system status: {link}",
     },
     newsletter: { subject: "New in {product} in {month}" },
+    device: {
+      subject: "New sign-in to {product}",
+      body: "Hi,\n\non {when} your {product} account was signed in on a new device: {device}.\n\nWas this you? Then all is well.\n\nWasn't it you? Sign the device out here and change your password:\n{link}",
+    },
     winback: {
       subject: "We miss you",
       body: "Hi {name},\n\na while ago you ended your subscription with {product}. We have built a lot since then, and it may fit you better now.\n\nSee what is new:\n{link}",
@@ -3225,6 +3231,7 @@ export const en: Messages = {
       together: { title: "Together: league & training partner", text: "Weekly league with nicknames, promotion up to Diamond and points for training, nutrition and habits. Plus training partners: you see each other's sets live and cheer each other on. And a quiz that shows you the right coach." },
       gymTools: { title: "Warm-up, machine memory & rewards", text: "Warm-up sets calculated from your working weight, seat height and grip saved per machine and gym, your own rewards with a progress bar and your plan as a gym card to print or as a lock screen." },
       offlineTraining: { title: "Offline training, deload & training times", text: "Save your training week to your phone and train at the gym without signal, everything is sent later. Plus a deload suggestion when a lighter week will do you good, your training times in your own calendar and 2 streak jokers per month." },
+      familyDevices: { title: "Family link & device overview", text: "Share your training progress with family or friends via a view-only link you can withdraw any time. Plus all signed-in devices at a glance, remote sign-out and an email for every new sign-in." },
       wishes: { title: "Wishlist", text: "Missing a feature? Suggest it and vote for other people's ideas. What most people want gets built first, and you can see what is planned and already done." },
       deviceSwitch: { title: "Switch devices with a QR code", text: "New phone? Scan a QR code, confirm on your old device, and you are signed in. Plus all updates by email once a month, unsubscribe with one click." },
       everyday: { title: "Everyday: sleep, stress & movement snacks", text: "Sleep coach from your last 14 nights, guided breathing against stress, reminders for 2-minute movement at the office, your own self-experiments with a before-after comparison and a large view with more contrast. No AI." },
@@ -3258,6 +3265,8 @@ export const en: Messages = {
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
   pageTitles: {
+    familyShare: "Share progress with family",
+    familyProgress: "Training progress",
     packagePrice: "Package price calculator",
     closingReport: "Closing report",
     planChanges: "Plan changes",

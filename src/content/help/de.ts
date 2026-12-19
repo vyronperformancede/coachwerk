@@ -532,6 +532,21 @@ export const helpDe: HelpTexts = {
         "Mit eingerichteter Zwei-Faktor-Anmeldung fragt das neue Gerät zusätzlich deinen Code ab.",
       ],
     },
+    "angemeldete-geraete": {
+      title: "Angemeldete Geräte und Hinweis-Mail",
+      summary: "Sieh, wo dein Konto angemeldet ist, melde fremde oder alte Geräte ab und bekomm eine E-Mail bei jeder neuen Anmeldung.",
+      steps: [
+        "Öffne „Einstellungen“ und scrolle zu „Angemeldete Geräte“. Oben steht „Dieses Gerät“, darunter alle anderen mit Browser, System und letzter Aktivität.",
+        "Kennst du ein Gerät nicht mehr (z. B. altes Handy, Laptop bei Freunden), tippe auf „Abmelden“ und bestätige.",
+        "Mit „Alle anderen Geräte abmelden“ bleibst du nur auf dem aktuellen Gerät angemeldet.",
+        "Meldet sich dein Konto auf einem neuen Gerät an, bekommst du eine E-Mail mit Zeitpunkt und Gerät. Der Link darin führt direkt hierher.",
+      ],
+      tips: [
+        "Abgemeldete Geräte sind spätestens nach 15 Minuten draußen.",
+        "Warst du es nicht? Gerät abmelden und sofort dein Passwort ändern, am besten auch die Zwei-Faktor-Anmeldung einschalten.",
+        "Gespeichert werden nur Browser, System und Zeitpunkt, keine IP-Adresse und kein Ort.",
+      ],
+    },
     "monats-newsletter-app": {
       title: "Monats-Newsletter mit allen Neuerungen",
       summary: "Einmal im Monat eine kurze E-Mail mit allem, was in der App neu ist. Abmelden mit einem Klick.",
@@ -895,6 +910,21 @@ export const helpDe: HelpTexts = {
       tips: [
         "Deine Fotos sind privat. Nur du siehst sie, und später dein Coach, wenn du ihm das erlaubst.",
         "Gleiches Licht und gleiche Haltung machen den Vergleich leichter.",
+      ],
+    },
+    "fortschritt-mit-familie": {
+      title: "Fortschritt mit Familie teilen",
+      summary: "Ein Link nur zum Ansehen für Partner, Eltern oder Freunde. Du wählst, was sie sehen, und kannst ihn jederzeit zurückziehen.",
+      steps: [
+        "Öffne „Fortschritt“ und tippe auf „Mit Familie teilen“.",
+        "Gib ein, für wen der Link ist (z. B. „Mama“), und auf Wunsch deinen Vornamen für die Seite.",
+        "Wähle, was man sehen darf: Trainings pro Woche, Wochenserie, Gewichtsveränderung oder Aktivitäten. Lege fest, wie lange der Link gilt.",
+        "Tippe auf „Link erstellen“ und schick ihn per WhatsApp, kopiere ihn oder zeig den QR-Code. Unten siehst du alle Links mit Aufrufen und kannst jeden zurückziehen.",
+      ],
+      tips: [
+        "Der Link wird nur einmal angezeigt. Verloren? Einfach einen neuen erstellen und den alten zurückziehen.",
+        "Gewicht erscheint nur als Veränderung, nie als absoluter Wert. Fotos, Maße, Ernährung und Nachrichten werden nie geteilt.",
+        "Dein Coach sieht diese Links nicht. Höchstens 5 aktive Links gleichzeitig.",
       ],
     },
     "fortschritt-teilen": {
@@ -1637,6 +1667,21 @@ export const helpDe: HelpTexts = {
         "Der Code gilt 3 Minuten und nur einmal.",
         "Bestätige nur Codes, die du selbst angezeigt hast. Fremde QR-Codes immer ablehnen.",
         "Deine Zwei-Faktor-Anmeldung bleibt aktiv: Das neue Gerät fragt zusätzlich den Code ab.",
+      ],
+    },
+    "angemeldete-geraete-coach": {
+      title: "Angemeldete Geräte und Hinweis-Mail",
+      summary: "Behalte im Blick, wo dein Coach-Konto angemeldet ist, und melde Geräte aus der Ferne ab.",
+      steps: [
+        "Öffne „Einstellungen“ → „Angemeldete Geräte“. Du siehst jedes Gerät mit Browser, System, Anmeldezeit und letzter Aktivität.",
+        "Fremdes oder altes Gerät: auf „Abmelden“ klicken und bestätigen. Nach einem verlorenen Handy hilft „Alle anderen Geräte abmelden“.",
+        "Bei jeder Anmeldung auf einem neuen Gerät bekommst du automatisch eine E-Mail mit Zeitpunkt und Gerät.",
+        "Deine Kunden und Selbst-Tracker haben dieselbe Liste in ihren Einstellungen.",
+      ],
+      tips: [
+        "Abgemeldete Geräte sind spätestens nach 15 Minuten draußen.",
+        "Unbekannte Anmeldung? Gerät abmelden, Passwort ändern und Zwei-Faktor-Anmeldung einschalten.",
+        "Es werden keine IP-Adressen und keine Orte gespeichert.",
       ],
     },
     "monats-newsletter": {

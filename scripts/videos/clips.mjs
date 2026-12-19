@@ -12,6 +12,7 @@ import { seedEverydayMore } from "../help/everyday-more-demo.mjs";
 import { seedTogether } from "../help/together-demo.mjs";
 import { seedGymTools } from "../help/gym-tools-demo.mjs";
 import { seedSTraining } from "../help/s-training-demo.mjs";
+import { seedDevices, seedFamilyDemoLink, seedFamilyLinks } from "../help/s-all-demo.mjs";
 import { prepareSelfWishes } from "../help/admin-growth-demo.mjs";
 import { seedNutriTools } from "../help/nutri-tools-demo.mjs";
 import { DUEL_CODES, seedNutriExtra } from "../help/nutri-extra-demo.mjs";
@@ -534,6 +535,18 @@ async function startNutriExtra(locale) {
 
 /** Offene Trainings der Kundin Lena löschen (nur lokal), damit die Startoptionen frisch beginnen. */
 /** Runde 4 Training: Deload-Vorschlag, Trainingszeiten und Joker-Gewohnheit bei Kundin Lena (nur lokal). */
+/** Runde 4 Alle: Familien-Links und zusätzliche Geräte der Selbst-Trackerin, fester Video-Link für die öffentliche Seite. */
+let familyPath = "/";
+async function prepareSAll(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = svc();
+  const jana = await selfClient(sb, cfg.self.email);
+  const userId = (await sb.from("clients").select("user_id").eq("id", jana.id).single()).data.user_id;
+  await seedFamilyLinks(sb, { org: jana.organization_id, clientId: jana.id, userId, locale });
+  familyPath = await seedFamilyDemoLink(sb, { org: jana.organization_id, clientId: jana.id, userId, locale });
+  await seedDevices(sb, { email: cfg.self.email, password: cfg.password });
+}
+
 async function prepareSTraining(locale) {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const lena = await selfClient(sb, "kundin1@demo.coachwerk.invalid");
@@ -1433,6 +1446,18 @@ export const CLIPS = [
     { eval: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, { wait: 2400 },
     { scrollTo: '[data-testid="client-habits"] > li:nth-child(2) [data-testid="habit-plan"]', ms: 1400 }, { wait: 500 },
     { tap: true, target: '[data-testid="client-habits"] > li:nth-child(2) [data-testid="habit-plan-open"]' }, { wait: 2800 },
+  ] },
+  { id: "self-familyDevices", feature: "familyDevices", as: "self", device: "mobile", start: "/kunde/fortschritt/familie", prepare: prepareSAll, steps: [
+    { wait: 1000 },
+    { type: { de: "Oma", en: "Grandma", tr: "Babaannem" }, target: '[data-testid="family-label"]' }, { wait: 300 },
+    { type: { de: "Jana", en: "Jana", tr: "Jana" }, target: '[data-testid="family-name"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="family-stat-weight"]' }, { wait: 500 },
+    { tap: true, target: '[data-testid="family-create"]' }, { wait: 2400 },
+    { scrollTo: '[data-testid="family-links"]', ms: 1400 }, { wait: 1600 },
+    { run: async (page) => { await page.goto(page.url().split("/kunde/")[0] + familyPath); } }, { wait: 1800 },
+    { scrollTo: 'main section:last-of-type', ms: 1400 }, { wait: 2000 },
+    { go: "/kunde/einstellungen" }, { wait: 700 },
+    { scrollTo: '#geraete', ms: 1600 }, { wait: 2800 },
   ] },
   { id: "self-offlineTraining", feature: "offlineTraining", as: "client", device: "mobile", start: "/kunde/training", prepare: prepareSTraining, steps: [
     { eval: () => Promise.all(["cw-workouts", "cw-offline-plan"].map((n) => new Promise((r) => { const q = indexedDB.deleteDatabase(n); q.onsuccess = q.onerror = q.onblocked = () => r(null); }))) },

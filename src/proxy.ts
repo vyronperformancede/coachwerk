@@ -1,6 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { allowedOnCustomDomain, BRAND_ORG_HEADER } from "@/lib/app-branding";
+import { parseUserAgent } from "@/lib/security/device-label";
+
+/** Merkt sich 15 Minuten, dass dieser Browser für seine Sitzung schon erfasst ist (Angemeldete Geräte). */
+const DEVICE_COOKIE = "cw_dev";
 
 const PROTECTED = ["/app", "/kunde", "/admin", "/onboarding", "/sicherheit"];
 
@@ -143,10 +147,33 @@ export async function proxy(request: NextRequest) {
     url.searchParams.set("next", path);
     return NextResponse.redirect(url);
   }
+  // Angemeldete Geräte: höchstens alle 15 Minuten je Browser erfassen. Wurde die Sitzung auf einem anderen Gerät
+  // abgemeldet, meldet sich auch dieser Browser ab (spätestens nach 15 Minuten).
+  const sid = typeof data?.claims?.session_id === "string" ? data.claims.session_id : null;
+  if (sid && request.method === "GET" && !path.startsWith("/api") && !path.startsWith("/auth")
+      && request.cookies.get(DEVICE_COOKIE)?.value !== sid) {
+    const d = parseUserAgent(request.headers.get("user-agent"));
+    const { data: alive, error } = await supabase.rpc("touch_device", { p_browser: d.browser, p_os: d.os, p_kind: d.kind });
+    if (!error && alive === false) {
+      await supabase.auth.signOut({ scope: "local" });
+      if (isProtected) {
+        const url = request.nextUrl.clone();
+        url.pathname = "/login";
+        url.search = "";
+        url.searchParams.set("next", path);
+        const redirect = NextResponse.redirect(url);
+        response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
+        redirect.cookies.delete(DEVICE_COOKIE);
+        return redirect;
+      }
+    } else if (!error) {
+      response.cookies.set(DEVICE_COOKIE, sid, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 15 * 60 });
+    }
+  }
   response.headers.set("Content-Security-Policy", csp);
   // Vorschau-/Vercel-Adressen nicht indexieren: Inhalte sollen nur unter der eigenen Domain in Google erscheinen
   if (!isPrimaryHost(request.headers.get("host")) || brandOrg) response.headers.set("X-Robots-Tag", "noindex, nofollow");
-  if (isProtected || path.startsWith("/api")) {
+  if (isProtected || path.startsWith("/api") || path.startsWith("/familie/")) {
     response.headers.set("Cache-Control", "private, no-store");
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }

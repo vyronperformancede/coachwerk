@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Angemeldete Geräte, Hinweis-Mail bei neuer Anmeldung und Fortschritt mit Familie teilen", items: [
+    "Angemeldete Geräte: In den Einstellungen siehst du, wo dein Konto angemeldet ist, und meldest einzelne oder alle anderen Geräte aus der Ferne ab.",
+    "Hinweis-Mail: Meldet sich dein Konto auf einem neuen Gerät an, bekommst du eine E-Mail mit Zeitpunkt und Gerät.",
+    "Fortschritt mit Familie teilen: ein Link nur zum Ansehen mit Trainings pro Woche, Wochenserie und auf Wunsch Gewichtsveränderung. Gültigkeit wählbar, jederzeit zurückziehbar.",
+  ] },
   { date: "2026-12-19", title: "Training ohne Netz, Deload-Vorschlag, Trainingszeiten im Kalender und Serien-Joker", items: [
     "Training ohne Netz: Trainingswoche aufs Handy laden und im Studio ohne Empfang trainieren. Alles wird übertragen, sobald du wieder online bist.",
     "Deload-Vorschlag: Die App erkennt aus Trainingswochen, Anstrengung, Volumen und Erholungsampel, wann dir eine leichtere Woche guttut, und startet sie mit einem Tipp.",
@@ -375,6 +380,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Signed-in devices, alert email on new sign-in and sharing progress with family", items: [
+    "Signed-in devices: settings show where your account is signed in, and you can sign out single devices or all others remotely.",
+    "Alert email: when your account signs in on a new device, you get an email with time and device.",
+    "Share progress with family: a view-only link with workouts per week, weekly streak and optionally weight change. Choose how long it is valid, withdraw it any time.",
+  ] },
   { date: "2026-12-19", title: "Offline training, deload suggestion, training times in your calendar and streak jokers", items: [
     "Train without signal: save your training week to your phone and train at the gym without reception. Everything is sent once you are back online.",
     "Deload suggestion: the app recognises from training weeks, effort, volume and the recovery light when a lighter week will do you good, and starts it with one tap.",
@@ -736,6 +746,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "Oturum açık cihazlar, yeni girişte uyarı e-postası ve ilerlemeyi ailenle paylaşma", items: [
+    "Oturum açık cihazlar: Ayarlarda hesabının nerede açık olduğunu görür, tek tek veya diğer tüm cihazlarda oturumu uzaktan kapatırsın.",
+    "Uyarı e-postası: Hesabına yeni bir cihazdan giriş yapıldığında zaman ve cihaz bilgisiyle e-posta alırsın.",
+    "İlerlemeni ailenle paylaş: haftalık antrenmanlar, haftalık seri ve istersen kilo değişimi içeren, sadece görüntüleme bağlantısı. Geçerlilik süresi seçilebilir, istediğin zaman geri çekilebilir.",
+  ] },
   { date: "2026-12-19", title: "İnternetsiz antrenman, deload önerisi, takvimde antrenman saatleri ve seri jokerleri", items: [
     "İnternetsiz antrenman: antrenman haftanı telefona kaydet ve salonda çekim olmadan antrenman yap. Tekrar çevrimiçi olunca her şey aktarılır.",
     "Deload önerisi: uygulama antrenman haftalarından, zorlanmadan, hacimden ve toparlanma ışığından daha hafif bir haftanın ne zaman iyi geleceğini anlar ve tek dokunuşla başlatır.",

@@ -7,6 +7,7 @@ import { Alert } from "@/components/ui/feedback";
 import { MfaPanel } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { DevicesPanel } from "@/components/security/devices-panel";
 import { loadHostBranding } from "@/server/app-branding";
 import { createClient } from "@/lib/supabase/server";
 
@@ -33,6 +34,11 @@ export default async function SecurityPage({ searchParams }: PageProps<"/sicherh
           <NotInDemo><PasskeyPanel /></NotInDemo>
         </div>
       )}
+      <div id="geraete" className="rounded-[var(--radius-card)] border border-line bg-surface p-6 sm:p-8">
+        <h2 className="mb-2 text-xl font-semibold">{t("sAll.devices.title")}</h2>
+        <p className="mb-4 text-sm text-fg-2">{t("sAll.devices.text")}</p>
+        <DevicesPanel />
+      </div>
       <p className="text-sm">
         <Link href={sp.mfa === "admin" ? "/admin" : hasOrg ? "/app" : "/onboarding"} className="text-gold underline">
           {t("common.next")}
