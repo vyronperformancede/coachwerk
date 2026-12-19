@@ -21,9 +21,13 @@ import { messagesFor } from "@/i18n/dictionaries";
 import { createTranslator } from "@/i18n/translate";
 import { createRetentionTaskAction } from "./actions";
 import { pageMetadata } from "@/lib/page-meta";
+import { loadFeedbackOverview } from "@/server/coach-feedback";
+import { saveFeedbackSettingsAction } from "@/server/coach-s3-actions";
+import { ActionForm } from "@/components/ui/action-form";
+import { Checkbox, Field as FormField } from "@/components/ui/form";
 
 export const generateMetadata = () => pageMetadata("retention");
-const TABS = ["radar", "overview", "surveys"] as const;
+const TABS = ["radar", "pulse", "overview", "surveys"] as const;
 type Tab = (typeof TABS)[number];
 const INACTIVE_DAYS = [7, 14, 30] as const;
 
@@ -95,6 +99,98 @@ export default async function RetentionPage({ searchParams }: PageProps<"/app/ku
           <summary className="cursor-pointer text-fg-2">{t("churnRadar.howTitle")}</summary>
           <p className="mt-2">{t("churnRadar.how")} {t("churnRadar.scoreHint", { medium: CHURN_THRESHOLDS.medium, high: CHURN_THRESHOLDS.high })}</p>
         </details>
+      </>
+    );
+  }
+
+  if (tab === "pulse") {
+    const { settings, stats, recent, log } = await loadFeedbackOverview(membership.organizationId);
+    const pct = (n: number) => (stats.answers ? Math.round((n / stats.answers) * 100) : 0);
+    return (
+      <>
+        {header}{nav}
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card data-testid="feedback-settings">
+            <CardHeader title={t("coachS3.feedback.reviewTitle")} description={t("coachS3.feedback.reviewLead")} />
+            <CardBody>
+              <ActionForm action={saveFeedbackSettingsAction} submitLabel={t("coachS3.feedback.save")}>
+                <Checkbox name="review_enabled" defaultChecked={settings.review_enabled} label={<span className="font-medium text-fg">{t("coachS3.feedback.reviewEnabled")}</span>} />
+                <div className="grid gap-x-4 pl-7 sm:grid-cols-2">
+                  {(["goal", "workouts_50", "weeks_12", "weeks_26"] as const).map((m) => (
+                    <Checkbox key={m} name="review_milestones" value={m} defaultChecked={settings.review_milestones.includes(m)} label={t(`coachS3.feedback.milestones.${m}`)} />
+                  ))}
+                </div>
+                <div className="border-t border-line pt-3">
+                  <h3 className="text-sm font-semibold">{t("coachS3.feedback.pulseTitle")}</h3>
+                  <p className="mt-1 text-sm text-fg-2">{t("coachS3.feedback.pulseLead")}</p>
+                </div>
+                <Checkbox name="pulse_enabled" defaultChecked={settings.pulse_enabled} label={<span className="font-medium text-fg">{t("coachS3.feedback.pulseEnabled")}</span>} />
+                <div className="max-w-48 pl-7">
+                  <FormField label={t("coachS3.feedback.pulseWeeks")}>{(p) => <Input {...p} name="pulse_weeks" type="number" min={4} max={26} defaultValue={settings.pulse_weeks} />}</FormField>
+                </div>
+              </ActionForm>
+              <p className="mt-4 border-t border-line pt-3 text-xs text-fg-3">{t("coachS3.feedback.awayHint")} <Link href="/app/nachrichten/einstellungen" className="text-gold hover:underline">{t("coachS3.feedback.awayLink")}</Link></p>
+            </CardBody>
+          </Card>
+          <div className="space-y-4">
+            <Card data-testid="pulse-stats">
+              <CardHeader title={t("coachS3.feedback.stats")} />
+              <CardBody className="space-y-4">
+                <div className="grid grid-cols-3 gap-3 text-center">
+                  <div><p className="text-2xl font-semibold tabular-nums text-gold">{stats.avg === null ? "–" : formatNumber(stats.avg, locale, 1)}</p><p className="text-xs text-fg-3">{t("coachS3.feedback.avg")}</p></div>
+                  <div><p className="text-2xl font-semibold tabular-nums">{stats.answers}</p><p className="text-xs text-fg-3">{t("coachS3.feedback.answers")}</p></div>
+                  <div><p className="text-2xl font-semibold tabular-nums">{stats.asked ? Math.round((stats.answers / stats.asked) * 100) : 0} %</p><p className="text-xs text-fg-3">{t("coachS3.feedback.rate")}</p></div>
+                </div>
+                {stats.answers > 0 && (
+                  <div className="space-y-1.5 text-sm">
+                    {([["promoters", "bg-success"], ["passives", "bg-gold"], ["detractors", "bg-danger"]] as const).map(([k, cls]) => (
+                      <div key={k} className="grid grid-cols-[9.5rem_1fr_2.5rem] items-center gap-2">
+                        <span className="truncate text-fg-2">{t(`coachS3.feedback.${k}`)}</span>
+                        <span className="h-2.5 overflow-hidden rounded-full bg-surface-2"><span className={cn("block h-full rounded-full", cls)} style={{ width: `${pct(stats[k])}%` }} /></span>
+                        <span className="text-right tabular-nums">{pct(stats[k])} %</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardBody>
+            </Card>
+            <Card data-testid="pulse-recent">
+              <CardHeader title={t("coachS3.feedback.recent")} />
+              {!recent.length ? <CardBody><p className="text-sm text-fg-2">{t("coachS3.feedback.noAnswers")}</p></CardBody> : (
+                <ul className="divide-y divide-line">
+                  {recent.map((r) => (
+                    <li key={r.id} className="flex items-start gap-3 px-5 py-3 text-sm">
+                      <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-full font-semibold tabular-nums", r.score >= 9 ? "bg-success/15 text-success" : r.score >= 7 ? "bg-gold/15 text-gold" : "bg-danger/15 text-danger")}>{r.score}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-2">
+                          <Link href={`/app/kunden/${r.clientId}`} className="font-medium hover:text-gold">{r.name}</Link>
+                          <span className="text-xs text-fg-3">{formatDate(r.at, locale)}</span>
+                          {r.score <= 6 && <Badge tone="danger">{t("coachS3.feedback.low")}</Badge>}
+                        </span>
+                        {r.comment && <span className="mt-0.5 block break-words text-fg-2">„{r.comment}“</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+            <Card data-testid="review-log">
+              <CardHeader title={t("coachS3.feedback.log")} />
+              {!log.length ? <CardBody><p className="text-sm text-fg-2">{t("coachS3.feedback.logEmpty")}</p></CardBody> : (
+                <ul className="divide-y divide-line">
+                  {log.map((l) => (
+                    <li key={`${l.clientId}-${l.milestone}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-2.5 text-sm">
+                      <Link href={`/app/kunden/${l.clientId}`} className="font-medium hover:text-gold">{l.name}</Link>
+                      <span className="text-fg-2">{t(`coachS3.feedback.milestones.${l.milestone}` as MessageKey)}</span>
+                      <Badge tone={l.result === "requested" ? "gold" : "neutral"}>{t(`coachS3.feedback.results.${l.result}` as MessageKey)}</Badge>
+                      <span className="ml-auto text-xs text-fg-3">{formatDate(l.at, locale)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          </div>
+        </div>
       </>
     );
   }

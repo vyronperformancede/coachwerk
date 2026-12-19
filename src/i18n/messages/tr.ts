@@ -42,6 +42,7 @@ import { trAdminGrowth } from "./admin-growth/tr";
 import { trNutriTools } from "./nutri-tools/tr";
 import { trNutriExtra } from "./nutri-extra/tr";
 import { trSTraining } from "./s-training/tr";
+import { trCoachS3 } from "./coach-s3/tr";
 import { trCoachExtra } from "./coach-extra/tr";
 import { trCoachGrowth } from "./coach-growth/tr";
 import { trAccountExtra } from "./account-extra/tr";
@@ -95,6 +96,7 @@ export const tr: Messages = {
   nutriTools: trNutriTools,
   nutriExtra: trNutriExtra,
   sTraining: trSTraining,
+  coachS3: trCoachS3,
   coachExtra: trCoachExtra,
   coachGrowth: trCoachGrowth,
   accountExtra: trAccountExtra,
@@ -2263,6 +2265,7 @@ export const tr: Messages = {
     open: "Bildirimleri aç",
     types: {
       testimonials: { requested: "Koçun senden kısa bir başarı hikâyesi istiyor." },
+      pulse: { asked: "Kısa bir soru: Koçluğundan ne kadar memnunsun?", low: "Bir danışan memnuniyet nabzında düşük puan verdi." },
       social_post: { requested: "Koçun, sosyal medya için bir başarı gönderisini onaylamanı istiyor.", granted: "Bir danışan sosyal medya için bir başarı gönderisini onayladı.", withdrawn: "Bir danışan başarı gönderileri için onayını geri çekti. Lütfen yayınlanmış gönderileri sil." },
       move_snack: { due: "Bir hareket molası zamanı: 2 dakika, sonra devam." },
       questions: { new: "Danışanın yeni bir soru sordu." },
@@ -3195,6 +3198,7 @@ export const tr: Messages = {
       coachDay: { title: "Bugünün listesi ve soru kutusu", text: "Tahmini süreyle bugün için her şey, gündem olarak danışan soruları, danışan hafızası ve yanıt süresi ışığı." },
       coachPlans: { title: "Plan uyarıları ve kapanış raporu", text: "Şikayet uyarıları, gerekçeli plan değişiklikleri, koruma planı, paket fiyat hesaplayıcı ve takvim aboneliği." },
       coachSpeed: { title: "Hızlı mod, danışan karşılaştırma ve ipucu kartları", text: "Check-in'leri hazır metinlerle klavyeden art arda tamamla, en fazla 4 danışanı yan yana karşılaştır ve fitness ipuçlarını kendi markanla Instagram görseline dönüştür." },
+      coachFeedback: { title: "Toplu plan değişikliği, memnuniyet nabzı ve değerlendirme isteği", text: "Birçok danışanı tek tıkla yeni bir plana geçir. Her 8 haftada bir kısa memnuniyet sorusu ve düşük puanda bildirim, danışan bir kilometre taşına ulaştığında otomatik olarak başarı hikâyesi iste." },
       siteGrowth: { title: "Bekleme listesi ve tavsiye", text: "Web sitende bekleme listesi, danışan tavsiyesi ve onaylı başarı galerisi." },
       forecast: { title: "Hedef tahmini", text: "„Böyle devam edersen hedefine 14 Mart'ta ulaşırsın“: danışanlarının ölçümlerinden grafik, planda durumu ve haftalık tempo için ya şöyle olsaydı kaydırıcısıyla tahmin." },
       socialPost: { title: "Instagram için başarı hikâyeleri", text: "Danışanının onayıyla önce/sonra fotoğrafları, kilo eğrisi ve kişisel rekorlar kendi markanla hazır bir gönderi, hikâye veya reel olur. Neyin gösterileceğine danışan karar verir." },
@@ -3297,6 +3301,7 @@ export const tr: Messages = {
     gymCard: "Spor kartı",
     offlineTraining: "İnternetsiz antrenman",
     trainingTimes: "Antrenman saatleri",
+    bulkPlanChange: "Toplu plan değişikliği",
     machineMemory: "Alet hafızası",
     rewards: "Kendi ödüllerin",
     insights: "İçgörüler",

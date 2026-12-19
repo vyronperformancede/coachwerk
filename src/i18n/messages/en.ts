@@ -42,6 +42,7 @@ import { enAdminGrowth } from "./admin-growth/en";
 import { enNutriTools } from "./nutri-tools/en";
 import { enNutriExtra } from "./nutri-extra/en";
 import { enSTraining } from "./s-training/en";
+import { enCoachS3 } from "./coach-s3/en";
 import { enCoachExtra } from "./coach-extra/en";
 import { enCoachGrowth } from "./coach-growth/en";
 import { enAccountExtra } from "./account-extra/en";
@@ -91,6 +92,7 @@ export const en: Messages = {
   nutriTools: enNutriTools,
   nutriExtra: enNutriExtra,
   sTraining: enSTraining,
+  coachS3: enCoachS3,
   coachExtra: enCoachExtra,
   coachGrowth: enCoachGrowth,
   accountExtra: enAccountExtra,
@@ -2259,6 +2261,7 @@ export const en: Messages = {
     open: "Open notifications",
     types: {
       testimonials: { requested: "Your coach asks you for a short success story." },
+      pulse: { asked: "Quick question: how satisfied are you with your coaching?", low: "A client gave a low rating in the satisfaction pulse." },
       social_post: { requested: "Your coach is asking you to approve a success post for social media.", granted: "A client has approved a success post for social media.", withdrawn: "A client has withdrawn consent for success posts. Please delete posts already published." },
       move_snack: { due: "Time for a movement snack: 2 minutes, then carry on." },
       questions: { new: "Your client asked a new question." },
@@ -3191,6 +3194,7 @@ export const en: Messages = {
       coachDay: { title: "Today list and question box", text: "Everything for today with estimated time, client questions as an agenda, client memory and reply time light." },
       coachPlans: { title: "Plan warnings and closing report", text: "Warnings for complaints, plan changes with a reason, maintenance plan, package price calculator and calendar subscription." },
       coachSpeed: { title: "Quick mode, client comparison and tip cards", text: "Work through check-ins one by one by keyboard with snippets, compare up to 4 clients side by side and turn fitness tips into Instagram images in your branding." },
+      coachFeedback: { title: "Bulk plan change, satisfaction pulse & review request", text: "Move many clients to a new plan with one click. A short satisfaction question every 8 weeks with an alert on low ratings, and automatically ask for a success story when a client reaches a milestone." },
       siteGrowth: { title: "Waitlist and referrals", text: "A waitlist on your website, clients refer clients and an approved success gallery." },
       forecast: { title: "Goal forecast", text: "“If you keep this up, you will reach your goal on 14 March”: a forecast from your clients' measurements with a chart, on-track status and a what-if slider for the weekly pace." },
       socialPost: { title: "Success stories for Instagram", text: "With your client's consent, before/after photos, weight curve and personal records become a ready-made post, story or reel in your branding. The client decides what is shown." },
@@ -3293,6 +3297,7 @@ export const en: Messages = {
     gymCard: "Gym card",
     offlineTraining: "Train without signal",
     trainingTimes: "Training times",
+    bulkPlanChange: "Bulk plan change",
     machineMemory: "Machine memory",
     rewards: "Own rewards",
     insights: "Insights",
