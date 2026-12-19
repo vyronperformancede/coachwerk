@@ -577,7 +577,7 @@ export const en: Messages = {
     freeWorkout: "Free workout", finish: "Finish workout",
     startClock: "Start",
     clockHint: "The workout clock starts when you tap “Start” or tick off your first set.",
-    finishConfirm: "Finish workout? Unchecked sets will not count.", pause: "Pause", resume: "Resume", abandon: "Discard",
+    finishConfirm: "Finish workout? Unchecked sets will not count.", pause: "Pause", resume: "Resume", pausedHint: "Workout paused, the clock is stopped.", abandon: "Discard",
     abandonConfirm: "Discard this workout?", skip: "Skip exercise", skipped: "Skipped", addSet: "Add set",
     removeSet: "Remove set", removeExercise: "Remove exercise", removeExerciseConfirm: "Remove “{name}” and all its sets from the workout?", removeExerciseYes: "Remove", exerciseInfo: "Exercise info", exerciseInfoLoading: "Loading …", exerciseInfoEmpty: "There is no description for this exercise yet.", exerciseInfoError: "The description can’t be loaded right now. Check your connection and try again.", openLocal: "You have a workout in progress: {title}", replace: "Replace exercise", addExercise: "Add exercise", set: "Set", warmup: "W",
     weight: "kg", reps: "Reps", rpe: "RPE", rir: "RIR", time: "Sec", distance: "m", done: "Done", target: "Target",
