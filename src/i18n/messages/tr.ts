@@ -581,7 +581,7 @@ export const tr: Messages = {
     freeWorkout: "Serbest antrenman", finish: "Antrenmanı bitir",
     startClock: "Başlat",
     clockHint: "Antrenman süresi, “Başlat”a dokunduğunda veya ilk setini işaretlediğinde başlar.",
-    finishConfirm: "Antrenman bitirilsin mi? İşaretlenmemiş setler sayılmaz.", pause: "Duraklat", resume: "Devam et", abandon: "Antrenmanı sil",
+    finishConfirm: "Antrenman bitirilsin mi? İşaretlenmemiş setler sayılmaz.", pause: "Duraklat", resume: "Devam et", pausedHint: "Antrenman duraklatıldı, süre durdu.", abandon: "Antrenmanı sil",
     abandonConfirm: "Bu antrenmandan vazgeçilsin mi?", skip: "Egzersizi atla", skipped: "Atlandı", skippedHint: "Atlandı – bu egzersiz sayılmaz.", skippedHintDone: "Atlandı – işaretlenmiş setler ({count}) kayıtlı kalır, açık setler sayılmaz.", skipUndo: "Geri al", skipUndoLabel: "Atlamayı geri al", addSet: "Set ekle",
     removeSet: "Seti kaldır", removeExercise: "Egzersizi kaldır", removeExerciseConfirm: "“{name}” tüm setleriyle antrenmandan kaldırılsın mı?", removeExerciseYes: "Kaldır", exerciseInfo: "Egzersiz bilgisi", exerciseInfoLoading: "Yükleniyor …", exerciseInfoEmpty: "Bu egzersiz için henüz bir açıklama yok.", exerciseInfoError: "Açıklama şu anda yüklenemiyor. Bağlantını kontrol et ve tekrar dene.", openLocal: "Devam eden bir antrenmanın var: {title}", replace: "Egzersizi değiştir", addExercise: "Egzersiz ekle", set: "Set", warmup: "I",
     weight: "kg", reps: "Tekrar", rpe: "RPE", rir: "RIR", time: "Sn", distance: "m", done: "Tamam", target: "Hedef",

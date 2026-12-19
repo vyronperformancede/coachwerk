@@ -38,6 +38,9 @@ import { syncSession } from "../sync";
 import { GHOST_WEEKS, ghostScore, type GhostWeeks } from "@/lib/workout/modes";
 import { adjustWeight, dayForm } from "@/lib/compass/training";
 
+/** Gespeicherter Titel „Freies Training“ in einer der UI-Sprachen: in der aktuellen Sprache anzeigen. */
+const FREE_WORKOUT_TITLES = new Set(["Freies Training", "Free workout", "Serbest antrenman"]);
+
 const GHOST_KEY = "cw-ghost-weeks";
 
 export type PreviousPerformance = Record<string, { session: string; sets: { set_index: number; weight_kg: number | null; reps: number | null; duration_seconds: number | null; distance_m: number | null }[] }>;
@@ -389,7 +392,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
       <div className="sticky top-0 z-20 -mx-4 mb-4 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur lg:top-0">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className="min-w-0 flex-1 basis-40">
-            <h1 className="truncate text-lg font-semibold">{state.title}</h1>
+            <h1 className="truncate text-lg font-semibold">{FREE_WORKOUT_TITLES.has(state.title ?? "") ? t("workout.freeWorkout") : state.title}</h1>
             <p className="text-sm tabular-nums text-fg-3" aria-live="off">
               {formatDuration(duration)} · {stats.sets} {t("workout.totalSets")} · {stats.volume} kg
             </p>
@@ -421,7 +424,7 @@ export function WorkoutTracker({ sessionId, serverState, template, previous, rec
       {state.status !== "completed" && (Object.keys(ghosts).length > 0) && (
         <GhostBar weeks={ghostWeeks} onPick={pickGhost} exercises={state.exercises} ghost={ghostWeeks ? (ghosts[ghostWeeks] ?? {}) : null} />
       )}
-      {paused && <Alert tone="info" className="mb-4">{t("workout.pause")} – <button type="button" className="underline" onClick={() => mutate((s) => ({ ...s, status: "in_progress", paused_seconds: s.paused_seconds + Math.floor((Date.now() - Date.parse(s.paused_at ?? new Date().toISOString())) / 1000), paused_at: null }), { immediate: true })}>{t("workout.resume")}</button></Alert>}
+      {paused && <Alert tone="info" className="mb-4">{t("workout.pausedHint")} <button type="button" className="underline" onClick={() => mutate((s) => ({ ...s, status: "in_progress", paused_seconds: s.paused_seconds + Math.floor((Date.now() - Date.parse(s.paused_at ?? new Date().toISOString())) / 1000), paused_at: null }), { immediate: true })}>{t("workout.resume")}</button></Alert>}
 
       {confirm && (
         <Card className="mb-4 space-y-3 border-gold/50 p-4" role="alertdialog" aria-labelledby="confirm-title">
