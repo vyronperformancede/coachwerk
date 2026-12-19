@@ -23,6 +23,7 @@ import { voiceCheckinOffer } from "@/server/voice-checkin";
 import { MfaPanel, PrivacyPanel, ProfileForm } from "@/app/app/einstellungen/forms";
 import { pageMetadata } from "@/lib/page-meta";
 import { PasskeyPanel } from "@/components/auth/passkey";
+import { DevicesPanel } from "@/components/security/devices-panel";
 import { AppLockSettings } from "@/components/security/app-lock-settings";
 import { loadHostBranding } from "@/server/app-branding";
 import { AvatarEditor } from "@/components/clients/avatar-editor";
@@ -112,6 +113,7 @@ export default async function ClientSettingsPage() {
       <Card><CardHeader title={t("auth.mfa.title")} /><CardBody><NotInDemo><MfaPanel /></NotInDemo></CardBody></Card>
       {passkeyEnabled && <Card id="app-sperre"><CardHeader title={t("everyday.lock.title")} /><CardBody><AppLockSettings userId={user.id} /></CardBody></Card>}
       {passkeyEnabled && <Card id="passkeys"><CardHeader title={t("auth.passkey.title")} /><CardBody><NotInDemo><PasskeyPanel /></NotInDemo></CardBody></Card>}
+      <Card id="geraete"><CardHeader title={t("sAll.devices.title")} description={t("sAll.devices.text")} /><CardBody><DevicesPanel /></CardBody></Card>
       <Card><CardHeader title={t("settings.privacy")} /><CardBody><PrivacyPanel /></CardBody></Card>
       {profile && <Card><CardHeader title={t("settings.consents.title")} description={t("settings.consents.description")} /><CardBody><ConsentList userId={profile.id} /></CardBody></Card>}
     </div>

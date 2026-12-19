@@ -12,6 +12,7 @@ import { deTrainingTools } from "./training-tools/de";
 import { deCircuit } from "./circuit/de";
 import { deCycleSync } from "./cycle-sync/de";
 import { deRecovery } from "./recovery/de";
+import { deNativeApp } from "./native-app/de";
 import { deShopping } from "./shopping/de";
 import { deMenuScan } from "./menu-scan/de";
 import { deFridge } from "./fridge/de";
@@ -44,6 +45,8 @@ import { deNutriTools } from "./nutri-tools/de";
 import { deNutriExtra } from "./nutri-extra/de";
 import { deSTraining } from "./s-training/de";
 import { deSNutrition } from "./s-nutrition/de";
+import { deSAll } from "./s-all/de";
+import { deCoachS3 } from "./coach-s3/de";
 import { deCoachExtra } from "./coach-extra/de";
 import { deCoachGrowth } from "./coach-growth/de";
 import { deAccountExtra } from "./account-extra/de";
@@ -59,6 +62,7 @@ export const de = {
   circuit: deCircuit,
   cycleSync: deCycleSync,
   recovery: deRecovery,
+  nativeApp: deNativeApp,
   shopping: deShopping,
   menuScan: deMenuScan,
   fridge: deFridge,
@@ -93,6 +97,8 @@ export const de = {
   nutriExtra: deNutriExtra,
   sTraining: deSTraining,
   sNutrition: deSNutrition,
+  sAll: deSAll,
+  coachS3: deCoachS3,
   coachExtra: deCoachExtra,
   coachGrowth: deCoachGrowth,
   accountExtra: deAccountExtra,
@@ -2713,6 +2719,7 @@ export const de = {
     open: "Benachrichtigungen öffnen",
     types: {
       testimonials: { requested: "Dein Coach bittet dich um eine kurze Erfolgsgeschichte." },
+      pulse: { asked: "Kurze Frage: Wie zufrieden bist du mit deinem Coaching?", low: "Ein Kunde hat im Zufriedenheits-Puls eine niedrige Bewertung gegeben." },
       social_post: { requested: "Dein Coach bittet dich, einen Erfolgspost für Social Media freizugeben.", granted: "Ein Kunde hat einen Erfolgspost für Social Media freigegeben.", withdrawn: "Ein Kunde hat die Freigabe für Erfolgsposts widerrufen. Bitte lösche bereits veröffentlichte Beiträge." },
       move_snack: { due: "Zeit für einen Bewegungs-Snack: 2 Minuten, dann geht es weiter." },
       questions: { new: "Dein Kunde hat eine neue Frage gestellt." },
@@ -2919,6 +2926,10 @@ export const de = {
       outro: "Details im Systemstatus: {link}",
     },
     newsletter: { subject: "Neu bei {product} im {month}" },
+    device: {
+      subject: "Neue Anmeldung bei {product}",
+      body: "Hallo,\n\nam {when} wurde dein {product}-Konto auf einem neuen Gerät angemeldet: {device}.\n\nWarst du das? Dann ist alles in Ordnung.\n\nWarst du es nicht? Melde das Gerät hier ab und ändere dein Passwort:\n{link}",
+    },
     winback: {
       subject: "Wir vermissen dich",
       body: "Hallo {name},\n\nvor einiger Zeit hast du dein Abo bei {product} beendet. Seitdem haben wir viel Neues gebaut, und vielleicht passt es jetzt besser zu dir.\n\nSchau dir an, was dazugekommen ist:\n{link}",
@@ -3204,6 +3215,7 @@ export const de = {
     maintenanceAdmin: "Wartungsmodus ist aktiv – nur Plattform-Admins sehen die App.",
   },
   push: {
+    nativeDenied: "Mitteilungen sind für A-I-1 ausgeschaltet. Du kannst sie in den iPhone-Einstellungen unter Mitteilungen › A-I-1 erlauben.",
     title: "Push-Benachrichtigungen auf diesem Gerät",
     intro: "Push-Nachrichten zeigen nur einen allgemeinen Hinweis (z. B. „Du hast eine neue Nachricht.“) – keine Inhalte.",
     enable: "Auf diesem Gerät aktivieren", disable: "Auf diesem Gerät deaktivieren", enabled: "Push ist auf diesem Gerät aktiv.",
@@ -3645,6 +3657,7 @@ export const de = {
       coachDay: { title: "Heute-Liste und Fragen-Kiste", text: "Alles für heute mit geschätzter Zeit, Fragen deiner Kunden als Agenda, Klienten-Gedächtnis und Antwortzeit-Ampel." },
       coachPlans: { title: "Plan-Warnungen und Abschluss-Bericht", text: "Warnungen bei Beschwerden, Plan-Änderungen mit Begründung, Erhaltungsplan, Paketpreis-Rechner und Kalender-Abo." },
       coachSpeed: { title: "Schnellmodus, Kunden-Vergleich und Tipp-Karten", text: "Check-ins nacheinander per Tastatur mit Textbausteinen abarbeiten, bis zu 4 Kunden nebeneinander vergleichen und Fitness-Tipps als Instagram-Bild in deinem Branding erstellen." },
+      coachFeedback: { title: "Sammel-Planwechsel, Zufriedenheits-Puls & Bewertungs-Anfrage", text: "Viele Kunden mit einem Klick auf einen neuen Plan umstellen. Alle 8 Wochen eine kurze Zufriedenheits-Frage mit Hinweis bei schlechter Bewertung, und automatisch um eine Erfolgsgeschichte bitten, wenn ein Kunde einen Meilenstein erreicht." },
       siteGrowth: { title: "Warteliste und Empfehlungen", text: "Warteliste auf deiner Website, Kunden werben Kunden und eine Erfolgs-Galerie mit Freigabe." },
       forecast: { title: "Ziel-Prognose", text: "„Wenn du so weitermachst, erreichst du dein Ziel am 14. März“: Prognose aus den Messwerten deiner Kunden mit Kurve, Im-Plan-Ampel und Was-wäre-wenn-Regler fürs Wochentempo." },
       socialPost: { title: "Erfolgsgeschichten für Instagram", text: "Mit Einwilligung deines Kunden entsteht aus Vorher/Nachher, Gewichtsverlauf und Bestwerten ein fertiger Beitrag, eine Story oder ein Reel in deinem Branding. Der Kunde bestimmt, was gezeigt wird." },
@@ -3679,6 +3692,7 @@ export const de = {
       together: { title: "Gemeinsam: Liga & Trainingspartner", text: "Wöchentliche Liga mit Spitznamen, Aufstieg bis Diamant und Punkten für Training, Ernährung und Gewohnheiten. Dazu Trainingspartner: Ihr seht die Sätze des anderen live und feuert euch an. Und ein Quiz, das dir den passenden Coach zeigt." },
       gymTools: { title: "Aufwärmen, Geräte-Gedächtnis & Belohnungen", text: "Aufwärmsätze automatisch aus deinem Arbeitsgewicht, Sitzhöhe und Griff je Gerät und Studio gemerkt, eigene Belohnungen mit Fortschrittsbalken und dein Plan als Gym-Karte zum Drucken oder als Sperrbildschirm." },
       offlineTraining: { title: "Training ohne Netz, Deload & Trainingszeiten", text: "Trainingswoche aufs Handy laden und im Studio ohne Empfang trainieren, alles wird später übertragen. Dazu der Deload-Vorschlag, wenn dir eine leichtere Woche guttut, deine Trainingszeiten im eigenen Kalender und 2 Serien-Joker pro Monat." },
+      familyDevices: { title: "Familien-Link & Geräte im Blick", text: "Teile deinen Trainingsfortschritt per Link mit Familie oder Freunden, nur zum Ansehen und jederzeit widerrufbar. Dazu alle angemeldeten Geräte auf einen Blick, Abmelden aus der Ferne und eine E-Mail bei jeder neuen Anmeldung." },
       wishes: { title: "Wunschliste", text: "Dir fehlt eine Funktion? Schlag sie vor und stimme für Ideen anderer. Was die meisten wollen, bauen wir zuerst, und du siehst, was geplant und schon umgesetzt ist." },
       deviceSwitch: { title: "Gerät wechseln per QR-Code", text: "Neues Handy? QR-Code scannen, auf dem alten Gerät bestätigen, fertig angemeldet. Dazu einmal im Monat alle Neuerungen per E-Mail, abbestellbar mit einem Klick." },
       everyday: { title: "Alltag: Schlaf, Stress & Bewegungs-Snacks", text: "Schlaf-Coach aus deinen letzten 14 Nächten, geführte Atemübungen gegen Stress, Erinnerungen an 2-Minuten-Bewegung im Büro, eigene Selbstversuche mit Vorher-Nachher-Vergleich und eine große Ansicht mit mehr Kontrast. Ohne KI." },
@@ -3716,6 +3730,8 @@ export const de = {
     legalDraft: "Entwurf – dieser Text ist noch nicht rechtlich geprüft und muss vor Veröffentlichung von einer fachkundigen Person freigegeben werden.",
   },
   pageTitles: {
+    familyShare: "Fortschritt mit Familie teilen",
+    familyProgress: "Trainingsfortschritt",
     packagePrice: "Paketpreis-Rechner",
     closingReport: "Abschluss-Bericht",
     planChanges: "Plan-Änderungen",
@@ -3755,6 +3771,7 @@ export const de = {
     recipeLink: "Rezept per Link",
     proteinPrice: "Protein-Preis",
     trainingNutrition: "Essen rund ums Training",
+    bulkPlanChange: "Sammel-Planwechsel",
     machineMemory: "Geräte-Gedächtnis",
     rewards: "Eigene Belohnungen",
     insights: "Einblicke",

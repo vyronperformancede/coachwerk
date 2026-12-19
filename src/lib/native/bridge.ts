@@ -17,13 +17,21 @@ function cap(): CapacitorGlobal | null {
 
 /** Läuft die Seite in der nativen iOS-App? */
 export function isNativeIos(): boolean {
-  const c = cap();
-  return !!c?.isNativePlatform?.() && c.getPlatform?.() === "ios";
+  try {
+    const c = cap();
+    return !!c?.isNativePlatform?.() && c.getPlatform?.() === "ios";
+  } catch {
+    return false;
+  }
 }
 
 /** Natives Plugin oder `null`, wenn nicht in der App bzw. Plugin fehlt (ältere App-Version). */
 export function nativePlugin<T>(name: string): T | null {
-  const c = cap();
-  if (!c?.isNativePlatform?.() || (c.isPluginAvailable && !c.isPluginAvailable(name))) return null;
-  return (c.Plugins?.[name] as T | undefined) ?? null;
+  try {
+    const c = cap();
+    if (!c?.isNativePlatform?.() || (c.isPluginAvailable && !c.isPluginAvailable(name))) return null;
+    return (c.Plugins?.[name] as T | undefined) ?? null;
+  } catch {
+    return null;
+  }
 }

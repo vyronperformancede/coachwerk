@@ -589,6 +589,21 @@ export const helpTr: HelpTexts = {
         "İki adımlı giriş kuruluysa yeni cihaz ayrıca kodunu sorar.",
       ],
     },
+    "angemeldete-geraete": {
+      title: "Oturum açık cihazlar ve uyarı e-postası",
+      summary: "Hesabının nerede açık olduğunu gör, yabancı veya eski cihazların oturumunu kapat ve her yeni girişte e-posta al.",
+      steps: [
+        "„Ayarlar“ı aç ve „Oturum açık cihazlar“a kaydır. En üstte „Bu cihaz“, altında tarayıcı, sistem ve son etkinlikle diğer tüm cihazlar yer alır.",
+        "Bir cihazı tanımıyor musun (örn. eski telefon, arkadaşının dizüstü bilgisayarı)? „Oturumu kapat“a dokun ve onayla.",
+        "„Diğer tüm cihazlarda oturumu kapat“ ile sadece mevcut cihazda oturumun açık kalır.",
+        "Hesabına yeni bir cihazdan giriş yapıldığında zaman ve cihaz bilgisiyle bir e-posta alırsın. İçindeki bağlantı doğrudan buraya gelir.",
+      ],
+      tips: [
+        "Oturumu kapatılan cihazlar en geç 15 dakika içinde çıkış yapar.",
+        "Sen değil miydin? Cihazın oturumunu kapat, şifreni hemen değiştir ve iki adımlı girişi aç.",
+        "Sadece tarayıcı, sistem ve zaman kaydedilir; IP adresi ve konum kaydedilmez.",
+      ],
+    },
     "monats-newsletter-app": {
       title: "Tüm yeniliklerle aylık bülten",
       summary: "Ayda bir kez uygulamadaki tüm yeniliklerle kısa bir e-posta. Tek tıkla abonelikten çık.",
@@ -952,6 +967,21 @@ export const helpTr: HelpTexts = {
       tips: [
         "Fotoğrafların özeldir. Onları yalnızca sen görürsün, izin verirsen daha sonra koçun da.",
         "Aynı ışık ve aynı duruş karşılaştırmayı kolaylaştırır.",
+      ],
+    },
+    "fortschritt-mit-familie": {
+      title: "İlerlemeni ailenle paylaş",
+      summary: "Eşin, ailen veya arkadaşların için sadece görüntüleme bağlantısı. Neyi göreceklerini sen seçersin ve istediğin zaman geri çekebilirsin.",
+      steps: [
+        "„İlerleme“yi aç ve „Ailenle paylaş“a dokun.",
+        "Bağlantının kimin için olduğunu yaz (örn. „Annem“) ve istersen sayfada görünecek adını ekle.",
+        "Neyi görebileceklerini seç: haftalık antrenmanlar, haftalık seri, kilo değişimi veya aktiviteler. Bağlantının ne kadar geçerli olacağını belirle.",
+        "„Bağlantı oluştur“a dokun ve WhatsApp ile gönder, kopyala veya QR kodunu göster. Aşağıda tüm bağlantıları görüntülenme sayılarıyla görür ve her birini geri çekebilirsin.",
+      ],
+      tips: [
+        "Bağlantı sadece bir kez gösterilir. Kaybettin mi? Yenisini oluştur ve eskisini geri çek.",
+        "Kilo sadece değişim olarak görünür, asla mutlak değer olarak değil. Fotoğraflar, ölçüler, beslenme ve mesajlar asla paylaşılmaz.",
+        "Koçun bu bağlantıları görmez. Aynı anda en fazla 5 etkin bağlantı.",
       ],
     },
     "fortschritt-teilen": {
@@ -1505,6 +1535,53 @@ export const helpTr: HelpTexts = {
         "Danışan başına bir aktif hedef sözleşmesi olur.",
       ],
     },
+    "sammel-planwechsel": {
+      title: "Toplu plan değişikliği",
+      summary: "Birden fazla danışanı tek seferde başka bir antrenman veya beslenme planına geçir, örneğin yeni bir blok başladığında.",
+      steps: [
+        "Antrenman'ı aç ve üstte „Toplu plan değişikliği“ne dokun. Beslenme planları için üstte „Beslenme planları“na geç.",
+        "„Bu plandan“ altında mevcut planı seç. Bu planın kişiye özel kopyaları otomatik olarak dahil edilir.",
+        "Bu plana sahip tüm danışanlar seçilidir. Kalması gereken danışanların işaretini kaldır.",
+        "„Bu plana“ altında yeni planı ve başlangıç gününü seç.",
+        "Özeti kontrol et ve „Danışanları geçir“e dokun.",
+      ],
+      tips: [
+        "Mevcut plan başlangıçtan bir gün önce biter, yeni plan başlangıç gününden itibaren danışanlarının uygulamasında görünür.",
+        "Hedef yalnızca yayınlanmış bir plan olabilir, kişiye özel kopya olamaz.",
+        "Başlangıç en fazla 180 gün ileride olabilir.",
+      ],
+    },
+    "bewertungs-anfrage-meilenstein": {
+      title: "Kilometre taşında değerlendirme isteği",
+      summary: "Danışanların bir kilometre taşına ulaştığında uygulama onlardan otomatik olarak kısa bir başarı hikâyesi ister. Tam da en memnun oldukları anda.",
+      steps: [
+        "Danışan bağlılığı'nı aç ve „Nabız ve değerlendirmeler“e geç.",
+        "„Otomatik olarak başarı hikâyesi iste“ seçeneğini işaretle.",
+        "Kilometre taşlarını seç: hedefe ulaşıldı, 50 antrenman, 12 hafta veya 6 ay koçluk.",
+        "„Kaydet“e dokun. Artık uygulama kimin bir kilometre taşına ulaştığını düzenli olarak kontrol eder.",
+        "Aşağıda hangi isteklerin gönderildiğini görürsün. Gönderilen hikâyeleri her zamanki gibi başarı hikâyeleri altında onaylarsın.",
+      ],
+      tips: [
+        "Her danışana her kilometre taşı için en fazla bir kez sorulur.",
+        "Zaten başarı hikâyesi göndermiş olana tekrar sorulmaz.",
+        "Uygulama erişimi olmayan danışanlara sorulmaz.",
+      ],
+    },
+    "zufriedenheits-puls": {
+      title: "Memnuniyet nabzı",
+      summary: "Düzenli olarak tek bir soru: Koçluğundan 0'dan 10'a ne kadar memnunsun. Böylece bir şeyler yolunda gitmediğinde erkenden fark edersin.",
+      steps: [
+        "Danışan bağlılığı'nı aç ve „Nabız ve değerlendirmeler“e geç.",
+        "„Memnuniyet nabzını sor“ seçeneğini işaretle ve ne sıklıkla sorulacağını seç (varsayılan 8 haftada bir).",
+        "„Kaydet“e dokun. Danışanlar soruyu koçluğun 14. gününden itibaren ana sayfalarında görür.",
+        "Sağda ortalamayı, yanıt oranını ve çok memnun, memnun ve eleştirel dağılımını görürsün.",
+        "6 veya altında hemen bildirim alırsın. Yanıt „Son yanıtlar“ altında „Takip et“ ile işaretlenir.",
+      ],
+      tips: [
+        "Danışanlar kısa bir yorum ekleyebilir.",
+        "Çalışma saatleri dışındaki otomatik yanıtı Mesajlar › Ayarlar altında ayarlarsın.",
+      ],
+    },
     "abbruch-radar": {
       title: "Bırakma radarı",
       summary: "Hangi danışanların bırakabileceğini erkenden fark et ve uygun bir mesaj gönder.",
@@ -1693,6 +1770,21 @@ export const helpTr: HelpTexts = {
         "Kod 3 dakika ve yalnızca bir kez geçerlidir.",
         "Yalnızca kendin gösterdiğin kodları onayla. Yabancı QR kodları her zaman reddet.",
         "İki adımlı girişin etkin kalır: yeni cihaz ayrıca kodu sorar.",
+      ],
+    },
+    "angemeldete-geraete-coach": {
+      title: "Oturum açık cihazlar ve uyarı e-postası",
+      summary: "Koç hesabının nerede açık olduğunu takip et ve cihazların oturumunu uzaktan kapat.",
+      steps: [
+        "„Ayarlar“ → „Oturum açık cihazlar“ı aç. Her cihaz tarayıcı, sistem, giriş zamanı ve son etkinlikle listelenir.",
+        "Yabancı veya eski cihaz: „Oturumu kapat“a tıkla ve onayla. Telefonunu kaybettiysen „Diğer tüm cihazlarda oturumu kapat“ı kullan.",
+        "Yeni bir cihazdan her girişte otomatik olarak zaman ve cihaz bilgisiyle e-posta alırsın.",
+        "Danışanların ve kendi takipçilerin ayarlarında aynı listeye sahiptir.",
+      ],
+      tips: [
+        "Oturumu kapatılan cihazlar en geç 15 dakika içinde çıkış yapar.",
+        "Tanımadığın giriş mi? Cihazın oturumunu kapat, şifreni değiştir ve iki adımlı girişi aç.",
+        "IP adresi veya konum kaydedilmez.",
       ],
     },
     "monats-newsletter": {

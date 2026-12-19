@@ -10,6 +10,7 @@ import { trTrainingTools } from "./training-tools/tr";
 import { trCircuit } from "./circuit/tr";
 import { trCycleSync } from "./cycle-sync/tr";
 import { trRecovery } from "./recovery/tr";
+import { trNativeApp } from "./native-app/tr";
 import { trShopping } from "./shopping/tr";
 import { trMenuScan } from "./menu-scan/tr";
 import { trFridge } from "./fridge/tr";
@@ -42,6 +43,8 @@ import { trNutriTools } from "./nutri-tools/tr";
 import { trNutriExtra } from "./nutri-extra/tr";
 import { trSTraining } from "./s-training/tr";
 import { trSNutrition } from "./s-nutrition/tr";
+import { trSAll } from "./s-all/tr";
+import { trCoachS3 } from "./coach-s3/tr";
 import { trCoachExtra } from "./coach-extra/tr";
 import { trCoachGrowth } from "./coach-growth/tr";
 import { trAccountExtra } from "./account-extra/tr";
@@ -61,6 +64,7 @@ export const tr: Messages = {
   circuit: trCircuit,
   cycleSync: trCycleSync,
   recovery: trRecovery,
+  nativeApp: trNativeApp,
   shopping: trShopping,
   menuScan: trMenuScan,
   fridge: trFridge,
@@ -95,6 +99,8 @@ export const tr: Messages = {
   nutriExtra: trNutriExtra,
   sTraining: trSTraining,
   sNutrition: trSNutrition,
+  sAll: trSAll,
+  coachS3: trCoachS3,
   coachExtra: trCoachExtra,
   coachGrowth: trCoachGrowth,
   accountExtra: trAccountExtra,
@@ -2263,6 +2269,7 @@ export const tr: Messages = {
     open: "Bildirimleri aç",
     types: {
       testimonials: { requested: "Koçun senden kısa bir başarı hikâyesi istiyor." },
+      pulse: { asked: "Kısa bir soru: Koçluğundan ne kadar memnunsun?", low: "Bir danışan memnuniyet nabzında düşük puan verdi." },
       social_post: { requested: "Koçun, sosyal medya için bir başarı gönderisini onaylamanı istiyor.", granted: "Bir danışan sosyal medya için bir başarı gönderisini onayladı.", withdrawn: "Bir danışan başarı gönderileri için onayını geri çekti. Lütfen yayınlanmış gönderileri sil." },
       move_snack: { due: "Bir hareket molası zamanı: 2 dakika, sonra devam." },
       questions: { new: "Danışanın yeni bir soru sordu." },
@@ -2469,6 +2476,10 @@ export const tr: Messages = {
       outro: "Sistem durumunda ayrıntılar: {link}",
     },
     newsletter: { subject: "{month} ayında {product} yenilikleri" },
+    device: {
+      subject: "{product} hesabında yeni oturum",
+      body: "Merhaba,\n\n{when} tarihinde {product} hesabına yeni bir cihazdan giriş yapıldı: {device}.\n\nBu sen miydin? O zaman her şey yolunda.\n\nSen değil miydin? Cihazın oturumunu buradan kapat ve şifreni değiştir:\n{link}",
+    },
     winback: {
       subject: "Seni özledik",
       body: "Merhaba {name},\n\nbir süre önce {product} aboneliğini sonlandırdın. O zamandan beri çok yeni şey geliştirdik; belki şimdi sana daha uygun.\n\nYenilikleri gör:\n{link}",
@@ -2754,6 +2765,7 @@ export const tr: Messages = {
     maintenanceAdmin: "Bakım modu aktif – uygulamayı yalnızca platform yöneticileri görebilir.",
   },
   push: {
+    nativeDenied: "A-I-1 için bildirimler kapalı. iPhone Ayarları › Bildirimler › A-I-1 altından izin verebilirsin.",
     title: "Bu cihazda push bildirimleri",
     intro: "Push bildirimleri yalnızca genel bir uyarı gösterir (ör. “Yeni bir mesajın var.”) – içerik yok.",
     enable: "Bu cihazda etkinleştir", disable: "Bu cihazda kapat", enabled: "Bu cihazda push aktif.",
@@ -3194,6 +3206,7 @@ export const tr: Messages = {
       coachDay: { title: "Bugünün listesi ve soru kutusu", text: "Tahmini süreyle bugün için her şey, gündem olarak danışan soruları, danışan hafızası ve yanıt süresi ışığı." },
       coachPlans: { title: "Plan uyarıları ve kapanış raporu", text: "Şikayet uyarıları, gerekçeli plan değişiklikleri, koruma planı, paket fiyat hesaplayıcı ve takvim aboneliği." },
       coachSpeed: { title: "Hızlı mod, danışan karşılaştırma ve ipucu kartları", text: "Check-in'leri hazır metinlerle klavyeden art arda tamamla, en fazla 4 danışanı yan yana karşılaştır ve fitness ipuçlarını kendi markanla Instagram görseline dönüştür." },
+      coachFeedback: { title: "Toplu plan değişikliği, memnuniyet nabzı ve değerlendirme isteği", text: "Birçok danışanı tek tıkla yeni bir plana geçir. Her 8 haftada bir kısa memnuniyet sorusu ve düşük puanda bildirim, danışan bir kilometre taşına ulaştığında otomatik olarak başarı hikâyesi iste." },
       siteGrowth: { title: "Bekleme listesi ve tavsiye", text: "Web sitende bekleme listesi, danışan tavsiyesi ve onaylı başarı galerisi." },
       forecast: { title: "Hedef tahmini", text: "„Böyle devam edersen hedefine 14 Mart'ta ulaşırsın“: danışanlarının ölçümlerinden grafik, planda durumu ve haftalık tempo için ya şöyle olsaydı kaydırıcısıyla tahmin." },
       socialPost: { title: "Instagram için başarı hikâyeleri", text: "Danışanının onayıyla önce/sonra fotoğrafları, kilo eğrisi ve kişisel rekorlar kendi markanla hazır bir gönderi, hikâye veya reel olur. Neyin gösterileceğine danışan karar verir." },
@@ -3228,6 +3241,7 @@ export const tr: Messages = {
       together: { title: "Birlikte: lig ve antrenman partneri", text: "Takma adlarla haftalık lig, Elmas'a kadar yükselme ve antrenman, beslenme ve alışkanlıklar için puanlar. Ayrıca antrenman partneri: Birbirinizin setlerini canlı görür ve tezahürat yaparsınız. Bir de sana uygun koçu gösteren bir test." },
       gymTools: { title: "Isınma, alet hafızası ve ödüller", text: "Çalışma ağırlığından otomatik ısınma setleri, alet ve salon bazında kaydedilen koltuk yüksekliği ve tutuş, ilerleme çubuklu kendi ödüllerin ve planın yazdırılabilir spor kartı ya da kilit ekranı olarak." },
       offlineTraining: { title: "İnternetsiz antrenman, deload ve antrenman saatleri", text: "Antrenman haftanı telefona kaydet ve salonda çekim olmadan antrenman yap, her şey sonra aktarılır. Ayrıca daha hafif bir hafta iyi geleceğinde deload önerisi, kendi takviminde antrenman saatlerin ve ayda 2 seri jokeri." },
+      familyDevices: { title: "Aile bağlantısı ve cihaz kontrolü", text: "Antrenman ilerlemeni aile veya arkadaşlarınla sadece görüntüleme bağlantısıyla paylaş, istediğin zaman geri çek. Ayrıca oturum açık tüm cihazlar tek bakışta, uzaktan çıkış ve her yeni girişte e-posta." },
       wishes: { title: "İstek listesi", text: "Bir özellik mi eksik? Öner ve başkalarının fikirlerine oy ver. En çok isteneni önce geliştiriyoruz; neyin planlandığını ve neyin tamamlandığını görürsün." },
       deviceSwitch: { title: "QR kod ile cihaz değiştir", text: "Yeni telefon mu? QR kodu tara, eski cihazında onayla, giriş tamam. Ayrıca ayda bir tüm yenilikler e-postayla, tek tıkla abonelikten çık." },
       everyday: { title: "Günlük yaşam: uyku, stres ve hareket atıştırmalıkları", text: "Son 14 gecenden uyku koçu, strese karşı rehberli nefes egzersizleri, ofiste 2 dakikalık hareket hatırlatmaları, önce-sonra karşılaştırmalı kendi deneylerin ve daha yüksek kontrastlı büyük görünüm. Yapay zekâ yok." },
@@ -3262,6 +3276,8 @@ export const tr: Messages = {
     legalDraft: "Taslak – bu metin hukuki olarak incelenmedi ve yayınlanmadan önce yetkili bir kişi tarafından onaylanmalıdır.",
   },
   pageTitles: {
+    familyShare: "İlerlemeyi ailenle paylaş",
+    familyProgress: "Antrenman ilerlemesi",
     packagePrice: "Paket fiyat hesaplayıcı",
     closingReport: "Kapanış raporu",
     planChanges: "Plan değişiklikleri",
@@ -3301,6 +3317,7 @@ export const tr: Messages = {
     recipeLink: "Bağlantıdan tarif",
     proteinPrice: "Protein fiyatı",
     trainingNutrition: "Antrenman öncesi ve sonrası beslenme",
+    bulkPlanChange: "Toplu plan değişikliği",
     machineMemory: "Alet hafızası",
     rewards: "Kendi ödüllerin",
     insights: "İçgörüler",

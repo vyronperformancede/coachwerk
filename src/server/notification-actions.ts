@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { APNS_PLACEHOLDER_KEYS, APNS_TOKEN_PATTERN, apnsEndpoint } from "@/lib/push/native";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/server/auth";
 import type { ActionState } from "@/lib/action-state";
@@ -68,5 +69,27 @@ export async function removePushSubscriptionAction(endpoint: string): Promise<Ac
   if (!parsed.success) return { error: "errors.validation" };
   const supabase = await createClient();
   await supabase.from("push_subscriptions").delete().eq("endpoint", parsed.data);
+  return { ok: true };
+}
+
+/** iOS-App: APNs-Gerätetoken registrieren (gespeichert wie ein Web-Push-Abo, siehe src/lib/push/native.ts). */
+export async function registerNativePushAction(token: string, label: string): Promise<ActionState> {
+  await requireUser();
+  const parsed = z.string().trim().toLowerCase().regex(APNS_TOKEN_PATTERN).safeParse(token);
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("register_push_subscription", {
+    p_endpoint: apnsEndpoint(parsed.data), p_p256dh: APNS_PLACEHOLDER_KEYS.p256dh, p_auth: APNS_PLACEHOLDER_KEYS.auth, p_label: label.slice(0, 80),
+  });
+  if (error) return { error: error.message.includes("too_many_devices") ? "push.tooManyDevices" : "errors.generic" };
+  return { ok: true };
+}
+
+export async function removeNativePushAction(token: string): Promise<ActionState> {
+  await requireUser();
+  const parsed = z.string().trim().toLowerCase().regex(APNS_TOKEN_PATTERN).safeParse(token);
+  if (!parsed.success) return { error: "errors.validation" };
+  const supabase = await createClient();
+  await supabase.from("push_subscriptions").delete().eq("endpoint", apnsEndpoint(parsed.data));
   return { ok: true };
 }

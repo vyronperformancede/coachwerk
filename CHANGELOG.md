@@ -8,6 +8,23 @@
 - Protein-Preis `/kunde/ernaehrung/protein-preis` (`client_food_prices`, € je 20 g Eiweiß, Vorschläge aus der Einkaufsliste)
 - Essen rund ums Training `/kunde/ernaehrung/rund-ums-training` aus `training_schedules` (`trainingWindow`), Hinweiskarte im Tagebuch an Trainingstagen
 - Migration `20261218002200_nutrition_s2.sql` (`client_imported_recipes`, `client_food_prices`, Obergrenzen 100/60), RLS-Tests `tests/rls/nutrition-s2.test.ts`, Hilfe-Artikel `etikett-scannen`, `rezept-per-link`, `protein-preis`, `essen-rund-ums-training`, Video `self-nutriLabel`
+## [Unreleased] – Angemeldete Geräte, Hinweis-Mail bei neuem Gerät, Fortschritt mit Familie teilen (2026-12-19)
+
+### Neu
+- Migration `20261218002400_devices_family_share.sql`: `user_devices` (je Supabase-Sitzung: Browser, System, Geräteart, erste/letzte Aktivität, keine IP), RPCs `touch_device` (prüft `auth.sessions`, markiert frische Anmeldungen ab dem zweiten Gerät für die Hinweis-Mail), `my_devices`, `revoke_device`, `revoke_other_devices` (löschen die eigene Sitzung in `auth.sessions`), `claim_device_alerts` (nur Service-Rolle)
+- Proxy erfasst das Gerät höchstens alle 15 Minuten (Cookie `cw_dev`), meldet den Browser ab, wenn seine Sitzung anderswo beendet wurde; Gerätebeschreibung aus dem User-Agent (`src/lib/security/device-label.ts`)
+- Job-Schritt `deviceAlerts`: Hinweis-Mail (generischer Betreff, Zeitpunkt + Gerät, Link `/sicherheit#geraete`)
+- Karte „Angemeldete Geräte“ in `/app/einstellungen`, `/kunde/einstellungen` und `/sicherheit`
+- Familien-Link: `progress_share_links` (nur Hash, Auswahl der Kennzahlen, Ablauf 7/30/90/365 Tage oder ohne, max. 5 aktiv, Coach sieht sie nicht), RPCs `create_progress_share`, `revoke_progress_share`, anonym `public_progress_share` (Trainings je Woche 12 Wochen, Wochenserie, Gewichtsveränderung, Aktivitäten); Seiten `/kunde/fortschritt/familie` und öffentlich `/familie/[token]` (noindex, no-store, no-referrer)
+- RLS-Tests `tests/rls/devices-family.test.ts`, Unit-Test Gerätebeschreibung, Hilfe-Artikel `angemeldete-geraete`, `angemeldete-geraete-coach`, `fortschritt-mit-familie`, Video `self-familyDevices`
+## [Unreleased] – Sammel-Planwechsel, Zufriedenheits-Puls, Bewertungs-Anfrage beim Meilenstein (2026-12-19)
+
+### Neu
+- Sammel-Planwechsel `/app/training/sammelwechsel` (`?art=ernaehrung` für Ernährungspläne): laufende Zuweisungen gruppiert nach Ursprungsplan (individuelle Kopien über `derived_from`), Kunden abwählbar, Zielplan muss veröffentlicht und nicht kundenspezifisch sein; alte Zuweisung endet am Vortag (bzw. wird bei späterem Start storniert), neue ab Starttag (`bulkPlanChangeAction`, max. 200 Kunden, Protokoll je Kunde)
+- Reiter „Puls & Bewertungen“ unter Kundenbindung: Einstellungen (`coach_feedback_settings`), Puls-Kennzahlen 90 Tage (Durchschnitt, Antwortquote, 9–10/7–8/0–6), letzte Antworten, gestellte Bewertungs-Anfragen (`review_milestone_log`)
+- Zufriedenheits-Puls (`client_pulses`, Antwort nur über `answer_pulse`/`skip_pulse`), Karte auf der Kunden-Startseite, Hinweis an zuständige Coaches bei ≤ 6
+- Job-Schritt `coachFeedback` (`process_coach_feedback`): Meilensteine Ziel erreicht, 50 Trainings, 12 Wochen, 6 Monate → `request_testimonial_core`; Puls ab 14 Tagen Betreuung alle 4–26 Wochen
+- Migration `20261218002300_coach_s3.sql`, RLS-Tests `tests/rls/coach-s3.test.ts`, Hilfe-Artikel `sammel-planwechsel`, `bewertungs-anfrage-meilenstein`, `zufriedenheits-puls`, Video `coach-coachFeedback`
 
 ## [Unreleased] – Training ohne Netz, Deload, Trainingszeiten im Kalender, Serien-Joker (2026-12-19)
 

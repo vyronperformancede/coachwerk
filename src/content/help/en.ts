@@ -589,6 +589,21 @@ export const helpEn: HelpTexts = {
         "With two-factor sign-in set up, the new device also asks for your code.",
       ],
     },
+    "angemeldete-geraete": {
+      title: "Signed-in devices and alert email",
+      summary: "See where your account is signed in, sign out unknown or old devices and get an email for every new sign-in.",
+      steps: [
+        "Open “Settings” and scroll to “Signed-in devices”. “This device” is at the top, all others below with browser, system and last activity.",
+        "Don't recognise a device (e.g. an old phone, a friend's laptop)? Tap “Sign out” and confirm.",
+        "“Sign out all other devices” keeps you signed in on the current device only.",
+        "Whenever your account signs in on a new device, you get an email with time and device. Its link leads straight here.",
+      ],
+      tips: [
+        "Signed-out devices are logged out within 15 minutes.",
+        "Wasn't you? Sign the device out, change your password right away and ideally turn on two-factor sign-in.",
+        "We only store browser, system and time, no IP address and no location.",
+      ],
+    },
     "monats-newsletter-app": {
       title: "Monthly newsletter with all updates",
       summary: "Once a month a short email with everything new in the app. Unsubscribe with one click.",
@@ -952,6 +967,21 @@ export const helpEn: HelpTexts = {
       tips: [
         "Your photos are private. Only you see them, and later your coach if you allow it.",
         "Same light and same pose make comparing easier.",
+      ],
+    },
+    "fortschritt-mit-familie": {
+      title: "Share progress with family",
+      summary: "A view-only link for your partner, parents or friends. You choose what they see and can withdraw it any time.",
+      steps: [
+        "Open “Progress” and tap “Share with family”.",
+        "Enter who the link is for (e.g. “Mum”) and, if you like, your first name for the page.",
+        "Pick what they may see: workouts per week, weekly streak, weight change or activities. Set how long the link is valid.",
+        "Tap “Create link” and send it via WhatsApp, copy it or show the QR code. Below you see all links with their views and can withdraw each one.",
+      ],
+      tips: [
+        "The link is shown only once. Lost it? Create a new one and withdraw the old one.",
+        "Weight only appears as a change, never as an absolute value. Photos, measurements, nutrition and messages are never shared.",
+        "Your coach does not see these links. At most 5 active links at a time.",
       ],
     },
     "fortschritt-teilen": {
@@ -1505,6 +1535,53 @@ export const helpEn: HelpTexts = {
         "There is one active goal contract per client.",
       ],
     },
+    "sammel-planwechsel": {
+      title: "Bulk plan change",
+      summary: "Move several clients to another training or nutrition plan at once, for example when a new block starts.",
+      steps: [
+        "Open Training and tap “Bulk plan change” at the top. For nutrition plans, switch to “Nutrition plans” at the top.",
+        "Under “From plan”, choose the current plan. Individual copies of this plan are included automatically.",
+        "All clients with this plan are selected. Untick clients who should stay.",
+        "Under “To plan”, choose the new plan and the start day.",
+        "Check the summary and tap “Switch clients”.",
+      ],
+      tips: [
+        "The current plan ends the day before the start, the new one appears in your clients' app from the start day.",
+        "Only a published plan can be the target, not an individual copy.",
+        "The start can be at most 180 days ahead.",
+      ],
+    },
+    "bewertungs-anfrage-meilenstein": {
+      title: "Review request at a milestone",
+      summary: "The app automatically asks your clients for a short success story when they reach a milestone. Exactly when they are happiest.",
+      steps: [
+        "Open Retention and switch to “Pulse & reviews”.",
+        "Tick “Automatically ask for a success story”.",
+        "Choose the milestones: goal reached, 50 workouts, 12 weeks or 6 months of coaching.",
+        "Tap “Save”. From now on the app regularly checks who has reached a milestone.",
+        "Below you see which requests were sent. You approve submitted stories as usual under success stories.",
+      ],
+      tips: [
+        "Each client is asked at most once per milestone.",
+        "Anyone who has already submitted a success story is not asked again.",
+        "Clients without app access are not asked.",
+      ],
+    },
+    "zufriedenheits-puls": {
+      title: "Satisfaction pulse",
+      summary: "One single question, regularly: how satisfied are you with your coaching, from 0 to 10. So you notice early when something is off.",
+      steps: [
+        "Open Retention and switch to “Pulse & reviews”.",
+        "Tick “Ask the satisfaction pulse” and choose how often to ask (default every 8 weeks).",
+        "Tap “Save”. Clients see the question on their home screen from 14 days of coaching.",
+        "On the right you see the average, response rate and the split into delighted, satisfied and critical.",
+        "At 6 or lower you get a notification right away. The answer is marked “Follow up” under “Latest answers”.",
+      ],
+      tips: [
+        "Clients can add a short comment.",
+        "You set up the automatic reply outside your working hours under Messages › Settings.",
+      ],
+    },
     "abbruch-radar": {
       title: "Churn radar",
       summary: "Spot early which clients might drop out and send a fitting message.",
@@ -1693,6 +1770,21 @@ export const helpEn: HelpTexts = {
         "The code is valid for 3 minutes and only once.",
         "Only confirm codes you showed yourself. Always decline other people's QR codes.",
         "Your two-factor sign-in stays active: the new device also asks for the code.",
+      ],
+    },
+    "angemeldete-geraete-coach": {
+      title: "Signed-in devices and alert email",
+      summary: "Keep track of where your coach account is signed in and sign devices out remotely.",
+      steps: [
+        "Open “Settings” → “Signed-in devices”. Every device is listed with browser, system, sign-in time and last activity.",
+        "Unknown or old device: click “Sign out” and confirm. After losing a phone, use “Sign out all other devices”.",
+        "Each sign-in on a new device automatically sends you an email with time and device.",
+        "Your clients and self-trackers have the same list in their settings.",
+      ],
+      tips: [
+        "Signed-out devices are logged out within 15 minutes.",
+        "Unknown sign-in? Sign the device out, change your password and enable two-factor sign-in.",
+        "No IP addresses or locations are stored.",
       ],
     },
     "monats-newsletter": {

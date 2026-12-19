@@ -13,6 +13,8 @@ import { seedTogether } from "../help/together-demo.mjs";
 import { seedGymTools } from "../help/gym-tools-demo.mjs";
 import { seedSTraining } from "../help/s-training-demo.mjs";
 import { seedSNutrition } from "../help/s-nutrition-demo.mjs";
+import { seedDevices, seedFamilyDemoLink, seedFamilyLinks } from "../help/s-all-demo.mjs";
+import { seedCoachS3 } from "../help/coach-s3-demo.mjs";
 import { prepareSelfWishes } from "../help/admin-growth-demo.mjs";
 import { seedNutriTools } from "../help/nutri-tools-demo.mjs";
 import { DUEL_CODES, seedNutriExtra } from "../help/nutri-extra-demo.mjs";
@@ -128,6 +130,14 @@ async function prepareCoachTools(locale) {
 
 /** Schnellmodus, Vergleich, Tipp-Karten: Vergleichs-Auswahl aus aktiven Demo-Kunden (Lena zuerst). */
 let compareQuery = "";
+/** Runde 4 Coach: Puls-Antworten, Bewertungs-Anfragen und offene Frage bei Lena in der Aufnahmesprache (nur lokal). */
+async function prepareCoachS3(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: lena } = await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single();
+  await seedCoachS3(sb, { org: cfg.demoOrg, locale, lenaId: lena.id });
+}
+
 async function prepareCoachSpeed() {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
@@ -535,6 +545,18 @@ async function startNutriExtra(locale) {
 
 /** Offene Trainings der Kundin Lena löschen (nur lokal), damit die Startoptionen frisch beginnen. */
 /** Runde 4 Training: Deload-Vorschlag, Trainingszeiten und Joker-Gewohnheit bei Kundin Lena (nur lokal). */
+/** Runde 4 Alle: Familien-Links und zusätzliche Geräte der Selbst-Trackerin, fester Video-Link für die öffentliche Seite. */
+let familyPath = "/";
+async function prepareSAll(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = svc();
+  const jana = await selfClient(sb, cfg.self.email);
+  const userId = (await sb.from("clients").select("user_id").eq("id", jana.id).single()).data.user_id;
+  await seedFamilyLinks(sb, { org: jana.organization_id, clientId: jana.id, userId, locale });
+  familyPath = await seedFamilyDemoLink(sb, { org: jana.organization_id, clientId: jana.id, userId, locale });
+  await seedDevices(sb, { email: cfg.self.email, password: cfg.password });
+}
+
 async function prepareSTraining(locale) {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
   const lena = await selfClient(sb, "kundin1@demo.coachwerk.invalid");
@@ -1426,6 +1448,17 @@ export const CLIPS = [
     { tap: true, target: 'main button.rounded-full >> nth=1' }, { wait: 1800 },
     { tap: true, target: 'main [role="radio"] >> nth=1' }, { wait: 2600 },
   ] },
+  // Sammel-Planwechsel (ohne Absenden), Zufriedenheits-Puls und Bewertungs-Anfragen
+  { id: "coach-coachFeedback", feature: "coachFeedback", as: "coach", device: "desktop", start: "/app/training/sammelwechsel", prepare: prepareCoachS3, steps: [
+    { wait: 1400 },
+    { hover: true, target: '[data-testid="bulk-clients"] li:nth-child(2)' }, { wait: 900 },
+    { run: async (page) => { await page.locator('[data-testid="bulk-to"]').selectOption({ index: 1 }); } }, { wait: 800 },
+    { hover: true, target: '[data-testid="bulk-summary"]' }, { wait: 2400 },
+    { go: "/app/kundenbindung?tab=pulse" }, { wait: 1200 },
+    { hover: true, target: '[data-testid="pulse-stats"]' }, { wait: 2000 },
+    { scrollTo: '[data-testid="pulse-recent"]', ms: 1400 }, { wait: 2400 },
+    { scrollTo: '[data-testid="review-log"]', ms: 1400 }, { wait: 2400 },
+  ] },
   // Warteliste, Kunden werben Kunden, Erfolgs-Galerie und Warteliste auf der Coach-Website
   { id: "coach-siteGrowth", feature: "siteGrowth", as: "coach", device: "desktop", start: "/app/warteliste", prepare: prepareCoachGrowth, steps: [
     { wait: 1200 },
@@ -1458,6 +1491,17 @@ export const CLIPS = [
     { scrollTo: '[data-testid="price-ranking"]', ms: 1400 }, { wait: 2400 },
     { go: "/kunde/ernaehrung/rund-ums-training" }, { wait: 1000 },
     { scrollTo: '[data-testid="window-post"]', ms: 1400 }, { wait: 2600 },
+  { id: "self-familyDevices", feature: "familyDevices", as: "self", device: "mobile", start: "/kunde/fortschritt/familie", prepare: prepareSAll, steps: [
+    { wait: 1000 },
+    { type: { de: "Oma", en: "Grandma", tr: "Babaannem" }, target: '[data-testid="family-label"]' }, { wait: 300 },
+    { type: { de: "Jana", en: "Jana", tr: "Jana" }, target: '[data-testid="family-name"]' }, { wait: 300 },
+    { tap: true, target: '[data-testid="family-stat-weight"]' }, { wait: 500 },
+    { tap: true, target: '[data-testid="family-create"]' }, { wait: 2400 },
+    { scrollTo: '[data-testid="family-links"]', ms: 1400 }, { wait: 1600 },
+    { run: async (page) => { await page.goto(page.url().split("/kunde/")[0] + familyPath); } }, { wait: 1800 },
+    { scrollTo: 'main section:last-of-type', ms: 1400 }, { wait: 2000 },
+    { go: "/kunde/einstellungen" }, { wait: 700 },
+    { scrollTo: '#geraete', ms: 1600 }, { wait: 2800 },
   ] },
   { id: "self-offlineTraining", feature: "offlineTraining", as: "client", device: "mobile", start: "/kunde/training", prepare: prepareSTraining, steps: [
     { eval: () => Promise.all(["cw-workouts", "cw-offline-plan"].map((n) => new Promise((r) => { const q = indexedDB.deleteDatabase(n); q.onsuccess = q.onerror = q.onblocked = () => r(null); }))) },

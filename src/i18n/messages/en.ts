@@ -10,6 +10,7 @@ import { enTrainingTools } from "./training-tools/en";
 import { enCircuit } from "./circuit/en";
 import { enCycleSync } from "./cycle-sync/en";
 import { enRecovery } from "./recovery/en";
+import { enNativeApp } from "./native-app/en";
 import { enShopping } from "./shopping/en";
 import { enMenuScan } from "./menu-scan/en";
 import { enFridge } from "./fridge/en";
@@ -42,6 +43,8 @@ import { enNutriTools } from "./nutri-tools/en";
 import { enNutriExtra } from "./nutri-extra/en";
 import { enSTraining } from "./s-training/en";
 import { enSNutrition } from "./s-nutrition/en";
+import { enSAll } from "./s-all/en";
+import { enCoachS3 } from "./coach-s3/en";
 import { enCoachExtra } from "./coach-extra/en";
 import { enCoachGrowth } from "./coach-growth/en";
 import { enAccountExtra } from "./account-extra/en";
@@ -57,6 +60,7 @@ export const en: Messages = {
   circuit: enCircuit,
   cycleSync: enCycleSync,
   recovery: enRecovery,
+  nativeApp: enNativeApp,
   shopping: enShopping,
   menuScan: enMenuScan,
   fridge: enFridge,
@@ -91,6 +95,8 @@ export const en: Messages = {
   nutriExtra: enNutriExtra,
   sTraining: enSTraining,
   sNutrition: enSNutrition,
+  sAll: enSAll,
+  coachS3: enCoachS3,
   coachExtra: enCoachExtra,
   coachGrowth: enCoachGrowth,
   accountExtra: enAccountExtra,
@@ -2259,6 +2265,7 @@ export const en: Messages = {
     open: "Open notifications",
     types: {
       testimonials: { requested: "Your coach asks you for a short success story." },
+      pulse: { asked: "Quick question: how satisfied are you with your coaching?", low: "A client gave a low rating in the satisfaction pulse." },
       social_post: { requested: "Your coach is asking you to approve a success post for social media.", granted: "A client has approved a success post for social media.", withdrawn: "A client has withdrawn consent for success posts. Please delete posts already published." },
       move_snack: { due: "Time for a movement snack: 2 minutes, then carry on." },
       questions: { new: "Your client asked a new question." },
@@ -2465,6 +2472,10 @@ export const en: Messages = {
       outro: "Details in the system status: {link}",
     },
     newsletter: { subject: "New in {product} in {month}" },
+    device: {
+      subject: "New sign-in to {product}",
+      body: "Hi,\n\non {when} your {product} account was signed in on a new device: {device}.\n\nWas this you? Then all is well.\n\nWasn't it you? Sign the device out here and change your password:\n{link}",
+    },
     winback: {
       subject: "We miss you",
       body: "Hi {name},\n\na while ago you ended your subscription with {product}. We have built a lot since then, and it may fit you better now.\n\nSee what is new:\n{link}",
@@ -2750,6 +2761,7 @@ export const en: Messages = {
     maintenanceAdmin: "Maintenance mode is active – only platform admins can see the app.",
   },
   push: {
+    nativeDenied: "Notifications are turned off for A-I-1. You can allow them in the iPhone Settings under Notifications › A-I-1.",
     title: "Push notifications on this device",
     intro: "Push notifications only show a general notice (e.g. “You have a new message.”) – no content.",
     enable: "Enable on this device", disable: "Disable on this device", enabled: "Push is active on this device.",
@@ -3190,6 +3202,7 @@ export const en: Messages = {
       coachDay: { title: "Today list and question box", text: "Everything for today with estimated time, client questions as an agenda, client memory and reply time light." },
       coachPlans: { title: "Plan warnings and closing report", text: "Warnings for complaints, plan changes with a reason, maintenance plan, package price calculator and calendar subscription." },
       coachSpeed: { title: "Quick mode, client comparison and tip cards", text: "Work through check-ins one by one by keyboard with snippets, compare up to 4 clients side by side and turn fitness tips into Instagram images in your branding." },
+      coachFeedback: { title: "Bulk plan change, satisfaction pulse & review request", text: "Move many clients to a new plan with one click. A short satisfaction question every 8 weeks with an alert on low ratings, and automatically ask for a success story when a client reaches a milestone." },
       siteGrowth: { title: "Waitlist and referrals", text: "A waitlist on your website, clients refer clients and an approved success gallery." },
       forecast: { title: "Goal forecast", text: "“If you keep this up, you will reach your goal on 14 March”: a forecast from your clients' measurements with a chart, on-track status and a what-if slider for the weekly pace." },
       socialPost: { title: "Success stories for Instagram", text: "With your client's consent, before/after photos, weight curve and personal records become a ready-made post, story or reel in your branding. The client decides what is shown." },
@@ -3224,6 +3237,7 @@ export const en: Messages = {
       together: { title: "Together: league & training partner", text: "Weekly league with nicknames, promotion up to Diamond and points for training, nutrition and habits. Plus training partners: you see each other's sets live and cheer each other on. And a quiz that shows you the right coach." },
       gymTools: { title: "Warm-up, machine memory & rewards", text: "Warm-up sets calculated from your working weight, seat height and grip saved per machine and gym, your own rewards with a progress bar and your plan as a gym card to print or as a lock screen." },
       offlineTraining: { title: "Offline training, deload & training times", text: "Save your training week to your phone and train at the gym without signal, everything is sent later. Plus a deload suggestion when a lighter week will do you good, your training times in your own calendar and 2 streak jokers per month." },
+      familyDevices: { title: "Family link & device overview", text: "Share your training progress with family or friends via a view-only link you can withdraw any time. Plus all signed-in devices at a glance, remote sign-out and an email for every new sign-in." },
       wishes: { title: "Wishlist", text: "Missing a feature? Suggest it and vote for other people's ideas. What most people want gets built first, and you can see what is planned and already done." },
       deviceSwitch: { title: "Switch devices with a QR code", text: "New phone? Scan a QR code, confirm on your old device, and you are signed in. Plus all updates by email once a month, unsubscribe with one click." },
       everyday: { title: "Everyday: sleep, stress & movement snacks", text: "Sleep coach from your last 14 nights, guided breathing against stress, reminders for 2-minute movement at the office, your own self-experiments with a before-after comparison and a large view with more contrast. No AI." },
@@ -3258,6 +3272,8 @@ export const en: Messages = {
     legalDraft: "Draft – this text has not been legally reviewed and must be approved by a qualified person before publication.",
   },
   pageTitles: {
+    familyShare: "Share progress with family",
+    familyProgress: "Training progress",
     packagePrice: "Package price calculator",
     closingReport: "Closing report",
     planChanges: "Plan changes",
@@ -3297,6 +3313,7 @@ export const en: Messages = {
     recipeLink: "Recipe from a link",
     proteinPrice: "Protein price",
     trainingNutrition: "Eating around training",
+    bulkPlanChange: "Bulk plan change",
     machineMemory: "Machine memory",
     rewards: "Own rewards",
     insights: "Insights",

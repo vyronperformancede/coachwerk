@@ -20,6 +20,7 @@ import { PromoCodeBox } from "@/components/billing/promo-code";
 import { CurrentPlanMarker } from "@/components/billing/current-plan-marker";
 import { pageMetadata } from "@/lib/page-meta";
 import { contactEmails } from "@/config/legal";
+import { isNativeAppRequest } from "@/server/native-app";
 
 export const generateMetadata = () => pageMetadata("subscription");
 
@@ -47,6 +48,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
   const { membership } = await requirePermission("billing.manage");
   const sp = await searchParams;
   const { t, locale } = await getT();
+  const native = await isNativeAppRequest();
   const [ent, plans, invoices, cycleOn] = await Promise.all([loadEntitlements(membership.organizationId), loadPlans(), loadBillingInvoices(membership.organizationId), cycleModuleEnabled()]);
   const cfg = stripeConfig();
   const status = ent?.status ?? "none";
@@ -77,6 +79,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <PageHeader title={t("billing.title")} description={t("billing.subtitle")} />
+      {native && <Alert tone="info">{t("nativeApp.billingUnavailable")}</Alert>}
       {sp.checkout === "erfolg" && <Alert tone="success">{t("billing.checkoutSuccess")}</Alert>}
       {sp.checkout === "abgebrochen" && <Alert tone="info">{t("billing.checkoutCancelled")}</Alert>}
       {sp.upgrade === "erfolg" && <Alert tone="success">{t("billing.checkoutSuccess")}</Alert>}
@@ -106,9 +109,9 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
             {status !== "trialing" && !ent?.manualGrant && ent?.currentPeriodEnd && (
               <p className="text-sm text-fg-2">{t(ent.cancelAtPeriodEnd ? "billing.endsOn" : "billing.renewsOn", { date: formatDate(ent.currentPeriodEnd, locale) })}</p>
             )}
-            <p className="text-sm text-fg-2">{t("billing.portalHint")}</p>
-            <PortalButton disabled={!cfg.configured || !ent?.hasStripe} />
-            {hasLiveSubscription && (!ent?.cancelAtPeriodEnd || status === "paused") && (
+            {!native && <p className="text-sm text-fg-2">{t("billing.portalHint")}</p>}
+            {!native && <PortalButton disabled={!cfg.configured || !ent?.hasStripe} />}
+            {!native && hasLiveSubscription && (!ent?.cancelAtPeriodEnd || status === "paused") && (
               <Link href="/app/einstellungen/abo/kuendigen" className="block text-sm text-fg-3 underline hover:text-fg" data-testid="cancel-link">
                 {status === "paused" ? t("loyalty.cancel.managePause") : t("loyalty.cancel.link")}
               </Link>
@@ -150,7 +153,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
         </Card>
       )}
 
-      <section id="tarife" aria-labelledby="plans-h" className="scroll-mt-20 space-y-3">
+      {!native && <section id="tarife" aria-labelledby="plans-h" className="scroll-mt-20 space-y-3">
         <h2 id="plans-h" className="text-lg font-semibold text-fg">{t("billing.plans")}</h2>
         {hasLiveSubscription && <p className="text-sm text-fg-2">{t("billing.upgradeHint")}</p>}
         {!hasLiveSubscription && !granted && visible && cfg.configured && <PromoCodeBox kind="coach" active={promo ? { code: promo.code, text: describePromo(promo, t, locale) } : null} />}
@@ -232,7 +235,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
             );
           })}
         </div>
-      </section>
+      </section>}
 
       <Card>
         <CardHeader title={t("billing.invoices")} />
@@ -245,7 +248,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/eins
                   <span className="flex items-center gap-3">
                     <span className="tabular-nums text-fg">{formatMoney(i.amount_due, locale, i.currency.toUpperCase())}</span>
                     <Badge tone={i.status === "paid" ? "success" : i.status === "open" ? "warning" : "neutral"}>{t(`billing.invoiceStatus.${i.status}` as MessageKey)}</Badge>
-                    {i.hosted_invoice_url && <a className="text-gold hover:underline" href={i.hosted_invoice_url} target="_blank" rel="noopener noreferrer">{t("billing.viewInvoice")}</a>}
+                    {!native && i.hosted_invoice_url && <a className="text-gold hover:underline" href={i.hosted_invoice_url} target="_blank" rel="noopener noreferrer">{t("billing.viewInvoice")}</a>}
                     {i.invoice_pdf && <a className="text-gold hover:underline" href={i.invoice_pdf} target="_blank" rel="noopener noreferrer">{t("billing.downloadPdf")}</a>}
                   </span>
                 </li>

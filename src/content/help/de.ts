@@ -593,6 +593,21 @@ export const helpDe: HelpTexts = {
         "Mit eingerichteter Zwei-Faktor-Anmeldung fragt das neue Gerät zusätzlich deinen Code ab.",
       ],
     },
+    "angemeldete-geraete": {
+      title: "Angemeldete Geräte und Hinweis-Mail",
+      summary: "Sieh, wo dein Konto angemeldet ist, melde fremde oder alte Geräte ab und bekomm eine E-Mail bei jeder neuen Anmeldung.",
+      steps: [
+        "Öffne „Einstellungen“ und scrolle zu „Angemeldete Geräte“. Oben steht „Dieses Gerät“, darunter alle anderen mit Browser, System und letzter Aktivität.",
+        "Kennst du ein Gerät nicht mehr (z. B. altes Handy, Laptop bei Freunden), tippe auf „Abmelden“ und bestätige.",
+        "Mit „Alle anderen Geräte abmelden“ bleibst du nur auf dem aktuellen Gerät angemeldet.",
+        "Meldet sich dein Konto auf einem neuen Gerät an, bekommst du eine E-Mail mit Zeitpunkt und Gerät. Der Link darin führt direkt hierher.",
+      ],
+      tips: [
+        "Abgemeldete Geräte sind spätestens nach 15 Minuten draußen.",
+        "Warst du es nicht? Gerät abmelden und sofort dein Passwort ändern, am besten auch die Zwei-Faktor-Anmeldung einschalten.",
+        "Gespeichert werden nur Browser, System und Zeitpunkt, keine IP-Adresse und kein Ort.",
+      ],
+    },
     "monats-newsletter-app": {
       title: "Monats-Newsletter mit allen Neuerungen",
       summary: "Einmal im Monat eine kurze E-Mail mit allem, was in der App neu ist. Abmelden mit einem Klick.",
@@ -956,6 +971,21 @@ export const helpDe: HelpTexts = {
       tips: [
         "Deine Fotos sind privat. Nur du siehst sie, und später dein Coach, wenn du ihm das erlaubst.",
         "Gleiches Licht und gleiche Haltung machen den Vergleich leichter.",
+      ],
+    },
+    "fortschritt-mit-familie": {
+      title: "Fortschritt mit Familie teilen",
+      summary: "Ein Link nur zum Ansehen für Partner, Eltern oder Freunde. Du wählst, was sie sehen, und kannst ihn jederzeit zurückziehen.",
+      steps: [
+        "Öffne „Fortschritt“ und tippe auf „Mit Familie teilen“.",
+        "Gib ein, für wen der Link ist (z. B. „Mama“), und auf Wunsch deinen Vornamen für die Seite.",
+        "Wähle, was man sehen darf: Trainings pro Woche, Wochenserie, Gewichtsveränderung oder Aktivitäten. Lege fest, wie lange der Link gilt.",
+        "Tippe auf „Link erstellen“ und schick ihn per WhatsApp, kopiere ihn oder zeig den QR-Code. Unten siehst du alle Links mit Aufrufen und kannst jeden zurückziehen.",
+      ],
+      tips: [
+        "Der Link wird nur einmal angezeigt. Verloren? Einfach einen neuen erstellen und den alten zurückziehen.",
+        "Gewicht erscheint nur als Veränderung, nie als absoluter Wert. Fotos, Maße, Ernährung und Nachrichten werden nie geteilt.",
+        "Dein Coach sieht diese Links nicht. Höchstens 5 aktive Links gleichzeitig.",
       ],
     },
     "fortschritt-teilen": {
@@ -1509,6 +1539,53 @@ export const helpDe: HelpTexts = {
         "Pro Kunde gibt es einen aktiven Zielvertrag.",
       ],
     },
+    "sammel-planwechsel": {
+      title: "Sammel-Planwechsel",
+      summary: "Stelle mehrere Kunden auf einmal auf einen anderen Trainings- oder Ernährungsplan um, zum Beispiel wenn ein neuer Block startet.",
+      steps: [
+        "Öffne Training und tippe oben auf „Sammel-Planwechsel“. Für Ernährungspläne wechselst du oben auf „Ernährungspläne“.",
+        "Wähle bei „Von Plan“ den bisherigen Plan. Individuelle Kopien dieses Plans zählen automatisch mit.",
+        "Alle Kunden mit diesem Plan sind ausgewählt. Entferne die Haken bei Kunden, die bleiben sollen.",
+        "Wähle bei „Auf Plan“ den neuen Plan und den Starttag.",
+        "Prüfe die Zusammenfassung und tippe auf „Kunden umstellen“.",
+      ],
+      tips: [
+        "Der bisherige Plan endet am Vortag des Starts, der neue erscheint ab dem Starttag in der App deiner Kunden.",
+        "Ziel kann nur ein veröffentlichter Plan sein, keine individuelle Kopie.",
+        "Der Start darf höchstens 180 Tage in der Zukunft liegen.",
+      ],
+    },
+    "bewertungs-anfrage-meilenstein": {
+      title: "Bewertungs-Anfrage beim Meilenstein",
+      summary: "Die App bittet deine Kunden automatisch um eine kurze Erfolgsgeschichte, wenn sie einen Meilenstein erreichen. Genau dann, wenn sie am zufriedensten sind.",
+      steps: [
+        "Öffne Kundenbindung und wechsle auf „Puls & Bewertungen“.",
+        "Setze den Haken bei „Automatisch um eine Erfolgsgeschichte bitten“.",
+        "Wähle die Meilensteine: Ziel erreicht, 50 Trainings, 12 Wochen oder 6 Monate Betreuung.",
+        "Tippe auf „Speichern“. Ab jetzt prüft die App regelmäßig, wer einen Meilenstein erreicht hat.",
+        "Unten siehst du, welche Anfragen gestellt wurden. Eingereichte Geschichten gibst du wie gewohnt unter Erfolgsgeschichten frei.",
+      ],
+      tips: [
+        "Je Kunde und Meilenstein wird höchstens einmal gefragt.",
+        "Wer schon eine Erfolgsgeschichte eingereicht hat, wird nicht mehr gefragt.",
+        "Kunden ohne App-Zugang werden nicht gefragt.",
+      ],
+    },
+    "zufriedenheits-puls": {
+      title: "Zufriedenheits-Puls",
+      summary: "Eine einzige Frage, regelmäßig: Wie zufrieden bist du mit deinem Coaching, von 0 bis 10. So merkst du früh, wenn etwas nicht passt.",
+      steps: [
+        "Öffne Kundenbindung und wechsle auf „Puls & Bewertungen“.",
+        "Setze den Haken bei „Zufriedenheits-Puls fragen“ und wähle, wie oft gefragt wird (Standard alle 8 Wochen).",
+        "Tippe auf „Speichern“. Kunden sehen die Frage ab 14 Tagen Betreuung auf ihrer Startseite.",
+        "Rechts siehst du Durchschnitt, Antwortquote und die Verteilung in begeistert, zufrieden und kritisch.",
+        "Bei 6 oder weniger bekommst du sofort einen Hinweis. Die Antwort ist unter „Letzte Antworten“ mit „Nachfassen“ markiert.",
+      ],
+      tips: [
+        "Kunden können einen kurzen Kommentar dazuschreiben.",
+        "Die automatische Antwort außerhalb deiner Arbeitszeiten stellst du unter Nachrichten › Einstellungen ein.",
+      ],
+    },
     "abbruch-radar": {
       title: "Abbruch-Radar",
       summary: "Erkenne früh, welche Kunden abspringen könnten, und schick eine passende Nachricht.",
@@ -1698,6 +1775,21 @@ export const helpDe: HelpTexts = {
         "Der Code gilt 3 Minuten und nur einmal.",
         "Bestätige nur Codes, die du selbst angezeigt hast. Fremde QR-Codes immer ablehnen.",
         "Deine Zwei-Faktor-Anmeldung bleibt aktiv: Das neue Gerät fragt zusätzlich den Code ab.",
+      ],
+    },
+    "angemeldete-geraete-coach": {
+      title: "Angemeldete Geräte und Hinweis-Mail",
+      summary: "Behalte im Blick, wo dein Coach-Konto angemeldet ist, und melde Geräte aus der Ferne ab.",
+      steps: [
+        "Öffne „Einstellungen“ → „Angemeldete Geräte“. Du siehst jedes Gerät mit Browser, System, Anmeldezeit und letzter Aktivität.",
+        "Fremdes oder altes Gerät: auf „Abmelden“ klicken und bestätigen. Nach einem verlorenen Handy hilft „Alle anderen Geräte abmelden“.",
+        "Bei jeder Anmeldung auf einem neuen Gerät bekommst du automatisch eine E-Mail mit Zeitpunkt und Gerät.",
+        "Deine Kunden und Selbst-Tracker haben dieselbe Liste in ihren Einstellungen.",
+      ],
+      tips: [
+        "Abgemeldete Geräte sind spätestens nach 15 Minuten draußen.",
+        "Unbekannte Anmeldung? Gerät abmelden, Passwort ändern und Zwei-Faktor-Anmeldung einschalten.",
+        "Es werden keine IP-Adressen und keine Orte gespeichert.",
       ],
     },
     "monats-newsletter": {

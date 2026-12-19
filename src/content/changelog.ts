@@ -20,6 +20,16 @@ const de: Release[] = [
     "Protein-Preis: Preise eintragen und sehen, welche Eiweißquelle je 20 g Eiweiß am günstigsten ist, mit Vorschlägen aus der Einkaufsliste.",
     "Essen rund ums Training: aus deinen Trainingszeiten die Fenster für die Mahlzeit vorher, einen Snack und die Mahlzeit danach, mit Mengen passend zu deinem Gewicht.",
   ] },
+  { date: "2026-12-19", title: "Angemeldete Geräte, Hinweis-Mail bei neuer Anmeldung und Fortschritt mit Familie teilen", items: [
+    "Angemeldete Geräte: In den Einstellungen siehst du, wo dein Konto angemeldet ist, und meldest einzelne oder alle anderen Geräte aus der Ferne ab.",
+    "Hinweis-Mail: Meldet sich dein Konto auf einem neuen Gerät an, bekommst du eine E-Mail mit Zeitpunkt und Gerät.",
+    "Fortschritt mit Familie teilen: ein Link nur zum Ansehen mit Trainings pro Woche, Wochenserie und auf Wunsch Gewichtsveränderung. Gültigkeit wählbar, jederzeit zurückziehbar.",
+  ] },
+  { date: "2026-12-19", title: "Sammel-Planwechsel, Zufriedenheits-Puls und Bewertungs-Anfrage beim Meilenstein", items: [
+    "Sammel-Planwechsel: mehrere Kunden auf einmal auf einen neuen Trainings- oder Ernährungsplan umstellen, individuelle Kopien zählen mit.",
+    "Zufriedenheits-Puls: alle 8 Wochen eine kurze Frage von 0 bis 10 an deine Kunden, mit Durchschnitt, Verteilung und sofortigem Hinweis bei niedriger Bewertung.",
+    "Bewertungs-Anfrage beim Meilenstein: automatisch um eine Erfolgsgeschichte bitten, wenn ein Kunde sein Ziel erreicht, 50 Trainings schafft oder 12 Wochen dabei ist.",
+  ] },
   { date: "2026-12-19", title: "Training ohne Netz, Deload-Vorschlag, Trainingszeiten im Kalender und Serien-Joker", items: [
     "Training ohne Netz: Trainingswoche aufs Handy laden und im Studio ohne Empfang trainieren. Alles wird übertragen, sobald du wieder online bist.",
     "Deload-Vorschlag: Die App erkennt aus Trainingswochen, Anstrengung, Volumen und Erholungsampel, wann dir eine leichtere Woche guttut, und startet sie mit einem Tipp.",
@@ -387,6 +397,16 @@ const en: Release[] = [
     "Protein price: enter prices and see which protein source is cheapest per 20 g of protein, with suggestions from your shopping list.",
     "Eating around training: from your training times, the windows for the meal before, a snack and the meal after, with amounts that fit your weight.",
   ] },
+  { date: "2026-12-19", title: "Signed-in devices, alert email on new sign-in and sharing progress with family", items: [
+    "Signed-in devices: settings show where your account is signed in, and you can sign out single devices or all others remotely.",
+    "Alert email: when your account signs in on a new device, you get an email with time and device.",
+    "Share progress with family: a view-only link with workouts per week, weekly streak and optionally weight change. Choose how long it is valid, withdraw it any time.",
+  ] },
+  { date: "2026-12-19", title: "Bulk plan change, satisfaction pulse and review request at a milestone", items: [
+    "Bulk plan change: move several clients to a new training or nutrition plan at once, individual copies included.",
+    "Satisfaction pulse: a short question from 0 to 10 to your clients every 8 weeks, with average, distribution and an instant alert on low ratings.",
+    "Review request at a milestone: automatically ask for a success story when a client reaches their goal, completes 50 workouts or has been with you for 12 weeks.",
+  ] },
   { date: "2026-12-19", title: "Offline training, deload suggestion, training times in your calendar and streak jokers", items: [
     "Train without signal: save your training week to your phone and train at the gym without reception. Everything is sent once you are back online.",
     "Deload suggestion: the app recognises from training weeks, effort, volume and the recovery light when a lighter week will do you good, and starts it with one tap.",
@@ -753,6 +773,16 @@ const tr: Release[] = [
     "Bağlantıdan tarif: internetteki bir tariften malzemeleri ve adımları al, besin değerlerini uygulama besin veritabanından kendisi tahmin eder.",
     "Protein fiyatı: fiyatları gir ve 20 g protein başına en uygun protein kaynağını gör, alışveriş listesinden önerilerle.",
     "Antrenman öncesi ve sonrası beslenme: antrenman saatlerinden önceki öğün, atıştırmalık ve sonraki öğün için pencereler, kilona uygun miktarlarla.",
+  ] },
+  { date: "2026-12-19", title: "Oturum açık cihazlar, yeni girişte uyarı e-postası ve ilerlemeyi ailenle paylaşma", items: [
+    "Oturum açık cihazlar: Ayarlarda hesabının nerede açık olduğunu görür, tek tek veya diğer tüm cihazlarda oturumu uzaktan kapatırsın.",
+    "Uyarı e-postası: Hesabına yeni bir cihazdan giriş yapıldığında zaman ve cihaz bilgisiyle e-posta alırsın.",
+    "İlerlemeni ailenle paylaş: haftalık antrenmanlar, haftalık seri ve istersen kilo değişimi içeren, sadece görüntüleme bağlantısı. Geçerlilik süresi seçilebilir, istediğin zaman geri çekilebilir.",
+  ] },
+  { date: "2026-12-19", title: "Toplu plan değişikliği, memnuniyet nabzı ve kilometre taşında değerlendirme isteği", items: [
+    "Toplu plan değişikliği: birden fazla danışanı tek seferde yeni bir antrenman veya beslenme planına geçir, kişiye özel kopyalar dahil.",
+    "Memnuniyet nabzı: her 8 haftada bir danışanlarına 0'dan 10'a kısa bir soru, ortalama, dağılım ve düşük puanda anında bildirim.",
+    "Kilometre taşında değerlendirme isteği: danışan hedefine ulaştığında, 50 antrenmanı tamamladığında veya 12 haftadır seninle olduğunda otomatik olarak başarı hikâyesi iste.",
   ] },
   { date: "2026-12-19", title: "İnternetsiz antrenman, deload önerisi, takvimde antrenman saatleri ve seri jokerleri", items: [
     "İnternetsiz antrenman: antrenman haftanı telefona kaydet ve salonda çekim olmadan antrenman yap. Tekrar çevrimiçi olunca her şey aktarılır.",

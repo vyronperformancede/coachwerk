@@ -28,6 +28,8 @@ import { seedLeadQuiz } from "./lead-quiz-demo.mjs";
 import { seedCoachGrowth } from "./coach-growth-demo.mjs";
 import { seedSTraining } from "./s-training-demo.mjs";
 import { seedSNutrition } from "./s-nutrition-demo.mjs";
+import { seedDevices, seedFamilyLinks } from "./s-all-demo.mjs";
+import { seedCoachS3 } from "./coach-s3-demo.mjs";
 import { clearSubstitutions, seedSubstitution } from "./substitution-demo.mjs";
 import { localizeChallenges, seedTeamChallenge } from "./challenge-demo.mjs";
 import { localizeCycle, seedCycle } from "./cycle-demo.mjs";
@@ -68,6 +70,10 @@ const compareQuery = [lena.id, ...compareIds.filter((id) => id !== lena.id)].sli
 const checkin = (await admin.from("checkins").select("id").eq("client_id", lena.id).eq("status", "submitted").limit(1).single()).data;
 const nplan = (await admin.from("nutrition_plans").select("id").eq("organization_id", demoOrg).or("description.is.null,description.neq.demo:shopping").order("created_at").limit(1).single()).data;
 const jana = await selfClient(admin, cfg.self.email);
+// Runde 4 Alle: zusätzliche angemeldete Geräte (Handy, Büro-PC) bei Jana und beim Demo-Coach
+const janaUser = (await admin.from("clients").select("user_id").eq("id", jana.id).single()).data.user_id;
+await seedDevices(admin, { email: cfg.self.email, password: cfg.password });
+if (DEMO_PASSWORD) await seedDevices(admin, { email: "coach@demo.coachwerk.invalid", password: DEMO_PASSWORD });
 const space = (await admin.from("community_spaces").select("id").eq("organization_id", demoOrg).eq("name", "Alle Kunden").maybeSingle()).data;
 const squat = (await admin.from("exercises").select("id").is("organization_id", null).eq("slug", "back-squat").single()).data;
 // Lauftraining: Halbmarathon-Plan + Läufe (Jana selbst, Lena vom Coach), falls noch nicht vorhanden
@@ -189,6 +195,9 @@ if (!pdfOnly) {
       await seedSTraining(admin, { org: demoOrg, clientId: lena.id, locale });
       // Runde 4 Ernährung: importierte Rezepte, Protein-Preise, Trainingszeiten bei Jana
       await seedSNutrition(admin, { org: jana.organization_id, clientId: jana.id, locale });
+      await seedFamilyLinks(admin, { org: jana.organization_id, clientId: jana.id, userId: janaUser, locale });
+      // Runde 4 Coach: Zufriedenheits-Puls und Bewertungs-Anfragen
+      await seedCoachS3(admin, { org: demoOrg, locale, lenaId: lena.id });
       // Speisekarten-Scanner: Schalter, Freischaltung, heutige Einträge in der Aufnahmesprache (Foto: node scripts/help/menu-demo-image.mjs)
       if (list.some((a) => a.shot.focus === "scan:menu")) await prepareMenuScan(admin, { email: cfg.self.email, demoOrg, locale });
       // Kühlschrank-Rezept: wie oben (Foto: node scripts/help/fridge-demo-image.mjs)
