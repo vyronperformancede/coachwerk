@@ -13,6 +13,7 @@ import { seedTogether } from "../help/together-demo.mjs";
 import { seedGymTools } from "../help/gym-tools-demo.mjs";
 import { seedSTraining } from "../help/s-training-demo.mjs";
 import { seedDevices, seedFamilyDemoLink, seedFamilyLinks } from "../help/s-all-demo.mjs";
+import { seedCoachS3 } from "../help/coach-s3-demo.mjs";
 import { prepareSelfWishes } from "../help/admin-growth-demo.mjs";
 import { seedNutriTools } from "../help/nutri-tools-demo.mjs";
 import { DUEL_CODES, seedNutriExtra } from "../help/nutri-extra-demo.mjs";
@@ -128,6 +129,14 @@ async function prepareCoachTools(locale) {
 
 /** Schnellmodus, Vergleich, Tipp-Karten: Vergleichs-Auswahl aus aktiven Demo-Kunden (Lena zuerst). */
 let compareQuery = "";
+/** Runde 4 Coach: Puls-Antworten, Bewertungs-Anfragen und offene Frage bei Lena in der Aufnahmesprache (nur lokal). */
+async function prepareCoachS3(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { data: lena } = await sb.from("clients").select("id").eq("organization_id", cfg.demoOrg).eq("first_name", "Lena").single();
+  await seedCoachS3(sb, { org: cfg.demoOrg, locale, lenaId: lena.id });
+}
+
 async function prepareCoachSpeed() {
   const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
@@ -1428,6 +1437,17 @@ export const CLIPS = [
     { go: "/app/tipp-karten" }, { wait: 900 },
     { tap: true, target: 'main button.rounded-full >> nth=1' }, { wait: 1800 },
     { tap: true, target: 'main [role="radio"] >> nth=1' }, { wait: 2600 },
+  ] },
+  // Sammel-Planwechsel (ohne Absenden), Zufriedenheits-Puls und Bewertungs-Anfragen
+  { id: "coach-coachFeedback", feature: "coachFeedback", as: "coach", device: "desktop", start: "/app/training/sammelwechsel", prepare: prepareCoachS3, steps: [
+    { wait: 1400 },
+    { hover: true, target: '[data-testid="bulk-clients"] li:nth-child(2)' }, { wait: 900 },
+    { run: async (page) => { await page.locator('[data-testid="bulk-to"]').selectOption({ index: 1 }); } }, { wait: 800 },
+    { hover: true, target: '[data-testid="bulk-summary"]' }, { wait: 2400 },
+    { go: "/app/kundenbindung?tab=pulse" }, { wait: 1200 },
+    { hover: true, target: '[data-testid="pulse-stats"]' }, { wait: 2000 },
+    { scrollTo: '[data-testid="pulse-recent"]', ms: 1400 }, { wait: 2400 },
+    { scrollTo: '[data-testid="review-log"]', ms: 1400 }, { wait: 2400 },
   ] },
   // Warteliste, Kunden werben Kunden, Erfolgs-Galerie und Warteliste auf der Coach-Website
   { id: "coach-siteGrowth", feature: "siteGrowth", as: "coach", device: "desktop", start: "/app/warteliste", prepare: prepareCoachGrowth, steps: [

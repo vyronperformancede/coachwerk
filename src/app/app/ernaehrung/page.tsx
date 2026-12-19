@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Apple, BookOpen, LibraryBig, Salad } from "lucide-react";
+import { Apple, BookOpen, LibraryBig, Repeat, Salad } from "lucide-react";
 import { loadEntitlements } from "@/server/billing";
 import { getT } from "@/i18n/server";
 import { formatDate } from "@/i18n/format";
@@ -43,6 +43,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/app/er
             {hasLibrary && <ButtonLink href="/app/vorlagen?tab=nutrition" variant="secondary"><LibraryBig className="size-4" aria-hidden />{t("templateLibrary.startFromLibrary")}</ButtonLink>}
             <ButtonLink href="/app/ernaehrung/lebensmittel" variant="secondary"><Apple className="size-4" aria-hidden />{t("nutrition.foods")}</ButtonLink>
             <ButtonLink href="/app/ernaehrung/rezepte" variant="secondary"><BookOpen className="size-4" aria-hidden />{t("nutrition.recipes")}</ButtonLink>
+            <ButtonLink href="/app/training/sammelwechsel?art=ernaehrung" variant="secondary"><Repeat className="size-4" aria-hidden />{t("coachS3.bulk.link")}</ButtonLink>
           </>
         }
       />

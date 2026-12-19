@@ -1478,6 +1478,53 @@ export const helpDe: HelpTexts = {
         "Pro Kunde gibt es einen aktiven Zielvertrag.",
       ],
     },
+    "sammel-planwechsel": {
+      title: "Sammel-Planwechsel",
+      summary: "Stelle mehrere Kunden auf einmal auf einen anderen Trainings- oder Ernährungsplan um, zum Beispiel wenn ein neuer Block startet.",
+      steps: [
+        "Öffne Training und tippe oben auf „Sammel-Planwechsel“. Für Ernährungspläne wechselst du oben auf „Ernährungspläne“.",
+        "Wähle bei „Von Plan“ den bisherigen Plan. Individuelle Kopien dieses Plans zählen automatisch mit.",
+        "Alle Kunden mit diesem Plan sind ausgewählt. Entferne die Haken bei Kunden, die bleiben sollen.",
+        "Wähle bei „Auf Plan“ den neuen Plan und den Starttag.",
+        "Prüfe die Zusammenfassung und tippe auf „Kunden umstellen“.",
+      ],
+      tips: [
+        "Der bisherige Plan endet am Vortag des Starts, der neue erscheint ab dem Starttag in der App deiner Kunden.",
+        "Ziel kann nur ein veröffentlichter Plan sein, keine individuelle Kopie.",
+        "Der Start darf höchstens 180 Tage in der Zukunft liegen.",
+      ],
+    },
+    "bewertungs-anfrage-meilenstein": {
+      title: "Bewertungs-Anfrage beim Meilenstein",
+      summary: "Die App bittet deine Kunden automatisch um eine kurze Erfolgsgeschichte, wenn sie einen Meilenstein erreichen. Genau dann, wenn sie am zufriedensten sind.",
+      steps: [
+        "Öffne Kundenbindung und wechsle auf „Puls & Bewertungen“.",
+        "Setze den Haken bei „Automatisch um eine Erfolgsgeschichte bitten“.",
+        "Wähle die Meilensteine: Ziel erreicht, 50 Trainings, 12 Wochen oder 6 Monate Betreuung.",
+        "Tippe auf „Speichern“. Ab jetzt prüft die App regelmäßig, wer einen Meilenstein erreicht hat.",
+        "Unten siehst du, welche Anfragen gestellt wurden. Eingereichte Geschichten gibst du wie gewohnt unter Erfolgsgeschichten frei.",
+      ],
+      tips: [
+        "Je Kunde und Meilenstein wird höchstens einmal gefragt.",
+        "Wer schon eine Erfolgsgeschichte eingereicht hat, wird nicht mehr gefragt.",
+        "Kunden ohne App-Zugang werden nicht gefragt.",
+      ],
+    },
+    "zufriedenheits-puls": {
+      title: "Zufriedenheits-Puls",
+      summary: "Eine einzige Frage, regelmäßig: Wie zufrieden bist du mit deinem Coaching, von 0 bis 10. So merkst du früh, wenn etwas nicht passt.",
+      steps: [
+        "Öffne Kundenbindung und wechsle auf „Puls & Bewertungen“.",
+        "Setze den Haken bei „Zufriedenheits-Puls fragen“ und wähle, wie oft gefragt wird (Standard alle 8 Wochen).",
+        "Tippe auf „Speichern“. Kunden sehen die Frage ab 14 Tagen Betreuung auf ihrer Startseite.",
+        "Rechts siehst du Durchschnitt, Antwortquote und die Verteilung in begeistert, zufrieden und kritisch.",
+        "Bei 6 oder weniger bekommst du sofort einen Hinweis. Die Antwort ist unter „Letzte Antworten“ mit „Nachfassen“ markiert.",
+      ],
+      tips: [
+        "Kunden können einen kurzen Kommentar dazuschreiben.",
+        "Die automatische Antwort außerhalb deiner Arbeitszeiten stellst du unter Nachrichten › Einstellungen ein.",
+      ],
+    },
     "abbruch-radar": {
       title: "Abbruch-Radar",
       summary: "Erkenne früh, welche Kunden abspringen könnten, und schick eine passende Nachricht.",

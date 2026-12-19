@@ -260,7 +260,7 @@ export const enExt: ExtMessages = {
   retention: {
     title: "Retention",
     subtitle: "Spot early who might drop out and reach out in time. You always decide and write.",
-    tabs: { radar: "Churn radar", overview: "Hints", surveys: "Surveys" },
+    tabs: { radar: "Churn radar", overview: "Hints", surveys: "Surveys", pulse: "Pulse & reviews" },
     signalsHint: "Each hint states its reason. A churn-risk rating with a suggested message is in the churn radar.",
     inactiveFor: "No activity for",
     days: "{count} days",

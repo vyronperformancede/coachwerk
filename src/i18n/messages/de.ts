@@ -45,6 +45,7 @@ import { deNutriTools } from "./nutri-tools/de";
 import { deNutriExtra } from "./nutri-extra/de";
 import { deSTraining } from "./s-training/de";
 import { deSAll } from "./s-all/de";
+import { deCoachS3 } from "./coach-s3/de";
 import { deCoachExtra } from "./coach-extra/de";
 import { deCoachGrowth } from "./coach-growth/de";
 import { deAccountExtra } from "./account-extra/de";
@@ -95,6 +96,7 @@ export const de = {
   nutriExtra: deNutriExtra,
   sTraining: deSTraining,
   sAll: deSAll,
+  coachS3: deCoachS3,
   coachExtra: deCoachExtra,
   coachGrowth: deCoachGrowth,
   accountExtra: deAccountExtra,
@@ -2715,6 +2717,7 @@ export const de = {
     open: "Benachrichtigungen öffnen",
     types: {
       testimonials: { requested: "Dein Coach bittet dich um eine kurze Erfolgsgeschichte." },
+      pulse: { asked: "Kurze Frage: Wie zufrieden bist du mit deinem Coaching?", low: "Ein Kunde hat im Zufriedenheits-Puls eine niedrige Bewertung gegeben." },
       social_post: { requested: "Dein Coach bittet dich, einen Erfolgspost für Social Media freizugeben.", granted: "Ein Kunde hat einen Erfolgspost für Social Media freigegeben.", withdrawn: "Ein Kunde hat die Freigabe für Erfolgsposts widerrufen. Bitte lösche bereits veröffentlichte Beiträge." },
       move_snack: { due: "Zeit für einen Bewegungs-Snack: 2 Minuten, dann geht es weiter." },
       questions: { new: "Dein Kunde hat eine neue Frage gestellt." },
@@ -3652,6 +3655,7 @@ export const de = {
       coachDay: { title: "Heute-Liste und Fragen-Kiste", text: "Alles für heute mit geschätzter Zeit, Fragen deiner Kunden als Agenda, Klienten-Gedächtnis und Antwortzeit-Ampel." },
       coachPlans: { title: "Plan-Warnungen und Abschluss-Bericht", text: "Warnungen bei Beschwerden, Plan-Änderungen mit Begründung, Erhaltungsplan, Paketpreis-Rechner und Kalender-Abo." },
       coachSpeed: { title: "Schnellmodus, Kunden-Vergleich und Tipp-Karten", text: "Check-ins nacheinander per Tastatur mit Textbausteinen abarbeiten, bis zu 4 Kunden nebeneinander vergleichen und Fitness-Tipps als Instagram-Bild in deinem Branding erstellen." },
+      coachFeedback: { title: "Sammel-Planwechsel, Zufriedenheits-Puls & Bewertungs-Anfrage", text: "Viele Kunden mit einem Klick auf einen neuen Plan umstellen. Alle 8 Wochen eine kurze Zufriedenheits-Frage mit Hinweis bei schlechter Bewertung, und automatisch um eine Erfolgsgeschichte bitten, wenn ein Kunde einen Meilenstein erreicht." },
       siteGrowth: { title: "Warteliste und Empfehlungen", text: "Warteliste auf deiner Website, Kunden werben Kunden und eine Erfolgs-Galerie mit Freigabe." },
       forecast: { title: "Ziel-Prognose", text: "„Wenn du so weitermachst, erreichst du dein Ziel am 14. März“: Prognose aus den Messwerten deiner Kunden mit Kurve, Im-Plan-Ampel und Was-wäre-wenn-Regler fürs Wochentempo." },
       socialPost: { title: "Erfolgsgeschichten für Instagram", text: "Mit Einwilligung deines Kunden entsteht aus Vorher/Nachher, Gewichtsverlauf und Bestwerten ein fertiger Beitrag, eine Story oder ein Reel in deinem Branding. Der Kunde bestimmt, was gezeigt wird." },
@@ -3760,6 +3764,7 @@ export const de = {
     gymCard: "Gym-Karte",
     offlineTraining: "Training ohne Netz",
     trainingTimes: "Trainingszeiten",
+    bulkPlanChange: "Sammel-Planwechsel",
     machineMemory: "Geräte-Gedächtnis",
     rewards: "Eigene Belohnungen",
     insights: "Einblicke",

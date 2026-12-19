@@ -258,7 +258,7 @@ export const trExt: ExtMessages = {
   retention: {
     title: "Bağlılık",
     subtitle: "Kimin bırakabileceğini erkenden fark et ve zamanında iletişime geç. Kararı ve mesajı her zaman sen verirsin.",
-    tabs: { radar: "Bırakma radarı", overview: "İpuçları", surveys: "Anketler" },
+    tabs: { radar: "Bırakma radarı", overview: "İpuçları", surveys: "Anketler", pulse: "Nabız ve değerlendirmeler" },
     signalsHint: "Her ipucu sebebini belirtir. Mesaj önerili bırakma riski değerlendirmesi bırakma radarında.",
     inactiveFor: "Aktivite olmayan süre",
     days: "{count} gün",

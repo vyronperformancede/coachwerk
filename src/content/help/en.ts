@@ -1474,6 +1474,53 @@ export const helpEn: HelpTexts = {
         "There is one active goal contract per client.",
       ],
     },
+    "sammel-planwechsel": {
+      title: "Bulk plan change",
+      summary: "Move several clients to another training or nutrition plan at once, for example when a new block starts.",
+      steps: [
+        "Open Training and tap “Bulk plan change” at the top. For nutrition plans, switch to “Nutrition plans” at the top.",
+        "Under “From plan”, choose the current plan. Individual copies of this plan are included automatically.",
+        "All clients with this plan are selected. Untick clients who should stay.",
+        "Under “To plan”, choose the new plan and the start day.",
+        "Check the summary and tap “Switch clients”.",
+      ],
+      tips: [
+        "The current plan ends the day before the start, the new one appears in your clients' app from the start day.",
+        "Only a published plan can be the target, not an individual copy.",
+        "The start can be at most 180 days ahead.",
+      ],
+    },
+    "bewertungs-anfrage-meilenstein": {
+      title: "Review request at a milestone",
+      summary: "The app automatically asks your clients for a short success story when they reach a milestone. Exactly when they are happiest.",
+      steps: [
+        "Open Retention and switch to “Pulse & reviews”.",
+        "Tick “Automatically ask for a success story”.",
+        "Choose the milestones: goal reached, 50 workouts, 12 weeks or 6 months of coaching.",
+        "Tap “Save”. From now on the app regularly checks who has reached a milestone.",
+        "Below you see which requests were sent. You approve submitted stories as usual under success stories.",
+      ],
+      tips: [
+        "Each client is asked at most once per milestone.",
+        "Anyone who has already submitted a success story is not asked again.",
+        "Clients without app access are not asked.",
+      ],
+    },
+    "zufriedenheits-puls": {
+      title: "Satisfaction pulse",
+      summary: "One single question, regularly: how satisfied are you with your coaching, from 0 to 10. So you notice early when something is off.",
+      steps: [
+        "Open Retention and switch to “Pulse & reviews”.",
+        "Tick “Ask the satisfaction pulse” and choose how often to ask (default every 8 weeks).",
+        "Tap “Save”. Clients see the question on their home screen from 14 days of coaching.",
+        "On the right you see the average, response rate and the split into delighted, satisfied and critical.",
+        "At 6 or lower you get a notification right away. The answer is marked “Follow up” under “Latest answers”.",
+      ],
+      tips: [
+        "Clients can add a short comment.",
+        "You set up the automatic reply outside your working hours under Messages › Settings.",
+      ],
+    },
     "abbruch-radar": {
       title: "Churn radar",
       summary: "Spot early which clients might drop out and send a fitting message.",
