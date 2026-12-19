@@ -45,6 +45,7 @@ export default async function NutritionSettingsPage() {
       {!data?.hide_calories && (
         <WeekBankSettings
           kcalGoal={data?.kcal_goal ?? null}
+          trainingDays={data?.training_weekdays ?? []}
           values={{ weekStart: data?.week_start ?? 0, mode: (data?.bank_mode ?? "even") as BankMode, boost: data?.bank_boost?.length === 7 ? (data.bank_boost as (number | null)[]) : [null, null, null, null, null, null, null], proteinFixed: data?.bank_protein_fixed ?? true,
             min: { unit: (data?.bank_min_unit ?? "pct") as BankMinUnit, value: data?.bank_min_value ?? null }, minLocked: data?.bank_min_by_staff ?? false }}
         />

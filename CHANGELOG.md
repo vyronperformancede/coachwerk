@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] – Wochenkonto: Trainingstage im Vorschlag automatisch höher (2026-12-19)
+
+### Geändert
+- `bankBase(goal, boost, counted, train)`: im Modus „Trainingstage“ bekommen automatische Trainingstage +10 % (`BANK_TRAIN_BUMP`) des Tagesziels, die übrigen automatischen Tage gleichen aus (höchstens −10 %), Wochensumme unverändert; `weekBank` und die Wochenkonto-Einstellungen (Hinweis, Feldnotiz „auto · Training“) nutzen das. Keine Migration.
+
 ## [Unreleased] – Wochenkonto: Untergrenze je Tag einstellbar, Tippen ersetzt Wert (2026-12-19)
 
 ### Neu
