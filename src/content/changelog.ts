@@ -14,6 +14,10 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "Training: Tasten der Übungskarte erklärt, Überspringen mit Rückgängig", items: [
+    "Lange drücken (am Computer: darüberfahren) zeigt bei jeder Taste der Übungskarte, was sie tut.",
+    "Übersprungene Übungen zeigen jetzt klar, was gezählt wird, und lassen sich mit „Rückgängig“ zurückholen.",
+  ] },
   { date: "2026-12-19", title: "Wochenkonto: Trainingstage automatisch höher", items: [
     "Im Modus „Bevorzugt auf Trainingstage“ bekommen deine eingetragenen Trainingstage im Vorschlag automatisch 10 % mehr. Die übrigen Tage gleichen aus, die Wochensumme bleibt gleich.",
   ] },
@@ -402,6 +406,10 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "Training: exercise card buttons explained, skip with undo", items: [
+    "Press and hold (on a computer: hover) any button on an exercise card to see what it does.",
+    "Skipped exercises now say clearly what counts and can be brought back with “Undo”.",
+  ] },
   { date: "2026-12-19", title: "Weekly budget: training days higher automatically", items: [
     "In “Mainly on training days” mode, your training days automatically get 10 % more in the suggestion. The other days balance it out and the weekly total stays the same.",
   ] },
@@ -790,6 +798,10 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "Antrenman: egzersiz kartı tuşları açıklandı, geri alınabilir atlama", items: [
+    "Egzersiz kartındaki bir tuşa basılı tut (bilgisayarda üzerine gel), ne yaptığını gösterir.",
+    "Atlanan egzersizler artık neyin sayıldığını açıkça gösterir ve „Geri al“ ile geri getirilebilir.",
+  ] },
   { date: "2026-12-19", title: "Haftalık hesap: antrenman günleri otomatik daha yüksek", items: [
     "“Öncelikle antrenman günlerine” modunda girdiğin antrenman günleri öneride otomatik olarak %10 daha fazla alır. Diğer günler dengeler, haftalık toplam aynı kalır.",
   ] },

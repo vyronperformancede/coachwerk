@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] – Übungskarte: Tasten erklärt, Überspringen mit Rückgängig (2026-12-19)
+
+### Geändert
+- Neues `IconAction` (`src/components/ui/icon-action.tsx`): Icon-Taste mit `aria-label` und Erklärungsblase bei langem Drücken (Touch, ohne Aktion auszulösen), Mauszeiger oder Tastatur-Fokus; im Trainings-Tracker für Info, Muskeln, Tauschen, Überspringen und Entfernen.
+- Übersprungene Übung: Hinweiskasten „Übersprungen – …“ (mit Zahl bereits abgehakter Sätze) und Taste „Rückgängig“; Überspringen-Taste gold, solange aktiv. Hilfe-Artikel „Training aufzeichnen“ (de/en/tr) um zwei Tipps ergänzt. Keine Migration.
+
 ## [Unreleased] – Wochenkonto: Trainingstage im Vorschlag automatisch höher (2026-12-19)
 
 ### Geändert
