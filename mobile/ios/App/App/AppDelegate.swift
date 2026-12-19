@@ -6,6 +6,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         // HealthKit-Hintergrundzustellung muss bei jedem Start neu registriert werden
         HealthBackground.shared.start()
         GymReminder.shared.start()
+        WatchBridge.shared.start()
         return true
     }
 

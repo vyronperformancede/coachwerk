@@ -61,6 +61,7 @@ public class A1NativePlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDel
         }
         SharedStore.set(json, for: "widget")
         WidgetCenter.shared.reloadAllTimelines()
+        WatchBridge.shared.update(["widgetJson": json])
         call.resolve()
     }
 
@@ -201,12 +202,14 @@ public class A1NativePlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDel
         guard let token = call.getString("token"), token.hasPrefix("rcv_"), token.count < 200 else { call.reject("invalid"); return }
         SharedStore.set(Data(token.utf8), for: "healthToken")
         HealthBackground.shared.start()
+        WatchBridge.shared.update(["token": token])
         call.resolve()
     }
 
     @objc func clearBackgroundSync(_ call: CAPPluginCall) {
         SharedStore.remove("healthToken")
         HealthBackground.shared.stop()
+        WatchBridge.shared.update(["token": ""])
         call.resolve()
     }
 

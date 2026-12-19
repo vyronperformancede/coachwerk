@@ -13,7 +13,7 @@ import { isDone, isDueOn } from "@/lib/habits";
 import { isoDateInTz } from "@/lib/training-schedule";
 import type { WidgetData } from "@/lib/native/a1";
 
-const LABELS = ["today", "kcalLeft", "kcalOver", "protein", "training", "rest", "noTraining", "recovery", "green", "yellow", "red", "habits", "open", "siriKcal", "siriNoData", "rest_timer", "interval", "fasting", "workout"] as const;
+const LABELS = ["today", "kcalLeft", "kcalOver", "protein", "training", "rest", "noTraining", "recovery", "green", "yellow", "red", "habits", "open", "siriKcal", "siriNoData", "rest_timer", "interval", "fasting", "workout", "watchStrength", "watchRun", "watchEnd"] as const;
 
 /**
  * Kurzfassung des Tages für die Widgets der iPhone-App (Kalorien übrig, Training, Erholungsampel, Gewohnheiten).

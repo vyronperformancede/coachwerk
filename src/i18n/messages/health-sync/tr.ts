@@ -36,6 +36,7 @@ export const trHealthSync = {
   },
   siri: { waterAdded: "{ml} ml su eklendi." },
   widget: {
+    watchStrength: "Kuvvet", watchRun: "Koşu", watchEnd: "Bitir",
     today: "Bugün", kcalLeft: "kcal kaldı", kcalOver: "kcal fazla", protein: "g protein kaldı", training: "Antrenman", rest: "Dinlenme günü",
     noTraining: "Planlı antrenman yok", recovery: "Toparlanma", green: "Yeşil", yellow: "Sarı", red: "Kırmızı", habits: "Alışkanlıklar",
     open: "A-I-1'i aç", siriKcal: "Bugün {n} kilokalori hakkın kaldı.", siriNoData: "Bugün için kalori hedefi yok.",
@@ -52,6 +53,8 @@ export const trHealthSync = {
     notifyTitle: "Salondasın 💪",
     notifyBody: "Antrenmanını başlatmak için dokun.",
   },
+  live: { bpm: "{bpm} bpm canlı", since: "{minutes} dk'dır", hint: "Antrenman sırasında Apple Watch'tan gelen nabız. Yalnızca toparlanma verileri seninle paylaşıldığı sürece görünür." },
+  watch: { title: "Apple Watch", text: "Saatte kalan kaloriyi, antrenmanı ve toparlanmayı görür, nabızla antrenman başlatırsın. „Arka planda toparlanma“ açıksa ve toparlanma verilerini koçunla paylaşıyorsan, koçun nabzını canlı görür." },
   settingsCard: { title: "Apple Health", text: "Adımları, kiloyu, antrenmanları ve toparlanmayı otomatik aktar.", open: "Ayarla" },
   workoutTypes: { traditionalStrengthTraining: "Kuvvet antrenmanı", functionalStrengthTraining: "Fonksiyonel kuvvet antrenmanı", highIntensityIntervalTraining: "HIIT", crossTraining: "Cross antrenman", coreTraining: "Core antrenmanı", yoga: "Yoga", pilates: "Pilates", mixedCardio: "Karma kardiyo", boxing: "Boks", dance: "Dans", flexibility: "Esneklik", cooldown: "Soğuma", soccer: "Futbol", tennis: "Tenis", basketball: "Basketbol", martialArts: "Dövüş sanatları", climbing: "Tırmanış", jumpRope: "İp atlama" },
   source: "Apple Health'ten",

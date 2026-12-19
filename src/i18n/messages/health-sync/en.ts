@@ -36,6 +36,7 @@ export const enHealthSync = {
   },
   siri: { waterAdded: "{ml} ml of water logged." },
   widget: {
+    watchStrength: "Strength", watchRun: "Run", watchEnd: "End",
     today: "Today", kcalLeft: "kcal left", kcalOver: "kcal over", protein: "g protein to go", training: "Workout", rest: "Rest day",
     noTraining: "No workout planned", recovery: "Recovery", green: "Green", yellow: "Yellow", red: "Red", habits: "Habits",
     open: "Open A-I-1", siriKcal: "You have {n} calories left today.", siriNoData: "There is no calorie target set for today.",
@@ -52,6 +53,8 @@ export const enHealthSync = {
     notifyTitle: "You're at the gym 💪",
     notifyBody: "Tap here to start your workout.",
   },
+  live: { bpm: "{bpm} bpm live", since: "for {minutes} min", hint: "Heart rate from the Apple Watch during a workout. Only visible while recovery data is shared with you." },
+  watch: { title: "Apple Watch", text: "On the Watch you see calories left, workout and recovery and can start a workout with heart rate. With “Recovery in the background” on, your coach sees your heart rate live if you share recovery data with them." },
   settingsCard: { title: "Apple Health", text: "Import steps, weight, workouts and recovery automatically.", open: "Set up" },
   workoutTypes: { traditionalStrengthTraining: "Strength training", functionalStrengthTraining: "Functional strength training", highIntensityIntervalTraining: "HIIT", crossTraining: "Cross training", coreTraining: "Core training", yoga: "Yoga", pilates: "Pilates", mixedCardio: "Mixed cardio", boxing: "Boxing", dance: "Dance", flexibility: "Flexibility", cooldown: "Cooldown", soccer: "Football", tennis: "Tennis", basketball: "Basketball", martialArts: "Martial arts", climbing: "Climbing", jumpRope: "Jump rope" },
   source: "from Apple Health",

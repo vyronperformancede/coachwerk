@@ -3797,6 +3797,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"live_pulse": {
+                  Row: {
+                    "bpm": number,"client_id": string,"ended_at": string | null,"measured_at": string,"organization_id": string,"started_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bpm": number,"client_id": string,"ended_at"?: string | null,"measured_at"?: string,"organization_id": string,"started_at"?: string | null
+                  }
+                  Update: {
+                    "bpm"?: number,"client_id"?: string,"ended_at"?: string | null,"measured_at"?: string,"organization_id"?: string,"started_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "live_pulse_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "live_pulse_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"live_sessions": {
                   Row: {
                     "coach_user_id": string,"created_at": string,"finished_at": string | null,"group_id": string | null,"id": string,"notes": string | null,"organization_id": string,"started_at": string,"status": string,"title": string,"updated_at": string
@@ -7348,6 +7374,9 @@ isOneToOne: false
                            },
 "link_coach_request":
 { Args: { "p_code": string,"p_request": string }; Returns: string
+                           },
+"live_pulse_ingest":
+{ Args: { "p_bpm": number,"p_end": boolean,"p_hash": string,"p_started": string }; Returns: string
                            },
 "log_event":
 { Args: { "p_action": string,"p_entity_id"?: string,"p_entity_type": string,"p_metadata"?: Json,"p_org": string }; Returns: undefined

@@ -36,6 +36,7 @@ export const deHealthSync = {
   },
   siri: { waterAdded: "{ml} ml Wasser eingetragen." },
   widget: {
+    watchStrength: "Kraft", watchRun: "Laufen", watchEnd: "Beenden",
     today: "Heute", kcalLeft: "kcal übrig", kcalOver: "kcal drüber", protein: "g Protein offen", training: "Training", rest: "Ruhetag",
     noTraining: "Kein Training geplant", recovery: "Erholung", green: "Grün", yellow: "Gelb", red: "Rot", habits: "Gewohnheiten",
     open: "Öffne A-I-1", siriKcal: "Du hast heute noch {n} Kilokalorien übrig.", siriNoData: "Für heute ist kein Kalorienziel gesetzt.",
@@ -52,6 +53,8 @@ export const deHealthSync = {
     notifyTitle: "Du bist im Studio 💪",
     notifyBody: "Tippe hier, um dein Training zu starten.",
   },
+  live: { bpm: "{bpm} bpm live", since: "seit {minutes} Min.", hint: "Puls von der Apple Watch während des Trainings. Nur sichtbar, solange die Erholungsdaten mit dir geteilt sind." },
+  watch: { title: "Apple Watch", text: "Auf der Watch siehst du Kalorien übrig, Training und Erholung und startest ein Training mit Puls. Ist „Erholung im Hintergrund“ an, sieht dein Coach deinen Puls live, wenn du die Erholungsdaten mit ihm teilst." },
   settingsCard: { title: "Apple Health", text: "Schritte, Gewicht, Workouts und Erholung automatisch übernehmen.", open: "Einstellen" },
   workoutTypes: { traditionalStrengthTraining: "Krafttraining", functionalStrengthTraining: "Funktionelles Krafttraining", highIntensityIntervalTraining: "HIIT", crossTraining: "Cross-Training", coreTraining: "Core-Training", yoga: "Yoga", pilates: "Pilates", mixedCardio: "Gemischtes Cardio", boxing: "Boxen", dance: "Tanzen", flexibility: "Beweglichkeit", cooldown: "Cool-down", soccer: "Fußball", tennis: "Tennis", basketball: "Basketball", martialArts: "Kampfsport", climbing: "Klettern", jumpRope: "Seilspringen" },
   source: "aus Apple Health",
