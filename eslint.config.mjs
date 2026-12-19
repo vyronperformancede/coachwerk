@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "mobile/**",
     // Fremdcode, unverändert aus npm-Paketen kopiert (z. B. MediaPipe-WebAssembly-Lader)
     "public/vendor/**",
+    "public/ocr/**",
   ]),
 ]);
 
