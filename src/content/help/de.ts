@@ -615,12 +615,12 @@ export const helpDe: HelpTexts = {
     },
     "email-adresse-aendern": {
       title: "E-Mail-Adresse ändern",
-      summary: "Melde dich künftig mit einer anderen E-Mail-Adresse an. Zur Sicherheit bestätigst du die Änderung in beiden Postfächern.",
+      summary: "Melde dich künftig mit einer anderen E-Mail-Adresse an. Du bestätigst die Änderung per Link an die neue Adresse.",
       steps: [
         "Öffne „Einstellungen“ und scrolle zu „E-Mail-Adresse“. Dort steht deine aktuelle Adresse.",
         "Gib die neue Adresse ein und tippe auf „Adresse ändern“.",
-        "Du bekommst je eine E-Mail an die alte und an die neue Adresse. Tippe in beiden auf den Bestätigungslink.",
-        "Nach dem zweiten Klick ist die neue Adresse aktiv. Ab jetzt meldest du dich damit an und bekommst alle E-Mails dorthin.",
+        "Du bekommst eine E-Mail an die neue Adresse. Tippe darin auf den Bestätigungslink.",
+        "Danach ist die neue Adresse aktiv. Ab jetzt meldest du dich damit an und bekommst alle E-Mails dorthin.",
       ],
       tips: [
         "Passwort, Zwei-Faktor-Anmeldung und Face ID bleiben gleich.",
@@ -1814,11 +1814,11 @@ export const helpDe: HelpTexts = {
     },
     "email-adresse-aendern-coach": {
       title: "E-Mail-Adresse ändern",
-      summary: "Ändere die Adresse, mit der du dich anmeldest. Die Änderung bestätigst du in der alten und in der neuen Mailbox.",
+      summary: "Ändere die Adresse, mit der du dich anmeldest. Die Änderung bestätigst du per Link an die neue Adresse.",
       steps: [
         "Öffne „Einstellungen“ → „E-Mail-Adresse“.",
         "Neue Adresse eingeben und auf „Adresse ändern“ klicken.",
-        "Klicke die Bestätigungslinks in beiden Postfächern. Erst danach gilt die neue Adresse für Anmeldung und System-E-Mails.",
+        "Klicke den Bestätigungslink in der E-Mail an die neue Adresse. Erst danach gilt sie für Anmeldung und System-E-Mails.",
       ],
       tips: [
         "Passwort, Zwei-Faktor-Anmeldung, Passkeys und deine Organisation bleiben unverändert.",

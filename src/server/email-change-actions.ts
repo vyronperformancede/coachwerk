@@ -12,8 +12,8 @@ import { demoBlocked } from "@/server/demo";
 const RETURN = z.enum(["/app/einstellungen", "/kunde/einstellungen", "/sicherheit"]);
 
 /**
- * E-Mail-Adresse des eigenen Kontos ändern. Supabase schickt (sichere E-Mail-Änderung) je einen Bestätigungslink
- * an die alte und die neue Adresse; erst nach beiden Klicks gilt die neue Adresse. Passwort, 2FA und Passkeys bleiben.
+ * E-Mail-Adresse des eigenen Kontos ändern. Supabase schickt einen Bestätigungslink an die neue Adresse
+ * (Einstellung „Secure email change“ aus, Entscheidung 19.12.); nach dem Klick gilt sie. Passwort, 2FA und Passkeys bleiben.
  */
 export async function changeEmailAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const user = await requireUser();

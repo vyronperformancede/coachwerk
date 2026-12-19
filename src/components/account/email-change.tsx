@@ -12,7 +12,7 @@ import { changeEmailAction } from "@/server/email-change-actions";
 
 export type EmailChangeReturn = "/app/einstellungen" | "/kunde/einstellungen" | "/sicherheit";
 
-/** E-Mail-Adresse ändern (Bestätigung per Link an alte und neue Adresse). */
+/** E-Mail-Adresse ändern (Bestätigung per Link an die neue Adresse). */
 export function EmailChangePanel({ current, pending, from, status }: { current: string; pending: string | null; from: EmailChangeReturn; status?: string }) {
   const { t } = useT();
   const [state, action, busy] = useActionState(changeEmailAction, initialState);
