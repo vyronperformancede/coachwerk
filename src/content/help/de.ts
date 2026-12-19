@@ -78,9 +78,9 @@ export const helpDe: HelpTexts = {
     },
     "app-installieren": {
       title: "App auf dem Handy installieren",
-      summary: "{product} läuft im Browser. Du kannst es wie eine App auf den Startbildschirm legen.",
+      summary: "{product} gibt es fürs iPhone im App Store. Im Browser kannst du es außerdem wie eine App auf den Startbildschirm legen.",
       steps: [
-        "iPhone: Öffne {product} in Safari. Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
+        "iPhone: Am einfachsten lädst du die App „A-I-1“ aus dem App Store (siehe „Die iPhone-App“). Ohne App: Öffne {product} in Safari, tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
         "Android: Öffne {product} in Chrome. Tippe auf die drei Punkte und dann auf „App installieren“.",
         "Starte {product} ab jetzt über das neue Symbol auf deinem Startbildschirm.",
         "Erlaube Mitteilungen, wenn du an Training und Nachrichten erinnert werden möchtest.",
@@ -88,6 +88,22 @@ export const helpDe: HelpTexts = {
       tips: [
         "Dein Training wird auch ohne Internet gespeichert. Sobald du wieder online bist, wird alles übertragen.",
         "Zeigt das Symbol auf dem iPhone noch ein altes Logo? Entferne die Verknüpfung und lege sie neu an. iOS lädt das Symbol nur beim Hinzufügen.",
+      ],
+    },
+    "iphone-app": {
+      title: "Die iPhone-App",
+      summary: "{product} gibt es als App im App Store. Du meldest dich mit deinem bestehenden Konto an, alle Daten sind sofort da.",
+      steps: [
+        "Öffne auf deinem iPhone den App Store und suche nach „A-I-1“, oder tippe auf a-i-1.de auf „Im App Store laden“.",
+        "Lade die App und melde dich mit deiner E-Mail-Adresse und deinem Passwort an. Mit Face ID geht es danach noch schneller.",
+        "Erlaube Mitteilungen, damit du an Training, Check-ins und neue Nachrichten erinnert wirst. Du kannst sie jederzeit in den Einstellungen unter „Push-Benachrichtigungen auf diesem Gerät“ ein- und ausschalten.",
+        "Unter „Erholung“ verbindest du Apple Health mit einem Tipp. Die App liest Schlaf, Ruhepuls und HRV direkt, ganz ohne Kurzbefehl.",
+      ],
+      tips: [
+        "App und Browser zeigen dieselben Daten. Du kannst jederzeit wechseln.",
+        "Die App liest Apple Health nur. Was sie lesen darf, änderst du in der Health-App unter Teilen › Apps › A-I-1.",
+        "Dein Abo verwaltest du im Browser auf a-i-1.de.",
+        "Ein Android-Handy? Lege {product} wie im Artikel „App auf dem Handy installieren“ auf den Startbildschirm.",
       ],
     },
     startseite: {
@@ -1760,6 +1776,20 @@ export const helpDe: HelpTexts = {
         "Unter „Menü-Reihenfolge“ sortierst du die Punkte innerhalb der Hauptpunkte und jeder Menügruppe und legst fest, in welcher Reihenfolge die Gruppen erscheinen.",
         "Schalte unter „Sicherheit“ die Anmeldung mit zweitem Faktor ein. Das schützt die Daten deiner Kunden. Unter „Passkeys“ meldest du dich künftig mit Face ID oder Fingerabdruck an.",
         "Unter „Einführungstour“ startest du die Tour jederzeit erneut.",
+      ],
+    },
+    "iphone-app-coach": {
+      title: "Die iPhone-App für Coaches und Kunden",
+      summary: "{product} gibt es als App im App Store, für dich und deine Kunden. Alle melden sich mit ihrem bestehenden Konto an.",
+      steps: [
+        "Lade „A-I-1“ aus dem App Store und melde dich mit deinem Coach-Konto an. Dein ganzes Portal ist in der App.",
+        "Erlaube Mitteilungen, dann bekommst du neue Nachrichten, Check-ins und Aufgaben als Push aufs iPhone.",
+        "Schick deinen Kunden den Link zum App Store. Sie melden sich mit ihrem Kundenkonto an und sehen sofort ihren Plan.",
+        "Kunden verbinden in der App unter „Erholung“ Apple Health. Schlaf, Ruhepuls und HRV landen direkt in der Erholungsampel, die du in der Kundenakte siehst, wenn der Kunde sie freigibt.",
+      ],
+      tips: [
+        "Push-Texte sind immer allgemein, zum Beispiel „Du hast eine neue Nachricht.“ Inhalte stehen nie auf dem Sperrbildschirm.",
+        "Tarif, Rechnungen und Zahlungen verwaltest du im Browser auf a-i-1.de.",
       ],
     },
     "geraet-wechseln-coach": {

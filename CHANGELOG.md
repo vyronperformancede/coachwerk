@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – iPhone-App im App Store (Launch-Seiten, 2026-12-19)
+
+### Neu
+- `brand.appStoreUrl` (Apple-ID 6849361974), Link „Im App Store laden“ auf der Startseite (in der App ausgeblendet), JSON-LD `sameAs`
+- Funktionskarten `marketing.features.iosApp` und `marketing.featuresSelf.iosApp`, Punkt in /funktionen (Kunden und CRM), FAQ „Brauche ich eine App aus dem App Store?“ aktualisiert
+- Hilfe-Artikel `iphone-app` (Selbst-Tracker) und `iphone-app-coach`, „App auf dem Handy installieren“ verweist auf die App
+- Videos `self-iosApp` und `coach-iosApp` (de/en/tr)
+
 ## [Unreleased] – Wochenkonto: Kalorien je Tag mit Vorschlagswerten (2026-12-19)
 
 ### Geändert

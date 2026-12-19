@@ -74,9 +74,9 @@ export const helpEn: HelpTexts = {
     },
     "app-installieren": {
       title: "Install the app on your phone",
-      summary: "{product} runs in your browser. You can add it to your home screen like an app.",
+      summary: "{product} is available for iPhone on the App Store. In the browser you can also add it to your home screen like an app.",
       steps: [
-        "iPhone: open {product} in Safari. Tap “Share” and then “Add to Home Screen”.",
+        "iPhone: the easiest way is the “A-I-1” app from the App Store (see “The iPhone app”). Without the app: open {product} in Safari, tap “Share” and then “Add to Home Screen”.",
         "Android: open {product} in Chrome. Tap the three dots and then “Install app”.",
         "From now on, start {product} with the new icon on your home screen.",
         "Allow notifications if you want reminders for training and messages.",
@@ -84,6 +84,22 @@ export const helpEn: HelpTexts = {
       tips: [
         "Your workout is saved even without internet. Everything is sent as soon as you're back online.",
         "Does the icon on your iPhone still show an old logo? Remove the shortcut and add it again. iOS only loads the icon when you add it.",
+      ],
+    },
+    "iphone-app": {
+      title: "The iPhone app",
+      summary: "{product} is available as an app on the App Store. Sign in with your existing account and all your data is there right away.",
+      steps: [
+        "Open the App Store on your iPhone and search for “A-I-1”, or tap “Download on the App Store” on a-i-1.de.",
+        "Download the app and sign in with your email address and password. With Face ID it is even faster after that.",
+        "Allow notifications so you get reminders for training, check-ins and new messages. You can switch them on and off any time in settings under “Push notifications on this device”.",
+        "Under “Recovery” you connect Apple Health with one tap. The app reads sleep, resting heart rate and HRV directly, no shortcut needed.",
+      ],
+      tips: [
+        "App and browser show the same data. You can switch any time.",
+        "The app only reads Apple Health. You change what it may read in the Health app under Sharing › Apps › A-I-1.",
+        "You manage your subscription in the browser at a-i-1.de.",
+        "Using an Android phone? Add {product} to your home screen as described in “Install the app on your phone”.",
       ],
     },
     startseite: {
@@ -1755,6 +1771,20 @@ export const helpEn: HelpTexts = {
         "Under “Menu order” you sort the items within the main items and each menu group and choose the order in which the groups appear.",
         "Under “Security”, turn on sign-in with a second factor. This protects your clients' data. Under “Passkeys” you can sign in with Face ID or fingerprint from now on.",
         "Under “Introductory tour” you can restart the tour at any time.",
+      ],
+    },
+    "iphone-app-coach": {
+      title: "The iPhone app for coaches and clients",
+      summary: "{product} is available as an app on the App Store, for you and your clients. Everyone signs in with their existing account.",
+      steps: [
+        "Download “A-I-1” from the App Store and sign in with your coach account. Your whole portal is in the app.",
+        "Allow notifications to get new messages, check-ins and tasks as push notifications on your iPhone.",
+        "Send your clients the App Store link. They sign in with their client account and see their plan right away.",
+        "Clients connect Apple Health in the app under “Recovery”. Sleep, resting heart rate and HRV go straight into the recovery light, which you see in the client file if the client shares it.",
+      ],
+      tips: [
+        "Push texts are always generic, for example “You have a new message.” Content never shows on the lock screen.",
+        "You manage your plan, invoices and payments in the browser at a-i-1.de.",
       ],
     },
     "geraet-wechseln-coach": {

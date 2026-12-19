@@ -4,7 +4,7 @@ import { guideText, type GuideSlug } from "@/content/ratgeber";
 
 /** Ratgeber-Auswahl auf der Startseite (interne Links für Google und Besucher) */
 const HOME_GUIDES: GuideSlug[] = ["fitness-coaching-plattform", "kunden-gewinnen-online-coaching", "trainingsplan-erstellen"];
-import { AudioLines, Zap, ListTodo, ShieldAlert, Palmtree, ChefHat, ArrowRight, CalendarHeart, HeartPulse, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Trophy, Users, CircleHelp, Radar, Palette, Sparkles, GalleryHorizontalEnd, ListChecks, TrendingUp, CalendarClock, Lightbulb, FileSignature } from "lucide-react";
+import { AudioLines, Zap, ListTodo, ShieldAlert, Palmtree, ChefHat, ArrowRight, CalendarHeart, HeartPulse, ScanText, Footprints, Repeat, ScanEye, CalendarCheck, Camera, Check, Clapperboard, Dumbbell, FileSpreadsheet, HeartHandshake, LibraryBig, LineChart, Lock, Megaphone, Mic, Salad, ShoppingBasket, ShoppingCart, Timer, Trophy, Users, CircleHelp, Radar, Palette, Sparkles, GalleryHorizontalEnd, ListChecks, TrendingUp, CalendarClock, Lightbulb, FileSignature, Smartphone } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { brand } from "@/config/brand";
 import { LogoFull } from "@/components/brand/logo";
@@ -27,6 +27,8 @@ import { loadMarketplaceOpen } from "@/server/marketplace";
 import { loadActiveAb } from "@/server/admin-growth";
 import { pickVariant } from "@/lib/admin-growth/ab-test";
 import { AbZone } from "@/components/admin-growth/ab-zone";
+import { AppStoreLink } from "@/components/marketing/app-store-link";
+import { isNativeAppRequest } from "@/server/native-app";
 
 export const generateMetadata = () => siteMetadata("home", "/");
 
@@ -68,6 +70,7 @@ const FEATURES = [
   { key: "coachSpeed", Icon: Zap },
   { key: "coachFeedback", Icon: HeartPulse },
   { key: "siteGrowth", Icon: HeartHandshake },
+  { key: "iosApp", Icon: Smartphone },
   { key: "chatReply", Icon: Sparkles },
   { key: "appBranding", Icon: Palette },
   { key: "substitution", Icon: Palmtree },
@@ -93,7 +96,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const [{ t, locale }, visitor, supabase, sp] = await Promise.all([getT(), getSiteVisitor(), createClient(), searchParams]);
   // Zwei Registrierungswege erst, wenn die Selbst-Tracker-Registrierung freigeschaltet ist
   const selfTracking = (await supabase.rpc("self_tracking_signup_enabled")).data === true;
-  const [cycleOn, chatOn, voiceOn] = await Promise.all([cycleModuleEnabled(), chatReplyAdvertised(), voiceCheckinAdvertised()]);
+  const [cycleOn, chatOn, voiceOn, inApp] = await Promise.all([cycleModuleEnabled(), chatReplyAdvertised(), voiceCheckinAdvertised(), isNativeAppRequest()]);
   const coachFeatures = withCycleFeature(FEATURES, cycleOn).filter((f) => (chatOn || f.key !== "chatReply") && (voiceOn || f.key !== "voiceCheckin"));
   const [fromPrice, finderOpen] = selfTracking ? await Promise.all([lowestConsumerPrice(locale), loadMarketplaceOpen()]) : [null, false];
   const fuer = typeof sp.fuer === "string" ? sp.fuer : null;
@@ -131,7 +134,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           { "@type": "Organization", "@id": `${site}/#organization`, name: brand.company, url: site, logo: `${site}${brand.icons.png512}` },
           { "@type": "WebSite", "@id": `${site}/#website`, name: brand.productName, alternateName: brand.shortName, url: site, inLanguage: locale, publisher: { "@id": `${site}/#organization` } },
           { "@type": "SoftwareApplication", name: brand.productName, alternateName: brand.shortName, description: t("site.meta.home.description"), applicationCategory: "BusinessApplication",
-            operatingSystem: "Web, Android, iOS", url: site, inLanguage: locale, image: `${site}/opengraph-image`,
+            operatingSystem: "Web, Android, iOS", url: site, sameAs: [brand.appStoreUrl], inLanguage: locale, image: `${site}/opengraph-image`,
             featureList: coachFeatures.map((f) => t(`marketing.features.${f.key}.title`)), publisher: { "@id": `${site}/#organization` } },
         ],
       }} />
@@ -145,6 +148,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-fg-2">{heroSubtitle}</p>
         {ab && abVariant ? <AbZone experiment={ab.key} variant={abVariant}>{cta}</AbZone> : cta}
+        {!inApp && <AppStoreLink badge={t("marketing.appStore.badge")} note={t("marketing.appStore.note")} className="mt-4" />}
         <Alert tone="info" className="mt-10 max-w-2xl">{t("marketing.statusNote")}</Alert>
         </div>
         <div className="order-first flex flex-col items-center lg:order-none">

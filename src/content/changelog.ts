@@ -14,6 +14,11 @@ export interface Release {
 }
 
 const de: Release[] = [
+  { date: "2026-12-19", title: "A-I-1 als iPhone-App im App Store", items: [
+    "iPhone-App: A-I-1 gibt es jetzt im App Store, für Coaches, Kunden und Selbst-Tracker. Anmeldung mit dem bestehenden Konto, alle Daten sind sofort da.",
+    "Push-Mitteilungen aufs iPhone für Nachrichten, Check-ins und Training, jederzeit in den Einstellungen abschaltbar.",
+    "Apple Health direkt: Unter Erholung liest die App Schlaf, Ruhepuls und HRV ohne Kurzbefehl.",
+  ] },
   { date: "2026-12-19", title: "Wochenkonto: Kalorien je Tag schon ausgefüllt", items: [
     "In den Wochenkonto-Einstellungen stehen die vorgeschlagenen Kalorien je Tag jetzt direkt in den Feldern. Einen Tag hoch- oder runtersetzen, die übrigen Tage gleichen sofort aus.",
     "Auch weniger an einzelnen Tagen ist jetzt möglich, zum Beispiel Sonntag −300. Mit „Auf Vorschlag zurücksetzen“ ist alles wieder wie vorgeschlagen.",
@@ -395,6 +400,11 @@ const de: Release[] = [
 ];
 
 const en: Release[] = [
+  { date: "2026-12-19", title: "A-I-1 as an iPhone app on the App Store", items: [
+    "iPhone app: A-I-1 is now on the App Store, for coaches, clients and self-trackers. Sign in with your existing account and all your data is there right away.",
+    "Push notifications on iPhone for messages, check-ins and training, switch them off in settings any time.",
+    "Apple Health directly: under Recovery the app reads sleep, resting heart rate and HRV without a shortcut.",
+  ] },
   { date: "2026-12-19", title: "Weekly budget: calories per day already filled in", items: [
     "The weekly budget settings now show the suggested calories per day right in the fields. Move a day up or down and the other days balance it at once.",
     "Fewer calories on single days are now possible too, for example Sunday −300. \"Reset to suggestion\" puts everything back.",
@@ -776,6 +786,11 @@ const en: Release[] = [
 ];
 
 const tr: Release[] = [
+  { date: "2026-12-19", title: "A-I-1 artık App Store'da iPhone uygulaması", items: [
+    "iPhone uygulaması: A-I-1 artık App Store'da, koçlar, danışanlar ve kendi takibini yapanlar için. Mevcut hesabınla giriş yap, tüm verilerin hemen orada.",
+    "Mesajlar, check-in'ler ve antrenman için iPhone'a anlık bildirimler, ayarlardan istediğin zaman kapatılabilir.",
+    "Doğrudan Apple Health: Toparlanma bölümünde uygulama uyku, dinlenme nabzı ve HRV'yi kısayol olmadan okur.",
+  ] },
   { date: "2026-12-19", title: "Haftalık hesap: gün başına kaloriler hazır dolu", items: [
     "Haftalık hesap ayarlarında önerilen günlük kaloriler artık doğrudan alanlarda yazılı. Bir günü artır veya azalt, diğer günler hemen dengeler.",
     "Tek tek günlerde daha az kalori de artık mümkün, örneğin pazar −300. \"Öneriye sıfırla\" her şeyi geri alır.",
