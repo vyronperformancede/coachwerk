@@ -1491,6 +1491,7 @@ export const CLIPS = [
     { scrollTo: '[data-testid="price-ranking"]', ms: 1400 }, { wait: 2400 },
     { go: "/kunde/ernaehrung/rund-ums-training" }, { wait: 1000 },
     { scrollTo: '[data-testid="window-post"]', ms: 1400 }, { wait: 2600 },
+  ] },
   { id: "self-familyDevices", feature: "familyDevices", as: "self", device: "mobile", start: "/kunde/fortschritt/familie", prepare: prepareSAll, steps: [
     { wait: 1000 },
     { type: { de: "Oma", en: "Grandma", tr: "Babaannem" }, target: '[data-testid="family-label"]' }, { wait: 300 },
