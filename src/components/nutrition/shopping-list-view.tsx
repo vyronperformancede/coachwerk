@@ -170,7 +170,7 @@ export function ShoppingListView({ days, source, diaryRange, initial, today, sto
         <div className="flex flex-wrap items-end gap-3">
           <label className="grid gap-1 text-sm">
             <span className="text-fg-3">{t("shopping.start")}</span>
-            <Input type="date" value={state.period_start} className="w-auto"
+            <Input type="date" value={state.period_start} className="w-40 max-w-full"
               onChange={(e) => { const v = e.target.value; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) update((s) => ({ ...s, period_start: v })); }} />
           </label>
           <div className="grid gap-1 text-sm">
