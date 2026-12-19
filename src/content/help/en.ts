@@ -221,6 +221,67 @@ export const helpEn: HelpTexts = {
         "Your coach can see your settings but cannot change them.",
       ],
     },
+    "etikett-scannen": {
+      title: "Scan a nutrition label",
+      summary: "Take a photo of the nutrition table on a pack. The app reads the values per 100 g right on your phone and saves the food for you.",
+      steps: [
+        "Open Nutrition → Tools → “Scan a label”.",
+        "Tap “Take photo” and photograph the nutrition table straight from the front. Pick an existing image with “Choose image”.",
+        "The app recognises calories, protein, carbohydrates, sugars, fat, fibre and salt and fills in the form.",
+        "Quickly compare the values with the label, add the name and tap “Save as food”.",
+        "You will then find the food in the diary search.",
+      ],
+      tips: [
+        "The photo stays on your device and is not uploaded. Text recognition runs in your browser.",
+        "Good light and a flat label help most.",
+        "If a value is missing, just enter it yourself. “Enter without photo” works without an image at all.",
+      ],
+    },
+    "rezept-per-link": {
+      title: "Import a recipe from a link",
+      summary: "Paste the link to a recipe from the web. The app takes the name, servings, ingredients and steps and estimates the nutrition itself.",
+      steps: [
+        "Open Nutrition → Tools → “Recipe from a link”.",
+        "Paste the link and tap “Load recipe”.",
+        "You see the ingredients. A tick shows which ingredient the app recognised in our food database and counted.",
+        "Check the estimated nutrition per serving and adjust it if needed.",
+        "Confirm that you may use the recipe privately and tap “Add to my collection”.",
+        "In the recipe, “Add to diary” logs one or more servings.",
+      ],
+      tips: [
+        "We deliberately do not copy the website's nutrition values. The values are an estimate from the ingredient list.",
+        "Many recipe sites work. Some do not publish their recipes in a machine-readable way, then the import does not work.",
+        "You can save up to 100 recipes. Your coach can see them.",
+      ],
+    },
+    "protein-preis": {
+      title: "Protein price calculator",
+      summary: "What do 20 g of protein cost you? Enter price and pack size and see which protein source is cheapest.",
+      steps: [
+        "Open Nutrition → Tools → “Protein price”.",
+        "Enter the food, protein per 100 g, pack size and price and tap “Add”.",
+        "If you have a shopping list, the app suggests protein-rich foods from it. One tap fills in name and protein.",
+        "The list is sorted by price per 20 g of protein. The crown marks the cheapest source.",
+      ],
+      tips: [
+        "Prices stay with you. We do not compare shops.",
+        "When prices change, tap “Edit”.",
+      ],
+    },
+    "essen-rund-ums-training": {
+      title: "Eating around training",
+      summary: "From your regular training times the app works out when a meal before training fits, when a small snack and when to eat afterwards.",
+      steps: [
+        "Under Training → “Training times”, enter your regular training days and the time.",
+        "Open Nutrition → Tools → “Eating around training”.",
+        "For the next training day you see a timeline with the meal before, snack, training and meal after, each with rough amounts.",
+        "On training days the diary also shows a short note with your times.",
+      ],
+      tips: [
+        "The amounts are based on your most recently logged weight.",
+        "These are guidelines for healthy adults. Your daily target matters more than exact timing.",
+      ],
+    },
     "training-ohne-netz": {
       title: "Train without signal",
       summary: "No reception at the gym? Save your training week on your phone. You train as usual and your sets are sent once you are back online.",

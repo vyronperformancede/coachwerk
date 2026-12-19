@@ -12,6 +12,7 @@ import { seedEverydayMore } from "../help/everyday-more-demo.mjs";
 import { seedTogether } from "../help/together-demo.mjs";
 import { seedGymTools } from "../help/gym-tools-demo.mjs";
 import { seedSTraining } from "../help/s-training-demo.mjs";
+import { seedSNutrition } from "../help/s-nutrition-demo.mjs";
 import { seedDevices, seedFamilyDemoLink, seedFamilyLinks } from "../help/s-all-demo.mjs";
 import { seedCoachS3 } from "../help/coach-s3-demo.mjs";
 import { prepareSelfWishes } from "../help/admin-growth-demo.mjs";
@@ -562,6 +563,15 @@ async function prepareSTraining(locale) {
   await sb.from("workout_sessions").delete().eq("client_id", lena.id).in("status", ["in_progress", "paused"]);
   await sb.from("streak_jokers").delete().eq("client_id", lena.id);
   await seedSTraining(sb, { org: lena.organization_id, clientId: lena.id, locale });
+}
+
+/** Runde 4 Ernährung: Rezepte, Protein-Preise, Trainingszeiten bei Selbst-Trackerin Jana; Etikett-Lebensmittel von früheren Aufnahmen löschen (nur lokal). */
+async function prepareSNutrition(locale) {
+  const cfg = JSON.parse(readFileSync(".help-shots.json", "utf8"));
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const me = await selfClient(sb, cfg.self.email);
+  await sb.from("foods").delete().eq("owner_client_id", me.id).in("name", ["Skyr Natur", "Plain skyr", "Sade skyr"]);
+  await seedSNutrition(sb, { org: me.organization_id, clientId: me.id, locale });
 }
 
 async function clearOpenSessions() {
@@ -1466,6 +1476,21 @@ export const CLIPS = [
     { eval: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, { wait: 2400 },
     { scrollTo: '[data-testid="client-habits"] > li:nth-child(2) [data-testid="habit-plan"]', ms: 1400 }, { wait: 500 },
     { tap: true, target: '[data-testid="client-habits"] > li:nth-child(2) [data-testid="habit-plan-open"]' }, { wait: 2800 },
+  ] },
+  { id: "self-nutriLabel", feature: "nutriLabel", as: "self", device: "mobile", start: "/kunde/ernaehrung/etikett", prepare: prepareSNutrition, steps: [
+    { wait: 1200 },
+    { run: async (page, locale) => { await page.locator('[data-testid="label-file"]').setInputFiles(`scripts/videos/assets/label-${locale ?? "de"}.png`); } },
+    { run: async (page) => { await page.locator('[data-testid="label-form"]').waitFor({ timeout: 90_000 }); } }, { wait: 1200 },
+    { scrollTo: '[data-testid="label-form"]', ms: 1400 }, { wait: 1600 },
+    { run: async (page, locale) => { await page.locator('[data-testid="label-name"]').pressSequentially({ de: "Skyr Natur", en: "Plain skyr", tr: "Sade skyr" }[locale ?? "de"], { delay: 70 }); } }, { wait: 600 },
+    { tap: true, target: '[data-testid="label-save"]' }, { wait: 2200 },
+    { go: "/kunde/ernaehrung/rezepte" }, { wait: 1400 },
+    { scrollTo: '[data-testid="recipe-list"]', ms: 1400 }, { wait: 800 },
+    { tap: true, nav: true, from: "/kunde/ernaehrung/rezepte", target: '[data-testid="recipe-list"] li:first-child a' }, { wait: 2400 },
+    { go: "/kunde/ernaehrung/protein-preis" }, { wait: 1000 },
+    { scrollTo: '[data-testid="price-ranking"]', ms: 1400 }, { wait: 2400 },
+    { go: "/kunde/ernaehrung/rund-ums-training" }, { wait: 1000 },
+    { scrollTo: '[data-testid="window-post"]', ms: 1400 }, { wait: 2600 },
   ] },
   { id: "self-familyDevices", feature: "familyDevices", as: "self", device: "mobile", start: "/kunde/fortschritt/familie", prepare: prepareSAll, steps: [
     { wait: 1000 },

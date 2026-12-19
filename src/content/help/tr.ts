@@ -221,6 +221,67 @@ export const helpTr: HelpTexts = {
         "Koçun ayarlarını görebilir ama değiştiremez.",
       ],
     },
+    "etikett-scannen": {
+      title: "Besin etiketi tara",
+      summary: "Bir ambalajdaki besin değerleri tablosunun fotoğrafını çek. Uygulama 100 g başına değerleri doğrudan telefonunda okur ve besini senin için kaydeder.",
+      steps: [
+        "Beslenme → Araçlar → „Etiket tara“yı aç.",
+        "„Fotoğraf çek“e dokun ve besin tablosunu tam karşıdan çek. Mevcut bir resmi „Resim seç“ ile seçersin.",
+        "Uygulama kaloriyi, proteini, karbonhidratı, şekeri, yağı, lifi ve tuzu tanır ve forma yazar.",
+        "Değerleri etiketle kısaca karşılaştır, adı ekle ve „Besin olarak kaydet“e dokun.",
+        "Sonra besini günlükteki aramada bulursun.",
+      ],
+      tips: [
+        "Fotoğraf cihazında kalır ve yüklenmez. Metin tanıma tarayıcıda çalışır.",
+        "İyi ışık ve düz bir etiket en çok yardımcı olur.",
+        "Bir değer eksikse kendin girebilirsin. „Fotoğrafsız gir“ ile resim olmadan da olur.",
+      ],
+    },
+    "rezept-per-link": {
+      title: "Bağlantıdan tarif içe aktar",
+      summary: "İnternetten bir tarifin bağlantısını yapıştır. Uygulama adı, porsiyonları, malzemeleri ve adımları alır ve besin değerlerini kendisi tahmin eder.",
+      steps: [
+        "Beslenme → Araçlar → „Bağlantıdan tarif“i aç.",
+        "Bağlantıyı yapıştır ve „Tarifi yükle“ye dokun.",
+        "Malzemeleri görürsün. Onay işareti, uygulamanın hangi malzemeyi besin veritabanımızda tanıyıp hesaba kattığını gösterir.",
+        "Porsiyon başına tahmini besin değerlerini kontrol et ve gerekirse değiştir.",
+        "Tarifi özel olarak kullanabileceğini onayla ve „Koleksiyonuma ekle“ye dokun.",
+        "Tarifte „Günlüğe ekle“ ile bir veya birkaç porsiyon girersin.",
+      ],
+      tips: [
+        "Web sitesinin besin değerlerini bilerek almıyoruz. Değerler malzeme listesinden bir tahmindir.",
+        "Birçok tarif sitesi çalışır. Bazıları tariflerini makinenin okuyabileceği şekilde yayınlamaz, o zaman içe aktarma çalışmaz.",
+        "En fazla 100 tarif kaydedebilirsin. Koçun bunları görebilir.",
+      ],
+    },
+    "protein-preis": {
+      title: "Protein fiyatı hesaplayıcı",
+      summary: "20 g protein sana kaça mal oluyor? Fiyatı ve paket boyutunu gir ve en uygun protein kaynağını gör.",
+      steps: [
+        "Beslenme → Araçlar → „Protein fiyatı“nı aç.",
+        "Besini, 100 g'daki proteini, paket boyutunu ve fiyatı gir ve „Ekle“ye dokun.",
+        "Alışveriş listen varsa uygulama oradan proteinli besinler önerir. Bir dokunuş adı ve proteini doldurur.",
+        "Liste her şeyi 20 g protein başına fiyata göre sıralar. Taç en uygun kaynağı gösterir.",
+      ],
+      tips: [
+        "Fiyatlar sende kalır. Mağazaları karşılaştırmıyoruz.",
+        "Fiyatlar değişirse „Düzenle“ye dokun.",
+      ],
+    },
+    "essen-rund-ums-training": {
+      title: "Antrenman öncesi ve sonrası beslenme",
+      summary: "Uygulama sabit antrenman saatlerinden, antrenmandan önce ne zaman bir öğün, ne zaman küçük bir atıştırmalık ve sonra ne zaman yemek uygun olduğunu hesaplar.",
+      steps: [
+        "Antrenman → „Antrenman saatleri“ altında sabit antrenman günlerini ve saati gir.",
+        "Beslenme → Araçlar → „Antrenman öncesi ve sonrası beslenme“yi aç.",
+        "Bir sonraki antrenman günü için önceki öğün, atıştırmalık, antrenman ve sonraki öğünden oluşan, yaklaşık miktarlı bir zaman çizelgesi görürsün.",
+        "Antrenman günlerinde günlükte ayrıca saatlerini gösteren kısa bir not çıkar.",
+      ],
+      tips: [
+        "Miktarlar en son girdiğin kiloya göre ayarlanır.",
+        "Bunlar sağlıklı yetişkinler için önerilerdir. Günlük hedefin tam zamanlamadan daha önemli.",
+      ],
+    },
     "training-ohne-netz": {
       title: "İnternetsiz antrenman",
       summary: "Spor salonunda çekmiyor mu? Antrenman haftanı telefona kaydet. Her zamanki gibi antrenman yaparsın, setlerin tekrar çevrimiçi olunca aktarılır.",

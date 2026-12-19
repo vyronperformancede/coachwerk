@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Etikett-Scan, Rezept per Link, Protein-Preis, Essen rund ums Training (2026-12-19)
+
+### Neu
+- Etikett scannen `/kunde/ernaehrung/etikett`: Texterkennung mit tesseract.js komplett im Browser, Worker, Kern und Sprachdaten (deu/eng/tur, tessdata_fast) selbst gehostet unter `public/ocr/`; `parseNutritionLabel` (`src/lib/nutrition/label-ocr.ts`, typische OCR-Verwechslungen wie „llg“ und „0,29“), Speichern als eigenes Lebensmittel (`saveLabelFoodAction`)
+- Rezept per Link `/kunde/ernaehrung/rezepte` (+ `/[id]`): `fetchPublicHtml` (`src/server/safe-fetch.ts`: nur https, SSRF-Prüfung vor jedem Sprung, max. 3 Weiterleitungen, 8 s, 3 MB, nur HTML), schema.org-JSON-LD über `recipeFromHtml`; Nährwerte der Quelle werden nicht übernommen, sondern aus der Grunddatenbank geschätzt (`parseIngredientLine`, `estimatePerServing`), Rechte-Bestätigung; Portionen ins Tagebuch
+- Protein-Preis `/kunde/ernaehrung/protein-preis` (`client_food_prices`, € je 20 g Eiweiß, Vorschläge aus der Einkaufsliste)
+- Essen rund ums Training `/kunde/ernaehrung/rund-ums-training` aus `training_schedules` (`trainingWindow`), Hinweiskarte im Tagebuch an Trainingstagen
+- Migration `20261218002200_nutrition_s2.sql` (`client_imported_recipes`, `client_food_prices`, Obergrenzen 100/60), RLS-Tests `tests/rls/nutrition-s2.test.ts`, Hilfe-Artikel `etikett-scannen`, `rezept-per-link`, `protein-preis`, `essen-rund-ums-training`, Video `self-nutriLabel`
 ## [Unreleased] – Angemeldete Geräte, Hinweis-Mail bei neuem Gerät, Fortschritt mit Familie teilen (2026-12-19)
 
 ### Neu

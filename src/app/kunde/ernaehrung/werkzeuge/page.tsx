@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, Beef, ChevronRight, Coffee, Package, Siren, Swords } from "lucide-react";
+import { ArrowLeft, Beef, ChevronRight, Coffee, CookingPot, Euro, Package, ScanText, Siren, Swords, Timer } from "lucide-react";
 import { getT } from "@/i18n/server";
 import { requireClient } from "@/server/auth";
 import { loadOrgFeatures } from "@/server/billing";
@@ -20,6 +20,10 @@ export default async function NutritionToolsPage() {
   const [foods, remaining] = await Promise.all([loadFrequentFoods(clientId, user.id, today), loadRemaining(clientId, today)]);
   const results = remaining ? macroPuzzle(remaining, foods) : [];
   const links = [
+    { href: "/kunde/ernaehrung/etikett", icon: ScanText, title: t("sNutrition.links.label"), text: t("sNutrition.links.labelText"), id: "link-label" },
+    { href: "/kunde/ernaehrung/rezepte", icon: CookingPot, title: t("sNutrition.links.recipes"), text: t("sNutrition.links.recipesText"), id: "link-recipes" },
+    { href: "/kunde/ernaehrung/protein-preis", icon: Euro, title: t("sNutrition.links.price"), text: t("sNutrition.links.priceText"), id: "link-price" },
+    { href: "/kunde/ernaehrung/rund-ums-training", icon: Timer, title: t("sNutrition.links.window"), text: t("sNutrition.links.windowText"), id: "link-window" },
     { href: "/kunde/ernaehrung/duell", icon: Swords, title: t("nutriExtra.links.duel"), text: t("nutriExtra.links.duelText"), id: "link-duel" },
     { href: "/kunde/ernaehrung/protein", icon: Beef, title: t("nutriExtra.links.protein"), text: t("nutriExtra.links.proteinText"), id: "link-protein" },
     { href: "/kunde/ernaehrung/koffein", icon: Coffee, title: t("nutriExtra.links.caffeine"), text: t("nutriExtra.links.caffeineText"), id: "link-caffeine" },

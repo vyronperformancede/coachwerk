@@ -42,6 +42,7 @@ import { enAdminGrowth } from "./admin-growth/en";
 import { enNutriTools } from "./nutri-tools/en";
 import { enNutriExtra } from "./nutri-extra/en";
 import { enSTraining } from "./s-training/en";
+import { enSNutrition } from "./s-nutrition/en";
 import { enSAll } from "./s-all/en";
 import { enCoachS3 } from "./coach-s3/en";
 import { enCoachExtra } from "./coach-extra/en";
@@ -93,6 +94,7 @@ export const en: Messages = {
   nutriTools: enNutriTools,
   nutriExtra: enNutriExtra,
   sTraining: enSTraining,
+  sNutrition: enSNutrition,
   sAll: enSAll,
   coachS3: enCoachS3,
   coachExtra: enCoachExtra,
@@ -3241,6 +3243,7 @@ export const en: Messages = {
       everyday: { title: "Everyday: sleep, stress & movement snacks", text: "Sleep coach from your last 14 nights, guided breathing against stress, reminders for 2-minute movement at the office, your own self-experiments with a before-after comparison and a large view with more contrast. No AI." },
       nutriTools: { title: "Macro puzzle, pantry & craving SOS", text: "What still fits into your day? Combinations of foods you eat often, with matching amounts. Plus a swap list, a pantry with best-before dates, a cooking mode that reads steps aloud and scales for your family, and a 5-minute SOS for cravings. No AI." },
       nutriExtra: { title: "Product duel, caffeine clock & protein distribution", text: "Scan two products at the supermarket and see which one fits your remaining macros better. Plus the caffeine clock with your level at bedtime and your last cup, and your protein per meal with tips for the weakest meal. No AI." },
+      nutriLabel: { title: "Label scan, recipe from a link & protein price", text: "Take a photo of the nutrition table and the values go straight into your diary, the photo stays on your phone. Import recipes from a link, the app estimates the nutrition itself. Plus the price per 20 g of protein and your eating around training. No AI." },
       trainingCompass: { title: "Training compass & daily form autopilot", text: "Muscle balance, soreness map, your best training time, strength forecast with a target date, rehab mode for aches and an autopilot that adjusts your weights to your daily form after the first set. Plus mobility routines and a race calculator. No AI." },
       insights: { title: "Insights from your data", text: "Personal patterns from sleep, training and nutrition, a plateau detective with possible reasons, your favourite jeans as a goal and a time capsule for your future self. No AI." },
       habitPlans: { title: "If-then plans & chains", text: "Link habits to fixed moments (“If I get up, then …”) or string them together. The chain shows what is up next." },
@@ -3306,6 +3309,10 @@ export const en: Messages = {
     gymCard: "Gym card",
     offlineTraining: "Train without signal",
     trainingTimes: "Training times",
+    labelScan: "Scan a label",
+    recipeLink: "Recipe from a link",
+    proteinPrice: "Protein price",
+    trainingNutrition: "Eating around training",
     bulkPlanChange: "Bulk plan change",
     machineMemory: "Machine memory",
     rewards: "Own rewards",

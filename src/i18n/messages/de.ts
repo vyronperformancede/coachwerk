@@ -44,6 +44,7 @@ import { deAdminGrowth } from "./admin-growth/de";
 import { deNutriTools } from "./nutri-tools/de";
 import { deNutriExtra } from "./nutri-extra/de";
 import { deSTraining } from "./s-training/de";
+import { deSNutrition } from "./s-nutrition/de";
 import { deSAll } from "./s-all/de";
 import { deCoachS3 } from "./coach-s3/de";
 import { deCoachExtra } from "./coach-extra/de";
@@ -95,6 +96,7 @@ export const de = {
   nutriTools: deNutriTools,
   nutriExtra: deNutriExtra,
   sTraining: deSTraining,
+  sNutrition: deSNutrition,
   sAll: deSAll,
   coachS3: deCoachS3,
   coachExtra: deCoachExtra,
@@ -3696,6 +3698,7 @@ export const de = {
       everyday: { title: "Alltag: Schlaf, Stress & Bewegungs-Snacks", text: "Schlaf-Coach aus deinen letzten 14 Nächten, geführte Atemübungen gegen Stress, Erinnerungen an 2-Minuten-Bewegung im Büro, eigene Selbstversuche mit Vorher-Nachher-Vergleich und eine große Ansicht mit mehr Kontrast. Ohne KI." },
       nutriTools: { title: "Restmakro-Puzzle, Vorrat & Heißhunger-SOS", text: "Was passt noch in deinen Tag? Kombinationen aus Lebensmitteln, die du oft isst, mit passenden Mengen. Dazu Tauschliste, Vorrat mit Haltbarkeit, Kochmodus mit Vorlesen und Familien-Portionen und ein 5-Minuten-SOS bei Heißhunger. Ohne KI." },
       nutriExtra: { title: "Produkt-Duell, Koffein-Uhr & Protein-Verteilung", text: "Zwei Produkte im Supermarkt scannen und sehen, welches besser in deine restlichen Makros passt. Dazu die Koffein-Uhr mit Spiegel zur Schlafenszeit und letzter Tasse, und dein Eiweiß je Mahlzeit mit Tipps für die schwächste Mahlzeit. Ohne KI." },
+      nutriLabel: { title: "Etikett-Scan, Rezept per Link & Protein-Preis", text: "Nährwerttabelle fotografieren und die Werte landen direkt im Tagebuch, das Foto bleibt auf dem Handy. Rezepte per Link übernehmen, die App schätzt die Nährwerte selbst. Dazu der Preis je 20 g Eiweiß und dein Essen rund ums Training. Ohne KI." },
       trainingCompass: { title: "Trainings-Kompass & Tagesform-Autopilot", text: "Muskel-Balance, Muskelkater-Karte, deine beste Trainingszeit, Kraft-Prognose mit Zieldatum, Reha-Modus bei Beschwerden und ein Autopilot, der deine Gewichte nach dem ersten Satz an die Tagesform anpasst. Dazu Mobility-Routinen und ein Rennen-Rechner. Ohne KI." },
       insights: { title: "Einblicke aus deinen Daten", text: "Persönliche Zusammenhänge aus Schlaf, Training und Ernährung, ein Plateau-Detektiv mit möglichen Gründen, die Lieblingsjeans als Ziel und eine Zeitkapsel für dein zukünftiges Ich. Ohne KI." },
       habitPlans: { title: "Wenn-Dann-Pläne & Ketten", text: "Verknüpfe Gewohnheiten mit festen Momenten („Wenn ich aufstehe, dann …“) oder hänge sie aneinander. Die Kette zeigt, was als Nächstes dran ist." },
@@ -3764,6 +3767,10 @@ export const de = {
     gymCard: "Gym-Karte",
     offlineTraining: "Training ohne Netz",
     trainingTimes: "Trainingszeiten",
+    labelScan: "Etikett scannen",
+    recipeLink: "Rezept per Link",
+    proteinPrice: "Protein-Preis",
+    trainingNutrition: "Essen rund ums Training",
     bulkPlanChange: "Sammel-Planwechsel",
     machineMemory: "Geräte-Gedächtnis",
     rewards: "Eigene Belohnungen",
