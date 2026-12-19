@@ -4,4 +4,3 @@
 "NSCameraUsageDescription" = "A-I-1 nutzt die Kamera für Fortschrittsfotos, Mahlzeitenfotos, Barcode-Scan und den Formcheck.";
 "NSPhotoLibraryUsageDescription" = "A-I-1 braucht Zugriff auf deine Fotos, damit du Fortschritts- und Mahlzeitenfotos hochladen kannst.";
 "NSMicrophoneUsageDescription" = "A-I-1 nutzt das Mikrofon für Sprach-Check-ins, Diktat und Sprachnachrichten.";
-"NSLocationWhenInUseUsageDescription" = "A-I-1 nutzt deinen Standort nur während eines Laufs, um Strecke und Tempo aufzuzeichnen.";

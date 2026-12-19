@@ -36,8 +36,6 @@
 	<string>A-I-1 liest Schlaf, Ruhepuls und Herzfrequenzvariabilität aus Apple Health, um deine Erholungsampel zu berechnen. Die Werte werden nur nach deiner Einwilligung übertragen.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>A-I-1 schreibt keine Daten in Apple Health.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>A-I-1 nutzt deinen Standort nur während eines Laufs, um Strecke und Tempo aufzuzeichnen.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>A-I-1 nutzt das Mikrofon für Sprach-Check-ins, Diktat und Sprachnachrichten.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
