@@ -40,12 +40,16 @@ public class A1NativePlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDel
 
     /// Welche Fähigkeiten diese App-Version hat (ältere Versionen kennen das Plugin nicht).
     @objc func info(_ call: CAPPluginCall) {
-        var liveActivities = false
-        #if canImport(ActivityKit)
-        if #available(iOS 16.1, *) { liveActivities = ActivityAuthorizationInfo().areActivitiesEnabled }
-        #endif
-        call.resolve(["version": 2, "widgets": true, "liveActivities": liveActivities, "speech": true, "backgroundHealth": true,
-                      "scanner": { if #available(iOS 16.0, *) { return NativeScanner.isAvailable } else { return false } }(), "gym": true])
+        Task { @MainActor in
+            var liveActivities = false
+            #if canImport(ActivityKit)
+            if #available(iOS 16.1, *) { liveActivities = ActivityAuthorizationInfo().areActivitiesEnabled }
+            #endif
+            var scanner = false
+            if #available(iOS 16.0, *) { scanner = NativeScanner.isAvailable }
+            call.resolve(["version": 3, "widgets": true, "liveActivities": liveActivities, "speech": true, "backgroundHealth": true,
+                          "scanner": scanner, "gym": true])
+        }
     }
 
     // MARK: Widgets
@@ -156,11 +160,11 @@ public class A1NativePlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDel
     private var activeScanner: AnyObject?
 
     @objc func scanBarcode(_ call: CAPPluginCall) {
-        guard #available(iOS 16.0, *), NativeScanner.isAvailable else { call.reject("unsupported"); return }
         let names = call.getArray("symbologies", String.self) ?? ["ean13", "ean8", "upce"]
         let map: [String: VNBarcodeSymbology] = ["ean13": .ean13, "ean8": .ean8, "upce": .upce, "qr": .qr]
         let symbologies = names.compactMap { map[$0] }
-        DispatchQueue.main.async { [weak self] in
+        Task { @MainActor [weak self] in
+            guard #available(iOS 16.0, *), NativeScanner.isAvailable else { call.reject("unsupported"); return }
             guard let self = self, let host = self.bridge?.viewController else { call.reject("unavailable"); return }
             let scanner = NativeScanner()
             self.activeScanner = scanner

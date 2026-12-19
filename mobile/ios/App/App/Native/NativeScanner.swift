@@ -4,6 +4,7 @@ import Vision
 
 /// Strichcode-Scanner mit VisionKit (iOS 16, Geräte mit A12 oder neuer). Liefert den ersten erkannten Code.
 @available(iOS 16.0, *)
+@MainActor
 final class NativeScanner: NSObject, DataScannerViewControllerDelegate {
     private var done: ((String?) -> Void)?
     private weak var scanner: DataScannerViewController?
